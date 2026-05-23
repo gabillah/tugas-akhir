@@ -104,6 +104,8 @@
 % Nama list
 \addto\captionsenglish{\renewcommand{\listfigurename}{DAFTAR GAMBAR}}
 \addto\captionsenglish{\renewcommand{\listtablename}{DAFTAR TABEL}}
+\addto\captionsenglish{\renewcommand{\tablename}{Tabel}}
+\addto\captionsenglish{\renewcommand{\figurename}{Gambar}}
 
 \usepackage{showframe}   % tampilkan garis batas margin di PDF
 \usepackage{layout}      % \layout command: cetak diagram visual margin
@@ -637,28 +639,33 @@ Galangan kapal di Batam memiliki desain kapal \textit{general cargo} 5000~DWT. N
 % \begin{table}[H]================\caption{Data Dimensi Kapal \textit{Container} 160~TEUs 5000~DWT (Dokumen Pribadi, 2025)}==================
 % \begin{table}[H]================\caption{Data Dimensi Kapal \textit{Container} 160~TEUs 5000~DWT (Dokumen Pribadi, 2025)}==================
 % \begin{table}[H]================\caption{Data Dimensi Kapal \textit{Container} 160~TEUs 5000~DWT (Dokumen Pribadi, 2025)}==================
-\begin{longtable}[c]{| l | c c |}
-\caption{Data Dimensi Kapal \textit{Container} 160~\textit{TEUs} 5000~\textit{DWT} (Dokumen Pribadi, 2025)}\label{tab:dimensi-kapal}\\
+%\begin{longtable}[c]{| l | c c |}
+\begin{table}[H]
+\centering
+\caption{Data Dimensi Kapal \textit{Container} 160~\textit{TEUs} 5000~\textit{DWT} (Dokumen Pribadi, 2025)}\label{tab:dimensi-kapal}
+\begin{tabular}{| l | c c |}
 \hline
 \multicolumn{1}{|c|}{\textbf{\textit{Principle Dimension}}} & \multicolumn{2}{c|}{\textbf{\textit{Full Scale}}}\\\hline
-\endfirsthead
-\hline
-\multicolumn{1}{|c|}{\textbf{\textit{Principle Dimension}}} & \multicolumn{2}{c|}{\textbf{\textit{Full Scale}}}\\\hline
-\endhead
-Tipe Kapal & \textit{Container} & \\\hline
+Tipe Kapal 
+& \multicolumn{2}{c|}{\textit{Container}}
+\\\hline
 Panjang Keseluruhan (LOA) & 93.5 & m\\\hline
 Panjang ($L_{PP}$) & 91.7 & m\\\hline
 Lebar ($B$) & 14.4 & m\\\hline
 Tinggi Geladak ($H$) & 7.3 & m\\\hline
 Sarat Air ($T$) & 5.74 & m\\\hline
-\multirow[t]{2}{*}{Kecepatan Dinas ($V_s$)} & 10 & \textit{kn}\\
+\multirow[t]{2}{*}{Kecepatan Dinas ($V_s$)} 
+& 10 & kn\\
+\cline{2-3}
 & 5.14 & m/s\\\hline
 $L_{WL}$ & 92.62 & m\\\hline
 Fr (\textit{Froude Number}) & 0.2201 & \\\hline
 $C_b$ & 0.7132 & \\\hline
-Displacement & 5432.45 & m$^3$\\
+\textit{Displacement} & 5432.45 & m$^3$\\
 \hline
-\end{longtable}
+\end{tabular}
+\end{table}
+%\end{longtable}
 
 \section{\textit{3D Modelling} Kapal Menggunakan \textit{Software} \textit{Maxsurf Modeller}}
 
@@ -1098,7 +1105,7 @@ dimana $Q_c$ adalah koefisien \textit{propulsive}, $\eta_0$ adalah efisiensi pro
 
 \subsection{\textit{Shaft Horse Power} (\textit{SHP})}
 
-SHP adalah daya yang terkait dalam sistem poros penggerak kapal dari \textit{gearbox} hingga daerah \textit{stern tube}.
+\textit{SHP} adalah daya yang terkait dalam sistem poros penggerak kapal dari \textit{gearbox} hingga daerah \textit{stern tube}.
 \begin{equation}
 SHP = \frac{DHP}{\eta_s}
 \label{eq:SHP}
@@ -1107,7 +1114,7 @@ dimana $\eta_s$ adalah efisiensi akibat \textit{losses} pada sistem transmisi po
 
 \subsection{Brake Horse Power (\textit{BHP})}
 
-BHP adalah daya rem, yaitu daya yang diterima poros transmisi sistem penggerak kapal.
+\textit{BHP} adalah daya rem, yaitu daya yang diterima poros transmisi sistem penggerak kapal.
 \begin{equation}
 BHP_{SCR} = \frac{SHP}{\eta_g}
 \label{eq:BHPSCR}
@@ -1478,7 +1485,7 @@ BHP_{MCR} = DHP \times \eta_G
 \label{eq:BHPmcr2}
 \end{equation}
 
-Menurut teori Adji (2005), Engine Propeller Matching dikatakan \textit{matching} jika daya motor pada kondisi 80--85\% dari \textit{Maximum Continues Rating} (MCR)-nya \citep{}.
+Menurut teori Adji (2005), \textit{Engine Propeller Matching} dikatakan \textit{matching} jika daya motor pada kondisi 80--85\% dari \textit{Maximum Continues Rating} (\textit{MCR})-nya (Adji, 2005).%\citep{}.
 
 \section{\textit{Engine Operation Margin}}
 
@@ -1700,34 +1707,41 @@ $>50\%$ 			& Buruk\\
 
 \section{Sumber Data}
 
-Sumber data \textit{propeller} DTMB berasal dari data Boswell (1971). Kaplan Ka5-75
-berasal dari buku \citet{carlton2018}. Untuk data kapal berasal dari galangan kapal di Riau.
+Sumber data \textit{propeller} DTMB berasal dari data Boswell (1971). Kaplan Ka5-75 berasal dari buku \citet{carlton2018}. Untuk data kapal berasal dari galangan kapal di Riau.
 
 % \begin{table}[H]================\caption{Data Dimensi Kapal \textit{Container} 160~TEUs 5000~DWT (Dokumen Pribadi, 2025)}==================
 % \begin{table}[H]================\caption{Data Dimensi Kapal \textit{Container} 160~TEUs 5000~DWT (Dokumen Pribadi, 2025)}==================
 % \begin{table}[H]================\caption{Data Dimensi Kapal \textit{Container} 160~TEUs 5000~DWT (Dokumen Pribadi, 2025)}==================
 % \begin{table}[H]================\caption{Data Dimensi Kapal \textit{Container} 160~TEUs 5000~DWT (Dokumen Pribadi, 2025)}==================
 % \begin{table}[H]================\caption{Data Dimensi Kapal \textit{Container} 160~TEUs 5000~DWT (Dokumen Pribadi, 2025)}==================
-\begin{longtable}[c]{| l | c c |}
+%\begin{longtable}[c]{| l | c c |}
+\begin{table}[H]
+\centering
 \caption{Data Dimensi Kapal \textit{Container} 160~\textit{TEUs} 5000~\textit{DWT} yang Digunakan dalam Penelitian ini (Dokumen Pribadi, 2026)}
-\label{tab:dimensi-kapal-bab3}\\
+\label{tab:dimensi-kapal-bab3}
+\begin{tabular}{| l | c c |}
 \hline
-\multicolumn{1}{|c|}{\textbf{\textit{Principle Dimension}}}
-& \multicolumn{2}{c|}{\textbf{\textit{Full Scale}}}\\\hline
-Tipe Kapal & \textit{Container} & \\\hline
-Panjang Keseluruhan (\textit{LOA}) & 93.5 & m\\\hline
+\multicolumn{1}{|c|}{\textbf{\textit{Principle Dimension}}} & \multicolumn{2}{c|}{\textbf{\textit{Full Scale}}}\\\hline
+Tipe Kapal 
+& \multicolumn{2}{c|}{\textit{Container}}
+\\\hline
+Panjang Keseluruhan (LOA) & 93.5 & m\\\hline
 Panjang ($L_{PP}$) & 91.7 & m\\\hline
 Lebar ($B$) & 14.4 & m\\\hline
 Tinggi Geladak ($H$) & 7.3 & m\\\hline
 Sarat Air ($T$) & 5.74 & m\\\hline
-\multirow[t]{2}{*}{Kecepatan Dinas ($V_s$)}
-& 10 & kn\\\cline{2-3}
+\multirow[t]{2}{*}{Kecepatan Dinas ($V_s$)} 
+& 10 & kn\\
+\cline{2-3}
 & 5.14 & m/s\\\hline
 $L_{WL}$ & 92.62 & m\\\hline
 Fr (\textit{Froude Number}) & 0.2201 & \\\hline
 $C_b$ & 0.7132 & \\\hline
-\textit{Displacement} & 5432.45 & m$^3$\\\hline
-\end{longtable}
+\textit{Displacement} & 5432.45 & m$^3$\\
+\hline
+\end{tabular}
+\end{table}
+%\end{longtable}
 
 \section{Variabel Penelitian}
 
