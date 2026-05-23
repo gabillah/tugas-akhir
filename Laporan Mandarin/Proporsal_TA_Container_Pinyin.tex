@@ -1,0 +1,1883 @@
+\documentclass[12pt,a4paper,twoside,openright]{report}
+\raggedbottom
+
+%  !TEX program = xelatex
+% ============================================================
+%  kāi tí bào gào
+%  160 TEUs jí zhuāng xiāng chuán B xì liè yǔ AU xì liè luó xuán jiǎng fā dòng jī-luó xuán jiǎng pǐ pèi fēn xī
+%  Daffa Gabillah Maulana Gapur -- 0322040051
+%  PPNS, 2026
+% ============================================================
+
+% ---------- packages ----------
+\usepackage{comment}
+\usepackage{fontspec}
+% \usepackage{xeCJK}  % removed: no CJK chars after pinyin conversion
+
+% zhèng wén zì tǐ：Times New Roman（yòng yú gè zhāng jié jí zhèng wén）
+\setmainfont{Times New Roman}
+% zhōng wén zì tǐ shè zhì
+% \setCJKmainfont{SimSun}[BoldFont=SimHei, ItalicFont=KaiTi]  % removed: no CJK chars after pinyin conversion
+% \setCJKsansfont{SimHei}  % removed: no CJK chars after pinyin conversion
+% \setCJKmonofont{FangSong}  % removed: no CJK chars after pinyin conversion
+
+% fēng miàn zì tǐ：Trebuchet MS
+\newfontfamily\trebuchet{Trebuchet MS}
+
+\usepackage[english]{babel}
+\addto\captionsenglish{\renewcommand{\bibname}{cān kǎo wén xiàn}}
+\usepackage{geometry}
+\geometry{
+  twoside,
+  top=3cm, bottom=3cm,
+  inner=4cm, outer=3cm
+}
+\usepackage[table]{xcolor}
+\usepackage{setspace} \onehalfspacing
+\usepackage{enumitem} \setlist{
+  topsep=0pt,
+  partopsep=0pt,
+  parsep=0pt,
+  itemsep=4pt
+}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{amsmath,amssymb}
+\allowdisplaybreaks
+\IfFileExists{booktabs.sty}{%
+  \usepackage{booktabs}%
+}{%
+  \newcommand{\toprule}{\hline\hline}%
+  \newcommand{\midrule}{\hline}%
+  \newcommand{\bottomrule}{\hline\hline}%
+  \newcommand{\cmidrule}[1]{\hline}%
+}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{hhline}
+\usepackage[justification=centering]{caption}
+\usepackage{subcaption}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+
+\usepackage{tocloft}
+\usepackage{tocbibind}
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsubsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftdotsep}{1.5}
+\renewcommand{\cftchappresnum}{dì}
+\renewcommand{\cftchapaftersnum}{zhāng}
+\setlength{\cftchapnumwidth}{1.8cm}
+\renewcommand{\cfttoctitlefont}{\hspace*{\fill}\bfseries\fontsize{12}{14}\selectfont}
+\renewcommand{\cftaftertoctitle}{\hspace*{\fill}}
+\renewcommand{\cftloftitlefont}{\hspace*{\fill}\bfseries\fontsize{12}{14}\selectfont}
+\renewcommand{\cftafterloftitle}{\hspace*{\fill}}
+\renewcommand{\cftlottitlefont}{\hspace*{\fill}\bfseries\fontsize{12}{14}\selectfont}
+\renewcommand{\cftafterlottitle}{\hspace*{\fill}}
+\addto\captionsenglish{\renewcommand{\listfigurename}{tú mù lù}}
+\addto\captionsenglish{\renewcommand{\listtablename}{biǎo mù lù}}
+\addto\captionsenglish{\renewcommand{\tablename}{biǎo}}
+\addto\captionsenglish{\renewcommand{\figurename}{tú}}
+
+\usepackage{showframe}
+\usepackage{layout}
+
+\newcommand{\cleardoublepageblank}{%
+  \clearpage
+  \ifodd\value{page}\else
+    \thispagestyle{empty}
+    \vspace*{\fill}
+    \vspace*{\fill}
+    \clearpage
+  \fi
+}
+
+\newcommand{\cleardoublepagekosong}{%
+  \clearpage
+  \ifodd\value{page}\else
+    \thispagestyle{empty}
+    \vspace*{\fill}
+    \begin{center}
+      \textit{（cǐ yè yǒu yì liú kòng）}
+    \end{center}
+    \vspace*{\fill}
+    \clearpage
+  \fi
+}
+
+\usepackage[authoryear,sort,round]{natbib}
+\bibliographystyle{apalike}
+
+\makeatletter
+\renewcommand{\bibsection}{%
+  \begingroup
+    \titleformat{\chapter}[block]
+      {\centering\bfseries\fontsize{12}{12}\selectfont}
+      {}{}{}
+    \titlespacing{\chapter}{0pt}{0pt}{6pt}
+    \chapter*{\bibname}%
+  \endgroup
+  \@mkboth{\bibname}{\bibname}%
+}
+\makeatother
+
+\setlength{\bibhang}{1.27cm}
+\setlength{\bibsep}{6pt}
+\usepackage{pgf}
+\usepackage{tikz}
+\usepackage[none]{hyphenat} \setlength{\emergencystretch}{3em}
+\usepackage{indentfirst}
+\setlength{\parindent}{1.27cm}
+\usetikzlibrary{shapes.geometric,arrows.meta,positioning,calc,shapes.misc}
+
+\definecolor{tableheader}{RGB}{173, 216, 230}
+
+% ---------- TikZ styles for flowchart ----------
+\tikzset{
+  startstop/.style={
+    rounded rectangle,
+    minimum width=3.5cm, minimum height=0.9cm,
+    draw, thick, align=center, font=\small
+  },
+  process/.style={
+    rectangle,
+    minimum width=4cm, minimum height=1cm,
+    draw, thick, align=center, font=\small
+  },
+  decision/.style={
+    diamond, aspect=2.8,
+    minimum width=4.5cm, minimum height=1.2cm,
+    draw, thick, align=center, font=\small
+  },
+  data/.style={
+    trapezium, trapezium left angle=70, trapezium right angle=110,
+    minimum width=3.8cm, minimum height=0.9cm,
+    draw, thick, align=center, font=\small
+  },
+  connector/.style={
+    rectangle,
+    minimum width=0.7cm, minimum height=0.7cm,
+    draw, thick, align=center, font=\small
+  },
+  arrow/.style={-{Latex[length=2mm]}, thick}
+}
+
+% ---------- section formatting ----------
+\titleformat{\chapter}[block]
+  {\centering\bfseries}
+  {dì \thechapter\ zhāng}
+  {0pt}
+  {\\{}\vspace{0pt}}
+\titlespacing{\chapter}{0pt}{0pt}{6pt}
+
+\titleformat{\section}[block]
+  {\bfseries\normalsize}{\thesection}{1em}{}
+\titlespacing{\section}{0pt}{1ex}{1ex}
+
+\titleformat{\subsection}[block]
+	{\bfseries\normalsize}{\thesubsection}{1em}{}
+\titlespacing{\subsection}{0pt}{2ex}{1ex}
+
+\titleformat{\subsubsection}[block]
+	{\bfseries\normalsize}{\thesubsubsection}{1em}{}
+\titlespacing{\subsubsection}{0pt}{2ex}{1ex}
+
+% ---------- page numbering ----------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+% ---------- custom commands ----------
+\newcommand{\LCB}{\ell_{CB}}
+
+% ---------- PPNS red colour ----------
+\definecolor{ppnsred}{RGB}{204,28,29}
+
+% ============================================================
+\begin{document}
+
+% ============================================================
+%  fēng miàn
+% ============================================================
+\newgeometry{top=0pt, bottom=0pt, left=0pt, right=0pt, ignoreall}
+\begin{titlepage}
+\thispagestyle{empty}
+
+\vspace*{1.25cm}
+\noindent\hspace{3cm}
+\includegraphics[height=5cm]{ppns_logo}
+
+\begin{tikzpicture}[remember picture, overlay]
+
+  \fill[ppnsred]
+	(current page.south west)
+	rectangle
+	($ (current page.south west) + (\paperwidth, 21.7cm) $);
+
+  \node[anchor=north west, text width=15cm,
+	align=left, inner sep=0pt]
+at ($ (current page.north west) + (3cm, -11cm) $)
+	{{\trebuchet\color{white}\fontsize{14}{14}\selectfont\bfseries
+		kāi tí bào gào}};
+
+  \node[anchor=north west, text width=15cm,
+	align=left, inner sep=0pt]
+	at ($ (current page.north west) + (3cm, -13.5cm) $)
+	{{\trebuchet\color{white}\fontsize{16}{16}\selectfont \bfseries
+	160 \textit{TEUs} jí zhuāng xiāng chuán \textit{B} xì liè yǔ \textit{AU} xì liè\\[8pt]
+	luó xuán jiǎng \textit{Engine-Propeller Matching} fēn xī}};
+
+  \node[anchor=north west, text width=15cm,
+        align=left, inner sep=0pt]
+    at ($ (current page.north west) + (3cm, -17.5cm) $)
+    {{\trebuchet\color{white}\fontsize{14}{14}\selectfont\bfseries
+        DAFFA GABILLAH MAULANA GAPUR\\[3.5pt]
+        0322040051}};
+
+  \node[anchor=north west, text width=15cm,
+        align=left, inner sep=0pt]
+    at ($ (current page.north west) + (3cm, -20cm) $)
+    {{\trebuchet\color{white}\fontsize{14}{14}\selectfont\bfseries
+        nǐ zhǐ dǎo jiào shī：\\[3.5pt]
+        DR.\ AGUNG PURWANA, S.T., M.T.\\[3.5pt]
+        RIYAN BAGUS PRIHANDANU, S.T., M.T.}};
+
+  \node[anchor=south west, text width=15cm,
+        align=left, inner sep=0pt]
+    at ($ (current page.south west) + (3cm, 3.5cm) $)
+    {{\trebuchet\color{white}\fontsize{14}{14}\selectfont\bfseries
+        chuán bó jī xiè gōng chéng D4 zhuān yè\\[3.5pt]
+        chuán bó jī xiè gōng chéng xì\\[3.5pt]
+        sì shuǐ guó lì chuán bó gōng yè xué yuàn\\[3.5pt]
+        2026}};
+\end{tikzpicture}
+
+\end{titlepage}
+\restoregeometry
+
+\cleardoublepageblank
+
+% ============================================================
+%  tí mù yè（dì èr yè）
+% ============================================================
+\thispagestyle{empty}
+\begin{center}
+{\bfseries \normalsize 160 \textit{TEUs} jí zhuāng xiāng chuán \textit{B} xì liè yǔ \textit{AU} xì liè luó xuán jiǎng \textit{Engine-Propeller Matching} fēn xī}\\[18pt]
+\vspace*{0pt}
+
+\begin{tabular}{@{}ll@{}}
+xìng míng     & : Daffa Gabillah Maulana Gapur \\
+xué hào     & : 0322040051 \\
+zhǐ dǎo jiào shī & : \begin{tabular}[t]{@{}l@{}}
+                1.\ Dr.\ Agung Purwana, S.T., M.T.\\
+                2.\ Riyan Bagus Prihandanu, S.T., M.T.
+              \end{tabular}
+\end{tabular}\\[18pt]
+\end{center}
+
+
+{\centering\bfseries\normalsize zhāi yào \\[6pt] \par}
+
+\indent
+běn yán jiū tàn tǎo 160 \textit{TEUs} 5000 DWT jí zhuāng xiāng chuán de \textit{engine-propeller matching}（fā dòng jī-luó xuán jiǎng pǐ pèi）fēn xī，suǒ yòng luó xuán jiǎng wèi \textit{B-Series}（B xì liè）yǔ \textit{AU-Series}（AU xì liè）。chuán tǐ sān wéi jiàn mó jī yú bā dàn dǎo KTU zào chuán chǎng de xíng zhí biǎo shù jù，cǎi yòng \textit{Maxsurf Modeller} ruǎn jiàn wán chéng。chuán tǐ zǔ lì tōng guò yǐ xià sì zhǒng fāng fǎ jì suàn：Holtrop-Mennen jīng yàn gōng shì fǎ、Hollenbach jīng yàn gōng shì fǎ、\textit{Maxsurf Resistance} ruǎn jiàn（Holtrop fāng fǎ），yǐ jí shí chǐ dù luǒ chuán tǐ jì suàn liú tǐ dòng lì xué（\textit{CFD}）fǎng zhēn。B xì liè yǔ AU xì liè luó xuán jiǎng de xuǎn xíng yī jù zuì gāo xiào lǜ，bìng tōng guò fāng chéng fǎ yàn zhèng kōng huà shì yòng xìng、tōng guò fāng chéng fǎ yàn zhèng cái liào qiáng dù。luó xuán jiǎng xuǎn xíng cǎi yòng duō xiàng shì huí guī fāng chéng shù jù，bìng tōng guò \textit{VBA Excel} qiú jiě qì jìn xíng dān chún xíng xiàn xìng guī huà yōu huà。mù biāo hán shù wèi zuì xiǎo huà chuán bó $K_T$ yǔ luó xuán jiǎng $K_T$ zhī chà（jí shǐ chuán bó $K_T$ yǔ luó xuán jiǎng $K_T$ xiāng děng），jué cè biàn liàng wèi qián jìn xì shù $J$ de qǔ zhí，yuē shù tiáo jiàn wèi $J \geq 0$ qiě $J \leq 1.4$。zuì yōu luó xuán jiǎng de yàn zhèng cǎi yòng Ansys Fluent ruǎn jiàn de \textit{CFD} shù zhí fāng fǎ（shùn tài chǎng shuǐ shì yàn）jìn xíng。jīng yàn zhèng hòu de luó xuán jiǎng yòng yú \textit{engine-propeller matching} jì suàn，zuì zhōng jié guǒ jiāng gěi chū fā dòng jī-luó xuán jiǎng pǐ pèi gōng zuò diǎn。
+
+\cleardoublepageblank
+
+% ============================================================
+%  shěn pī biǎo
+% ============================================================
+\newgeometry{top=3cm, bottom=3cm, left=3cm, right=3cm}
+
+\thispagestyle{empty}
+\begin{center}
+{\bfseries shěn pī biǎo}
+\end{center}
+\vspace{-0.2cm}
+
+\noindent
+\begin{tabular}{@{}l@{\quad:\quad}p{\dimexpr\linewidth-6cm\relax}@{}}
+1. bì yè shè jì tí mù        & 160 TEUs jí zhuāng xiāng chuán B xì liè yǔ AU xì liè luó xuán jiǎng \textit{Engine-Propeller Matching} fēn xī \\[-2pt]
+2. bì yè shè jì lèi bié       & fēn xī \\[-2pt]
+3. zhuān yè fāng xiàng          & chuán bó tuī jìn xì tǒng \\[-2pt]
+\multicolumn{2}{@{}l}{4. shēn qǐng rén} \\[-2pt]
+\quad a. xìng míng       & Daffa Gabillah Maulana Gapur \\[-2pt]
+\quad b. xué hào                & 0322040051 \\[-2pt]
+\quad c. zhuān yè      & D4 chuán bó jī xiè gōng chéng \\[-2pt]
+\quad d. xì/xué yuàn            & chuán bó jī xiè gōng chéng xì \\[-2pt]
+\quad e. jiā tíng zhù zhǐ       & Rusunawa Siwalanakerto 2, Siwalankerto Selatan, Kec.\ Wonocolo, Kota Surabaya \\[-2pt]
+\quad f. lián xì diàn huà      & 089517564455 \\[-2pt]
+\quad g. diàn zi yóu jiàn       & daffagabillah@student.ppns.ac.id \\[-2pt]
+\multicolumn{2}{@{}l}{5. nǐ zhǐ dǎo jiào shī} \\[-2pt]
+\multicolumn{2}{@{}l}{\quad zhǐ dǎo jiào shī yī} \\[-2pt]
+\qquad a. xìng míng jí zhí chēng & Dr.\ Agung Purwana, S.T., M.T. \\[-2pt]
+\qquad b. gōng hào                    & 19761125200501103 \\[-2pt]
+\multicolumn{2}{@{}l}{\quad zhǐ dǎo jiào shī èr} \\[-2pt]
+\qquad a. xìng míng jí zhí chēng & Riyan Bagus Prihandanu, S.T., M.T. \\[-2pt]
+\qquad b. gōng hào                    & 199606062025061006 \\[-2pt]
+6. yán jiū zhōu qī & 6 gè yuè \\
+\end{tabular}
+
+\vspace{0cm}
+\begin{flushright}
+sì shuǐ，2025nián12yuè23rì
+\end{flushright}
+
+\vspace{-0.5cm}
+\begin{center}
+\begin{tabular}{>{\centering\arraybackslash}p{7cm}>{\centering\arraybackslash}p{7cm}}
+pī zhǔn & \\
+xì zhǔ rèn, & shēn qǐng rén, \\[1.3cm]
+Dr.\ Ir.\ Priyo Agus Setiawan, S.T., M.T. & Daffa Gabillah Maulana Gapur \\
+NIP. 197708192005011001 & 0322040051
+\end{tabular}
+\end{center}
+
+\vspace{0cm}
+\begin{center}
+bì yè shè jì xié tiáo yuán,\\[1.3cm]
+Lely Pramesti, S.T., M.T.\\
+NIP. 198911122019032026
+\end{center}
+
+\vspace{0cm}
+\begin{center}
+\begin{tabular}{>{\centering\arraybackslash}p{7cm}>{\centering\arraybackslash}p{7cm}}
+nǐ zhǐ dǎo jiào shī yī, & nǐ zhǐ dǎo jiào shī èr, \\[1.3cm]
+Dr.\ Agung Purwana, S.T., M.T. & Riyan Bagus Prihandanu, S.T., M.T. \\
+NIP. 19761125200501103 & NIP. 199606062025061006
+\end{tabular}
+\end{center}
+
+\restoregeometry
+
+\cleardoublepageblank
+
+% ============================================================
+%  mù lù
+% ============================================================
+\pagenumbering{roman}
+\addto\captionsenglish{\renewcommand{\bibname}{cān kǎo wén xiàn}}
+\renewcommand{\contentsname}{mù lù}
+\tableofcontents
+\cleardoublepagekosong
+
+\listoffigures
+\cleardoublepagekosong
+
+\listoftables
+\cleardoublepagekosong
+
+% ============================================================
+%  fú hào shuō míng
+% ============================================================
+\chapter*{fú hào shuō míng}
+\addcontentsline{toc}{chapter}{fú hào shuō míng}
+
+\noindent
+\begin{tabular}{lll}
+\multicolumn{3}{l}{\textbf{dà xiě zì mǔ}} \\[0.3cm]
+$A_E$ & : & zhǎn kāi yè miàn jī（jiǎng yè zhǎn kāi miàn jī）\\
+$A_O$ & : & jiǎng pán miàn jī（yè jiān sǎo lüè miàn jī）\\
+$A$ & : & biǎo miàn jī\\
+$B$ & : & chuán kuān\\
+$C_b$ & : & fāng xíng xì shù\\
+$D$ & : & zhí jìng\\
+$Fr$ & : & fú láo dé shù\\
+$H$ & : & jiǎ bǎn gāo dù\\
+$LOA$ & : & chuán bó zǒng zhǎng\\
+$L_{PP}$ & : & chuí xiàn jiān zhǎng\\
+$L_{WL}$ & : & shuǐ xiàn zhǎng\\
+$Q_b$ & : & zhì dòng niǔ jǔ\\
+$Q_C$ & : & tuī jìn xì shù\\
+$R$ & : & luó xuán jiǎng bàn jìng\\
+$R_T$ & : & zǒng zǔ lì\\
+$T$ & : & tuī lì\\
+$V_A$ & : & jìn sù\\
+$V_S$ & : & háng xíng sù dù\\
+\end{tabular}
+
+\vspace{0.5cm}
+\noindent
+\begin{tabular}{lll}
+\multicolumn{3}{l}{\textbf{xiǎo xiě zì mǔ}} \\[0.3cm]
+$r$ & : & jú bù bàn jìng\\[0.5cm]
+\multicolumn{3}{l}{\textbf{xī là zì mǔ jí qí tā fú hào}} \\[0.3cm]
+$\eta_g$ & : & jiǎn sù chǐ lún xiāng xiào lǜ\\
+$\eta_H$ & : & chuán tǐ xiào lǜ\\
+$\eta_O$ & : & tuī jìn xiào lǜ\\
+$\eta_R$ & : & xiāng duì xiào lǜ\\
+$\eta_{rr}$ & : & xiāng duì xuán zhuǎn xiào lǜ\\
+$\eta_S$ & : & zhóu xì chuán dòng sǔn shī xiào lǜ\\
+$\mu$ & : & liú tǐ nián dù\\
+$\nu$ & : & yùn dòng nián dù\\
+$\rho$ & : & mì dù\\[0.5cm]
+\multicolumn{3}{l}{\textbf{suō xiě}} \\[0.3cm]
+$BHP_{SCR}$ & : & fú wù gōng kuàng é dìng zhì dòng gōng lǜ\\
+$BHP_{MCR}$ & : & zuì dà lián xù é dìng zhì dòng gōng lǜ\\
+CFD & : & jì suàn liú tǐ dòng lì xué\\
+DHP & : & chuán dì gōng lǜ\\
+DTMB & : & dà wèi·tài lēi chuán mó shuǐ chí\\
+DTNRDC & : & dà wèi·tài lēi hǎi jūn jiàn chuán yán jiū yǔ fā zhǎn zhōng xīn\\
+EHP & : & yǒu xiào gōng lǜ\\
+PC & : & tuī jìn xì shù\\
+SHP & : & zhóu gōng lǜ\\
+THP & : & tuī lì gōng lǜ\\
+\end{tabular}
+
+\cleardoublepagekosong
+
+% ============================================================
+\pagenumbering{arabic}
+\chapter{xù lùn}
+
+\section{yán jiū bèi jǐng}
+
+bā dàn dǎo KTU zào chuán chǎng shēng chǎn 160~TEUs 5000~DWT（zài zhòng dūn wèi）guó nèi jí zhuāng xiāng chuán。gāi chuán yóu yuán huò chuán gǎi zhuāng ér chéng。wèi cǐ，fā dòng jī yǔ luó xuán jiǎng de xuǎn xíng shè jì fā shēng le gǎi biàn。běn yán jiū jiāng tàn tǎo chuán bó gōng néng yóu pǔ tōng huò chuán gǎi wéi jí zhuāng xiāng chuán suǒ yǐn qǐ de \textit{engine-propeller matching}（fā dòng jī-luó xuán jiǎng pǐ pèi）fēn xī。
+
+chuán bó yóu pǔ tōng huò chuán gǎi zhuāng wèi jí zhuāng xiāng chuán，dǎo zhì chuán bó yùn yíng tè xìng fā shēng gēn běn xìng biàn huà。zài hè fēn bù cóng sàn bù yú gè huò cāng、mì dù biàn huà jiào dà de pǔ tōng huò wù，biàn wèi zài jiǎ bǎn shàng fāng jí huò cāng nèi jí zhōng duī dié de jí zhuāng xiāng，gǎi biàn le chuán bó de zhòng xīn wèi zhì hé zòng qīng zhuàng tài。jiǎ bǎn shàng fāng de jí zhuāng xiāng zēng dà le chuán bó zhèng miàn yíng fēng tóu yǐng miàn jī，shǐ kōng qì zǔ lì zēng jiā 15--25\%（Blendermann, 1993）。zòng qīng yǔ chī shuǐ guī lǜ de gǎi biàn shǐ chuán tǐ jìn shī miàn jī fā shēng biàn huà，pái shuǐ liàng fēn bù de gǎi biàn yǐng xiǎng le chuán bó xīng bō tè xìng。qí jié guǒ shì：zǒng zǔ lì de biàn huà dǎo zhì yǒu xiào gōng lǜ（EHP）xū qiú gǎi biàn；wěi bù rào liú tè xìng de biàn huà kě néng gǎi biàn bàn liú fēn shù（$w$）hé tuī lì jiǎn é xì shù（$t$）；chuán tǐ xiào lǜ yě kě néng fā shēng xiǎn zhù biàn huà。
+
+wèi cǐ，fā dòng jī yǔ luó xuán jiǎng de xuǎn xíng shè jì fā shēng le gǎi biàn。yuán běn zhēn duì pǔ tōng huò chuán yōu huà de \textit{engine-propeller matching} zài gǎi zhuāng wèi jí zhuāng xiāng chuán hòu bù zài néng bǎo zhèng zuì yōu xìng néng。běn yán jiū jiāng tàn tǎo yīn chuán bó gōng néng yóu pǔ tōng huò chuán gǎi wéi jí zhuāng xiāng chuán ér yǐn qǐ de \textit{engine-propeller matching} fēn xī。gǎi zhuāng qián，5000~DWT pǔ tōng huò chuán jù yǒu zǔ lì $R_{\text{cargo}}$、fú wù háng sù $V_{s,\text{cargo}}$，yǐ jí zhuān wèi pǔ tōng huò chuán yùn yíng suǒ shè jì de zuì yōu \textit{engine-propeller matching}。gǎi zhuāng wèi 160~TEUs 5000~DWT jí zhuāng xiāng chuán hòu，chuán bó zǔ lì biàn wèi $R_{\text{container}}$，jiào gǎi zhuāng qián kě néng zēng dà 10--20\%；fú wù háng sù dìng wèi 10~kn（5.14~m/s）；\textit{engine-propeller matching} xū chóng xīn fēn xī。KTU zào chuán chǎng yǐ gēn jù yuán pǔ tōng huò chuán shè jì què dìng luó xuán jiǎng zhí jìng wèi 2.733~m。
+
+ruò quē fá shì dàng fēn xī，chuán bó gǎi zhuāng kě néng dài lái yán zhòng de yùn yíng fēng xiǎn。dāng fā dòng jī zài zuì dà lián xù é dìng gōng lǜ（MCR）yǐ shàng yùn xíng shí，kě néng fā shēng fā dòng jī guò zài，suō duǎn fā dòng jī shòu mìng bìng zēng jiā gù zhàng fēng xiǎn。luó xuán jiǎng wèi zài zuì yōu qián jìn xì shù（$J$）xià yùn xíng，tuī jìn xiào lǜ kě néng jiàng dī 5--15\%。jīng jì shàng de hòu guǒ shì rán yóu xiāo hào liàng kě néng bǐ chū shǐ yù cè zēng jiā 10--25\%。zài hè tiáo jiàn de gǎi biàn kě néng yǐn fā nán yǐ yù cè de kōng huà xiàn xiàng bìng sǔn huài luó xuán jiǎng yè piàn。chuán bó hái kě néng wú fǎ dá dào jì huà fú wù háng sù。
+
+\section{wèn tí chén shù}
+
+běn bì yè shè jì tí chū yǐ xià wèn tí：
+\begin{enumerate}
+\item 160~TEUs 5000~DWT jí zhuāng xiāng chuán zài \textit{Maxsurf Modeller} ruǎn jiàn zhōng de sān wéi jiàn mó xíng tài rú hé？
+\item tōng guò Holtrop-Mennen jīng yàn gōng shì fǎ、Hollenbach fǎ、\textit{Maxsurf Resistance} ruǎn jiàn shū chū jí \textit{CFD} fǎng zhēn，160~TEUs 5000~DWT jí zhuāng xiāng chuán de zǒng zǔ lì gè wèi duō shǎo？
+\item zài B xì liè yǔ AU xì liè luó xuán jiǎng zhōng，zuì yōu luó xuán jiǎng de lèi xíng jí yè piàn shù（$Z$）、zhǎn kāi yè miàn jī bǐ（EAR）、luó jù jìng bǐ（$P/D$）cān shù fēn bié shì shén me？
+\item 160~TEUs 5000~DWT jí zhuāng xiāng chuán de \textit{engine-propeller matching} jié guǒ rú hé？
+\end{enumerate}
+
+\section{yán jiū mù biāo}
+
+běn bì yè shè jì de yán jiū mù biāo rú xià：
+\begin{enumerate}
+\item liǎo jiě 160~TEUs 5000~DWT jí zhuāng xiāng chuán zài \textit{Maxsurf Modeller} ruǎn jiàn zhōng de sān wéi jiàn mó xíng tài。
+\item huò dé tōng guò Holtrop-Mennen jīng yàn gōng shì fǎ、Hollenbach fǎ、\textit{Maxsurf Resistance} ruǎn jiàn jí \textit{CFD} fǎng zhēn jì suàn suǒ de de 160~TEUs 5000~DWT jí zhuāng xiāng chuán zǒng zǔ lì zhí。
+\item cóng B xì liè yǔ AU xì liè zhōng huò dé zuì yōu luó xuán jiǎng lèi xíng jí yè piàn shù（$Z$）、zhǎn kāi yè miàn jī bǐ（EAR）hé luó jù jìng bǐ（$P/D$）cān shù。
+\item huò dé 160~TEUs 5000~DWT jí zhuāng xiāng chuán de \textit{engine-propeller matching} jié guǒ。
+\end{enumerate}
+
+\section{yán jiū yì yì}
+
+běn yán jiū tí wèi"160~TEUs jí zhuāng xiāng chuán B xì liè yǔ AU xì liè luó xuán jiǎng fā dòng jī-luó xuán jiǎng pǐ pèi fēn xī"，jù yǒu yǐ xià yì yì：
+\begin{enumerate}
+\item wèi què dìng 160~TEUs 5000~DWT jí zhuāng xiāng chuán zuì gāo xiào de fā dòng jī yǔ luó xuán jiǎng pèi zhì tí gōng yī jù。
+\item gěi chū 160~TEUs 5000~DWT jí zhuāng xiāng chuán de \textit{engine-propeller matching} gōng zuò diǎn。
+\end{enumerate}
+
+\section{yán jiū xiàn zhì}
+
+wèi míng què yán jiū fàn wéi bìng jù jiāo yú tè dìng fāng miàn，běn yán jiū shè dìng yǐ xià xiàn zhì tiáo jiàn：
+\begin{enumerate}
+\item 160~TEUs 5000~DWT jí zhuāng xiāng chuán chuán tǐ mó xíng cǎi yòng bā dàn dǎo KTU zào chuán chǎng de xíng zhí biǎo shù jù。
+\item sān wéi chuán tǐ jiàn mó cǎi yòng \textit{Maxsurf Modeller} ruǎn jiàn。
+\item chuán tǐ zǔ lì cǎi yòng Holtrop-Mennen jīng yàn gōng shì、Hollenbach jīng yàn gōng shì、\textit{Maxsurf Resistance} ruǎn jiàn jí \textit{CFD} jì suàn liú tǐ dòng lì xué fǎng zhēn jìn xíng jì suàn。
+\item suǒ yòng luó xuán jiǎng lèi xíng wèi B xì liè（\textit{B-Series}）hé AU xì liè（\textit{AU-Series}）。
+\item B xì liè luó xuán jiǎng cān shù fàn wéi：yè piàn shù（$Z$）wèi 2 zhì 7；zhǎn kāi yè miàn jī bǐ（EAR）qǔ 0.3、0.35、0.4、0.45、0.5、0.55、0.6、0.65、0.7、0.75、0.8、0.85、0.9、0.95、1、1.05；luó jù jìng bǐ（$P/D$）qǔ 0.5、0.6、0.7、0.8、0.9、1、1.1、1.2、1.3、1.4；qián jìn xì shù（$J$）qǔ zhí fàn wéi wèi 0 zhì 1.4。
+\item tuī jìn zhuāng zhì cǎi yòng dìng jù jiǎng（FPP，\textit{Fixed Pitch Propeller}），yī jù zào chuán chǎng shù jù。
+\item \textit{CFD} fǎng zhēn cǎi yòng Ansys Fluent ruǎn jiàn。
+\item luó xuán jiǎng shù zhí jì suàn zài chǎng shuǐ zhuàng tài xià jìn xíng。
+\item shù zhí fēn xī cǎi yòng $k$-$\varepsilon$ fāng fǎ，jiǎ shè liú dòng chǔ yú wěn tài（\textit{steady-state}）tiáo jiàn。
+\item bù yán jiū bì miàn cū cāo dù xiào yìng，\textit{CFD} zhōng suǒ yǒu bì miàn jūn shì wèi guāng huá。
+\end{enumerate}
+
+\cleardoublepagekosong
+
+% ============================================================
+\chapter{wén xiàn zōng shù}
+
+\section{qián rén yán jiū}
+
+běn jié huì zǒng le yǔ yán jiū kè tí xiāng guān de yǐ fā biǎo yán jiū chéng guǒ，zhǐ zài fēn xī xiāng guān lǐng yù jì yǒu yán jiū de shēn dù，cóng ér què dìng běn yán jiū de zhòng yào xìng。
+
+\begin{longtable}{
+	|>{\centering}p{0.5cm}
+	|p{3cm}
+	|>{\centering}p{1.5cm}
+	|p{7.5cm}|
+}
+\caption{qián rén yán jiū huì zǒng}\label{tab:penelitian-terdahulu}\\
+\hline
+\multicolumn{1}{|c|}{\textbf{xù hào}} & \multicolumn{1}{c|}{\textbf{zuò zhě}} & \textbf{nián fèn} & \multicolumn{1}{c|}{\textbf{nèi róng}}\\
+\hline
+\endfirsthead
+\hline
+\endhead
+1 & Gigih Erlangga Jati, Hartono Yudo, Kiryanto
+& 2025
+& \textbf{tí mù：} xiān fēng chuán KM.\ Sabuk Nusantara 500~DWT de fā dòng jī-luó xuán jiǎng pǐ pèi fēn xī\newline
+\textbf{jié lùn：} běn yán jiū jié guǒ kě zuò wéi jìn yí bù yōu huà de yī jù，lì rú tōng guò gǎi biàn luó xuán jiǎng zhí jìng yǐ zài bù tóng gōng kuàng xià huò dé gèng hǎo xìng néng。běn yán jiū bù jǐn shí xiàn le luó xuán jiǎng yǔ fā dòng jī de pǐ pèi，hái zhī chí kě chí xù fā zhǎn mù biāo，yǐ jiàng dī cháng qī yùn yíng chéng běn。\\
+\hline
+2 & Acmad Jamaluddin Sudaryono, Erifive Pranatal
+& 2024
+& \textbf{tí mù：} X chuán yīn chuán tǐ gǎi zhuāng huò dé zuì yōu tuī jìn xì tǒng de fā dòng jī-luó xuán jiǎng pǐ pèi fēn xī\newline
+\textbf{jié lùn：} gǎi zhuāng qián hòu chuán tǐ zǔ lì jūn yǒu suǒ zēng dà。gǎi zhuāng qián zǔ lì wèi 94.265~kN，gǎi zhuāng hòu wèi 102.072~kN。shì pèi luó xuán jiǎng lèi xíng wèi B4-40，zhí jìng zhí wèi 1.873，xiào lǜ zhí wèi 0.595。\\
+\hline
+3 & Deddy Chrismianto, Samuel, Kelly Lumbanraja
+& 2021
+& \textbf{tí mù：} cǎi yòng \textit{CFD} fāng fǎ duì tuō chuán B4 xì liè luó xuán jiǎng zài gǎi biàn zhí jìng、hòu qīng jiǎo hé luó jù tiáo jiàn xià de zuì dà tuī lì、niǔ jǔ hé xiào lǜ jì suàn\newline
+\textbf{jié lùn：} luó xuán jiǎng de zhí jìng hé luó jù duì tuī lì jí niǔ jǔ zhí yǒu zhòng yào yǐng xiǎng，zhí jìng hé luó jù yuè dà，tuī lì hé niǔ jǔ zhí yuè dà。\\
+\hline
+4 & Noufal Paravilayil Najeeb
+& 2016
+& \textbf{tí mù：} jí zhuāng xiāng chuán tuī jìn xì tǒng shè jì\newline
+\textbf{jié lùn：} běn lùn wén tàn tǎo le 1200~TEU jí zhuāng xiāng chuán tuī jìn xì tǒng de shè jì，zhǔ yào mù biāo shì zuì dà huà shuǐ dòng lì xiào lǜ、jiàng dī rán yóu xiāo hào，bìng què bǎo chuán bó zǔ lì、luó xuán jiǎng、zhǔ jī jí zhóu xì zhī jiān de xiāng hù pǐ pèi。\\
+\hline
+5 & Muhammad Iqbal
+& 2023
+& \textbf{tí mù：} cǎi yòng \textit{CFD} fāng fǎ duì 15~GT fān chuán àn lì B xì liè yǔ Kaplan xì liè luó xuán jiǎng tuī lì、niǔ jǔ hé xiào lǜ de yōu huà fēn xī\newline
+\textbf{jié lùn：} B xì liè luó xuán jiǎng de tuī lì hé niǔ jǔ jiào xiǎo，dàn xiào lǜ gāo yú Kaplan xì liè luó xuán jiǎng。\\
+\hline
+\end{longtable}
+
+\section{160 \textit{TEUs} 5000 DWT jí zhuāng xiāng chuán}
+
+jí zhuāng xiāng chuán dìng yì wèi zhuān mén shè jì yòng yú yùn shū guó jì biāo zhǔn jí zhuāng xiāng（\textit{container}）de shāng chuán，cāng nèi shè yǒu dǎo cáo xì tǒng（\textit{cell guides}）（Stopford, 2008）。
+
+bā dàn dǎo mǒu zào chuán chǎng yuán yǒu 5000~DWT pǔ tōng huò chuán shè jì。wèi mǎn zú mǎi fāng xū qiú，gāi zào chuán chǎng jiāng 5000~DWT pǔ tōng huò chuán gǎi zhuāng wèi 160~TEUs 5000~DWT jí zhuāng xiāng chuán。
+
+\begin{table}[H]
+\centering
+\caption{160~\textit{TEUs} 5000~\textit{DWT} jí zhuāng xiāng chuán zhǔ chǐ dù shù jù（sī rén wén jiàn，2025nián）}\label{tab:dimensi-kapal}
+\begin{tabular}{| l | c c |}
+\hline
+\multicolumn{1}{|c|}{\textbf{zhǔ chǐ dù}} & \multicolumn{2}{c|}{\textbf{shí chǐ dù}}\\\hline
+chuán xíng
+& \multicolumn{2}{c|}{jí zhuāng xiāng chuán}
+\\\hline
+zǒng zhǎng（LOA） & 93.5 & m\\\hline
+chuí xiàn jiān zhǎng（$L_{PP}$） & 91.7 & m\\\hline
+chuán kuān（$B$） & 14.4 & m\\\hline
+jiǎ bǎn gāo dù（$H$） & 7.3 & m\\\hline
+chī shuǐ（$T$） & 5.74 & m\\\hline
+\multirow[t]{2}{*}{fú wù háng sù（$V_s$)}
+& 10 & kn\\
+\cline{2-3}
+& 5.14 & m/s\\\hline
+$L_{WL}$ & 92.62 & m\\\hline
+fú láo dé shù（$Fr$） & 0.2201 & \\\hline
+$C_b$ & 0.7132 & \\\hline
+pái shuǐ tǐ jī & 5432.45 & m$^3$\\
+\hline
+\end{tabular}
+\end{table}
+
+\section{cǎi yòng \textit{Maxsurf Modeller} ruǎn jiàn jìn xíng chuán tǐ sān wéi jiàn mó}
+
+Maxsurf shì yī kuǎn jī yú cān shù huà qū miàn jiàn mó de chuán bó gōng chéng ruǎn jiàn，zhǐ zài jiǎn huà chuán bó jǐ hé shè jì guò chéng \citep{belga2018, aung2024}。gāi ruǎn jiàn tí gōng duō zhǒng qū miàn gōng néng，rú pōu miàn píng miàn（\textit{section plane}）、shuǐ xiàn miàn（\textit{water plane}）hé zòng pōu miàn（\textit{buttock plane}）\citep{rawson2001}。
+
+wèi biàn yú shè jì，Maxsurf ruǎn jiàn hái tí gōng kòng zhì diǎn xíng zhí biǎo gōng néng（Maxsurf zhōng：Window $\rightarrow$ Control Point）\citep{hasan2024}。gāi xíng zhí biǎo gōng néng xì tǒng dì jiāng jī yú shù zhí qū miàn de chuán tǐ jǐ hé zhuǎn huàn wèi lí sàn zuò biāo diǎn shù jù，jí Maxsurf zhōng de xíng zhí biǎo tōng guò zuò biāo shēng chéng qū miàn \citep{aung2024}。Maxsurf ruǎn jiàn zhōng de xíng zhí biǎo gōng néng kě gēn jù zuò biāo diǎn shēng chéng chuán tǐ xiàn tú qū miàn，cóng ér fāng biàn cóng wén dàng dào gài niàn shè jì de zhuǎn huàn；fǎn zhī，xíng zhí biǎo yě kě zì dòng cóng chuán tǐ xiàn tú zhōng tí qǔ zuò biāo，biàn yú cóng gài niàn shè jì dào wén dàng de zhuǎn huàn \citep{hasan2024}。
+
+\begin{longtable}[c]{| c | c | c | c | c | c |}
+\caption{\textit{Maxsurf} kòng zhì diǎn gōng néng zhōng de xíng zhí biǎo（sī rén wén jiàn，2026nián）}\label{tab:offset-maxsurf}\\
+\hline
+\textbf{qū miàn} & \textbf{xíng（shuǐ xiàn）} & \textbf{liè（jié miàn）} & \textbf{zòng xiàng wèi zhì} & \textbf{piān jù} & \textbf{gāo dù}\\
+\hline
+\endfirsthead
+\hline
+\textbf{qū miàn} & \textbf{xíng（shuǐ xiàn）} & \textbf{liè（jié miàn）} & \textbf{zòng xiàng wèi zhì} & \textbf{piān jù} & \textbf{gāo dù}\\
+\hline
+\endhead
+ & & & & & \\
+\hline
+\end{longtable}
+
+\section{chuán tǐ zǔ lì}
+
+chuán tǐ zǔ lì jì suàn fāng fǎ gòng yǒu sì lèi：chuán tǒng fāng fǎ yǔ biāo zhǔn xì liè fāng fǎ、jī yú huí guī de fāng fǎ、zhí jiē mó xíng shì yàn fāng fǎ，yǐ jí \textit{CFD}（jì suàn liú tǐ dòng lì xué）fāng fǎ \citep{carlton2018}。běn yán jiū jiāng cǎi yòng jī yú huí guī de Holtrop-Mennen fāng fǎ、Hollenbach fāng fǎ，yǐ jí tōng guò \textit{Maxsurf Resistance} ruǎn jiàn shí xiàn de Holtrop huí guī fāng fǎ，yǐ jí \textit{CFD} fāng fǎ。
+
+\subsection{cǎi yòng \textit{Maxsurf Resistance} ruǎn jiàn jì suàn chuán tǐ zǔ lì}
+
+Maxsurf ruǎn jiàn bāo hán yí gè zhuān wèi jì suàn chuán tǐ zǔ lì ér shè jì de shù zhí fǎng zhēn mó kuài，cǎi yòng jī yú jì suàn jī de jīng yàn fāng fǎ。\textit{Maxsurf Resistance} mó kuài lì yòng Holtrop fāng fǎ yù cè bù tóng sù dù xià de chuán tǐ zǔ lì，bìng kǎo lǜ chuán tǐ xíng zhuàng、chuán shǒu lèi xíng yǐ jí ITTC-19 gōng shì děng yīn sù，yǐ tí gāo shuǐ dòng lì jì suàn jīng dù。Maxsurf tí gōng duō zhǒng zǔ lì jì suàn fāng fǎ，cǎi yòng Savitsky、Blount yǔ Fox yǐ jí Wyman děng rén tí chū de jīng yàn gōng shì jì suàn yǒu xiào gōng lǜ，shì yòng yú gè lèi huá xíng xíng chuán tǐ。
+
+\subsection{Holtrop-Mennen fāng fǎ jì suàn chuán tǐ zǔ lì}
+
+\subsubsection{suǒ xū shū rù cān shù}
+
+guān yú Holtrop-Mennen fāng fǎ shì yòng fàn wéi de xìn xī，xiāng guān wén xiàn zhōng jì zǎi bù duō \citep{birk2019}。zōng hé xiāng guān shù zhí，duì yú mǎn zú yǐ xià tiáo jiàn de qíng kuàng，kě qī wàng huò dé hé lǐ de gū suàn jié guǒ \citep{birk2019}：
+\begin{align}
+Fr &\leq 0.45 \label{eq:fr-limit}\\
+0.55 &\leq C_P \leq 0.85 \label{eq:cp-limit}\\
+3.9 &\leq \frac{L}{B} \leq 9.5 \label{eq:lb-limit}
+\end{align}
+
+\small
+\begin{longtable}[c]{|p{6cm}|c|p{5.5cm}|}
+\caption{Holtrop-Mennen fāng fǎ bì yào hé kě xuǎn shū rù cān shù \citep{birk2019}}\label{tab:input-holtrop}\\
+\hline
+\multicolumn{1}{|c|}{\textbf{cān shù}}
+& \textbf{fú hào}
+& \multicolumn{1}{c|}{\textbf{shuō míng}}\\
+\hline
+\endfirsthead
+\hline
+\multicolumn{1}{|c|}{\textbf{cān shù}} & \textbf{fú hào} & \multicolumn{1}{c|}{\textbf{shuō míng}}\\
+\hline
+\endhead
+\multicolumn{3}{|c|}{\textbf{bì yào cān shù}}\\
+\hline
+shuǐ xiàn zhǎng
+& $L_{WL}$
+&\\
+\hline
+xíng kuān（\textit{molded beam}）
+& $B$ &
+\\
+\hline
+xíng píng jūn chī shuǐ（\textit{molded mean draft}）
+& $T$
+& tōng cháng $T = \tfrac{1}{2}(T_A+T_F)$\\
+\hline
+wěi chuí xiàn chù xíng chī shuǐ
+& $T_A$
+&\\
+\hline
+shǒu chuí xiàn chù xíng chī shuǐ
+& $T_F$
+&\\
+\hline
+xíng pái shuǐ tǐ jī
+& $V$
+& yì kě yòng：$C_B = V/(B\times T\times L_{WL})$\\
+\hline
+léng xíng xì shù（jī yú $L_{WL}$）
+& $C_P$
+&\\
+\hline
+zhōng héng pōu miàn xì shù & $C_M$
+& huò $C_M = C_B/C_P$\\
+\hline
+shuǐ xiàn miàn xì shù
+& $C_{WP}$
+& kě néng xū yào gū suàn\\
+\hline
+zòng xiàng fú xīn wèi zhì
+& $\ell_{CB}$
+& xiàng qián wèi zhèng；yǐ $L_{WL}/2$ wèi jī zhǔn，dān wèi wèi bǎi fēn bǐ\\
+\hline
+shuǐ xiàn yǐ shàng chuán bó jí huò wù miàn jī
+& $A_V$
+& yán $v_S$ fāng xiàng tóu yǐng\\
+\hline
+jìn mò héng pōu miàn jī
+& $A_T$
+& jìng zhǐ shí cè liáng\\
+\hline
+qiú bí shǒu héng jié miàn jī
+& $A_{BT}$
+& zài shǒu chuí xiàn chù cè liáng\\
+\hline
+$A_{BT}$ zhōng xīn gāo yú jī xiàn de gāo dù
+& $h_B$
+& xū mǎn zú $< 0.6\times T_F$\\
+\hline
+luó xuán jiǎng zhí jìng & $D$  &\\
+\hline
+luó xuán jiǎng zhǎn kāi miàn jī bǐ
+& $A_E/A_O$
+&\\
+\hline
+wěi bù xíng zhuàng cān shù & $C_{\text{stern}}$  &\\
+\hline
+\multicolumn{3}{|c|}{\textbf{kě xuǎn cān shù}}\\
+\hline
+chuán tǐ jìn shī miàn jī
+& $S$
+&\\
+\hline
+fù tǐ jìn shī miàn jī
+& $S_{APPi}$
+& bǐ lóng gǔ、wěn dìng qí、duò děng\\
+\hline
+shuǐ xiàn rù jiǎo de yí bàn
+& $i_E$
+&\\
+\hline
+shǒu cè tuī qì suì dào zhí jìng & $d_{TH}$  &\\
+\hline
+\end{longtable}
+
+\begin{equation}
+C_{B(\text{w.r.t.}\ L_{WL})} = \left(\frac{L_{PP}}{L_{WL}}\right) C_{B(\text{w.r.t.}\ L_{PP})}
+\label{eq:cb-lwl}
+\end{equation}
+
+ruò zòng xiàng fú xīn wèi zhì shàng wèi què dìng，kě cǎi yòng \citet{guldhammer1965} gěi chū de zuì yōu LCB wèi zhì：
+\begin{equation}
+\ell_{CB} = -(0.44 \times Fr_{\text{design}} - 0.094)
+\label{eq:lcb-guldhammer}
+\end{equation}
+
+\subsubsection{jìn shī miàn jī}
+
+ruò chuán tǐ jìng shuǐ jìn shī miàn jī（$S$）shàng wèi tōng guò jìng shuǐ lì fēn xī què dìng，kě yòng yǐ xià gōng shì jìn xíng gū suàn（Holtrop hé Mennen，1982）：
+\begin{equation}
+S = c_{23}\, L_{WL} (2T + B)\sqrt{C_M} + 2.38\,\frac{A_{BT}}{C_B}
+\label{eq:S-holtrop}
+\end{equation}
+\begin{equation}
+c_{23} = 0.453 + 0.4425 C_B - 0.2862 C_M - 0.003467\,\frac{B}{T} + 0.3696\, C_{WP}
+\label{eq:c23}
+\end{equation}
+
+shì~(\ref{eq:c23})hòu jīng xiū zhèng yǐ tí gāo yù cè jīng dù（Holtrop，1988）：
+\begin{multline}
+S = L_{WL}(2T+B)\sqrt{C_M}\biggl[0.615989\,c_{23} + 0.111439\,C_M^{3/c_{23}}\\
++ 0.000571111\,C_{\text{stern}} + 0.245357\,\frac{c_{23}}{C_M}\biggr]\\
++ 3.45538\,A_T + \frac{A_{BT}}{C_B}\left(1.4660538 + \frac{0.5839497}{C_M}\right)
+\label{eq:S-holtrop2}
+\end{multline}
+
+wěi bù zhǎng dù（$L_R$）zuò wéi fù jiā shū rù cān shù \citep{birk2019}：
+\begin{equation}
+L_R = L_{WL}\left(\frac{1 - C_P + 0.06\, C_P\, \ell_{CB}}{4\,C_P - 1}\right)
+\label{eq:LR}
+\end{equation}
+
+\subsection{Hollenbach fāng fǎ jì suàn chuán tǐ zǔ lì}
+
+Hollenbach jiàn yì bǎo chí zài xià biǎo suǒ liè zhǔ chǐ dù xiàn zhì fàn wéi zhī nèi \citep{birk2019}。
+
+\begin{longtable}[c]{|l|c|c|c|}
+\caption{suǒ xū shū rù shù jù \citep{birk2019}}
+\label{tab:input-hollenbach}\\
+\hline
+\multicolumn{1}{|c|}{\textbf{cān shù}}
+& \textbf{fú hào}
+& \textbf{dān wèi}
+& \textbf{fàn wéi}\\
+\hline
+chuán sù & $v_S$ & [m/s] & pái shuǐ xíng chuán bó\\
+\hline
+chuí xiàn jiān zhǎng & $L_{PP}$ & [m] & 42 zhì 205\\
+\hline
+zhǎng kuān bǐ & $L_{PP}/B$ & [--] & 4.71 zhì 7.11\\
+\hline
+kuān chī shuǐ bǐ & $B/T$ & [--] & 1.99 zhì 4\\
+\hline
+luó xuán jiǎng zhí jìng yǔ wěi chī shuǐ bǐ & $D/T_A$ & [--] & 0.43 zhì 0.84\\
+\hline
+fāng xíng xì shù（jī yú $L_{PP}$） & $C_B$ & [--] & 0.6 zhì 0.83\\
+\hline
+cháng dù-pái shuǐ liàng bǐ & $L_{PP}/\sqrt[3]{V}$ & [--] & 4.49 zhì 6.01\\
+\hline
+\end{longtable}
+
+\subsubsection{jìn shī miàn jī}
+
+xíng zhuàng yīn zi $k$ àn yǐ xià gōng shì jì suàn \citep{birk2019}：
+\begin{multline}
+k = s_0 + s_1\!\left(\frac{L_{OS}}{L_{WL}}\right) + s_2\!\left(\frac{L_{WL}}{L_{PP}}\right)
+	+ s_3 C_B + s_4\!\left(\frac{L_{PP}}{B}\right)\\
+	+ s_5\!\left(\frac{B}{T}\right)
+	+ s_6\!\left(\frac{L_{PP}}{T}\right)
+	+ s_7\!\left(\frac{T_A-T_F}{L_{PP}}\right)
+	+ s_8\!\left(\frac{D}{T}\right)\\
+	+ k_{\text{rudders}}\,N_{\text{rudders}}
+	+ k_{\text{brackets}}\,N_{\text{brackets}}
+	+ k_{\text{bossings}}\,N_{\text{bossings}}
+\label{eq:k-hollenbach}
+\end{multline}
+\begin{equation}
+S = k \times L_{PP} \times (B + 2T)
+\label{eq:S-hollenbach}
+\end{equation}
+
+\begin{longtable}{| l | c | c | c | c |}
+\caption{jìn shī miàn jī gū suàn xì shù \citep{birk2019}}
+\label{tab:koef-basah}\\
+\hline
+\multirow{2}{*}{\textbf{xì shù}}
+& \multicolumn{2}{c|}{\textbf{dān jiǎng}}
+& \multicolumn{2}{c|}{\textbf{shuāng jiǎng}}\\
+\cline{2-5}
+& shè jì chī shuǐ
+& yā zài
+& shè jì chī shuǐ（dài qiú bí）
+& shè jì chī shuǐ（bù dài qiú bí）\\
+\hline
+$s_0$ & $-0.6837$ & $0.8037$ & $-0.4319$ & $-0.0887$\\\hline
+$s_1$ & $0.2771$ & $0.2726$ & $0.1685$ & $0.0000$\\\hline
+$s_2$ & $0.6542$ & $0.7133$ & $0.5637$ & $0.5192$\\\hline
+$s_3$ & $0.6422$ & $0.6699$ & $0.5891$ & $0.5839$\\\hline
+$s_4$ & $0.0075$ & $0.0243$ & $0.0033$ & $-0.0130$\\\hline
+$s_5$ & $0.0275$ & $0.0265$ & $0.0134$ & $0.0050$\\\hline
+$s_6$ & $-0.0045$ & $-0.0061$ & $-0.0005$ & $-0.0007$\\\hline
+$s_7$ & $-0.4798$ & $0.2349$ & $-2.7932$ & $-0.9486$\\\hline
+$s_8$ & $0.0376$ & $0.0131$ & $0.0072$ & $0.0506$\\\hline
+$k_{\text{rudders}}$ & --- & --- & $0.0131$ & $0.0076$\\\hline
+$k_{\text{brackets}}$ & --- & --- & $-0.0030$ & $0.0036$\\\hline
+$k_{\text{bossings}}$ & --- & --- & $0.0061$ & $0.0049$\\\hline
+\end{longtable}
+
+\subsubsection{fù tǐ jìn shī miàn jī}
+
+\begin{equation}
+S_{APP} = S \times \left(p_1 + p_2 \times \exp\!\left[-\frac{L_{PP}\,T}{1000\text{ m}^2}\right]\right)
+\label{eq:SAPP-hollenbach}
+\end{equation}
+
+\subsubsection{zǔ lì gū suàn}
+
+Hollenbach fāng fǎ jiāng zǔ lì fēn wéi wǔ gè fèn liàng \citep{birk2019}：
+\begin{enumerate}
+\item wú xíng zhuàng yīn zi de mó cā zǔ lì（\textit{frictional resistance}）$R_F$，
+\item shèng yú zǔ lì（\textit{residuary resistance}）$R_R$，
+\item xiāng guān yú liàng（\textit{correlation allowance}）$R_A$，
+\item fù tǐ zǔ lì（\textit{appendage resistance}）$R_{APP}$，yǐ jí
+\item huán jìng zǔ lì（\textit{environmental resistance}）$R_{\text{env}}$。
+\end{enumerate}
+
+\subsubsection{píng jūn shèng yú zǔ lì}
+
+Hollenbach shèng yú zǔ lì xì shù dìng yì wèi \citep{birk2019}：
+\begin{equation}
+C_{RBT} = \frac{10 \times R_R}{\tfrac{1}{2}\,\rho\,v_S^2\,B\,T}
+\label{eq:CRBT}
+\end{equation}
+
+\subsubsection{\texorpdfstring{biāo zhǔn chuán tǐ xíng zhuàng de $C_R$}{biāo zhǔn chuán tǐ xíng zhuàng de CR}}
+
+\begin{equation}
+\tilde{C}_{R\text{std}} = b_{11} + b_{12} F_e + b_{13} F_e^2
+  + (b_{21} + b_{22} F_e + b_{23} F_e^2) C_B
+  + (b_{31} + b_{32} F_e + b_{33} F_e^2) C_B^2
+\label{eq:CRstd}
+\end{equation}
+
+\begin{equation}
+F_N = \frac{v_S}{\sqrt{2\,L_c}}
+\label{eq:FN-hollenbach}
+\end{equation}
+
+\begin{longtable}[c]{| l | c | c | c | c | c |}
+\caption{Hollenbach fāng fǎ biāo zhǔn shèng yú zǔ lì xì shù jì suàn xì shù \citep{birk2019}}
+\label{tab:koef-CRstd}\\
+\endfirsthead
+\endhead
+\hline
+\multirow{2}{*} {\textbf{xì shù}}
+& \multicolumn{3}{c|}{\textbf{píng jūn shèng yú zǔ lì}}
+& \multicolumn{2}{c|}{\textbf{zuì xiǎo shèng yú zǔ lì}}\\
+\cline{2-5}
+& dān jiǎng/shè jì
+& yā zài & shuāng jiǎng/shè jì
+& dān jiǎng/shè jì
+& shuāng jiǎng/shè jì\\
+\hline
+$b_{11}$	& $-0.57424$		& $-1.50162$	& $-5.34750$		& $-0.91424$	& $3.27279$\\
+\hline
+$b_{12}$	& $13.3893$		& $12.9678$	& $55.6532$		& $13.3893$	& $-44.1138$\\
+\hline
+$b_{13}$	& $90.5960$		& $-36.7985$	& $-114.905$		& $90.5960$ 	& $171.692$\\
+\hline
+$b_{21}$	& $4.66140$		& $5.55536$ & $19.2714$		& $4.66140$ 	& $-11.5012$\\
+\hline
+$b_{22}$	& $-39.7210$		& $-45.8815$	& $-192.388$	& $-39.7210$ 	& $166.559$\\
+\hline
+$b_{23}$	& $-351.483$		& $121.820$	& $388.333$ 		& $-351.483$ 	& $-644.456$\\
+\hline
+$b_{31}$ & $-1.14215$	& $-4.33571$	& $-14.3571$ 	& $-1.14215$ 	& $12.4626$\\
+\hline
+$b_{32}$ & $-12.3296$ 	& $36.0782$	& $142.738$		& $-12.3296$	& $-179.505$\\
+\hline
+$b_{33}$ & $459.254$ & $-85.3741$ & $-254.762$ & $459.254$ & $680.921$\\
+\hline
+\end{longtable}
+
+\subsubsection{xiū zhèng yīn zi}
+
+\begin{equation}
+C_{RBT} = \tilde{C}_{R\text{std}} \cdot k_{Fr} \cdot k_L \cdot k_{BT} \cdot k_{LB}
+  \cdot k_{LL} \cdot k_{AO} \cdot k_{Tr}^{a_7} \cdot k_{Pr}
+  \cdot N_{\text{rudders}}^{a_8} \cdot N_{\text{brackets}}^{a_9}
+  \cdot N_{\text{bossings}}^{a_{10}} \cdot N_{\text{thrusters}}
+\label{eq:CRBT-correction}
+\end{equation}
+
+lín jiè fú láo dé shù：
+\begin{equation}
+Fr_{\text{crit}} = d_1 + d_2 C_B + d_3 C_B^2
+\label{eq:Frcrit}
+\end{equation}
+
+cháng dù yīn zi $k_L$：
+\begin{equation}
+k_L = e_1 \left(\frac{L_{PP}}{\text{[m]}}\right)^{e_2}
+\label{eq:kL}
+\end{equation}
+
+\subsubsection{píng jūn、zuì xiǎo yǔ zuì dà zǔ lì}
+
+\begin{align}
+C_{T,\text{mean}} &= C_F + C_{R,\text{mean}} + C_A + C_{APP} + C_{\text{env}} \label{eq:CTmean}\\
+C_{T,\text{min}} &= C_F + C_{R,\text{min}} + C_A + C_{APP} + C_{\text{env}} \label{eq:CTmin}\\
+C_{T,\text{max}} &= h_1 \times C_{T,\text{mean}} \label{eq:CTmax}
+\end{align}
+
+\section{tuī jìn xì shù}
+
+gēn jù \citet{prihandanu2022} de shuō míng，xū yào jì suàn cóng fā dòng jī dào luó xuán jiǎng de gōng lǜ chuán dì，yīn cǐ cún zài tuī jìn xì shù lǐ lùn。tuī jìn xì tǒng chuán dòng fāng àn：zhì dòng gōng lǜ（BHP）chuán zhì zhóu gōng lǜ（SHP），zài chuán zhì chuán dì gōng lǜ（DHP），zuì zhōng chuán zhì luó xuán jiǎng，zhuǎn huà wèi yǒu xiào gōng lǜ（EHP）hé tuī lì gōng lǜ（THP）。měi cì cóng BHP chuán zhì DHP de guò chéng zhōng jūn cún zài néng liàng sǔn shī。
+
+\subsection{yǒu xiào gōng lǜ（EHP）}
+
+yǒu xiào gōng lǜ（EHP）shì tuī dòng chuán bó yǐ mǒu yī sù dù háng xíng suǒ xū de gōng lǜ。
+\begin{align}
+EHP &= R_T \times v_S \label{eq:EHP1}\\
+EHP &= BHP \times PC \label{eq:EHP2}\\
+PC &= \eta_H \times \eta_O \times \eta_R \label{eq:PC}\\
+PC &= \frac{R_T \times v_S}{Q_b \times n \times 2\pi} \label{eq:PC2}
+\end{align}
+qí zhōng $R_T$ wèi chuán bó zǒng zǔ lì（kN），$v_S$ wèi fú wù háng sù（m/s）。
+
+\subsection{tuī lì gōng lǜ（THP）}
+
+gāi gōng lǜ wèi luó xuán jiǎng suǒ chǎn shēng de tuī lì gōng lǜ：
+\begin{equation}
+THP = \frac{EHP}{\eta_H}
+\label{eq:THP}
+\end{equation}
+\begin{equation}
+\eta_H = \frac{(1-t)}{(1-w)}
+\label{eq:etaH}
+\end{equation}
+qí zhōng $\eta_H$ wèi chuán tǐ xiào lǜ，$t$ wèi tuī lì jiǎn é xì shù，$w$ wèi bàn liú fēn shù。
+
+\subsection{chuán dì gōng lǜ（DHP）}
+
+gāi gōng lǜ shì chuán dì zhì luó xuán jiǎng qián de gōng lǜ：
+\begin{equation}
+DHP = \frac{EHP}{Q_c}
+\label{eq:DHP}
+\end{equation}
+\begin{equation}
+Q_c = \eta_H \times \eta_0 \times \eta_{rr}
+\label{eq:Qc}
+\end{equation}
+qí zhōng $Q_c$ wèi tuī jìn xì shù，$\eta_0$ wèi tuī jìn xiào lǜ，$\eta_{rr}$ wèi xiāng duì xuán zhuǎn xiào lǜ。
+
+\subsection{zhóu gōng lǜ（SHP）}
+
+SHP shì yǔ cóng chǐ lún xiāng dào zhóu fēng qū yù de chuán bó chuán dòng zhóu xì xiāng guān de gōng lǜ：
+\begin{equation}
+SHP = \frac{DHP}{\eta_s}
+\label{eq:SHP}
+\end{equation}
+qí zhōng $\eta_s$ wèi zhóu xì chuán dòng sǔn shī xiào lǜ。
+
+\subsection{zhì dòng gōng lǜ（BHP）}
+
+BHP jí zhì dòng gōng lǜ，shì chuán bó chuán dòng xì tǒng chuán dòng zhóu suǒ chéng shòu de gōng lǜ：
+\begin{equation}
+BHP_{SCR} = \frac{SHP}{\eta_g}
+\label{eq:BHPSCR}
+\end{equation}
+\begin{equation}
+BHP_{MCR} = \frac{BHP_{SCR}}{0.85}
+\label{eq:BHPMCR}
+\end{equation}
+
+\section{luó xuán jiǎng jǐ hé xíng zhuàng yǔ tè xìng}
+
+\subsection{luó xuán jiǎng luó jù}
+
+luó jù běn zhì shàng shì luó xuán jiǎng jiǎng yè jié miàn zài jiǎ shè yú gù tǐ liú tǐ zhōng xuán zhuǎn yī zhěng quān shí suǒ zǒu guò de zhóu xiàng jù lí。jǐ hé luó jù de biàn huà yǔ liú tǐ liú sù zhí jiē xiāng hù zuò yòng，zài bù tóng chuán bó yùn yíng tiáo jiàn xià chǎn shēng zuì yōu tuī lì \citep{carlton2018}。
+
+\subsection{luó xuán jiǎng hòu qīng jiǎo}
+
+zài chuán bó tuī jìn yán jiū zhōng，hòu qīng jiǎo（\textit{rake}）shì zhǐ jiǎng yè xiāng duì yú chuí zhí yú zhóu xiàn fāng xiàng de qīng xié jiǎo，mù dì shì tiáo jié yè jiān yǔ chuán tǐ zhī jiān de jù lí \citep{carlton2018}。
+
+\subsection{luó xuán jiǎng xié qiè jiǎo}
+
+xié qiè jiǎo（\textit{skew}）dìng yì wèi zài tóu yǐng shì tú zhōng luó xuán jiǎng cān kǎo xiàn yǔ cóng zhóu xīn tōng guò zuì wài cè jié miàn lún kuò zhōng diǎn de lián xiàn zhī jiān suǒ xíng chéng de jiǎo dù；qí shè jì kě wèi píng héng shì xié qiè huò piān zhì shì xié qiè \citep{ebrahimi2019}。
+
+\subsection{yì xíng xián zhǎng}
+
+xián zhǎng（\textit{chord length}）dìng yì wèi gè jìng xiàng yè piàn wèi zhì（$r/R$）chù qián yuán yǔ hòu yuán zhī jiān de zhí xiàn jù lí。
+
+\subsection{yì xíng wān dù}
+
+wān dù（\textit{camber}）shì yì xíng jié miàn zhōng hú xiàn（\textit{mean line}）yǔ xián xiàn（\textit{chord line}）zhī jiān de jù lí。wān dù xiàn huò zhōng xiàn yòng yú què dìng piān lí xián xiàn de chéng dù。
+
+\subsection{yì xíng hòu dù}
+
+hòu dù（\textit{thickness}）dìng yì wèi yì xíng jié miàn shàng xià biǎo miàn zhī jiān de chuí zhí jù lí，yán xián xiàng biàn huà，yǐng xiǎng yā lì fēn bù jí jiǎng yè jié gòu qiáng dù。
+
+\subsection{yè miàn jī bǐ（BAR）}
+
+miàn jī bǐ（\textit{area ratio}）yǐ xiāng duì yú luó xuán jiǎng pán miàn jī de xíng shì dìng yì。gòng yǒu sān zhǒng miàn jī bǐ：
+\begin{enumerate}
+\item tóu yǐng yè miàn jī bǐ（\textit{Projected Blade Area Ratio}）：yán zhóu xiàng tóu yǐng miàn jī yǔ pán miàn jī zhī bǐ（B--C）；
+\item zhǎn kāi yè miàn jī bǐ（\textit{Developed Blade Area Ratio}，DAR）：zhǎn kāi hòu wài lún kuò xiàn suǒ wéi miàn jī yǔ pán miàn jī zhī bǐ（A--D）；
+\item zhāng kāi yè miàn jī bǐ（\textit{Expanded Blade Area Ratio}，EAR）：zhāng kāi hòu wài lún kuò xiàn suǒ wéi miàn jī yǔ pán miàn jī zhī bǐ（A'--D'）。
+\end{enumerate}
+
+\section{luó xuán jiǎng xì liè}
+
+\subsection{B xì liè luó xuán jiǎng}
+
+B xì liè luó xuán jiǎng tōng cháng yòng fú hào BZ--AE/A0$\times$100 biǎo shì，qí zhōng B dài biǎo"B xì liè"，$Z$ wèi yè piàn shù，$AE/AO\times100$ wèi zhǎn kāi yè miàn jī bǐ（EAR）chéng yǐ 100 \citep{carlton2018}。
+
+\begin{longtable}[c]{| c | c | c | c | c | c | c |}
+\caption{wǎ hè níng gēn \textit{B-Screw Series} 3 yè luó xuán jiǎng chǐ dù（Oosterveld hé van Ossanen，1975nián）}
+\label{tab:bseries-3blade}\\
+\hline
+\multirow{2}{*}{$r/R$}
+& \multirow{2}{*}{$\frac{C_r Z}{D (A_E/A_O)}$}
+& \multirow{2}{*}{$a_r/C_r$}
+& \multirow{2}{*}{$b_r/C_r$}
+& \multicolumn{2}{c|}{$s_r/D = a_r - b_r Z$}\\
+\cline{5-6}
+& & & & $A_r$ & $B_r$\\
+\hline
+0.2 & 1.633 & 0.616 & 0.35 & 0.0526 & 0.004\\
+\hline
+0.3 & 1.832 & 0.611 & 0.35 & 0.0464 & 0.0035\\
+\hline
+0.4 & 2.000 & 0.599 & 0.35 & 0.0402 & 0.003\\
+\hline
+0.5 & 2.120 & 0.583 & 0.355 & 0.034 & 0.0025\\
+\hline
+0.6 & 2.186 & 0.558 & 0.389 & 0.0278 & 0.002\\
+\hline
+0.7 & 2.168 & 0.526 & 0.442 & 0.0216 & 0.0015\\
+\hline
+0.8 & 2.127 & 0.481 & 0.478 & 0.0154 & 0.001\\
+\hline
+0.9 & 1.657 & 0.400 & 0.5 & 0.0092 & 0.0005\\
+\hline
+1.0 & 0 & 0 & 0 & 0.003 & 0\\
+\hline
+\end{longtable}
+
+\small
+\begin{longtable}[c]{| c| c| c| c| c| c| c|}
+\caption{wǎ hè níng gēn \textit{B-Screw Series} 4、5、6、7 yè luó xuán jiǎng chǐ dù（Oosterveld hé van Ossanen，1975nián）}
+\label{tab:bseries-4blade}\\
+\hline
+\multirow{2}{*}{$r/R$}
+& \multirow{2}{*}{$\frac{C_r Z}{D (A_E/A_O)}$}
+& \multirow{2}{*}{$a_r/C_r$}
+& \multirow{2}{*}{$b_r/C_r$}
+& \multicolumn{2}{c|}{$s_r/D = a_r - b_r Z$}\\
+\cline{5-6}
+ & & & & $A_r$ & $B_r$\\
+\hline
+0.2 	& 1.662 	& 0.617 	& 0.35		& 0.0526 	& 0.004\\\hline
+0.3 	& 1.882 	& 0.613 	& 0.35 		& 0.0464 	& 0.0035\\\hline
+0.4 	& 2.050 	& 0.601 	& 0.351		& 0.0402 	& 0.003\\\hline
+0.5 	& 2.152 	& 0.586 	& 0.355 	& 0.034 	& 0.0025\\\hline
+0.6 	& 2.187 	& 0.561 	& 0.389 	& 0.0278 	& 0.002\\\hline
+0.7 	& 2.144 	& 0.524 	& 0.443 	& 0.0216 	& 0.0015\\\hline
+0.8 	& 1.970 	& 0.463 	& 0.479 	& 0.0154 	& 0.001\\\hline
+0.9 	& 1.582 	& 0.351 	& 0.5 		& 0.0092 	& 0.0005\\\hline
+1.0 	& 0 		& 0 		& 0 		& 0.003 	& 0\\
+\hline
+\end{longtable}
+
+yòng yú jì suàn $y_{\text{FACE}}$ hé $y_{\text{BACK}}$ de liè biǎo zhí $V_1$ hé $V_2$（Oosterveld hé van Ossanen，1975nián，biǎo 2.10--2.13）yǔ yǐ xià gōng shì pèi hé shǐ yòng：
+\begin{align}
+y_{\text{FACE},(r/R)_i, P_i} &= V_{1,(r/R)_i,P_i} \times (S_{r,(r/R)_i} - S_{te}) \label{eq:yface1}\\
+y_{\text{FACE},(r/R)_i, P_i} &= V_{1,(r/R)_i,P_i} \times (S_{r,(r/R)_i} - D\times S_{te_i}) \label{eq:yface2}\\
+y_{\text{BACK},(r/R)_i,P_i} &= (V_{1,(r/R)_i,P_i} + V_{2,(r/R)_i,P_i}) \times (S_{r,(r/R)_i} - S_{te}) + S_{te} \label{eq:yback1}\\
+y_{\text{BACK},(r/R)_i,P_i} &= (V_{1,(r/R)_i,P_i} + V_{2,(r/R)_i,P_i}) \times (S_{r,(r/R)_i} - S_{le}) + S_{le} \label{eq:yback2}\\
+S_{r,(r/R)_i} &= (A_{r,(r/R)_i} - B_{r,(r/R)_i} \times Z) \times D \label{eq:Sr}
+\end{align}
+
+B xì liè duō xiàng shì gōng shì：
+\begin{equation}
+K_T = \sum_{n=1}^{39} C_n \left(J\right)^{s_n} \left(\frac{P}{D}\right)^{t_n}
+  \left(\frac{A_E}{A_O}\right)^{u_n} (Z)^{v_n}
+\label{eq:KT-bseries}
+\end{equation}
+
+\begin{equation}
+K_Q = \sum_{n=1}^{47} C_n \left(J\right)^{s_n} \left(\frac{P}{D}\right)^{t_n}
+  \left(\frac{A_E}{A_O}\right)^{u_n} (Z)^{v_n}
+\label{eq:KQ-bseries}
+\end{equation}
+
+\begin{longtable}[c]{|c|c|c|c|c|c|}
+\caption{wǎ hè níng gēn \textit{B-Series} $K_T$ duō xiàng shì（Ray hé Bernitsas，1981nián；Oosterveld hé van Ossanen，1975nián）}
+\label{tab:KT-polynomial}\\
+\hline
+$n$ & $C$ & $s$ (J) & $t$ (P/D) & $u$ ($A_E/A_O$) & $v$ (Z)\\
+\hline
+1 & 0.00880496		& 0 & 0 & 0 & 0\\\hline
+2 & $-0.204554$ 	& 1 & 0 & 0 & 0\\\hline
+3 & 0.166351 		& 0 & 1 & 0 & 0\\\hline
+4 & 0.158114 		& 0 & 2 & 0 & 0\\\hline
+5 & $-0.147581$ 	& 2 & 0 & 1 & 0\\\hline
+6 & $-0.481497$ 	& 1 & 1 & 1 & 0\\\hline
+7 & 0.415437 		& 0 & 2 & 1 & 0\\\hline
+8 & 0.0144043 		& 0 & 0 & 0 & 1\\\hline
+9 & $-0.0530054$ 	& 2 & 0 & 0 & 1\\\hline
+10 & 0.0143481 	& 0 & 1 & 0 & 1\\\hline
+11 & 0.0606826 	& 1 & 1 & 0 & 1\\\hline
+12 & $-0.0125894$	& 0 & 0 & 1 & 1\\\hline
+13 & 0.0109689 	& 1 & 0 & 1 & 1\\\hline
+14 & $-0.133698$ 	& 0 & 3 & 0 & 0\\\hline
+15 & 0.00638407 	& 0 & 6 & 0 & 0\\\hline
+16 & $-0.00132718$	& 2 & 6 & 0 & 0\\\hline
+17 & 0.168496 		& 3 & 0 & 1 & 0\\\hline
+18 & $-0.0507214$ 	& 0 & 0 & 2 & 0\\\hline
+19 & 0.0854559 	& 2 & 0 & 2 & 0\\\hline
+20 & $-0.0504475$ & 3 & 0 & 2 & 0\\\hline
+21 & 0.010465 & 1 & 6 & 2 & 0\\\hline
+22 & $-0.00648272$		& 2 & 6 & 2 & 0\\\hline
+23 & $-0.00841728$		& 0 & 3 & 0 & 1\\\hline
+24 & 0.0168424 		& 1 & 3 & 0 & 1\\\hline
+25 & $-0.00102296$ 	& 3 & 3 & 0 & 1\\ \hline
+26 & $-0.0317791$ 		& 0 & 3 & 1 & 1\\ \hline
+27 & 0.018604 			& 1 & 0 & 2 & 1\\ \hline
+28 & $-0.00410798$ 	& 0 & 2 & 2 & 1\\ \hline
+29 & $-0.000606848$ 	& 0 & 0 & 0 & 2\\ \hline
+30 & $-0.0049819$ 		& 1 & 0 & 0 & 2\\ \hline
+31 & 0.0025983 		& 2 & 0 & 0 & 2\\\hline
+32 & $-0.000560528$ 	& 3 & 0 & 0 & 2\\\hline
+33 & $-0.00163652$ 	& 1 & 2 & 0 & 2\\\hline
+34 & $-0.000328787$ 	& 1 & 6 & 0 & 2\\\hline
+35 & 0.000116502 		& 2 & 6 & 0 & 2\\\hline
+36 & 0.000690904 		& 0 & 0 & 1 & 2\\\hline
+37 & 0.00421749 		& 0 & 3 & 1 & 2\\ \hline
+38 & 0.0000565229 		& 3 & 6 & 1 & 2\\ \hline
+39 & $-0.00146564$ 	& 0 & 3 & 2 & 2\\ \hline
+\end{longtable}
+
+duì yú léi nuò shù $2\times10^6 \leq Rn \leq 2\times10^9$，cǎi yòng yǐ xià fāng chéng jìn xíng xiū zhèng \citep{carlton2018}：
+\begin{multline}
+\Delta K_T = 0.000353485
+  - 0.00333758\,J^2\,\tfrac{A_E}{A_O}
+  - 0.00478125\,J\,\tfrac{P}{D}\,\tfrac{A_E}{A_O}\\
+  + 0.000257792\,(\log Rn-0.301)^2\,J^2\,\tfrac{A_E}{A_O}\\
+  + 0.0000643192\,(\log Rn-0.301)\,J^2\,\left(\tfrac{P}{D}\right)^6\\
+  - 0.0000110636\,(\log Rn-0.301)\,J^2\,\left(\tfrac{P}{D}\right)^6\\
+  - 0.0000276305\,(\log Rn-0.301)\,J^2\,\tfrac{A_E}{A_O}\,Z\\
+  + 0.0000954\,(\log Rn-0.301)\,J\,\tfrac{P}{D}\,\tfrac{A_E}{A_O}\,Z\\
+  + 0.0000032049\,(\log Rn-0.301)\,J\,\left(\tfrac{P}{D}\right)^3\,\tfrac{A_E}{A_O}\,Z^2
+\label{eq:DeltaKT}
+\end{multline}
+
+\begin{multline}
+\Delta K_Q = 0.000591412
+  + 0.00696898\,\tfrac{P}{D}
+  - 0.0000666654\,\left(\tfrac{P}{D}\right)^6 Z
+  + 0.0160818\,\left(\tfrac{A_E}{A_O}\right)^2\\
+  - 0.000938091\,(\log Rn-0.301)\,\tfrac{P}{D}
+  - 0.00059593\,(\log Rn-0.301)\,\left(\tfrac{P}{D}\right)^2\\
+  + 0.0000782099\,(\log Rn-0.301)^2\,\left(\tfrac{P}{D}\right)^2\\
+  + 0.0000052199\,(\log Rn-0.301)\,J^2\,\tfrac{A_E}{A_O}\,Z\\
+  - 0.00000088528\,(\log Rn-0.301)^2\,J\,\tfrac{P}{D}\,\tfrac{A_E}{A_O}\,Z\\
+  + 0.0000230171\,(\log Rn-0.301)\,\left(\tfrac{P}{D}\right)^6 Z\\
+  - 0.00000184341\,(\log Rn-0.301)^2\,\left(\tfrac{P}{D}\right)^6 Z\\
+  - 0.00400252\,(\log Rn-0.301)\,\left(\tfrac{A_E}{A_O}\right)^2\\
+  + 0.000220915\,(\log Rn-0.301)^2\,\left(\tfrac{A_E}{A_O}\right)^2
+\label{eq:DeltaKQ}
+\end{multline}
+
+\subsection{AU xì liè luó xuán jiǎng}
+
+rì běn AU xì liè luó xuán jiǎng shì wǎ hè níng gēn B xì liè de bǔ chōng xì liè；rán ér zài rì běn yǐ wài dì qū，gāi xì liè de pǔ jí chéng dù shàng bù jí B xì liè \citep{carlton2018}。Yazaki（1962nián）bào gào de gāi xì liè bāo hán yè piàn shù wèi 4 zhì 7 de luó xuán jiǎng，yè miàn jī bǐ fàn wéi wèi 0.40--0.758（Carlton，2018nián）。
+
+\begin{longtable}[c]{|l|c|c|c|c|c|c|c|c|c|}
+\caption{AU xì liè luó xuán jiǎng jì shù guī gé \citep{carlton2018}}
+\label{tab:AU-spec}\\
+\hline
+\multicolumn{1}{|c|}{\textbf{yè piàn shù}}
+& \textbf{4}
+& \textbf{4}
+& \textbf{5}
+& \textbf{5}
+& \textbf{6}
+& \textbf{6}
+& \textbf{6}
+& \textbf{7}
+& \textbf{7}\\
+\hline
+zhí jìng（mm）	& 250 	& 250 	& 250 & 250 & 250 & 250 & 250 & 250 & 250\\\hline
+gǔ jìng bǐ 		& 0.18	& 0.18	& 0.18 & 0.18 & 0.18 & 0.18 & 0.18 & 0.18 & 0.18\\\hline
+EAR & 0.4 & 0.55 & 0.5 & 0.65 & 0.7 & 0.7 & 0.55 & 0.65 & 0.758\\\hline
+yè piàn hòu dù bǐ & 0.05 & 0.05 & 0.05 & 0.05 & 0.05 & 0.05 & 0.05 & 0.05 & 0.05\\\hline
+hòu qīng jiǎo & 10 & 0 & 10 & 0 & 10 & 0 & -- & 10 & 0\\\hline
+\end{longtable}
+
+\begin{longtable}[c]{|l|c|c|c|c|c|c|c|c|}
+\caption{AU xì liè luó xuán jiǎng jǐ hé cān shù（Yazaki，1958nián）}\label{tab:AU-geometry}\\
+\hline
+ & \multicolumn{4}{c|}{\textbf{dì yī xì liè}} & \multicolumn{4}{c|}{\textbf{dì èr xì liè}}\\
+\hline
+mó xíng biān hào & \textbf{1142} & \textbf{1135} & \textbf{1143} & \textbf{1144} & \textbf{1145} & \textbf{1146} & \textbf{1143} & \textbf{1147}\\\hline
+yè piàn shù & 4 & 5 & 6 & 7 & 4 & 5 & 6 & 7\\\hline
+zhí jìng（mm） & 250 & 250 & 250 & 250 & 250 & 250 & 250 & 250\\\hline
+gǔ jìng bǐ & 0.18 & 0.18 & 0.18 & 0.18 & 0.18 & 0.18 & 0.18 & 0.18\\\hline
+luó jù bǐ & 0.8 & 0.8 & 0.8 & 0.8 & 0.8 & 0.8 & 0.8 & 0.8\\\hline
+EAR & 0.65 & 0.65 & 0.65 & 0.65 & 0.433 & 0.542 & 0.65 & 0.758\\\hline
+yè piàn hòu dù bǐ & 0.05 & 0.05 & 0.05 & 0.05 & 0.05 & 0.05 & 0.05 & 0.05\\\hline
+zuì dà yè kuān bǐ & 0.367 & 0.294 & 0.245 & 0.210 & 0.245 & 0.245 & 0.245 & 0.245\\\hline
+0.7R chù wān dù bǐ & 0.047 & 0.059 & 0.071 & 0.082 & 0.071 & 0.071 & 0.071 & 0.071\\\hline
+0.7R chù jiān jù bǐ & 1.502 & 1.502 & 1.502 & 1.502 & 2.253 & 1.803 & 1.502 & 1.287\\\hline
+\end{longtable}
+
+\section{\textit{Engine-Propeller Matching}（fā dòng jī-luó xuán jiǎng pǐ pèi）}
+
+fā dòng jī-luó xuán jiǎng pǐ pèi（EPM）de jī běn gài niàn shì shǐ chuán bó de $K_T$ zhí yǔ luó xuán jiǎng de $K_T$ zhí xiāng děng \citep{prihandanu2022sistem}。tōng guò zhǎo dào chuán bó $K_T$ qū xiàn yǔ luó xuán jiǎng $K_T$ qū xiàn de jiāo diǎn，kě dé dào tè dìng háng sù xià de chuán bó tuī lì zhí。$K_T$ gōng shì tiáo zhěng wèi：
+
+\begin{equation}
+K_{T,\text{kapal}} = \frac{T}{\rho\,v_A^2\,D^2} \times J^2
+\label{eq:KT-kapal}
+\end{equation}
+\begin{equation}
+J = \frac{V_A^2}{n^2 D^2}
+\label{eq:J}
+\end{equation}
+\begin{equation}
+T = \frac{R_T}{(1-t)}
+\label{eq:T}
+\end{equation}
+\begin{equation}
+V_A = (1-w)\,V_S
+\label{eq:VA}
+\end{equation}
+
+\begin{table}[H]
+\centering
+\caption{$K_T$、$K_{T\text{-SM}}$ jì suàn shì lì biǎo \citep{prihandanu2022sistem}}
+\label{tab:KT-table}
+\begin{tabular}{|c|c|c|c|}
+\hline
+$J$ & $J^2$ & $K_T$ shì yàn & $K_T$ fú wù\\
+\hline
+0 & & &\\\hline
+0.1 & & &\\\hline
+0.2 & & &\\\hline
+0.3 & & &\\\hline
+0.4 & & &\\\hline
+0.5 & & &\\\hline
+0.6 & & &\\\hline
+0.7 & & &\\\hline
+0.8 & & &\\\hline
+0.9 & & &\\\hline
+1.0 & & &\\\hline
+1.1 & & &\\\hline
+1.2 & & &\\\hline
+1.3 & & &\\\hline
+1.4 & & &\\\hline
+\end{tabular}
+\end{table}
+
+luó xuán jiǎng zhuàn sù：
+\begin{equation}
+n_{\text{prop}} = \frac{V_A}{J \times D}
+\label{eq:nprop}
+\end{equation}
+\begin{equation}
+K_T = \frac{T}{\rho\,V_A^2\,D^2} \times J^2
+\label{eq:KT-cfd}
+\end{equation}
+\begin{equation}
+K_Q = \frac{Q}{\rho\,V_A^2\,D^3} \times J^2
+\label{eq:KQ-cfd}
+\end{equation}
+\begin{equation}
+Q = K_Q \times \rho \times D_b^5 \times n^2
+\label{eq:Q}
+\end{equation}
+\begin{equation}
+\eta = \frac{J}{2\pi}\,\frac{K_T}{K_Q}
+\label{eq:eta}
+\end{equation}
+
+sù dù yù bào：
+\begin{equation}
+DHP = \frac{Q \times 2\pi \times n_{\text{prop}}}{\eta_{rr}}
+\label{eq:DHP-calc}
+\end{equation}
+\begin{equation}
+EHP_a = DHP \times P_c
+\label{eq:EHPa}
+\end{equation}
+\begin{equation}
+P_c = \eta_{rr} \times \eta_p \times \eta_H
+\label{eq:Pc2}
+\end{equation}
+\begin{equation}
+\eta_H = \frac{1-t}{1-w}
+\label{eq:etaH2}
+\end{equation}
+\begin{equation}
+EHP_{\text{engine}} = \frac{1}{2}\,\rho\,C_T\,S\,v_S
+\label{eq:EHPengine}
+\end{equation}
+\begin{equation}
+\lambda = \frac{1}{2}\,\rho\,C_T\,S
+\label{eq:lambda}
+\end{equation}
+\begin{equation}
+V_S^3 = \frac{\lambda}{EHP_d}
+\label{eq:VS3}
+\end{equation}
+\begin{equation}
+V_S = (V_S^3)^{1/3}
+\label{eq:VS}
+\end{equation}
+\begin{equation}
+SHP = DHP \times \eta_{snb}
+\label{eq:SHP2}
+\end{equation}
+\begin{equation}
+BHP_{MCR} = DHP \times \eta_G
+\label{eq:BHPmcr2}
+\end{equation}
+
+gēn jù Adji（2005nián）de lǐ lùn，ruò fā dòng jī gōng lǜ chǔ yú qí zuì dà lián xù é dìng gōng lǜ（MCR）de 80--85\%，zé chēng wéi pǐ pèi zhuàng tài（Adji，2005nián）。
+
+\section{fā dòng jī yùn xíng yú liàng}
+
+fú wù yú liàng，jí píng jūn fú wù gōng kuàng xià suǒ xū gōng lǜ yǔ mǎn zài shì háng gōng kuàng suǒ xū gōng lǜ zhī chà，qǔ jué yú chuán bó de rèn wù pōu miàn。diǎn xíng fú wù yú liàng zhí zài 15\% zhì 35\% zhī jiān，jù tǐ qǔ jué yú chuán bó háng xiàn de píng jūn qì hòu tiáo jiàn。
+
+\section{luó xuán jiǎng shì yòng xìng}
+
+luó xuán jiǎng shì yòng xìng de pàn dìng fēn wéi liǎng gè fāng miàn：luó xuán jiǎng kōng huà（yǔ jiǎng yè zhōu wéi liú tǐ biàn huà yǒu guān）hé luó xuán jiǎng qiáng dù（yǔ cái liào yǒu guān）\citep{prihandanu2022sistem}。
+
+\subsubsection{Burril kōng huà pàn jù}
+
+luó xuán jiǎng yè bèi de kōng huà chéng dù shòu Burril tú xiàn zhì。kōng huà lín jiè tiáo jiàn：
+\begin{equation}
+\sigma_{0.7R} = \frac{188.2 + 19.62\,h}{V_A^2 + 4.83\,n^2 D^2}
+\label{eq:sigma07R}
+\end{equation}
+\begin{equation}
+\tau_{C,\text{propeller}} = \frac{T}{0.5\,\rho\,v_R^2\,A_P}
+\label{eq:tauC}
+\end{equation}
+\begin{equation}
+A_P = A_E\!\left(1.067 - 0.229\,\frac{P}{D}\right)
+\label{eq:AP}
+\end{equation}
+\begin{equation}
+A_0 = \pi\!\left(\frac{D}{2}\right)^2
+\label{eq:A0}
+\end{equation}
+\begin{equation}
+A_e = A_0\!\left(\frac{A_e}{A_0}\right)
+\label{eq:Ae}
+\end{equation}
+
+$\tau_C$ zhí fēn wéi 3 gè xiàn zhì fàn wéi \citep{prihandanu2022sistem}：
+\begin{align}
+\tau_{C,\text{xià xiàn}} &= 0.21\,(\sigma - 0.04)^{0.46} \label{eq:tauC-lower}\\
+\tau_{C,\text{shàng xiàn（2\%--5\%）}} &= 0.28\,(\sigma - 0.03)^{0.57} \label{eq:tauC-mid}\\
+\tau_{C,\text{xià xiàn（10\%--15\%）}} &= 0.43\,(\sigma - 0.02)^{0.71} \label{eq:tauC-upper}
+\end{align}
+\begin{equation}
+v_R = \sqrt{v_A^2 + (0.7\,\pi\,n\,D)^2}
+\label{eq:vR}
+\end{equation}
+\begin{equation}
+\sigma = \frac{\rho g h + P_{AT} - P_V}{0.5\,\rho\,v_R^2}
+\label{eq:sigma}
+\end{equation}
+
+\section{jì suàn liú tǐ dòng lì xué（CFD）}
+
+suǒ yǒu jì suàn jūn shǐ yòng \textit{Ansys Fluent} CFD ruǎn jiàn。liú dòng fǎng zhēn tōng guò cǎi yòng yǒu xiàn tǐ jī lí sàn fāng fǎ qiú jiě léi nuò píng jūn Navier-Stokes（RANSE）fāng chéng lái shí xiàn。
+
+\subsection{qián chǔ lǐ（Pre-Processing）}
+
+qián chǔ lǐ shì CFD fēn xī de dì yī jiē duàn。zài cǐ jiē duàn，què dìng dài qiú jiě wèn tí de jǐ hé xíng zhuàng。běn jiē duàn xū wán chéng yǐ xià gōng zuò：
+\begin{enumerate}
+\item dìng yì fǎng zhēn mó xíng de jǐ hé xíng zhuàng。
+\item wǎng gé huà fēn（\textit{Meshing}），jiāng mó xíng huà fēn wèi gèng xiǎo de wǎng gé dān yuán。
+\item xuǎn zé biān jiè tiáo jiàn。
+\item dìng yì liú tǐ shǔ xìng。
+\item guī dìng biān jiè tiáo jiàn cān shù。
+\end{enumerate}
+
+\subsection{qiú jiě（Processing）}
+
+qiú jiě jiē duàn shè jí cóng shù zhí jiǎo dù jiāng liú dòng wèn tí biǎo shù wèi liú dòng yù de dìng yì jí xiāng guān chū shǐ tiáo jiàn hé biān jiè tiáo jiàn de shè dìng。
+
+\subsection{hòu chǔ lǐ（Post-Processing）}
+
+zuì hòu jiē duàn wèi hòu chǔ lǐ，duì CFD fēn xī jié guǒ jìn xíng píng gū。
+
+\subsection{$k$-$\varepsilon$ tuān liú mó xíng}
+
+$k$-$\varepsilon$ mó xíng shì zuì cháng yòng de tuān liú mó xíng zhī yī。gāi mó xíng zēng jiā le liǎng gè shū yùn fāng chéng lái mó nǐ tuān liú：dì yí gè biàn liàng wèi tuān dòng néng（$k$），dì èr gè biàn liàng wèi tuān liú hào sàn lǜ（$\varepsilon$）。qí shū yùn fāng chéng wèi：
+\begin{equation}
+\frac{\partial k}{\partial t} + U_j\,\frac{\partial k}{\partial x_j}
+= \tau_{ij}\,\frac{\partial U_i}{\partial x_j} - \varepsilon
++ \frac{\partial}{\partial x_j}\!\left[\left(\nu + \frac{\nu_T}{\sigma_k}\right)
+  \frac{\partial k}{\partial x_j}\right]
+\label{eq:k-epsilon}
+\end{equation}
+
+\section{wù chā jì suàn}
+
+\subsubsection{jūn fāng gēn wù chā（RMSE）}
+
+\begin{equation}
+RMSE = \sqrt{\frac{\sum_{t=1}^{n}(x_t - f_t)^2}{n}}
+\label{eq:RMSE}
+\end{equation}
+
+\subsubsection{píng jūn jué duì bǎi fēn bǐ wù chā（MAPE）}
+
+\begin{equation}
+MAPE = \sum_{t=1}^{n}\frac{|x_t - f_t|}{x_t} \times 100\%
+\label{eq:MAPE}
+\end{equation}
+
+\begin{longtable}[c]{|c|l|}
+\caption{MAPE zhí děng jí huà fēn}
+\label{tab:mape-nilai}\\
+\hline
+\textbf{MAPE}
+& \multicolumn{1}{|c|}{\textbf{pàn duàn biāo zhǔn}}\\
+\hline
+$<10\% $ 		& fēi cháng hǎo\\\hline
+$10$--$20\%$ 	& hǎo\\\hline
+$20$--$50\%$ 	& shàng kě/miǎn qiǎng hé gé\\\hline
+$>50\%$ 		& chà\\
+\hline
+\end{longtable}
+
+\cleardoublepagekosong
+
+% ============================================================
+% dì sān zhāng yán jiū fāng fǎ
+% ============================================================
+\chapter{yán jiū fāng fǎ}
+
+\section{yán jiū liú chéng tú}
+
+% liú chéng tú 1（tú 3.1）
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=1.4cm]
+\node (mulai) [startstop] {kāi shǐ};
+\node (ident) [process, below=of mulai] {wèn tí shí bié};
+\node (studi) [process, below=of ident] {wén xiàn diào yán};
+\node (pengum) [process, below=of studi] {shù jù shōu jí};
+\node (modelling) [process, below=of pengum] {cǎi yòng Maxsurf\\Modeller jìn xíng\\chuán tǐ sān wéi jiàn mó};
+\node (holtrop) [process, below=of modelling] {cǎi yòng Holtrop-Mennen\\hé Hollenbach fāng fǎ\\jì suàn chuán tǐ zǔ lì};
+\node (maxcfd) [process, below=of holtrop] {cǎi yòng Maxsurf hé\\CFD jì suàn chuán tǐ zǔ lì};
+\node (connA) [connector, below=of maxcfd] {A};
+\node (datasrc) [data, left=2.2cm of studi] {1. yán jiū lùn wén\\2. bì yè lùn wén\\3. shū jí\\4. wǎng luò};
+\node (dataprop) [data, left=2.2cm of pengum] {1. B xì liè yǔ AU\\xì liè luó xuán jiǎng shù jù\\2. 160 TEUs\\5000 DWT jí zhuāng xiāng\\chuán xíng zhí biǎo shù jù};
+\draw [arrow] (mulai) -- (ident);
+\draw [arrow] (ident) -- (studi);
+\draw [arrow] (studi) -- (pengum);
+\draw [arrow] (pengum) -- (modelling);
+\draw [arrow] (modelling) -- (holtrop);
+\draw [arrow] (holtrop) -- (maxcfd);
+\draw [arrow] (maxcfd) -- (connA);
+\draw [arrow] (datasrc) -- (studi);
+\draw [arrow] (dataprop) -- (pengum);
+\end{tikzpicture}
+\caption{yán jiū liú chéng tú（1）}
+\label{fig:flowchart1}
+\end{figure}
+
+% liú chéng tú 2（tú 3.2）
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=1.2cm]
+\node (connA) [connector] {A};
+\node (validMAPE) [decision, below=of connA] {zǔ lì wù chā yàn zhèng\\MAPE $<10\%$？};
+\node (pemilihan) [process, below=of validMAPE] {B xì liè huò AU xì liè\\luó xuán jiǎng jì suàn yǔ xuǎn xíng};
+\node (dataprop) [data, left=3cm of pemilihan] {B xì liè yǔ\\AU xì liè\\luó xuán jiǎng shù jù};
+\node (pengecekan) [process, below=of pemilihan] {jiǎn yàn suǒ xuǎn luó xuán jiǎng\\kōng huà jí cái liào shì yòng xìng};
+\node (kelayakan) [decision, below=of pengecekan] {kōng huà jí cái liào\\shì yòng xìng mǎn zú？};
+\node (model3d) [process, below=of kelayakan] {suǒ xuǎn luó xuán jiǎng\\sān wéi jiàn mó};
+\node (validmodel) [decision, below=of model3d] {luó xuán jiǎng sān wéi mó xíng\\yàn zhèng MAPE $<10\%$？};
+\node (simcfd) [process, below=of validmodel] {cǎi yòng CFD fǎng zhēn\\suǒ xuǎn luó xuán jiǎng};
+\node (validKT) [decision, below=of simcfd] {yòng CFD yàn zhèng\\KT-KQ-J zhí\\MAPE $<10\%$？};
+\node (rearrange) [process, right=2.5cm of validKT] {chóng xīn tiáo zhěng luó xuán jiǎng};
+\node (perhDaya) [process, below=of validKT] {jì suàn gōng lǜ jí\\zhǔ jī yǔ chǐ lún xiāng\\xū qiú};
+\node (dataengine) [data, left=3cm of perhDaya] {zhǔ jī yǔ\\chǐ lún xiāng shù jù};
+\node (epm) [process, below=of perhDaya] {fā dòng jī-luó xuán jiǎng\\pǐ pèi};
+\node (apakahMatch) [decision, below=of epm] {fā dòng jī-luó xuán jiǎng\\pǐ pèi shì fǒu mǎn zú？};
+\node (connB) [connector, below=of apakahMatch] {B};
+\draw [arrow] (connA) -- (validMAPE);
+\draw [arrow] (validMAPE) -- node[right,font=\small]{shì} (pemilihan);
+\draw [arrow] (dataprop) -- (pemilihan);
+\draw [arrow] (pemilihan) -- (pengecekan);
+\draw [arrow] (pengecekan) -- (kelayakan);
+\draw [arrow] (kelayakan) -- node[right,font=\small]{shì} (model3d);
+\draw [arrow] (kelayakan.east) -- ++(2,0) node[above,font=\small]{fǒu} |- (pemilihan.east);
+\draw [arrow] (model3d) -- (validmodel);
+\draw [arrow] (validmodel) -- node[right,font=\small]{shì} (simcfd);
+\draw [arrow] (validmodel.east) -- ++(1,0) node[above,font=\small]{fǒu} |- (model3d.east);
+\draw [arrow] (simcfd) -- (validKT);
+\draw [arrow] (validKT) -- node[right,font=\small]{shì} (perhDaya);
+\draw [arrow] (validKT) -- node[above,font=\small]{fǒu} (rearrange);
+\draw [arrow] (rearrange.north) -- ++(0,0.5) -| (simcfd.east);
+\draw [arrow] (dataengine) -- (perhDaya);
+\draw [arrow] (perhDaya) -- (epm);
+\draw [arrow] (epm) -- (apakahMatch);
+\draw [arrow] (apakahMatch) -- node[right,font=\small]{shì} (connB);
+\draw [arrow] (apakahMatch.west) -- ++(-1.5,0) node[above,font=\small]{fǒu} |- (pemilihan.west);
+\end{tikzpicture}
+\caption{yán jiū liú chéng tú（2）}
+\label{fig:flowchart2}
+\end{figure}
+
+% liú chéng tú 3（tú 3.3）
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=1.5cm]
+\node (connB) [connector] {B};
+\node (analisa) [process, below=of connB] {shù jù fēn xī\\yǔ tǎo lùn};
+\node (kesimpulan) [process, below=of analisa] {jié lùn yǔ jiàn yì};
+\node (selesai) [startstop, below=of kesimpulan] {jié shù};
+\draw [arrow] (connB) -- (analisa);
+\draw [arrow] (analisa) -- (kesimpulan);
+\draw [arrow] (kesimpulan) -- (selesai);
+\end{tikzpicture}
+\caption{yán jiū liú chéng tú（3）}
+\label{fig:flowchart3}
+\end{figure}
+
+\section{shù jù lái yuán}
+
+DTMB luó xuán jiǎng shù jù lái zì Boswell（1971nián）。Kaplan Ka5-75 shù jù lái zì \citet{carlton2018}。chuán bó shù jù lái zì liào nèi xǐng de zào chuán chǎng。
+
+\begin{table}[H]
+\centering
+\caption{běn yán jiū suǒ yòng 160~\textit{TEUs} 5000~\textit{DWT} jí zhuāng xiāng chuán zhǔ chǐ dù shù jù（sī rén wén jiàn，2026nián）}
+\label{tab:dimensi-kapal-bab3}
+\begin{tabular}{| l | c c |}
+\hline
+\multicolumn{1}{|c|}{\textbf{zhǔ chǐ dù}} & \multicolumn{2}{c|}{\textbf{shí chǐ dù}}\\\hline
+chuán xíng
+& \multicolumn{2}{c|}{jí zhuāng xiāng chuán}
+\\\hline
+zǒng zhǎng（LOA） & 93.5 & m\\\hline
+chuí xiàn jiān zhǎng（$L_{PP}$） & 91.7 & m\\\hline
+chuán kuān（$B$） & 14.4 & m\\\hline
+jiǎ bǎn gāo dù（$H$） & 7.3 & m\\\hline
+chī shuǐ（$T$） & 5.74 & m\\\hline
+\multirow[t]{2}{*}{fú wù háng sù（$V_s$)}
+& 10 & kn\\
+\cline{2-3}
+& 5.14 & m/s\\\hline
+$L_{WL}$ & 92.62 & m\\\hline
+fú láo dé shù（$Fr$） & 0.2201 & \\\hline
+$C_b$ & 0.7132 & \\\hline
+pái shuǐ tǐ jī & 5432.45 & m$^3$\\
+\hline
+\end{tabular}
+\end{table}
+
+\section{yán jiū biàn liàng}
+
+běn yán jiū de zì biàn liàng rú xià：
+\begin{enumerate}
+\item qián jìn xì shù（$J$），zuò wéi què dìng chuán bó yǔ luó xuán jiǎng tuī lì xì shù（$K_T$）jiāo diǎn zuò biāo dì biàn liàng。
+\end{enumerate}
+\vspace{\baselineskip}
+
+běn yán jiū de yīn biàn liàng rú xià：
+\begin{enumerate}
+\item huò dé luó xuán jiǎng xiào lǜ（$\eta$）zhí。
+\end{enumerate}
+\vspace{\baselineskip}
+
+běn yán jiū de kòng zhì biàn liàng/gù dìng biàn liàng rú xià：
+\begin{enumerate}
+\item chuán tǐ shè jì cǎi yòng bā dàn dǎo KTU zào chuán chǎng 160~TEUs 5000~DWT jí zhuāng xiāng chuán。
+\item luó xuán jiǎng zhí jìng gù dìng wèi 2.733~m，yī jù bā dàn dǎo KTU zào chuán chǎng 160~TEUs 5000~DWT jí zhuāng xiāng chuán shè jì。
+\item dān jiǎng chuán。
+\item chuán sù（$V_s$）gù dìng wèi 10 jié，lái zì zào chuán chǎng shù jù。
+\item fǎng zhēn cǎi yòng shí chǐ dù chuán tǐ chǐ dù。
+\item fǎng zhēn cǎi yòng shí chǐ dù luó xuán jiǎng chǐ dù。
+\end{enumerate}
+
+\section{yán jiū huó dòng jì huà}
+
+yán jiū huó dòng lì shí 6 gè yuè，cóng 2025 nián 12 yuè zhì 2026 nián 6 yuè。
+
+\small
+\begin{longtable}[c]{cp{4.5cm}ccccccc}
+\caption{yán jiū huó dòng shí jiān biǎo}\label{tab:jadwal}\\
+\toprule
+\textbf{xù hào} & \textbf{huó dòng} & \textbf{quán zhòng} & \textbf{12yuè} & \textbf{1yuè} & \textbf{2yuè} & \textbf{3yuè} & \textbf{4yuè} & \textbf{5--6yuè}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{xù hào} & \textbf{huó dòng} & \textbf{quán zhòng} & \textbf{12yuè} & \textbf{1yuè} & \textbf{2yuè} & \textbf{3yuè} & \textbf{4yuè} & \textbf{5--6yuè}\\
+\midrule
+\endhead
+1 & wèn tí shí bié & 1\% & \checkmark & & & & &\\
+2 & wén xiàn diào yán & 1\% & \checkmark & & & & &\\
+3 & shù jù shōu jí & 1\% & \checkmark & & & & &\\
+4 & cǎi yòng Maxsurf jìn xíng chuán tǐ sān wéi jiàn mó & 15\% & & \checkmark & & & &\\
+5 & zǔ lì jì suàn & 4\% & & \checkmark & & & &\\
+6 & chuán bó $K_T$ jì suàn & 3\% & & \checkmark & & & &\\
+7 & luó xuán jiǎng sān wéi jiàn mó & 20\% & & & \checkmark & & &\\
+8 & luó xuán jiǎng mó xíng yàn zhèng & 1\% & & & \checkmark & & &\\
+9 & CFD fǎng zhēn $K_T$-$K_Q$-$J$ qū xiàn & 30\% & & & \checkmark & \checkmark & \checkmark &\\
+10 & zhǔ jī yǔ chǐ lún xiāng xuǎn xíng & 10\% & & & & & & \checkmark\\
+11 & fā dòng jī-luó xuán jiǎng pǐ pèi & 10\% & & & & & & \checkmark\\
+12 & fēn xī yǔ tǎo lùn & 2\% & & & & & & \checkmark\\
+13 & jié lùn yǔ jiàn yì & 2\% & & & & & & \checkmark\\
+\midrule
+ & \textbf{hé jì} & \textbf{100\%} & & & & & &\\
+\bottomrule
+\end{longtable}
+
+\section{yán jiū bù zhòu}
+
+\subsection{wèn tí shí bié}
+
+běn bì yè shè jì de dì yī jiē duàn jù jiāo yú shí bié hé chǎn míng yǔ 160~TEUs 5000~DWT jí zhuāng xiāng chuán fā dòng jī-luó xuán jiǎng pǐ pèi fēn xī xiāng guān de wèn tí，zhòng diǎn shè jí B xì liè hé AU xì liè luó xuán jiǎng，bìng cǎi yòng jì suàn liú tǐ dòng lì xué shù zhí fāng fǎ jìn xíng yàn zhèng。
+
+\subsection{wén xiàn diào yán}
+
+wén xiàn diào yán jiē duàn zhǐ zài shōu jí yǔ suǒ xuǎn kè tí xiāng guān de xiàn yǒu wén xiàn xìn xī。
+
+\subsection{shù jù shōu jí}
+
+běn jiē duàn suǒ xū shù jù wèi zhī chēng běn yán jiū jìn xíng de xiāng guān shù jù，bāo kuò bā dàn dǎo KTU zào chuán chǎng 160~TEUs 5000~DWT jí zhuāng xiāng chuán de xiàn xíng tú shù jù，yǐ jí B xì liè hé AU xì liè luó xuán jiǎng shù jù。
+
+\subsection{huò qǔ chuán tǐ zǔ lì zhí}
+
+\subsubsection{Holtrop-Mennen fāng fǎ jì suàn chuán tǐ zǔ lì}
+
+běn jiē duàn cǎi yòng Holtrop-Mennen fāng fǎ jì suàn chuán tǐ zǔ lì zhí。
+
+\subsubsection{Hollenbach fāng fǎ jì suàn chuán tǐ zǔ lì}
+
+běn jiē duàn cǎi yòng Hollenbach fāng fǎ jì suàn chuán tǐ zǔ lì zhí。
+
+\subsubsection{cǎi yòng \textit{Maxsurf Resistance} ruǎn jiàn jì suàn chuán tǐ zǔ lì}
+
+chuán tǐ zǔ lì zhí yóu \textit{Maxsurf Resistance} ruǎn jiàn fǎng zhēn jié guǒ huò qǔ。
+
+\begin{longtable}[c]{cc}
+\caption{zǒng zǔ lì zhí}\label{tab:tahanan-total}\\
+\toprule
+$V_s$（jié） & zǔ lì（kN）\\
+\midrule
+\endfirsthead
+\toprule
+$V_s$（jié） & zǔ lì（kN）\\
+\midrule
+\endhead
+10 & \\
+\bottomrule
+\end{longtable}
+
+\begin{longtable}[c]{cc}
+\caption{jiā rù hǎi làng yú liàng hòu de zǔ lì zhí}\label{tab:tahanan-sea-margin}\\
+\toprule
+$V_s$（jié） & zǔ lì（kN）\\
+\midrule
+\endfirsthead
+\toprule
+$V_s$（jié） & zǔ lì（kN）\\
+\midrule
+\endhead
+10 & \\
+\bottomrule
+\end{longtable}
+
+\subsubsection{cǎi yòng jì suàn liú tǐ dòng lì xué jì suàn chuán tǐ zǔ lì}
+
+běn jiē duàn cǎi yòng \textit{Ansys Fluent} CFD ruǎn jiàn jì suàn chuán tǐ zǔ lì zhí。
+
+\subsection{qiú qǔ bàn liú fēn shù yǔ tuī lì jiǎn é xì shù}
+
+\begin{longtable}[c]{ccc}
+\caption{bàn liú fēn shù yǔ tuī lì jiǎn é xì shù zhí}\label{tab:wake-td}\\
+\toprule
+$V_s$（jié） & $t$（CFD） & $w$（CFD）\\
+\midrule
+\endfirsthead
+\toprule
+$V_s$（jié） & $t$（CFD） & $w$（CFD）\\
+\midrule
+\endhead
+10 & &\\
+\bottomrule
+\end{longtable}
+
+\subsection{qiú qǔ chuán bó $K_T$ zhí}
+
+běn jiē duàn gēn jù shì~(\ref{eq:KT-kapal})，què dìng chuán bó zài qián jìn xì shù（$J$）zuò biāo chù de $K_T$ zhí。
+
+\subsection{B xì liè huò AU xì liè luó xuán jiǎng xuǎn xíng}
+
+běn jiē duàn cóng B xì liè yǔ AU xì liè luó xuán jiǎng de jì suàn jié guǒ zhōng，xuǎn qǔ xiào lǜ zuì gāo de luó xuán jiǎng。
+
+\subsection{luó xuán jiǎng shì yòng xìng yàn zhèng}
+
+\subsubsection{cǎi yòng Burril tú yàn zhèng luó xuán jiǎng kōng huà shì yòng xìng}
+
+běn jiē duàn cǎi yòng Burril tú jì suàn luó xuán jiǎng kōng huà。
+
+\subsection{luó xuán jiǎng sān wéi mó xíng huì zhì}
+
+luó xuán jiǎng sān wéi mó xíng shǒu xiān cǎi yòng OpenProp PropCAD ruǎn jiàn huì zhì，zuò wéi luó xuán jiǎng jǐ hé chū bù jiàn mó。zài PropCAD ruǎn jiàn zhōng wán chéng jiǎng yè huì zhì hòu，dǎo chū zhì SolidWorks jìn xíng wán zhěng sān wéi shí tǐ jiàn mó，bāo kuò luó xuán jiǎng gǔ de huì zhì。
+
+\subsubsection{luó xuán jiǎng sān wéi mó xíng yàn zhèng}
+
+jìn xíng mó xíng yàn zhèng，yǐ fáng zhǐ jiàn mó shù jù shū rù cuò wù。
+
+\begin{table}[H]
+\centering
+\label{tab:validasi-area}
+\caption{suǒ xuǎn luó xuán jiǎng miàn jī yàn zhèng}
+\begin{tabular}[c]{|c|p{2cm}|c|c|c|p{2.2cm}|p{1.6cm}|c|}
+\hline
+\textbf{xù hào}
+& \textbf{luó xuán jiǎng xì liè}
+& $A_O$
+& $A_E/A_O$
+& $A_E$
+& \textbf{SolidWorks mó xíng miàn jī}
+& \textbf{shí tǐ zǒng miàn jī}
+& \textbf{wù chā（\%）}\\
+\hline
+1 		& $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ \\\hline
+$\cdots$ 	& $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ \\\hline
+\end{tabular}
+\end{table}
+
+\subsection{cǎi yòng CFD shù zhí fāng fǎ yàn zhèng luó xuán jiǎng $K_T$--$K_Q$--$J$ zhí}
+
+běn jiē duàn cǎi yòng Ansys Fluent ruǎn jiàn què dìng luó xuán jiǎng de tuī lì（$T$）hé niǔ jǔ（$Q$）zhí。bāo hán jǐ hé jiàn mó、wǎng gé huà fēn、shè zhì、qiú jiě hé jié guǒ děng bù zhòu。
+
+\subsubsection{jǐ hé jiàn mó}
+
+luó xuán jiǎng dǎo rù Ansys hòu，jiàn lì yuán zhù xíng liú tǐ yù zuò wéi biān jiè tiáo jiàn。xuán zhuǎn yù wèi yuán zhù xíng，chǐ cùn wèi $1D + 0.5$ m。luó xuán jiǎng chū liú qū yù cháng dù wèi $5D$（zì xuán zhuǎn yù qǐ），rù liú qū yù cháng dù wèi $2D$。
+
+\subsubsection{wǎng gé huà fēn}
+
+jiàn lì biān jiè tiáo jiàn hòu，jìn xíng wǎng gé huà fēn。
+\begin{enumerate}
+\item wù lǐ yōu xiān xuǎn xiàng：CFD
+\item qiú jiě qì：Fluent
+\end{enumerate}
+
+\subsubsection{shè zhì}
+
+què dìng gè liú tǐ yù de biān jiè tiáo jiàn shè zhì，bāo kuò jìng zhǐ yù huò xuán zhuǎn yù。
+
+\subsubsection{qiú jiě}
+
+àn zhào shè zhì jiē duàn suǒ dìng yì de cān shù jìn xíng fǎng zhēn qiú jiě。
+
+\subsubsection{jié guǒ}
+
+běn jiē duàn huò qǔ luó xuán jiǎng niǔ jǔ（$Q$）hé tuī lì（$T$）de jì suàn jié guǒ。
+
+\paragraph{yòng chǎng shuǐ qū xiàn yàn zhèng $K_T$-$K_Q$-$\eta$}
+
+\begin{longtable}[c]{ccccccc}
+\caption{$K_T$-$K_Q$-$J$ tú dú qǔ jié guǒ}\label{tab:KT-KQ-J-reading}\\
+\toprule
+xù hào & xì liè & $P/D$ & $J$ & $K_T$ & $10K_Q$ & $\eta$\\
+\midrule
+\endfirsthead
+\toprule
+xù hào & xì liè & $P/D$ & $J$ & $K_T$ & $10K_Q$ & $\eta$\\
+\midrule
+\endhead
+1 & & -- & 0.1 & & &\\
+2 & & -- & 0.2 & & &\\
+3 & & -- & 0.3 & & &\\
+4 & & -- & 0.4 & & &\\
+5 & & -- & 0.5 & & &\\
+6 & & -- & 0.6 & & &\\
+7 & & -- & 0.7 & & &\\
+8 & & -- & 0.8 & & &\\
+9 & & -- & 0.9 & & &\\
+10 & & -- & 1.0 & & &\\
+11 & & -- & 1.1 & & &\\
+\bottomrule
+\end{longtable}
+
+\paragraph{tuī lì yǔ niǔ jǔ wù chā jì suàn}
+
+\begin{longtable}[c]{cccccccc}
+\caption{cǎi yòng MAPE jì suàn luó xuán jiǎng tuī lì wù chā jié guǒ}\label{tab:error-thrust}\\
+\toprule
+xù hào & xì liè & $P/D$ & $J$ & \multicolumn{2}{c}{tuī lì（$T$）} & tuī lì wù chā（\%）\\
+\cmidrule(lr){5-6}
+ & & & & jì suàn zhí & fǎng zhēn zhí &\\
+\midrule
+\endfirsthead
+\toprule
+xù hào & xì liè & $P/D$ & $J$ & \multicolumn{2}{c}{tuī lì（$T$）} & tuī lì wù chā（\%）\\
+\cmidrule(lr){5-6}
+ & & & & jì suàn zhí & fǎng zhēn zhí &\\
+\midrule
+\endhead
+1 & & & & & &\\
+\bottomrule
+\end{longtable}
+
+\begin{table}[H]
+\centering
+\caption{cǎi yòng MAPE jì suàn luó xuán jiǎng niǔ jǔ wù chā jié guǒ}
+\label{tab:error-torque}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+\multirow{2}{*}{xù hào}
+& \multirow{2}{*}{xì liè}
+& \multirow{2}{*}{$P/D$}
+& \multirow{2}{*}{$J$}
+& \multicolumn{2}{c|}{niǔ jǔ（$Q$）}
+& \multirow{2}{*}{niǔ jǔ wù chā（\%）}\\
+\cline{5-6}
+ & & & & jì suàn zhí & fǎng zhēn zhí &\\
+\hline
+1 & & -- & & & &\\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{què dìng luó xuán jiǎng yǔ chuán bó $K_T$ jiāo diǎn}
+
+běn jiē duàn què dìng chuán bó $K_T$ yǔ luó xuán jiǎng $K_T$ zhí de jiāo diǎn zuò biāo，yǐ huò qǔ $K_T$-$K_Q$-$J$-$\eta$ zhí。
+
+\subsection{huò qǔ zhǔ jī gōng lǜ zhí}
+
+běn jiē duàn jì suàn suǒ xū zhǔ jī gōng lǜ。
+
+\subsubsection{zhǔ jī yǔ chǐ lún xiāng xuǎn xíng}
+
+zài huò dé yǒu xiào zǔ lì shù jù hòu，kě jì xù jì suàn suǒ xū zhǔ jī gōng lǜ，yǐ què dìng suǒ xū zhǔ jī guī gé。
+
+\subsection{fā dòng jī-luó xuán jiǎng pǐ pèi}
+
+běn jiē duàn què dìng jì suàn dé dào de yùn xíng qū xiàn yǔ zhǔ jī mù lù luó xuán jiǎng qū xiàn zhī jiān de pǐ pèi gōng zuò diǎn。
+
+\subsection{jié lùn yǔ jiàn yì}
+
+běn jiē duàn jiāng chǎn shù yǐ wán chéng shù jù fēn xī yǔ chǔ lǐ de jié lùn。
+
+\cleardoublepagekosong
+
+% ============================================================
+%  cān kǎo wén xiàn
+% ============================================================
+\titleformat{\chapter}[block]
+  {\centering\bfseries\fontsize{12}{12}\selectfont}
+  {}{}{}
+\titlespacing{\chapter}{0pt}{0pt}{6pt}
+\nocite{*}
+\bibliography{references}
+
+\end{document}

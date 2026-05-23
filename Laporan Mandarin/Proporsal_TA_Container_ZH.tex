@@ -1,0 +1,1883 @@
+\documentclass[12pt,a4paper,twoside,openright]{report}
+\raggedbottom
+
+%  !TEX program = xelatex
+% ============================================================
+%  开题报告
+%  160 TEUs 集装箱船 B 系列与 AU 系列螺旋桨发动机-螺旋桨匹配分析
+%  Daffa Gabillah Maulana Gapur -- 0322040051
+%  PPNS, 2026
+% ============================================================
+
+% ---------- packages ----------
+\usepackage{comment}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+
+% 正文字体：Times New Roman（用于各章节及正文）
+\setmainfont{Times New Roman}
+% 中文字体设置
+\setCJKmainfont{SimSun}[BoldFont=SimHei, ItalicFont=KaiTi]
+\setCJKsansfont{SimHei}
+\setCJKmonofont{FangSong}
+
+% 封面字体：Trebuchet MS
+\newfontfamily\trebuchet{Trebuchet MS}
+
+\usepackage[english]{babel}
+\addto\captionsenglish{\renewcommand{\bibname}{参考文献}}
+\usepackage{geometry}
+\geometry{
+  twoside,
+  top=3cm, bottom=3cm,
+  inner=4cm, outer=3cm
+}
+\usepackage[table]{xcolor}
+\usepackage{setspace} \onehalfspacing
+\usepackage{enumitem} \setlist{
+  topsep=0pt,
+  partopsep=0pt,
+  parsep=0pt,
+  itemsep=4pt
+}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{amsmath,amssymb}
+\allowdisplaybreaks
+\IfFileExists{booktabs.sty}{%
+  \usepackage{booktabs}%
+}{%
+  \newcommand{\toprule}{\hline\hline}%
+  \newcommand{\midrule}{\hline}%
+  \newcommand{\bottomrule}{\hline\hline}%
+  \newcommand{\cmidrule}[1]{\hline}%
+}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{hhline}
+\usepackage[justification=centering]{caption}
+\usepackage{subcaption}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+
+\usepackage{tocloft}
+\usepackage{tocbibind}
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsubsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftdotsep}{1.5}
+\renewcommand{\cftchappresnum}{第}
+\renewcommand{\cftchapaftersnum}{章}
+\setlength{\cftchapnumwidth}{1.8cm}
+\renewcommand{\cfttoctitlefont}{\hspace*{\fill}\bfseries\fontsize{12}{14}\selectfont}
+\renewcommand{\cftaftertoctitle}{\hspace*{\fill}}
+\renewcommand{\cftloftitlefont}{\hspace*{\fill}\bfseries\fontsize{12}{14}\selectfont}
+\renewcommand{\cftafterloftitle}{\hspace*{\fill}}
+\renewcommand{\cftlottitlefont}{\hspace*{\fill}\bfseries\fontsize{12}{14}\selectfont}
+\renewcommand{\cftafterlottitle}{\hspace*{\fill}}
+\addto\captionsenglish{\renewcommand{\listfigurename}{图目录}}
+\addto\captionsenglish{\renewcommand{\listtablename}{表目录}}
+\addto\captionsenglish{\renewcommand{\tablename}{表}}
+\addto\captionsenglish{\renewcommand{\figurename}{图}}
+
+\usepackage{showframe}
+\usepackage{layout}
+
+\newcommand{\cleardoublepageblank}{%
+  \clearpage
+  \ifodd\value{page}\else
+    \thispagestyle{empty}
+    \vspace*{\fill}
+    \vspace*{\fill}
+    \clearpage
+  \fi
+}
+
+\newcommand{\cleardoublepagekosong}{%
+  \clearpage
+  \ifodd\value{page}\else
+    \thispagestyle{empty}
+    \vspace*{\fill}
+    \begin{center}
+      \textit{（此页有意留空）}
+    \end{center}
+    \vspace*{\fill}
+    \clearpage
+  \fi
+}
+
+\usepackage[authoryear,sort,round]{natbib}
+\bibliographystyle{apalike}
+
+\makeatletter
+\renewcommand{\bibsection}{%
+  \begingroup
+    \titleformat{\chapter}[block]
+      {\centering\bfseries\fontsize{12}{12}\selectfont}
+      {}{}{}
+    \titlespacing{\chapter}{0pt}{0pt}{6pt}
+    \chapter*{\bibname}%
+  \endgroup
+  \@mkboth{\bibname}{\bibname}%
+}
+\makeatother
+
+\setlength{\bibhang}{1.27cm}
+\setlength{\bibsep}{6pt}
+\usepackage{pgf}
+\usepackage{tikz}
+\usepackage[none]{hyphenat} \setlength{\emergencystretch}{3em}
+\usepackage{indentfirst}
+\setlength{\parindent}{1.27cm}
+\usetikzlibrary{shapes.geometric,arrows.meta,positioning,calc,shapes.misc}
+
+\definecolor{tableheader}{RGB}{173, 216, 230}
+
+% ---------- TikZ styles for flowchart ----------
+\tikzset{
+  startstop/.style={
+    rounded rectangle,
+    minimum width=3.5cm, minimum height=0.9cm,
+    draw, thick, align=center, font=\small
+  },
+  process/.style={
+    rectangle,
+    minimum width=4cm, minimum height=1cm,
+    draw, thick, align=center, font=\small
+  },
+  decision/.style={
+    diamond, aspect=2.8,
+    minimum width=4.5cm, minimum height=1.2cm,
+    draw, thick, align=center, font=\small
+  },
+  data/.style={
+    trapezium, trapezium left angle=70, trapezium right angle=110,
+    minimum width=3.8cm, minimum height=0.9cm,
+    draw, thick, align=center, font=\small
+  },
+  connector/.style={
+    rectangle,
+    minimum width=0.7cm, minimum height=0.7cm,
+    draw, thick, align=center, font=\small
+  },
+  arrow/.style={-{Latex[length=2mm]}, thick}
+}
+
+% ---------- section formatting ----------
+\titleformat{\chapter}[block]
+  {\centering\bfseries}
+  {第 \thechapter\ 章}
+  {0pt}
+  {\\{}\vspace{0pt}}
+\titlespacing{\chapter}{0pt}{0pt}{6pt}
+
+\titleformat{\section}[block]
+  {\bfseries\normalsize}{\thesection}{1em}{}
+\titlespacing{\section}{0pt}{1ex}{1ex}
+
+\titleformat{\subsection}[block]
+	{\bfseries\normalsize}{\thesubsection}{1em}{}
+\titlespacing{\subsection}{0pt}{2ex}{1ex}
+
+\titleformat{\subsubsection}[block]
+	{\bfseries\normalsize}{\thesubsubsection}{1em}{}
+\titlespacing{\subsubsection}{0pt}{2ex}{1ex}
+
+% ---------- page numbering ----------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+% ---------- custom commands ----------
+\newcommand{\LCB}{\ell_{CB}}
+
+% ---------- PPNS red colour ----------
+\definecolor{ppnsred}{RGB}{204,28,29}
+
+% ============================================================
+\begin{document}
+
+% ============================================================
+%  封面
+% ============================================================
+\newgeometry{top=0pt, bottom=0pt, left=0pt, right=0pt, ignoreall}
+\begin{titlepage}
+\thispagestyle{empty}
+
+\vspace*{1.25cm}
+\noindent\hspace{3cm}
+\includegraphics[height=5cm]{ppns_logo}
+
+\begin{tikzpicture}[remember picture, overlay]
+
+  \fill[ppnsred]
+	(current page.south west)
+	rectangle
+	($ (current page.south west) + (\paperwidth, 21.7cm) $);
+
+  \node[anchor=north west, text width=15cm,
+	align=left, inner sep=0pt]
+at ($ (current page.north west) + (3cm, -11cm) $)
+	{{\trebuchet\color{white}\fontsize{14}{14}\selectfont\bfseries
+		开题报告}};
+
+  \node[anchor=north west, text width=15cm,
+	align=left, inner sep=0pt]
+	at ($ (current page.north west) + (3cm, -13.5cm) $)
+	{{\trebuchet\color{white}\fontsize{16}{16}\selectfont \bfseries
+	160 \textit{TEUs} 集装箱船 \textit{B} 系列与 \textit{AU} 系列\\[8pt]
+	螺旋桨 \textit{Engine-Propeller Matching} 分析}};
+
+  \node[anchor=north west, text width=15cm,
+        align=left, inner sep=0pt]
+    at ($ (current page.north west) + (3cm, -17.5cm) $)
+    {{\trebuchet\color{white}\fontsize{14}{14}\selectfont\bfseries
+        DAFFA GABILLAH MAULANA GAPUR\\[3.5pt]
+        0322040051}};
+
+  \node[anchor=north west, text width=15cm,
+        align=left, inner sep=0pt]
+    at ($ (current page.north west) + (3cm, -20cm) $)
+    {{\trebuchet\color{white}\fontsize{14}{14}\selectfont\bfseries
+        拟指导教师：\\[3.5pt]
+        DR.\ AGUNG PURWANA, S.T., M.T.\\[3.5pt]
+        RIYAN BAGUS PRIHANDANU, S.T., M.T.}};
+
+  \node[anchor=south west, text width=15cm,
+        align=left, inner sep=0pt]
+    at ($ (current page.south west) + (3cm, 3.5cm) $)
+    {{\trebuchet\color{white}\fontsize{14}{14}\selectfont\bfseries
+        船舶机械工程 D4 专业\\[3.5pt]
+        船舶机械工程系\\[3.5pt]
+        泗水国立船舶工业学院\\[3.5pt]
+        2026}};
+\end{tikzpicture}
+
+\end{titlepage}
+\restoregeometry
+
+\cleardoublepageblank
+
+% ============================================================
+%  题目页（第二页）
+% ============================================================
+\thispagestyle{empty}
+\begin{center}
+{\bfseries \normalsize 160 \textit{TEUs} 集装箱船 \textit{B} 系列与 \textit{AU} 系列螺旋桨 \textit{Engine-Propeller Matching} 分析}\\[18pt]
+\vspace*{0pt}
+
+\begin{tabular}{@{}ll@{}}
+姓名     & : Daffa Gabillah Maulana Gapur \\
+学号     & : 0322040051 \\
+指导教师 & : \begin{tabular}[t]{@{}l@{}}
+                1.\ Dr.\ Agung Purwana, S.T., M.T.\\
+                2.\ Riyan Bagus Prihandanu, S.T., M.T.
+              \end{tabular}
+\end{tabular}\\[18pt]
+\end{center}
+
+
+{\centering\bfseries\normalsize 摘要 \\[6pt] \par}
+
+\indent
+本研究探讨 160 \textit{TEUs} 5000 DWT 集装箱船的 \textit{engine-propeller matching}（发动机-螺旋桨匹配）分析，所用螺旋桨为 \textit{B-Series}（B 系列）与 \textit{AU-Series}（AU 系列）。船体三维建模基于巴淡岛 KTU 造船厂的型值表数据，采用 \textit{Maxsurf Modeller} 软件完成。船体阻力通过以下四种方法计算：Holtrop-Mennen 经验公式法、Hollenbach 经验公式法、\textit{Maxsurf Resistance} 软件（Holtrop 方法），以及实尺度裸船体计算流体动力学（\textit{CFD}）仿真。B 系列与 AU 系列螺旋桨的选型依据最高效率，并通过方程法验证空化适用性、通过方程法验证材料强度。螺旋桨选型采用多项式回归方程数据，并通过 \textit{VBA Excel} 求解器进行单纯形线性规划优化。目标函数为最小化船舶 $K_T$ 与螺旋桨 $K_T$ 之差（即使船舶 $K_T$ 与螺旋桨 $K_T$ 相等），决策变量为前进系数 $J$ 的取值，约束条件为 $J \geq 0$ 且 $J \leq 1.4$。最优螺旋桨的验证采用 Ansys Fluent 软件的 \textit{CFD} 数值方法（瞬态敞水试验）进行。经验证后的螺旋桨用于 \textit{engine-propeller matching} 计算，最终结果将给出发动机-螺旋桨匹配工作点。
+
+\cleardoublepageblank
+
+% ============================================================
+%  审批表
+% ============================================================
+\newgeometry{top=3cm, bottom=3cm, left=3cm, right=3cm}
+
+\thispagestyle{empty}
+\begin{center}
+{\bfseries 审批表}
+\end{center}
+\vspace{-0.2cm}
+
+\noindent
+\begin{tabular}{@{}l@{\quad:\quad}p{\dimexpr\linewidth-6cm\relax}@{}}
+1. 毕业设计题目        & 160 TEUs 集装箱船 B 系列与 AU 系列螺旋桨 \textit{Engine-Propeller Matching} 分析 \\[-2pt]
+2. 毕业设计类别       & 分析 \\[-2pt]
+3. 专业方向          & 船舶推进系统 \\[-2pt]
+\multicolumn{2}{@{}l}{4. 申请人} \\[-2pt]
+\quad a. 姓名       & Daffa Gabillah Maulana Gapur \\[-2pt]
+\quad b. 学号                & 0322040051 \\[-2pt]
+\quad c. 专业      & D4 船舶机械工程 \\[-2pt]
+\quad d. 系/学院            & 船舶机械工程系 \\[-2pt]
+\quad e. 家庭住址       & Rusunawa Siwalanakerto 2, Siwalankerto Selatan, Kec.\ Wonocolo, Kota Surabaya \\[-2pt]
+\quad f. 联系电话      & 089517564455 \\[-2pt]
+\quad g. 电子邮件       & daffagabillah@student.ppns.ac.id \\[-2pt]
+\multicolumn{2}{@{}l}{5. 拟指导教师} \\[-2pt]
+\multicolumn{2}{@{}l}{\quad 指导教师一} \\[-2pt]
+\qquad a. 姓名及职称 & Dr.\ Agung Purwana, S.T., M.T. \\[-2pt]
+\qquad b. 工号                    & 19761125200501103 \\[-2pt]
+\multicolumn{2}{@{}l}{\quad 指导教师二} \\[-2pt]
+\qquad a. 姓名及职称 & Riyan Bagus Prihandanu, S.T., M.T. \\[-2pt]
+\qquad b. 工号                    & 199606062025061006 \\[-2pt]
+6. 研究周期 & 6 个月 \\
+\end{tabular}
+
+\vspace{0cm}
+\begin{flushright}
+泗水，2025年12月23日
+\end{flushright}
+
+\vspace{-0.5cm}
+\begin{center}
+\begin{tabular}{>{\centering\arraybackslash}p{7cm}>{\centering\arraybackslash}p{7cm}}
+批准 & \\
+系主任, & 申请人, \\[1.3cm]
+Dr.\ Ir.\ Priyo Agus Setiawan, S.T., M.T. & Daffa Gabillah Maulana Gapur \\
+NIP. 197708192005011001 & 0322040051
+\end{tabular}
+\end{center}
+
+\vspace{0cm}
+\begin{center}
+毕业设计协调员,\\[1.3cm]
+Lely Pramesti, S.T., M.T.\\
+NIP. 198911122019032026
+\end{center}
+
+\vspace{0cm}
+\begin{center}
+\begin{tabular}{>{\centering\arraybackslash}p{7cm}>{\centering\arraybackslash}p{7cm}}
+拟指导教师一, & 拟指导教师二, \\[1.3cm]
+Dr.\ Agung Purwana, S.T., M.T. & Riyan Bagus Prihandanu, S.T., M.T. \\
+NIP. 19761125200501103 & NIP. 199606062025061006
+\end{tabular}
+\end{center}
+
+\restoregeometry
+
+\cleardoublepageblank
+
+% ============================================================
+%  目录
+% ============================================================
+\pagenumbering{roman}
+\addto\captionsenglish{\renewcommand{\bibname}{参考文献}}
+\renewcommand{\contentsname}{目录}
+\tableofcontents
+\cleardoublepagekosong
+
+\listoffigures
+\cleardoublepagekosong
+
+\listoftables
+\cleardoublepagekosong
+
+% ============================================================
+%  符号说明
+% ============================================================
+\chapter*{符号说明}
+\addcontentsline{toc}{chapter}{符号说明}
+
+\noindent
+\begin{tabular}{lll}
+\multicolumn{3}{l}{\textbf{大写字母}} \\[0.3cm]
+$A_E$ & : & 展开叶面积（桨叶展开面积）\\
+$A_O$ & : & 桨盘面积（叶尖扫掠面积）\\
+$A$ & : & 表面积\\
+$B$ & : & 船宽\\
+$C_b$ & : & 方形系数\\
+$D$ & : & 直径\\
+$Fr$ & : & 弗劳德数\\
+$H$ & : & 甲板高度\\
+$LOA$ & : & 船舶总长\\
+$L_{PP}$ & : & 垂线间长\\
+$L_{WL}$ & : & 水线长\\
+$Q_b$ & : & 制动扭矩\\
+$Q_C$ & : & 推进系数\\
+$R$ & : & 螺旋桨半径\\
+$R_T$ & : & 总阻力\\
+$T$ & : & 推力\\
+$V_A$ & : & 进速\\
+$V_S$ & : & 航行速度\\
+\end{tabular}
+
+\vspace{0.5cm}
+\noindent
+\begin{tabular}{lll}
+\multicolumn{3}{l}{\textbf{小写字母}} \\[0.3cm]
+$r$ & : & 局部半径\\[0.5cm]
+\multicolumn{3}{l}{\textbf{希腊字母及其他符号}} \\[0.3cm]
+$\eta_g$ & : & 减速齿轮箱效率\\
+$\eta_H$ & : & 船体效率\\
+$\eta_O$ & : & 推进效率\\
+$\eta_R$ & : & 相对效率\\
+$\eta_{rr}$ & : & 相对旋转效率\\
+$\eta_S$ & : & 轴系传动损失效率\\
+$\mu$ & : & 流体黏度\\
+$\nu$ & : & 运动黏度\\
+$\rho$ & : & 密度\\[0.5cm]
+\multicolumn{3}{l}{\textbf{缩写}} \\[0.3cm]
+$BHP_{SCR}$ & : & 服务工况额定制动功率\\
+$BHP_{MCR}$ & : & 最大连续额定制动功率\\
+CFD & : & 计算流体动力学\\
+DHP & : & 传递功率\\
+DTMB & : & 大卫·泰勒船模水池\\
+DTNRDC & : & 大卫·泰勒海军舰船研究与发展中心\\
+EHP & : & 有效功率\\
+PC & : & 推进系数\\
+SHP & : & 轴功率\\
+THP & : & 推力功率\\
+\end{tabular}
+
+\cleardoublepagekosong
+
+% ============================================================
+\pagenumbering{arabic}
+\chapter{绪论}
+
+\section{研究背景}
+
+巴淡岛 KTU 造船厂生产 160~TEUs 5000~DWT（载重吨位）国内集装箱船。该船由原货船改装而成。为此，发动机与螺旋桨的选型设计发生了改变。本研究将探讨船舶功能由普通货船改为集装箱船所引起的 \textit{engine-propeller matching}（发动机-螺旋桨匹配）分析。
+
+船舶由普通货船改装为集装箱船，导致船舶运营特性发生根本性变化。载荷分布从散布于各货舱、密度变化较大的普通货物，变为在甲板上方及货舱内集中堆叠的集装箱，改变了船舶的重心位置和纵倾状态。甲板上方的集装箱增大了船舶正面迎风投影面积，使空气阻力增加 15--25\%（Blendermann, 1993）。纵倾与吃水规律的改变使船体浸湿面积发生变化，排水量分布的改变影响了船舶兴波特性。其结果是：总阻力的变化导致有效功率（EHP）需求改变；尾部绕流特性的变化可能改变伴流分数（$w$）和推力减额系数（$t$）；船体效率也可能发生显著变化。
+
+为此，发动机与螺旋桨的选型设计发生了改变。原本针对普通货船优化的 \textit{engine-propeller matching} 在改装为集装箱船后不再能保证最优性能。本研究将探讨因船舶功能由普通货船改为集装箱船而引起的 \textit{engine-propeller matching} 分析。改装前，5000~DWT 普通货船具有阻力 $R_{\text{cargo}}$、服务航速 $V_{s,\text{cargo}}$，以及专为普通货船运营所设计的最优 \textit{engine-propeller matching}。改装为 160~TEUs 5000~DWT 集装箱船后，船舶阻力变为 $R_{\text{container}}$，较改装前可能增大 10--20\%；服务航速定为 10~kn（5.14~m/s）；\textit{engine-propeller matching} 需重新分析。KTU 造船厂已根据原普通货船设计确定螺旋桨直径为 2.733~m。
+
+若缺乏适当分析，船舶改装可能带来严重的运营风险。当发动机在最大连续额定功率（MCR）以上运行时，可能发生发动机过载，缩短发动机寿命并增加故障风险。螺旋桨未在最优前进系数（$J$）下运行，推进效率可能降低 5--15\%。经济上的后果是燃油消耗量可能比初始预测增加 10--25\%。载荷条件的改变可能引发难以预测的空化现象并损坏螺旋桨叶片。船舶还可能无法达到计划服务航速。
+
+\section{问题陈述}
+
+本毕业设计提出以下问题：
+\begin{enumerate}
+\item 160~TEUs 5000~DWT 集装箱船在 \textit{Maxsurf Modeller} 软件中的三维建模形态如何？
+\item 通过 Holtrop-Mennen 经验公式法、Hollenbach 法、\textit{Maxsurf Resistance} 软件输出及 \textit{CFD} 仿真，160~TEUs 5000~DWT 集装箱船的总阻力各为多少？
+\item 在 B 系列与 AU 系列螺旋桨中，最优螺旋桨的类型及叶片数（$Z$）、展开叶面积比（EAR）、螺距径比（$P/D$）参数分别是什么？
+\item 160~TEUs 5000~DWT 集装箱船的 \textit{engine-propeller matching} 结果如何？
+\end{enumerate}
+
+\section{研究目标}
+
+本毕业设计的研究目标如下：
+\begin{enumerate}
+\item 了解 160~TEUs 5000~DWT 集装箱船在 \textit{Maxsurf Modeller} 软件中的三维建模形态。
+\item 获得通过 Holtrop-Mennen 经验公式法、Hollenbach 法、\textit{Maxsurf Resistance} 软件及 \textit{CFD} 仿真计算所得的 160~TEUs 5000~DWT 集装箱船总阻力值。
+\item 从 B 系列与 AU 系列中获得最优螺旋桨类型及叶片数（$Z$）、展开叶面积比（EAR）和螺距径比（$P/D$）参数。
+\item 获得 160~TEUs 5000~DWT 集装箱船的 \textit{engine-propeller matching} 结果。
+\end{enumerate}
+
+\section{研究意义}
+
+本研究题为"160~TEUs 集装箱船 B 系列与 AU 系列螺旋桨发动机-螺旋桨匹配分析"，具有以下意义：
+\begin{enumerate}
+\item 为确定 160~TEUs 5000~DWT 集装箱船最高效的发动机与螺旋桨配置提供依据。
+\item 给出 160~TEUs 5000~DWT 集装箱船的 \textit{engine-propeller matching} 工作点。
+\end{enumerate}
+
+\section{研究限制}
+
+为明确研究范围并聚焦于特定方面，本研究设定以下限制条件：
+\begin{enumerate}
+\item 160~TEUs 5000~DWT 集装箱船船体模型采用巴淡岛 KTU 造船厂的型值表数据。
+\item 三维船体建模采用 \textit{Maxsurf Modeller} 软件。
+\item 船体阻力采用 Holtrop-Mennen 经验公式、Hollenbach 经验公式、\textit{Maxsurf Resistance} 软件及 \textit{CFD} 计算流体动力学仿真进行计算。
+\item 所用螺旋桨类型为 B 系列（\textit{B-Series}）和 AU 系列（\textit{AU-Series}）。
+\item B 系列螺旋桨参数范围：叶片数（$Z$）为 2 至 7；展开叶面积比（EAR）取 0.3、0.35、0.4、0.45、0.5、0.55、0.6、0.65、0.7、0.75、0.8、0.85、0.9、0.95、1、1.05；螺距径比（$P/D$）取 0.5、0.6、0.7、0.8、0.9、1、1.1、1.2、1.3、1.4；前进系数（$J$）取值范围为 0 至 1.4。
+\item 推进装置采用定距桨（FPP，\textit{Fixed Pitch Propeller}），依据造船厂数据。
+\item \textit{CFD} 仿真采用 Ansys Fluent 软件。
+\item 螺旋桨数值计算在敞水状态下进行。
+\item 数值分析采用 $k$-$\varepsilon$ 方法，假设流动处于稳态（\textit{steady-state}）条件。
+\item 不研究壁面粗糙度效应，\textit{CFD} 中所有壁面均视为光滑。
+\end{enumerate}
+
+\cleardoublepagekosong
+
+% ============================================================
+\chapter{文献综述}
+
+\section{前人研究}
+
+本节汇总了与研究课题相关的已发表研究成果，旨在分析相关领域既有研究的深度，从而确定本研究的重要性。
+
+\begin{longtable}{
+	|>{\centering}p{0.5cm}
+	|p{3cm}
+	|>{\centering}p{1.5cm}
+	|p{7.5cm}|
+}
+\caption{前人研究汇总}\label{tab:penelitian-terdahulu}\\
+\hline
+\multicolumn{1}{|c|}{\textbf{序号}} & \multicolumn{1}{c|}{\textbf{作者}} & \textbf{年份} & \multicolumn{1}{c|}{\textbf{内容}}\\
+\hline
+\endfirsthead
+\hline
+\endhead
+1 & Gigih Erlangga Jati, Hartono Yudo, Kiryanto
+& 2025
+& \textbf{题目：} 先锋船 KM.\ Sabuk Nusantara 500~DWT 的发动机-螺旋桨匹配分析\newline
+\textbf{结论：} 本研究结果可作为进一步优化的依据，例如通过改变螺旋桨直径以在不同工况下获得更好性能。本研究不仅实现了螺旋桨与发动机的匹配，还支持可持续发展目标，以降低长期运营成本。\\
+\hline
+2 & Acmad Jamaluddin Sudaryono, Erifive Pranatal
+& 2024
+& \textbf{题目：} X 船因船体改装获得最优推进系统的发动机-螺旋桨匹配分析\newline
+\textbf{结论：} 改装前后船体阻力均有所增大。改装前阻力为 94.265~kN，改装后为 102.072~kN。适配螺旋桨类型为 B4-40，直径值为 1.873，效率值为 0.595。\\
+\hline
+3 & Deddy Chrismianto, Samuel, Kelly Lumbanraja
+& 2021
+& \textbf{题目：} 采用 \textit{CFD} 方法对拖船 B4 系列螺旋桨在改变直径、后倾角和螺距条件下的最大推力、扭矩和效率计算\newline
+\textbf{结论：} 螺旋桨的直径和螺距对推力及扭矩值有重要影响，直径和螺距越大，推力和扭矩值越大。\\
+\hline
+4 & Noufal Paravilayil Najeeb
+& 2016
+& \textbf{题目：} 集装箱船推进系统设计\newline
+\textbf{结论：} 本论文探讨了 1200~TEU 集装箱船推进系统的设计，主要目标是最大化水动力效率、降低燃油消耗，并确保船舶阻力、螺旋桨、主机及轴系之间的相互匹配。\\
+\hline
+5 & Muhammad Iqbal
+& 2023
+& \textbf{题目：} 采用 \textit{CFD} 方法对 15~GT 帆船案例 B 系列与 Kaplan 系列螺旋桨推力、扭矩和效率的优化分析\newline
+\textbf{结论：} B 系列螺旋桨的推力和扭矩较小，但效率高于 Kaplan 系列螺旋桨。\\
+\hline
+\end{longtable}
+
+\section{160 \textit{TEUs} 5000 DWT 集装箱船}
+
+集装箱船定义为专门设计用于运输国际标准集装箱（\textit{container}）的商船，舱内设有导槽系统（\textit{cell guides}）（Stopford, 2008）。
+
+巴淡岛某造船厂原有 5000~DWT 普通货船设计。为满足买方需求，该造船厂将 5000~DWT 普通货船改装为 160~TEUs 5000~DWT 集装箱船。
+
+\begin{table}[H]
+\centering
+\caption{160~\textit{TEUs} 5000~\textit{DWT} 集装箱船主尺度数据（私人文件，2025年）}\label{tab:dimensi-kapal}
+\begin{tabular}{| l | c c |}
+\hline
+\multicolumn{1}{|c|}{\textbf{主尺度}} & \multicolumn{2}{c|}{\textbf{实尺度}}\\\hline
+船型
+& \multicolumn{2}{c|}{集装箱船}
+\\\hline
+总长（LOA） & 93.5 & m\\\hline
+垂线间长（$L_{PP}$） & 91.7 & m\\\hline
+船宽（$B$） & 14.4 & m\\\hline
+甲板高度（$H$） & 7.3 & m\\\hline
+吃水（$T$） & 5.74 & m\\\hline
+\multirow[t]{2}{*}{服务航速（$V_s$)}
+& 10 & kn\\
+\cline{2-3}
+& 5.14 & m/s\\\hline
+$L_{WL}$ & 92.62 & m\\\hline
+弗劳德数（$Fr$） & 0.2201 & \\\hline
+$C_b$ & 0.7132 & \\\hline
+排水体积 & 5432.45 & m$^3$\\
+\hline
+\end{tabular}
+\end{table}
+
+\section{采用 \textit{Maxsurf Modeller} 软件进行船体三维建模}
+
+Maxsurf 是一款基于参数化曲面建模的船舶工程软件，旨在简化船舶几何设计过程 \citep{belga2018, aung2024}。该软件提供多种曲面功能，如剖面平面（\textit{section plane}）、水线面（\textit{water plane}）和纵剖面（\textit{buttock plane}）\citep{rawson2001}。
+
+为便于设计，Maxsurf 软件还提供控制点型值表功能（Maxsurf 中：Window $\rightarrow$ Control Point）\citep{hasan2024}。该型值表功能系统地将基于数值曲面的船体几何转换为离散坐标点数据，即 Maxsurf 中的型值表通过坐标生成曲面 \citep{aung2024}。Maxsurf 软件中的型值表功能可根据坐标点生成船体线图曲面，从而方便从文档到概念设计的转换；反之，型值表也可自动从船体线图中提取坐标，便于从概念设计到文档的转换 \citep{hasan2024}。
+
+\begin{longtable}[c]{| c | c | c | c | c | c |}
+\caption{\textit{Maxsurf} 控制点功能中的型值表（私人文件，2026年）}\label{tab:offset-maxsurf}\\
+\hline
+\textbf{曲面} & \textbf{行（水线）} & \textbf{列（截面）} & \textbf{纵向位置} & \textbf{偏距} & \textbf{高度}\\
+\hline
+\endfirsthead
+\hline
+\textbf{曲面} & \textbf{行（水线）} & \textbf{列（截面）} & \textbf{纵向位置} & \textbf{偏距} & \textbf{高度}\\
+\hline
+\endhead
+ & & & & & \\
+\hline
+\end{longtable}
+
+\section{船体阻力}
+
+船体阻力计算方法共有四类：传统方法与标准系列方法、基于回归的方法、直接模型试验方法，以及 \textit{CFD}（计算流体动力学）方法 \citep{carlton2018}。本研究将采用基于回归的 Holtrop-Mennen 方法、Hollenbach 方法，以及通过 \textit{Maxsurf Resistance} 软件实现的 Holtrop 回归方法，以及 \textit{CFD} 方法。
+
+\subsection{采用 \textit{Maxsurf Resistance} 软件计算船体阻力}
+
+Maxsurf 软件包含一个专为计算船体阻力而设计的数值仿真模块，采用基于计算机的经验方法。\textit{Maxsurf Resistance} 模块利用 Holtrop 方法预测不同速度下的船体阻力，并考虑船体形状、船首类型以及 ITTC-19 公式等因素，以提高水动力计算精度。Maxsurf 提供多种阻力计算方法，采用 Savitsky、Blount 与 Fox 以及 Wyman 等人提出的经验公式计算有效功率，适用于各类滑行型船体。
+
+\subsection{Holtrop-Mennen 方法计算船体阻力}
+
+\subsubsection{所需输入参数}
+
+关于 Holtrop-Mennen 方法适用范围的信息，相关文献中记载不多 \citep{birk2019}。综合相关数值，对于满足以下条件的情况，可期望获得合理的估算结果 \citep{birk2019}：
+\begin{align}
+Fr &\leq 0.45 \label{eq:fr-limit}\\
+0.55 &\leq C_P \leq 0.85 \label{eq:cp-limit}\\
+3.9 &\leq \frac{L}{B} \leq 9.5 \label{eq:lb-limit}
+\end{align}
+
+\small
+\begin{longtable}[c]{|p{6cm}|c|p{5.5cm}|}
+\caption{Holtrop-Mennen 方法必要和可选输入参数 \citep{birk2019}}\label{tab:input-holtrop}\\
+\hline
+\multicolumn{1}{|c|}{\textbf{参数}}
+& \textbf{符号}
+& \multicolumn{1}{c|}{\textbf{说明}}\\
+\hline
+\endfirsthead
+\hline
+\multicolumn{1}{|c|}{\textbf{参数}} & \textbf{符号} & \multicolumn{1}{c|}{\textbf{说明}}\\
+\hline
+\endhead
+\multicolumn{3}{|c|}{\textbf{必要参数}}\\
+\hline
+水线长
+& $L_{WL}$
+&\\
+\hline
+型宽（\textit{molded beam}）
+& $B$ &
+\\
+\hline
+型平均吃水（\textit{molded mean draft}）
+& $T$
+& 通常 $T = \tfrac{1}{2}(T_A+T_F)$\\
+\hline
+艉垂线处型吃水
+& $T_A$
+&\\
+\hline
+艏垂线处型吃水
+& $T_F$
+&\\
+\hline
+型排水体积
+& $V$
+& 亦可用：$C_B = V/(B\times T\times L_{WL})$\\
+\hline
+棱形系数（基于 $L_{WL}$）
+& $C_P$
+&\\
+\hline
+中横剖面系数 & $C_M$
+& 或 $C_M = C_B/C_P$\\
+\hline
+水线面系数
+& $C_{WP}$
+& 可能需要估算\\
+\hline
+纵向浮心位置
+& $\ell_{CB}$
+& 向前为正；以 $L_{WL}/2$ 为基准，单位为百分比\\
+\hline
+水线以上船舶及货物面积
+& $A_V$
+& 沿 $v_S$ 方向投影\\
+\hline
+浸没横剖面积
+& $A_T$
+& 静止时测量\\
+\hline
+球鼻艏横截面积
+& $A_{BT}$
+& 在艏垂线处测量\\
+\hline
+$A_{BT}$ 中心高于基线的高度
+& $h_B$
+& 须满足 $< 0.6\times T_F$\\
+\hline
+螺旋桨直径 & $D$  &\\
+\hline
+螺旋桨展开面积比
+& $A_E/A_O$
+&\\
+\hline
+艉部形状参数 & $C_{\text{stern}}$  &\\
+\hline
+\multicolumn{3}{|c|}{\textbf{可选参数}}\\
+\hline
+船体浸湿面积
+& $S$
+&\\
+\hline
+附体浸湿面积
+& $S_{APPi}$
+& 舭龙骨、稳定鳍、舵等\\
+\hline
+水线入角的一半
+& $i_E$
+&\\
+\hline
+艏侧推器隧道直径 & $d_{TH}$  &\\
+\hline
+\end{longtable}
+
+\begin{equation}
+C_{B(\text{w.r.t.}\ L_{WL})} = \left(\frac{L_{PP}}{L_{WL}}\right) C_{B(\text{w.r.t.}\ L_{PP})}
+\label{eq:cb-lwl}
+\end{equation}
+
+若纵向浮心位置尚未确定，可采用 \citet{guldhammer1965} 给出的最优 LCB 位置：
+\begin{equation}
+\ell_{CB} = -(0.44 \times Fr_{\text{design}} - 0.094)
+\label{eq:lcb-guldhammer}
+\end{equation}
+
+\subsubsection{浸湿面积}
+
+若船体静水浸湿面积（$S$）尚未通过静水力分析确定，可用以下公式进行估算（Holtrop 和 Mennen，1982）：
+\begin{equation}
+S = c_{23}\, L_{WL} (2T + B)\sqrt{C_M} + 2.38\,\frac{A_{BT}}{C_B}
+\label{eq:S-holtrop}
+\end{equation}
+\begin{equation}
+c_{23} = 0.453 + 0.4425 C_B - 0.2862 C_M - 0.003467\,\frac{B}{T} + 0.3696\, C_{WP}
+\label{eq:c23}
+\end{equation}
+
+式~(\ref{eq:c23})后经修正以提高预测精度（Holtrop，1988）：
+\begin{multline}
+S = L_{WL}(2T+B)\sqrt{C_M}\biggl[0.615989\,c_{23} + 0.111439\,C_M^{3/c_{23}}\\
++ 0.000571111\,C_{\text{stern}} + 0.245357\,\frac{c_{23}}{C_M}\biggr]\\
++ 3.45538\,A_T + \frac{A_{BT}}{C_B}\left(1.4660538 + \frac{0.5839497}{C_M}\right)
+\label{eq:S-holtrop2}
+\end{multline}
+
+艉部长度（$L_R$）作为附加输入参数 \citep{birk2019}：
+\begin{equation}
+L_R = L_{WL}\left(\frac{1 - C_P + 0.06\, C_P\, \ell_{CB}}{4\,C_P - 1}\right)
+\label{eq:LR}
+\end{equation}
+
+\subsection{Hollenbach 方法计算船体阻力}
+
+Hollenbach 建议保持在下表所列主尺度限制范围之内 \citep{birk2019}。
+
+\begin{longtable}[c]{|l|c|c|c|}
+\caption{所需输入数据 \citep{birk2019}}
+\label{tab:input-hollenbach}\\
+\hline
+\multicolumn{1}{|c|}{\textbf{参数}}
+& \textbf{符号}
+& \textbf{单位}
+& \textbf{范围}\\
+\hline
+船速 & $v_S$ & [m/s] & 排水型船舶\\
+\hline
+垂线间长 & $L_{PP}$ & [m] & 42 至 205\\
+\hline
+长宽比 & $L_{PP}/B$ & [--] & 4.71 至 7.11\\
+\hline
+宽吃水比 & $B/T$ & [--] & 1.99 至 4\\
+\hline
+螺旋桨直径与艉吃水比 & $D/T_A$ & [--] & 0.43 至 0.84\\
+\hline
+方形系数（基于 $L_{PP}$） & $C_B$ & [--] & 0.6 至 0.83\\
+\hline
+长度-排水量比 & $L_{PP}/\sqrt[3]{V}$ & [--] & 4.49 至 6.01\\
+\hline
+\end{longtable}
+
+\subsubsection{浸湿面积}
+
+形状因子 $k$ 按以下公式计算 \citep{birk2019}：
+\begin{multline}
+k = s_0 + s_1\!\left(\frac{L_{OS}}{L_{WL}}\right) + s_2\!\left(\frac{L_{WL}}{L_{PP}}\right)
+	+ s_3 C_B + s_4\!\left(\frac{L_{PP}}{B}\right)\\
+	+ s_5\!\left(\frac{B}{T}\right)
+	+ s_6\!\left(\frac{L_{PP}}{T}\right)
+	+ s_7\!\left(\frac{T_A-T_F}{L_{PP}}\right)
+	+ s_8\!\left(\frac{D}{T}\right)\\
+	+ k_{\text{rudders}}\,N_{\text{rudders}}
+	+ k_{\text{brackets}}\,N_{\text{brackets}}
+	+ k_{\text{bossings}}\,N_{\text{bossings}}
+\label{eq:k-hollenbach}
+\end{multline}
+\begin{equation}
+S = k \times L_{PP} \times (B + 2T)
+\label{eq:S-hollenbach}
+\end{equation}
+
+\begin{longtable}{| l | c | c | c | c |}
+\caption{浸湿面积估算系数 \citep{birk2019}}
+\label{tab:koef-basah}\\
+\hline
+\multirow{2}{*}{\textbf{系数}}
+& \multicolumn{2}{c|}{\textbf{单桨}}
+& \multicolumn{2}{c|}{\textbf{双桨}}\\
+\cline{2-5}
+& 设计吃水
+& 压载
+& 设计吃水（带球鼻）
+& 设计吃水（不带球鼻）\\
+\hline
+$s_0$ & $-0.6837$ & $0.8037$ & $-0.4319$ & $-0.0887$\\\hline
+$s_1$ & $0.2771$ & $0.2726$ & $0.1685$ & $0.0000$\\\hline
+$s_2$ & $0.6542$ & $0.7133$ & $0.5637$ & $0.5192$\\\hline
+$s_3$ & $0.6422$ & $0.6699$ & $0.5891$ & $0.5839$\\\hline
+$s_4$ & $0.0075$ & $0.0243$ & $0.0033$ & $-0.0130$\\\hline
+$s_5$ & $0.0275$ & $0.0265$ & $0.0134$ & $0.0050$\\\hline
+$s_6$ & $-0.0045$ & $-0.0061$ & $-0.0005$ & $-0.0007$\\\hline
+$s_7$ & $-0.4798$ & $0.2349$ & $-2.7932$ & $-0.9486$\\\hline
+$s_8$ & $0.0376$ & $0.0131$ & $0.0072$ & $0.0506$\\\hline
+$k_{\text{rudders}}$ & --- & --- & $0.0131$ & $0.0076$\\\hline
+$k_{\text{brackets}}$ & --- & --- & $-0.0030$ & $0.0036$\\\hline
+$k_{\text{bossings}}$ & --- & --- & $0.0061$ & $0.0049$\\\hline
+\end{longtable}
+
+\subsubsection{附体浸湿面积}
+
+\begin{equation}
+S_{APP} = S \times \left(p_1 + p_2 \times \exp\!\left[-\frac{L_{PP}\,T}{1000\text{ m}^2}\right]\right)
+\label{eq:SAPP-hollenbach}
+\end{equation}
+
+\subsubsection{阻力估算}
+
+Hollenbach 方法将阻力分为五个分量 \citep{birk2019}：
+\begin{enumerate}
+\item 无形状因子的摩擦阻力（\textit{frictional resistance}）$R_F$，
+\item 剩余阻力（\textit{residuary resistance}）$R_R$，
+\item 相关余量（\textit{correlation allowance}）$R_A$，
+\item 附体阻力（\textit{appendage resistance}）$R_{APP}$，以及
+\item 环境阻力（\textit{environmental resistance}）$R_{\text{env}}$。
+\end{enumerate}
+
+\subsubsection{平均剩余阻力}
+
+Hollenbach 剩余阻力系数定义为 \citep{birk2019}：
+\begin{equation}
+C_{RBT} = \frac{10 \times R_R}{\tfrac{1}{2}\,\rho\,v_S^2\,B\,T}
+\label{eq:CRBT}
+\end{equation}
+
+\subsubsection{\texorpdfstring{标准船体形状的 $C_R$}{标准船体形状的 CR}}
+
+\begin{equation}
+\tilde{C}_{R\text{std}} = b_{11} + b_{12} F_e + b_{13} F_e^2
+  + (b_{21} + b_{22} F_e + b_{23} F_e^2) C_B
+  + (b_{31} + b_{32} F_e + b_{33} F_e^2) C_B^2
+\label{eq:CRstd}
+\end{equation}
+
+\begin{equation}
+F_N = \frac{v_S}{\sqrt{2\,L_c}}
+\label{eq:FN-hollenbach}
+\end{equation}
+
+\begin{longtable}[c]{| l | c | c | c | c | c |}
+\caption{Hollenbach 方法标准剩余阻力系数计算系数 \citep{birk2019}}
+\label{tab:koef-CRstd}\\
+\endfirsthead
+\endhead
+\hline
+\multirow{2}{*} {\textbf{系数}}
+& \multicolumn{3}{c|}{\textbf{平均剩余阻力}}
+& \multicolumn{2}{c|}{\textbf{最小剩余阻力}}\\
+\cline{2-5}
+& 单桨/设计
+& 压载 & 双桨/设计
+& 单桨/设计
+& 双桨/设计\\
+\hline
+$b_{11}$	& $-0.57424$		& $-1.50162$	& $-5.34750$		& $-0.91424$	& $3.27279$\\
+\hline
+$b_{12}$	& $13.3893$		& $12.9678$	& $55.6532$		& $13.3893$	& $-44.1138$\\
+\hline
+$b_{13}$	& $90.5960$		& $-36.7985$	& $-114.905$		& $90.5960$ 	& $171.692$\\
+\hline
+$b_{21}$	& $4.66140$		& $5.55536$ & $19.2714$		& $4.66140$ 	& $-11.5012$\\
+\hline
+$b_{22}$	& $-39.7210$		& $-45.8815$	& $-192.388$	& $-39.7210$ 	& $166.559$\\
+\hline
+$b_{23}$	& $-351.483$		& $121.820$	& $388.333$ 		& $-351.483$ 	& $-644.456$\\
+\hline
+$b_{31}$ & $-1.14215$	& $-4.33571$	& $-14.3571$ 	& $-1.14215$ 	& $12.4626$\\
+\hline
+$b_{32}$ & $-12.3296$ 	& $36.0782$	& $142.738$		& $-12.3296$	& $-179.505$\\
+\hline
+$b_{33}$ & $459.254$ & $-85.3741$ & $-254.762$ & $459.254$ & $680.921$\\
+\hline
+\end{longtable}
+
+\subsubsection{修正因子}
+
+\begin{equation}
+C_{RBT} = \tilde{C}_{R\text{std}} \cdot k_{Fr} \cdot k_L \cdot k_{BT} \cdot k_{LB}
+  \cdot k_{LL} \cdot k_{AO} \cdot k_{Tr}^{a_7} \cdot k_{Pr}
+  \cdot N_{\text{rudders}}^{a_8} \cdot N_{\text{brackets}}^{a_9}
+  \cdot N_{\text{bossings}}^{a_{10}} \cdot N_{\text{thrusters}}
+\label{eq:CRBT-correction}
+\end{equation}
+
+临界弗劳德数：
+\begin{equation}
+Fr_{\text{crit}} = d_1 + d_2 C_B + d_3 C_B^2
+\label{eq:Frcrit}
+\end{equation}
+
+长度因子 $k_L$：
+\begin{equation}
+k_L = e_1 \left(\frac{L_{PP}}{\text{[m]}}\right)^{e_2}
+\label{eq:kL}
+\end{equation}
+
+\subsubsection{平均、最小与最大阻力}
+
+\begin{align}
+C_{T,\text{mean}} &= C_F + C_{R,\text{mean}} + C_A + C_{APP} + C_{\text{env}} \label{eq:CTmean}\\
+C_{T,\text{min}} &= C_F + C_{R,\text{min}} + C_A + C_{APP} + C_{\text{env}} \label{eq:CTmin}\\
+C_{T,\text{max}} &= h_1 \times C_{T,\text{mean}} \label{eq:CTmax}
+\end{align}
+
+\section{推进系数}
+
+根据 \citet{prihandanu2022} 的说明，需要计算从发动机到螺旋桨的功率传递，因此存在推进系数理论。推进系统传动方案：制动功率（BHP）传至轴功率（SHP），再传至传递功率（DHP），最终传至螺旋桨，转化为有效功率（EHP）和推力功率（THP）。每次从 BHP 传至 DHP 的过程中均存在能量损失。
+
+\subsection{有效功率（EHP）}
+
+有效功率（EHP）是推动船舶以某一速度航行所需的功率。
+\begin{align}
+EHP &= R_T \times v_S \label{eq:EHP1}\\
+EHP &= BHP \times PC \label{eq:EHP2}\\
+PC &= \eta_H \times \eta_O \times \eta_R \label{eq:PC}\\
+PC &= \frac{R_T \times v_S}{Q_b \times n \times 2\pi} \label{eq:PC2}
+\end{align}
+其中 $R_T$ 为船舶总阻力（kN），$v_S$ 为服务航速（m/s）。
+
+\subsection{推力功率（THP）}
+
+该功率为螺旋桨所产生的推力功率：
+\begin{equation}
+THP = \frac{EHP}{\eta_H}
+\label{eq:THP}
+\end{equation}
+\begin{equation}
+\eta_H = \frac{(1-t)}{(1-w)}
+\label{eq:etaH}
+\end{equation}
+其中 $\eta_H$ 为船体效率，$t$ 为推力减额系数，$w$ 为伴流分数。
+
+\subsection{传递功率（DHP）}
+
+该功率是传递至螺旋桨前的功率：
+\begin{equation}
+DHP = \frac{EHP}{Q_c}
+\label{eq:DHP}
+\end{equation}
+\begin{equation}
+Q_c = \eta_H \times \eta_0 \times \eta_{rr}
+\label{eq:Qc}
+\end{equation}
+其中 $Q_c$ 为推进系数，$\eta_0$ 为推进效率，$\eta_{rr}$ 为相对旋转效率。
+
+\subsection{轴功率（SHP）}
+
+SHP 是与从齿轮箱到轴封区域的船舶传动轴系相关的功率：
+\begin{equation}
+SHP = \frac{DHP}{\eta_s}
+\label{eq:SHP}
+\end{equation}
+其中 $\eta_s$ 为轴系传动损失效率。
+
+\subsection{制动功率（BHP）}
+
+BHP 即制动功率，是船舶传动系统传动轴所承受的功率：
+\begin{equation}
+BHP_{SCR} = \frac{SHP}{\eta_g}
+\label{eq:BHPSCR}
+\end{equation}
+\begin{equation}
+BHP_{MCR} = \frac{BHP_{SCR}}{0.85}
+\label{eq:BHPMCR}
+\end{equation}
+
+\section{螺旋桨几何形状与特性}
+
+\subsection{螺旋桨螺距}
+
+螺距本质上是螺旋桨桨叶截面在假设于固体流体中旋转一整圈时所走过的轴向距离。几何螺距的变化与流体流速直接相互作用，在不同船舶运营条件下产生最优推力 \citep{carlton2018}。
+
+\subsection{螺旋桨后倾角}
+
+在船舶推进研究中，后倾角（\textit{rake}）是指桨叶相对于垂直于轴线方向的倾斜角，目的是调节叶尖与船体之间的距离 \citep{carlton2018}。
+
+\subsection{螺旋桨斜切角}
+
+斜切角（\textit{skew}）定义为在投影视图中螺旋桨参考线与从轴心通过最外侧截面轮廓中点的连线之间所形成的角度；其设计可为平衡式斜切或偏置式斜切 \citep{ebrahimi2019}。
+
+\subsection{翼型弦长}
+
+弦长（\textit{chord length}）定义为各径向叶片位置（$r/R$）处前缘与后缘之间的直线距离。
+
+\subsection{翼型弯度}
+
+弯度（\textit{camber}）是翼型截面中弧线（\textit{mean line}）与弦线（\textit{chord line}）之间的距离。弯度线或中线用于确定偏离弦线的程度。
+
+\subsection{翼型厚度}
+
+厚度（\textit{thickness}）定义为翼型截面上下表面之间的垂直距离，沿弦向变化，影响压力分布及桨叶结构强度。
+
+\subsection{叶面积比（BAR）}
+
+面积比（\textit{area ratio}）以相对于螺旋桨盘面积的形式定义。共有三种面积比：
+\begin{enumerate}
+\item 投影叶面积比（\textit{Projected Blade Area Ratio}）：沿轴向投影面积与盘面积之比（B--C）；
+\item 展开叶面积比（\textit{Developed Blade Area Ratio}，DAR）：展开后外轮廓线所围面积与盘面积之比（A--D）；
+\item 张开叶面积比（\textit{Expanded Blade Area Ratio}，EAR）：张开后外轮廓线所围面积与盘面积之比（A'--D'）。
+\end{enumerate}
+
+\section{螺旋桨系列}
+
+\subsection{B 系列螺旋桨}
+
+B 系列螺旋桨通常用符号 BZ--AE/A0$\times$100 表示，其中 B 代表"B 系列"，$Z$ 为叶片数，$AE/AO\times100$ 为展开叶面积比（EAR）乘以 100 \citep{carlton2018}。
+
+\begin{longtable}[c]{| c | c | c | c | c | c | c |}
+\caption{瓦赫宁根 \textit{B-Screw Series} 3 叶螺旋桨尺度（Oosterveld 和 van Ossanen，1975年）}
+\label{tab:bseries-3blade}\\
+\hline
+\multirow{2}{*}{$r/R$}
+& \multirow{2}{*}{$\frac{C_r Z}{D (A_E/A_O)}$}
+& \multirow{2}{*}{$a_r/C_r$}
+& \multirow{2}{*}{$b_r/C_r$}
+& \multicolumn{2}{c|}{$s_r/D = a_r - b_r Z$}\\
+\cline{5-6}
+& & & & $A_r$ & $B_r$\\
+\hline
+0.2 & 1.633 & 0.616 & 0.35 & 0.0526 & 0.004\\
+\hline
+0.3 & 1.832 & 0.611 & 0.35 & 0.0464 & 0.0035\\
+\hline
+0.4 & 2.000 & 0.599 & 0.35 & 0.0402 & 0.003\\
+\hline
+0.5 & 2.120 & 0.583 & 0.355 & 0.034 & 0.0025\\
+\hline
+0.6 & 2.186 & 0.558 & 0.389 & 0.0278 & 0.002\\
+\hline
+0.7 & 2.168 & 0.526 & 0.442 & 0.0216 & 0.0015\\
+\hline
+0.8 & 2.127 & 0.481 & 0.478 & 0.0154 & 0.001\\
+\hline
+0.9 & 1.657 & 0.400 & 0.5 & 0.0092 & 0.0005\\
+\hline
+1.0 & 0 & 0 & 0 & 0.003 & 0\\
+\hline
+\end{longtable}
+
+\small
+\begin{longtable}[c]{| c| c| c| c| c| c| c|}
+\caption{瓦赫宁根 \textit{B-Screw Series} 4、5、6、7 叶螺旋桨尺度（Oosterveld 和 van Ossanen，1975年）}
+\label{tab:bseries-4blade}\\
+\hline
+\multirow{2}{*}{$r/R$}
+& \multirow{2}{*}{$\frac{C_r Z}{D (A_E/A_O)}$}
+& \multirow{2}{*}{$a_r/C_r$}
+& \multirow{2}{*}{$b_r/C_r$}
+& \multicolumn{2}{c|}{$s_r/D = a_r - b_r Z$}\\
+\cline{5-6}
+ & & & & $A_r$ & $B_r$\\
+\hline
+0.2 	& 1.662 	& 0.617 	& 0.35		& 0.0526 	& 0.004\\\hline
+0.3 	& 1.882 	& 0.613 	& 0.35 		& 0.0464 	& 0.0035\\\hline
+0.4 	& 2.050 	& 0.601 	& 0.351		& 0.0402 	& 0.003\\\hline
+0.5 	& 2.152 	& 0.586 	& 0.355 	& 0.034 	& 0.0025\\\hline
+0.6 	& 2.187 	& 0.561 	& 0.389 	& 0.0278 	& 0.002\\\hline
+0.7 	& 2.144 	& 0.524 	& 0.443 	& 0.0216 	& 0.0015\\\hline
+0.8 	& 1.970 	& 0.463 	& 0.479 	& 0.0154 	& 0.001\\\hline
+0.9 	& 1.582 	& 0.351 	& 0.5 		& 0.0092 	& 0.0005\\\hline
+1.0 	& 0 		& 0 		& 0 		& 0.003 	& 0\\
+\hline
+\end{longtable}
+
+用于计算 $y_{\text{FACE}}$ 和 $y_{\text{BACK}}$ 的列表值 $V_1$ 和 $V_2$（Oosterveld 和 van Ossanen，1975年，表 2.10--2.13）与以下公式配合使用：
+\begin{align}
+y_{\text{FACE},(r/R)_i, P_i} &= V_{1,(r/R)_i,P_i} \times (S_{r,(r/R)_i} - S_{te}) \label{eq:yface1}\\
+y_{\text{FACE},(r/R)_i, P_i} &= V_{1,(r/R)_i,P_i} \times (S_{r,(r/R)_i} - D\times S_{te_i}) \label{eq:yface2}\\
+y_{\text{BACK},(r/R)_i,P_i} &= (V_{1,(r/R)_i,P_i} + V_{2,(r/R)_i,P_i}) \times (S_{r,(r/R)_i} - S_{te}) + S_{te} \label{eq:yback1}\\
+y_{\text{BACK},(r/R)_i,P_i} &= (V_{1,(r/R)_i,P_i} + V_{2,(r/R)_i,P_i}) \times (S_{r,(r/R)_i} - S_{le}) + S_{le} \label{eq:yback2}\\
+S_{r,(r/R)_i} &= (A_{r,(r/R)_i} - B_{r,(r/R)_i} \times Z) \times D \label{eq:Sr}
+\end{align}
+
+B 系列多项式公式：
+\begin{equation}
+K_T = \sum_{n=1}^{39} C_n \left(J\right)^{s_n} \left(\frac{P}{D}\right)^{t_n}
+  \left(\frac{A_E}{A_O}\right)^{u_n} (Z)^{v_n}
+\label{eq:KT-bseries}
+\end{equation}
+
+\begin{equation}
+K_Q = \sum_{n=1}^{47} C_n \left(J\right)^{s_n} \left(\frac{P}{D}\right)^{t_n}
+  \left(\frac{A_E}{A_O}\right)^{u_n} (Z)^{v_n}
+\label{eq:KQ-bseries}
+\end{equation}
+
+\begin{longtable}[c]{|c|c|c|c|c|c|}
+\caption{瓦赫宁根 \textit{B-Series} $K_T$ 多项式（Ray 和 Bernitsas，1981年；Oosterveld 和 van Ossanen，1975年）}
+\label{tab:KT-polynomial}\\
+\hline
+$n$ & $C$ & $s$ (J) & $t$ (P/D) & $u$ ($A_E/A_O$) & $v$ (Z)\\
+\hline
+1 & 0.00880496		& 0 & 0 & 0 & 0\\\hline
+2 & $-0.204554$ 	& 1 & 0 & 0 & 0\\\hline
+3 & 0.166351 		& 0 & 1 & 0 & 0\\\hline
+4 & 0.158114 		& 0 & 2 & 0 & 0\\\hline
+5 & $-0.147581$ 	& 2 & 0 & 1 & 0\\\hline
+6 & $-0.481497$ 	& 1 & 1 & 1 & 0\\\hline
+7 & 0.415437 		& 0 & 2 & 1 & 0\\\hline
+8 & 0.0144043 		& 0 & 0 & 0 & 1\\\hline
+9 & $-0.0530054$ 	& 2 & 0 & 0 & 1\\\hline
+10 & 0.0143481 	& 0 & 1 & 0 & 1\\\hline
+11 & 0.0606826 	& 1 & 1 & 0 & 1\\\hline
+12 & $-0.0125894$	& 0 & 0 & 1 & 1\\\hline
+13 & 0.0109689 	& 1 & 0 & 1 & 1\\\hline
+14 & $-0.133698$ 	& 0 & 3 & 0 & 0\\\hline
+15 & 0.00638407 	& 0 & 6 & 0 & 0\\\hline
+16 & $-0.00132718$	& 2 & 6 & 0 & 0\\\hline
+17 & 0.168496 		& 3 & 0 & 1 & 0\\\hline
+18 & $-0.0507214$ 	& 0 & 0 & 2 & 0\\\hline
+19 & 0.0854559 	& 2 & 0 & 2 & 0\\\hline
+20 & $-0.0504475$ & 3 & 0 & 2 & 0\\\hline
+21 & 0.010465 & 1 & 6 & 2 & 0\\\hline
+22 & $-0.00648272$		& 2 & 6 & 2 & 0\\\hline
+23 & $-0.00841728$		& 0 & 3 & 0 & 1\\\hline
+24 & 0.0168424 		& 1 & 3 & 0 & 1\\\hline
+25 & $-0.00102296$ 	& 3 & 3 & 0 & 1\\ \hline
+26 & $-0.0317791$ 		& 0 & 3 & 1 & 1\\ \hline
+27 & 0.018604 			& 1 & 0 & 2 & 1\\ \hline
+28 & $-0.00410798$ 	& 0 & 2 & 2 & 1\\ \hline
+29 & $-0.000606848$ 	& 0 & 0 & 0 & 2\\ \hline
+30 & $-0.0049819$ 		& 1 & 0 & 0 & 2\\ \hline
+31 & 0.0025983 		& 2 & 0 & 0 & 2\\\hline
+32 & $-0.000560528$ 	& 3 & 0 & 0 & 2\\\hline
+33 & $-0.00163652$ 	& 1 & 2 & 0 & 2\\\hline
+34 & $-0.000328787$ 	& 1 & 6 & 0 & 2\\\hline
+35 & 0.000116502 		& 2 & 6 & 0 & 2\\\hline
+36 & 0.000690904 		& 0 & 0 & 1 & 2\\\hline
+37 & 0.00421749 		& 0 & 3 & 1 & 2\\ \hline
+38 & 0.0000565229 		& 3 & 6 & 1 & 2\\ \hline
+39 & $-0.00146564$ 	& 0 & 3 & 2 & 2\\ \hline
+\end{longtable}
+
+对于雷诺数 $2\times10^6 \leq Rn \leq 2\times10^9$，采用以下方程进行修正 \citep{carlton2018}：
+\begin{multline}
+\Delta K_T = 0.000353485
+  - 0.00333758\,J^2\,\tfrac{A_E}{A_O}
+  - 0.00478125\,J\,\tfrac{P}{D}\,\tfrac{A_E}{A_O}\\
+  + 0.000257792\,(\log Rn-0.301)^2\,J^2\,\tfrac{A_E}{A_O}\\
+  + 0.0000643192\,(\log Rn-0.301)\,J^2\,\left(\tfrac{P}{D}\right)^6\\
+  - 0.0000110636\,(\log Rn-0.301)\,J^2\,\left(\tfrac{P}{D}\right)^6\\
+  - 0.0000276305\,(\log Rn-0.301)\,J^2\,\tfrac{A_E}{A_O}\,Z\\
+  + 0.0000954\,(\log Rn-0.301)\,J\,\tfrac{P}{D}\,\tfrac{A_E}{A_O}\,Z\\
+  + 0.0000032049\,(\log Rn-0.301)\,J\,\left(\tfrac{P}{D}\right)^3\,\tfrac{A_E}{A_O}\,Z^2
+\label{eq:DeltaKT}
+\end{multline}
+
+\begin{multline}
+\Delta K_Q = 0.000591412
+  + 0.00696898\,\tfrac{P}{D}
+  - 0.0000666654\,\left(\tfrac{P}{D}\right)^6 Z
+  + 0.0160818\,\left(\tfrac{A_E}{A_O}\right)^2\\
+  - 0.000938091\,(\log Rn-0.301)\,\tfrac{P}{D}
+  - 0.00059593\,(\log Rn-0.301)\,\left(\tfrac{P}{D}\right)^2\\
+  + 0.0000782099\,(\log Rn-0.301)^2\,\left(\tfrac{P}{D}\right)^2\\
+  + 0.0000052199\,(\log Rn-0.301)\,J^2\,\tfrac{A_E}{A_O}\,Z\\
+  - 0.00000088528\,(\log Rn-0.301)^2\,J\,\tfrac{P}{D}\,\tfrac{A_E}{A_O}\,Z\\
+  + 0.0000230171\,(\log Rn-0.301)\,\left(\tfrac{P}{D}\right)^6 Z\\
+  - 0.00000184341\,(\log Rn-0.301)^2\,\left(\tfrac{P}{D}\right)^6 Z\\
+  - 0.00400252\,(\log Rn-0.301)\,\left(\tfrac{A_E}{A_O}\right)^2\\
+  + 0.000220915\,(\log Rn-0.301)^2\,\left(\tfrac{A_E}{A_O}\right)^2
+\label{eq:DeltaKQ}
+\end{multline}
+
+\subsection{AU 系列螺旋桨}
+
+日本 AU 系列螺旋桨是瓦赫宁根 B 系列的补充系列；然而在日本以外地区，该系列的普及程度尚不及 B 系列 \citep{carlton2018}。Yazaki（1962年）报告的该系列包含叶片数为 4 至 7 的螺旋桨，叶面积比范围为 0.40--0.758（Carlton，2018年）。
+
+\begin{longtable}[c]{|l|c|c|c|c|c|c|c|c|c|}
+\caption{AU 系列螺旋桨技术规格 \citep{carlton2018}}
+\label{tab:AU-spec}\\
+\hline
+\multicolumn{1}{|c|}{\textbf{叶片数}}
+& \textbf{4}
+& \textbf{4}
+& \textbf{5}
+& \textbf{5}
+& \textbf{6}
+& \textbf{6}
+& \textbf{6}
+& \textbf{7}
+& \textbf{7}\\
+\hline
+直径（mm）	& 250 	& 250 	& 250 & 250 & 250 & 250 & 250 & 250 & 250\\\hline
+毂径比 		& 0.18	& 0.18	& 0.18 & 0.18 & 0.18 & 0.18 & 0.18 & 0.18 & 0.18\\\hline
+EAR & 0.4 & 0.55 & 0.5 & 0.65 & 0.7 & 0.7 & 0.55 & 0.65 & 0.758\\\hline
+叶片厚度比 & 0.05 & 0.05 & 0.05 & 0.05 & 0.05 & 0.05 & 0.05 & 0.05 & 0.05\\\hline
+后倾角 & 10 & 0 & 10 & 0 & 10 & 0 & -- & 10 & 0\\\hline
+\end{longtable}
+
+\begin{longtable}[c]{|l|c|c|c|c|c|c|c|c|}
+\caption{AU 系列螺旋桨几何参数（Yazaki，1958年）}\label{tab:AU-geometry}\\
+\hline
+ & \multicolumn{4}{c|}{\textbf{第一系列}} & \multicolumn{4}{c|}{\textbf{第二系列}}\\
+\hline
+模型编号 & \textbf{1142} & \textbf{1135} & \textbf{1143} & \textbf{1144} & \textbf{1145} & \textbf{1146} & \textbf{1143} & \textbf{1147}\\\hline
+叶片数 & 4 & 5 & 6 & 7 & 4 & 5 & 6 & 7\\\hline
+直径（mm） & 250 & 250 & 250 & 250 & 250 & 250 & 250 & 250\\\hline
+毂径比 & 0.18 & 0.18 & 0.18 & 0.18 & 0.18 & 0.18 & 0.18 & 0.18\\\hline
+螺距比 & 0.8 & 0.8 & 0.8 & 0.8 & 0.8 & 0.8 & 0.8 & 0.8\\\hline
+EAR & 0.65 & 0.65 & 0.65 & 0.65 & 0.433 & 0.542 & 0.65 & 0.758\\\hline
+叶片厚度比 & 0.05 & 0.05 & 0.05 & 0.05 & 0.05 & 0.05 & 0.05 & 0.05\\\hline
+最大叶宽比 & 0.367 & 0.294 & 0.245 & 0.210 & 0.245 & 0.245 & 0.245 & 0.245\\\hline
+0.7R 处弯度比 & 0.047 & 0.059 & 0.071 & 0.082 & 0.071 & 0.071 & 0.071 & 0.071\\\hline
+0.7R 处间距比 & 1.502 & 1.502 & 1.502 & 1.502 & 2.253 & 1.803 & 1.502 & 1.287\\\hline
+\end{longtable}
+
+\section{\textit{Engine-Propeller Matching}（发动机-螺旋桨匹配）}
+
+发动机-螺旋桨匹配（EPM）的基本概念是使船舶的 $K_T$ 值与螺旋桨的 $K_T$ 值相等 \citep{prihandanu2022sistem}。通过找到船舶 $K_T$ 曲线与螺旋桨 $K_T$ 曲线的交点，可得到特定航速下的船舶推力值。$K_T$ 公式调整为：
+
+\begin{equation}
+K_{T,\text{kapal}} = \frac{T}{\rho\,v_A^2\,D^2} \times J^2
+\label{eq:KT-kapal}
+\end{equation}
+\begin{equation}
+J = \frac{V_A^2}{n^2 D^2}
+\label{eq:J}
+\end{equation}
+\begin{equation}
+T = \frac{R_T}{(1-t)}
+\label{eq:T}
+\end{equation}
+\begin{equation}
+V_A = (1-w)\,V_S
+\label{eq:VA}
+\end{equation}
+
+\begin{table}[H]
+\centering
+\caption{$K_T$、$K_{T\text{-SM}}$ 计算示例表 \citep{prihandanu2022sistem}}
+\label{tab:KT-table}
+\begin{tabular}{|c|c|c|c|}
+\hline
+$J$ & $J^2$ & $K_T$ 试验 & $K_T$ 服务\\
+\hline
+0 & & &\\\hline
+0.1 & & &\\\hline
+0.2 & & &\\\hline
+0.3 & & &\\\hline
+0.4 & & &\\\hline
+0.5 & & &\\\hline
+0.6 & & &\\\hline
+0.7 & & &\\\hline
+0.8 & & &\\\hline
+0.9 & & &\\\hline
+1.0 & & &\\\hline
+1.1 & & &\\\hline
+1.2 & & &\\\hline
+1.3 & & &\\\hline
+1.4 & & &\\\hline
+\end{tabular}
+\end{table}
+
+螺旋桨转速：
+\begin{equation}
+n_{\text{prop}} = \frac{V_A}{J \times D}
+\label{eq:nprop}
+\end{equation}
+\begin{equation}
+K_T = \frac{T}{\rho\,V_A^2\,D^2} \times J^2
+\label{eq:KT-cfd}
+\end{equation}
+\begin{equation}
+K_Q = \frac{Q}{\rho\,V_A^2\,D^3} \times J^2
+\label{eq:KQ-cfd}
+\end{equation}
+\begin{equation}
+Q = K_Q \times \rho \times D_b^5 \times n^2
+\label{eq:Q}
+\end{equation}
+\begin{equation}
+\eta = \frac{J}{2\pi}\,\frac{K_T}{K_Q}
+\label{eq:eta}
+\end{equation}
+
+速度预报：
+\begin{equation}
+DHP = \frac{Q \times 2\pi \times n_{\text{prop}}}{\eta_{rr}}
+\label{eq:DHP-calc}
+\end{equation}
+\begin{equation}
+EHP_a = DHP \times P_c
+\label{eq:EHPa}
+\end{equation}
+\begin{equation}
+P_c = \eta_{rr} \times \eta_p \times \eta_H
+\label{eq:Pc2}
+\end{equation}
+\begin{equation}
+\eta_H = \frac{1-t}{1-w}
+\label{eq:etaH2}
+\end{equation}
+\begin{equation}
+EHP_{\text{engine}} = \frac{1}{2}\,\rho\,C_T\,S\,v_S
+\label{eq:EHPengine}
+\end{equation}
+\begin{equation}
+\lambda = \frac{1}{2}\,\rho\,C_T\,S
+\label{eq:lambda}
+\end{equation}
+\begin{equation}
+V_S^3 = \frac{\lambda}{EHP_d}
+\label{eq:VS3}
+\end{equation}
+\begin{equation}
+V_S = (V_S^3)^{1/3}
+\label{eq:VS}
+\end{equation}
+\begin{equation}
+SHP = DHP \times \eta_{snb}
+\label{eq:SHP2}
+\end{equation}
+\begin{equation}
+BHP_{MCR} = DHP \times \eta_G
+\label{eq:BHPmcr2}
+\end{equation}
+
+根据 Adji（2005年）的理论，若发动机功率处于其最大连续额定功率（MCR）的 80--85\%，则称为匹配状态（Adji，2005年）。
+
+\section{发动机运行余量}
+
+服务余量，即平均服务工况下所需功率与满载试航工况所需功率之差，取决于船舶的任务剖面。典型服务余量值在 15\% 至 35\% 之间，具体取决于船舶航线的平均气候条件。
+
+\section{螺旋桨适用性}
+
+螺旋桨适用性的判定分为两个方面：螺旋桨空化（与桨叶周围流体变化有关）和螺旋桨强度（与材料有关）\citep{prihandanu2022sistem}。
+
+\subsubsection{Burril 空化判据}
+
+螺旋桨叶背的空化程度受 Burril 图限制。空化临界条件：
+\begin{equation}
+\sigma_{0.7R} = \frac{188.2 + 19.62\,h}{V_A^2 + 4.83\,n^2 D^2}
+\label{eq:sigma07R}
+\end{equation}
+\begin{equation}
+\tau_{C,\text{propeller}} = \frac{T}{0.5\,\rho\,v_R^2\,A_P}
+\label{eq:tauC}
+\end{equation}
+\begin{equation}
+A_P = A_E\!\left(1.067 - 0.229\,\frac{P}{D}\right)
+\label{eq:AP}
+\end{equation}
+\begin{equation}
+A_0 = \pi\!\left(\frac{D}{2}\right)^2
+\label{eq:A0}
+\end{equation}
+\begin{equation}
+A_e = A_0\!\left(\frac{A_e}{A_0}\right)
+\label{eq:Ae}
+\end{equation}
+
+$\tau_C$ 值分为 3 个限制范围 \citep{prihandanu2022sistem}：
+\begin{align}
+\tau_{C,\text{下限}} &= 0.21\,(\sigma - 0.04)^{0.46} \label{eq:tauC-lower}\\
+\tau_{C,\text{上限（2\%--5\%）}} &= 0.28\,(\sigma - 0.03)^{0.57} \label{eq:tauC-mid}\\
+\tau_{C,\text{下限（10\%--15\%）}} &= 0.43\,(\sigma - 0.02)^{0.71} \label{eq:tauC-upper}
+\end{align}
+\begin{equation}
+v_R = \sqrt{v_A^2 + (0.7\,\pi\,n\,D)^2}
+\label{eq:vR}
+\end{equation}
+\begin{equation}
+\sigma = \frac{\rho g h + P_{AT} - P_V}{0.5\,\rho\,v_R^2}
+\label{eq:sigma}
+\end{equation}
+
+\section{计算流体动力学（CFD）}
+
+所有计算均使用 \textit{Ansys Fluent} CFD 软件。流动仿真通过采用有限体积离散方法求解雷诺平均 Navier-Stokes（RANSE）方程来实现。
+
+\subsection{前处理（Pre-Processing）}
+
+前处理是 CFD 分析的第一阶段。在此阶段，确定待求解问题的几何形状。本阶段须完成以下工作：
+\begin{enumerate}
+\item 定义仿真模型的几何形状。
+\item 网格划分（\textit{Meshing}），将模型划分为更小的网格单元。
+\item 选择边界条件。
+\item 定义流体属性。
+\item 规定边界条件参数。
+\end{enumerate}
+
+\subsection{求解（Processing）}
+
+求解阶段涉及从数值角度将流动问题表述为流动域的定义及相关初始条件和边界条件的设定。
+
+\subsection{后处理（Post-Processing）}
+
+最后阶段为后处理，对 CFD 分析结果进行评估。
+
+\subsection{$k$-$\varepsilon$ 湍流模型}
+
+$k$-$\varepsilon$ 模型是最常用的湍流模型之一。该模型增加了两个输运方程来模拟湍流：第一个变量为湍动能（$k$），第二个变量为湍流耗散率（$\varepsilon$）。其输运方程为：
+\begin{equation}
+\frac{\partial k}{\partial t} + U_j\,\frac{\partial k}{\partial x_j}
+= \tau_{ij}\,\frac{\partial U_i}{\partial x_j} - \varepsilon
++ \frac{\partial}{\partial x_j}\!\left[\left(\nu + \frac{\nu_T}{\sigma_k}\right)
+  \frac{\partial k}{\partial x_j}\right]
+\label{eq:k-epsilon}
+\end{equation}
+
+\section{误差计算}
+
+\subsubsection{均方根误差（RMSE）}
+
+\begin{equation}
+RMSE = \sqrt{\frac{\sum_{t=1}^{n}(x_t - f_t)^2}{n}}
+\label{eq:RMSE}
+\end{equation}
+
+\subsubsection{平均绝对百分比误差（MAPE）}
+
+\begin{equation}
+MAPE = \sum_{t=1}^{n}\frac{|x_t - f_t|}{x_t} \times 100\%
+\label{eq:MAPE}
+\end{equation}
+
+\begin{longtable}[c]{|c|l|}
+\caption{MAPE 值等级划分}
+\label{tab:mape-nilai}\\
+\hline
+\textbf{MAPE}
+& \multicolumn{1}{|c|}{\textbf{判断标准}}\\
+\hline
+$<10\% $ 		& 非常好\\\hline
+$10$--$20\%$ 	& 好\\\hline
+$20$--$50\%$ 	& 尚可/勉强合格\\\hline
+$>50\%$ 		& 差\\
+\hline
+\end{longtable}
+
+\cleardoublepagekosong
+
+% ============================================================
+% 第三章 研究方法
+% ============================================================
+\chapter{研究方法}
+
+\section{研究流程图}
+
+% 流程图 1（图 3.1）
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=1.4cm]
+\node (mulai) [startstop] {开始};
+\node (ident) [process, below=of mulai] {问题识别};
+\node (studi) [process, below=of ident] {文献调研};
+\node (pengum) [process, below=of studi] {数据收集};
+\node (modelling) [process, below=of pengum] {采用 Maxsurf\\Modeller 进行\\船体三维建模};
+\node (holtrop) [process, below=of modelling] {采用 Holtrop-Mennen\\和 Hollenbach 方法\\计算船体阻力};
+\node (maxcfd) [process, below=of holtrop] {采用 Maxsurf 和\\CFD 计算船体阻力};
+\node (connA) [connector, below=of maxcfd] {A};
+\node (datasrc) [data, left=2.2cm of studi] {1. 研究论文\\2. 毕业论文\\3. 书籍\\4. 网络};
+\node (dataprop) [data, left=2.2cm of pengum] {1. B 系列与 AU\\系列螺旋桨数据\\2. 160 TEUs\\5000 DWT 集装箱\\船型值表数据};
+\draw [arrow] (mulai) -- (ident);
+\draw [arrow] (ident) -- (studi);
+\draw [arrow] (studi) -- (pengum);
+\draw [arrow] (pengum) -- (modelling);
+\draw [arrow] (modelling) -- (holtrop);
+\draw [arrow] (holtrop) -- (maxcfd);
+\draw [arrow] (maxcfd) -- (connA);
+\draw [arrow] (datasrc) -- (studi);
+\draw [arrow] (dataprop) -- (pengum);
+\end{tikzpicture}
+\caption{研究流程图（1）}
+\label{fig:flowchart1}
+\end{figure}
+
+% 流程图 2（图 3.2）
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=1.2cm]
+\node (connA) [connector] {A};
+\node (validMAPE) [decision, below=of connA] {阻力误差验证\\MAPE $<10\%$？};
+\node (pemilihan) [process, below=of validMAPE] {B 系列或 AU 系列\\螺旋桨计算与选型};
+\node (dataprop) [data, left=3cm of pemilihan] {B 系列与\\AU 系列\\螺旋桨数据};
+\node (pengecekan) [process, below=of pemilihan] {检验所选螺旋桨\\空化及材料适用性};
+\node (kelayakan) [decision, below=of pengecekan] {空化及材料\\适用性满足？};
+\node (model3d) [process, below=of kelayakan] {所选螺旋桨\\三维建模};
+\node (validmodel) [decision, below=of model3d] {螺旋桨三维模型\\验证 MAPE $<10\%$？};
+\node (simcfd) [process, below=of validmodel] {采用 CFD 仿真\\所选螺旋桨};
+\node (validKT) [decision, below=of simcfd] {用 CFD 验证\\KT-KQ-J 值\\MAPE $<10\%$？};
+\node (rearrange) [process, right=2.5cm of validKT] {重新调整螺旋桨};
+\node (perhDaya) [process, below=of validKT] {计算功率及\\主机与齿轮箱\\需求};
+\node (dataengine) [data, left=3cm of perhDaya] {主机与\\齿轮箱数据};
+\node (epm) [process, below=of perhDaya] {发动机-螺旋桨\\匹配};
+\node (apakahMatch) [decision, below=of epm] {发动机-螺旋桨\\匹配是否满足？};
+\node (connB) [connector, below=of apakahMatch] {B};
+\draw [arrow] (connA) -- (validMAPE);
+\draw [arrow] (validMAPE) -- node[right,font=\small]{是} (pemilihan);
+\draw [arrow] (dataprop) -- (pemilihan);
+\draw [arrow] (pemilihan) -- (pengecekan);
+\draw [arrow] (pengecekan) -- (kelayakan);
+\draw [arrow] (kelayakan) -- node[right,font=\small]{是} (model3d);
+\draw [arrow] (kelayakan.east) -- ++(2,0) node[above,font=\small]{否} |- (pemilihan.east);
+\draw [arrow] (model3d) -- (validmodel);
+\draw [arrow] (validmodel) -- node[right,font=\small]{是} (simcfd);
+\draw [arrow] (validmodel.east) -- ++(1,0) node[above,font=\small]{否} |- (model3d.east);
+\draw [arrow] (simcfd) -- (validKT);
+\draw [arrow] (validKT) -- node[right,font=\small]{是} (perhDaya);
+\draw [arrow] (validKT) -- node[above,font=\small]{否} (rearrange);
+\draw [arrow] (rearrange.north) -- ++(0,0.5) -| (simcfd.east);
+\draw [arrow] (dataengine) -- (perhDaya);
+\draw [arrow] (perhDaya) -- (epm);
+\draw [arrow] (epm) -- (apakahMatch);
+\draw [arrow] (apakahMatch) -- node[right,font=\small]{是} (connB);
+\draw [arrow] (apakahMatch.west) -- ++(-1.5,0) node[above,font=\small]{否} |- (pemilihan.west);
+\end{tikzpicture}
+\caption{研究流程图（2）}
+\label{fig:flowchart2}
+\end{figure}
+
+% 流程图 3（图 3.3）
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=1.5cm]
+\node (connB) [connector] {B};
+\node (analisa) [process, below=of connB] {数据分析\\与讨论};
+\node (kesimpulan) [process, below=of analisa] {结论与建议};
+\node (selesai) [startstop, below=of kesimpulan] {结束};
+\draw [arrow] (connB) -- (analisa);
+\draw [arrow] (analisa) -- (kesimpulan);
+\draw [arrow] (kesimpulan) -- (selesai);
+\end{tikzpicture}
+\caption{研究流程图（3）}
+\label{fig:flowchart3}
+\end{figure}
+
+\section{数据来源}
+
+DTMB 螺旋桨数据来自 Boswell（1971年）。Kaplan Ka5-75 数据来自 \citet{carlton2018}。船舶数据来自廖内省的造船厂。
+
+\begin{table}[H]
+\centering
+\caption{本研究所用 160~\textit{TEUs} 5000~\textit{DWT} 集装箱船主尺度数据（私人文件，2026年）}
+\label{tab:dimensi-kapal-bab3}
+\begin{tabular}{| l | c c |}
+\hline
+\multicolumn{1}{|c|}{\textbf{主尺度}} & \multicolumn{2}{c|}{\textbf{实尺度}}\\\hline
+船型
+& \multicolumn{2}{c|}{集装箱船}
+\\\hline
+总长（LOA） & 93.5 & m\\\hline
+垂线间长（$L_{PP}$） & 91.7 & m\\\hline
+船宽（$B$） & 14.4 & m\\\hline
+甲板高度（$H$） & 7.3 & m\\\hline
+吃水（$T$） & 5.74 & m\\\hline
+\multirow[t]{2}{*}{服务航速（$V_s$)}
+& 10 & kn\\
+\cline{2-3}
+& 5.14 & m/s\\\hline
+$L_{WL}$ & 92.62 & m\\\hline
+弗劳德数（$Fr$） & 0.2201 & \\\hline
+$C_b$ & 0.7132 & \\\hline
+排水体积 & 5432.45 & m$^3$\\
+\hline
+\end{tabular}
+\end{table}
+
+\section{研究变量}
+
+本研究的自变量如下：
+\begin{enumerate}
+\item 前进系数（$J$），作为确定船舶与螺旋桨推力系数（$K_T$）交点坐标的变量。
+\end{enumerate}
+\vspace{\baselineskip}
+
+本研究的因变量如下：
+\begin{enumerate}
+\item 获得螺旋桨效率（$\eta$）值。
+\end{enumerate}
+\vspace{\baselineskip}
+
+本研究的控制变量/固定变量如下：
+\begin{enumerate}
+\item 船体设计采用巴淡岛 KTU 造船厂 160~TEUs 5000~DWT 集装箱船。
+\item 螺旋桨直径固定为 2.733~m，依据巴淡岛 KTU 造船厂 160~TEUs 5000~DWT 集装箱船设计。
+\item 单桨船。
+\item 船速（$V_s$）固定为 10 节，来自造船厂数据。
+\item 仿真采用实尺度船体尺度。
+\item 仿真采用实尺度螺旋桨尺度。
+\end{enumerate}
+
+\section{研究活动计划}
+
+研究活动历时 6 个月，从 2025 年 12 月至 2026 年 6 月。
+
+\small
+\begin{longtable}[c]{cp{4.5cm}ccccccc}
+\caption{研究活动时间表}\label{tab:jadwal}\\
+\toprule
+\textbf{序号} & \textbf{活动} & \textbf{权重} & \textbf{12月} & \textbf{1月} & \textbf{2月} & \textbf{3月} & \textbf{4月} & \textbf{5--6月}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{序号} & \textbf{活动} & \textbf{权重} & \textbf{12月} & \textbf{1月} & \textbf{2月} & \textbf{3月} & \textbf{4月} & \textbf{5--6月}\\
+\midrule
+\endhead
+1 & 问题识别 & 1\% & \checkmark & & & & &\\
+2 & 文献调研 & 1\% & \checkmark & & & & &\\
+3 & 数据收集 & 1\% & \checkmark & & & & &\\
+4 & 采用 Maxsurf 进行船体三维建模 & 15\% & & \checkmark & & & &\\
+5 & 阻力计算 & 4\% & & \checkmark & & & &\\
+6 & 船舶 $K_T$ 计算 & 3\% & & \checkmark & & & &\\
+7 & 螺旋桨三维建模 & 20\% & & & \checkmark & & &\\
+8 & 螺旋桨模型验证 & 1\% & & & \checkmark & & &\\
+9 & CFD 仿真 $K_T$-$K_Q$-$J$ 曲线 & 30\% & & & \checkmark & \checkmark & \checkmark &\\
+10 & 主机与齿轮箱选型 & 10\% & & & & & & \checkmark\\
+11 & 发动机-螺旋桨匹配 & 10\% & & & & & & \checkmark\\
+12 & 分析与讨论 & 2\% & & & & & & \checkmark\\
+13 & 结论与建议 & 2\% & & & & & & \checkmark\\
+\midrule
+ & \textbf{合计} & \textbf{100\%} & & & & & &\\
+\bottomrule
+\end{longtable}
+
+\section{研究步骤}
+
+\subsection{问题识别}
+
+本毕业设计的第一阶段聚焦于识别和阐明与 160~TEUs 5000~DWT 集装箱船发动机-螺旋桨匹配分析相关的问题，重点涉及 B 系列和 AU 系列螺旋桨，并采用计算流体动力学数值方法进行验证。
+
+\subsection{文献调研}
+
+文献调研阶段旨在收集与所选课题相关的现有文献信息。
+
+\subsection{数据收集}
+
+本阶段所需数据为支撑本研究进行的相关数据，包括巴淡岛 KTU 造船厂 160~TEUs 5000~DWT 集装箱船的线型图数据，以及 B 系列和 AU 系列螺旋桨数据。
+
+\subsection{获取船体阻力值}
+
+\subsubsection{Holtrop-Mennen 方法计算船体阻力}
+
+本阶段采用 Holtrop-Mennen 方法计算船体阻力值。
+
+\subsubsection{Hollenbach 方法计算船体阻力}
+
+本阶段采用 Hollenbach 方法计算船体阻力值。
+
+\subsubsection{采用 \textit{Maxsurf Resistance} 软件计算船体阻力}
+
+船体阻力值由 \textit{Maxsurf Resistance} 软件仿真结果获取。
+
+\begin{longtable}[c]{cc}
+\caption{总阻力值}\label{tab:tahanan-total}\\
+\toprule
+$V_s$（节） & 阻力（kN）\\
+\midrule
+\endfirsthead
+\toprule
+$V_s$（节） & 阻力（kN）\\
+\midrule
+\endhead
+10 & \\
+\bottomrule
+\end{longtable}
+
+\begin{longtable}[c]{cc}
+\caption{加入海浪余量后的阻力值}\label{tab:tahanan-sea-margin}\\
+\toprule
+$V_s$（节） & 阻力（kN）\\
+\midrule
+\endfirsthead
+\toprule
+$V_s$（节） & 阻力（kN）\\
+\midrule
+\endhead
+10 & \\
+\bottomrule
+\end{longtable}
+
+\subsubsection{采用计算流体动力学计算船体阻力}
+
+本阶段采用 \textit{Ansys Fluent} CFD 软件计算船体阻力值。
+
+\subsection{求取伴流分数与推力减额系数}
+
+\begin{longtable}[c]{ccc}
+\caption{伴流分数与推力减额系数值}\label{tab:wake-td}\\
+\toprule
+$V_s$（节） & $t$（CFD） & $w$（CFD）\\
+\midrule
+\endfirsthead
+\toprule
+$V_s$（节） & $t$（CFD） & $w$（CFD）\\
+\midrule
+\endhead
+10 & &\\
+\bottomrule
+\end{longtable}
+
+\subsection{求取船舶 $K_T$ 值}
+
+本阶段根据式~(\ref{eq:KT-kapal})，确定船舶在前进系数（$J$）坐标处的 $K_T$ 值。
+
+\subsection{B 系列或 AU 系列螺旋桨选型}
+
+本阶段从 B 系列与 AU 系列螺旋桨的计算结果中，选取效率最高的螺旋桨。
+
+\subsection{螺旋桨适用性验证}
+
+\subsubsection{采用 Burril 图验证螺旋桨空化适用性}
+
+本阶段采用 Burril 图计算螺旋桨空化。
+
+\subsection{螺旋桨三维模型绘制}
+
+螺旋桨三维模型首先采用 OpenProp PropCAD 软件绘制，作为螺旋桨几何初步建模。在 PropCAD 软件中完成桨叶绘制后，导出至 SolidWorks 进行完整三维实体建模，包括螺旋桨毂的绘制。
+
+\subsubsection{螺旋桨三维模型验证}
+
+进行模型验证，以防止建模数据输入错误。
+
+\begin{table}[H]
+\centering
+\label{tab:validasi-area}
+\caption{所选螺旋桨面积验证}
+\begin{tabular}[c]{|c|p{2cm}|c|c|c|p{2.2cm}|p{1.6cm}|c|}
+\hline
+\textbf{序号}
+& \textbf{螺旋桨系列}
+& $A_O$
+& $A_E/A_O$
+& $A_E$
+& \textbf{SolidWorks 模型面积}
+& \textbf{实体总面积}
+& \textbf{误差（\%）}\\
+\hline
+1 		& $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ \\\hline
+$\cdots$ 	& $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ \\\hline
+\end{tabular}
+\end{table}
+
+\subsection{采用 CFD 数值方法验证螺旋桨 $K_T$--$K_Q$--$J$ 值}
+
+本阶段采用 Ansys Fluent 软件确定螺旋桨的推力（$T$）和扭矩（$Q$）值。包含几何建模、网格划分、设置、求解和结果等步骤。
+
+\subsubsection{几何建模}
+
+螺旋桨导入 Ansys 后，建立圆柱形流体域作为边界条件。旋转域为圆柱形，尺寸为 $1D + 0.5$ m。螺旋桨出流区域长度为 $5D$（自旋转域起），入流区域长度为 $2D$。
+
+\subsubsection{网格划分}
+
+建立边界条件后，进行网格划分。
+\begin{enumerate}
+\item 物理优先选项：CFD
+\item 求解器：Fluent
+\end{enumerate}
+
+\subsubsection{设置}
+
+确定各流体域的边界条件设置，包括静止域或旋转域。
+
+\subsubsection{求解}
+
+按照设置阶段所定义的参数进行仿真求解。
+
+\subsubsection{结果}
+
+本阶段获取螺旋桨扭矩（$Q$）和推力（$T$）的计算结果。
+
+\paragraph{用敞水曲线验证 $K_T$-$K_Q$-$\eta$}
+
+\begin{longtable}[c]{ccccccc}
+\caption{$K_T$-$K_Q$-$J$ 图读取结果}\label{tab:KT-KQ-J-reading}\\
+\toprule
+序号 & 系列 & $P/D$ & $J$ & $K_T$ & $10K_Q$ & $\eta$\\
+\midrule
+\endfirsthead
+\toprule
+序号 & 系列 & $P/D$ & $J$ & $K_T$ & $10K_Q$ & $\eta$\\
+\midrule
+\endhead
+1 & & -- & 0.1 & & &\\
+2 & & -- & 0.2 & & &\\
+3 & & -- & 0.3 & & &\\
+4 & & -- & 0.4 & & &\\
+5 & & -- & 0.5 & & &\\
+6 & & -- & 0.6 & & &\\
+7 & & -- & 0.7 & & &\\
+8 & & -- & 0.8 & & &\\
+9 & & -- & 0.9 & & &\\
+10 & & -- & 1.0 & & &\\
+11 & & -- & 1.1 & & &\\
+\bottomrule
+\end{longtable}
+
+\paragraph{推力与扭矩误差计算}
+
+\begin{longtable}[c]{cccccccc}
+\caption{采用 MAPE 计算螺旋桨推力误差结果}\label{tab:error-thrust}\\
+\toprule
+序号 & 系列 & $P/D$ & $J$ & \multicolumn{2}{c}{推力（$T$）} & 推力误差（\%）\\
+\cmidrule(lr){5-6}
+ & & & & 计算值 & 仿真值 &\\
+\midrule
+\endfirsthead
+\toprule
+序号 & 系列 & $P/D$ & $J$ & \multicolumn{2}{c}{推力（$T$）} & 推力误差（\%）\\
+\cmidrule(lr){5-6}
+ & & & & 计算值 & 仿真值 &\\
+\midrule
+\endhead
+1 & & & & & &\\
+\bottomrule
+\end{longtable}
+
+\begin{table}[H]
+\centering
+\caption{采用 MAPE 计算螺旋桨扭矩误差结果}
+\label{tab:error-torque}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+\multirow{2}{*}{序号}
+& \multirow{2}{*}{系列}
+& \multirow{2}{*}{$P/D$}
+& \multirow{2}{*}{$J$}
+& \multicolumn{2}{c|}{扭矩（$Q$）}
+& \multirow{2}{*}{扭矩误差（\%）}\\
+\cline{5-6}
+ & & & & 计算值 & 仿真值 &\\
+\hline
+1 & & -- & & & &\\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{确定螺旋桨与船舶 $K_T$ 交点}
+
+本阶段确定船舶 $K_T$ 与螺旋桨 $K_T$ 值的交点坐标，以获取 $K_T$-$K_Q$-$J$-$\eta$ 值。
+
+\subsection{获取主机功率值}
+
+本阶段计算所需主机功率。
+
+\subsubsection{主机与齿轮箱选型}
+
+在获得有效阻力数据后，可继续计算所需主机功率，以确定所需主机规格。
+
+\subsection{发动机-螺旋桨匹配}
+
+本阶段确定计算得到的运行曲线与主机目录螺旋桨曲线之间的匹配工作点。
+
+\subsection{结论与建议}
+
+本阶段将阐述已完成数据分析与处理的结论。
+
+\cleardoublepagekosong
+
+% ============================================================
+%  参考文献
+% ============================================================
+\titleformat{\chapter}[block]
+  {\centering\bfseries\fontsize{12}{12}\selectfont}
+  {}{}{}
+\titlespacing{\chapter}{0pt}{0pt}{6pt}
+\nocite{*}
+\bibliography{references}
+
+\end{document}
