@@ -1,0 +1,19 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+% Standalone: Daftar Isi + artikel. Kompilasi: XeLaTeX -> XeLaTeX
+\documentclass[12pt,a4paper,oneside,openright,onecolumn]{book}
+\usepackage{subfiles}
+\input{../../preamble}
+
+\begin{document}
+\hdrAung
+\frontmatter
+\clearpage
+\tableofcontents
+\clearpage
+
+\mainmatter
+
+\subfile{1-hydrodynamic-optimisation}
+
+\end{document}

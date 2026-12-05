@@ -1,0 +1,22 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+% ============================================================================
+%  main.tex -- Aung et al., mengikuti template Bertram_English / Birk
+%  Kompilasi: XeLaTeX -> XeLaTeX  (TeXworks / MiKTeX).
+% ============================================================================
+\documentclass[12pt,a4paper,oneside,openright,onecolumn]{book}
+\usepackage{subfiles}
+\input{\subfix{preamble}}
+
+\begin{document}
+\hdrBabDaftarIsi
+\frontmatter
+\clearpage
+\tableofcontents
+\clearpage
+
+\mainmatter
+
+\subfile{Materi/1/1-hydrodynamic-optimisation}
+
+\end{document}
