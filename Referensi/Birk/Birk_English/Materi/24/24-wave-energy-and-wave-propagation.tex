@@ -1,0 +1,372 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{24}
+\babSetup
+
+\setcounter{chapter}{23}
+\chapter{Wave Energy and Wave Propagation}
+\hdrBab{24}
+
+The preceding chapter discusses wave kinematics and the distribution of wave particle velocities, accelerations, and dynamic pressure throughout the water column underneath a long crested wave. In this chapter, we will use these results to define the energy contained in a regular wave and how the wave and its energy propagate. The results will form the basis for a brief discussion of ship wave resistance in the following chapter.
+
+\section*{Learning Objectives}
+At the end of this chapter students will be able to:
+\begin{itemize}[leftmargin=1.8em, itemsep=3pt]
+  \item distinguish between the kinematic energy and potential energy of waves
+  \item describe and discuss how wave energy propagates
+  \item compute group velocity and energy density of waves
+\end{itemize}
+
+\section{Wave Propagation}
+
+\margintitle{Wave elevation}
+Over the time of a single wave period $T$ a wave travels the distance of one wave length $L_w$. We used this to define the phase velocity $c = \omega/k$ in Equation~(19.5). See also Section~22.2. Figure~\ref{fig:24-1} depicts a wave in 13 time instances during one wave period ($\omega t \in [0, 2\pi]$). The wave crest, marked with a small triangle $\triangledown$, travels exactly one wave length from $kx = 0$ to $kx = 2\pi$.
+
+\margintitle{Water particles}
+It is important to understand that the wave elevation is propagating but not the water particles. In the center of Figure~\ref{fig:24-1} at $kx = 2\pi$, a particle (small dot) is tracked over one wave period. On average, it stays in the same position. Its horizontal and vertical excursions are equal to the wave amplitude $\pm\zeta_a$. If you look closely, you will notice that the dot marking the water particle is not always exactly on the plotted wave contour. This is most evident at the locations of maximum horizontal excursion. The apparent discrepancy is a consequence of the linearization of the free surface boundary conditions. The harmonic wave elevation $\zeta = \zeta_a \cos(kx - \omega t)$ is only truly valid for vanishing wave amplitude or more precisely if $2\zeta_a/L_w \ll 1$.
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig24-1-wave-propagation-particle}}
+  \caption{Propagation of wave profile and the movement of a water particle over one wave period}
+  \label{fig:24-1}
+\end{figure}
+
+\margintitle{Mass transport in steep waves}
+The larger the wave steepness $H/L_w$, the less accurate is the sinusoidal wave profile. In fact, as mentioned previously, in steep waves the particle paths are no longer closed loops, and a slow but steady mass transport occurs in the direction of wave propagation.
+
+\margintitle{Effects of finite water depths}
+Once the water depth $h$ is less than half the wave length, the sea bottom begins to affect the way a wave propagates. Did you ever wonder why waves always roll onto a beach with their crests and troughs parallel to the shoreline? As a wave moves from deeper into shallower water, its wave length becomes shorter. Figure~\ref{fig:24-2} shows the wave length $L_w$ as a function of water depth $h$ for a selection of wave periods $T$. The wave length stays constant in deep water where $2h > L_w$.
+
+A decreasing wave length causes the wave number $k$ to increase. As a consequence, the wave phase velocity $c = \omega/k$ must decrease, i.e.\ a wave slows down as it moves into shallower water. Figure~\ref{fig:24-3} shows waves approaching a beach. Further offshore, in deeper water, waves move in the direction of prevailing winds. In the figure, waves travel at an oblique angle with respect to the beach. The parts of waves closer to shore will be affected first by the decreasing water depth. Those parts will slow down while the parts further offshore are still traveling at the original phase velocity. The difference in phase velocity causes the wave to turn and eventually its crest becomes parallel to the shoreline. As it further approaches the beach, the front of a wave continues to slow down. The wave becomes higher and steeper, and it will eventually break if the steepness exceeds $H/L_w > 1/7$ (Michell, 1893).
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig24-2-wavelength-vs-depth}}
+  \caption{Wave length $L_w$ as a function of water depth $h$ for constant wave period $T$}
+  \label{fig:24-2}
+\end{figure}
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig24-3-decreasing-depth-refraction}}
+  \caption{Effect of gradually decreasing water depth $h$ on wave propagation and direction}
+  \label{fig:24-3}
+\end{figure}
+
+\section{Wave Energy}
+
+Whoever has sailed through a storm at sea or watched waves crashing into a sea wall has experienced the destructive force of waves first hand. In fact, waves carry so much energy that it is a potential source of renewable power. The Bureau of Ocean Energy Management states on its web pages (\url{https://www.boem.gov/Ocean-Wave-Energy/}) that in the United States alone the recoverable wave power along the U.S. shelf edge would amount to more than 1000~TWh/yr (i.e.\ tera-watt hours per year), which is enough to power millions of homes.
+
+\margintitle{Contributions to wave energy}
+Waves contain two forms of energy:
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=4pt]
+  \item Kinetic energy: In the previous chapter we discussed the motion of water particles in waves. Obviously, if a mass of fluid moves, it possesses kinetic energy.
+  \item Potential energy: The water surface at a selected point moves up and down in a way similar to the movement of a mass hanging from a spring. In fact, when a wave crest passes, fluid elements have to be lifted above their equilibrium condition. The necessary work done by the flow is converted into potential energy in the gravity field.
+\end{enumerate}
+
+Below, both forms of energy are computed and, as before, it is assumed that the wave is regular and its wave steepness is small enough to apply linear wave theory.
+
+\subsection{Kinetic wave energy}
+
+\margintitle{Kinetic energy}
+Figure~\ref{fig:24-4} shows a slice of ocean $V$ which is one wave length $L_w$ long, has a width of $b$ in $y$-direction, and stretches from the ocean floor at $z = -h$ to the calm water level $z = 0$. The wave propagates in $x$-direction and the wave crests are parallel to the $y$-axis (long crested wave). The volume is cut into small volumes $\mathrm{d}V$ of size
+\begin{equation}
+  \mathrm{d}V = \mathrm{d}x\,\mathrm{d}z\,b
+  \label{eq:24-1}
+\end{equation}
+
+The kinetic energy contained in the volume $\mathrm{d}V$ is
+\begin{equation}
+  \mathrm{d}E_{\text{kin}} = \frac{1}{2}\,\rho\,|\underline{v}|^2\,\mathrm{d}V
+  \label{eq:24-2}
+\end{equation}
+
+\setcounter{figure}{3}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig24-4-kinetic-energy-control-volume}}
+  \caption{Kinetic energy $E_{\text{kin}}$ in the control volume $V$ spanning one wave length $L_w$ in $x$-direction}
+  \label{fig:24-4}
+\end{figure}
+
+Obviously, the total kinetic energy in the fluid space $V$ is found by integrating $\mathrm{d}E_{\text{kin}}$ across the volume.
+\begin{equation}
+  E_{\text{kin}} = \int\limits_{V} \frac{1}{2}\,\rho\,|\underline{v}|^2\,\mathrm{d}V
+  \label{eq:24-3}
+\end{equation}
+
+Since the flow is planar in the $x$-$z$-plane, the volume integral reduces to a 2D integral over wave length and water depth. The components of the velocity vector $\underline{v}^T = (u, w)$ are given by Equations~(23.12) and (23.13).
+\begin{align}
+  E_{\text{kin}} &= \frac{1}{2}\,\rho\,b \int\limits_{-h}^{0}\int\limits_{0}^{L_w} \left(u^2 + w^2\right) \mathrm{d}x\mathrm{d}z \nonumber \\
+  &= \frac{1}{2}\,\rho\,b \left(\frac{\zeta_a \omega}{\sinh(kh)}\right)^2 \int\limits_{-h}^{0}\int\limits_{0}^{L_w} \bigl[\cosh^2(kz + kh)\cos^2(\theta) \nonumber \\
+  &\qquad\qquad\qquad\qquad\qquad + \sinh^2(kz + kh)\sin^2(\theta)\bigr]\,\mathrm{d}x\mathrm{d}z
+  \label{eq:24-4}
+\end{align}
+
+\margintitle{Simplifying the integrand}
+As a first step, the integrand is simplified using the following identities for the hyperbolic cosine and sine functions.
+\[
+  \cosh(\alpha) = \frac{1}{2}\left(\mathrm{e}^{\alpha} + \mathrm{e}^{-\alpha}\right) \qquad \text{and} \qquad \sinh(\alpha) = \frac{1}{2}\left(\mathrm{e}^{\alpha} - \mathrm{e}^{-\alpha}\right)
+\]
+from which follow the relationships
+\[
+  \cosh^2(\alpha) = \frac{1}{4}\left(\mathrm{e}^{2\alpha} + \mathrm{e}^{-2\alpha} + 2\right) \qquad \text{and} \qquad \sinh^2(\alpha) = \frac{1}{4}\left(\mathrm{e}^{2\alpha} + \mathrm{e}^{-2\alpha} - 2\right)
+\]
+
+Setting $\alpha = kz + kh$, the integrand in Equation~\eqref{eq:24-4} becomes
+\begin{align*}
+  &\cosh^2(\alpha)\cos^2(\theta) + \sinh^2(\alpha)\sin^2(\theta) \\
+  &\qquad = \frac{1}{4}\left[\left(\mathrm{e}^{2\alpha} + \mathrm{e}^{-2\alpha} + 2\right)\cos^2(\theta) + \left(\mathrm{e}^{2\alpha} + \mathrm{e}^{-2\alpha} - 2\right)\sin^2(\theta)\right] \\
+  &\qquad = \frac{1}{4}\left[\left(\mathrm{e}^{2\alpha} + \mathrm{e}^{-2\alpha}\right)\left(\cos^2(\theta) + \sin^2(\theta)\right) + 2\left(\cos^2(\theta) - \sin^2(\theta)\right)\right] \\
+  &\qquad = \frac{1}{4}\left[\left(\mathrm{e}^{2\alpha} + \mathrm{e}^{-2\alpha}\right) + 2\left(\cos^2(\theta) - \sin^2(\theta)\right)\right]
+\end{align*}
+
+For the second part, we used the identity $1 = \cos^2(\theta) + \sin^2(\theta)$.
+
+Further, with $\cos(2\theta) = \cos^2(\theta) - \sin^2(\theta)$ we finally get a much simpler form of the integrand:
+\begin{align}
+  &\cosh^2(\alpha)\cos^2(\theta) + \sinh^2(\alpha)\sin^2(\theta) \nonumber \\
+  &\qquad\qquad = \frac{1}{2}\Bigl[\cosh(2kz + 2kh) + \cos(2kx - 2\omega t)\Bigr]
+  \label{eq:24-5}
+\end{align}
+
+This expression captures the magnitude of velocity $|\underline{v}|$ as a function of $x$ and $z$.
+
+\margintitle{Integration}
+Equation~\eqref{eq:24-4} is rewritten based on the result~\eqref{eq:24-5}:
+\begin{align}
+  E_{\text{kin}} &= \rho\,b \left(\frac{\zeta_a \omega}{\sinh(kh)}\right)^2 \left\{\int\limits_{-h}^{0}\int\limits_{0}^{L_w} \cosh(2kz + 2kh)\,\mathrm{d}x\mathrm{d}z \right. \nonumber \\
+  &\qquad\qquad\qquad\qquad\qquad \left. + \int\limits_{-h}^{0}\int\limits_{0}^{L_w} \cos(2kx - 2\omega t)\,\mathrm{d}x\mathrm{d}z\right\}
+  \label{eq:24-6}
+\end{align}
+
+The remaining two integrals are of standard form.
+
+The integrand of the first integral in Equation~\eqref{eq:24-6} is independent of $x$. The $x$-integration simply yields a factor of one wave length and the integral becomes:
+\begin{align}
+  \int\limits_{-h}^{0}\int\limits_{0}^{L_w} \cosh(2kz + 2kh)\,\mathrm{d}x\mathrm{d}z &= L_w \int\limits_{-h}^{0} \cosh(2kz + 2kh)\,\mathrm{d}z \nonumber \\
+  &= L_w \left[\frac{1}{2k}\sinh(2kz + 2kh)\right]_{-h}^{0} \label{eq:24-7} \\
+  &= \frac{L_w}{2k}\sinh(2kh) \nonumber
+\end{align}
+
+The second integrand in Equation~\eqref{eq:24-6} is only a function of $x$ and time $t$. Integration over the water depth yields the factor $h$. However, the remaining integral over the wave length vanishes.
+\begin{align}
+  \int\limits_{-h}^{0}\int\limits_{0}^{L_w} \cos(2kx - 2\omega t)\,\mathrm{d}x\mathrm{d}z &= h \int\limits_{0}^{L_w} \cos(2kx - 2\omega t)\,\mathrm{d}x = h \left[\frac{\sin(2kx - 2\omega t)}{2k}\right]_{0}^{L_w} \nonumber \\
+  &= h \left[\frac{\sin(2kx)\cos(2\omega t) - \cos(2kx)\sin(2\omega t)}{2k}\right]_{0}^{L_w} \label{eq:24-8} \\
+  &= 0 \nonumber
+\end{align}
+
+\margintitle{Kinetic energy in control volume $V$}
+With the results from Equations~\eqref{eq:24-7} and \eqref{eq:24-8}, we obtain from Equation~\eqref{eq:24-4} the kinetic wave energy in the control volume $V$:
+\[
+  E_{\text{kin}} = \rho\,b\,L_w \left(\frac{\zeta_a \omega}{2\sinh(kh)}\right)^2 \frac{1}{2k}\sinh(2kh)
+\]
+
+Utilizing that $\sinh(2kh) = 2\sinh(kh)\cosh(kh)$ results in
+\begin{equation}
+  E_{\text{kin}} = \frac{1}{4}\,\rho\,b\,L_w\,\zeta_a^2 \left(\frac{\omega^2 \cosh(kh)}{k \sinh(kh)}\right)
+  \label{eq:24-9}
+\end{equation}
+
+The ratio of hyperbolic cosine and sine is equivalent to the reciprocal hyperbolic tangent:
+\begin{equation}
+  \frac{\cosh(kh)}{\sinh(kh)} = \frac{1}{\tanh(kh)}
+  \label{eq:24-10}
+\end{equation}
+
+The resulting expression may be simplified based on the dispersion relation~(22.41).
+\begin{equation}
+  \frac{\omega^2}{k\tanh(kh)} = g
+  \label{eq:24-11}
+\end{equation}
+
+Thus, the kinetic energy contained in our control volume $V$ is
+\begin{equation}
+  E_{\text{kin}} = \frac{1}{4}\,\rho\,g\,\zeta_a^2\,b\,L_w
+  \label{eq:24-12}
+\end{equation}
+
+\margintitle{Kinetic wave energy density}
+The kinetic energy per unit ocean surface is known as kinetic wave energy density. We divide Equation~\eqref{eq:24-12} by the area of the free surface $b\,L_w$.
+\begin{equation}
+  \overline{E}_{\text{kin}} = \frac{E_{\text{kin}}}{b\,L_w} = \frac{1}{4}\,\rho\,g\,\zeta_a^2
+  \label{eq:24-13}
+\end{equation}
+
+Note that the energy density is independent of water depth and wave frequency. It is solely a function of the squared wave amplitude.
+
+\subsection{Potential wave energy}
+
+\margintitle{Potential energy}
+Potential energy in a gravity field is determined by the gravitational acceleration, elevation above a datum level, and mass of the object. When calculating the potential wave energy, we consider the work done when a volume of water is lifted above the calm water level. Figure~\ref{fig:24-5} shows a piece of the free surface. We consider a small volume $\mathrm{d}V$ of length $\mathrm{d}x$, width $b$, and height equal to the local wave elevation $\zeta$. Its mass will be
+\begin{equation}
+  \mathrm{d}m = \rho\,\mathrm{d}V = \rho\,b\,\zeta\,\mathrm{d}x
+  \label{eq:24-14}
+\end{equation}
+
+\setcounter{figure}{4}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig24-5-potential-energy-element}}
+  \caption{Change in potential energy $E_{\text{pot}}$ when a fluid element is lifted above the calm water level}
+  \label{fig:24-5}
+\end{figure}
+
+The center of a mass element $\mathrm{d}m$ is lifted above the calm water surface by half of its height. The work necessary for the lift is equal to the change in potential energy.
+\begin{equation}
+  \mathrm{d}E_{\text{pot}} = g\,\frac{\zeta}{2}\,\mathrm{d}m = \frac{1}{2}\,\rho\,g\,b\,\zeta^2\,\mathrm{d}x
+  \label{eq:24-15}
+\end{equation}
+
+The same work has to be done to depress the free surface. Outside the range of a progressing wave elevation, overall mass distribution remains unchanged and water fills the control volume. Therefore, changes in potential energy occur at the free surface only.
+
+\margintitle{Potential wave energy}
+We integrate Equation~\eqref{eq:24-15} over one wave length $x \in [0, L_w]$.
+\begin{align}
+  E_{\text{pot}} &= \frac{1}{2}\,\rho\,g\,b \int\limits_{0}^{2\pi} \zeta^2\,\mathrm{d}x \nonumber \\
+  &= \frac{1}{2}\,\rho\,g\,b \int\limits_{0}^{2\pi} \zeta_a^2 \cos^2(kx - \omega t)\,\mathrm{d}x \label{eq:24-16} \\
+  &= \frac{1}{2}\,\rho\,g\,b\,\zeta_a^2 \left[\frac{x}{2} - \frac{1}{4k}\sin(2kx - 2\omega t)\right]_{0}^{L_w} \nonumber \\
+  &= \frac{1}{2}\,\rho\,g\,b\,\zeta_a^2 \left(\frac{L_w}{2} - 0\right) \nonumber
+\end{align}
+
+Thus, the potential energy distributed over one wave length is equal to the kinetic energy.
+\begin{equation}
+  E_{\text{pot}} = \frac{1}{4}\,\rho\,g\,\zeta_a^2\,b\,L_w
+  \label{eq:24-17}
+\end{equation}
+
+\margintitle{Potential wave energy density}
+The potential wave energy density is
+\begin{equation}
+  \overline{E}_{\text{pot}} = \frac{E_{\text{pot}}}{b\,L_w} = \frac{1}{4}\,\rho\,g\,\zeta_a^2
+  \label{eq:24-18}
+\end{equation}
+
+\setcounter{figure}{5}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig24-6-energy-density-distribution}}
+  \caption{Wave energy density distribution of a regular wave over one wave cycle according to linear wave theory}
+  \label{fig:24-6}
+\end{figure}
+
+\subsection{Total wave energy density}
+
+The total energy density is equal to the sum of kinetic and potential wave energy density. According to linear wave theory, the energy density of a regular wave amounts to
+\begin{equation}
+  \overline{E} = \overline{E}_{\text{pot}} + \overline{E}_{\text{kin}} = \frac{1}{2}\,\rho\,g\,\zeta_a^2
+  \label{eq:24-19}
+\end{equation}
+
+This result is significant as it relates to the statistical energy density of regular waves $S(\omega)\mathrm{d}\omega = \zeta_a^2/2$. $S(\omega)$ is the value of the spectral energy density spectrum also known as wave spectrum (Dean and Dalrymple, 1991). The latter plays an important role in the statistical treatment of irregular sea states which are modeled as a superposition of many regular components with varying frequency and phase. More on this may be found in offshore engineering references like Barltrop and Adams (1991).
+
+For our discussion of wave resistance, we may draw the conclusion that doubling the wave amplitude in the ship's wave pattern will quadruple its energy density. Low wave resistance is achieved if wave amplitudes in the wave pattern stay as small as possible.
+
+\margintitle{Distribution of wave energy density}
+Figure~\ref{fig:24-6} shows the distribution of wave energy density for a wave over one period. Kinetic energy density is constant across a wave cycle because the amplitude of the wave particle velocity is only varying with submergence. Equation~\eqref{eq:24-16} reveals that the potential wave energy density follows a $\cos^2$ distribution over one cycle. The potential wave energy density is at a maximum for wave crest and trough. It vanishes at the zero crossings of the wave elevation. However, as we calculated in~\eqref{eq:24-18}, its mean value is equal to the kinetic energy density distribution.
+
+\section{Energy Transport and Group Velocity}
+
+Waves transport energy in the direction of wave propagation. However, since mass transport does not exist in linear waves due to the closed particle paths, only the potential wave energy portion is transported by the wave. In this section we determine how fast wave energy propagates.
+
+First, we study the idealized simulation depicted in Figure~\ref{fig:24-7}. It follows an idea taken from Clauss et al.\ (1992). Imagine a wave maker which transfers 4096 energy density units into the water during each wave cycle. The horizontal axis in Figure~\ref{fig:24-7} marks the distance from the wave maker which acts at location $x = 0$. The vertical scale depicts time measured from top to bottom in wave periods.
+
+\margintitle{Simulation from cycle 0 to 1}
+Beginning at the top of Figure~\ref{fig:24-7}, we track the energy density distribution over 12 wave maker cycles. The wave maker begins by introducing 4096 energy density units, one half of which is converted into kinetic energy; the other half becomes potential energy. During the first cycle, the potential energy propagates one wave length forward along with the wave elevation. The kinetic wave energy remains at the wave maker which adds another 4096 energy density units. At the end of cycle~1 a total of 6144 energy density units are at the wave maker while 2048 units have been propagated to location $x = L_w$.
+
+\margintitle{Simulation from cycle 1 to 2}
+At station $x = L_w$, half of the 2048 units must be used to get the water particles moving (kinetic energy) and subsequently remain at $x = L_w$. The other half (1024 units) is propagated to station $x = 2L_w$. At the same time, half of the 3072 energy density units from $x = 0$ have moved to station $x = L_w$. The remaining 3072 units at $x = 0$ are augmented by another 4096 units from the wave maker. Thus, the energy distribution after two wave maker cycles is
+\begin{center}
+\begin{tabular}{r|ccc}
+  position $x/L_w$ & 0 & 1 & 2 \\ \hline
+  energy density units & 7168 & 4096 & 1024
+\end{tabular}
+\end{center}
+
+The lowest row in Figure~\ref{fig:24-7} shows the energy density distribution after 12 wave maker cycles. Note that we are slowly approaching equilibrium at the wave maker, in which as much energy is propagated as is added. With increasing distance from the wave maker, energy density declines rapidly. Since the energy density is tied to the wave amplitude, the latter must diminish as well with increasing distance from the wave maker.
+
+\setcounter{figure}{6}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig24-7-schematic-energy-propagation}}
+  \caption{Schematic propagation of wave energy for a deep water wave based on linear wave theory}
+  \label{fig:24-7}
+\end{figure}
+
+\setcounter{figure}{7}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig24-8-wave-elevation-profiles}}
+  \caption{Wave elevation profiles after a few selected cycles of wave making (deep water)}
+  \label{fig:24-8}
+\end{figure}
+
+\margintitle{Wave elevation}
+Although the wave maker adds an equal amount of energy in each cycle, it takes six cycles to raise the energy density to within 1\% of its asymptotic value. Figure~\ref{fig:24-8} depicts the resulting wave elevations for wave maker cycles 6, 8, 10, and 12. The unavoidable build-up of wave amplitude in the tank makes model testing in regular waves difficult as the model will experience the change in amplitude as a wave of different frequency.
+
+\margintitle{Wave energy density distribution}
+Figure~\ref{fig:24-9} shows the wave energy density distributions corresponding to the wave elevations in Figure~\ref{fig:24-8}. A small amount of the wave energy has progressed as many wave lengths as there are wave cycles. However, the mean value of the wave energy density has traveled only half that distance. This implies that the energy propagates with half the phase velocity.
+\begin{equation}
+  c_G = \frac{c}{2} \qquad \text{for deep water waves}
+  \label{eq:24-20}
+\end{equation}
+
+The propagation speed of wave energy was first derived by Sir Gabriel Stokes and based on a physical argument (Darrigol, 2003). Later Strutt, Baron Rayleigh (1877) provided a formal proof by computing the work done by the dynamic pressure in a cross section of the fluid. In general, the energy propagation velocity of water waves depends also on the water depth.
+\begin{equation}
+  c_G = \frac{c}{2}\left[1 + \frac{2kh}{\sinh(2kh)}\right]
+  \label{eq:24-21}
+\end{equation}
+
+\setcounter{figure}{8}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig24-9-energy-density-cycles}}
+  \caption{Distribution of energy density after a few selected cycles of wave making (deep water)}
+  \label{fig:24-9}
+\end{figure}
+
+\margintitle{Group velocity}
+The velocity at which wave energy is transported corresponds to the propagation speed of wave groups. In continuation of our wave making simulation from Figure~\ref{fig:24-7}, a wave maker is operated for 16 cycles and shut down. Figure~\ref{fig:24-10} depicts the resulting group of regular waves after 40, 50, and 60 wave periods. After 60 cycles, the actual front of the wave group has traveled 60 wave lengths, but the amplitudes at the front are very small and cut off on the plots. The dashed lines at the top and bottom of the groups represent group envelopes, which interpolate wave crests and troughs, respectively, A gray triangle marks the maximum peak of the group envelop. During the 10 wave periods between individual plots, the peak of the wave group has traveled exactly 5 wave lengths because the energy transport velocity~\eqref{eq:24-20} is just half the phase velocity on deep water. Therefore, the energy transport velocity is also known as group velocity $c_G$. The plots also track a wave labeled \#33. As expected, it progresses with phase velocity 10 wave lengths during 10 wave periods.
+
+\setcounter{figure}{9}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig24-10-wave-group-propagation}}
+  \caption{Propagation of a group of regular waves over 20 wave periods}
+  \label{fig:24-10}
+\end{figure}
+
+\subsection*{References}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Barltrop, N. and Adams, A. (1991). \textit{Dynamics of fixed marine structures}. Butterworth-Heinemann Ltd, Oxford, United Kingdom, third edition.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Clauss, G., Lehmann, E., and \"Ostergaard, C. (1992). \textit{Offshore structures, volume 1: Conceptual design and hydrodynamics}. Springer Verlag, London.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Darrigol, O. (2003). The spirited horse, the engineer, and the mathematician: water waves in nineteenth-century hydrodynamics. \textit{Archive for History of Exact Sciences}, 58(1):21--95. doi 10.1007/s00407-003-0070-5.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Dean, R. and Dalrymple, R. (1991). \textit{Water wave mechanics for engineers and scientists}, volume~2 of \textit{Advanced Series on Ocean Engineering}. World Scientific, Hackensack, NJ.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Michell, J. (1893). The hightest wave in water. \textit{Philosophical Magazine Series 5}, 36:430--437.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Strutt, Baron Rayleigh, J. (1877). On progressive waves. In \textit{Proceedings of the London Mathematical Society}, volume~IX, pages 21--26.\par}
+
+\section*{Self Study Problems}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Compute the wave energy density for a wave of wave height $H = 2\text{ m}$ and wave length $L_w = 40\text{ m}$ in $h = 50\text{ m}$ water depth.
+  \item Explain to a friend why wave crests always align themselves parallel to a beach with a gentle slope.
+  \item Throw a stone into a calm pond. Watch the developing ripples closely. Look out for the waves that emerge at the trailing edge of the wave group and observe how they move to the front, decline, and finally vanish at the leading edge of the wave group.
+  \item Complete 10 cycles of a table like the one shown is Figure~\ref{fig:24-7} for a wave maker which adds 3000 energy units during each cycle. Round numbers to one decimal.
+\end{enumerate}
+
+\end{document}

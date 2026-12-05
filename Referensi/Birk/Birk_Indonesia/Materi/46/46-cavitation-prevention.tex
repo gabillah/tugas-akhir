@@ -1,0 +1,238 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{46}
+\babSetup
+
+\setcounter{chapter}{45}
+\chapter{Pencegahan Kavitasi}
+\hdrBab{46}
+
+Kavitasi menimbulkan sejumlah dampak negatif, mulai dari kebisingan, penurunan performa, hingga kerusakan pada foil atau propeler. Tugas seorang perancang kapal adalah mencegah atau setidaknya membatasi dampak negatif dari kavitasi tersebut. Bab ini memperkenalkan langkah-langkah perancangan dasar yang diperlukan untuk mengurangi risiko kavitasi. Secara khusus, penentuan rasio luas minimum yang dibutuhkan untuk propeler dijelaskan menggunakan rumus Keller dan diagram Burrill. Bab ini juga membahas alternatif propeler kavitasi penuh (\textit{fully cavitating}) dan propeler pemecah permukaan air (\textit{surface-piercing}) pada kasus-kasus ketika kavitasi tidak dapat dihindari.
+
+\section*{Tujuan Pembelajaran}
+
+Pada akhir bab ini, mahasiswa diharapkan mampu:
+\begin{itemize}
+  \item memahami langkah-langkah perancangan yang dapat mengurangi risiko kavitasi
+  \item menghitung rasio luas terekspansi minimum yang dibutuhkan untuk propeler
+\end{itemize}
+
+\section{Langkah-Langkah Perancangan}
+
+\margintitle{Tekanan statis tinggi}
+Kavitasi terjadi ketika tekanan dalam suatu fluida turun di bawah tekanan uapnya. Dalam hidrodinamika kapal, hal ini terutama terjadi pada foil penghasil gaya angkat seperti propeler. Tekanan statis yang tinggi dan kecepatan aliran yang rendah mengurangi risiko kavitasi, sebagaimana ditunjukkan secara jelas oleh bilangan kavitasi $\sigma$ yang diperkenalkan pada bab sebelumnya.
+\begin{equation*}
+  \sigma_0 = \frac{p_0 - p_v}{\dfrac{1}{2}\rho v_0^2} \tag{45.11}
+\end{equation*}
+Tekanan statis $p_0$ yang tinggi hanya dapat dicapai melalui kedalaman benam yang besar pada foil atau propeler. Hal ini dibatasi oleh ketentuan sarat air kapal dan geometri buritan secara umum.
+
+\margintitle{Kecepatan rendah}
+Penurunan kecepatan aliran $v_0$ pada suatu foil dimungkinkan dengan menurunkan kecepatan kapal, mengurangi laju putaran propeler, atau memilih penampang foil yang menimbulkan tambahan kecepatan aliran seminimal mungkin. Pemilihan penampang foil tersebut memerlukan foil tipis yang dikombinasikan dengan kelengkungan (\textit{camber}) serendah mungkin untuk menghasilkan gaya angkat yang diinginkan. Kita berupaya mengoperasikan foil pada sudut serang idealnya, yang sering kali sulit dilakukan karena pada tahap awal perancangan, arah aliran lokal yang sebenarnya hanya dapat diperkirakan. Uji cat (\textit{paint test}) dan simulasi CFD dapat membantu menyempurnakan penyelarasan penyangga poros (\textit{strut}), lunas bilga (\textit{bilge keel}), dan permukaan kendali.
+
+Kecepatan aliran lokal untuk propeler merupakan fungsi dari kecepatan maju (\textit{speed of advance}) $v_A$, laju putaran $n$, dan jarak $r$ dari pusat poros. Kecepatan maju diperoleh dari kecepatan kapal dan fraksi arus ikut (\textit{wake fraction}). Besaran-besaran ini umumnya sudah ditetapkan saat proses pemilihan propeler dimulai. Oleh karena itu, seseorang dapat menurunkan laju putaran $n$ untuk mengurangi risiko kavitasi. Sebagai aturan praktis, penurunan laju putaran menghasilkan propeler dengan efisiensi yang lebih tinggi. Namun, laju putaran yang lebih kecil memerlukan propeler yang lebih besar dan/atau kisar (\textit{pitch}) yang lebih besar untuk menghasilkan gaya dorong yang sama, yang justru dapat meniadakan efek penurunan $n$ terhadap risiko kavitasi.
+
+\margintitle{Rasio luas terekspansi yang dibutuhkan}
+Untuk diameter dan laju putaran tertentu, pengurangan risiko kavitasi dimungkinkan dengan memperbesar luas daun propeler. Luas daun yang lebih besar memungkinkan penggunaan penampang foil dengan koefisien gaya angkat yang lebih rendah, sehingga menghasilkan penurunan tekanan yang lebih kecil pada sisi isap (\textit{suction side}) daun propeler. Luas daun yang diperlukan untuk menghindari kavitasi berlebih dinyatakan dalam bentuk rasio luas terekspansi (\textit{expanded area ratio}) minimum yang dibutuhkan $(A_E / A_0)_{\text{req}}$. Perlu kehati-hatian agar tidak memperbesar rasio luas terekspansi secara berlebihan karena hal ini akan meningkatkan rugi-rugi viskos propeler dan menurunkan efisiensinya. Pada subbab-subbab berikut, dua metode dasar diperkenalkan untuk menghitung rasio luas terekspansi yang dibutuhkan pada propeler di tahap awal perancangan.
+
+\section{Rumus Keller}
+
+Rumus yang sangat mendasar untuk rasio luas terekspansi yang dibutuhkan dikaitkan dengan auf 'm Keller (1966). J. auf 'm Keller bekerja di kolam uji model di Wageningen, Belanda. Publikasi aslinya ditulis dalam bahasa Belanda, tetapi rumus tersebut telah dikutip ulang dalam banyak buku referensi seperti Carlton (2007).
+\begin{equation}\label{eq:46-1}
+  \left(\frac{A_E}{A_0}\right)_{\text{req}} = \frac{(1.3 + 0.3 Z)\,T}{(p_0 - p_v)\,D^2} + K
+\end{equation}
+\begin{align*}
+  \text{dengan konstanta } K &= 0.2 \quad \text{untuk kapal berpropeler tunggal} \\
+                        K &= 0.1 \quad \text{untuk kapal berpropeler ganda lambat} \\
+                        K &= 0.0 \quad \text{untuk kapal berpropeler ganda cepat}
+\end{align*}
+
+Masukan bagi rumus Keller meliputi jumlah daun propeler $Z$, gaya dorong (\textit{thrust}) $T$ pada kondisi dinas (\textit{service condition}) untuk kecepatan rancangan, estimasi diameter propeler $D$, tinggi tekan statis pada poros propeler $p_0$, dan tekanan uap $p_v$. Hal yang patut dicatat adalah tidak adanya parameter kecepatan aliran. Oleh karena itu, kita dapat menerapkan rumus Keller tanpa mengetahui laju putaran maupun kecepatan maju. Namun, hal ini juga membatasi akurasi estimasi rasio luas terekspansi minimum. Rumus Keller cocok digunakan untuk menetapkan titik awal, tetapi iterasi perancangan selanjutnya harus diperiksa terhadap diagram kavitasi Burrill atau analisis yang lebih mutakhir.
+
+\margintitle{Estimasi diameter awal}
+Buku-buku perancangan kapal memuat rumus regresi untuk diameter propeler tipikal berdasarkan jenis kapal dan parameter bentuk lambung utama (Watson, 1998; Papanikolaou, 2014). Rumus-rumus berikut berasal dari Kristensen dan Lützen (2012):
+\begin{equation}\label{eq:46-2}
+  \begin{aligned}
+    D &= 0.623\,T_{\max} - 0.16\,\text{m} \qquad \text{untuk kapal peti kemas} \\
+    D &= 0.395\,T_{\max} + 1.3\,\text{m}  \qquad \text{untuk kapal curah dan tanker} \\
+    D &= 0.713\,T_{\max} - 0.08\,\text{m} \qquad \text{untuk kapal Ro-Ro berpropeler ganda}
+  \end{aligned}
+\end{equation}
+$T_{\max}$ adalah sarat air maksimum dalam meter. Jika nilainya tidak diketahui, gunakan saja sarat air rancangan.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Persamaan regresi untuk garis-garis batas pada diagram Burrill (Gambar~\ref{fig:46-1})}
+  \label{tab:46-1}
+  \begin{tabular}{rl}
+    \toprule
+    \multicolumn{1}{c}{\textbf{kriteria batas}} & \multicolumn{1}{c}{\textbf{persamaan regresi}} \\
+    \midrule
+    \multicolumn{2}{c}{berdasarkan uji model (Burrill and Emerson, 1963)} \\
+    \midrule
+    kavitasi punggung 30\% & $\tau_c = 0.910\,\sigma_b^{0.335} - 0.346$ \\
+    kavitasi punggung 20\% & $\tau_c = 1.147\,\sigma_b^{0.195} - 0.672$ \\
+    kapal perang atau kapal cepat: kavitasi punggung 10\% & $\tau_c = 1.267\,\sigma_b^{0.126} - 0.912$ \\
+    kapal niaga: kavitasi punggung 5\% & $\tau_c = 0.715\,\sigma_b^{0.184} - 0.437$ \\
+    kavitasi punggung 2.5\% & $\tau_c = 0.611\,\sigma_b^{0.189} - 0.372$ \\
+    \midrule
+    \multicolumn{2}{c}{berdasarkan pengalaman (Burrill, 1943)} \\
+    \midrule
+    batas bawah yang disarankan untuk kapal tunda, kapal pukat, dll. & $\tau_c = 0.527\,\sigma_b^{0.155} - 0.324$ \\
+    batas atas yang disarankan untuk kapal niaga & $\tau_c = 0.304\,\sigma_b^{0.497} - 0.034$ \\
+    batas atas yang disarankan untuk kapal perang & $\tau_c = 0.464\,\sigma_b^{0.479} - 0.089$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Diagram Kavitasi Burrill}
+
+\margintitle{Diagram Burrill}
+Lennard Constantine Burrill (*1905 -- $\dagger$1965), seorang profesor arsitektur perkapalan berkebangsaan Inggris di Durham University, Inggris, melakukan eksperimen kavitasi dan mencatat pengamatan kavitasi skala penuh selama bertahun-tahun. Data tersebut dikonversi menjadi sebuah diagram perancangan yang dikenal sebagai diagram kavitasi Burrill (Burrill, 1943; Burrill and Emerson, 1963).
+
+Gambar~\ref{fig:46-1} menunjukkan diagram yang serupa dengan aslinya. Namun, kurva-kurva batas kavitasi telah digambar ulang berdasarkan persamaan regresi. Tabel~\ref{tab:46-1} merangkum persamaan-persamaan tersebut. Upaya telah dilakukan agar tidak melebih-lebihkan (\textit{overpredicting}) nilai yang diturunkan dari diagram aslinya. Persamaan regresi lebih sesuai untuk alur kerja komputerisasi modern. Meskipun demikian, diagram perancangan tetap menyediakan cara yang mudah untuk memeriksa hasil perhitungan.
+
+\margintitle{Bilangan kavitasi lokal $\sigma_b$}
+Sumbu horizontal pada diagram tersebut adalah bilangan kavitasi propeler $\sigma_b$.
+\begin{equation}\label{eq:46-3}
+  \sigma_b = \frac{p_0 - p_v}{q_{0.7}}
+\end{equation}
+Besaran ini merupakan ukuran risiko kavitasi dalam aliran. Nilai $\sigma_b$ yang rendah mengindikasikan risiko kavitasi yang tinggi. Bilangan kavitasi propeler bergantung pada tinggi tekan statis pada poros propeler $p_0$, tekanan uap $p_v$, dan tekanan dinamis $q_{0.7}$ pada jari-jari daun $r = 0.7R$.
+\begin{equation}\label{eq:46-4}
+  q_{0.7} = \frac{1}{2}\rho v_1^2
+\end{equation}
+Kecepatan acuan $v_1$ merupakan kombinasi dari kecepatan maju aksial dan kecepatan transversal pada jari-jari $r = 0.7\,R$ yang timbul akibat putaran propeler.
+\begin{equation*}
+  v_1 = \sqrt{v_A^2 + (\pi\,n\,0.7 D)^2} \tag{45.12}
+\end{equation*}
+$n$ adalah laju putaran propeler.
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig46-1-burrill-chart}}
+  \caption{Batas-batas koefisien pembebanan propeler sebagai fungsi bilangan kavitasi dan tingkat kavitasi yang dapat diterima. Mengacu pada Burrill and Emerson (1963), namun kurva-kurva tersebut merepresentasikan persamaan regresi dari Tabel~\ref{tab:46-1}}
+  \label{fig:46-1}
+\end{figure}
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig46-2-burrill-usage}}
+  \caption{Penggunaan diagram Burrill}
+  \label{fig:46-2}
+\end{figure}
+
+\margintitle{Koefisien pembebanan gaya dorong $\tau_c$}
+Sumbu vertikal grafik mengukur koefisien pembebanan gaya dorong (\textit{thrust loading coefficient}) $\tau_c$ yang didasarkan pada luas proyeksi (\textit{projected area}) propeler $A_P$.
+\begin{equation}\label{eq:46-5}
+  \tau_c = \frac{T_{\text{prop}}}{\dfrac{1}{2}\rho\,v_1^2\,A_P}
+\end{equation}
+$T_{\text{prop}}$ adalah gaya dorong propeler pada kecepatan maju $v_A$. Koefisien pembebanan gaya dorong merepresentasikan kondisi kerja propeler.
+
+Diagram Burrill menampilkan kurva-kurva batas sebagai fungsi $\tau_c = \tau_c(\sigma_b)$. Persentase tersebut menunjukkan seberapa besar luas sisi punggung daun propeler yang tertutupi oleh kavitasi. Sebuah propeler dapat diharapkan bebas dari kavitasi atau mengalami kavitasi hingga batas yang dinyatakan apabila propeler beroperasi pada kombinasi $(\sigma_b, \tau_c)$ yang jatuh tepat pada atau di bawah kurva batas tersebut.
+
+Gambar~\ref{fig:46-2} menjelaskan penggunaan diagram kavitasi Burrill berdasarkan batas kavitasi 5\% yang sering digunakan. Pertama, bilangan kavitasi lokal $\sigma_b$ dihitung.
+\begin{equation*}
+  \sigma_b = \frac{p_A + \rho g h_0 - p_v}{\dfrac{1}{2}\rho\left(v_A^2 + (\pi\,n\,0.7 D)^2\right)} \tag{45.13}
+\end{equation*}
+Contoh nilai $\sigma_b = 0.49$ ditandai pada Gambar~\ref{fig:46-2}.
+
+Untuk nilai $\sigma_b$ tersebut, koefisien pembebanan gaya dorong $\tau_c$ dibaca dari kurva batas atau dihitung dari persamaan regresinya masing-masing. Batas kavitasi punggung 5\% didefinisikan sebagai
+\begin{equation}\label{eq:46-6}
+  \tau_c = 0.715\,\sigma_b^{0.184} - 0.437
+\end{equation}
+Untuk $\sigma_b = 0.49$, diperoleh nilai $\tau_c = 0.19$.
+
+\margintitle{Luas proyeksi}
+Koefisien pembebanan gaya dorong terhubung dengan luas proyeksi minimum yang dibutuhkan $A_P$ dari propeler melalui definisinya~(\ref{eq:46-5}).
+\begin{equation}\label{eq:46-7}
+  A_P = \frac{T_{\text{prop}}}{\dfrac{1}{2}\rho\,v_1^2\,\tau_c}
+\end{equation}
+
+Menggunakan rumus yang dikaitkan dengan Laksamana David W. Taylor, luas proyeksi $A_P$ dapat dikonversi menjadi luas terkembang (\textit{developed area}) $A_D$.
+\begin{equation}\label{eq:46-8}
+  A_D = \frac{A_P}{\left(1.067 - 0.229\,\dfrac{P}{D}\right)}
+\end{equation}
+Untuk propeler dengan sudut miring (\textit{rake}) nol atau moderat, luas daun terekspansi (\textit{expanded blade area}) sama dengan luas terkembangnya.
+\begin{equation}\label{eq:46-9}
+  A_E \approx A_D
+\end{equation}
+Menyubstitusikan kedua hasil ini ke dalam Persamaan~(\ref{eq:46-7}) dan membagi kedua ruas dengan luas cakram propeler $A_0 = \pi D^2/4$ menghasilkan persamaan untuk rasio luas terekspansi yang dibutuhkan.
+\begin{equation}\label{eq:46-10}
+  \left(\frac{A_E}{A_0}\right)_{\text{req}} = \frac{T_{\text{prop}}}{\dfrac{1}{2}\rho\,v_1^2\,\tau_c \left(1.067 - 0.229\,\dfrac{P}{D}\right)\dfrac{\pi D^2}{4}}
+\end{equation}
+Propeler akan mengalami kavitasi melebihi batasnya hanya jika rasio luas terekspansi aktualnya lebih kecil daripada $(A_E/A_0)_{\text{req}}$. Kita akan menggunakan kriteria kavitasi Burrill dalam konteks contoh perancangan propeler (lihat Bab 49).
+
+\section{Langkah-Langkah Perancangan Lainnya}
+
+Sebagaimana disebutkan di atas, kavitasi hampir tidak dapat dihindari untuk kapal yang berlayar lebih cepat dari 35 knot. Jika diperkirakan terjadi kavitasi berlebih, tiga alternatif berikut terhadap propeler konvensional perlu dipertimbangkan.
+\begin{itemize}
+  \item Untuk menghindari kerusakan pada propeler dan meminimalkan dampaknya terhadap efisiensi, penampang foil khusus berbentuk baji (\textit{wedge-shaped}) sebaiknya digunakan. Foil ini memiliki tepi depan (\textit{leading edge}) yang tajam sehingga menciptakan gelembung kavitasi lembaran (\textit{sheet cavitation}) yang stabil. Gelembung tersebut pecah jauh di hilir propeler sehingga tidak menyebabkan erosi pada daun propeler.
+  \item Jika tata letak permesinan memungkinkan, propeler pemecah permukaan air (\textit{surface-piercing propeller}) dapat dipertimbangkan. Dalam hal ini, sebagian cakram propeler tetap berada di atas permukaan air. Hal ini menyebabkan ventilasi pada daun-daun propeler. Rongga lembaran (\textit{sheet cavity}) akan terbentuk di atas daun, tetapi berbeda dengan kavitasi lembaran biasa, gelembung-gelembung tersebut terisi oleh udara pada tekanan atmosfer alih-alih tekanan uap. Akibatnya, semburan mikro (\textit{micro jet}) dan gelombang tekanan yang merusak dapat dihindari.
+  \item Pada beberapa kasus, propulsi jet air (\textit{water jet}) dapat menjadi solusi yang layak untuk memperluas rentang kecepatan kapal tanpa mengalami kavitasi berlebih.
+\end{itemize}
+
+\subsection*{Daftar Pustaka}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+auf 'm Keller, J. (1966). Enige aspecten bij het ontwerpen van scheepsschroeven. \textit{Schip en Werf}, 33(24):658--663. Dalam bahasa Belanda.\par
+Burrill, L. (1943). Developments in propeller design and manufacture for merchant ships. \textit{Transactions of the Institute of Marine Engineers}, 55:148--169.\par
+Burrill, L. and Emerson, A. (1963). Propeller cavitation: further tests on 16in propeller models in the King's College cavitation tunnel. \textit{Transactions of the North East Coast Institution of Engineers and Shipbuilders (NECIES)}, 79:295--320.\par
+Carlton, J. (2007). \textit{Marine propellers and propulsion}. Butterworth-Heinemann, Oxford, United Kingdom.\par
+Kristensen, H. and Lützen, M. (2012). Prediction of resistance and propulsion power of ships. Technical Report Project No. 2010-56, Work Package 2, Report No. 04, University of Southern Denmark and Technical University of Denmark.\par
+Papanikolaou, A. (2014). \textit{Ship design -- Methodologies of preliminary design}. Springer, Dordrecht, The Netherlands.\par
+Watson, D. (1998). \textit{Practical ship design}. Elsevier Ocean Engineering Book Series. Elsevier Science, Oxford, United Kingdom.\par}
+
+\section*{Soal Belajar Mandiri}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Ringkaslah dengan kata-kata Anda sendiri langkah-langkah perancangan untuk menurunkan bahaya kavitasi propeler.
+  \item Sebuah propeler harus diperiksa terhadap kavitasi. Propeler ini dirancang untuk menghasilkan gaya dorong $T = 1250.0\,\text{kN}$. Haruskah rasio luas terekspansi yang tercantum pada tabel di bawah ini diperbesar untuk mencegah terlampauinya batas kavitasi yang diberikan oleh kriteria kavitasi punggung 5\%~(\ref{eq:46-6}), atau haruskah diperkecil untuk memaksimalkan efisiensi? Tunjukkan seluruh langkah perhitungan untuk mendasari jawaban Anda.
+
+  \begin{center}
+  \begin{tabular}{lr}
+    \toprule
+    \multicolumn{2}{c}{\textbf{Data propeler}} \\
+    \midrule
+    jumlah daun & $Z = 5$ \\
+    diameter & $D = 6.000\text{ m}$ \\
+    rasio kisar--diameter & $P/D = 0.900$ \\
+    rasio luas terekspansi & $A_E/A_0 = 0.75$ \\
+    gaya dorong propeler & $T_{\text{prop}} = 1250.0\text{ kN}$ \\
+    kecepatan maju & $v_A = 9.00\text{ m/s}$ \\
+    laju putaran & $n = 116.0\text{ rpm}$ \\
+    tekanan udara & $p_A = 101325\text{ Pa}$ \\
+    tekanan uap & $p_v = 1671\text{ Pa}$ \\
+    kedalaman benam poros propeler & $h_0 = 6.5\text{ m}$ \\
+    massa jenis air & $\rho = 1026.021\text{ kg/m}^3$ \\
+    percepatan gravitasi & $g = 9.807\text{ m/s}^2$ \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+
+  \item Sebuah propeler beroperasi pada kondisi-kondisi berikut:
+
+  \begin{center}
+  \begin{tabular}{lr}
+    \toprule
+    \multicolumn{2}{c}{\textbf{Data propeler}} \\
+    \midrule
+    gaya dorong propeler (dinas) & $T = 316.000\text{ kN}$ \\
+    diameter propeler & $D = 3.210\text{ m}$ \\
+    rasio kisar--diameter & $P/D = 0.910$ \\
+    laju putaran & $n = 160.000\text{ rpm}$ \\
+    kecepatan maju & $v_A = 9.100\text{ m/s}$ \\
+    kedalaman benam poros & $h_0 = 2.900\text{ m}$ \\
+    tekanan udara standar & $p_A = 1013.250\text{ hPa}$ \\
+    percepatan gravitasi & $g = 9.807\text{ m/s}^2$ \\
+    temperatur air laut & $t_W = 15.000\,^{\circ}\text{C}$ \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+
+  Hitunglah bilangan kavitasi propeler $\sigma_b$ menurut Persamaan~(45.13) dan turunkan rasio luas terekspansi yang dibutuhkan untuk menghindari kavitasi punggung lebih dari 5\%.
+
+  \item Bagaimana perubahan rasio luas terekspansi yang dibutuhkan pada soal sebelumnya jika Anda menggunakan batas kavitasi punggung 2.5\% atau 10\%?
+\end{enumerate}
+
+\end{document}

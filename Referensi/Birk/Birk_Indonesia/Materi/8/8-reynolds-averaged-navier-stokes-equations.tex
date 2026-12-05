@@ -1,0 +1,499 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{8}
+\babSetup
+
+\setcounter{chapter}{7}
+\chapter{Persamaan Navier-Stokes Terata-rata Reynolds (RANSE)}
+\hdrBab{8}
+
+{\sloppy
+Dalam praktiknya, sebagian besar sistem CFD yang tersedia tidak berupaya menyelesaikan Persamaan~(7.12) secara langsung. Untuk bilangan Reynolds yang tinggi, simulasi numerik langsung masih melampaui kemampuan komputasi kita saat ini. Sebagai gantinya, kita menyelesaikan persamaan RANS, yang diturunkan dengan memisahkan kecepatan sesaat yang bergantung waktu menjadi kecepatan rata-rata (yang tetap bergantung waktu) dan kecepatan turbulen. Hal ini memunculkan tensor tegangan Reynolds yang pada awalnya tidak diketahui. Besaran tak diketahui tambahan tersebut memerlukan persamaan tambahan untuk merepresentasikan turbulensi. Pemodelan turbulensi masih menjadi fokus penelitian yang terus berlangsung, dan beberapa model turbulensi dengan tingkat kompleksitas yang beragam digunakan untuk perhitungan tahanan kapal. Berikut ini kita menurunkan bentuk RANSE dari persamaan Navier-Stokes untuk aliran taktermampatkan guna mengilustrasikan perbedaannya.\par}
+
+\section*{Tujuan Pembelajaran}
+Pada akhir bab ini mahasiswa diharapkan mampu:
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item mentransformasikan NSE menjadi RANSE
+  \item merumuskan versi takberdimensi dari NSE
+  \item memperkenalkan parameter takberdimensi karakteristik
+  \item menjelaskan tantangan pada bilangan Reynolds tinggi
+\end{itemize}
+
+\section{Kecepatan Rata-rata dan Kecepatan Turbulen}
+\margintitle{Turbulensi}
+Sebagian besar instrumen yang digunakan untuk mengukur kecepatan dan tekanan melaporkan suatu besaran rata-rata. Hal ini umumnya mencakup perata-rataan pada suatu volume kecil dan selang waktu yang singkat karena instrumen tersebut tidak cukup peka untuk mengikuti fluktuasi kecepatan dan tekanan yang sangat cepat sebagaimana terjadi pada turbulensi. Berdasarkan definisi, kita mengasumsikan aliran tunak tidak bergantung waktu. Banyak instrumen pengukur kecepatan aliran, misalnya tabung Pitot-statis, akan mencatat kecepatan konstan ketika dicelupkan ke dalam aliran yang konstan. Namun, aliran tersebut tetap dapat mengalami fluktuasi cepat $u'$ di sekitar kecepatan rata-rata konstan $\overline{u}$, khususnya pada aliran dengan bilangan Reynolds tinggi (lihat Gambar~\ref{fig:8-1}(a)).
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig8-1-mean-actual-velocities}}
+  \caption{Kecepatan rata-rata dan kecepatan aktual pada aliran turbulen tunak dan tak-tunak}
+  \label{fig:8-1}
+\end{figure}
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig8-2-velocity-turbulence-duct}}
+  \caption{Distribusi kecepatan dan turbulensi melintasi saluran udara}
+  \label{fig:8-2}
+\end{figure}
+
+\margintitle{Mengukur turbulensi}
+Anemometer kawat panas (HWA) cukup peka untuk mencatat kecepatan turbulen $u'$ yang berubah sangat cepat. Sebuah HWA terutama terdiri atas kawat tungsten yang dipanaskan dan dipaparkan ke dalam aliran. Fluida yang melintas akan mendinginkan kawat tersebut lebih banyak atau lebih sedikit bergantung pada kecepatan aliran aktualnya. Hambatan listrik tungsten merupakan fungsi suhu, dan bahkan perubahan suhu yang sangat kecil menyebabkan perubahan tegangan yang terukur pada rangkaian yang terpasang.
+
+Gambar~\ref{fig:8-2}(a) menunjukkan distribusi kecepatan rata-rata tipikal yang dijumpai pada penampang melintang sebuah saluran udara. Gambar~\ref{fig:8-2}(b) menyajikan besarnya turbulensi longitudinal dan transversal. Turbulensi longitudinal sejajar dengan aliran rata-rata. Turbulensi terjadi di ketiga arah koordinat dan, sebagaimana ditunjukkan oleh contoh tersebut, tidak harus sama di semua arah koordinat. Meskipun demikian, kita sering mengasumsikan bahwa turbulensi bersifat isotropik, yakni sama di semua arah. Secara umum, turbulensi bergantung pada beberapa faktor, termasuk gangguan pada aliran datang, kecepatan aliran rata-rata, geometri, gradien tekanan, dan lain-lain.
+
+\margintitle{Perata-rataan Reynolds}
+Perangkat numerik kita beserta diskretisasi (grid) yang menyertainya tidak mampu menyelesaikan skala turbulensi yang sangat kecil dalam ruang dan waktu. Osborne Reynolds mengusulkan untuk membagi semua sifat aliran yang relevan menjadi nilai rata-rata dan fluktuasi turbulen.
+\begin{equation}
+  \begin{aligned}
+    u(t) &= \overline{u}(t) + u'(t) & \qquad \rho(t) &= \overline{\rho}(t) + \rho'(t) \\
+    v(t) &= \overline{v}(t) + v'(t) & \qquad p(t) &= \overline{p}(t) + p'(t) \\
+    w(t) &= \overline{w}(t) + w'(t) & \qquad \underline{f}(t) &= \overline{\underline{f}}(t) + \underline{f}'(t)
+  \end{aligned}
+  \label{eq:8-1}
+\end{equation}
+
+Nilai rata-rata dari deret waktu dihitung dengan mengintegralkan deret tersebut terhadap waktu dan membaginya dengan panjang selang waktu $T$ dari deret waktu tersebut.
+\begin{equation}
+  \overline{u} = \frac{1}{T} \int\limits_{0}^{T} u(t)\,\mathrm{d}t
+  \label{eq:8-2}
+\end{equation}
+
+Untuk aliran tak-tunak, $T$ harus cukup kecil agar mampu mengikuti variasi nilai rata-rata terhadap waktu, namun cukup besar sehingga nilai rata-rata dari kecepatan turbulen $\overline{u'}$ lenyap.
+\begin{equation}
+  \overline{u'} = \frac{1}{T} \int\limits_{0}^{T} u'(t)\,\mathrm{d}t = 0
+  \label{eq:8-3}
+\end{equation}
+
+Konversi NSE menjadi RANSE dimulai dengan memasukkan pendekatan Persamaan~\eqref{eq:8-1} ke dalam persamaan-persamaan dasar. Di sini kita membatasi pembahasan pada aliran taktermampatkan serta menggunakan persamaan kontinuitas~(7.1) dan NSE dalam bentuk Persamaan~(7.12).
+
+\section{Persamaan Kontinuitas Terata-rata Waktu}
+\margintitle{Penerapan perata-rataan Reynolds}
+Dimulai dari persamaan kontinuitas, kita mengganti kecepatan yang bergantung waktu dengan penjumlahan kecepatan rata-rata dan turbulensi.
+\begin{align}
+  \underline{\nabla}^{T} \underline{v}(t) = \underline{\nabla}^{T}
+  \begin{pmatrix} u(t) \\ v(t) \\ w(t) \end{pmatrix}
+  &= \left( \frac{\partial}{\partial x}, \frac{\partial}{\partial y}, \frac{\partial}{\partial z} \right)
+  \begin{pmatrix} \overline{u}(t) + u'(t) \\ \overline{v}(t) + v'(t) \\ \overline{w}(t) + w'(t) \end{pmatrix} = 0 \nonumber \\
+  \frac{\partial}{\partial x}\Big(\overline{u}(t) + u'(t)\Big) &+ \frac{\partial}{\partial y}\Big(\overline{v}(t) + v'(t)\Big) + \frac{\partial}{\partial z}\Big(\overline{w}(t) + w'(t)\Big) = 0
+  \label{eq:8-4}
+\end{align}
+
+Selanjutnya, kita akan menghilangkan argumen waktu, yang cukup banyak meringkas penulisan. Pengulangan substitusi ini untuk NSE~(7.12) menghasilkan:
+\begin{equation}
+  \begin{aligned}
+    \frac{\partial}{\partial t} \begin{pmatrix} \overline{u} + u' \\ \overline{v} + v' \\ \overline{w} + w' \end{pmatrix}
+    &+ \Big[ \big(\overline{u} + u', \overline{v} + v', \overline{w} + w'\big) \, \underline{\nabla} \Big]
+    \begin{pmatrix} \overline{u} + u' \\ \overline{v} + v' \\ \overline{w} + w' \end{pmatrix} \\
+    &\qquad = \overline{\underline{f}} + \underline{f}' - \frac{1}{\rho}\underline{\nabla}\big(\overline{p} + p'\big) + \nu\boldsymbol{\Delta}
+    \begin{pmatrix} \overline{u} + u' \\ \overline{v} + v' \\ \overline{w} + w' \end{pmatrix}
+  \end{aligned}
+  \label{eq:8-5}
+\end{equation}
+
+Sejauh ini, kita belum mengubah persamaan kontinuitas maupun persamaan Navier-Stokes; kita baru memasukkan identitas dari Persamaan~\eqref{eq:8-1}.
+
+Berikutnya, kita merata-ratakan Persamaan~\eqref{eq:8-4} dan~\eqref{eq:8-5} terhadap waktu. Artinya, kita mengintegralkan kedua ruas persamaan terhadap waktu lalu membaginya dengan selang waktu $T$.
+\begin{equation}
+  \frac{1}{T} \int\limits_{0}^{T} \dots \,\mathrm{d}t = \frac{1}{T} \int\limits_{0}^{T} \dots \,\mathrm{d}t
+  \label{eq:8-6}
+\end{equation}
+
+Cara ini memerlukan pekerjaan penulisan yang cukup panjang dan merepotkan. Kita dapat mengambil jalan pintas dengan memanfaatkan aturan-aturan pembentukan rata-rata.
+
+\margintitle{Aturan perata-rataan}
+Secara ringkas, aturan perhitungan berikut diterapkan, yang semuanya dapat diturunkan dari aturan dasar integral.
+\begin{equation}
+  \begin{array}{llcll}
+    & \dots & & \text{sama dengan} & \dots \\[4pt]
+    (a) & \text{rata-rata dari penjumlahan} & \overline{g + h} & = \overline{g} + \overline{h} & \text{penjumlahan dari rata-rata} \\[8pt]
+    (b) & \text{rata-rata dari rata-rata} & \overline{\overline{g}} & = \overline{g} & \text{rata-rata} \\[8pt]
+    (c) & \text{rata-rata dari turunan} & \overline{\dfrac{\partial g}{\partial s}} & = \dfrac{\partial \overline{g}}{\partial s} & \text{turunan dari rata-rata} \\[12pt]
+    (d) & \text{rata-rata dari integral} & \overline{\displaystyle\int g\,\mathrm{d}s} & = \displaystyle\int \overline{g}\,\mathrm{d}s & \text{integral dari rata-rata}
+  \end{array}
+  \label{eq:8-7}
+\end{equation}
+dan rata-rata dari suatu rata-rata $\overline{g}$ yang dikalikan dengan fungsi lain $h$
+\[
+  (e) \qquad \overline{\overline{g} \cdot h} = \overline{g} \cdot \overline{h}
+\]
+adalah perkalian dari rata-rata. Namun, rata-rata dari suatu perkalian tidak sama dengan perkalian dari rata-rata:
+\begin{equation}
+  \overline{g \cdot h} \neq \overline{g} \cdot \overline{h}
+  \label{eq:8-8}
+\end{equation}
+
+Tinjaulah fungsi sinus $g = \sin(t)$. Rata-ratanya bernilai nol sepanjang satu periode $T = 2\pi$.
+\begin{align*}
+  \overline{g} = \overline{\sin(t)} &= \frac{1}{T} \int\limits_{0}^{T} \sin(t)\,dt \\
+  &= \frac{1}{2\pi} \Big[ -\cos(t) \Big]_{0}^{2\pi} \\
+  &= \frac{1}{2\pi} \big[ -1 - (-1) \big] \\
+  &= 0
+\end{align*}
+
+Akan tetapi, rata-rata dari $g \cdot h$ dengan $g = \sin(t)$ dan $h = \sin(t)$ jelas tidak sama dengan perkalian masing-masing rata-ratanya.
+\begin{align*}
+  \overline{g \cdot h} = \overline{\sin(t) \cdot \sin(t)} &= \frac{1}{T} \int\limits_{0}^{T} \sin(t)\sin(t)\,dt \\
+  &= \frac{1}{2\pi} \left[ \frac{t}{2} - \frac{\sin(2t)}{4} \right]_{0}^{2\pi} \\
+  &= \frac{1}{2\pi} \big[ \pi - 0 - 0 + 0 \big] \\
+  &= \frac{1}{2} \neq \overline{\sin(t)} \cdot \overline{\sin(t)}
+\end{align*}
+
+Berbekal aturan-aturan perata-rataan tersebut, kita kembali ke persamaan kontinuitas~\eqref{eq:8-4} dan persamaan Navier-Stokes~\eqref{eq:8-5} untuk aliran taktermampatkan.
+
+\margintitle{Rata-rata Reynolds dari persamaan kontinuitas}
+Pengambilan rata-rata pada kedua ruas persamaan kontinuitas~\eqref{eq:8-4} menghasilkan:
+\[
+  \overline{\frac{\partial}{\partial x}\big(\overline{u} + u'\big) + \frac{\partial}{\partial y}\big(\overline{v} + v'\big) + \frac{\partial}{\partial z}\big(\overline{w} + w'\big)} = \overline{0}
+\]
+
+Rata-rata dari suatu konstanta sama dengan konstanta itu sendiri. Penerapan aturan~(a) untuk rata-rata penjumlahan memberikan
+\[
+  \overline{\frac{\partial}{\partial x}\big(\overline{u} + u'\big)} + \overline{\frac{\partial}{\partial y}\big(\overline{v} + v'\big)} + \overline{\frac{\partial}{\partial z}\big(\overline{w} + w'\big)} = 0
+\]
+dan rata-rata dari turunan sama dengan turunan dari rata-rata menurut aturan~(c):
+\begin{equation}
+  \frac{\partial}{\partial x}\Big(\overline{\overline{u} + u'}\Big) + \frac{\partial}{\partial y}\Big(\overline{\overline{v} + v'}\Big) + \frac{\partial}{\partial z}\Big(\overline{\overline{w} + w'}\Big) = 0
+  \label{eq:8-9}
+\end{equation}
+
+Sekali lagi, kita menerapkan aturan~(a):
+\[
+  \frac{\partial}{\partial x}\Big(\overline{\overline{u}} + \overline{u'}\Big) + \frac{\partial}{\partial y}\Big(\overline{\overline{v}} + \overline{v'}\Big) + \frac{\partial}{\partial z}\Big(\overline{\overline{w}} + \overline{w'}\Big) = 0
+\]
+
+Kemudian, dengan membentuk turunan dari penjumlahan tersebut, kita menerapkan aturan~(b) dan menyusun ulang suku-sukunya:
+\begin{equation}
+  \frac{\partial \overline{u}}{\partial x} + \frac{\partial \overline{v}}{\partial y} + \frac{\partial \overline{w}}{\partial z} + \frac{\partial \overline{u'}}{\partial x} + \frac{\partial \overline{v'}}{\partial y} + \frac{\partial \overline{w'}}{\partial z} = 0
+  \label{eq:8-10}
+\end{equation}
+
+Rata-rata kecepatan turbulen lenyap berdasarkan definisi, yakni
+\[
+  \frac{\partial \overline{u}}{\partial x} + \frac{\partial \overline{v}}{\partial y} + \frac{\partial \overline{w}}{\partial z} + \underbrace{\frac{\partial \overline{u'}}{\partial x}}_{0} + \underbrace{\frac{\partial \overline{v'}}{\partial y}}_{0} + \underbrace{\frac{\partial \overline{w'}}{\partial z}}_{0} = 0
+\]
+
+Yang tersisa adalah kenyataan bahwa kecepatan rata-rata memenuhi persamaan kontinuitas~\eqref{eq:8-11}.
+\begin{equation}
+  \frac{\partial \overline{u}}{\partial x} + \frac{\partial \overline{v}}{\partial y} + \frac{\partial \overline{w}}{\partial z} = 0
+  \label{eq:8-11}
+\end{equation}
+
+Pengurangan Persamaan~\eqref{eq:8-11} dari Persamaan~\eqref{eq:8-10} menunjukkan bahwa kecepatan turbulen itu sendiri juga memenuhi persamaan kontinuitas.
+\begin{equation}
+  \frac{\partial \overline{u'}}{\partial x} + \frac{\partial \overline{v'}}{\partial y} + \frac{\partial \overline{w'}}{\partial z} = 0
+  \label{eq:8-12}
+\end{equation}
+
+Hasil ini akan kita manfaatkan ketika menangani perata-rataan persamaan Navier-Stokes.
+
+\section{Persamaan Navier-Stokes Terata-rata Waktu}
+\margintitle{Rata-rata Reynolds dari gaya inersia}
+Untuk NSE, kita mengilustrasikan prosesnya menggunakan komponen-$x$ dari Persamaan~\eqref{eq:8-5}. Mari kita mulai dengan gaya inersia (per satuan massa) pada ruas kiri. Dengan bantuan aturan~(a) dan~(c), rata-rata dari turunan lokal berubah menjadi
+\begin{equation}
+  \overline{\frac{\partial}{\partial t}\big(\overline{u} + u'\big)} = \frac{\partial \overline{\overline{u}}}{\partial t} + \underbrace{\frac{\partial \overline{u'}}{\partial t}}_{0} = \frac{\partial \overline{u}}{\partial t}
+  \label{eq:8-13}
+\end{equation}
+
+Suku penjumlah pertama dari turunan konvektif bertransformasi menjadi
+\begin{align*}
+  \overline{\big(\overline{u} + u'\big)\frac{\partial}{\partial x}\big(\overline{u} + u'\big)}
+  &= \overline{\overline{u}\frac{\partial \overline{u}}{\partial x} + \overline{u}\frac{\partial u'}{\partial x} + u'\frac{\partial \overline{u}}{\partial x} + u'\frac{\partial u'}{\partial x}} \\
+  &= \overline{\overline{u}\frac{\partial \overline{u}}{\partial x}} + \overline{\overline{u}\frac{\partial u'}{\partial x}} + \overline{u'\frac{\partial \overline{u}}{\partial x}} + \overline{u'\frac{\partial u'}{\partial x}} \\
+  &= \overline{u}\frac{\partial \overline{u}}{\partial x} + \overline{u}\frac{\partial \overline{u'}}{\partial x} + \overline{u'}\frac{\partial \overline{u}}{\partial x} + \overline{u'\frac{\partial u'}{\partial x}}
+\end{align*}
+
+Suku kedua dan ketiga pada ruas kanan lenyap karena nilai rata-rata turbulensi adalah nol: $\overline{u'} \equiv 0$. Namun, suku terakhir tidak dapat disederhanakan:
+\begin{equation}
+  \overline{\big(\overline{u} + u'\big)\frac{\partial}{\partial x}\big(\overline{u} + u'\big)} = \overline{u}\frac{\partial \overline{u}}{\partial x} + \overline{u'\frac{\partial u'}{\partial x}}
+  \label{eq:8-14}
+\end{equation}
+
+Penerapan operasi yang sama pada suku kedua dan ketiga dari turunan konvektif dalam Persamaan~\eqref{eq:8-5} menghasilkan
+\begin{equation}
+  \overline{\big(\overline{v} + v'\big)\frac{\partial}{\partial y}\big(\overline{u} + u'\big)} = \overline{v}\frac{\partial \overline{u}}{\partial y} + \overline{v'\frac{\partial u'}{\partial y}}
+  \label{eq:8-15}
+\end{equation}
+dan
+\begin{equation}
+  \overline{\big(\overline{w} + w'\big)\frac{\partial}{\partial z}\big(\overline{u} + u'\big)} = \overline{w}\frac{\partial \overline{u}}{\partial z} + \overline{w'\frac{\partial u'}{\partial z}}
+  \label{eq:8-16}
+\end{equation}
+
+\margintitle{Rata-rata Reynolds dari gaya luar}
+Berikutnya adalah gaya-gaya luar per satuan massa pada ruas kanan Persamaan~\eqref{eq:8-5}. Sekali lagi, prosesnya ditunjukkan menggunakan komponen-$x$ sebagai contoh.
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Gaya badan (body force)
+  \begin{equation}
+    \overline{\overline{f}_{x} + f'_{x}} = \overline{f}_{x} + \overline{f'_{x}} = \overline{f}_{x}
+    \label{eq:8-17}
+  \end{equation}
+  \item Gaya tekanan
+  \begin{equation}
+    \overline{\frac{\partial}{\partial x}\big(\overline{p} + p'\big)} = \frac{\partial \overline{p}}{\partial x} + \frac{\partial \overline{p'}}{\partial x} = \frac{\partial \overline{p}}{\partial x}
+    \label{eq:8-18}
+  \end{equation}
+  \item Gaya viskos
+  \begin{equation}
+    \begin{aligned}
+      &\overline{\frac{\partial^{2}}{\partial x^{2}}\big(\overline{u} + u'\big) + \frac{\partial^{2}}{\partial y^{2}}\big(\overline{u} + u'\big) + \frac{\partial^{2}}{\partial z^{2}}\big(\overline{u} + u'\big)} \\
+      &\qquad\qquad = \frac{\partial^{2} \overline{u}}{\partial x^{2}} + \frac{\partial^{2} \overline{u}}{\partial y^{2}} + \frac{\partial^{2} \overline{u}}{\partial z^{2}} + \underbrace{\frac{\partial^{2} \overline{u'}}{\partial x^{2}} + \frac{\partial^{2} \overline{u'}}{\partial y^{2}} + \frac{\partial^{2} \overline{u'}}{\partial z^{2}}}_{0} \\
+      &\qquad\qquad = \frac{\partial^{2} \overline{u}}{\partial x^{2}} + \frac{\partial^{2} \overline{u}}{\partial y^{2}} + \frac{\partial^{2} \overline{u}}{\partial z^{2}} \\
+      &\qquad\qquad = \boldsymbol{\Delta}\overline{u}
+    \end{aligned}
+    \label{eq:8-19}
+  \end{equation}
+\end{enumerate}
+
+\margintitle{Rata-rata Reynolds dari komponen-$x$ NSE}
+Kita menghimpun dan mengumpulkan hasil perata-rataan waktu dari Persamaan~\eqref{eq:8-13} hingga~\eqref{eq:8-19}.
+\begin{equation}
+  \frac{\partial \overline{u}}{\partial t} + \overline{u}\frac{\partial \overline{u}}{\partial x} + \overline{u'\frac{\partial u'}{\partial x}} + \overline{v}\frac{\partial \overline{u}}{\partial y} + \overline{v'\frac{\partial u'}{\partial y}} + \overline{w}\frac{\partial \overline{u}}{\partial z} + \overline{w'\frac{\partial u'}{\partial z}} = \overline{f}_{x} + \frac{\partial \overline{p}}{\partial x} + \boldsymbol{\Delta}\overline{u}
+  \label{eq:8-20}
+\end{equation}
+
+Persamaan tersebut tampak mirip dengan Persamaan~\eqref{eq:8-5} yang menjadi titik awal kita, kecuali bahwa kini terdapat tiga suku penjumlah tambahan pada ruas kiri. Kita mengurangkan suku-suku tambahan tersebut untuk memindahkannya ke ruas kanan.
+\begin{equation}
+  \frac{\partial \overline{u}}{\partial t} + \overline{u}\frac{\partial \overline{u}}{\partial x} + \overline{v}\frac{\partial \overline{u}}{\partial y} + \overline{w}\frac{\partial \overline{u}}{\partial z} = \overline{f}_{x} + \frac{\partial \overline{p}}{\partial x} + \boldsymbol{\Delta}\overline{u} - \overline{u'\frac{\partial u'}{\partial x}} - \overline{v'\frac{\partial u'}{\partial y}} - \overline{w'\frac{\partial u'}{\partial z}}
+  \label{eq:8-21}
+\end{equation}
+
+Makna fisika dari suku-suku baru tersebut akan dijelaskan pada waktunya, tetapi terlebih dahulu kita akan memodifikasinya sedikit. Tinjau ekspresi berikut, yang kita jabarkan dengan menerapkan aturan perkalian turunan.
+\begin{equation}
+  \begin{aligned}
+    &\frac{\partial}{\partial x}\big(u'u'\big) + \frac{\partial}{\partial y}\big(v'u'\big) + \frac{\partial}{\partial z}\big(w'u'\big) \\
+    &\qquad = u'\frac{\partial u'}{\partial x} + \frac{\partial u'}{\partial x}u' + v'\frac{\partial u'}{\partial y} + \frac{\partial v'}{\partial y}u' + w'\frac{\partial u'}{\partial z} + \frac{\partial w'}{\partial z}u' \\
+    &\qquad = u'\underbrace{\left(\frac{\partial u'}{\partial x} + \frac{\partial v'}{\partial y} + \frac{\partial w'}{\partial z}\right)}_{0} + u'\frac{\partial u'}{\partial x} + v'\frac{\partial u'}{\partial y} + w'\frac{\partial u'}{\partial z}
+  \end{aligned}
+  \label{eq:8-22}
+\end{equation}
+
+Pada baris terakhir, suku-suku dengan faktor $u'$ dikelompokkan, dan persamaan kontinuitas untuk kecepatan turbulen~\eqref{eq:8-12} memungkinkan kita mengeliminasi suku tersebut. Hasil dari penjabaran ini adalah identitas berikut:
+\begin{equation}
+  \frac{\partial}{\partial x}\big(u'u'\big) + \frac{\partial}{\partial y}\big(v'u'\big) + \frac{\partial}{\partial z}\big(w'u'\big) = u'\frac{\partial u'}{\partial x} + v'\frac{\partial u'}{\partial y} + w'\frac{\partial u'}{\partial z}
+  \label{eq:8-23}
+\end{equation}
+
+Kita merata-ratakan kedua ruas persamaan terhadap waktu.
+\begin{equation}
+  \frac{\partial}{\partial x}\overline{\big(u'u'\big)} + \frac{\partial}{\partial y}\overline{\big(v'u'\big)} + \frac{\partial}{\partial z}\overline{\big(w'u'\big)} = \overline{u'\frac{\partial u'}{\partial x}} + \overline{v'\frac{\partial u'}{\partial y}} + \overline{w'\frac{\partial u'}{\partial z}}
+  \label{eq:8-24}
+\end{equation}
+
+Jelas bahwa ruas kanan identik dengan tiga suku baru dalam komponen-$x$ NSE terata-rata waktu~\eqref{eq:8-21}. Kita akan menggunakan ruas kiri Persamaan~\eqref{eq:8-24} untuk menggantikan ketiga suku baru tersebut.
+
+\margintitle{RANSE}
+Pembaca dipersilakan mengulangi proses perata-rataan waktu tersebut untuk komponen-$y$ dan komponen-$z$ dari NSE. Sebagai hasilnya, kita memperoleh persamaan RANS.
+\begin{equation}
+  \begin{aligned}
+    \frac{\partial \overline{u}}{\partial t} + \big(\overline{\underline{v}}^{T}\underline{\nabla}\big)\overline{u} &= \overline{f}_{x} - \frac{1}{\rho}\frac{\partial \overline{p}}{\partial x} + \nu\boldsymbol{\Delta}\overline{u} - \left[\frac{\partial}{\partial x}\overline{\big(u'u'\big)} + \frac{\partial}{\partial y}\overline{\big(v'u'\big)} + \frac{\partial}{\partial z}\overline{\big(w'u'\big)}\right] \\[6pt]
+    \frac{\partial \overline{v}}{\partial t} + \big(\overline{\underline{v}}^{T}\underline{\nabla}\big)\overline{v} &= \overline{f}_{y} - \frac{1}{\rho}\frac{\partial \overline{p}}{\partial y} + \nu\boldsymbol{\Delta}\overline{v} - \left[\frac{\partial}{\partial x}\overline{\big(u'v'\big)} + \frac{\partial}{\partial y}\overline{\big(v'v'\big)} + \frac{\partial}{\partial z}\overline{\big(w'v'\big)}\right] \\[6pt]
+    \frac{\partial \overline{w}}{\partial t} + \big(\overline{\underline{v}}^{T}\underline{\nabla}\big)\overline{w} &= \overline{f}_{z} - \frac{1}{\rho}\frac{\partial \overline{p}}{\partial z} + \nu\boldsymbol{\Delta}\overline{w} - \left[\frac{\partial}{\partial x}\overline{\big(u'w'\big)} + \frac{\partial}{\partial y}\overline{\big(v'w'\big)} + \frac{\partial}{\partial z}\overline{\big(w'w'\big)}\right]
+  \end{aligned}
+  \label{eq:8-25}
+\end{equation}
+
+Pada titik ini, tanda garis atas pada $\overline{u}$, $\overline{v}$, $\overline{w}$, $\overline{p}$ dihilangkan dengan pemahaman bahwa $u$, $v$, $w$, dan $p$ kini merepresentasikan besaran aliran rata-rata tanpa turbulensi.
+
+\section{Tegangan Reynolds dan Pemodelan Turbulensi}
+\margintitle{Tegangan Reynolds}
+Jika Anda mencermati RANSE~\eqref{eq:8-25}, Anda akan mendapati bahwa suku-suku baru tersebut tampak serupa dengan suku-suku tegangan pada persamaan kekekalan momentum Persamaan~(6.24), (6.25), dan~(6.26). Proses perata-rataan telah memunculkan enam rata-rata perkalian kecepatan turbulen yang belum diketahui, yaitu $\overline{(u'u')}$, $\overline{(u'v')}$, $\overline{(u'w')}$, $\overline{(v'v')}$, $\overline{(v'w')}$, dan $\overline{(w'w')}$. Secara keseluruhan terdapat sembilan suku, tetapi enam di antaranya muncul berpasangan.
+\begin{equation}
+  \overline{(u'v')} = \overline{(v'u')} \qquad\qquad \overline{(u'w')} = \overline{(w'u')} \qquad\qquad \overline{(v'w')} = \overline{(w'v')}
+  \label{eq:8-26}
+\end{equation}
+
+Besaran tak diketahui yang baru ini sering disebut sebagai `tegangan Reynolds', meskipun penamaan tersebut kurang sepenuhnya tepat. Untuk memperoleh satuan tegangan $[\text{N/m}^{2}]$, perkalian kecepatan turbulen $[\text{m}^{2}/\text{s}^{2}]$ harus dikalikan terlebih dahulu dengan massa jenis fluida.
+
+\margintitle{Tensor tegangan Reynolds}
+Suku-suku yang belum diketahui tersebut dihimpun ke dalam tensor tegangan Reynolds $\underline{\underline{\tau}}$.
+\begin{equation}
+  \underline{\underline{\tau}} =
+  \begin{pmatrix}
+    \tau'_{xx} & \tau'_{yx} & \tau'_{zx} \\[4pt]
+    \tau'_{xy} & \tau'_{yy} & \tau'_{zy} \\[4pt]
+    \tau'_{xz} & \tau'_{yz} & \tau'_{zz}
+  \end{pmatrix}
+  = -\rho
+  \begin{pmatrix}
+    \overline{u'u'} & \overline{v'u'} & \overline{w'u'} \\[4pt]
+    \overline{u'v'} & \overline{v'v'} & \overline{w'v'} \\[4pt]
+    \overline{u'w'} & \overline{v'w'} & \overline{w'w'}
+  \end{pmatrix}
+  \label{eq:8-27}
+\end{equation}
+
+Perhatikan bahwa tegangan Reynolds hanyalah tegangan semu. Kemunculannya merupakan konsekuensi dari pemisahan kecepatan rata-rata dan kecepatan turbulen serta perata-rataan persamaan terhadap waktu.
+
+\margintitle{Bentuk vektor RANSE}
+RANSE~\eqref{eq:8-25} dapat dituliskan ke dalam bentuk vektor dengan memperkenalkan tensor tegangan Reynolds $\underline{\underline{\tau}}$.
+\begin{equation}
+  \frac{\partial \underline{v}}{\partial t} + \big(\underline{v}\underline{\nabla}\big)\underline{v} = \underline{f} - \frac{1}{\rho}\underline{\nabla}p + \nu\boldsymbol{\Delta}\underline{v} + \frac{1}{\rho}\big(\underline{\nabla}^{T}\underline{\underline{\tau}}\big)^{T}
+  \label{eq:8-28}
+\end{equation}
+
+\margintitle{Model turbulensi}
+Serupa dengan pendekatan Stokes yang menghubungkan tegangan tak diketahui dalam persamaan kekekalan momentum dengan laju perubahan medan kecepatan, kita perlu mencari persamaan tambahan untuk tegangan Reynolds yang belum diketahui. Di sinilah model turbulensi berperan. Pemodelan turbulensi merupakan bidang penelitian yang sangat aktif dan kita tidak akan membahasnya secara mendalam di sini. Pembaca dapat memulai dari buku klasik mengenai teori lapisan batas karya Schlichting dan Gersten (2003), kemudian mempelajari model turbulensi secara mendalam melalui Wilcox (2006). Tersedia pula situs web yang sangat baik, seperti Turbulence Modeling Resource milik NASA (Rumsey dkk., 2018).
+
+\margintitle{Hipotesis viskositas pusaran Boussinesq}
+Sebagian model turbulensi hanya menggunakan satu atau dua persamaan tambahan, yang mensyaratkan agar tensor tegangan Reynolds dinyatakan sebagai fungsi dari satu atau dua parameter. Berikut ini kita menguraikan pendekatan klasik yang diperkenalkan oleh Joseph Valentin Boussinesq (*1842 -- \textdagger 1929), seorang matematikawan dan fisikawan asal Prancis. Boussinesq (1877) mengusulkan untuk mengaitkan tegangan Reynolds semu dengan turunan ruang dari kecepatan rata-rata. Pendekatan ini dikenal sebagai hipotesis viskositas pusaran (eddy viscosity) Boussinesq. Uraian terperinci juga dapat ditemukan dalam Schmitt (2007).
+
+Hipotesis ini didasarkan pada tiga asumsi dasar.
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=4pt]
+  \item \margintitle{Viskositas semu}
+  Tegangan Reynolds sebanding dengan viskositas pusaran $\mu_{t}$, yang juga disebut viskositas semu. Berbeda dengan viskositas dinamik $\mu$ pada fluida Newtonian, viskositas pusaran bukanlah konstanta material. $\mu_{t}$ masih bergantung pada distribusi kecepatan.
+
+  \item \margintitle{Turbulensi isotropik}
+  Turbulensi diperlakukan sebagai isotropik, yang berarti komponen-komponen kecepatan turbulen $u'$, $v'$, dan $w'$ semuanya memiliki besar yang identik. Secara khusus kita mensyaratkan bahwa $\overline{u'u'} = \overline{v'v'} = \overline{w'w'}$. Asumsi ini jelas merupakan penyederhanaan yang cukup jauh dan tidak mungkin berlaku dekat dinding. Saat mendekati dinding, turbulensi yang tegak lurus terhadap permukaan harus melemah sementara komponen lainnya tidak terlalu terpengaruh.
+
+  \item \margintitle{Energi kinetik rata-rata turbulensi}
+  Energi kinetik turbulen rata-rata adalah
+  \begin{equation}
+    k = \frac{1}{2}\left(\overline{u'u'} + \overline{v'v'} + \overline{w'w'}\right)
+    \label{eq:8-29}
+  \end{equation}
+\end{enumerate}
+
+Asumsi-asumsi tersebut menghasilkan ekspresi berikut untuk tensor tegangan Reynolds.
+\begin{equation}
+  \underline{\underline{\tau}} =
+  \begin{pmatrix}
+    2\mu_{t}\dfrac{\partial \overline{u}}{\partial x} - \dfrac{2}{3}\rho\,k & \mu_{t}\left(\dfrac{\partial \overline{u}}{\partial y} + \dfrac{\partial \overline{v}}{\partial x}\right) & \mu_{t}\left(\dfrac{\partial \overline{u}}{\partial z} + \dfrac{\partial \overline{w}}{\partial x}\right) \\[14pt]
+    \mu_{t}\left(\dfrac{\partial \overline{u}}{\partial y} + \dfrac{\partial \overline{v}}{\partial x}\right) & 2\mu_{t}\dfrac{\partial \overline{v}}{\partial y} - \dfrac{2}{3}\rho\,k & \mu_{t}\left(\dfrac{\partial \overline{w}}{\partial y} + \dfrac{\partial \overline{v}}{\partial z}\right) \\[14pt]
+    \mu_{t}\left(\dfrac{\partial \overline{u}}{\partial z} + \dfrac{\partial \overline{w}}{\partial x}\right) & \mu_{t}\left(\dfrac{\partial \overline{w}}{\partial y} + \dfrac{\partial \overline{v}}{\partial z}\right) & 2\mu_{t}\dfrac{\partial \overline{w}}{\partial z} - \dfrac{2}{3}\rho\,k
+  \end{pmatrix}
+  \label{eq:8-30}
+\end{equation}
+
+Dengan demikian, tersisa energi kinetik rata-rata $k$ dan viskositas semu $\mu_{t}$ sebagai besaran yang belum diketahui.
+
+\margintitle{Substitusi tegangan Reynolds}
+Kita menggunakan baris pertama dari tensor tegangan Reynolds yang baru~\eqref{eq:8-30} dan mensubstitusikannya untuk tegangan Reynolds pada komponen-$x$ dari RANSE~\eqref{eq:8-25}, yakni
+\begin{equation}
+  \begin{aligned}
+    -\Bigg[\frac{\partial}{\partial x}&\overline{\big(u'u'\big)} + \frac{\partial}{\partial y}\overline{\big(v'u'\big)} + \frac{\partial}{\partial z}\overline{\big(w'u'\big)}\Bigg] \\
+    &= \frac{1}{\rho}\Bigg\{\frac{\partial}{\partial x}\left[2\mu_{t}\frac{\partial \overline{u}}{\partial x} - \frac{2}{3}\rho k\right] + \frac{\partial}{\partial y}\left[\mu_{t}\left(\frac{\partial \overline{u}}{\partial y} + \frac{\partial \overline{v}}{\partial x}\right)\right] \\
+    &\qquad + \frac{\partial}{\partial z}\left[\mu_{t}\left(\frac{\partial \overline{u}}{\partial z} + \frac{\partial \overline{w}}{\partial x}\right)\right]\Bigg\} \\
+    &= \frac{\partial}{\partial x}\left[2\nu_{t}\frac{\partial \overline{u}}{\partial x} - \frac{2}{3}\rho k\right] + \frac{\partial}{\partial y}\left[\nu_{t}\left(\frac{\partial \overline{u}}{\partial y} + \frac{\partial \overline{v}}{\partial x}\right)\right] \\
+    &\qquad + \frac{\partial}{\partial z}\left[\nu_{t}\left(\frac{\partial \overline{u}}{\partial z} + \frac{\partial \overline{w}}{\partial x}\right)\right]
+  \end{aligned}
+  \label{eq:8-31}
+\end{equation}
+
+Untuk fluida taktermampatkan, viskositas semu $\mu_{t}$ digantikan dengan viskositas kinematik pusaran $\nu_{t} = \mu_{t}/\rho$.
+
+Turunan pada ruas kanan Persamaan~\eqref{eq:8-31} harus diambil dengan aturan perkalian karena viskositas pusaran kinematik $\nu_{t}$ merupakan fungsi dari variabel ruang $x$, $y$, dan $z$. Kita menjabarkan ruas kanan sebagaimana mestinya dan menyusun ulang suku-sukunya.
+\begin{equation}
+  \begin{aligned}
+    -\Bigg[\frac{\partial}{\partial x}&\overline{\big(u'u'\big)} + \frac{\partial}{\partial y}\overline{\big(v'u'\big)} + \frac{\partial}{\partial z}\overline{\big(w'u'\big)}\Bigg] \\
+    &= 2\nu_{t}\frac{\partial^{2} \overline{u}}{\partial x^{2}} + 2\frac{\partial \nu_{t}}{\partial x}\frac{\partial \overline{u}}{\partial x} - \frac{2}{3}\frac{\partial k}{\partial x} \\
+    &\qquad + \frac{\partial \nu_{t}}{\partial y}\left(\frac{\partial \overline{u}}{\partial y} + \frac{\partial \overline{v}}{\partial x}\right) + \nu_{t}\left(\frac{\partial^{2} \overline{u}}{\partial y^{2}} + \frac{\partial^{2} \overline{v}}{\partial x\partial y}\right) \\
+    &\qquad\qquad + \frac{\partial \nu_{t}}{\partial z}\left(\frac{\partial \overline{u}}{\partial z} + \frac{\partial \overline{w}}{\partial x}\right) + \nu_{t}\left(\frac{\partial^{2} \overline{u}}{\partial z^{2}} + \frac{\partial \overline{w}}{\partial x\partial z}\right)
+  \end{aligned}
+  \label{eq:8-32}
+\end{equation}
+
+Penyusunan ulang suku-suku pada ruas kanan menghasilkan
+\begin{equation}
+  \begin{aligned}
+    -\Bigg[\frac{\partial}{\partial x}&\overline{\big(u'u'\big)} + \frac{\partial}{\partial y}\overline{\big(v'u'\big)} + \frac{\partial}{\partial z}\overline{\big(w'u'\big)}\Bigg] \\
+    &= \nu_{t}\left(\frac{\partial^{2} \overline{u}}{\partial x^{2}} + \frac{\partial^{2} \overline{u}}{\partial y^{2}} + \frac{\partial^{2} \overline{u}}{\partial z^{2}}\right) + \nu_{t}\left(\frac{\partial^{2} \overline{u}}{\partial x^{2}} + \frac{\partial^{2} \overline{v}}{\partial x\partial y} + \frac{\partial^{2} \overline{w}}{\partial x\partial z}\right) \\
+    &\qquad - \frac{2}{3}\frac{\partial k}{\partial x} + \frac{\partial \nu_{t}}{\partial x}\left(\frac{\partial \overline{u}}{\partial x} + \frac{\partial \overline{u}}{\partial x}\right) + \frac{\partial \nu_{t}}{\partial y}\left(\frac{\partial \overline{u}}{\partial y} + \frac{\partial \overline{v}}{\partial x}\right) + \frac{\partial \nu_{t}}{\partial z}\left(\frac{\partial \overline{u}}{\partial z} + \frac{\partial \overline{w}}{\partial x}\right)
+  \end{aligned}
+  \label{eq:8-33}
+\end{equation}
+
+Pasangan tanda kurung pertama di ruas kanan melibatkan operator Laplace
+\begin{equation}
+  \nu_{t}\left(\frac{\partial^{2} \overline{u}}{\partial x^{2}} + \frac{\partial^{2} \overline{u}}{\partial y^{2}} + \frac{\partial^{2} \overline{u}}{\partial z^{2}}\right) = \boldsymbol{\Delta}\overline{u}
+  \label{eq:8-34}
+\end{equation}
+
+Tanda kurung kedua lenyap karena mengandung divergensi kecepatan, yakni persamaan kontinuitas untuk fluida taktermampatkan.
+\begin{equation}
+  \nu_{t}\left(\frac{\partial^{2} \overline{u}}{\partial x^{2}} + \frac{\partial^{2} \overline{v}}{\partial x\partial y} + \frac{\partial^{2} \overline{w}}{\partial x\partial z}\right) = \nu_{t}\frac{\partial}{\partial x}\underbrace{\left(\frac{\partial \overline{u}}{\partial x} + \frac{\partial \overline{v}}{\partial y} + \frac{\partial \overline{w}}{\partial z}\right)}_{\text{pers. kontinuitas taktermampatkan }\underline{\nabla}^{T}\underline{v}=0} = 0
+  \label{eq:8-35}
+\end{equation}
+
+Ketiga suku penjumlah terakhir dapat dirangkum dalam bentuk vektor yang ringkas.
+\begin{equation}
+  \begin{aligned}
+    \frac{\partial \nu_{t}}{\partial x}\left(\frac{\partial \overline{u}}{\partial x} + \frac{\partial \overline{u}}{\partial x}\right) + \frac{\partial \nu_{t}}{\partial y}\left(\frac{\partial \overline{u}}{\partial y} + \frac{\partial \overline{v}}{\partial x}\right) &+ \frac{\partial \nu_{t}}{\partial z}\left(\frac{\partial \overline{u}}{\partial z} + \frac{\partial \overline{w}}{\partial x}\right) \\
+    &= \big(\underline{\nabla}\,\nu_{t}\big)^{T}\left(\underline{\nabla}\,\overline{u} + \frac{\partial \overline{\underline{v}}}{\partial x}\right)
+  \end{aligned}
+  \label{eq:8-36}
+\end{equation}
+
+\margintitle{RANSE berdasarkan hipotesis Boussinesq}
+Akhirnya, dengan mensubstitusikan Persamaan~\eqref{eq:8-34}, \eqref{eq:8-35}, dan~\eqref{eq:8-36} ke dalam Persamaan~\eqref{eq:8-33}, kita memperoleh ekspresi berikut untuk ketiga suku tegangan Reynolds pada komponen-$x$ RANSE:
+\begin{equation}
+  -\left[\frac{\partial}{\partial x}\overline{\big(u'u'\big)} + \frac{\partial}{\partial y}\overline{\big(v'u'\big)} + \frac{\partial}{\partial z}\overline{\big(w'u'\big)}\right] = \nu_{t}\boldsymbol{\Delta}\overline{u} - \frac{2}{3}\frac{\partial k}{\partial x} + \big(\underline{\nabla}\,\nu_{t}\big)^{T}\left(\underline{\nabla}\,\overline{u} + \frac{\partial \underline{v}}{\partial x}\right)
+  \label{eq:8-37}
+\end{equation}
+
+Penerapan prosedur yang sama pada suku-suku tegangan Reynolds untuk komponen-$y$ dan komponen-$z$ menghasilkan bentuk vektor persamaan RANS yang didasarkan pada hipotesis viskositas pusaran Boussinesq.
+\begin{equation}
+  \begin{aligned}
+    \frac{\partial \underline{v}}{\partial t} + \big(\underline{v}\underline{\nabla}\big)\underline{v} &= \underline{f} - \frac{1}{\rho}\underline{\nabla}\,p \\
+    &\quad + \big(\nu + \nu_{t}\big)\boldsymbol{\Delta}\underline{v} - \frac{2}{3}\underline{\nabla}\,k + \Big[\big(\underline{\nabla}\,\nu_{t}\big)^{T}\underline{\nabla}\Big]\underline{v} + \Big[\underline{\nabla}\,\underline{v}^{T}\Big]\big(\underline{\nabla}\,\nu_{t}\big)
+  \end{aligned}
+  \label{eq:8-38}
+\end{equation}
+
+Perhatikan bahwa perkalian diadik $\underline{\nabla}\,\underline{v}^{T}$ menghasilkan matriks $[3\times 3]$. Kita dapat membayangkan betapa jauh lebih besar upaya komputasi yang diperlukan untuk aliran turbulen dengan membandingkan RANSE~\eqref{eq:8-38} terhadap NSE taktermampatkan yang setara~(7.12) untuk aliran laminar, terlebih jika kita mengingat bahwa Persamaan~\eqref{eq:8-38} sudah merupakan versi RANSE yang disederhanakan.
+
+\margintitle{Kebutuhan akan model turbulensi}
+Bersama dengan persamaan kontinuitas, kita kini memiliki empat persamaan untuk enam besaran tak diketahui.
+\begin{equation}
+  \begin{aligned}
+    \overline{u} &= \overline{u}(x,y,z,t) & \qquad \overline{v} &= \overline{v}(x,y,z,t) & \qquad \overline{w} &= \overline{w}(x,y,z,t) \\
+    \overline{p} &= \overline{p}(x,y,z,t) & \qquad \overline{\nu_{t}} &= \overline{\nu_{t}}(x,y,z,t) & \qquad \overline{k} &= \overline{k}(x,y,z,t)
+  \end{aligned}
+  \label{eq:8-39}
+\end{equation}
+
+Akibatnya, harus dicari dua persamaan tambahan untuk viskositas pusaran $\nu_{t}$ dan energi turbulen rata-rata $k$.
+
+Hal ini dicapai dengan model turbulensi dua-persamaan seperti model $k$-$\omega$ atau $k$-$\varepsilon$, di antara model-model lainnya. Pada model $k$-$\varepsilon$, viskositas pusaran dinyatakan sebagai fungsi energi kinetik turbulen rata-rata $k$ dan laju disipasi $\varepsilon$.
+\[
+  \nu_{t} = C_{\mu}\frac{k^{2}}{\varepsilon}
+\]
+$C_{\mu}$ adalah konstanta yang dapat disesuaikan. Untuk $k$ dan $\varepsilon$, disediakan dua persamaan transpor yang bentuknya serupa dengan NSE itu sendiri.
+
+Sistem yang terdiri atas enam persamaan diferensial parsial nonlinier yang saling terkopel tersebut harus didiskretisasi dan diselesaikan dengan mempertimbangkan kondisi batas pada bidang-bidang batas domain komputasi. Secara keseluruhan, proses ini sulit dan memakan waktu. Pengantar mengenai CFD dapat ditemukan dalam Anderson, Jr. (1995) dan Versteeg serta Malalasekera (2007).
+
+\subsection*{Daftar Pustaka}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Anderson, Jr., J. (1995). \textit{Computational fluid dynamics -- The basics with applications}. McGraw-Hill, Inc., New York, NY.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Boussinesq, J. (1877). Essai sur la th\'{e}orie des eaux courantes. \textit{M\'{e}moires pr\'{e}sent\'{e}s par divers savants \`{a} l'Acad\'{e}mie des Sciences}, 23(1):1--680.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Rumsey, C., Smith, B., and Huang, G. (2018). Turbulence modeling resource. \url{http://turbmodels.larc.nasa.gov}. Terakhir diakses 12 Desember 2018.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Schlichting, H. and Gersten, K. (2003). \textit{Boundary-layer theory}. Springer-Verlag, Berlin, Heidelberg, New York, edisi kedelapan. Cetakan yang telah diperbaiki.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Schmitt, F. (2007). About Boussinesq's turbulent viscosity hypothesis: historical remarks and a direct evaluation of its validity. \textit{Comptes Rendus M\'{e}canique}, 335(9--10):617--627.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Versteeg, H. and Malalasekera, W. (2007). \textit{An introduction to computational fluid dynamics: the finite volume method}. Pearson, Harlow, England, edisi kedua.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Wilcox, D. (2006). \textit{Turbulence modeling for CFD}. DCW Industries, La Ca\~{n}ada, California, edisi ketiga.\par}
+
+\section*{Soal Belajar Mandiri}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Jelaskan turbulensi dengan kata-kata Anda sendiri.
+  \item Berapakah nilai rata-rata waktu dari komponen-komponen kecepatan turbulen $u'$, $v'$, dan $w'$?
+  \item Turunkan komponen-$y$ dan komponen-$z$ terata-rata Reynolds dari gaya-gaya luar pada persamaan Navier-Stokes mengikuti contoh pada Persamaan~\eqref{eq:8-17} hingga~\eqref{eq:8-19}.
+  \item Mengapa model turbulensi diperlukan untuk menyelesaikan Persamaan Navier-Stokes Terata-rata Reynolds (RANSE)?
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,31 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+% ============================================================================
+%  6-dan-daftar_isi.tex
+%  Standalone main for Chapter 6 (Ship propulsion): Table of Contents + Chapter 6.
+%  Source  : 6-resistance-and-powering.tex  (in the same folder)
+%
+%  Compilation (XeLaTeX -> XeLaTeX):
+% ============================================================================
+\documentclass[12pt,a4paper,oneside,openright,onecolumn]{book}
+\usepackage{subfiles}
+\input{../../preamble}
+
+\begin{document}
+\hdrBab{6}   % header for Table of Contents = RESISTANCE AND POWERING
+\frontmatter
+\clearpage
+\tableofcontents
+\clearpage
+
+\gridMulai
+
+\mainmatter
+
+\subfile{6-resistance-and-powering}
+
+% Filler key so BibTeX does not error if no \cite is used.
+\nocite{tanpa_kutipan}
+\bibliography{../../references}
+
+\end{document}

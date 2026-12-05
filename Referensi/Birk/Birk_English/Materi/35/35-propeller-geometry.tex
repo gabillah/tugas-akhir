@@ -1,0 +1,339 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{35}
+\babSetup
+
+\setcounter{chapter}{34}
+\chapter{Propeller Geometry}
+\hdrBab{35}
+
+Before we discuss the hydrodynamic characteristics of a propeller, it is necessary to define and explain its principal geometric characteristics: number of blades, diameter, pitch--diameter ratio, and expanded area ratio, as well as rake, skew-back, and other properties. The general impact of main propeller characteristics on performance is discussed.
+
+\section*{Learning Objectives}
+At the end of this chapter students will be able to:
+\begin{itemize}[leftmargin=1.8em, itemsep=3pt]
+  \item identify and describe propeller parts
+  \item define principal geometric characteristics of propellers
+  \item understand impact of geometric characteristics on performance
+\end{itemize}
+
+\section{Propeller Parts}
+\margintitle{Fixed versus controllable pitch}
+A propeller consists of a hub and two or more blades. Figure~\ref{fig:35-1} shows two views of a fixed pitch propeller with four blades. The term `pitch' will be explained shortly. The adjective `fixed' refers to the fact that the blades are cast together with the hub as a single piece. The position of the blades is immutable. Controllable pitch propellers have blades which can be rotated around a radial axis. About one third of installed propellers on commercial vessels with more than 2000 horse power are controllable pitch propellers (Carlton, 2007). They are commonly used on ships which require high maneuverability like ferries, tugs, or supply vessels. Fixed pitch propellers are cheaper and due to the smaller hub often achieve a higher efficiency at their design point.
+
+\margintitle{Hub}
+The hub provides a connection to the propeller shaft. Propellers on pleasure boats might have a key. On larger vessels the hub has a conical bore which is pressed on the conical end of the propeller shaft and secured with bolts. The hub diameter is typically about one fifth of the total propeller diameter. Controllable pitch propellers have hub diameters of about 25\% of the propeller diameter.
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig35-1-propeller-parts}}
+  \caption{Parts of a propeller. Shown is a right-handed, fixed pitch propeller with four blades}
+  \label{fig:35-1}
+\end{figure}
+
+\margintitle{Blades}
+Like the wings of an aircraft, propeller blades generate a `lift' force. A portion of the lift force points in direction of the propeller shaft and contributes to the propeller thrust. The connection of a propeller blade to the hub is called the blade root (Figure~\ref{fig:35-1}). Structurally, blades are cantilevered beams. Stress concentrations at the blade root are avoided by casting fillets. The outer, free end of the blade is the blade tip. Looking forward, we see the blade faces (Figure~\ref{fig:35-1}(a)). This is the high pressure side of the blade, equivalent to the lower side of an aircraft wing. Looking aft, we see the blade backs (Figure~\ref{fig:35-1}(b)), which represent the low pressure (suction) side of the blade, equivalent to the upper side of an aircraft wing. Note that blade faces are oriented aft relative to the ship and blade backs are oriented forward.
+
+\margintitle{Leading and trailing edge}
+The edge of a blade pointing in the direction of rotation is called the leading edge. By convention, single screw vessels operate with right turning (right-handed) propellers, i.e.\ looking forward along the shaft they turn clockwise when they produce forward thrust. Therefore, the leading edge is found on the right side of the blade (Figure~\ref{fig:35-1}(a)). The downstream edge of the blade is the trailing edge.
+
+\margintitle{Left- and right-handed}
+Single propellers are always right-handed, i.e.\ they rotate clockwise when locking forward. Due to the clockwise rotation of the propeller, single screw vessels tend to steer to port if left uncontrolled. This is known as the wheel effect. Imagine the propeller being a rolling wheel which shifts the stern to starboard; the vessel will steer to port. Twin screw vessels use one right-handed (starboard) and one left-handed propeller (port) to compensate for the wheel effect.
+
+\margintitle{Dynamic balance}
+Blades are always arranged in a regular pattern because the propeller needs to be dynamically balanced. Any imbalance due to damage in grounding, collision, or high seas will cause subsequent damage to shaft, bearings, and possibly the engine.
+
+\section{Principal Propeller Characteristics}
+\margintitle{Principal characteristics}
+Ship power prediction in early design requires at a minimum the selection of four geometric and one basic operational characteristic of the propeller:
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item number of blades $Z$,
+  \item diameter $D$,
+  \item pitch--diameter ratio $P/D$,
+  \item expanded area ratio $A_E/A_0$, and
+  \item rate of revolution $n$
+\end{itemize}
+The overall objective of matching propeller and ship is to maximize the propulsive efficiency of the vessel.
+
+The four geometric parameters are explained below. The rate of revolution $n$ should be self-explanatory. We will come back to it when we discuss propeller selection. As a first step in the design process, principal parameters are selected on the basis of published propeller series data and later confirmed and refined by lifting line and lifting surface calculations. We will discuss the selection of propeller characteristics based on series data in later chapters. For a discussions of lifting line and lifting surface methods the reader may consult Kerwin and Hadler (2010) and Breslin and Andersen (1994).
+
+\margintitle{Number of blades $Z$}
+The number of blades ranges from two to seven. Cost of a propeller increases with the number of blades. Therefore, lower blade numbers are preferable. Auxiliary drives for sailing yachts might feature only two blades. Power boats and small vessels typically use threebladed propellers. Most propellers for larger merchant vessels have four or five blades. More than five blades are used only when it is necessary to avoid cavitation or to reduce vibrations and noise signatures. An important factor in the selection of the number of blades $Z$ is the avoidance of resonances with the main engine. Propellers develop cyclical forces with frequencies that are multiples of $Z\,n$. These frequencies should not match up with natural frequencies of the main engine. For example, a four bladed propeller should not be used in conjunction with an engine which has an even number of cylinders.
+
+\margintitle{Diameter $D$}
+The diameter $D$ of a propeller is defined by the outermost circle which circumscribes the blade tips (Figure~\ref{fig:35-2}). The enclosed area is the propeller disk area $A_0$.
+\begin{equation}
+  A_0 = \frac{\pi\,D^2}{4}
+\end{equation}
+The distance between shaft center and tip of a blade is the blade radius $R$. It is equal to half the diameter and is equivalent to the span of an aircraft wing. In many propeller drawings and calculation methods a dimensionless radial coordinate $x$ is used with
+\begin{equation}
+  x = \frac{r}{R} \qquad \text{with } x \in [0, 1]
+\end{equation}
+For conical or streamlined hubs, the hub radius $r_h$ is usually measured where the blade reference line intersects the hub. This point also defines the longitudinal location of the propeller plane (see also Figure~\ref{fig:35-12}).
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig35-2-diameter-radius-disk-area}}
+  \caption{Definition of propeller diameter $D$, blade radius $R$, hub radius $r_h$, and disk area $A_0$}
+  \label{fig:35-2}
+\end{figure}
+
+The diameter has a major impact on propeller performance. As we learned in the axial momentum theory of propellers, a larger diameter is usually more efficient. However, viscous losses and the wake field of the hull usually define an optimum value for the diameter which has to be found during the design process.
+
+\margintitle{Pitch $P$}
+The complicated twisted shape of propeller blades is due to the pitch $P$. Every point on a propeller travels on a helical curve controlled by the rate of revolution $n$ and the forward movement of the propeller. The geometric pitch $P$ is the distance which a point on the propeller travels in direction of the shaft during a single rotation. This warrants further explanation.
+
+\margintitle{Blade sections}
+First, we take a look at the foil sections that make up a propeller blade. On an aircraft wing or a rudder we commonly find the foil section by cutting straight through the wing/rudder perpendicular to its span. Finding the foil section of a propeller blade is a bit more complicated. Take a look at Figure~\ref{fig:35-3}. It shows a four bladed propeller whose top blade is intersected with a cylinder (shaded surface) of radius $x = r/R = 0.7$. The axis of the cylinder coincides with the propeller shaft. The intersection of blade and cylinder reveals the blade foil section (dark gray) at the selected radius.
+
+If we repeat the intersection process for cylinders with different radii and unroll the resulting foils onto a flat surface, we see the foils as they are shown in Figure~\ref{fig:35-4} for the radii $x = 0.2$, $0.7$, and $0.975$. Notice that the pitch angle $\phi$ is highest close to the hub ($x = 0.2$) and decreases going outward toward the blade tip. This change in pitch angle gives the propeller blade its characteristic twisted shape.
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.72\columnwidth]{\subfix{figure/fig35-3-hydrofoil-section}}
+  \caption{Hydrofoil section within a propeller blade}
+  \label{fig:35-3}
+\end{figure}
+
+\setcounter{figure}{3}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\columnwidth]{\subfix{figure/fig35-4-pitch-angle-variation}}
+  \caption{Pitch angle variation for a propeller with constant pitch $P$}
+  \label{fig:35-4}
+\end{figure}
+
+\margintitle{Constant pitch}
+Now remember that every point on the propeller travels on a helical path. If we view the helical paths from the top, they look like sine curves -- assuming we start with the blade in a vertical position (Figure~\ref{fig:35-5}). Since the arc length of the inner radii is much shorter than the helix arc length toward the tip, inner radii must have a greater pitch angle in order to travel the same pitch distance $P$ as the outer radii in one revolution. If the pitch is independent of the radii, i.e.
+\begin{equation}
+  P(r) = P = \text{const.}
+\end{equation}
+we have a propeller with constant pitch.
+
+\setcounter{figure}{4}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.82\columnwidth]{\subfix{figure/fig35-5-helical-paths-constant-pitch}}
+  \caption{Helical paths for propeller with constant pitch $P$}
+  \label{fig:35-5}
+\end{figure}
+
+\margintitle{Pitch--diameter ratio $P/D$}
+Pitch $P$ is a length and measured in meters. For design purposes the dimensionless pitch--diameter ratio $P/D$ is used to specify the propeller pitch. Pitch--diameter ratios vary from 0.5 to 1.4 and sometimes higher for racing boats. High vessel speed is usually combined with a high pitch--diameter ratio which provides better efficiency compared with a higher rate of revolution. However, propellers with high $P/D$ values need engines capable of generating high torque at low rate of revolutions.
+
+\margintitle{Design impact of $P/D$}
+Besides the diameter, pitch--diameter ratio is also an important parameter in propeller selection and design. $P/D$ is fine-tuned to provide the highest possible efficiency for a given vessel speed and wake field. Errors in finding the optimal pitch--diameter ratio will lead to poor performance of the vessel.
+
+\margintitle{Pitch angle}
+The connection between pitch angle $\phi$ and pitch $P$ is found by unrolling the helix on a flat surface (Figure~\ref{fig:35-6}). Pitch $P$ and circumference $2\pi\,r$ form a right-angled triangle.
+
+\setcounter{figure}{5}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.72\columnwidth]{\subfix{figure/fig35-6-pitch-and-pitch-angle}}
+  \caption{Relationship between pitch $P$ and pitch angle $\phi$}
+  \label{fig:35-6}
+\end{figure}
+
+The hypotenuse is equal to the arc length of the helix.
+\begin{equation}
+  \tan\phi(r) = \frac{P}{2\pi\,r} \qquad \text{or} \qquad \phi(r) = \tan^{-1}\!\left(\frac{P}{2\pi\,r}\right)
+\end{equation}
+
+\margintitle{Pitch angle example}
+Some examples might help to get comfortable with these geometric relationships. Consider a propeller of diameter $D = 3.2\text{ m}$ and a constant pitch distribution with pitch--diameter ratio $P/D = 0.8$. Therefore, pitch is equal to
+\[
+  P = D\,\frac{P}{D} = 3.2\text{ m} \cdot 0.8 = 2.56\text{ m}
+\]
+Using Equation~(35.4), the following pitch angle distribution is found:
+
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$x$ & $r$ & $\tan\phi$ & $\phi$ & $\phi$ \\
+{[--]} & [m] & [--] & [rad] & [deg] \\
+\midrule
+0.20 & 0.32 & 1.2732 & 0.9050 & 51.854 \\
+0.30 & 0.48 & 0.8488 & 0.7038 & 40.326 \\
+0.40 & 0.64 & 0.6366 & 0.5669 & 32.482 \\
+0.50 & 0.80 & 0.5093 & 0.4711 & 26.990 \\
+0.60 & 0.96 & 0.4244 & 0.4014 & 22.997 \\
+0.70 & 1.12 & 0.3638 & 0.3489 & 19.991 \\
+0.80 & 1.28 & 0.3183 & 0.3082 & 17.657 \\
+0.90 & 1.44 & 0.2829 & 0.2757 & 15.798 \\
+1.00 & 1.60 & 0.2546 & 0.2493 & 14.287 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Note that the pitch angle distribution is nonlinear and that the pitch angle at the tip may vanish only if the pitch is zero (unlikely case).
+
+\margintitle{Variable pitch}
+Variable pitch means that the pitch is a function of the radius $r$. The helix of different radii no longer end in the same point (Figure~\ref{fig:35-7}). This is admittedly confusing because the propeller is certainly not disintegrating. A steel bolt and corresponding thread in a steel plate with variable pitch would make no sense. The bolt would not be able to turn. Again, we have to remind ourselves that the propeller moves through a fluid which gives way. Therefore, blade sections of propellers with variable pitch may travel different distances relative to the water but an outside observer still sees the propeller moving with ship speed.
+
+\setcounter{figure}{6}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\columnwidth]{\subfix{figure/fig35-7-helical-paths-variable-pitch}}
+  \caption{Helical paths for propeller with variable pitch $P$}
+  \label{fig:35-7}
+\end{figure}
+
+It is common practice to reduce the pitch for inner and outer radii to adjust angles of attack to the wake field and to lower the risk of cavitation. The reduction of pitch reduces the angle of attack which in turn lowers the amount of lift produced by the foil sections with reduced pitch angle. Lower lift force requires a smaller drop in pressure which means less cavitation.
+
+Variable pitch $P(r)$ should not be confused with controllable pitch where the whole blade can be rotated. Both a fixed pitch and a controllable pitch propeller may feature variable pitch distributions. The pitch $P_{0.7}$ at radius $x = 0.7$ is often stated as a representative pitch value for variable pitch propellers.
+
+\margintitle{Propeller slip}
+The distance actually traveled through the water is smaller than the geometric pitch $P$. The difference is known as propeller slip.
+
+\margintitle{Expanded area ratio $A_E/A_0$}
+Last but not least, we explain the expanded area ratio $A_E/A_0$, which is arguably the most abstract of the propeller parameters.
+\begin{equation}
+  \frac{A_E}{A_0} = \frac{Z\,R \displaystyle\int_{x_h}^{1} c(x)\,\mathrm{d}x}{\dfrac{\pi\,D^2}{4}}
+\end{equation}
+
+\setcounter{figure}{7}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig35-8-lifting-hydrofoil-geometry}}
+  \caption{Basic geometric properties of a lifting hydrofoil}
+  \label{fig:35-8}
+\end{figure}
+
+\margintitle{Foil sections}
+We take another look at the foil sections derived by intersecting the blade with a cylinder (Figure~\ref{fig:35-3}). Figure~\ref{fig:35-8} shows a foil section laid out flat and rotated to zero pitch angle. The distance from leading to trailing edge of a foil section is called chord length $c$. Most foils used in propellers have a camber $f_0$, i.e.\ their center line is slightly bent toward the back side of the foil. Camber is usually just a few percent (low single digits) of the chord length. The bigger the camber, the more lift a foil produces at zero angle of attack. Strength requirements determine the foil section thickness $t$. Classification rules define minimum requirements. Thickness is highest at the root of the blade and declines toward the tip where bending stresses in the blade vanish.
+
+\margintitle{Expanded blade}
+If all foil sections are extracted, rolled flat, and rotated to zero pitch angle, the expanded blade is obtained as shown in Figure~\ref{fig:35-9}. Foil sections would normally appear as thin lines in this view but the sections have been rotated upright to make them visible. The expanded blade reveals the true chord length distribution $c(x)$ as a function of the dimensionless blade radius $x = r/R$. The blade reference line marks the position of the mid chord. For manufacturing purposes points on the blade surfaces are specified with respect to the generator line. The generator line bisects the chord length on the smallest radius used to define the blade shape. The corresponding chord length at $x = 0.15$ is bisected in Figure~\ref{fig:35-9}. The expanded view also shows a curve marking the location of maximum foil section thickness. Both reference line and maximum thickness location are fair curves.
+
+The expanded area of a single blade is obtained by integration of the chord length distribution from hub radius to blade tip.
+\begin{equation}
+  \frac{A_E}{Z} = R \int_{x_h}^{1} c(x)\,\mathrm{d}x \qquad \text{expanded area of propeller blade}
+\end{equation}
+The result is equal to the gray shaded area in Figure~\ref{fig:35-10}. Multiplying Equation~(35.6) by the number of blades $Z$ results in the expanded area of the propeller:
+\begin{equation}
+  A_E = Z\,R \int_{x_h}^{1} c(x)\,\mathrm{d}x \qquad \text{expanded area of propeller}
+\end{equation}
+Division by the propeller disk area $A_0$ yields the dimensionless expanded area ratio $A_E/A_0$.
+
+\setcounter{figure}{8}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\columnwidth]{\subfix{figure/fig35-9-expanded-blade-wageningen}}
+  \caption{The expanded blade for a Wageningen B-Series propeller with four blades and $A_E/A_0 = 0.85$. Drawing is based on data from Oosterveld and van Oossanen (1975)}
+  \label{fig:35-9}
+\end{figure}
+
+\margintitle{Design impact of $A_E/A_0$}
+The expanded area ratio plays a key role in cavitation prevention. A higher expanded area ratio means that thrust generation is spread over a larger blade area. This in turn requires smaller pressure differences on the blade compared with a propeller with lower expanded blade area ratio. Smaller pressure differences lowers the danger of cavitation (see Chapter~45 on cavitation). On the other hand, larger blade area increases frictional losses and diminishes propeller efficiency. Therefore, as a general rule, expanded area ratio $A_E/A_0$ is chosen as low as possible for high efficiency but as high as necessary to prevent cavitation. Excessive cavitation would lead to even higher efficiency losses and might ultimately damage the propeller.
+
+Typically, expanded area ratios for fixed pitch propellers vary between 0.5 and 1.1. The lower the thrust loading coefficient, the lower is the necessary expanded area ratio. Fast merchant vessels like container ships feature expanded area ratios between 0.8 and 1.0. Expanded area ratios for tankers and bulk carriers range between 0.5 and 0.7. Controllable pitch propellers are available up to about $A_E/A_0 = 0.75$. For higher expanded area ratios the capability to reverse thrust by turning the blades to negative pitch angles is lost because the blades will make contact during the rotation. Figure~\ref{fig:35-11} illustrates two typical expanded area ratios for propellers with four blades.
+
+\setcounter{figure}{9}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.72\columnwidth]{\subfix{figure/fig35-10-expanded-area-definition}}
+  \caption{Definition of the expanded area $A_E/Z$ of a propeller blade}
+  \label{fig:35-10}
+\end{figure}
+
+\setcounter{figure}{10}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig35-11-expanded-area-ratios}}
+  \caption{Two examples of expanded area ratios. $A_E/A_0 = 0.55$ on the left and $A_E/A_0 = 0.85$ on the right}
+  \label{fig:35-11}
+\end{figure}
+
+\setcounter{figure}{11}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.65\columnwidth]{\subfix{figure/fig35-12-propeller-rake}}
+  \caption{Side elevation of a propeller blade and definition of propeller rake $i_G(x)$ and rake angle $\theta$}
+  \label{fig:35-12}
+\end{figure}
+
+\section{Other Geometric Propeller Characteristics}
+\margintitle{Rake and rake angle}
+The generator line is drawn upwards on the expanded view and used to define the blade in its 12 o'clock position. For most propellers the generator line is inclined aft by some degrees when viewed in the side elevation (Figure~\ref{fig:35-12}). The rake angle $\theta$ of the generator line is measured in degrees from a normal to the propeller shaft. Older propeller designs, like the Wageningen B-Series, have rake angles $\theta$ of up to 15 degrees. The rake was used to increase clearance between propeller and hull. Its influence on performance is small.
+
+More contemporary designs tend to have smaller rake angles. In some cases the angle of the generator line to the vertical axis is reduced toward the tip. The generator line is no longer straight. Due to the rake angle, blade sections are shifted backward parallel to the propeller shaft direction. The distance is known as the rake $i_G$ and measured in meters. The subscript $G$ stands for the generator line influence. Rake is considered positive if blade sections are shifted aft. This is the usual case.
+
+\margintitle{Skew-back}
+Additional rake of blade sections is created by propeller skew or, more appropriately, skew-back. Figure~\ref{fig:35-13} illustrates the definitions. A blade is skewed if the projection of the blade reference line into the propeller plane deviates from the generator line. Positive skew-back shifts the blade section aft along its pitch helix, i.e.\ against the direction of rotation for forward thrust. The skew-back is equal to the arc length of the backward shift measured along the helix between points \textcircled{\footnotesize 1} and \textcircled{\footnotesize 2} in Figure~\ref{fig:35-13}. The backward shift along the helix causes an additional skew induced rake $i_S$ which is equal to the component of the skew-back that is parallel to the shaft line. The skew-back is a function of the radius $r$.
+
+\margintitle{Skew angle}
+Skew-back is commonly measured in degrees as the angle between the intersections of the generator line \textcircled{\footnotesize 1} and intersection of the blade reference line \textcircled{\footnotesize 2} with the cylinder at radius $r$. The skew angle is sometimes also referred to as warp. Use of the alternative definition \textcircled{\footnotesize a} is discouraged. This alternative replaces point \textcircled{\footnotesize 1} with the intersection of the cylinder and a radial which is tangent to the blade reference line.
+
+\setcounter{figure}{12}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig35-13-skew-back-and-skew-angle}}
+  \caption{Definition of propeller skew-back and skew angle $\theta_s$}
+  \label{fig:35-13}
+\end{figure}
+
+The skew angle $\theta_s$ for the blade tip is used to quantify the skew of a propeller. However, each blade section has its own skew angle as indicated for the radius $x = 0.7$ in Figure~\ref{fig:35-13}. Skew angles may be negative for radii close to the hub, before the reference line bends backwards for positive propeller skew angles toward the blade tip. In the projected view (looking forward along the propeller shaft) only the arc $r\,\theta_s(r)$ is visible. The actual skew-back is equal to the length $\sqrt{(r\,\theta_s(r))^2 + i_S^2(r)}$.
+
+\margintitle{High skew propeller}
+Propellers with a skew angle of more than 25 degrees at the tip are considered high skew propellers. The blade pictured in Figure~\ref{fig:35-13} falls into this category.
+
+\margintitle{Impact of skew-back}
+Blades with high skew-back are considerably more expensive. Assessment of propeller strength of highly skewed blades requires detailed analysis. Skew-back is applied to minimize a propeller's noise signature. Passage of the propeller blades underneath the stern causes pressure fluctuations with a pronounced peak at the hull plating closest to the tip. Those pressure fluctuations excite vibrations in the hull structure which may be strong enough to be felt and definitely can be heard by sensitive underwater microphones. Skew-back of blades flattens the pressure peak and helps to reduce vibrations. Skew-back may also be used to influence cavitation patterns on propeller blades. The impact of skew-back on the efficiency is fairly small for forward motion. However, high skew propellers may be quite inefficient for operations with reversed direction of rotation.
+
+\setcounter{figure}{13}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.82\columnwidth]{\subfix{figure/fig35-14-cupping-propeller-blade}}
+  \caption{Cupping of a propeller blade}
+  \label{fig:35-14}
+\end{figure}
+
+\margintitle{Cupping}
+A feature seemingly popular with powerboat enthusiasts is to cup the propeller blades. The blade sections are bent toward the pressure side (face) close to the trailing edge (Figure~\ref{fig:35-14}). Similar to flaps at the trailing edge of a wing, cupping increases the camber of a foil, which results in a higher lift coefficient for the same angle of attack. Cupping may also be interpreted as a correction of the effective pitch of the propeller. Increases in effective pitch angle result in a propeller that produces more thrust, but also requires more torque. In many cases, efficiency of the propulsion system does not increase. On the contrary, if the effective pitch is increased too much the engine torque might be insufficient to bring the propeller up to its design rate of revolution, with detrimental effects on performance. This is especially true in service with additional weather related resistance components. A properly designed propeller will not need cupping.
+
+\subsection*{References}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Breslin, J. and Andersen, P. (1994). \textit{Hydrodynamics of ship propellers}. Cambridge University Press, Cambridge, United Kingdom.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent\sloppy
+Carlton, J. (2007). \textit{Marine propellers and propulsion}. Butterworth-Heinemann, Oxford, United Kingdom.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Kerwin, J. and Hadler, J. (2010). \textit{Propulsion}. The Principles of Naval Architecture Series. Society of Naval Architects and Marine Engineers (SNAME), Jersey City, NJ.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Oosterveld, M. and van Oossanen, P. (1975). Further computer-analyzed data of the Wageningen B-screw series. \textit{International Shipbuilding Progress}, 22:251--261.\par}
+
+\section*{Self Study Problems}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item State the four most important geometric propeller characteristics.
+  \item Consider the example about pitch angles on page 426. Assume the data describes a controllable pitch propeller. Compute the radial pitch distribution $P(x)$ if the blade is rotated by 12 degrees.
+  \item Consider a propeller with the following radial pitch distribution:
+  \begin{center}
+  \begin{tabular}{ccc}
+  \toprule
+  $x$ & $r$ & $P(x)$ \\
+  {[--]} & [m] & [m] \\
+  \midrule
+  0.20 & 0.40 & 2.4000 \\
+  0.30 & 0.60 & 2.7200 \\
+  0.40 & 0.80 & 2.9500 \\
+  0.50 & 1.00 & 3.0000 \\
+  0.60 & 1.20 & 3.0000 \\
+  0.70 & 1.40 & 3.0000 \\
+  0.80 & 1.60 & 3.0000 \\
+  0.90 & 1.80 & 2.9700 \\
+  1.00 & 2.00 & 2.8000 \\
+  \bottomrule
+  \end{tabular}
+  \end{center}
+  Plot the pitch distribution as a function of $x$. Make $x$ the vertical axis of the plot. State pitch--diameter ratio and diameter of the propeller. Compute the pitch angle distribution $\phi(x)$.
+  \item A standard ceiling fan uses inclined but flat boards as wings. Is this a variable pitch or constant pitch propeller?
+  \item Why is the pitch of propeller blades sometimes reduced toward hub and tip of the blade?
+  \item Which criterion is used to select the expanded area ratio of the propeller?
+\end{enumerate}
+
+\end{document}

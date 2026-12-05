@@ -1,0 +1,319 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\providecommand{\Xint}[1]{\mathchoice
+  {\XXint\displaystyle\textstyle{#1}}%
+  {\XXint\textstyle\scriptstyle{#1}}%
+  {\XXint\scriptstyle\scriptscriptstyle{#1}}%
+  {\XXint\scriptscriptstyle\scriptscriptstyle{#1}}%
+  \!\int}
+\providecommand{\XXint}[3]{{\setbox0=\hbox{$#1{#2#3}{\int}$ }
+  \vcenter{\hbox{$#2#3$ }}\kern-.6\wd0}}
+\providecommand{\dashint}{\Xint-}
+
+\sbfstandalonebab{38}
+\babSetup
+
+\setcounter{chapter}{37}
+\chapter{Thin Foil Theory -- Lifting Flow}
+\hdrBab{38}
+
+The remaining task in solving the flow around thin foils is to find expressions for the disturbance potentials $\phi_2$ and $\phi_3$ which describe the lifting flow. We will use the results to study basic properties of lifting foils. First, we define a combined boundary value problem for lifting flow which will be solved for the combined lifting flow potential $\phi_{23}$.
+\begin{equation}\label{eq:38-1}
+  \phi_{23} \;=\; \phi_2 + \phi_3
+\end{equation}
+The disturbance potential $\phi_{23}$ represents the effects of camber and angle of attack on the flow. The solution is based on a series expansion developed by Glauert (1947).
+
+\section*{Learning Objectives}
+At the end of this chapter students will be able to:
+\begin{itemize}
+  \item understand and apply line distributions of vortices to simulate lifting flows
+  \item comprehend the physical meaning of the Kutta condition
+  \item compute lift coefficients and ideal angle of attack for thin foils
+\end{itemize}
+
+\section{Lifting Foil Problem}
+\margintitle{Boundary value problem}
+The lifting problem considers an infinitely thin plate with camber operating at an angle of attack $\alpha$ (Figure~\ref{fig:38-1}). We will solve it under the assumption that the fluid is incompressible, inviscid, and irrotational in simply connected regions. Accordingly, we may apply potential flow theory. The total velocity potential consists of parallel flow and the disturbance potential $\phi_{23}$ since the thickness is assumed to be zero $t(x) = 0$ for the lifting problem.
+\begin{equation}\label{eq:38-2}
+  \Phi(x,y) \;=\; \phi_{\infty} + \phi_{23} \;=\; -v_0 \cos(\alpha) + v_0 \sin(\alpha) + \phi_{23}
+\end{equation}
+The generation of lift requires a nonzero circulation $\Gamma \neq 0$. Therefore, the flow must have a component which rotates around the foil (see also Figure~14.6). Obviously, all velocity potentials must satisfy the Laplace equation.
+\begin{equation}\label{eq:38-3}
+  \Delta \Phi \;=\; 0 \qquad \text{and} \qquad \Delta \phi_{23} \;=\; 0
+\end{equation}
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig38-1-bvp-thin-cambered-plate}}
+  \caption{Boundary value problem for an infinitely thin cambered plate at angle of attack $\alpha$}
+  \label{fig:38-1}
+\end{figure}
+
+The body boundary condition for the foil contour consists of the parts of Equation~(36.31) which involve camber $f_m$ and angle of attack $\alpha$.
+\begin{equation}\label{eq:38-4}
+  \frac{\partial \phi_{23}^{\pm}}{\partial y} \;=\; -\frac{\partial f_m}{\partial x} v_0 - \alpha v_0 \qquad \text{for } y = \pm 0
+\end{equation}
+As consequence of our thin foil assumptions, the body boundary condition is satisfied along the $x$-axis between trailing and leading edges $x \in [-c/2, c/2]$. The disturbance of the parallel flow caused by the foil must vanish far away from the body. This can be expressed as
+\begin{equation}\label{eq:38-5}
+  \phi_{23} \;=\; \text{const.} \quad \text{for } r \longrightarrow \infty \qquad \text{or} \qquad \underline{\nabla}\phi_{23} \;=\; \underline{0} \quad \text{for } r \longrightarrow \infty.
+\end{equation}
+
+\margintitle{Kutta condition}
+In addition to the body boundary and far field conditions, we also have to implement the Kutta condition. The Kutta condition enforces the physical observation that the flow is leaving the trailing edge smoothly. If, hypothetically, the fluid would flow around the sharp trailing edge, it would create infinitely high flow velocities. The Kutta condition may be enforced in different ways.
+\begin{itemize}
+  \item One way to enforce the Kutta condition is to request equal pressure on upper and lower sides of the foil right at the trailing edge i.e.\ $p^+ = p^-$ at $x = -c/2$. Differences in pressure would force the fluid to flow around the trailing edge from the high pressure side to the side with lower pressure.
+  \item Alternatively, we can impose the Kutta condition as a kinematic requirement, i.e.\ the velocity vector at the trailing edge must be equal for upper and lower sides $\underline{v}^+ = \underline{v}^-$ at $x = -c/2$.
+\end{itemize}
+
+\margintitle{Lifting flow disturbance potential}
+We know from our first discussion of the lift force (page 438) that a circulation is needed to create faster flow speeds on the upper side and slower flow speeds on the lower side of the foil. In essence, a flow pattern, like the one created by a vortex, must be included in the flow. A distribution of sources has been used to represent the disturbance potential associated with the thickness distribution. Likewise, the disturbance potential for the lifting flow may be based on a distribution of vertices. With the potential of a 2D-vortex from Chapter~16, we define the disturbance potential as
+\begin{equation}\label{eq:38-6}
+  \phi_{23}(x,y) \;=\; \int_{-c/2}^{+c/2} \frac{\gamma(\xi)}{2\pi} \arctan\left( \frac{y}{x - \xi} \right) \mathrm{d}\xi
+\end{equation}
+Note that the coordinate $\xi$ marks the position of a vortex. Its effect is probed at the field point $(x,y)$. Unknown in the potential is the vortex strength $\gamma(\xi)$. By design, the disturbance potential $\phi_{23}$ will satisfy the Laplace equation because the integral is a combination of many vortex potentials which all satisfy the Laplace equation. The potential~\eqref{eq:38-6} also satisfies the far field condition because the effect of a vortex vanishes far away from its origin.
+
+\margintitle{Velocity field of a line vortex distribution}
+Before we solve the boundary value problem, we take a look at the velocity field defined by the disturbance potential $\phi_{23}$~\eqref{eq:38-6}. The velocity vector is equal to the gradient of the potential.
+\begin{equation}\label{eq:38-7}
+  \underline{v}_{23} \;=\; \underline{\nabla}\phi_{23} \;=\; \begin{pmatrix} \dfrac{\partial \phi_{23}}{\partial x} \\[1.5ex] \dfrac{\partial \phi_{23}}{\partial y} \end{pmatrix} \;=\; \begin{pmatrix} u_{23} \\[1ex] v_{23} \end{pmatrix}
+\end{equation}
+
+\margintitle{Horizontal velocity component $u_{23}$}
+For the horizontal velocity component we have to compute the $x$-derivative of Equation~\eqref{eq:38-6}.
+\begin{equation}\label{eq:38-8}
+  \frac{\partial \phi_{23}}{\partial x} \;=\; \frac{\partial}{\partial x} \int_{-c/2}^{+c/2} \frac{\gamma(\xi)}{2\pi} \arctan\left( \frac{y}{x - \xi} \right) \mathrm{d}\xi
+\end{equation}
+The integration limits are constant and the integration variable is $\xi$, i.e.\ the position of the vortex element rather than the location $x$ of the field point. Hence, differentiation and integration may be interchanged. In the integrand, only the inverse tangent function $\arctan()$ is a function of $x$.
+\begin{equation}\label{eq:38-9}
+  \frac{\partial \phi_{23}}{\partial x} \;=\; \int_{-c/2}^{+c/2} \frac{\gamma(\xi)}{2\pi} \frac{\partial}{\partial x} \left[ \arctan\left( \frac{y}{x - \xi} \right) \right] \mathrm{d}\xi
+\end{equation}
+The first order derivative of the inverse tangent function is equal to
+\[
+  \frac{\mathrm{d}}{\mathrm{d}z} \arctan(z) \;=\; \frac{1}{1+z^2}
+\]
+Applying this and the chain rule for $z = y/(x - \xi)$ yields
+\begin{equation}\label{eq:38-10}
+  u_{23}^{\pm}(x,y) \;=\; \frac{\partial \phi_{23}}{\partial x} \;=\; \int_{-c/2}^{+c/2} \frac{\gamma(\xi)}{2\pi} \left( \frac{-y}{\left[(x - \xi)^2 + y^2\right]} \right) \mathrm{d}\xi
+\end{equation}
+Except for the minus sign, and the vortex strength $\gamma(\xi)$ standing in for the source strength, this integral is identical to the $y$-derivative of the source distribution (37.5) from the preceding chapter.
+
+Between trailing edge ($x = -c/2$) and leading edge ($x = c/2$), the integrand in Equation~\eqref{eq:38-10} vanishes for $y = \pm 0$, except for the point $\xi = x$. To evaluate the resulting undefined expression, we exercise the same limiting process used in Equations~(37.5) through (37.13). As a result, the horizontal velocity on the $x$-axis $y = \pm 0$ is equal to half the vortex strength.
+\begin{equation}\label{eq:38-11}
+  u_{23}^{\pm}(x, y = \pm 0) \;=\; \frac{\partial \phi_{23}(x, y = \pm 0)}{\partial x} \;=\; \mp \frac{\gamma(x)}{2} \qquad \text{for } x \in [-c/2, c/2]
+\end{equation}
+On the upper side of the foil $y = +0$, the additional horizontal velocity $u_{23}^+$ is pointing in negative $x$-axis direction and, thus, augments the horizontal onflow $-v_0 \cos\alpha$. On the pressure side of the foil, $u_{23}^-$ points in positive $x$-axis direction and reduces the overall horizontal flow speed.
+
+Across a line source strength distribution, the vertically induced velocity component jumps by the source strength $\sigma$. If we pass from the lower side to the upper side of a line vortex distribution, the horizontal velocity changes by the negative of the vortex strength $\gamma$.
+
+\margintitle{Kutta condition revisited}
+Equation~\eqref{eq:38-11} bears some significance for the Kutta condition. Since the vortex distribution induces horizontal velocities which point in opposite directions on the upper and lower foil surfaces, a Kutta condition must enforce that the vortex strength vanishes at the trailing edge.
+\begin{equation}\label{eq:38-12}
+  \gamma(x = -c/2) \;=\; 0 \qquad \text{Kutta condition}
+\end{equation}
+Otherwise, we cannot be sure that the flow velocity at the trailing edge is equal on the upper and lower sides as the Kutta condition requests.
+
+\margintitle{Transverse velocity component $v_{23}$}
+{\sloppy
+The transverse velocity component follows from the $y$-derivative of Equation~\eqref{eq:38-6}.\par}
+\begin{equation}\label{eq:38-13}
+  \frac{\partial \phi_{23}}{\partial y} \;=\; \frac{\partial}{\partial y} \int_{-c/2}^{+c/2} \frac{\gamma(\xi)}{2\pi} \arctan\left( \frac{y}{x - \xi} \right) \mathrm{d}\xi
+\end{equation}
+Again, interchanging differentiation and integration yields together with the basic $\arctan$ derivative and the chain rule the transverse disturbance velocity
+\begin{equation}\label{eq:38-14}
+  v_{23} \;=\; \int_{-c/2}^{+c/2} \frac{\gamma(\xi)}{2\pi} \left( \frac{x - \xi}{(x - \xi)^2 + y^2} \right) \mathrm{d}\xi
+\end{equation}
+This is the same type of integral which has been found for the $x$ derivative of the source distribution (37.22).
+
+{\sloppy
+The body boundary condition is evaluated on the $x$-axis. From Equation~\eqref{eq:38-14} follows a Cauchy principal value integral for $y = \pm 0$.\par}
+\begin{equation}\label{eq:38-15}
+  v_{23}(x, y = \pm 0) \;=\; -\dashint_{-c/2}^{+c/2} \frac{\gamma(\xi)}{2\pi} \frac{1}{(x - \xi)} \, \mathrm{d}\xi
+\end{equation}
+For $x = \xi$ the integrand does not exist, but on pages 453 and 454 it has been shown that the integral has a finite value, as long as the vortex strength is bounded.
+
+\section{Glauert's Classical Solution}
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig38-2-glauert-series-elements}}
+  \caption{The first four elements of Glauert's trigonometric series for the vortex strength $\gamma$}
+  \label{fig:38-2}
+\end{figure}
+
+\margintitle{Exploiting the body boundary condition}
+The next step is to compute the unknown vortex strength. Since our disturbance potential satisfies all but the body boundary condition, we can only employ the latter to find the vortex strength as a function of foil geometry. Combining Equations~\eqref{eq:38-4} and \eqref{eq:38-15} links the vortex strength with camber distribution and angle of attack.
+\begin{equation}\label{eq:38-16}
+  -\dashint_{-c/2}^{+c/2} \frac{\gamma(\xi)}{2\pi} \frac{1}{(x - \xi)} \, \mathrm{d}\xi \;=\; -\frac{\partial f_m}{\partial x} v_0 - \alpha v_0
+\end{equation}
+At this point, we may replace the partial derivative of the camber distribution with an ordinary derivative because only $x$ remains as variable.
+
+\margintitle{Glauert's series for vortex strength}
+Glauert (1947) proposed a trigonometric series to approximate the unknown vortex strength.
+\begin{equation}\label{eq:38-17}
+  \gamma(\varphi) \;=\; 2 v_0 \left[ A_0 \frac{1 + \cos(\varphi)}{\sin(\varphi)} + \sum_{n=1}^{\infty} A_n \sin(n\varphi) \right]
+\end{equation}
+Figure~\ref{fig:38-2} shows the shape of the first four elements of the series expansion~\eqref{eq:38-17}. Note that the series implicitly satisfies the Kutta condition $\gamma(x = -c/2) = 0$. All functions in the series vanish at the trailing edge $\varphi = \pi$.
+\begin{equation}\label{eq:38-18}
+  \gamma(\varphi = \pi) \;=\; 0 \qquad \text{Kutta condition}
+\end{equation}
+Glauert's series~\eqref{eq:38-17} uses the same variable transformation as was employed in Section~37.3 for the elliptical thickness distribution. The integration variable $\xi$ is replaced by a polar coordinate $\varphi$ such that
+\begin{equation}\tag{37.28}
+  \xi \;=\; \frac{c}{2} \cos(\varphi) \qquad \frac{\mathrm{d}\xi}{\mathrm{d}\varphi} \;=\; -\frac{c}{2} \sin(\varphi) \qquad \mathrm{d}\xi \;=\; -\frac{c}{2} \sin(\varphi) \, \mathrm{d}\varphi
+\end{equation}
+Consequently, the integration limits become:
+\begin{equation}\label{eq:38-19}
+  \xi_l = -\frac{c}{2} \longrightarrow \varphi_l = \pi \qquad\qquad \xi_u = \frac{c}{2} \longrightarrow \varphi_u = 0
+\end{equation}
+The leading edge is $\varphi = 0$ and the trailing edge is $\varphi = \pi$. The field point $(x, 0)$ is rewritten as
+\begin{equation}\label{eq:38-20}
+  x \;=\; \frac{c}{2} \cos(\theta)
+\end{equation}
+The position angle $\theta$ also takes values from the interval $[0, \pi]$.
+
+\margintitle{Body boundary condition for lifting flow}
+Substituting (37.28), \eqref{eq:38-19}, and \eqref{eq:38-20} into Equation~\eqref{eq:38-16} converts the body boundary condition into the following form:
+\begin{equation}\label{eq:38-21}
+  -\dashint_{0}^{\pi} \frac{\gamma(\varphi)}{2\pi} \frac{\sin(\varphi)}{\big(\cos(\varphi) - \cos(\theta)\big)} \, \mathrm{d}\varphi \;=\; -\frac{\mathrm{d}f_m}{\mathrm{d}x} v_0 - \alpha v_0
+\end{equation}
+We replace the vortex strength $\gamma$ with its series representation~\eqref{eq:38-17}, and divide the equation by the onflow velocity $v_0$.
+\begin{equation}\label{eq:38-22}
+  -\frac{1}{\pi} \dashint_{0}^{\pi} \left[ A_0 \frac{1 + \cos(\varphi)}{\sin(\varphi)} + \sum_{n=1}^{\infty} A_n \sin(n\varphi) \right] \frac{\sin(\varphi)}{\big(\cos(\varphi) - \cos(\theta)\big)} \, \mathrm{d}\varphi \;=\; -\frac{\mathrm{d}f_m}{\mathrm{d}x} - \alpha
+\end{equation}
+The goal is to define the unknown series coefficients $A_n$ as functions of the slope of the camber line and the angle of attack. To this end, the integral on the left-hand side of Equation~\eqref{eq:38-22} is broken up into individual integrals, which each contains only one unknown coefficient $A_n$.
+\begin{equation}\label{eq:38-23}
+  \begin{aligned}
+    I \;&=\; -\frac{1}{\pi} \dashint_{0}^{\pi} \left[ A_0 \frac{1 + \cos(\varphi)}{\sin(\varphi)} + \sum_{n=1}^{\infty} A_n \sin(n\varphi) \right] \frac{\sin(\varphi)}{\big(\cos(\varphi) - \cos(\theta)\big)} \, \mathrm{d}\varphi \\
+        &=\; \sum_{n=0}^{\infty} I_n \;=\; I_0 + I_1 + I_2 + \ldots
+  \end{aligned}
+\end{equation}
+
+\margintitle{Integral $I_0$}
+The first integral involves only the coefficient $A_0$.
+\begin{align*}
+  I_0 \;&=\; -\frac{1}{\pi} \dashint_{0}^{\pi} \left( A_0 \frac{1 + \cos(\varphi)}{\sin(\varphi)} \right) \frac{\sin(\varphi)}{\big(\cos(\varphi) - \cos(\theta)\big)} \, \mathrm{d}\varphi \\
+        &=\; -\frac{A_0}{\pi} \dashint_{0}^{\pi} \frac{1 + \cos(\varphi)}{\big(\cos(\varphi) - \cos(\theta)\big)} \, \mathrm{d}\varphi \\
+        &=\; -\frac{A_0}{\pi} \left[ \dashint_{0}^{\pi} \frac{1}{\big(\cos(\varphi) - \cos(\theta)\big)} \, \mathrm{d}\varphi + \dashint_{0}^{\pi} \frac{\cos(\varphi)}{\big(\cos(\varphi) - \cos(\theta)\big)} \, \mathrm{d}\varphi \right]
+\end{align*}
+The two resulting integrals are both Glauert integrals (37.36) (see Section~37.3) and result in $0$ and $\pi$ respectively.
+\begin{equation}\label{eq:38-24}
+  I_0 \;=\; -\frac{A_0}{\pi} \big[ 0 + \pi \big] \;=\; -A_0
+\end{equation}
+That is a surprisingly simple result. Of course, it is connected to the specific choice of function which accompanies the coefficient $A_0$ in the series expansion.
+
+\margintitle{Integrals $I_n$, $n > 0$}
+The remaining integrals can also be reduced to Glauert integrals.
+\begin{align*}
+  I_n \;&=\; -\frac{1}{\pi} \dashint_{0}^{\pi} \big[ A_n \sin(n\varphi) \big] \frac{\sin(\varphi)}{\big(\cos(\varphi) - \cos(\theta)\big)} \, \mathrm{d}\varphi \\
+        &=\; -\frac{A_n}{\pi} \dashint_{0}^{\pi} \frac{\sin(n\varphi) \sin(\varphi)}{\big(\cos(\varphi) - \cos(\theta)\big)} \, \mathrm{d}\varphi
+\end{align*}
+Further progress needs the help of a trigonometric identity:
+\begin{equation}\label{eq:38-25}
+  \sin(n\varphi)\sin(\varphi) \;=\; \frac{1}{2} \big[ \cos\big((n - 1)\varphi\big) - \cos\big((n + 1)\varphi\big) \big]
+\end{equation}
+This one is hardly in any books but can be derived by using Euler's formulas:
+\begin{equation}\label{eq:38-26}
+  \sin(x) \;=\; \frac{\mathrm{e}^{\mathrm{i}x} - \mathrm{e}^{-\mathrm{i}x}}{2i} \qquad \text{and} \qquad \cos(x) \;=\; \frac{\mathrm{e}^{\mathrm{i}x} + \mathrm{e}^{-\mathrm{i}x}}{2}
+\end{equation}
+Employing the formula for the sine function with arguments $n\varphi$ and $\varphi$ yields:
+\begin{align*}
+  \sin(n\varphi)\sin(\varphi) \;&=\; \frac{1}{2\mathrm{i}} \Big( \mathrm{e}^{\mathrm{i}n x} - \mathrm{e}^{-\mathrm{i}n x} \Big) \frac{1}{2\mathrm{i}} \Big( \mathrm{e}^{\mathrm{i}x} - \mathrm{e}^{-\mathrm{i}x} \Big) \\
+  &=\; -\frac{1}{4} \Big[ \mathrm{e}^{\mathrm{i}(n+1)x} - \mathrm{e}^{\mathrm{i}(n-1)x} - \mathrm{e}^{-\mathrm{i}(n-1)x} + \mathrm{e}^{-\mathrm{i}(n+1)x} \Big] \\
+  &=\; -\frac{1}{2} \left[ \frac{\mathrm{e}^{\mathrm{i}(n+1)x} + \mathrm{e}^{-\mathrm{i}(n+1)x}}{2} - \frac{\mathrm{e}^{\mathrm{i}(n-1)x} + \mathrm{e}^{-\mathrm{i}(n-1)x}}{2} \right]
+\end{align*}
+The formula for the cosine allows us to transform the expression back into the real domain which proves the identity~\eqref{eq:38-25}.
+\begin{align*}
+  \sin(n\varphi)\sin(\varphi) \;&=\; -\frac{1}{2} \big[ \cos\big((n + 1)\varphi\big) - \cos\big((n - 1)\varphi\big) \big] \\
+  &=\; \frac{1}{2} \big[ \cos\big((n - 1)\varphi\big) - \cos\big((n + 1)\varphi\big) \big]
+\end{align*}
+With the help of Equation~\eqref{eq:38-25} the integral $I_n$ is split into two Glauert integrals.
+\begin{align*}
+  I_n \;&=\; -\frac{A_n}{2\pi} \left[ \dashint_{0}^{\pi} \frac{\cos\big((n - 1)\varphi\big)}{\big(\cos(\varphi) - \cos(\theta)\big)} \, \mathrm{d}\varphi - \dashint_{0}^{\pi} \frac{\cos\big((n + 1)\varphi\big)}{\big(\cos(\varphi) - \cos(\theta)\big)} \, \mathrm{d}\varphi \right] \\
+        &=\; -\frac{A_n}{2} \left[ \frac{\sin\big((n - 1)\theta\big)}{\sin(\theta)} - \frac{\sin\big((n + 1)\theta\big)}{\sin(\theta)} \right]
+\end{align*}
+These, in turn, can be reduced to
+\begin{equation}\label{eq:38-27}
+  I_n \;=\; A_n \left[ \frac{\cos(n\theta)\sin(\theta)}{\sin(\theta)} \right] \;=\; A_n \cos(n\theta)
+\end{equation}
+This conversion employs the trigonometric identity:
+\begin{equation}\label{eq:38-28}
+  \sin\big((n - 1)\theta\big) - \sin\big((n + 1)\theta\big) \;=\; -2 \cos(n\theta)\sin(\theta)
+\end{equation}
+
+\margintitle{Series coefficients}
+Collecting the results from Equations~\eqref{eq:38-24} and \eqref{eq:38-27}, the integral $I$~\eqref{eq:38-23} is reduced to
+\begin{equation}\label{eq:38-29}
+  I \;=\; I_0 + \sum_{n=1}^{\infty} I_n \;=\; -A_0 + \sum_{n=1}^{\infty} A_n \cos(n\theta)
+\end{equation}
+Going back to the body boundary condition in its form~\eqref{eq:38-22}, the integral on the left-hand side is replaced with the right-hand side of Equation~\eqref{eq:38-29}.
+\begin{equation}\label{eq:38-30}
+  -A_0 + \sum_{n=1}^{\infty} A_n \cos(n\theta) \;=\; -\frac{\mathrm{d}f_m}{\mathrm{d}x} - \alpha
+\end{equation}
+This is a purely geometric relationship, which may be exploited to compute the coefficients $A_n$ with $n = 0, 1, 2, \ldots$.
+
+\margintitle{Coefficient $A_0$}
+In order to gain explicit equations for the coefficients, we first multiply Equation~\eqref{eq:38-30} with $\cos(k\theta)$ on both sides.
+\begin{equation}\label{eq:38-31}
+  -A_0 \cos(k\theta) + \sum_{n=1}^{\infty} A_n \cos(n\theta)\cos(k\theta) \;=\; -\frac{\mathrm{d}f_m}{\mathrm{d}x}\cos(k\theta) - \alpha \cos(k\theta)
+\end{equation}
+$k$ is an arbitrary integer. Next, we formally integrate both sides with respect to the position of the field point $\theta$ from leading edge $\theta = 0$ to trailing edge $\theta = \pi$.
+\begin{equation}\label{eq:38-32}
+  \begin{aligned}
+    -A_0 \int_{0}^{\pi} \cos(k\theta) \, \mathrm{d}\theta &+ \sum_{n=1}^{\infty} A_n \int_{0}^{\pi} \cos(n\theta)\cos(k\theta) \, \mathrm{d}\theta \\
+    &= -\int_{0}^{\pi} \frac{\mathrm{d}f_m}{\mathrm{d}x} \cos(k\theta) \, \mathrm{d}\theta - \alpha \int_{0}^{\pi} \cos(k\theta) \, \mathrm{d}\theta
+  \end{aligned}
+\end{equation}
+Equation~\eqref{eq:38-32} contains two integrals which may be solved directly:
+\begin{equation}\label{eq:38-33}
+  \int_{0}^{\pi} \cos(k\theta) \, \mathrm{d}\theta \;=\; \begin{cases} \pi & \text{for } k = 0 \\ 0 & \text{for } k > 0 \end{cases}
+\end{equation}
+\begin{equation}\label{eq:38-34}
+  \int_{0}^{\pi} \cos(n\theta)\cos(k\theta) \, \mathrm{d}\theta \;=\; \begin{cases} \dfrac{\pi}{2} & \text{for } k = n \\[1.5ex] 0 & \text{for } k \neq n \end{cases}
+\end{equation}
+
+\margintitle{Coefficient $A_0$}
+If one chooses $k = 0$, our thin foil body boundary condition~\eqref{eq:38-32} for the lifting problem becomes
+\begin{equation}\label{eq:38-35}
+  -A_0 \pi + \sum_{n=1}^{\infty} A_n \, 0 \;=\; -\int_{0}^{\pi} \frac{\mathrm{d}f_m}{\mathrm{d}x} \, \mathrm{d}\theta - \alpha \pi
+\end{equation}
+The integrals in the sum are all zero because $k = 0$ and $n \ge 1$ and, as a consequence, $k \neq n$. This effectively eliminates all coefficients but $A_0$, and we obtain
+\begin{equation}\label{eq:38-36}
+  A_0 \;=\; \alpha + \frac{1}{\pi} \int_{0}^{\pi} \frac{\mathrm{d}f_m}{\mathrm{d}x} \, \mathrm{d}\theta
+\end{equation}
+
+\margintitle{Coefficients $A_n$}
+For any integer $k > 0$, Equation~\eqref{eq:38-32} reduces to
+\begin{equation}\label{eq:38-37}
+  -A_0 \, 0 + A_k \frac{\pi}{2} \;=\; -\int_{0}^{\pi} \frac{\mathrm{d}f_m}{\mathrm{d}x} \cos(k\theta) \, \mathrm{d}\theta - \alpha \, 0
+\end{equation}
+or
+\begin{equation}\label{eq:38-38}
+  A_n \;=\; -\frac{2}{\pi} \int_{0}^{\pi} \frac{\mathrm{d}f_m}{\mathrm{d}x} \cos(n\theta) \, \mathrm{d}\theta \qquad \text{for } n = 1, 2, 3, \ldots
+\end{equation}
+Thus, for a known foil geometry and angle of attack we can compute as many coefficients $A_n$ as we need to accurately define the disturbance potential $\phi_{23}$ for the lifting flow. Equations~\eqref{eq:38-36} and \eqref{eq:38-38} may be utilized in numerical approximations. If the foil mean line is discretized, slope $\mathrm{d}f_m/\mathrm{d}x$ may be approximated by finite differences between offsets. Subsequently, the integrals can be solved numerically with the trapezoidal rule or possibly more accurate methods.
+
+\section*{References}
+\addcontentsline{toc}{section}{References}
+\begin{list}{}{\setlength{\leftmargin}{1.5em}\setlength{\itemindent}{-1.5em}\setlength{\parsep}{4pt}}\item[]
+Glauert, H. (1947). \textit{The elements of airofoil and airscrew theory}. Cambridge University Press, Cambridge, United Kingdom, second edition.
+\end{list}
+
+\section*{Self Study Problems}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Starting with Equation~\eqref{eq:38-10}, explicitly derive the horizontal velocity
+  \[
+    u_{23}(x, y = \pm 0) \;=\; \mp \frac{\gamma(x)}{2}
+  \]
+  induced by the line distribution of vortices on the upper and lower side of the $x$-axis between trailing and leading edge.
+  \item Given is a line distribution of vortices along the tail--nose line with strength $\gamma(x)$. By how much changes the horizontal velocity $u$ as you move from the underside ($y = 0^-$) to the upper side of the vortex distribution ($y = 0^+$)?
+  \item Prove the trigonometric identity~\eqref{eq:38-28} using Euler's formula~\eqref{eq:38-26}.
+  \item You are part of a survivor team and as the team's naval architect you are tasked with building a hydrofoil supported boat. You have three straight steel plates that you can weld into the crude foil shape shown below. The function $f_m$ describes the mean line and shape of the foil.
+  \begin{center}
+    \includegraphics[width=0.95\linewidth]{\subfix{figure/fig38-3-self-study-foil}}
+  \end{center}
+  Using thin foil theory results, estimate the section lift coefficient $C_l$ as a function of the maximum camber ratio $f_0/c$ and the angle of attack $\alpha$. \textit{Hint}: integrals can be split up into integrals over parts of the integration range.
+\end{enumerate}
+
+\end{document}

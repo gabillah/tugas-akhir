@@ -1,0 +1,238 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{46}
+\babSetup
+
+\setcounter{chapter}{45}
+\chapter{Cavitation Prevention}
+\hdrBab{46}
+
+Cavitation has a number of negative effects ranging from noise over performance loss to destruction of the foil or propeller. It is the naval architect's task to prevent or at least limit the negative impacts of cavitation. This chapter introduces the basic design measures necessary to reduce the risk of cavitation. Specifically, the determination of a minimum required area ratio for the propeller is explained using Keller's formula and Burrill's chart. It also discusses the alternatives of fully cavitating and surface piercing propellers in cases where cavitation cannot be avoided.
+
+\section*{Learning Objectives}
+
+At the end of this chapter students will be able to:
+\begin{itemize}
+  \item understand which design measures reduce the risk of cavitation
+  \item compute minimum required expanded area ratios for propellers
+\end{itemize}
+
+\section{Design Measures}
+
+\margintitle{High static pressure}
+Cavitation occurs when the pressure in a fluid drops below vapor pressure. In ship hydrodynamics this predominantly happens on lifting foils like a propeller. High static pressure and low flow speeds reduce the risk of cavitation as the cavitation number $\sigma$ introduced in the previous chapter makes clear.
+\begin{equation*}
+  \sigma_0 = \frac{p_0 - p_v}{\dfrac{1}{2}\rho v_0^2} \tag{45.11}
+\end{equation*}
+High static pressure $p_0$ may only be achieved by deep submergence of the foil or propeller. This finds its limits in draft restrictions and geometry of the stern in general.
+
+\margintitle{Low speed}
+Lowering the flow speed $v_0$ on a foil is possible by lowering the ship speed, reducing the propeller rate of revolution, or selecting foil sections which create a minimum in additional flow speed. The latter requires thin foils in combination with the lowest camber possible to generate the desired lift. We aim to operate foils at their ideal angle of attack, which is often difficult because in early design phases the actual local flow direction may only be estimated. Paint tests and CFD simulations may help to finalize alignment of struts, bilge keels, and control surfaces.
+
+Local flow speed for propellers is a function of speed of advance $v_A$, rate of revolution $n$, and distance $r$ from the shaft center. Speed of advance follows from ship speed and wake fraction. These are typically set when the propeller selection process starts. Consequently, one might lower the rate of revolution $n$ in order to reduce the risk of cavitation. As a rule of thumb, lowering the rate of revolution leads to propellers with higher efficiency. However, smaller rate of revolution needs a bigger propeller and/or increased pitch to generate the same thrust which may counter the effects of lowering $n$ on the risk of cavitation.
+
+\margintitle{Required expanded area ratio}
+For a given diameter and rate of revolution, a reduction in the risk of cavitation is possible by increasing the propeller blade area. The increased blade area allows the use of foil sections with lower lift coefficients which leads to smaller pressure drops on the suction side of the blade. The necessary blade area to avoid excessive cavitation is specified in the form of a minimum required expanded area ratio $(A_E / A_0)_{\text{req}}$. Care is required not to raise the expanded area ratio too much as this will increase the viscous losses of the propeller and lower its efficiency. In the following sections, two basic methods are introduced to compute the required expanded area ratio of the propeller in early design stages.
+
+\section{Keller's Formula}
+
+A very basic formula for the required expanded area ratio is attributed to auf 'm Keller (1966). J. auf 'm Keller worked for the model basin in Wageningen, The Netherlands. The original publication is written in Dutch but the formula has been reproduced in many reference books like Carlton (2007).
+\begin{equation}\label{eq:46-1}
+  \left(\frac{A_E}{A_0}\right)_{\text{req}} = \frac{(1.3 + 0.3 Z)\,T}{(p_0 - p_v)\,D^2} + K
+\end{equation}
+\begin{align*}
+  \text{with constant } K &= 0.2 \quad \text{for single screw vessels} \\
+                        K &= 0.1 \quad \text{for slow twin screw vessels} \\
+                        K &= 0.0 \quad \text{for fast twin screw vessels}
+\end{align*}
+
+As the input to Keller's formula serve the number of blades $Z$, thrust $T$ in service condition for design speed, an estimate for the propeller diameter $D$, the static pressure head at the propeller shaft $p_0$, and the vapor pressure $p_v$. Notable is the absence of any reference to flow velocity. Therefore, we can apply Keller's formula without knowing the rate of revolution or the speed of advance. However, this also limits the accuracy of the minimum expanded area ratio estimate. Keller's formula is suitable to set a starting point, but subsequent design iterations should be checked against Burrill's cavitation chart or more sophisticated assessments.
+
+\margintitle{Initial diameter estimate}
+Books on ship design feature regression formulas for typical propeller diameters based on ship type and principal hull form parameters (Watson, 1998; Papanikolaou, 2014). The following formulas are from Kristensen and Lützen (2012):
+\begin{equation}\label{eq:46-2}
+  \begin{aligned}
+    D &= 0.623\,T_{\max} - 0.16\,\text{m} \qquad \text{for container ships} \\
+    D &= 0.395\,T_{\max} + 1.3\,\text{m}  \qquad \text{for bulk carriers and tankers} \\
+    D &= 0.713\,T_{\max} - 0.08\,\text{m} \qquad \text{for twin screw Ro-Ro ships}
+  \end{aligned}
+\end{equation}
+$T_{\max}$ is the maximum draft in meters. If it is not known, simply use the design draft.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Regression equations for the limiting lines in the Burrill chart (Figure~\ref{fig:46-1})}
+  \label{tab:46-1}
+  \begin{tabular}{rl}
+    \toprule
+    \multicolumn{1}{c}{\textbf{limiting criteria}} & \multicolumn{1}{c}{\textbf{regression equation}} \\
+    \midrule
+    \multicolumn{2}{c}{based on model tests (Burrill and Emerson, 1963)} \\
+    \midrule
+    30\% back cavitation & $\tau_c = 0.910\,\sigma_b^{0.335} - 0.346$ \\
+    20\% back cavitation & $\tau_c = 1.147\,\sigma_b^{0.195} - 0.672$ \\
+    naval or fast vessels: 10\% back cavitation & $\tau_c = 1.267\,\sigma_b^{0.126} - 0.912$ \\
+    merchant vessels: 5\% back cavitation & $\tau_c = 0.715\,\sigma_b^{0.184} - 0.437$ \\
+    2.5\% back cavitation & $\tau_c = 0.611\,\sigma_b^{0.189} - 0.372$ \\
+    \midrule
+    \multicolumn{2}{c}{based on experience (Burrill, 1943)} \\
+    \midrule
+    suggested lower limit for tugs, trawlers, etc. & $\tau_c = 0.527\,\sigma_b^{0.155} - 0.324$ \\
+    suggested upper limit for merchant vessels & $\tau_c = 0.304\,\sigma_b^{0.497} - 0.034$ \\
+    suggested upper limit for naval vessels & $\tau_c = 0.464\,\sigma_b^{0.479} - 0.089$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Burrill's Cavitation Chart}
+
+\margintitle{Burrill Chart}
+Lennard Constantine Burrill (*1905 -- $\dagger$1965), a British professor of naval architecture at Durham University, UK, conducted cavitation experiments and recorded full scale cavitation observations over many years. The data were converted into a design chart which is known as the Burrill cavitation chart (Burrill, 1943; Burrill and Emerson, 1963).
+
+Figure~\ref{fig:46-1} shows a chart similar to the original. However, the cavitation limit curves have been redrawn based on regression formulas. Table~\ref{tab:46-1} summarizes the equations. An effort has been made to avoid overpredicting the values derived from the original chart. Regression formulas better fit the modern computerized work flow. Nevertheless, design charts provide an easy way to check computational results.
+
+\margintitle{Local cavitation number $\sigma_b$}
+The horizontal axis of the chart is the propeller cavitation number $\sigma_b$.
+\begin{equation}\label{eq:46-3}
+  \sigma_b = \frac{p_0 - p_v}{q_{0.7}}
+\end{equation}
+It is a measure for the risk of cavitation in the flow. Low $\sigma_b$ values indicate high cavitation risks. The propeller cavitation number depends on static pressure head at the propeller shaft $p_0$, vapor pressure $p_v$, and dynamic pressure $q_{0.7}$ at blade radius $r = 0.7R$.
+\begin{equation}\label{eq:46-4}
+  q_{0.7} = \frac{1}{2}\rho v_1^2
+\end{equation}
+The reference velocity $v_1$ is a combination of axial speed of advance and the transverse velocity at radius $r = 0.7\,R$ which results from the rotation of the propeller.
+\begin{equation*}
+  v_1 = \sqrt{v_A^2 + (\pi\,n\,0.7 D)^2} \tag{45.12}
+\end{equation*}
+$n$ is the propeller rate of revolution.
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig46-1-burrill-chart}}
+  \caption{Limits for the propeller loading coefficient as a function of cavitation number and acceptable level of cavitation. After Burrill and Emerson (1963), however, the curves represent the regression equations from Table~\ref{tab:46-1}}
+  \label{fig:46-1}
+\end{figure}
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig46-2-burrill-usage}}
+  \caption{Usage of the Burrill chart}
+  \label{fig:46-2}
+\end{figure}
+
+\margintitle{Thrust loading coefficient $\tau_c$}
+The vertical axis of the graph measures a thrust loading coefficient $\tau_c$ which is based on the projected area of a propeller $A_P$.
+\begin{equation}\label{eq:46-5}
+  \tau_c = \frac{T_{\text{prop}}}{\dfrac{1}{2}\rho\,v_1^2\,A_P}
+\end{equation}
+$T_{\text{prop}}$ is the propeller thrust at speed of advance $v_A$. The thrust loading coefficient represents the working conditions of the propeller.
+
+The Burrill chart shows limiting curves as functions $\tau_c = \tau_c(\sigma_b)$. The percentages indicate how much area of a propeller blade back side is covered in cavitation. A propeller can be expected to be cavitation free or to have cavitation up to the stated extent if the propeller operates at a $(\sigma_b, \tau_c)$ combination which falls on or below the limiting curve.
+
+Figure~\ref{fig:46-2} explains the use of Burrill's cavitation chart based on the frequently used 5\%-cavitation limit. First, the local cavitation number $\sigma_b$ is computed.
+\begin{equation*}
+  \sigma_b = \frac{p_A + \rho g h_0 - p_v}{\dfrac{1}{2}\rho\left(v_A^2 + (\pi\,n\,0.7 D)^2\right)} \tag{45.13}
+\end{equation*}
+An example value of $\sigma_b = 0.49$ is marked in Figure~\ref{fig:46-2}.
+
+For the value of $\sigma_b$, the thrust loading coefficient $\tau_c$ is read off the limiting curve or computed from its respective regression formula. The 5\% back cavitation limit is defined as
+\begin{equation}\label{eq:46-6}
+  \tau_c = 0.715\,\sigma_b^{0.184} - 0.437
+\end{equation}
+For $\sigma_b = 0.49$ we obtain a value of $\tau_c = 0.19$.
+
+\margintitle{Projected area}
+The thrust loading coefficient is connected to the minimum required projected area $A_P$ of the propeller via its definition (\ref{eq:46-5}).
+\begin{equation}\label{eq:46-7}
+  A_P = \frac{T_{\text{prop}}}{\dfrac{1}{2}\rho\,v_1^2\,\tau_c}
+\end{equation}
+
+Using a formula attributed to Admiral David W. Taylor, projected area $A_P$ may be converted into developed area $A_D$.
+\begin{equation}\label{eq:46-8}
+  A_D = \frac{A_P}{\left(1.067 - 0.229\,\dfrac{P}{D}\right)}
+\end{equation}
+For propellers with zero or moderate rake, expanded blade area is equal to the developed area.
+\begin{equation}\label{eq:46-9}
+  A_E \approx A_D
+\end{equation}
+Substituting these two results into Equation (\ref{eq:46-7}) and dividing both sides by the propeller disk area $A_0 = \pi D^2/4$ yields an equation for the required expanded area ratio.
+\begin{equation}\label{eq:46-10}
+  \left(\frac{A_E}{A_0}\right)_{\text{req}} = \frac{T_{\text{prop}}}{\dfrac{1}{2}\rho\,v_1^2\,\tau_c \left(1.067 - 0.229\,\dfrac{P}{D}\right)\dfrac{\pi D^2}{4}}
+\end{equation}
+The propeller will cavitate more than the limit only if the actual expanded area ratio is smaller than $(A_E/A_0)_{\text{req}}$. We will use Burrill's cavitation criteria in the context of propeller design examples (see Chapter 49).
+
+\section{Other Design Measures}
+
+As mentioned above, cavitation can rarely be avoided for vessels sailing faster than 35 knots. If excessive cavitation is expected, the following three alternatives to a conventional propeller should be considered.
+\begin{itemize}
+  \item To avoid damage to the propeller and minimize effects on efficiency, special wedge shaped foil sections should be used. They have a sharp leading edge which creates a stable sheet cavitation bubble. The bubbles collapse way downstream of the propeller and thus do not cause erosion of the blades.
+  \item If the machinery arrangements allow a surface piercing propeller may be considered. In this case a part of the propeller disk stays above water. This causes ventilation of the propeller blades. A sheet cavity will develop over the blade but in contrast to sheet cavitation the bubbles are filled with air at atmospheric pressure rather than vapor pressure. As a result damaging micro jets and pressure waves are avoided.
+  \item In some cases water jet propulsion may be a viable solution to extend the speed range of the vessel without experiencing excessive cavitation.
+\end{itemize}
+
+\subsection*{References}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+auf 'm Keller, J. (1966). Enige aspecten bij het ontwerpen van scheepsschroeven. \textit{Schip en Werf}, 33(24):658--663. In Dutch.\par
+Burrill, L. (1943). Developments in propeller design and manufacture for merchant ships. \textit{Transactions of the Institute of Marine Engineers}, 55:148--169.\par
+Burrill, L. and Emerson, A. (1963). Propeller cavitation: further tests on 16in propeller models in the King's College cavitation tunnel. \textit{Transactions of the North East Coast Institution of Engineers and Shipbuilders (NECIES)}, 79:295--320.\par
+Carlton, J. (2007). \textit{Marine propellers and propulsion}. Butterworth-Heinemann, Oxford, United Kingdom.\par
+Kristensen, H. and Lützen, M. (2012). Prediction of resistance and propulsion power of ships. Technical Report Project No. 2010-56, Work Package 2, Report No. 04, University of Southern Denmark and Technical University of Denmark.\par
+Papanikolaou, A. (2014). \textit{Ship design -- Methodologies of preliminary design}. Springer, Dordrecht, The Netherlands.\par
+Watson, D. (1998). \textit{Practical ship design}. Elsevier Ocean Engineering Book Series. Elsevier Science, Oxford, United Kingdom.\par}
+
+\section*{Self Study Problems}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Summarize in your own words design measures to decrease the danger of propeller cavitation.
+  \item A propeller has to be checked for cavitation. It is designed to generate a thrust of $T = 1250.0\,\text{kN}$. Should the expanded area ratio stated in the table below be increased to prevent exceedance of the cavitation limit given by the 5\% back cavitation criteria (\ref{eq:46-6}) or should it be decreased to maximize efficiency? Show all steps to reason your answer.
+
+  \begin{center}
+  \begin{tabular}{lr}
+    \toprule
+    \multicolumn{2}{c}{\textbf{Propeller data}} \\
+    \midrule
+    number of blades & $Z = 5$ \\
+    diameter & $D = 6.000\text{ m}$ \\
+    pitch--diameter ratio & $P/D = 0.900$ \\
+    expanded are ratio & $A_E/A_0 = 0.75$ \\
+    propeller thrust & $T_{\text{prop}} = 1250.0\text{ kN}$ \\
+    speed of advance & $v_A = 9.00\text{ m/s}$ \\
+    rate of revolution & $n = 116.0\text{ rpm}$ \\
+    air pressure & $p_A = 101325\text{ Pa}$ \\
+    vapor pressure & $p_v = 1671\text{ Pa}$ \\
+    submergence of propeller shaft & $h_0 = 6.5\text{ m}$ \\
+    water density & $\rho = 1026.021\text{ kg/m}^3$ \\
+    gravitational acceleration & $g = 9.807\text{ m/s}^2$ \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+
+  \item A propeller is operating under the following conditions:
+
+  \begin{center}
+  \begin{tabular}{lr}
+    \toprule
+    \multicolumn{2}{c}{\textbf{Propeller data}} \\
+    \midrule
+    propeller thrust (service) & $T = 316.000\text{ kN}$ \\
+    propeller diameter & $D = 3.210\text{ m}$ \\
+    pitch--diameter ratio & $P/D = 0.910$ \\
+    rate of revolution & $n = 160.000\text{ rpm}$ \\
+    speed of advance & $v_A = 9.100\text{ m/s}$ \\
+    shaft submergence & $h_0 = 2.900\text{ m}$ \\
+    standard air pressure & $p_A = 1013.250\text{ hPa}$ \\
+    gravitational acceleration & $g = 9.807\text{ m/s}^2$ \\
+    salt water temperature & $t_W = 15.000\,^{\circ}\text{C}$ \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+
+  Compute the propeller cavitation number $\sigma_b$ according to Equation (45.13) and derive the required expanded area ratio to avoid more than 5\% back cavitation.
+
+  \item How does the required expanded area ratio in the previous problem change if you employ the 2.5\% or the 10\% back cavitation limit?
+\end{enumerate}
+
+\end{document}

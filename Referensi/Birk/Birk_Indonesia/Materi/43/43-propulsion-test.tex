@@ -1,0 +1,417 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{43}
+\babSetup
+
+\setcounter{chapter}{42}
+\chapter{Uji Propulsi}
+\hdrBab{43}
+
+Setelah membahas tahanan kapal, karakteristik air terbuka (open water) propeler, dan interaksi lambung--propeler secara umum, kini saatnya menjelaskan bagaimana parameter-parameter interaksi lambung--propeler ditentukan untuk suatu kapal tertentu. Tujuan dari uji propulsi adalah untuk menurunkan nilai fraksi pengurangan gaya dorong (thrust deduction fraction), fraksi arus ikut (wake fraction), dan efisiensi rotasi relatif. Dalam uji propulsi, gaya dorong (thrust) propeler, torsi, dan kecepatan putaran diukur menggunakan model berpenggerak sendiri (self-propelled model). Bab ini menjelaskan persiapan model, metode untuk melaksanakan uji propulsi aktual, reduksi data, serta evaluasi parameter interaksi lambung--propeler untuk model maupun kapal skala penuh. Bab ini ditutup dengan bentuk alternatif dari uji propulsi yang disebut uji variasi beban (load variation test).
+
+\section*{Tujuan Pembelajaran}
+Pada akhir bab ini mahasiswa diharapkan mampu:
+\begin{itemize}[leftmargin=1.8em, itemsep=3pt]
+  \item memahami tujuan dari uji propulsi
+  \item menyiapkan dan mengatur pelaksanaan uji propulsi
+  \item mengolah dan menafsirkan hasil pengujian
+  \item menentukan parameter interaksi lambung--propeler untuk model
+\end{itemize}
+
+\section{Prosedur Pengujian}
+
+Persiapan dan prosedur uji propulsi harus mengikuti pedoman International Towing Tank Conference (ITTC, 2011).
+
+\margintitle{Persiapan model}
+Pertama, model yang digunakan dalam uji tahanan dilengkapi dengan sistem penggerak lengkap berupa propeler, poros, dan motor. Sebuah dinamometer propeler yang mampu mengukur gaya dorong propeler, torsi, dan kecepatan putaran diintegrasikan ke dalam lini poros. Model kapal harus dilengkapi pembangkit turbulensi yang sama seperti saat uji tahanan. Sebagaimana sebelumnya, model berpenggerak sendiri dibiarkan bebas bergerak dalam arah surge, heave, roll, dan pitch, sedangkan gerak sway dan yaw dicegah oleh pemandu di haluan dan buritan. Umumnya, sinkage haluan dan buritan juga dicatat dalam uji propulsi. Gambar~\ref{fig:43-1} menunjukkan pengaturan tipikal sebuah model.
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig43-1-continental-setup}}
+  \caption{Pengaturan model untuk uji propulsi dengan gaya koreksi gesekan kulit tunggal (metode kontinental)}
+  \label{fig:43-1}
+\end{figure}
+
+Meskipun dilakukan dengan sangat cermat, tetap terjadi perbedaan trim dinamis antara uji tahanan dan uji propulsi. Walaupun displasemen dan kecepatannya sama, propeler akan mengubah medan aliran dan distribusi tekanan, terutama di bagian buritan. Hal ini menimbulkan ketidakpastian yang cukup besar pada fraksi pengurangan gaya dorong dan fraksi arus ikut yang ditentukan dari gabungan data uji tahanan dan uji propulsi.
+
+\margintitle{Propeler standar (stock propeller)}
+Propeler yang digunakan sering kali bukan replika persis dari propeler kapal sebenarnya. Propeler model cukup mahal karena bentuknya yang rumit dan toleransi manufaktur yang ketat. Oleh karena itu, lazim digunakan `propeler standar (stock propeller)', yaitu propeler dengan karakteristik umum yang tepat meskipun tidak selalu memiliki bentuk daun dan profil penampang yang persis sama. Yang terpenting, propeler tersebut harus memiliki diameter $D$ yang tepat sesuai skala geometris $\lambda$ dari lambung. Faktanya, ketersediaan propeler standar sering kali menentukan skala $\lambda$ model. Selain itu, rasio jarak ulir terhadap diameter (pitch--diameter ratio) dari propeler standar harus sesuai dengan rasio pitch--diameter pada rancangan propeler aktual. Biasanya jumlah daun $Z$ dan rasio luas ekspansi $A_E / A_0$ tidak terlalu krusial, tetapi tetap harus disamakan sedapat mungkin. Apabila propeler aktual memiliki fitur khusus, misalnya distribusi pitch yang sangat bervariasi untuk mengurangi kavitasi ujung dan hub atau daun dengan skew tinggi, yang tidak tersedia padanannya pada propeler standar, maka pembuatan model propeler yang sesuai patut dipertimbangkan dengan serius.
+
+\margintitle{Pengaruh pembebanan propeler}
+Kita melaksanakan uji propulsi untuk memperoleh parameter interaksi lambung--propeler, yaitu fraksi arus ikut $w$, fraksi pengurangan gaya dorong $t$, dan efisiensi rotasi relatif $\eta_R$. Selain parameter lainnya, besaran-besaran ini bergantung pada pembebanan propeler (Harvald, 1983).
+\begin{equation}
+  C_{Th} = \frac{T}{\frac{1}{2} \rho \, v_A \, \frac{\pi D^2}{4}}
+\end{equation}
+
+Diameter propeler $D$ yang lebih kecil untuk kapal yang sama akan meningkatkan koefisien pembebanan gaya dorong $C_{Th}$ (43.1). Eksperimen menunjukkan bahwa pembebanan gaya dorong yang lebih besar akan menghasilkan fraksi arus ikut $w$ yang lebih tinggi. Hal ini agak membingungkan karena kita sebelumnya memperkenalkan fraksi arus ikut sebagai pengaruh lambung terhadap propeler. Perlu diingat kembali bahwa parameter interaksi lambung--propeler hanyalah sebuah model untuk menjelaskan dan mengkuantifikasi efek-efek tersebut. Parameter tersebut bukanlah hukum fisika fundamental dan harus ditafsirkan dengan hati-hati.
+
+\margintitle{Kesamaan dinamis parsial}
+Idealnya, kita melakukan uji model dengan kesamaan dinamis penuh. Sayangnya, hal ini tidak memungkinkan sebagaimana telah dijelaskan pada Bab~28. Seperti halnya uji tahanan, uji propulsi dilaksanakan dengan memenuhi hukum Froude. Demi alasan praktis, bilangan Froude yang dijalankan sama dengan pada uji tahanan. Akibatnya, bilangan Reynolds pada uji model lebih rendah dibandingkan pada skala penuh. Karena bilangan Reynolds yang lebih rendah pada skala model, efek viskos pada tahanan menjadi jauh lebih besar secara proporsional dibandingkan dengan kapal skala penuh. Dengan demikian, propeler model akan mengalami pembebanan gaya dorong yang lebih tinggi daripada propeler skala penuh karena harus mengatasi tahanan yang secara relatif lebih besar.
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig43-2-resistance-difference}}
+  \caption{Perbedaan relatif tahanan antara model dan kapal skala penuh}
+  \label{fig:43-2}
+\end{figure}
+
+\margintitle{Perbedaan pembebanan gaya dorong}
+Gambar~\ref{fig:43-2} mengilustrasikan perbedaan pembebanan gaya dorong antara model dan kapal skala penuh. Gambar tersebut memperlihatkan koefisien tahanan model dan kapal skala penuh sebagai fungsi dari bilangan Reynolds $Re$. Model dan kapal dihubungkan oleh koefisien garis korelasi model--kapal ITTC 1957 $C_F$ dan faktor bentuk $k$. Keduanya memiliki koefisien tahanan gelombang $C_W$ yang sama. Dibandingkan dengan propeler skala penuh, propeler model harus mengatasi tambahan tahanan gesek sebesar $(1+k)(C_{FM} - C_{FS}) - \Delta C_F$. Perhatikan bahwa kelonggaran kekasaran (roughness allowance) $\Delta C_F$ hanya meningkatkan pembebanan pada propeler skala penuh. Akibatnya, kelonggaran kekasaran memperkecil perbedaan tahanan gesek antara model dan kapal skala penuh.
+
+\margintitle{Gaya koreksi gesekan kulit}
+Perbedaan kondisi pembebanan tersebut dikompensasi dalam uji propulsi dengan menerapkan gaya tarik tambahan $F_D$. Gaya ini mengoreksi pembebanan berlebih pada propeler model selama uji propulsi. Perhitungan gaya koreksi gesekan kulit $F_D$ ini didokumentasikan pada Subbab~29.5.
+\begin{equation*}
+  F_D = \frac{1}{2} \rho \, v_M^2 \, S_M \Big[ (1+k)(C_{FM} - C_{FS}) - \Delta C_F \Big] \tag{29.28}
+\end{equation*}
+
+Nilai $F_D$ harus dihitung terlebih dahulu untuk setiap kecepatan model $v_M$. Metode ini dikenal sebagai metode pembebanan konstan (constant loading method). Di Eropa, metode ini juga disebut metode kontinental. Sebagai alternatif, serangkaian pengujian dapat dilakukan pada kecepatan model yang sama tetapi dengan gaya tarik eksternal $F_D$ yang bervariasi. Metode variasi beban ini dijelaskan pada Subbab~43.4.
+
+\margintitle{Koreksi hambatan apendiks}
+Untuk model dengan apendiks yang ekstensif seperti poros terbuka dan penyangga poros (strut), dianjurkan untuk menambahkan koreksi hambatan apendiks pada koreksi gesekan kulit (ITTC, 2011).
+\begin{equation}
+  F_D = \frac{1}{2} \rho \, v_M^2 \, S_M \Big[ (1+k)(C_{FM} - C_{FS}) - \Delta C_F \Big] + (1-\beta) \big[ R_{TMA} - R_{TM} \big]
+\end{equation}
+
+$R_{TMA}$ adalah tahanan total model dengan apendiks dan $R_{TM}$ adalah tahanan total tanpa apendiks. Faktor koreksi $\beta$ untuk hambatan apendiks bernilai antara 0.6 dan 1.0 dengan nilai tipikal 0.75 untuk kapal baling-baling ganda konvensional dengan bossing, poros, dan braket.
+
+\margintitle{Uji model}
+Selama pengujian, model digerakkan oleh propeler (atau propeler-propelernya). Untuk setiap kecepatan uji, kecepatan putaran propeler diatur sedemikian rupa sehingga model mempertahankan kecepatan yang sama dengan kereta penarik (towing carriage). Perekaman gaya dorong $T_M$, torsi $Q_M$, dan kecepatan putaran $n_M$ baru dimulai setelah seluruh perbedaan kecepatan awal hilang. Dahulu, gaya koreksi gesekan kulit diterapkan melalui katrol dan beban terkalibrasi. Saat ini, batang penarik (towing staff) dari uji tahanan digunakan untuk mengukur sisa gaya tarik, dan kecepatan putaran propeler disesuaikan hingga sisa gaya tarik (tahanan) tersebut sama dengan $F_D$. Cara ini memiliki keuntungan tambahan bahwa kecepatan model ditentukan secara akurat oleh kecepatan kereta penarik.
+
+\section{Reduksi Data}
+
+Pada akhir rangkaian pengujian, gaya dorong model $T_M$, torsi $Q_M$, dan kecepatan putaran $n_M$ telah terukur untuk setiap pasangan nilai kecepatan model $v_M$ dan koreksi gesekan kulit $F_D$. Kecepatan model diperoleh dari kecepatan kereta penarik dengan menerapkan koreksi penyempitan (blockage correction) yang sesuai (lihat Subbab~29.2).
+
+\margintitle{Koefisien gaya dorong dan torsi}
+Gaya dorong dan torsi dibuat tak berdimensi sebagaimana pada hasil uji air terbuka.
+\begin{equation}
+  K_{TM} = \frac{T_M}{\rho_M \, n_M^2 \, D_M^4} \qquad\qquad K_{QM} = \frac{Q_M}{\rho_M \, n_M^2 \, D_M^5}
+\end{equation}
+
+Perbedaannya di sini adalah bahwa koefisien gaya dorong dan torsi pada Persamaan~(43.3) diukur dalam kondisi di belakang lambung (behind condition).
+
+\margintitle{Kondisi di belakang lambung}
+Karakteristik air terbuka dari propeler yang digunakan pada uji propulsi telah diplot ke dalam diagram air terbuka yang memperlihatkan $K_{T_O}$ dan $10\,K_{Q_O}$ sebagai fungsi dari koefisien maju $J = v_A / (n D)$ (lihat Bab~41). Meskipun kita telah mengukur gaya dorong, torsi, dan kecepatan putaran dalam uji propulsi, kita masih kehilangan satu informasi penting. Selama uji air terbuka, kecepatan maju (speed of advance) sama dengan kecepatan kereta penarik. Jelas bahwa kita tidak dapat membuat penentuan yang sama bagi propeler yang bekerja di dalam arus ikut lambung (kondisi di belakang lambung). Namun, menggabungkan hasil uji air terbuka dan uji propulsi memungkinkan kita menentukan rasio maju dan dengan demikian kecepatan maju propeler pada kondisi di belakang lambung.
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig43-3-thrust-identity}}
+  \caption{Titik swa-propulsi propeler model dengan asumsi identitas gaya dorong}
+  \label{fig:43-3}
+\end{figure}
+
+\section{Parameter Interaksi Lambung--Propeler}
+
+\margintitle{Titik swa-propulsi}
+Dari hasil uji propulsi dan uji air terbuka propeler standar, kita harus menentukan kondisi operasi propeler di belakang model kapal, yaitu titik swa-propulsi (self-propulsion point). Langkah selanjutnya mengharuskan kita membuat suatu asumsi:
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=3pt]
+  \item Kita dapat mengasumsikan bahwa propeler model menghasilkan gaya dorong yang sama pada kondisi di belakang lambung dan kondisi air terbuka untuk koefisien maju yang sama: $K_{TM} = K_{TMO}$. Asumsi ini disebut identitas gaya dorong (thrust identity).
+  \item Sebagai alternatif, kita dapat mengasumsikan bahwa propeler model memerlukan torsi yang sama pada kondisi di belakang lambung dan kondisi air terbuka untuk koefisien maju $J$ yang sama: $K_{QM} = K_{QMO}$. Asumsi ini disebut identitas torsi (torque identity).
+\end{enumerate}
+
+Kemungkinan besar baik gaya dorong maupun torsi sama-sama berbeda antara kondisi air terbuka dan kondisi di belakang lambung, tetapi kita tidak mengetahui secara pasti seberapa besar perbedaannya. Dalam praktiknya, asumsi identitas gaya dorong lebih disukai karena cenderung menghasilkan prediksi performa yang lebih akurat untuk kapal skala penuh. Di satu sisi, gaya dorong lebih tidak terpengaruh oleh perbedaan skala model dan pengukurannya lebih tidak rentan terhadap galat akibat gesekan pada bantalan dan daun propeler. Sementara itu, bekerja dengan asumsi identitas torsi memiliki keunggulan karena torsi lebih mudah diukur selama uji coba pelayaran (trial) kapal untuk mengonfirmasi prediksi daya.
+
+\margintitle{Identitas gaya dorong}
+Dengan bekerja di bawah asumsi identitas gaya dorong, kita mengambil koefisien gaya dorong $K_{TM}$ (43.3) dari uji propulsi dan mencari koefisien gaya dorong padanannya $K_{TMO}$ yang ditentukan pada kondisi air terbuka. Gambar~\ref{fig:43-3} menjelaskan proses ini. Kita menggunakan diagram air terbuka propeler model. Diagram tersebut merepresentasikan kemampuan propeler dalam aliran seragam, yakni kondisi air terbuka. Perpotongan antara kurva koefisien gaya dorong air terbuka $K_{TMO}$ dan garis horizontal yang ditarik melalui koefisien gaya dorong $K_{TM}$ dari uji propulsi (43.3) menandai titik swa-propulsi. Garis vertikal yang ditarik melalui titik swa-propulsi menentukan koefisien maju $J_{TM}$ dan koefisien torsi air terbuka $10\,K_{QTM}$. Subskrip tambahan $_T$ merujuk pada asumsi identitas gaya dorong.
+
+Perhatikan bahwa titik swa-propulsi berubah seiring perubahan kecepatan model!
+
+\setcounter{figure}{3}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig43-4-torque-identity}}
+  \caption{Titik swa-propulsi propeler model dengan asumsi identitas torsi}
+  \label{fig:43-4}
+\end{figure}
+
+\margintitle{Identitas torsi}
+Demi kelengkapan, Gambar~\ref{fig:43-4} memperlihatkan proses yang setara di bawah asumsi identitas torsi. Titik swa-propulsi ditentukan oleh perpotongan kurva koefisien torsi air terbuka $10\,K_{QMO}$ dan garis horizontal yang ditarik melalui sepuluh kali koefisien torsi $10\,K_{QM}$ pada kondisi di belakang lambung dari Persamaan~(43.3). Koefisien maju $J_{QM}$ dan koefisien gaya dorong $K_{TQM}$ untuk kondisi air terbuka dibaca langsung dari diagram air terbuka. Jelas bahwa subskrip tambahan $_Q$ merujuk pada asumsi identitas torsi.
+
+\subsection{Fraksi arus ikut model}
+
+Kita melanjutkan analisis data dengan mengasumsikan identitas gaya dorong. Titik swa-propulsi ditentukan oleh kombinasi koefisien maju $J_{TM}$, koefisien gaya dorong $K_{TM}$, dan koefisien torsi $K_{QTM}$.
+
+\margintitle{Kecepatan maju}
+Fraksi arus ikut untuk model didefinisikan sebagai selisih antara kecepatan model $v_M$ dan kecepatan maju $v_{AM}$. Nilai $v_{AM}$ kini dapat diturunkan dari koefisien maju pada titik swa-propulsi. Dari $J_{TM} = v_{AM} / (n_M D_M)$ diperoleh
+\begin{equation}
+  v_{AM} = J_{TM} \, n_M \, D_M
+\end{equation}
+
+Diameter $D_M$ propeler tentu saja sudah diketahui dan $n_M$ adalah kecepatan putaran yang tercatat dalam uji propulsi untuk nilai koefisien gaya dorong yang diukur pada kecepatan model $v_M$.
+
+\margintitle{Fraksi arus ikut}
+Definisi fraksi arus ikut (34.1) memberikan cara untuk menghitungnya bagi model berpenggerak sendiri:
+\begin{equation}
+  w_{TM} = 1 - \frac{J_{TM} \, n_M \, D_M}{v_M}
+\end{equation}
+
+Subskrip $_T$ kembali digunakan untuk menegaskan asumsi identitas gaya dorong. Fraksi arus ikut $w_{QM}$ yang didasarkan pada identitas torsi diperoleh dengan mengganti $J_{TM}$ dengan $J_{QM}$.
+
+Fraksi arus ikut sangat dipengaruhi oleh efek viskos (lihat Bab~34). Karena bilangan Reynolds pada skala model terlalu kecil, fraksi arus ikut model harus dikoreksi sebelum diterapkan pada kapal skala penuh. Fraksi arus ikut skala penuh diperkirakan lebih kecil daripada fraksi arus ikut model karena efek viskos secara proporsional lebih besar pada skala model. Koreksi yang diperlukan terhadap fraksi arus ikut model untuk kapal skala penuh dijelaskan pada Subbab~43.3.4.
+
+\subsection{Fraksi pengurangan gaya dorong}
+
+\margintitle{Definisi}
+Pada Bab~34, fraksi pengurangan gaya dorong $t$ didefinisikan sebagai porsi gaya dorong yang harus dikeluarkan untuk mengatasi perbedaan tahanan kapal dengan dan tanpa propeler.
+\begin{equation*}
+  t = \frac{T - R_T}{T} \tag{34.11}
+\end{equation*}
+
+\margintitle{Penyesuaian hasil pengujian}
+Kita perlu menyesuaikan rumus ini dengan kondisi khusus pada uji propulsi.
+\begin{itemize}[leftmargin=1.8em, itemsep=3pt]
+  \item Selama uji propulsi, kita mengurangi tahanan model aktual sebesar koreksi gesekan kulit $F_D$ (29.28) untuk mengoreksi pembebanan propeler.
+  \item Tahanan dari uji tahanan $R_{TM}$ mungkin perlu dikoreksi terhadap perubahan suhu air antara tanggal pelaksanaan uji tahanan dan uji propulsi. Prosedur koreksi tersebut didokumentasikan dalam Metode Prediksi Performa ITTC 1978 (ITTC, 2014).
+  \begin{equation}
+    R_C = \left[ \frac{(1+k)C_{FMC} + C_R}{(1+k)C_{FM} + C_R} \right] R_{TM}
+  \end{equation}
+  $C_{FM}$ adalah koefisien korelasi model--kapal ITTC 1957 dari uji tahanan. $C_{FMC}$ adalah koefisien gesek ekivalen untuk suhu air pada uji propulsi. Perubahan suhu air mengakibatkan perubahan viskositas kinematik $\nu_M$. Dengan demikian, bilangan Reynolds berubah meskipun kecepatan model sama.
+\end{itemize}
+
+\margintitle{Prediksi}
+Dengan koreksi-koreksi di atas, fraksi pengurangan gaya dorong dihitung sebagai
+\begin{equation}
+  t = \frac{T_M - (R_{TM} - F_D)}{T_M}
+\end{equation}
+
+Anda mungkin memperhatikan bahwa simbol untuk fraksi pengurangan gaya dorong $t$ tidak memiliki subskrip $_M$ untuk model. Berbeda dengan fraksi arus ikut, efek viskos pada fraksi pengurangan gaya dorong tergolong kecil. Sebagai pendekatan terbaik yang tersedia, fraksi pengurangan gaya dorong (43.7) dari model juga digunakan untuk kapal skala penuh.
+
+\subsection{Efisiensi rotasi relatif}
+
+\margintitle{Perubahan efisiensi propeler}
+Efisiensi rotasi relatif $\eta_R$ didefinisikan sebagai perbandingan antara efisiensi propeler dalam kondisi di belakang lambung $\eta_B$ dan efisiensi air terbuka $\eta_O$ (aliran seragam) pada koefisien maju $J$ yang sama.
+\begin{equation*}
+  \eta_R = \frac{\eta_B}{\eta_O} \tag{34.19}
+\end{equation*}
+
+Efisiensi propeler sama dengan rasio daya dorong terhadap daya yang dikirimkan (delivered power). Untuk kondisi di belakang lambung dan air terbuka berlaku
+\begin{equation}
+  \eta_B = \frac{P_T}{P_D} = \frac{T \, v_A}{2\pi \, n \, Q} \qquad\qquad \eta_O = \frac{P_{To}}{P_{Do}} = \frac{T_O \, v_A}{2\pi \, n \, Q_O}
+\end{equation}
+
+Dengan mengingat bahwa kecepatan maju $v_A$ dan kecepatan putaran $n$ sama pada kedua kasus ($J$ sama), efisiensi rotasi relatif menjadi
+\begin{equation}
+  \eta_R = \frac{\dfrac{T \, v_A}{2\pi \, n \, Q}}{\dfrac{T_O \, v_A}{2\pi \, n \, Q_O}} = \frac{T \, Q_O}{T_O \, Q} = \frac{K_T \, K_{Q_O}}{K_{T_O} \, K_Q}
+\end{equation}
+
+\margintitle{Asumsi identitas gaya dorong}
+Kita terapkan persamaan ini pada hasil uji propulsi. Sejalan dengan pemilihan titik swa-propulsi, kita menggunakan identitas gaya dorong (mengasumsikan $T = T_O$) atau identitas torsi (mengasumsikan $Q = Q_O$). Di bawah asumsi identitas gaya dorong, kita menentukan torsi air terbuka $K_{QTM}$. Dalam uji propulsi kita mengukur torsi $K_{QM}$ untuk kondisi di belakang lambung. Kita substitusikan keduanya ke dalam Persamaan~(43.9), dan dengan identitas gaya dorong $T = T_O$ kita peroleh efisiensi rotasi relatif.
+\begin{equation}
+  \eta_R = \frac{K_{QTM}}{K_{QM}}
+\end{equation}
+
+\margintitle{Asumsi identitas torsi}
+Apabila uji propulsi dianalisis menggunakan identitas torsi, efisiensi rotasi relatifnya adalah $\eta_R = K_{TM} / K_{TQM}$.
+
+\subsection{Parameter interaksi lambung--propeler skala penuh}
+
+\margintitle{Fraksi pengurangan gaya dorong, efisiensi rotasi relatif}
+Hasil uji propulsi adalah fraksi arus ikut $w_{TM}$, fraksi pengurangan gaya dorong $t$, dan efisiensi rotasi relatif $\eta_R$ untuk model. Kedua parameter terakhir tidak menunjukkan efek skala yang signifikan sehingga nilai yang diperoleh pada skala model juga diterapkan pada kapal skala penuh.
+\begin{equation}
+  t = t_M = t_S \qquad\qquad \text{dan} \qquad\qquad \eta_R = \eta_{RM} = \eta_{RS}
+\end{equation}
+
+\margintitle{Fraksi arus ikut skala penuh}
+Sebaliknya, fraksi arus ikut sangat dipengaruhi oleh efek viskos. Sebagaimana telah dinyatakan sebelumnya, efek viskos lebih dominan pada skala model dibandingkan pada skala penuh karena bilangan Reynolds yang lebih rendah. Oleh karena itu, fraksi arus ikut model $w_{TM}$ ($w_{QM}$) yang diperoleh berdasarkan identitas gaya dorong (torsi) biasanya lebih besar daripada fraksi arus ikut skala penuh $w_{TS}$.
+
+Prosedur rekomendasi ITTC menyediakan rumus berikut untuk memprediksi fraksi arus ikut skala penuh (ITTC, 2014).
+\begin{equation}
+  \begin{aligned}
+    w_{TS} &= (t + w_r) + \big[ w_{TM} - (t + w_r) \big] \frac{(1+k)C_{FS} + \Delta C_F}{(1+k)C_{FM}} \\
+           &\qquad\qquad\qquad\qquad \text{jika } w_{TS} > w_{TM} \text{ gunakan } w_{TS} = w_{TM}
+  \end{aligned}
+\end{equation}
+
+Persamaan ini memerlukan sedikit penjelasan.
+
+\margintitle{Komponen fraksi arus ikut}
+Bab~34 (halaman~34.1) menjelaskan fraksi arus ikut sebagai penjumlahan dari tiga bagian: arus ikut potensial $w_p$, arus ikut gesekan $w_f$, dan arus ikut gelombang $w_w$.
+\begin{equation*}
+  w = w_p + w_f + w_w \tag{34.5}
+\end{equation*}
+
+Fraksi arus ikut gelombang bernilai kecil dibandingkan kedua bagian lainnya. Karena bilangan Froude untuk model dan kapal sama, kita memperkirakan sistem gelombang model dan kapal sebangun secara geometris. Dengan mengabaikan fraksi arus ikut gelombang, tersisa dua bagian:
+\begin{equation}
+  w = w_p + w_f
+\end{equation}
+
+Bentuk ini pula yang muncul pada Persamaan~(43.12). Bagian pertama adalah fraksi arus ikut potensial kapal dan bagian kedua adalah fraksi arus ikut gesekan kapal.
+\begin{align}
+  w_{pS} &= t + w_r \\
+  w_{fS} &= \big[ w_{TM} - (t + w_r) \big] \frac{(1+k)C_{FS} + \Delta C_F}{(1+k)C_{FM}}
+\end{align}
+
+\margintitle{Fraksi arus ikut potensial}
+Lalu, apa hubungan antara fraksi pengurangan gaya dorong $t$ dan fraksi arus ikut potensial? Hal ini paling tepat dijelaskan melalui eksperimen pemikiran yang diambil dari Harvald (1983). Bayangkan aliran di sekitar kapal tanpa adanya kehilangan energi. Kita dapat memodelkan kondisi ini sebagai aliran potensial. Dalam kasus hipotetis ini, energi $P_E = R_T \, v$ yang dikeluarkan untuk menggerakkan kapal melalui fluida harus sama dengan kerja $P_T = T \, v_A$ yang dilakukan oleh propulsor.
+\[
+  R_T \, v = T \, v_A
+\]
+
+Tahanan dapat diganti dengan $R_T = (1 - t_p) T$. Fraksi pengurangan gaya dorong tereduksi menjadi bagian potensialnya $t = t_p$ karena tidak ada gesekan dalam aliran potensial, dan pengaruh pola gelombang kapal terhadap fraksi pengurangan gaya dorong dapat diabaikan. Kecepatan kapal dikalikan $(1 - w_p)$ dapat menggantikan kecepatan maju $v_A$. Fraksi arus ikut juga sama dengan bagian potensialnya $w = w_p$ karena tidak ada arus ikut gesekan dalam aliran potensial, dan kita mengabaikan arus ikut gelombang yang kecil. Kita substitusikan keduanya ke dalam kesetimbangan energi di atas.
+\[
+  (1 - t_p) \, T \, v = T \, (1 - w_p) v
+\]
+
+Membagi kedua ruas dengan $T v$ menghasilkan
+\[
+  (1 - t_p) = (1 - w_p)
+\]
+
+Agar persamaan ini terpenuhi, fraksi arus ikut dan fraksi pengurangan gaya dorong potensial harus memiliki besar yang sama.
+\[
+  t_p = w_p
+\]
+
+Sebagaimana diuraikan dalam Bab~34, bagian potensial merupakan kontribusi terbesar terhadap keseluruhan fraksi pengurangan gaya dorong bahkan pada aliran viskos sekalipun. Jadi, $t_p \approx t$ dan cukup beralasan untuk menyubstitusikan fraksi pengurangan gaya dorong sebagai pengganti fraksi arus ikut potensial $w_p$.
+\begin{equation}
+  w_p = t
+\end{equation}
+
+Suku tambahan $w_r$ pada Persamaan~(43.14) merepresentasikan efek arus ikut dari daun kemudi (rudder).
+\begin{equation*}
+  w_{pS} = w_{pM} = t + w_r \tag{43.14}
+\end{equation*}
+
+Jika tidak ditentukan secara terpisah, nilai $w_r = 0.04$ dapat diasumsikan (ITTC, 2014).
+
+\margintitle{Arus ikut gesekan}
+Dalam Persamaan~(43.15) untuk fraksi arus ikut gesekan kapal, suku pertama di dalam tanda kurung siku sama dengan selisih antara fraksi arus ikut model $w_{TM}$ dan $(t + w_r)$. Suku terakhir tersebut, sebagaimana baru saja kita tentukan, adalah fraksi arus ikut potensial yang berlaku sama bagi model dan kapal (tanpa efek skala). Oleh karena itu, selisih $w_{TM} - (t + w_r)$ merupakan fraksi arus ikut gesekan model.
+\begin{equation}
+  w_{fM} = w_{TM} - w_{pM} = w_{TM} - (t + w_r)
+\end{equation}
+
+Arus ikut gesekan model tidak dapat diterapkan ke kapal skala penuh tanpa koreksi. Faktor koreksi yang sesuai direpresentasikan oleh pecahan terakhir dalam Persamaan~(43.15). Pecahan tersebut menyatakan rasio tahanan gesek kapal dan model termasuk efek bentuk. Karena $C_{FS}$ jauh lebih kecil daripada $C_{FM}$ untuk sebagian besar model berskala, rasio ini seharusnya bernilai kurang dari satu.
+\begin{equation}
+  \frac{(1+k)C_{FS} + \Delta C_F}{(1+k)C_{FM}} < 1
+\end{equation}
+
+\margintitle{Catatan: $w_{TS} \leq w_{TM}$}
+Fraksi arus ikut skala penuh harus lebih kecil daripada fraksi arus ikut model. Pada beberapa kasus yang jarang terjadi, Persamaan~(43.12) menghasilkan $w_{TS}$ yang lebih besar daripada $w_{TM}$. Secara fisik hal ini tidak masuk akal karena efek gesekan seharusnya selalu lebih kecil pada kapal skala penuh. Oleh sebab itu, jika hasil Persamaan~(43.12) lebih besar daripada $w_{TM}$, maka fraksi arus ikut model harus diterapkan untuk kapal skala penuh sebagai gantinya.
+
+\section{Uji Variasi Beban}
+
+\margintitle{Permasalahan metode kontinental}
+Dalam metode kontinental yang dijelaskan di atas, digunakan satu gaya koreksi gesekan kulit yang dihitung sebelumnya untuk memastikan pembebanan propeler yang secara dinamis serupa dengan pembebanan propeler skala penuh (metode kontinental). Nilai parameter interaksi lambung--propeler cukup sensitif terhadap pembebanan propeler. Harvald dan Hee (1988) menguji satu lambung dengan berbagai propeler model yang berbeda. Ditemukan sebaran yang signifikan pada fraksi pengurangan gaya dorong yang dihasilkan. Dengan demikian, ketidakpastian dalam estimasi koreksi gesekan kulit $F_D$ akan menimbulkan ketidakpastian dalam prediksi parameter interaksi lambung--propeler.
+
+\margintitle{Metode Inggris}
+Sebagai alternatif, uji propulsi dapat diulang pada suatu kecepatan tertentu dengan setiap kali memvariasikan gaya tarik $F_P$ yang menggantikan gaya koreksi gesekan kulit. Hal ini memvariasikan pembebanan propeler dan dikenal juga sebagai uji variasi beban (load variation test) atau secara singkat metode Inggris.
+
+\setcounter{figure}{4}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig43-5-british-setup}}
+  \caption{Pengaturan model untuk uji propulsi dengan variasi beban (metode Inggris)}
+  \label{fig:43-5}
+\end{figure}
+
+\margintitle{Pengaturan uji variasi beban}
+Gambar~\ref{fig:43-5} memperlihatkan pengaturan pengukuran yang diperlukan. Pada dasarnya, model yang telah dilengkapi perlengkapan propulsi dikaitkan ke dinamometer tahanan. Untuk suatu kecepatan terpilih, dilakukan beberapa kali lintasan pengujian dengan model berpenggerak sendiri sambil setiap kali menaikkan kecepatan putaran propeler $n_M$. Pada lintasan pertama, propeler mungkin dalam keadaan diam ($n_M = 0\,\text{rpm}$). Dinamometer tahanan akan mencatat gaya tarik $F_P$ yang lebih besar daripada tahanan $R_{TM}$ lambung saja. Propeler dengan daun-daunnya yang tegak lurus terhadap aliran menimbulkan hambatan tambahan. Dinamometer propeler akan mengukur gaya dorong negatif karena gaya hambat pada propeler menarik poros ke belakang.
+
+Pada lintasan kedua, RPM propeler diatur ke nilai positif yang kecil. Katakanlah propeler berputar cukup cepat hanya untuk menghasilkan gaya dorong yang diperlukan guna mengompensasi tahanan tambahan akibat keberadaan propeler. Gaya dorong yang terukur bernilai nol ($T_M = 0\,\text{N}$). Propeler berputar namun belum mendorong model. Dinamometer tahanan mengukur gaya tarik yang dapat ditafsirkan sebagai tahanan total sistem lambung--propeler secara keseluruhan.
+\begin{equation}
+  R_{PM0} = F_P(T_M = 0\,\text{N})
+\end{equation}
+
+Titik ini ditandai dengan \textcircled{\scriptsize 1} pada Gambar~\ref{fig:43-6}. Propeler pada dasarnya berputar bebas tanpa beban (idling). Karena tidak ada gaya dorong yang dihasilkan, pembebanan propeler bernilai nol.
+
+Kracht (1991) melaporkan bahwa rasio tahanan total dengan propeler berputar $R_{PM0}$ terhadap tahanan total $R_{TM}$ lambung saja sedikit lebih besar dari satu untuk kapal berbaling-baling tunggal dan sedikit lebih kecil dari satu untuk kapal berbaling-baling ganda yang ramping. Holtrop (1990) menyatakan bahwa untuk kapal berbaling-baling tunggal $R_{PM0} / R_{TM} \in [1.01, 1.04]$ dalam 95\% kasus yang diteliti.
+
+Pada lintasan ketiga dan seterusnya, kecepatan putaran dinaikkan hingga sisa gaya tarik $F_P$ menjadi negatif. Model mulai mendorong kereta penarik. Hal yang awalnya mengejutkan adalah bahwa hubungan antara gaya tarik $F_P$ dan gaya dorong $T_M$ cukup linear. Hal ini berlaku pada rentang kecepatan dan bentuk lambung kapal yang luas. Sedikit ketidaklinearan tampaknya hanya terjadi pada kapal yang sangat gemuk dengan propeler kecil serta pada rentang gaya $F_P$ negatif (Kracht, 1991; Holtrop, 2001).
+
+\setcounter{figure}{5}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig43-6-load-variation-results}}
+  \caption{Hasil tipikal uji variasi beban (metode Inggris)}
+  \label{fig:43-6}
+\end{figure}
+
+\margintitle{Titik swa-propulsi model}
+Ketika gaya tarik menghilang ($F_p = 0\,\text{N}$), model sepenuhnya bergerak sendiri (self-propelled). Model menghasilkan gaya dorong $T_{M0} = T_M(F_P = 0\,\text{N})$ yang diperlukan untuk mengatasi tahanan sistem lambung--propeler model pada kecepatan yang diberikan. Simbol \textcircled{\scriptsize 2} menandai titik ini pada Gambar~\ref{fig:43-6}. Gaya dorong $T_{M0}$ harus sama dengan tahanan lambung tanpa pengaruh akibat propeler $R_{PM0}$ ditambah kenaikan tahanan yang disebabkan oleh propeler. Kenaikan tahanan terakhir ini telah kita definisikan sebagai pengurangan gaya dorong $t \, T_{M0}$ (lihat Subbab~34.2).
+\begin{equation}
+  T_{M0} = R_{PM0} + t \, T_{M0} \qquad\qquad \text{atau} \qquad\qquad T_{M0} = \frac{R_{PM0}}{1 - t}
+\end{equation}
+
+Titik swa-propulsi padanan dari metode kontinental dengan gaya koreksi gesekan kulit tetap $F_D$ ditandai dengan \textcircled{\scriptsize 3}.
+
+Kemiringan garis $F_p$--$T_M$ tidak menunjukkan variasi atau hanya variasi yang tidak signifikan di seluruh rentang kecepatan kapal (Holtrop, 2001). Garis untuk dua bilangan Froude yang lebih kecil telah ditambahkan pada Gambar~\ref{fig:43-6} di titik \textcircled{\scriptsize 4}.
+
+\margintitle{Kesetimbangan gaya longitudinal}
+Bagaimana kita dapat menentukan fraksi pengurangan gaya dorong $t$ berdasarkan hasil uji variasi beban? Dengan meninjau gaya-gaya yang bekerja dalam arah longitudinal pada model berpenggerak sendiri, kita memiliki
+\begin{itemize}[leftmargin=1.8em, itemsep=3pt]
+  \item gaya dorong $T_M$ dan gaya tarik $F_P$ yang bekerja searah gerak maju, dan
+  \item tahanan kapal dengan propeler berputar $R_{PM0}$ serta pengurangan gaya dorong $t \, T_M$ yang bekerja melawan gerak maju model.
+\end{itemize}
+
+Pengurangan gaya dorong $t T_M$ menangkap pengaruh terhadap pola aliran dan distribusi tekanan di buritan.
+
+Untuk model yang bergerak pada kecepatan konstan, gaya-gaya ini harus berada dalam kesetimbangan.
+\begin{equation}
+  \sum F_x = 0 = T_M + F_P - R_{PM0} - t \, T_M
+\end{equation}
+
+Kita selesaikan Persamaan~(43.21) untuk memperoleh gaya dorong $T_M$ propeler.
+\begin{equation}
+  T_M = \frac{R_{PM0} - F_P}{1 - t}
+\end{equation}
+
+Persamaan inilah yang menggambarkan garis pada Gambar~\ref{fig:43-6}. Substitusi $F_P = 0\,\text{N}$ ke dalam Persamaan~(43.22) menghasilkan titik swa-propulsi:
+\begin{equation}
+  T_M(F_P = 0\,\text{N}) = T_{M0} = \frac{R_{PM0}}{1 - t} \quad \text{(lihat Persamaan~(43.20))}
+\end{equation}
+
+Untuk gaya dorong nol $T_M = 0\,\text{N}$, Persamaan~(43.22) tereduksi menjadi $F_P = R_{PM0}$ sebagaimana diharapkan.
+
+\margintitle{Fraksi pengurangan gaya dorong}
+Mengambil turunan gaya dorong $T_M$ (Persamaan~(43.22)) terhadap gaya tarik $F_P$ menghasilkan ekspresi yang ditunjukkan pada \textcircled{\scriptsize 5} di Gambar~\ref{fig:43-6}.
+\begin{equation}
+  \frac{\mathrm{d}T_M}{\mathrm{d}F_P} = \frac{-1}{1 - t}
+\end{equation}
+
+Fraksi pengurangan gaya dorong menentukan kemiringan garis antara titik swa-propulsi \textcircled{\scriptsize 2} dan titik gaya dorong nol \textcircled{\scriptsize 1}. Fakta bahwa kemiringan tersebut tidak berubah untuk bilangan Froude yang berbeda menunjukkan bahwa fraksi pengurangan gaya dorong $t$ tidak bergantung pada kecepatan, yang dikonfirmasi oleh pengalaman praktis (Holtrop, 2001). Bahkan, satu pasang nilai $(R_{PM0}, T_{M0})$ dari uji variasi beban untuk satu kecepatan saja sudah cukup untuk menghitung fraksi pengurangan gaya dorong. Penataan ulang Persamaan~(43.20) menghasilkan:
+\begin{equation}
+  t = 1 - \frac{R_{PM0}}{T_{M0}}
+\end{equation}
+
+Berbeda dengan metode kontinental, uji variasi beban tidak memerlukan hasil dari uji tahanan. Baik $R_{PM0}$ maupun $T_{M0}$ berasal dari rangkaian pengujian yang sama. Ketidakpastian akibat perbedaan trim dinamis dapat dihilangkan. Fraksi pengurangan gaya dorong yang diturunkan melalui Persamaan~(43.25) menunjukkan sebaran yang lebih kecil dan dianggap lebih masuk akal secara fisik.
+
+Fraksi arus ikut umumnya meningkat seiring menurunnya pembebanan propeler (gaya tarik $F_P$ yang lebih tinggi). Berdasarkan hasil uji variasi beban, pengaruh pembebanan propeler terhadap fraksi arus ikut dapat diteliti. Sekali lagi, konsep identitas gaya dorong digunakan untuk menurunkan koefisien maju dari data air terbuka propeler. Proses ini telah dijelaskan pada Subbab~43.3 di atas.
+
+Bab berikutnya merangkum metode prediksi performa ITTC 1978 yang menggabungkan hasil uji tahanan, uji air terbuka, dan uji propulsi untuk memprediksi daya yang dikirimkan (delivered power) yang diperlukan pada kondisi uji coba pelayaran (trial).
+
+\subsection*{Daftar Pustaka}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Harvald, S. (1983). \textit{Resistance and propulsion of ships}. John Wiley \& Sons, New York, NY.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Harvald, S. and Hee, J. (1988). The components of the propulsive efficiency of ships in relation to the design procedure. In \textit{13$^{\text{th}}$ Ship Technology and Research Symposium (STAR)}, Pittsburgh, PA.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Holtrop, J. (1990). Are model resistance tests indispensable? In \textit{19$^{\text{th}}$ International Towing Tank Conference (ITTC)}, volume~2, pages 450--454, Madrid, Spain.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Holtrop, J. (2001). Extrapolation of propulsion tests for ships with appendages and complex propulsors. \textit{Marine Technology}, 38(3):145--157.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+ITTC (2011). \textit{Propulsion/bollard pull test}. International Towing Tank Conference, Recommended Procedures and Guidelines 7.5-02-03-01.1. Revision~4.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+ITTC (2014). \textit{1978 ITTC performance prediction method}. International Towing Tank Conference, Recommended Procedures and Guidelines 7.5-02-03-01.4. Revision~3.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Kracht, A. (1991). Load variation tests improve the reliability of ship power predictions based on model test results. \textit{Schiffstechnik / Ship Technology Research}, 38(4):181--190.\par}
+
+\section*{Soal Belajar Mandiri}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Jelaskan mengapa gaya koreksi gesekan kulit diperlukan dalam uji propulsi.
+  \item Diskusikan perbedaan antara identitas gaya dorong dan identitas torsi.
+  \item Mengapa fraksi pengurangan gaya dorong dari model dapat diterapkan pada kapal skala penuh, sedangkan fraksi arus ikut model tidak dapat langsung diterapkan?
+  \item Dengan kata-kata Anda sendiri, nyatakan perbedaan antara metode kontinental dan metode Inggris.
+  \item Mengapa fraksi pengurangan gaya dorong yang diturunkan dari uji variasi beban dianggap lebih andal dibandingkan fraksi pengurangan gaya dorong yang diturunkan dari uji tahanan dan uji propulsi menggunakan metode kontinental?
+\end{enumerate}
+
+\end{document}

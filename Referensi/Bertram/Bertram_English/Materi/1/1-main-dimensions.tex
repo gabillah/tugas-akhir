@@ -1,0 +1,1187 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+% ============================================================================
+%  CHAPTER 1 -- MAIN DIMENSIONS AND MAIN RATIOS
+%  Source: Referensi/1-001.pdf (pages 1--33)
+% ============================================================================
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{1}
+\babSetup
+
+\setcounter{chapter}{0}
+\chapter{Main dimensions and main ratios}
+\hdrBab{1}
+
+The main dimensions decide many of the ship's characteristics, e.g.\ stability, hold capacity, power requirements, and even economic efficiency. Therefore determining the main dimensions and ratios forms a particularly important phase in the overall design. The length $L$, width $B$, draught $T$, depth $D$, freeboard $F$, and block coefficient $C_B$ should be determined first.
+
+The dimensions of a ship should be co-ordinated such that the ship satisfies the design conditions. However, the ship should not be larger than necessary. The characteristics desired by the shipping company can usually be achieved with various combinations of dimensions. This choice allows an economic optimum to be obtained whilst meeting company requirements.
+
+An iterative procedure is needed when determining the main dimensions and ratios. The following sequence is appropriate for cargo ships:
+\begin{enumerate}
+  \item Estimate the weight of the loaded ship. The first approximation to the weight for cargo ships uses a typical deadweight:displacement ratio for the ship type and size.
+  \item Choose the length between perpendiculars using the criteria in Section~1.1.
+  \item Establish the block coefficient.
+  \item Determine the width, draught, and depth collectively.
+\end{enumerate}
+
+The criteria for selecting the main dimensions are dealt with extensively in subsequent chapters. At this stage, only the principal factors influencing these dimensions will be given.
+
+The \emph{length} is determined as a function of displacement, speed and, if necessary, of number of days at sea per annum and other factors affecting economic efficiency.
+
+The \emph{block coefficient} is determined as a function of the Froude number and those factors influencing the length.
+
+\emph{Width}, \emph{draught} and \emph{depth} should be related such that the following requirements are satisfied:
+\begin{enumerate}
+  \item Spatial requirements.
+  \item Stability.
+  \item Statutory freeboard.
+  \item Reserve buoyancy, if stipulated.
+\end{enumerate}
+
+The main dimensions are often restricted by the size of locks, canals, slipways and bridges. The most common restriction is water depth, which always affects inland vessels and large ocean-going ships. Table~\ref{tab:1-1} gives maximum dimensions for ships passing through certain canals.
+
+\setcounter{table}{0}
+\begin{table}[H]
+  \centering
+  \caption{Main dimensions for ships in certain canals}
+  \label{tab:1-1}
+  \begin{tabular}{lccc}
+    \toprule
+    \emph{Canal} & $L_{\max}$ (m) & $B_{\max}$ (m) & $T_{\max}$ (m) \\
+    \midrule
+    Panama Canal & 289.5 & 32.30 & 12.04 \\
+    Kiel Canal & 315 & 40 & 9.5 \\
+    St Lawrence Seaway & 222 & 23 & 7.6 \\
+    Suez Canal & & & 18.29 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% =========================================================================
+%  [1.1 The ship's length]
+% =========================================================================
+\section{The ship's length}
+
+The desired technical characteristics can be achieved with ships of greatly differing lengths. Optimization procedures as presented in Chapter~3 may assist in determining the length (and consequently all other dimensions) according to some prescribed criterion, e.g.\ lowest production costs, highest yield, etc. For the moment, it suffices to say that increasing the length of a conventional ship (while retaining volume and fullness) increases the hull steel weight and decreases the required power. A number of other characteristics will also be changed.
+
+Usually, the length is determined from similar ships or from formulae and diagrams (derived from a database of similar ships). The resulting length then provides the basis for finding the other main dimensions. Such a conventional ship form may be used as a starting point for a formal optimization procedure. Before determining the length through a detailed specific economic calculation, the following available methods should be considered:
+\begin{enumerate}
+  \item Formulae derived from economic efficiency calculations (Schneekluth's formula).
+  \item Formulae and diagrams based on the statistics of built ships.
+  \item Control procedures which limit, rather than determine, the length.
+\end{enumerate}
+
+\subsection*{1. Schneekluth's formula}
+
+Based on the statistics of optimization results according to economic criteria, the `length involving the lowest production costs' can be roughly approximated by:
+\[
+  L_{pp} = \Delta^{0.3} \cdot V^{0.3} \cdot 3.2 \cdot \frac{C_B + 0.5}{(0.145/F_n) + 0.5}
+\]
+where:
+\begin{align*}
+  L_{pp} &= \text{length between perpendiculars [m]} \\
+  \Delta &= \text{displacement [t]} \\
+  V &= \text{speed (kn)} \\
+  F_n &= V / \sqrt{g \cdot L} = \text{Froude number}
+\end{align*}
+The formula is applicable for ships with $\Delta \geq 1000\text{\,t}$ and $0.16 \leq F_n \leq 0.32$.
+
+The adopted dependence of the optimum ship's length on $C_B$ has often been neglected in the literature, but is increasingly important for ships with small $C_B$. $L_{pp}$ can be increased if one of the following conditions applies:
+\begin{enumerate}
+  \item Draught and/or width are limited.
+  \item No bulbous bow.
+  \item Large ratio of underdeck volume to displacement.
+\end{enumerate}
+
+Statistics from ships built in recent years show a tendency towards lower $L_{pp}$ than given by the formula above. Ships which are optimized for yield are around 10\% longer than those optimized for lowest production costs.
+
+\subsection*{2. Formulae and diagrams based on statistics of built ships}
+
+\begin{enumerate}
+  \item Ship's length recommended by Ayre:
+  \[
+    \frac{L}{\nabla^{1/3}} = 3.33 + 1.67 \frac{V}{\sqrt{L}}
+  \]
+  \item Ship's length recommended by Posdunine, corrected using statistics of the Wageningen towing tank:
+  \[
+    L = C \left(\frac{V}{V + 2}\right)^2 \nabla^{1/3}
+  \]
+  $C = 7.25$ for freighters with trial speed of $V = 15.5\text{--}18.5\text{\,kn}$.
+  In both formulae, $L$ is in m, $V$ in kn and $\nabla$ in $\text{m}^3$.
+  \item Völker's (1974) statistics:
+  \[
+    \frac{L}{\nabla^{1/3}} = 3.5 + 4.5 \frac{V}{\sqrt{g \nabla^{1/3}}}
+  \]
+  $V$ in m/s. This formula applies to dry cargo ships and containerships. For reefers, the value $L/\nabla^{1/3}$ is lower by $0.5$; for coasters and trawlers by $1.5$.
+\end{enumerate}
+
+The coefficients in these formulae may be adjusted for modern reference ships. This is customary design practice. However, it is difficult to know from these formulae, which are based on statistical data, whether the lengths determined for earlier ships were really optimum or merely appropriate or whether previous optimum lengths are still optimum as technology and economy may have changed.
+
+\begin{table}[H]
+  \centering
+  \caption{Length $L_{pp}$ [m] according to Ayre, Posdunine and Schneekluth}
+  \label{tab:1-2}
+  \begin{tabular}{rccccc}
+    \toprule
+    & & & & \multicolumn{2}{c}{\emph{Schneekluth}} \\
+    \cmidrule(lr){5-6}
+    $\nabla$ [t] & $V$ [kn] & \emph{Ayre} & \emph{Posdunine} & $C_B = 0.145/F_n$ & $C_B = 1.06 - 1.68 F_n$ \\
+    \midrule
+    1\,000 & 10 & 55 & 50 & 51 & 53 \\
+    1\,000 & 13 & 61 & 54 & 55 & 59 \\
+    10\,000 & 16 & 124 & 123 & 117 & 123 \\
+    10\,000 & 21 & 136 & 130 & 127 & 136 \\
+    100\,000 & 17 & 239 & 269 & 236 & 250 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+In all the formulae, the length between perpendiculars is used unless stated otherwise. Moreover, all the formulae are applicable primarily to ships without bulbous bows. A bulbous bow can be considered, to a first approximation, by taking $L$ as $L_{pp} + 75\%$ of the length of the bulb beyond the forward perpendicular, Table~\ref{tab:1-2}.
+
+The factor $7.25$ was used for the Posdunine formula. No draught limitations, which invariably occur for $\Delta \geq 100\,000\text{\,t}$, were taken into account in Schneekluth's formulae.
+
+\subsection*{3. Usual checking methods}
+
+The following methods of checking the length are widely used:
+\begin{enumerate}
+  \item Checking the length using external factors: the length is often restricted by the slipway, building docks, locks or harbours.
+  \item Checking the interference of bow and stern wave systems according to the Froude number. Unfavourable Froude numbers with mutual reinforcement between bow and stern wave systems should be avoided. Favourable Froude numbers feature odd numbers for the ratio of wave-making length $L'$ to half-wave length $\lambda/2$ showing a hollow in the curves of the wave resistance coefficients, Table~\ref{tab:1-3}. The wave-making length $L'$ is roughly the length of the waterline, increased slightly by the boundary layer effect.
+\end{enumerate}
+
+\begin{table}[H]
+  \centering
+  \caption{Summary of interference ratios}
+  \label{tab:1-3}
+  \begin{tabular}{lccll}
+    \toprule
+    $F_n$ & $R_F/R_T$ (\%) & & $L':(\lambda/2)$ & Normal for ship's type \\
+    \midrule
+    0.19 & 70 & Hollow & 9 & Medium-sized tankers \\
+    0.23 & 60 & Hump & 6 & \\
+    0.25 & 60 & Hollow & 5 & Dry cargo ship \\
+    0.29--0.31 & 50 & Hump & 4 & Fishing vessel \\
+    0.33--0.36 & 40 & Hollow & 3 & Reefer \\
+    0.40 & & & 2 & \\
+    0.50 & 30--35 & Hump & 1.28 & Destroyer \\
+    0.563 & & & 1 & \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Wave breaking complicates this simplified consideration. At Froude numbers around $0.25$ usually considerable wave breaking starts, making this Froude number in reality often unfavourable despite theoretically favourable interference. The regions $0.25 < F_n < 0.27$ and $0.37 < F_n < 0.5$ should be avoided, Jensen (1994).
+
+It is difficult to alter an unfavourable Froude number to a favourable one, but the following methods can be applied to reduce the negative interference effects:
+\begin{enumerate}
+  \item \emph{Altering the length}
+
+  To move from an unfavourable to a favourable range, the ship's length would have to be varied by about half a wavelength. Normally a distortion of this kind is neither compatible with the required characteristics nor economically justifiable. The required engine output decreases when the ship is lengthened, for constant displacement and speed, Fig.~\ref{fig:1-1}. The Froude number merely gives this curve gentle humps and hollows.
+
+  \setcounter{figure}{0}
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{\subfix{figure/fig1-1}}
+    \caption{Variation of power requirements with length for constant values of displacement and speed}
+    \label{fig:1-1}
+  \end{figure}
+
+  \item \emph{Altering the hull form}
+
+  One way of minimizing, though not totally avoiding, unfavourable interferences is to alter the lines of the hull form design while maintaining the specified main dimensions. With slow ships, wave reinforcement can be decreased if a prominent forward shoulder is designed one wavelength from the stem, Fig.~\ref{fig:1-2}. The shoulder can be placed at the end of the bow wave, if $C_B$ is sufficiently small. Computer simulations can help in this procedure, see Section~2.11.
+
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{\subfix{figure/fig1-2}}
+    \caption{Interference of waves from bow and forward shoulder. The primary wave system, in particular the build-up at the bow, has been omitted here to simplify the presentation}
+    \label{fig:1-2}
+  \end{figure}
+
+  \item \emph{Altering the speed}
+
+  The speed is determined largely in accordance with the ideas and wishes of the shipowner, and is thus outside the control of the designer. The optimum speed, in economic terms, can be related both to favourable and to unfavourable Froude numbers. The question of economic speed is not only associated with hydrodynamic considerations. Chapter~3 discusses the issue of optimization in more detail.
+\end{enumerate}
+
+% =========================================================================
+%  [1.2 Ship's width and stability]
+% =========================================================================
+\section{Ship's width and stability}
+
+When determining the main dimensions and coefficients, it is appropriate to keep to a sequence. After the length, the block coefficient $C_B$ and the ship's width in relation to the draught should be determined. $C_B$ will be discussed later in conjunction with the main ratios. The equation:
+\[
+  \nabla = L \cdot B \cdot T \cdot C_B
+\]
+establishes the value of the product $B \cdot T$. The next step is to calculate the width as a factor in this product. When varying $B$ at the design stage, $T$ and $D$ are generally varied in inverse ratio to $B$. Increasing $B$ in a proposed design, while keeping the midship section area (taken up to the deck) constant, will have the following effects:
+\begin{enumerate}
+  \item Increased resistance and higher power requirements: $R_T = f(B/T)$.
+  \item Small draught restricts the maximum propeller dimensions. This usually means lower propulsive efficiency. This does not apply if, for other reasons, the maximum propeller diameter would not be used in any case. For example, the propulsion unit may call for a high propeller speed which makes a smaller diameter essential.
+  \item Increased scantlings in the bottom and deck result in greater steel weight. The hull steel weight is a function of the $L/D$ ratio.
+
+  Items (1) to (3) cause higher production costs.
+  \item Greater initial stability:
+
+  $\overline{KM}$ becomes greater, $\overline{KG}$ smaller.
+  \item The righting arm curve of the widened ship has steeper initial slope (resulting from the greater $\overline{GM}$), but may have decreased range.
+  \item Smaller draught---convenient when draught restrictions exist.
+\end{enumerate}
+
+$B$ may be restricted by building dock width or canal clearance (e.g.\ Panama width).
+
+\subsection*{Fixing the ship's width}
+
+Where the width can be chosen arbitrarily, the width will be made just as large as the stability demands. For slender cargo ships, e.g.\ containerships, the resulting $B/T$ ratios usually exceed $2.4$. The $L/B$ ratio is less significant for the stability than the $B/T$ ratio. Navy vessels feature typical $L/B \approx 9$ and rather high centre of gravities and still exhibit good stability. For ships with restricted dimensions (particularly draught), the width required for stability is often exceeded. When choosing the width to comply with the required stability, stability conducive to good seakeeping and stability required with special loading conditions should be distinguished:
+\begin{enumerate}
+  \item Good seakeeping behaviour:
+  \begin{enumerate}
+    \item Small roll amplitudes.
+    \item Small roll accelerations.
+  \end{enumerate}
+  \item Special loading conditions, e.g.:
+  \begin{enumerate}
+    \item Damaged ship.
+    \item People on one side of the ship (inland passenger ships).
+    \item Lateral tow-rope pull (tugs).
+    \item Icing (important on fishing vessels).
+    \item Heavy derrick (swung outboard with cargo).
+    \item Grain cargoes.
+    \item Cargoes which may liquefy.
+    \item Deck cargoes.
+  \end{enumerate}
+\end{enumerate}
+
+Formerly a very low stability was justified by arguing that a small metacentric height $\overline{GM}$ means that the inclining moment in waves is also small. The apparent contradiction can be explained by remembering that previously the sea was considered to act laterally on the ship. In this situation, a ship with low $\overline{GM}$ will experience less motion. The danger of capsizing is also slight. Today, we know a more critical condition occurs in stern seas, especially when ship and wave speed are nearly the same. Then the transverse moment of inertia of the waterplane can be considerably reduced when the wave crest is amidships and the ship may capsize, even in the absence of previous violent motion. For this critical case of stern seas, Wendel's method is well suited (see Appendix~A.1, `German Navy Stability Review'). In this context, Wendel's experiments on a German lake in the late 1950s are interesting: Wendel tested ship models with adjustable $\overline{GM}$ in natural waves. For low $\overline{GM}$ and beam seas, the models rolled strongly, but seldomly capsized. For low $\overline{GM}$ and stern seas, the models exhibited only small motions, but capsized suddenly and unexpectedly for the observer.
+
+\subsection*{Recommendations on metacentric height}
+
+Ideally, the stability should be assessed using the complete righting arm curve, but since it is impossible to calculate righting arm curves without the outline design, more easily determined $\overline{GM}$ values are given as a function of the ship type, Table~\ref{tab:1-4}. If a vessel has a $\overline{GM}$ value corresponding well to its type, it can normally be assumed (in the early design stages) that the righting arm curve will meet the requirements.
+
+\begin{table}[H]
+  \centering
+  \caption{Standard $\overline{GM}$---for `outward journey', fully loaded}
+  \label{tab:1-4}
+  \begin{tabular}{lc}
+    \toprule
+    \emph{Ship type} & $\overline{GM}$ [m] \\
+    \midrule
+    Ocean-going passenger ship & 1.5--2.2 \\
+    Inland passenger ship & 0.5--1.5 \\
+    Tug & 1.0 \\
+    Cargo ship & 0.8--1.0 \\
+    Containership & 0.3--0.6 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Tankers and bulkers usually have higher stability than required due to other design considerations. Because the stability usually diminishes during design and construction, a safety margin of $\Delta\overline{GM} = 0.1\text{--}0.2\text{\,m}$ is recommended, more for passenger ships.
+
+When specifying $\overline{GM}$, besides stating the journey stage (beginning and end) and the load condition, it is important to state whether the load condition specifications refer to grain or bale cargo. With a grain cargo, the cargo centre of gravity lies half a deck beam higher. On a normal cargo ship carrying ore, the centre of gravity is lowered by about a quarter of the hold depth. The precise value depends on the type of ore and the method of stowage.
+
+For homogeneous cargoes, the shipowner frequently insists that stability should be such that at the end of operation no water ballast is needed. Since changeable tanks are today prohibited throughout the world, there is less tank space available for water ballast.
+
+The $\overline{GM}$ value only gives an indication of stability characteristics as compared with other ships. A better criterion than the initial $\overline{GM}$ is the complete righting arm curve. Better still is a comparison of the righting and heeling moments. Further recommendations and regulations on stability are listed in Appendix~A.1.
+
+\subsection*{Ways of influencing stability}
+
+There are ways to achieve a desired level of stability, besides changing $B$:
+
+\subsubsection*{(A) Intact stability}
+
+\emph{Increasing the waterplane area coefficient $C_{WP}$}
+
+The increase in stability when $C_{WP}$ is increased arises because:
+\begin{enumerate}
+  \item The transverse moment of inertia of the waterplane increases with a tendency towards V-form.
+  \item The centre of buoyancy moves upwards.
+\end{enumerate}
+
+Increasing $C_{WP}$ is normally inadvisable, since this increases resistance more than increasing width. The $C_{WP}$ used in the preliminary design should be relatively small to ensure sufficient stability, so that adhering to a specific pre-defined $C_{WP}$ in the lines plan is not necessary. Using a relatively small $C_{WP}$ in the preliminary design not only creates the preconditions for good lines, but also leads to fewer difficulties in the final design of the lines.
+
+\emph{Lowering the centre of gravity}
+\begin{enumerate}
+  \item The design ensures that heavy components are positioned as low as possible, so that no further advantages can be expected to result from this measure.
+  \item Using light metal for the superstructure can only be recommended for fast vessels, where it provides the cheapest overall solution. Light metal superstructures on cargo ships are only economically justifiable in special circumstances.
+  \item Installing fixed ballast is an embarrassing way of making modifications to a finished ship and, except in special cases, never deliberately planned.
+  \item Seawater ballast is considered acceptable if taken on to compensate for spent fuel and to improve stability during operation. No seawater ballast should be needed on the outward journey. The exception are ships with deck cargo: sometimes, in particular on containerships, seawater ballast is allowed on the outward journey. To prevent pollution, seawater ballast can only be stored in specially provided tanks. Tanks that can carry either water or oil are no longer allowed. Compared to older designs, modern ships must therefore provide more space or have better stability.
+\end{enumerate}
+
+\emph{Increasing the area below the righting arm curve by increasing reserve buoyancy}
+\begin{enumerate}
+  \item Greater depths and fewer deckhouses usually make the vessel even lighter and cheaper. Generally speaking, however, living quarters in deckhouses are preferred to living quarters in the hull, since standardized furniture and facilities can better be accommodated in deckhouses.
+  \item Inclusion of superstructure and hatchways in the stability calculation. Even today, some ships, particularly those under $100\text{\,m}$ in length, have a poop, improving both seakeeping and stability in the inclined position, although the main reason for using a poop or a quarterdeck instead of a deckhouse is an improved freeboard. Full-width superstructures enter the water at a smaller angle of inclination than deckhouses, and have a greater effect on stability. The relevant regulations stipulate that deckhouses should not be regarded as buoyancy units. The calculations can, however, be carried out either with or (to simplify matters) without full-width superstructure. Superstructure and steel-covered watertight hatches are always included in the stability calculation when a sufficient level of stability cannot be proved without them.
+  \item Increasing the outward flare of framing above the constructed waterline---a flare angle of up to $40^\circ$ at the bow is acceptable for ocean-going vessels.
+  \item Closer subdivision of the double bottom to avoid the stability-decreasing effect of the free surfaces (Fig.~\ref{fig:1-3}).
+  \item For ships affected by regulations concerning ice accretion, the `upper deck purge' is particularly effective. The masts, for example, should be, as far as possible, without supports or stays.
+\end{enumerate}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.65\textwidth]{\subfix{figure/fig1-3}}
+  \caption{Double bottom with four-fold transverse subdivision}
+  \label{fig:1-3}
+\end{figure}
+
+\subsubsection*{(B) Damaged stability}
+
+The following measures can be taken to ensure damaged stability:
+\begin{enumerate}
+  \item Measures mentioned in (A) improving intact stability will also improve damaged stability.
+  \item Effective subdivision using transverse and longitudinal bulkheads.
+  \item Avoid unsymmetrical flooding as far as possible (Fig.~\ref{fig:1-4}), e.g.\ by cross-flooding devices.
+  \item The bulkhead deck should be located high enough to prevent it submerging before the permissible angle ($7^\circ\text{--}15^\circ$).
+\end{enumerate}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.7\textwidth]{\subfix{figure/fig1-4}}
+  \caption{Asymmetrical flooding with symmetrical construction}
+  \label{fig:1-4}
+\end{figure}
+
+\subsection*{Approximate formulae for initial stability}
+
+To satisfy the variety of demands made on the stability, it is important to find at the outset a basis that enables a continuing assessment of the stability conditions at every phase of the design. In addition, approximate formulae for the initial stability are given extensive consideration.
+
+The value $\overline{KM}$ can be expressed as a function of $B/T$, the value $\overline{KG}$ as a function of $B/D$.
+
+A preliminary calculation of lever arm curves usually has to be omitted in the first design stage, since the conventional calculation is particularly time consuming, and also because a fairly precise lines plan would have to be prepared for computer calculation of the cross-curves of stability. Firstly, therefore, a nominal value, dependent on the ship type and freeboard, is specified for $\overline{GM}$. This value is expected to give an acceptable lever arm curve.
+
+The metacentric height is usually expressed as sum of three terms: $\overline{GM} = \overline{KB} + \overline{BM} - \overline{KG}$. $\overline{KG}$ will be discussed in Chapter~5, in connection with the weight calculation. Approximate formulae for $\overline{KB}$ and $\overline{BM}$ can be expressed as functions of the main dimensions, since a more precise definition of the ship's form has yet to be made at this early stage.
+
+The main dimensions $C_B$, $L$, $B$, $T$ and $D$ are determined first. The midship section area $C_M$, although not fixed in the early design stages, can vary only slightly for normal ship forms and is taken as a function of $C_B$. Its influence on the stability is only marginal. The waterplane area coefficient $C_{WP}$ is rarely determined before the lines design is complete and can vary greatly in magnitude depending on form (U or V sections). Its influence on the stability is considerable. Approximate values are given in Section~1.6.
+
+\emph{Height of the centre of buoyancy above the keel}
+
+Literature on the subject has produced a series of good formulae for the value $\overline{KB}$:
+\begin{align*}
+  \text{Normand} \qquad & \overline{KB} = T \left(\frac{5}{6} - \frac{1}{3} C_B / C_{WP}\right) \\
+  \text{Normand} \qquad & \overline{KB} = T (0.9 - 0.36 \cdot C_M) \\
+  \text{Schneekluth} \qquad & \overline{KB} = T (0.9 - 0.3 \cdot C_M - 0.1 \cdot C_B) \\
+  \text{Wobig} \qquad & \overline{KB} = T (0.78 - 0.285 C_B / C_{WP})
+\end{align*}
+The accuracy of these formulae is usually better than $1\%\; T$. For the first formula, $C_{WP}$ may be estimated from approximate formulae.
+
+\emph{Height of metacentre above the centre of buoyancy}
+
+The approximate formulae start from the equation $\overline{BM} = I_T / \nabla$, where the transverse moment of inertia of the waterplane $I_T$ is expressed as the moment of inertia of the circumscribing rectangle $L \cdot B^3 / 12$ multiplied by a reduction factor. This reduction factor is expressed as a function of $C_{WP}$:
+\[
+  \overline{BM} = \frac{I_T}{\nabla} = \frac{f(C_{WP}) L \cdot B^3}{12\; L \cdot B \cdot T \cdot C_B} = \frac{f(C_{WP})}{12} \cdot \frac{B^2}{T \cdot C_B}
+\]
+Approximate formulae for the reduction factor are:
+\begin{align*}
+  \text{Murray (trapezoidal waterplanes)} \qquad & f(C_{WP}) = 1.5 \cdot C_{WP} - 0.5 \\
+  \text{Normand} \qquad & f(C_{WP}) = 0.096 + 0.89 \cdot C_{WP}^2 \\
+  \text{Bauer} \qquad & f(C_{WP}) = 0.0372 (2 \cdot C_{WP} + 1)^3 \\
+  \text{N.N.} \qquad & f(C_{WP}) = 1.04 \cdot C_{WP}^2 \\
+  \text{Dudszus and Danckwardt} \qquad & f(C_{WP}) = 0.13 \cdot C_{WP} + 0.87 \cdot C_{WP}^2 \pm 0.005
+\end{align*}
+These formulae are extremely precise and generally adequate for design purposes. If unknown, $C_{WP}$ can be estimated using approximate formulae as a function of $C_B$. In this way, the height of the metacentre above the centre of buoyancy $\overline{BM}$ is expressed indirectly as a function of $C_B$. This is always advisable when no shipyard data exist to enable preliminary calculation of $C_{WP}$. All formulae for $f(C_{WP})$ apply to vessels without immersed transom sterns.
+
+\emph{Height of the metacentre above keel}
+\[
+  \overline{KM} = B \left(13.61 - 45.4 \frac{C_B}{C_{WP}} + 52.17 \left(\frac{C_B}{C_{WP}}\right)^2 - 19.88 \left(\frac{C_B}{C_{WP}}\right)^3\right)
+\]
+This formula is applicable for $0.73 < C_B / C_{WP} < 0.95$.
+\[
+  \overline{KM} = B \left(\frac{0.08}{\sqrt{C_M}} \cdot \frac{B}{T} \cdot C + \frac{0.9 - 0.3 \cdot C_M - 0.1 \cdot C_B}{B/T}\right)
+\]
+This formula (Schneekluth) can be used without knowledge of $C_{WP}$ assuming that $C_{WP}$ is `normal' corresponding to:
+\[
+  C_{WP,N} = (1 + 2 C_B / \sqrt{C_M}) / 3
+\]
+Then $C = 1$. If $C_{WP}$ is better known, the formula can be made more precise by setting $C = (C_{WP,A} / C_{WP,N})^2$ where $C_{WP,A}$ is the actual and $C_{WP,N}$ the normal waterplane area coefficient.
+
+For ships with pronounced V sections, such as trawlers or coasters, $C = 1.1\text{--}1.2$.
+
+For a barge with a parallel-epiped form, this formula produces
+\begin{itemize}
+  \item[] for $B/T = 2$ an error $\Delta\overline{KM} = -1.6\%$, and
+  \item[] for $B/T = 10$ an error $\Delta\overline{KM} = +4.16\%$.
+\end{itemize}
+The formula assumes a `conventional ship form' without pronounced immersed transom stern and relates to full-load draught. For partial loading, the resultant values may be too small by several per cent.
+
+The above formula by Schneekluth is derived by combining approximate formulae for $\overline{KB}$ and $\overline{BM}$:
+\[
+  \overline{KM} = \overline{KB} + \overline{BM} = \underbrace{T \cdot (0.9 - 0.3 \cdot C_M - 0.1 \cdot C_B)}_{\text{Schneekluth}} + \underbrace{\frac{(3 C_{WP} - 1) B^2}{24 \cdot C_B \cdot T}}_{\text{Murray}}
+\]
+Substituting $C_{WP} = \frac{1}{3}(1 + 2 C_B / \sqrt{C_M})$ in Murray's formula yields $\overline{BM} = 0.0834 B (B/T) / \sqrt{C_M}$. Since Murray's formula can be applied exactly for trapezoidal waterplanes, (Fig.~\ref{fig:1-5}), the value must be reduced for normal waterplanes. The constant then becomes $0.08$.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{\subfix{figure/fig1-5}}
+  \caption{Comparison of ship's waterplane with a trapezium of the same area}
+  \label{fig:1-5}
+\end{figure}
+
+The precision attainable using this formula is generally sufficient to determine the main dimensions. In the subsequent lines design, it is essential that $\overline{BM} = I_T / \nabla$ is checked as early as possible. The displacement $\nabla$ is known. The transverse moment of inertia of the waterplane can be integrated numerically, e.g.\ using Simpson's formula.
+
+\emph{Approximate formulae for inclined stability}
+
+At the design stage, it is often necessary to know the stability of inclined ships. The relationship
+\[
+  h = \left(\overline{BM} \frac{\tan^2\phi}{2} + \overline{GM}\right) \sin\phi \approx \frac{1}{2} \overline{BM} \cdot \phi^3 + \overline{GM} \cdot \phi
+\]
+(`wallside formula') is correct for:
+\begin{enumerate}
+  \item Wall-sided ships.
+  \item No deck immersion or bilge emergence.
+\end{enumerate}
+The error due to inclined frame lines is usually smaller than the inaccuracy of the numerical integration up to $10^\circ$, provided that the deck does not immerse nor the bilge emerge. There are methods for approximating greater inclinations, but compared to the formulae for initial stability, these are more time consuming and inaccurate.
+
+% =========================================================================
+%  [1.3 Depth, draught and freeboard]
+% =========================================================================
+\section{Depth, draught and freeboard}
+
+\subsection*{Draught}
+
+The draught $T$ is often restricted by insufficient water depths, particularly for:
+\begin{enumerate}
+  \item Supertankers.
+  \item Bulk carriers.
+  \item Banana carriers.
+  \item Inland vessels.
+\end{enumerate}
+
+The draught must correspond to the equation $\nabla = L \cdot B \cdot T \cdot C_B$. If not restricted, it is chosen in relation to the width such that the desired degree of stability results. The advantages of large draughts are:
+\begin{enumerate}
+  \item Low resistance.
+  \item The possibility of installing a large propeller with good clearances.
+\end{enumerate}
+
+Cargo ship keels run parallel to the designed waterplane. Raked keels are encountered mostly in tugs and fishing vessels. In this case, the characteristic ratios and $C_B$ relate to the mean draught, between perpendiculars.
+
+\subsection*{Depth}
+
+The depth $D$ is used to determine the ship's volume and the freeboard and is geometrically closely related to the draught. The depth is the cheapest dimension. A $10\%$ increase in depth $D$ results in an increase in hull steel weight of around $8\%$ for $L/D = 10$ and $4\%$ for $L/D = 14$.
+
+The depth should also be considered in the context of longitudinal strength. If the depth is decreased, the `flanges' (i.e.\ upper deck and bottom) must be strengthened to maintain the section modulus. In addition, the side-wall usually has to be strengthened to enable proper transmission of the shear forces. With the same section modulus, the same stresses are produced for constant load. But, a ship of lower depth experiences greater deflections which may damage shaftings, pipes, ceilings and other components. Consequently, the scantlings have to be increased to preserve bending rigidity when reducing depth.
+
+Classification societies assume a restricted $L/D$ ratio for their regulations. Germanischer Lloyd, for example, specifies a range of $10\text{--}16$. However, this may be exceeded when justified by supporting calculations. Despite lower stresses, there are no further benefits for depths greater than $L/10$ as buckling may occur.
+
+The first step when determining depth is to assume a value for $D$. Then this value for the depth is checked in three ways:
+\begin{enumerate}
+  \item The difference between draught and depth, the `freeboard', is `statutory'. A `freeboard calculation' following the regulations determines whether the assumed depth of the desired draught is permissible.
+  \item Then it is checked whether the depth chosen will allow both the desired underdeck volume and hold space. Section~3.4 includes approximate formulae for the underdeck volume.
+  \item The position of the centre of gravity, $\overline{KG}$, dependent on depth, can be verified using approximate methods or similar ships. Following this, the chosen value of the metacentric height $\overline{GM} = \overline{KM} - \overline{KG}$ can be checked.
+\end{enumerate}
+
+For design purposes, an idealized depth is often adopted which is the actual depth increased by the value of the superstructure volume divided by the ship length multiplied by width.
+
+\subsection*{Freeboard}
+
+The subject of freeboard has received extensive treatment in the literature, e.g.\ Krappinger (1964), Boie (1965), Abicht et al.\ (1974), particularly in the mid-1960s, when the freeboard regulations were re-drafted. These freeboard regulations became the object of some heavy criticism as discussed at the end of the chapter. Only the outline and the most important influencing factors of the freeboard regulations will be discussed in the following.
+
+\subsubsection*{General comments on freeboard and some fundamental concepts}
+
+The ship needs an additional safety margin over that required for static equilibrium in calm seas to maintain buoyancy and stability while operating at sea. This safety margin is provided by the reserve of buoyancy of the hull components located above the waterline and by the closed superstructure. In addition, the freeboard is fixed and prescribed by statute. The freeboard regulations define the freeboard and specify structural requirements for its application and calculation.
+
+The freeboard $F$ is the height of the freeboard deck above the load line measured at the deck edge at the mid-length between the perpendiculars (Fig.~\ref{fig:1-6}). The load line is normally identical with the CWL. If there is no deck covering, the deck line is situated at the upper edge of the deck plating. If there is deck covering, the position of the deck line is raised by the thickness of the covering or a part of this.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\textwidth]{\subfix{figure/fig1-6}}
+  \caption{Freeboard $F$}
+  \label{fig:1-6}
+\end{figure}
+
+The freeboard deck is usually the uppermost continuous deck, although, depending on structural requirements, requests are sometimes granted for a lower deck to be made the freeboard deck. The difference in height between the construction waterline and the uppermost continuous deck is still important in design, even if this deck is not made the freeboard deck.
+
+Superstructures and sheer can make the freeboard in places greater than amidships. Sheer is taken into account in the freeboard regulations. The local freeboard at the forward perpendicular is particularly important (Fig.~\ref{fig:1-7}). The regulation refers to this as `minimum bow height'. For fast ships, it is often advisable to make the bow higher than required in the regulations. A high bow with a small outward flare has a favourable effect on resistance in a seaway.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{\subfix{figure/fig1-7}}
+  \caption{Freeboard at the forward perpendicular}
+  \label{fig:1-7}
+\end{figure}
+
+A `ship with freeboard' is a ship with greater freeboard than that required by the freeboard regulation. The smaller draught resulting from the greater freeboard can be used to reduce the scantlings of the structure. For strength reasons, therefore, a `ship with freeboard' should not be loaded to the limit of the normal permissible freeboard, but only to its own specially stipulated increased freeboard.
+
+\subsubsection*{Effect of freeboard on ships' characteristics}
+
+The freeboard influences the following ship's characteristics:
+\begin{enumerate}
+  \item Dryness of deck. A dry deck is desirable:
+  \begin{enumerate}
+    \item because walking on wet deck can be dangerous;
+    \item as a safety measure against water entering through deck openings;
+    \item to prevent violent seas destroying the superstructure.
+  \end{enumerate}
+  \item Reserve buoyancy in damaged condition.
+  \item Intact stability (characteristics of righting arm curve).
+  \item Damaged stability.
+\end{enumerate}
+
+A large freeboard improves stability. It is difficult to consider this factor in the design. Since for reasons of cost the necessary minimum underdeck volume should not be exceeded and the length is based on economic considerations, only a decrease in width would compensate for an increase in freeboard and depth (Fig.~\ref{fig:1-8}). However, this is rarely possible since it usually involves an undesired increase in underdeck volume. Nevertheless, this measure can be partially effected by incorporating the superstructure in the calculation of the righting arm curve and by installing full-width superstructure instead of deckhouses (Fig.~\ref{fig:1-9}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.45\textwidth]{\subfix{figure/fig1-8}}
+  \caption{Greater freeboard at the expense of width decreases stability}
+  \label{fig:1-8}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.45\textwidth]{\subfix{figure/fig1-9}}
+  \caption{Freeboard increased by additional superstructure}
+  \label{fig:1-9}
+\end{figure}
+
+Increasing depth and decreasing width would decrease both the initial stability and the righting arm curve. The stability would only be improved if the underwater form of the ship and the height of the centre of gravity remained unchanged and the freeboard were increased.
+
+Most of the favourable characteristics which are improved by high freeboard can also be attained by other measures. However, these problems are easily solved by using adequate freeboard. Often the regulation freeboard is exceeded. Supertankers, for example, use the additional volume thus created to separate cargo and ballast compartments. Passenger ships need a higher freeboard to fulfil damage stability requirements.
+
+The common belief that a `good design' of a full-scantling vessel should make use of the freeboard permissible according to the freeboard calculation is not always correct. A greater than required freeboard can produce main dimensions which are cheaper than those of a ship with `minimum freeboard'.
+
+\subsubsection*{Freeboard and sheer}
+
+The problems associated with freeboard include the `distribution of freeboard' along the ship's length. The sheer produces a freeboard distribution with accentuation of the ship's ends. It is here (and particularly at the forward end) that the danger of flooding caused by trimming and pitching in rough seas is most acute. This is why the freeboard regulation allows reduction of the freeboard amidships if there is greater sheer. Conversely the sheer can be decreased or entirely omitted, increasing the freeboard amidships. For constant underdeck volume, a ship without any sheer will have greater draught than a ship with normal sheer. The increase in draught depends also on the superstructure length (Fig.~\ref{fig:1-10}).
+
+The advantages and disadvantages of a construction `without sheer' are:
+\begin{itemize}
+  \item[$+$] Better stowage of containers in holds and on deck.
+  \item[$+$] Cheaper construction method, easier to manufacture.
+  \item[$+$] Greater carrying capacity with constant underdeck volume.
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{\subfix{figure/fig1-10}}
+  \caption{Ship with and without sheer with same underdeck volume (the differences in freeboard are exaggerated in the diagram)}
+  \label{fig:1-10}
+\end{figure}
+
+\begin{itemize}
+  \item[$-$] If the forecastle is not sufficiently high, reduced seakeeping ability.
+  \item[$-$] Less aesthetic in appearance.
+\end{itemize}
+
+A lack of sheer can be compensated aesthetically:
+\begin{enumerate}
+  \item The `upper edge of bulwark' line can be extended to give the appearance of sheer (Fig.~\ref{fig:1-11}).
+
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{\subfix{figure/fig1-11}}
+    \caption{Visual sheer effect using the line of the bulwark}
+    \label{fig:1-11}
+  \end{figure}
+
+  \item Replacement of sheer line with a suitable curved paint line or a painted fender guard (Fig.~\ref{fig:1-12}).
+
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{\subfix{figure/fig1-12}}
+    \caption{Paint line with sheer-like profile}
+    \label{fig:1-12}
+  \end{figure}
+\end{enumerate}
+
+For ships with camber of beam, care must be taken that the decks without sheer do not become too humped at the ends as a result of the deck beam curvature, i.e.\ the deck `centre-line' should have no sheer and the deck edge line should be raised accordingly (Fig.~\ref{fig:1-13}). Modern cargo ships, especially those designed for container transport usually do not have camber of beam, which avoids this problem.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.65\textwidth]{\subfix{figure/fig1-13}}
+  \caption{Forward end of deck without sheer}
+  \label{fig:1-13}
+\end{figure}
+
+\subsubsection*{The International Load Line Convention of 1966}
+
+The International Load Line Convention of 1966 (ICLL 66) has been recognized by nearly every seafaring nation. The first international freeboard regulations took effect in 1904. They were modelled closely on the freeboard restrictions introduced in Great Britain in 1890 on the initiative of the British politician and social reformer Samuel Plimsoll (1824--1898). The idea of using a freeboard index line to mark this was also based on the British pattern. One particularly heavy area of responsibility was thus lifted from the shoulders of the captains. Problems associated with freeboard appeared with the emergence of steamships. Sailing vessels normally had greater freeboard to enable them to achieve the highest possible speed at greater heeling angles under sail pressure. All freeboard regulations so far have been largely based on statistically evaluated empirical data. It is difficult to demonstrate numerically to what degree the chances of the ship surviving depend on the freeboard. Hence there were widely contrasting opinions when the freeboard regulations were introduced.
+
+The ICLL 66 is structured as follows:
+
+\emph{Chapter I---General}
+
+All the definitions of terms and concepts associated with freeboard and the freeboard calculation, and a description of how the freeboard is marked.
+
+\emph{Chapter II---Conditions for the assignment of freeboard}
+
+Structural requirements under which freeboard is assigned.
+
+\emph{Chapter III---Freeboards}
+
+The freeboard tables and the regulations for correcting the basis values given by the tables. This is the most complicated and also central part of the freeboard regulations.
+
+\emph{Chapter IV---Special regulations}
+
+For ships which are to be assigned a timber freeboard. Like Chapter~II, this concerns structural requirements. These special regulations will not be discussed here.
+
+The agreement is valid for cargo ships over $24\text{\,m}$ in length and for non-cargo-carrying vessels, e.g.\ floating dredgers. An increased freeboard may be required for tugs and sailing craft. Vessels made of wood or other material or which have constructional characteristics which render an application of the regulations unreasonable or infeasible are subject to the discretion of the national authorities. The agreement states that fishing vessels need only be treated if engaged in international fish transportation or if an application for freeboard is made. Warships are not subject to the freeboard regulations.
+
+\emph{Chapter I---General Definitions (Reg.~3)}
+
+\emph{Length}---The ship's length $L$ is the maximum of $L_{pp}$ and $96\%$ $L_{wl}$, both measured at $85\%$ of the depth.
+
+\emph{Perpendiculars}---In the freeboard regulation, the forward perpendicular is located at the point of intersection of the waterline at $85\%$ depth with the forward edge of the stem. The aft perpendicular is established using the rudder axis. This somewhat anomalous approach due to the forward perpendicular makes sense, since the draught (to which usually the length is related) is not available as an input value. The draught is only known after the freeboard calculation is finished.
+
+\emph{Chapter II---Structural requirements (Regs~10--26)}
+
+The requirement for the assignment of freeboard is that the ship is sufficiently safe and has adequate strength. The requirements in detail are:
+\begin{enumerate}
+  \item The national ship safety regulations must be adhered to.
+  \item The highest class of a recognized classification society (or the equivalent strength) must be present.
+  \item The particular structural requirements of the freeboard regulation must be satisfied. Particular attention should be given to: external doors, sill heights and ventilator heights, hatches and openings of every kind plus their sealing arrangements on decks and sides, e.g.\ engine room openings, side windows, scuppers, freeing ports and pipe outlets.
+\end{enumerate}
+
+\emph{Chapter III---Freeboards}
+
+Reg.~27 of the freeboard regulations distinguishes two groups of ships:
+\begin{quote}
+\emph{Type A:} all vessels transporting exclusively bulk liquids (tankers).\\
+\emph{Type B:} all other vessels.
+\end{quote}
+
+\emph{Freeboard calculation procedure}
+
+The freeboard is determined as follows:
+\begin{enumerate}
+  \item Determine base freeboard $F_0(L)$ according to Table~\ref{tab:1-5}.
+  \item Correct $F_0$ for $C_{B,0.85D} \neq 0.68$, $D \neq L/15$, sheer $\neq$ standard sheer, superstructures and bow height $<$ minimum required bow height.
+\end{enumerate}
+
+The corrections are:
+\begin{enumerate}
+  \item[a.] Correction for ships with $24\text{\,m} < L < 100\text{\,m}$ (Reg.~29):
+  \[
+    \Delta F\text{ [mm]} = 7.5(100 - L)(0.35 - \min(E, 0.35L)/L)
+  \]
+  $E$ is the `effective length of superstructure'. A superstructure is a decked structure on the freeboard deck, extending from side to side of the ship or with the side plating not being inboard of the shell plating more than $4\%$ $B$. A raised quarterdeck is regarded as superstructure (Reg.~3(10)). Superstructures which are not enclosed have no effective length. An enclosed superstructure is a superstructure with enclosing bulkheads of efficient construction, weathertight access openings in these bulkheads of sufficient strength (Reg.~12), all other access openings with efficient weathertight means of closing. Bridge or poop can only be regarded as enclosed superstructures if access to the machinery and other working spaces is provided inside these superstructures by alternative means which are available at all times when bulkhead openings are closed. There are special regulations for trunks (Reg.~36) which are not covered here. $E = S$ for an enclosed superstructure of standard height. $S$ is the superstructure's length within $L$. If the superstructure is set in from the sides of the ship, $E$ is modified by a factor $b/B_s$, where $b$ is the superstructure width and $B_s$ the ship width, both at the middle of the superstructure length (Reg.~35). For superstructures ending in curved bulkheads, $S$ is specially defined by Reg.~34. If the superstructure height $d_v$ is less than standard height $d_s$ (Table~1.5a), $E$ is modified by a factor $d_v / d_s$. The effective length of a raised quarter deck (if fitted with an intact front bulkhead) is its length up to a maximum of $0.6L$. Otherwise the raised quarterdeck is treated as a poop of less than standard height.
+
+\begin{table}[H]
+  \centering
+  \caption{Freeboard tables; intermediate lengths are determined by linear interpolation. The freeboard of ships longer than $365\text{\,m}$ is fixed by the administration}
+  \label{tab:1-5}
+  \scriptsize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{@{}rrrrrrrrrrrr@{}}
+    \multicolumn{12}{@{}l}{\textbf{A; tankers (Rule 28)}} \\
+    \toprule
+    $L$ (m) & $F$ (mm) & $L$ (m) & $F$ (mm) & $L$ (m) & $F$ (mm) & $L$ (m) & $F$ (mm) & $L$ (m) & $F$ (mm) & $L$ (m) & $F$ (mm) \\
+    \midrule
+    24 & 200 & 80 & 841 & 136 & 1736 & 192 & 2530 & 248 & 3000 & 304 & 3278 \\
+    26 & 217 & 82 & 869 & 138 & 1770 & 194 & 2552 & 250 & 3012 & 306 & 3285 \\
+    28 & 233 & 84 & 897 & 140 & 1803 & 196 & 2572 & 252 & 3024 & 308 & 3292 \\
+    30 & 250 & 86 & 926 & 142 & 1837 & 198 & 2592 & 254 & 3036 & 310 & 3298 \\
+    32 & 267 & 88 & 955 & 144 & 1870 & 200 & 2612 & 256 & 3048 & 312 & 3305 \\
+    34 & 283 & 90 & 984 & 146 & 1903 & 202 & 2632 & 258 & 3060 & 314 & 3312 \\
+    36 & 300 & 92 & 1014 & 148 & 1935 & 204 & 2650 & 260 & 3072 & 316 & 3318 \\
+    38 & 316 & 94 & 1044 & 150 & 1968 & 206 & 2669 & 262 & 3084 & 318 & 3325 \\
+    40 & 334 & 96 & 1074 & 152 & 2000 & 208 & 2687 & 264 & 3095 & 320 & 3331 \\
+    42 & 354 & 98 & 1105 & 154 & 2032 & 210 & 2705 & 266 & 3106 & 322 & 3337 \\
+    44 & 374 & 100 & 1135 & 156 & 2064 & 212 & 2723 & 268 & 3117 & 324 & 3342 \\
+    46 & 396 & 102 & 1166 & 158 & 2096 & 214 & 2741 & 270 & 3128 & 326 & 3347 \\
+    48 & 420 & 104 & 1196 & 160 & 2126 & 216 & 2758 & 272 & 3138 & 328 & 3353 \\
+    50 & 443 & 106 & 1228 & 162 & 2155 & 218 & 2775 & 274 & 3148 & 330 & 3358 \\
+    52 & 467 & 108 & 1260 & 164 & 2184 & 220 & 2792 & 276 & 3158 & 332 & 3363 \\
+    54 & 490 & 110 & 1293 & 166 & 2212 & 222 & 2809 & 278 & 3167 & 334 & 3368 \\
+    56 & 516 & 112 & 1326 & 168 & 2240 & 224 & 2825 & 280 & 3176 & 336 & 3373 \\
+    58 & 544 & 114 & 1359 & 170 & 2268 & 226 & 2841 & 282 & 3185 & 338 & 3378 \\
+    60 & 573 & 116 & 1392 & 172 & 2294 & 228 & 2857 & 284 & 3194 & 340 & 3382 \\
+    62 & 600 & 118 & 1426 & 174 & 2320 & 230 & 2872 & 286 & 3202 & 342 & 3387 \\
+    64 & 626 & 120 & 1459 & 176 & 2345 & 232 & 2888 & 288 & 3211 & 344 & 3392 \\
+    66 & 653 & 122 & 1494 & 178 & 2369 & 234 & 2903 & 290 & 3220 & 346 & 3396 \\
+    68 & 680 & 124 & 1528 & 180 & 2393 & 236 & 2918 & 292 & 3228 & 348 & 3401 \\
+    70 & 706 & 126 & 1563 & 182 & 2416 & 238 & 2932 & 294 & 3237 & 350 & 3406 \\
+    72 & 733 & 128 & 1598 & 184 & 2440 & 240 & 2946 & 296 & 3246 & & \\
+    74 & 760 & 130 & 1632 & 186 & 2463 & 242 & 2959 & 298 & 3254 & & \\
+    76 & 786 & 132 & 1667 & 188 & 2486 & 244 & 2973 & 300 & 3262 & & \\
+    78 & 814 & 134 & 1702 & 190 & 2508 & 246 & 2986 & 302 & 3270 & & \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{8pt}
+  \begin{tabular}{@{}rrrrrrrrrrrr@{}}
+    \multicolumn{12}{@{}l}{\textbf{B (Rule 28)}} \\
+    \toprule
+    $L$ (m) & $F$ (mm) & $L$ (m) & $F$ (mm) & $L$ (m) & $F$ (mm) & $L$ (m) & $F$ (mm) & $L$ (m) & $F$ (mm) & $L$ (m) & $F$ (mm) \\
+    \midrule
+    24 & 200 & 80 & 887 & 136 & 2021 & 192 & 3134 & 248 & 3992 & 304 & 4676 \\
+    26 & 217 & 82 & 923 & 138 & 2065 & 194 & 3167 & 250 & 4018 & 306 & 4695 \\
+    28 & 233 & 84 & 960 & 140 & 2109 & 196 & 3202 & 252 & 4045 & 308 & 4714 \\
+    30 & 250 & 86 & 996 & 142 & 2151 & 198 & 3235 & 254 & 4072 & 310 & 4736 \\
+    32 & 267 & 88 & 1034 & 144 & 2190 & 200 & 3264 & 256 & 4098 & 312 & 4757 \\
+    34 & 283 & 90 & 1075 & 146 & 2229 & 202 & 3296 & 258 & 4125 & 314 & 4779 \\
+    36 & 300 & 92 & 1116 & 148 & 2271 & 204 & 3330 & 260 & 4152 & 316 & 4801 \\
+    38 & 316 & 94 & 1154 & 150 & 2315 & 206 & 3363 & 262 & 4177 & 318 & 4823 \\
+    40 & 334 & 96 & 1190 & 152 & 2354 & 208 & 3397 & 264 & 4201 & 320 & 4844 \\
+    42 & 354 & 98 & 1229 & 154 & 2396 & 210 & 3430 & 266 & 4227 & 322 & 4866 \\
+    44 & 374 & 100 & 1271 & 156 & 2440 & 212 & 3460 & 268 & 4252 & 324 & 4890 \\
+    46 & 396 & 102 & 1315 & 158 & 2480 & 214 & 3490 & 270 & 3128 & 326 & 4909 \\
+    48 & 420 & 104 & 1359 & 160 & 2520 & 216 & 3520 & 272 & 4302 & 328 & 4931 \\
+    50 & 443 & 106 & 1401 & 162 & 2560 & 218 & 3554 & 274 & 4327 & 330 & 4955 \\
+    52 & 467 & 108 & 1440 & 164 & 2600 & 220 & 3586 & 276 & 4350 & 332 & 4975 \\
+    54 & 490 & 110 & 1479 & 166 & 2640 & 222 & 3615 & 278 & 4373 & 334 & 4995 \\
+    56 & 516 & 112 & 1521 & 168 & 2680 & 224 & 3645 & 280 & 4397 & 336 & 5015 \\
+    58 & 544 & 114 & 1565 & 170 & 2716 & 226 & 3675 & 282 & 4420 & 338 & 5035 \\
+    60 & 573 & 116 & 1609 & 172 & 2754 & 228 & 3705 & 284 & 4443 & 340 & 5055 \\
+    62 & 601 & 118 & 1651 & 174 & 2795 & 230 & 3735 & 286 & 4467 & 342 & 5075 \\
+    64 & 629 & 120 & 1690 & 176 & 2835 & 232 & 3765 & 288 & 4490 & 344 & 5097 \\
+    66 & 659 & 122 & 1729 & 178 & 2875 & 234 & 3795 & 290 & 4513 & 346 & 5119 \\
+    68 & 689 & 124 & 1771 & 180 & 2919 & 236 & 3821 & 292 & 4537 & 348 & 5140 \\
+    70 & 721 & 126 & 1815 & 182 & 2952 & 238 & 3849 & 294 & 4560 & 350 & 5160 \\
+    72 & 754 & 128 & 1859 & 184 & 2988 & 240 & 3880 & 296 & 4583 & & \\
+    74 & 784 & 130 & 1901 & 186 & 3025 & 242 & 3906 & 298 & 4607 & & \\
+    76 & 816 & 132 & 1940 & 188 & 3062 & 244 & 3934 & 300 & 4630 & & \\
+    78 & 850 & 134 & 1979 & 190 & 3098 & 246 & 3965 & 302 & 4654 & & \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+  \item[b.] Correction for $C_{B,0.85D} > 0.68$ (Reg.~30):
+  \[
+    F_{\text{new}} = F_{\text{old}} \cdot (C_{B,0.85D} + 0.68) / 1.36
+  \]
+  The ICLL 66 generally uses the block coefficient at $0.85D$, denoted here by $C_{B,0.85D}$.
+
+  \item[c.] Correction for depth $D$ (Reg.~31):
+  \[
+    \Delta F\text{ [mm]} = (D - L/15)R
+  \]
+  The depth $D$ is defined in ICLL 66 in Reg.~3(6). It is usually equal to the usual depth plus thickness of the freeboard deck stringer plate. The standard $D$ is $L/15$. $R = L/0.48$ for $L < 120\text{\,m}$ and $R = 250$ for $L \geq 120\text{\,m}$. For $D < L/15$ the correction is only applicable for ships with an enclosed superstructure covering at least $0.6L$ amidships, with a complete trunk, or combination of detached enclosed superstructures and trunks which extend all fore and aft. Where the height of superstructure or trunk is less than standard height, the correction is multiplied by the ratio of actual to standard height, Table~1.5a.
+
+  \begin{table}[H]
+    \centering
+    \caption*{Table 1.5a Standard height [m] of superstructure}
+    \begin{tabular}{lcc}
+      \toprule
+      $L$ [m] & \emph{Raised quarterdeck} & \emph{All other superstructures} \\
+      \midrule
+      $\leq 30$ & 0.90 & 1.80 \\
+      $75$ & 1.20 & 1.80 \\
+      $\geq 125$ & 1.80 & 2.30 \\
+      \bottomrule
+      \multicolumn{3}{@{}l}{\scriptsize The standard heights at intermediate ship lengths $L$ are obtained by linear interpolation.}
+    \end{tabular}
+  \end{table}
+
+  \item[d.] Correction for position of deck line (Reg.~32):
+
+  The difference (actual depth to the upper edge of the deck line minus $D$) is added to the freeboard. This applies to ships with rounded transitions between side and deck. Such constructions are rarely found in modern ships.
+
+  \item[e.] Correction for superstructures and trunks (Reg.~37):
+  \[
+    \Delta F\text{ [mm]} = -\begin{cases}
+      350 + 8.3415(L - 24) & 24\text{\,m} \leq L < 85\text{\,m} \\
+      860 + 5.6756(L - 85) & 85\text{\,m} \leq L < 122\text{\,m} \\
+      1070 & 122\text{\,m} \leq L
+    \end{cases}
+  \]
+  This correction is multiplied by a factor depending on $E$ (see item a) following Table~1.5b. For ships of Type B:
+  \begin{itemize}
+    \item[] For $E_{\text{bridge}} < 0.2L$, linear interpolation between values of lines I and II.
+    \item[] For $E_{\text{forecastle}} < 0.4L$, line II applies.
+    \item[] For $E_{\text{forecastle}} < 0.07L$, the factor in Table~1.5b is reduced by $0.05(0.07L - f)/(0.07L)$,
+  \end{itemize}
+  where $f$ is the effective length of the forecastle.
+
+  \begin{table}[H]
+    \centering
+    \caption*{Table 1.5b Correction Factor for superstructures}
+    \small
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{@{}llccccccccccc@{}}
+      \toprule
+      & $E/L =$ & 0 & 0.1 & 0.2 & 0.3 & 0.4 & 0.5 & 0.6 & 0.7 & 0.8 & 0.9 & 1.0 \\
+      \midrule
+      Type A & & 0 & 0.07 & 0.14 & 0.21 & 0.31 & 0.41 & 0.52 & 0.63 & 0.753 & 0.877 & 1 \\
+      \midrule
+      \multirow{2}{*}{\shortstack[l]{Type B\\with\\forecastle}} & \shortstack[l]{I without\\detached\\bridge} & 0 & 0.05 & 0.10 & 0.15 & 0.235 & 0.32 & 0.46 & 0.63 & 0.753 & 0.877 & 1 \\
+      \cmidrule(l){2-13}
+      & \shortstack[l]{II with\\detached\\bridge} & 0 & 0.063 & 0.127 & 0.19 & 0.275 & 0.36 & 0.46 & 0.63 & 0.753 & 0.877 & 1 \\
+      \bottomrule
+      \multicolumn{13}{@{}l}{\scriptsize Values for intermediate lengths $E$ are obtained by linear interpolation.}
+    \end{tabular}
+  \end{table}
+
+  \item[f.] Correction for sheer (Reg.~38):
+
+  The standard sheer is given by Table~1.5c. The areas under the aft and forward halves of the sheer curve are:
+  \begin{align*}
+    A_A &= \frac{3}{48} L (y_1 + 3y_2 + 3y_3 + y_4) \\
+    A_F &= \frac{3}{48} L (y_4 + 3y_5 + 3y_6 + y_7)
+  \end{align*}
+
+  \begin{table}[H]
+    \centering
+    \caption*{Table 1.5c Standard sheer profile [mm]}
+    \begin{tabular}{ll}
+      \toprule
+      Aft Perp.\ (A.P.) & $y_1 = 25\left(\frac{L}{3} + 10\right)$ \\[6pt]
+      $1/6\; L$ from A.P. & $y_2 = 11.1\left(\frac{L}{3} + 10\right)$ \\[6pt]
+      $1/3\; L$ from A.P. & $y_3 = 2.8\left(\frac{L}{3} + 10\right)$ \\[4pt]
+      Amidships & $y_4 = 0$ \\
+      Amidships & $y_4 = 0$ \\[2pt]
+      $1/3\; L$ from F.P. & $y_5 = 5.6\left(\frac{L}{3} + 10\right)$ \\[6pt]
+      $1/6\; L$ from F.P. & $y_6 = 22.2\left(\frac{L}{3} + 10\right)$ \\[6pt]
+      Forward Perp.\ (F.P.) & $y_7 = 50\left(\frac{L}{3} + 10\right)$ \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+
+  The `sheer height' $M$ is defined as the height of a rectangle of the same area: $M = (A_A + A_F)/L$. The freeboard is corrected as:
+  \[
+    \Delta F = (M_{\text{standard}} - M) \cdot (0.75 - S/(2L))
+  \]
+  For superstructures exceeding the standard height given in Table~1.5a, an ideal sheer profile can be used:
+  \begin{align*}
+    A_{A,\text{equivalent}} &= \frac{1}{3}(S_A \cdot y) \\
+    A_{F,\text{equivalent}} &= \frac{1}{3}(S_F \cdot y)
+  \end{align*}
+  $S_A$ is the length of the superstructure in the aft half, $S_F$ in the fore half. $y$ is here the difference between actual and standard height of superstructure.
+
+  This equivalent area is especially relevant to modern ships which are usually built without sheer, but with superstructures. Reg.~38 contains many more special regulations for ships with sheer which are usually not applicable to modern cargoships and not covered here.
+
+  \item[g.] Correction for minimum bow height (Reg.~39):
+
+  The local freeboard at forward perpendicular (including design trim) must be at least:
+  \[
+    F_{FP,\min}\text{ [mm]} = \begin{cases}
+      76.16L(1 - 0.002L)/(\max(0.68, C_{B,0.85D}) + 0.68) & \text{for } L < 250\text{\,m} \\
+      9520/(\max(0.68, C_{B,0.85D}) + 0.68) & \text{for } L \geq 250\text{\,m}
+    \end{cases}
+  \]
+  If this bow height is obtained by sheer, the sheer must extend for at least $15\%\; L$ abaft F.P. If the bow height is obtained by a superstructure, the superstructure must extend at least $7\%\; L$ abaft F.P. For $L \leq 100\text{\,m}$, the superstructure must be enclosed.
+
+  \item[h.] The freeboard must be at least $50\text{\,mm}$. For ships with non-weathertight hatches the minimum freeboard is $150\text{\,mm}$.
+\end{enumerate}
+
+The result is the Summer freeboard. This provides the basis for the construction draught and is regarded as the standard freeboard. It is the freeboard meant when using the term on its own. The other freeboard values are derived from the Summer freeboard (Reg.~40):
+
+`Winter', `Winter--North Atlantic', `Tropics', `Freshwater' and `Freshwater Tropics'.
+
+\subsection*{Criticism of the freeboard regulations}
+
+The freeboard regulations have been criticized for the following reasons:
+\begin{enumerate}
+  \item For small ships, the dependence of the freeboard on ship size results in smaller freeboards not only in absolute, but also in relative terms. Seen in relation to the ship size, however, the small ship is normally subjected to higher waves than the large ship. If the freeboard is considered as giving protection against flooding, the smaller ship should surely have relatively greater freeboard than the larger ship.
+
+  The basis freeboard for Type B ships (Fig.~\ref{fig:1-14}), ranges from less than $1\%$ of the ship's length for small vessels up to more than $1.5\%$ for large ships. The critics demanded freeboards of $1\text{--}2\%$ of the length for the whole range. Advocates of the current freeboard regulation argue that:
+  \begin{enumerate}
+    \item Small vessels are engaged in coastal waters and have more chance of dodging bad weather.
+    \item The superstructures of small vessels are less exposed than those of large vessels to the danger of destruction by violent seas since sea washing on board slows the small ship down more than the large ship. Furthermore, the speeds of smaller cargo ships are usually lower than those of larger ships.
+    \item The preferential treatment given to the small ship (with respect to freeboard) is seen as a `social measure'.
+  \end{enumerate}
+
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{\subfix{figure/fig1-14}}
+    \caption{Table freeboards type B}
+    \label{fig:1-14}
+  \end{figure}
+
+  \item The freeboard regulations make the freeboard dependent on many factors such as type, size and arrangement of superstructure and sheer. The physical relationships between the data entered into the calculation and their effects on ship safety are not as clear as they appear in the calculation.
+  \item Requiring subdivision and damage stability for larger tankers in the new freeboard regulation is generally approved, but technically it should not be part of the freeboard regulations. Furthermore, other ship types (e.g.\ coasters) appear to be in considerably greater danger than tankers. Meanwhile, strict subdivision rules exist for tankers in the MARPOL convention and for cargo ships over $80\text{\,m}$ in length in the SOLAS convention.
+  \item The freeboard seems insufficient in many areas (particularly for small full-scantling vessels).
+\end{enumerate}
+
+Unlike previous regulations, the final draft of the current freeboard regulations attempts not to impair in any way the competitive position of any ship type.
+
+The `minimum bow height' is seen as a positive aspect of the current freeboard regulations. Despite the shortcomings mentioned, the existing freeboard regulations undoubtedly improve safety.
+
+New IMO freeboard regulations are being discussed and targeted to be in force by the year 2000. Alman et al.\ (1992) point out shortcomings of the ICLL 66 for unconventional ships and propose a new convention reflecting the advancements in analytical seakeeping and deck wetness prediction techniques now available. Meier and Östergaard (1996) present similar proposals for individual evaluations based on advanced seakeeping programs. They also propose simple formulae as future freeboard requirements.
+
+Interim guidelines of the IMO for open-top containerships already stipulate model tests and calculations to determine the seakeeping characteristics. However, the interim guidelines of 1994 stipulate that under no circumstances should the freeboard and bow height assigned to an open-top containership be less than the equivalent geometrical freeboard determined from the ICLL 1966 for a ship with hatch covers.
+
+% =========================================================================
+%  [1.4 Block coefficient and prismatic coefficient]
+% =========================================================================
+\section{Block coefficient and prismatic coefficient}
+
+The block coefficient $C_B$ and the prismatic coefficient $C_P$ can be determined using largely the same criteria. $C_B$, midship section area coefficient $C_M$ and longitudinal position of the centre of buoyancy determine the length of entrance, parallel middle body and run of the section area curve (Fig.~\ref{fig:1-15}). The shoulders become more pronounced as the parallel middle body increases. The intermediate parts (not named here) are often added to the run and the entrance.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\textwidth]{\subfix{figure/fig1-15}}
+  \caption{Section area curve. $L_R =$ length of run. $P =$ parallel middle body (range of constant sectional area and form). $L_E =$ length of entrance}
+  \label{fig:1-15}
+\end{figure}
+
+$C_B$ considerably affects resistance. Figure~\ref{fig:1-16} shows the resistance curve for a cargo ship with constant displacement and speed, as $C_B$ is varied. This curve may also have humps and hollows. The usual values for $C_B$ are far greater than the value of optimum resistance. The form factor $(1 + k)$---representing the viscous resistance including the viscous pressure resistance---generally increases with increasing $C_B$. Typical values for $(1 + k)$ lie around $1.13$ for $C_B < 0.7$ and $1.25$ for $C_B = 0.83$. In between one may interpolate linearly.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.55\textwidth]{\subfix{figure/fig1-16}}
+  \caption{Ship's resistance as a function of the block coefficient}
+  \label{fig:1-16}
+\end{figure}
+
+Shipowner requirements can be met using a wide variety of $C_B$ values. The `optimum' choice is treated in Chapter~3.
+
+If $C_B$ is decreased, $B$ must be increased to maintain stability. These changes have opposite effects on resistance in waves, with that of $C_B$ dominating. With lower $C_B$, power reduction in heavy seas becomes less necessary.
+
+Recommendations for the choice of $C_B$ normally draw on the statistics of built ships and are usually based on the form $C_B = K_1 - K_2 F_n$ (Alexander formula); one due to Ayre is
+\[
+  C_B = C - 1.68 F_n
+\]
+$C = 1.08$ for single-screw and $C = 1.09$ for twin-screw ships. Today, often $C = 1.06$ is used.
+
+The results of optimization calculations provided the basis for our formulae below. These optimizations aim at `lowest production costs' for specified deadweight and speed. The results scatter is largely dependant on other boundary conditions. In particular, dimensional restrictions and holds designed for bulky cargo increase $C_B$. A small ratio $L/B$ decreases $C_B$:
+\[
+  C_B = \frac{0.14}{F_n} \cdot \frac{L/B + 20}{26} \qquad C_B = \frac{0.23}{F_n^{2/3}} \cdot \frac{L/B + 20}{26}
+\]
+The formulae are valid for $0.48 \leq C_B \leq 0.85$ and $0.14 \leq F_n \leq 0.32$. However, for actual $F_n \geq 0.3$ only $F_n = 0.30$ should be inserted in the formulae.
+
+These formulae show that in relation to the resistance, $C_B$ and $L/B$ mutually influence each other. A ship with relatively large $C_B$ can still be considered to be fine for a large $L/B$ ratio (Table~\ref{tab:1-6}). The Schneekluth formulae (lower two lines of Table~\ref{tab:1-6}) yield smaller $C_B$ than Ayre's formulae (upper two lines), particularly for high Froude numbers. For ships with trapezoidal midship section forms, $C_B$ should relate to the mean midship section width.
+
+Jensen (1994) recommends for modern ship hulls $C_B$ according to Fig.~\ref{fig:1-17}. Similarly an analysis of modern Japanese hulls gives:
+\[
+  C_B = -4.22 + 27.8 \cdot \sqrt{F_n} - 39.1 \cdot F_n + 46.6 \cdot F_n^3 \quad \text{for } 0.15 < F_n < 0.32
+\]
+
+\begin{table}[H]
+  \centering
+  \caption{$C_B$ according to various formulae, for $L/B = 6$}
+  \label{tab:1-6}
+  \begin{tabular}{lcccccc}
+    \toprule
+    & \multicolumn{6}{c}{\emph{Froude number} $F_n$} \\
+    \cmidrule(lr){2-7}
+    \emph{Formula} & 0.14 & 0.17 & 0.20 & 0.25 & 0.30 & 0.32 \\
+    \midrule
+    $C_B = 1.08 - 1.68 F_n$ & 0.85 & 0.79 & 0.74 & 0.66 & 0.58 & 0.54 \\
+    $C_B = 1.06 - 1.68 F_n$ & 0.83 & 0.77 & 0.72 & 0.64 & 0.56 & 0.52 \\
+    $C_B = 0.23 F_n^{-2/3}$ & 0.85 & 0.75 & 0.68 & 0.58 & 0.51 & 0.51 \\
+    $C_B = 0.14 / F_n$ & 0.85 & 0.82 & 0.72 & 0.56 & 0.48 & 0.48 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.6\textwidth]{\subfix{figure/fig1-17}}
+  \caption{Recommended block coefficient $C_B$ (Jensen, 1994), based on statistics}
+  \label{fig:1-17}
+\end{figure}
+
+% =========================================================================
+%  [1.5 Midship section area coefficient and midship section design]
+% =========================================================================
+\section{Midship section area coefficient and midship section design}
+
+The midship section area coefficient $C_M$ is rarely known in advance by the designer. The choice is aided by the following criteria (Fig.~\ref{fig:1-18}):
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\textwidth]{\subfix{figure/fig1-18}}
+  \caption{Section area curves with constant displacement and main dimensions, but different midship area coefficients}
+  \label{fig:1-18}
+\end{figure}
+
+\subsection*{1. Effects on resistance}
+
+Increasing $C_M$ while keeping $C_B$ constant will usually have the following effects:
+\begin{itemize}
+  \item[$+$] Increased run length---decreased separation resistance.
+  \item[$+$] Increased entrance length---decreased wave resistance.
+  \item[$-$] Increased wetted surface area---longer flowlines, more uneven velocity distribution. Increased frictional and separation resistance.
+\end{itemize}
+
+The total influence on resistance is small, usually only a few per cent for variation within the normal limits. In designs of cargo ships where displacement and main dimensions are specified, an increase in $C_M$ will decrease the prismatic coefficient $C_P$. In this case, methods for calculating resistance which use prismatic coefficient $C_P$ will indicate a decrease in resistance, but this does not happen---at least, not to the extent shown in the calculation. The reason is that these resistance calculation methods assume a `normal' $C_M$.
+
+\subsection*{2. Effects on plate curvature}
+
+High $C_M$ and the associated small bilge radii mean that the curved part of the outer shell area is smaller both in the area of the midship section and the parallel middle body. The amount of frame-bending necessary is also reduced. Both advantages are, however, limited to a small part of the ship's length. Often, the bilge radius is chosen so as to suit various plate widths.
+
+\subsection*{3. Effects on container stowage}
+
+In containerships, the size and shape of the midship section are often adapted where possible to facilitate container stowage. This may be acceptable for width and depth, but is not a good policy for $C_M$, since this would affect only a few containers on each side of the ship.
+
+\subsection*{4. Effects on roll-damping}
+
+Due to the smaller rolling resistance of the ship's body and the smaller radius of the path swept out by the bilge keel, ships with small $C_M$ tend to experience greater rolling motions in heavy seas than those with large $C_M$. The simplest way to provide roll-damping is to give the bilge keel a high profile. To avoid damage, there should be a safety gap of around $1\%$ of the ship's width between the bilge keel and the rectangle circumscribing the midship section: with rise of floor, the safety margin should be kept within the floor tangent lines. The height of the bilge keel is usually greater than $2\%$ of the ship's width or some $30\%$ of the bilge radius. The length of the bilge keel on full ships is approximately $L_{pp}/4$. The line of the bilge keel is determined by experimenting with models (paint-streak or wool tuft experiments) or computer simulations (CFD).
+
+The $C_M$ values in Table~\ref{tab:1-7} apply only to conventional ship types. For comparison, the Taylor series has a standard $C_M = 0.925$. The $C_M$ given in the formulae are too large for ships with small $L/B$. For very broad ships, keeping $C_M$ smaller leads to a greater decrease in the wetted surface, length of flowlines and resistance.
+
+\begin{table}[H]
+  \centering
+  \caption{Recommendations for $C_M$ of ships without rise of floor}
+  \label{tab:1-7}
+  \begin{tabular}{lll}
+    \toprule
+    for ships with & $C_B = 0.75$ & $C_M = 0.987$ \\
+    rise of floor & \phantom{$C_B = $} $0.70$ & \phantom{$C_M = $} $0.984$ \\
+    & \phantom{$C_B = $} $0.65$ & \phantom{$C_M = $} $0.980$ \\
+    & \phantom{$C_B = $} $0.60$ & \phantom{$C_M = $} $0.976$ \\
+    & \phantom{$C_B = $} $0.55$ & \phantom{$C_M = $} $0.960$ \\
+    for ships without & & $C_M = 0.9 + 0.1 \cdot C_B$ \\
+    rise of floor & & $C_M = 1 / (1 + (1 - C_B)^{3.5})$ \\
+    & & $C_M = 1.006 - 0.0056 \cdot C_B^{-3.56}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+For modern hull forms, Jensen (1994) recommends $C_M$ according to Fig.~\ref{fig:1-19}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.55\textwidth]{\subfix{figure/fig1-19}}
+  \caption{Recommended midship area coefficient $C_M$ (Jensen, 1994)}
+  \label{fig:1-19}
+\end{figure}
+
+\subsection*{Recommendations for bilge radius}
+
+The bilge radius $R$ of both conventionally formed and very broad ships without rise of floor is recommended to be:
+\[
+  R = \frac{B \cdot C_K}{\left(\dfrac{L}{B} + 4\right) \cdot C_B^2}
+\]
+$C_K = 0.5\text{--}0.6$, in extreme cases $0.4\text{--}0.7$.
+
+This formula can also be applied in a modified form to ships with rise of floor, in which case $C_B$ should relate to the prism formed by the planes of the side-walls and the rise of floor tangents, and be inserted thus in the bilge radius formula.
+\[
+  C_B' = C_B \cdot \frac{T}{T - A/2}
+\]
+where $A$ is the rise of floor. The width of ships with trapezoidal midship sections is measured at half-draught (also to calculate $C_B$). It is usual with faster ships ($F_n > 0.4$) to make the bilge radius at least as great as the draught less rise of floor. The bilge radius of broader, shallower ships may exceed the draught.
+
+\subsection*{Designing the midship section}
+
+Today, nearly all cargo ships are built with a horizontal flat bottom in the midship section area. Only for $C_M < 0.9$ is a rise of floor still found. Sometimes, particularly for small $C_M$, a faired floor/side-wall transition replaces the quarter circle. The new form is simpler since it incorporates a flat slipway surface and a less complicated double bottom form (Fig.~\ref{fig:1-20}). A flat bottom can be erected more cheaply on a `panel line', and manufactured more economically.
+
+The desired $C_M$ is obtained by choosing a corresponding bilge radius. The bilge radius applies to ships without rise of floor and floor/side-walls transition curves:
+\[
+  R = \sqrt{2.33 \cdot (1 - C_M) \cdot B \cdot T}
+\]
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.45\textwidth]{\subfix{figure/fig1-20}}
+  \caption{Older and more recent midship section forms}
+  \label{fig:1-20}
+\end{figure}
+
+\[
+  C_M = 1 - \frac{R^2}{2.33 \cdot B \cdot T}
+\]
+
+\subsection*{Flared side-walls in the midships area}
+
+Cargo ships usually have vertical sides in the midship section area. Today, however, some are built with trapezoidal flared sides. The `trapeze form' (Fig.~\ref{fig:1-21}) is more suitable than vertical sides in containerships because it improves the ratio of usable cargo hold area to overall cargo hold area. The trapeze form reduces the lateral underdeck area unusable for container stowage without necessitating a decrease in the lateral deck strips next to the hatches required for strength. Hence for a given number of containers the underdeck volume can be kept smaller than for vertical sides. When comparing with a ship with vertical sides, two cases must be distinguished in relation to resistance and power requirement:
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.5\textwidth]{\subfix{figure/fig1-21}}
+  \caption{Trapezoidal midship section form}
+  \label{fig:1-21}
+\end{figure}
+
+\begin{enumerate}
+  \item \emph{Same midship section area}---In this case (at a given draught) the ship with trapezoidal midship section is broader and has, with the same prismatic coefficient $C_P$, a smaller $C_B$ and a somewhat smaller wetted surface. In this comparison the ship with trapezoidal midship section usually has more favourable resistance characteristics. As ship size is increased, large containerships with trapezoidal midship sections and constant midship section areas reach the maximum Panama Canal width of $B = 32.24\text{\,m}$ before conventional ships with vertical sides.
+  \item \emph{Same midship section dimensions}---Thus the ship with a trapezoidal midship section has a smaller midship section area, the same $C_B$ and a higher $C_P$. The ship with trapezoidal midship section normally has higher resistance and power requirements.
+\end{enumerate}
+
+The advantages of trapezoidal midship section can be exploited most effectively on containerships. The angle of flare of the side-walls depends on the spatial conditions and the necessary stability when empty or ballasted. At a smaller draught, the smaller second moment of area of the waterplane normally reduces the stability to such an extent that it provides a limit for the angle of flare of the side-walls. In addition, the lower ballast capacity of the double bottom further reduces the stability when ballasted. The stability when ballasted of this particular ship type must be checked early in the design. Underdeck space can be used to store fuel, and compensates for the low volume of the double bottom. A further disadvantage of the trapezoidal midship section is its exposure of the oblique sides to damage from bollards in tidal harbours. The trapezoidal midship section improves damaged stability. If the frames are flared above the load line, the second moment of area of the waterplane will increase when the ship is immersing.
+
+There are no special resistance calculation methods for ships with trapezoidal midship sections. The resistance of these ships can be determined using the usual methods. In methods which make use of the prismatic coefficient $C_P$, a slight reduction (compared with normal ship forms with vertical walls and the same resistance coefficients) in the overall resistance corresponding to the reduction in the wetted surface, is produced. In methods using $C_B$, $C_B$ should be based on the width at half-draught.
+
+% =========================================================================
+%  [1.6 Waterplane area coefficient]
+% =========================================================================
+\section{Waterplane area coefficient}
+
+The waterplane area coefficient $C_{WP}$ influences resistance and stability considerably. It is geometrically closely related to the shape of cross-sections. So before making even a temporary determination of the coefficient, we should consider the sectional shapes fore and aft.
+
+The usual procedure is to find a value for $C_{WP}$ in the preliminary design and retain it in the lines design. There is a common tendency to use a high $C_{WP}$ to attain a desirable degree of stability. This frequently causes unwanted distortions in lines. It is better to choose a $C_{WP}$ at the lower limit which matches the other values, and then to design the lines independently of this. Lines which are not bound to one definite $C_{WP}$ are not only easier to design, they generally also have lower resistance.
+
+In the early design stages, $C_{WP}$ is uncertain. Many approximate formulae for the stability, especially the exacter ones, contain $C_{WP}$. If these formulae are not to be disregarded, $C_{WP}$ has to be estimated. The value of $C_{WP}$ is largely a function of $C_B$ and the sectional shape. Ships with high $L/B$ ratio may have either U or V sections. Ships with low $L/B$ usually have extreme V forms. Although not essential geometrically, these relationships are conventionally recognized in statistical work.
+
+The following are some approximate formulae for $C_{WP}$ of ships with cruiser sterns and `cut-away cruiser stems'. As these formulae are not applicable to vessels with submerged transom sterns, they should be tested on a `similar ship' and the most appropriate ones adopted.
+\begin{align*}
+  \text{U section form, no projecting} \quad & C_{WP} = 0.95 C_P + 0.17 \sqrt[3]{1 - C_P} \\
+  \text{stern form:} \quad & \\
+  \text{Average section:} \quad & C_{WP} = (1 + 2 C_B)/3 \\
+  \text{V section form, possibly} \quad & C_{WP} = \sqrt{C_B} - 0.025 \\
+  \text{as projecting stern form:} \quad & C_{WP} = C_P^{2/3} \\
+  & C_{WP} = (1 + 2 C_B / \sqrt{C_M})/3 \\
+  \text{Tanker, bulker} \quad & C_{WP} = C_B / (0.471 + 0.551 \cdot C_B)
+\end{align*}
+
+Table~\ref{tab:1-8} shows examples of $C_{WP}$ obtained by these formulae.
+
+\begin{table}[H]
+  \centering
+  \caption{Waterplane area coefficient values}
+  \label{tab:1-8}
+  \small
+  \begin{tabular}{ccccccc}
+    \toprule
+    & & \multicolumn{5}{c}{$C_{WP}$} \\
+    \cmidrule(lr){3-7}
+    $C_B$ & $C_M$ & $(1 + 2 C_B)/3$ & \shortstack{$0.95 C_P$\\$+ 0.17 \sqrt[3]{1 - C_P}$} & $C_P^{2/3}$ & $\sqrt{C_B} - 0.025$ & $(1 + 2 C_B / \sqrt{C_M})/3$ \\
+    \midrule
+    0.50 & 0.78 & 0.666 & 0.722 & 0.745 & 0.682 & 0.710 \\
+    0.50 & 0.94 & 0.666 & 0.637 & 0.658 & 0.682 & 0.677 \\
+    0.60 & 0.98 & 0.733 & 0.706 & 0.722 & 0.749 & 0.740 \\
+    0.70 & 0.99 & 0.800 & 0.785 & 0.793 & 0.812 & 0.802 \\
+    0.80 & 0.99 & 0.866 & 0.866 & 0.868 & 0.869 & 0.870 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+A further influence is that of the aft overhang if the values $C_B$ and $C_P$ relate as usual to the perpendiculars. The above formulae for a pronounced overhang can be corrected by a correction factor $F$:
+\[
+  F = 1 + C_P \left(0.975 \frac{L_{wl}}{L_{pp}} - 1\right)
+\]
+The point where the line of a small stern is faired into the centre-line can be regarded as the aft endpoint of an idealized waterplane length. A length $2.5\%$ greater than $L_{pp}$ is `normal'.
+
+Where the lines have been developed from a basis ship using affine distortion, $C_{WP}$ at the corresponding draught remains unchanged. Affine distortion applies also when length, width and draught are each multiplied by different coefficients.
+
+For `adding or removing' a parallel middle body, $C_{WP}$ is easily derived from the basis design.
+\[
+  C_{WP,p} = \frac{L_v \cdot C_{WP,v} + \Delta L}{L_v + \Delta L}
+\]
+where:
+\begin{align*}
+  L_v &= L_{pp} \text{ of the basis design;} \\
+  \Delta L &= \text{the absolute length of the parallel middle body to be added.}
+\end{align*}
+The index $p$ refers to the project ship, the index $v$ to the basis ship.
+
+In the affine line distortion, the $\overline{KM}$ values, obtained using $C_{WP}$, can be derived directly from the basis design:
+\begin{align*}
+  \overline{KB}_p &= \overline{KB}_v \cdot (T_p / T_v) \\
+  \overline{BM}_p &= \overline{BM}_v \cdot (B_p / B_v)^3
+\end{align*}
+
+% =========================================================================
+%  [1.7 The design equation]
+% =========================================================================
+\section{The design equation}
+
+The design equation describes the displacement:
+\[
+  \Delta = \rho \cdot L \cdot B \cdot T \cdot C_B \cdot K_{\text{Appendages}}
+\]
+$\rho =$ density, $L \cdot B \cdot T \cdot C_B = \nabla$.
+
+The design equation can be applied to determine the main dimensions. The initial values for the design equation can be derived from `similar ships', formulae and diagrams and are frequently (within limits) varied arbitrarily. The desired design characteristics are greatly influenced by the ratios $L/B$, $B/T$ and $C_B$. $L/B$ and $C_B$ affect the resistance, $B/T$ the stability. The design equation is expressed in terms of these ratios. The result is an equation to determine $B$:
+\[
+  B = \left(\frac{\Delta \cdot B/T}{\rho \cdot C_B \cdot L/B \cdot K_{\text{Appendages}}}\right)^{1/3}
+\]
+$B$ is therefore the only unknown directly obtainable from the design equation. Using this, the ship's length and draught are then determined from the given ratios $L/B$ and $B/T$.
+
+Usually the resistance increases with decreasing $L/B$. This tendency is amplified by increasing speed. The minimum resistance for virtually all block coefficients and customary corresponding speeds is obtained for $8 < L/B < 9$. Ships with $C_B$ higher than recommended for the Froude number should be increased in width and draught to allow a more favourable $C_B$.
+
+A similar equation can be formulated for the volume up to the horizontal main deck tangent line $\nabla_D$ (`Hull volume depth') using the relationship $B/D$. The value $B/D$ also provides information on the stability, as an inclination of the height of the centre of gravity above the keel ($\overline{KG}$).
+\[
+  \nabla_D = L \cdot B \cdot D \cdot C_{BD} \longrightarrow B = \left(\frac{\nabla_D \cdot B/D}{C_{BD} \cdot L/B}\right)^{1/3}
+\]
+$C_{BD}$ is the block coefficient based on the depth, or more precisely, the waterplane which is tangent to the uppermost continuous deck at its lowest point. $C_{BD}$ will often be used in the subsequent course of the design. $C_{BD}$ can be derived approximately from $C_B$ based on the construction waterline, see Section~3.4.
+
+% =========================================================================
+%  [1.8 References]
+% =========================================================================
+\section{References}
+
+\begin{description}[leftmargin=1.5em, itemsep=2pt]
+  \item[\textsc{Abicht, W., Arndt, B. and Boie, C.}] (1974). Freibord. Special issue \emph{75 Jahre Schiffbautechn.\ Gesellschaft}, p.~187
+  \item[\textsc{Alman, P., Cleary, W. A. and Dyer, M. G. et al.}] (1992). The international load line convention: Crossroad to the future. \emph{Marine Technology} \textbf{29/4}, p.~233
+  \item[\textsc{Boie, C.}] (1965). Kentersicherheit von Schleppern, \emph{Hansa}, p.~2097
+  \item[\textsc{Jensen, G.}] (1994). Moderne Schiffslinien. \emph{Handbuch der Werften} Vol.~XXII, Hansa, p.~93
+  \item[\textsc{Krappinger, O.}] (1964). Freibord und Freibordvorschrift, \emph{Jahrbuch Schiffbautechn.\ Gesellschaft}, p.~232
+  \item[\textsc{Meier, H. and Östergaard, C.}] (1996). Zur direkten Berechnung des Freibordes für den Schiffsentwurf. \emph{Jahrbuch Schiffbautechn.\ Gesellschaft}, p.~254
+  \item[\textsc{Völker, H.}] (1974). Entwerfen von Schiffen, \emph{Handbuch der Werften} Vol.~XII, Hansa, p.~17
+\end{description}
+
+\end{document}

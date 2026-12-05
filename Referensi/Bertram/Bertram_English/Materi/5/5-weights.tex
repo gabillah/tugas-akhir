@@ -1,0 +1,1255 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{5}
+\babSetup
+\setcounter{chapter}{4}
+\chapter{Computation of weights and centres of mass}
+\hdrBab{5}
+
+All prediction methods should be calibrated using data from comparable ships. This allows the selection of appropriate procedures for a certain ship type (and shipyard) and improves accuracy.
+
+The prediction of weights and centres of mass is an essential part of ship design. A first, reasonably accurate estimate is necessary for quoting prices. A global price calculation is only acceptable for follow-up ships in a series, otherwise the costs are itemized according to a list of weight groups. In many cases, it is still customary to calculate not only the material costs, but also the labour costs based on the weight of the material.
+
+The largest single item of the ship's weight is the steel weight. Here, first the installed steel weight (net weight) is estimated. Then 10--20\% are added to account for scrap produced, for example, in cutting parts. Modern shipyard with accurate production technologies and sophisticated nesting procedures may use lower margins.
+
+The displacement $\Delta$ of the ship is decomposed as
+\[
+\Delta = \Delta_L + W_{dw} = (W_{StR} + W_{StAD} + W_o + W_M + W_R) + W_{dw}
+\]
+
+\noindent The symbols denote:
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+$\Delta_L$ & weight of ship without payload (light ship) \\
+$W_{StR}$ & weight of steel hull \\
+$W_{StAD}$ & weight of steel superstructure and deckhouses \\
+$W_o$ & weight of equipment and outfit \\
+$W_M$ & weight of engine (propulsion plant) \\
+$W_R$ & weight margin \\
+$W_{dw}$ & total deadweight including payload, ballast water, provisions, \\
+         & fuel, lubricants, water, persons and personal affects \\
+\end{tabular}
+\end{center}
+
+The exact definitions of the individual weight contributions will be discussed in subsequent sections. All weights will be given in $[\text{t}]$, all lengths in $[\text{m}]$, areas in $[\text{m}^2]$, volumes in $[\text{m}^3]$.
+
+For cargo ships, the displacement may be globally estimated using the ratio $C = W_{dw}/\Delta$ and the specified deadweight $W_{dw}$. $C$ depends on ship type, Froude number and ship size. This procedure is less appropriate for ships where the size is determined by deck area, cargo hold volume or engine power, e.g.\ ferries, passenger ships, tugs and icebreakers.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+For cargo ships & $C \approx 0.66$ \\
+For tankers & $C \approx 0.78 + 0.05 \cdot \max(1.5, W_{dw}/100\,000)$ \\
+\end{tabular}
+\end{center}
+
+The height of the centre of mass can be similarly estimated in relation to the depth $D$ or a modified depth $D_A$:
+\[
+\overline{KG} = C_{KG} \cdot D_A = C_{KG} \cdot \left[ D + \frac{\nabla_A + \nabla_{DH}}{L_{pp} \cdot B} \right]
+\]
+
+$\nabla_A$ is the superstructure volume and $\nabla_{DH}$ the volume of the deckhouses. $D_A$ is depth corrected to include the superstructure, i.e.\ the normal depth $D$ increased by an amount equal to the superstructure volume divided by the deck area. Values in the literature give the following margins for $C_{KG}$:
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+passenger ships & 0.67--0.72 \\
+large cargo ships & 0.58--0.64 \\
+small cargo ships & 0.60--0.80 \\
+bulk carrier & 0.55--0.58 \\
+tankers & 0.52--0.54 \\
+trawlers & 0.66--0.75 \\
+tugs & 0.65--0.75 \\
+\end{tabular}
+\end{center}
+
+\begin{table}[htbp]
+\centering
+\caption*{Table 5.1a Percentage of various weight groups relative to light ship weight}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+ & & $dw/\Delta$ [\%] & $W_{St}/\Delta_L$ [\%] & $W_o/\Delta_L$ [\%] & $W_M/\Delta_L$ [\%] \\
+\midrule
+cargo ship & 5000--15\,000 tdw & 60--80 & 55--64 & 19--33 & 11--22 \\
+coastal cargo ship & 499--999 GT & 70--75 & 57--62 & 30--33 & 9--12 \\
+bulker & 20\,000--50\,000 tdw & 74--80 & 68--79 & 10--17 & 12--16 \\
+bulker & 50\,000--150\,000 tdw & 80--87 & 78--85 & 6--13 & 8--14 \\
+tanker & 25\,000--120\,000 tdw & 65--83 & 73--83 & 5--12 & 11--16 \\
+ & $\ge 200\,000$ tdw & 83--88 & 75--83 & 9--13 & 9--16 \\
+containership & 10\,000--15\,000 tdw & 60--76 & 58--71 & 15--20 & 9--22 \\
+ & 20\,000--50\,000 tdw & 60--70 & 62--72 & 14--20 & 15--18 \\
+ro-ro ship & $\le 16\,000$ tdw & 50--60 & 65--78 & 12--19 & 10--20 \\
+reefer & 300\,000--600\,000 cu ft & 45--55 & 51--62 & 21--28 & 15--26 \\
+ferry & & 16--33 & 56--66 & 23--28 & 11--18 \\
+trawler & 44--82 m & 30--58 & 42--46 & 36--40 & 15--20 \\
+tug & 500--3000 kW & 20--40 & 42--56 & 17--21 & 38--43 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption*{Table 5.1b Height of centres of mass above keel [\% height of top-side deck above keel]}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+ & & for $W_{St}$ & for $W_o$ & for $W_M$ & light ship \\
+\midrule
+cargo ship & $\ge 5000$ tdw & 60--68 & 110--120 & 45--60 & 70--80 \\
+coastal cargo ship & $\ge 499$ GT & 65--75 & 120--140 & 60--70 & 75--87 \\
+bulker & $\ge 20\,000$ tdw & 50--55 & 94--105 & 50--60 & 55--68 \\
+tanker & $\ge 25\,000$ tdw & 60--65 & 80--120 & 45--55 & 60--65 \\
+containership & $\ge 10\,000$ tdw & 55--63 & 86--105 & 29--53 & 60--70 \\
+ro-ro ship & $\ge 80$ m & 57--62 & 80--107 & 33--38 & 60--65 \\
+reefer & $\ge 300\,000$ cu ft & 58--65 & 85--92 & 45--55 & 62--74 \\
+ferry & & 65--75 & 80--100 & 45--50 & 68--72 \\
+trawler & $\ge 44$ m & 60--65 & 80--100 & 45--55 & 65--75 \\
+tug & $\ge 500$ kW & 70--80 & 100--140 & 60--70 & 70--90 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table 5.1 compiles the percentage of various weight groups and the centres of mass.
+
+\section{Steel weight}
+
+The `steel weight' is regarded as the quantity of rolled material processed in the actual manufacture of the ship. This includes plates, sections, castings for the stern and tail-shaft brackets and the processed weld metal. More exact demarcations \emph{vis-à-vis} other weight groups differ between shipyards. In particular, there are the following components, classed partly under `steel' and partly under `equipment and outfit':
+
+\begin{enumerate}
+\item Steel hatchway covers.
+\item Masts.
+\item Rudder shell.
+\item Container guides.
+\end{enumerate}
+
+\subsection*{Procedures for calculating steel weight}
+
+By far the greatest part of the hull weight is made up by the steel weight. For this reason, more precise weight calculation methods are applied to better determine this quantity, even though the weight group `equipment and outfit' may only be approximated.
+
+The procedures to calculate steel weight are based on the steel weights of existing ships or on computed steel weights obtained from construction drawings produced specially for the procedure. Both cases require interpolation and extrapolation between the initial values of the parameters. The procedures ascertain, either:
+
+\begin{enumerate}
+\item The overall quantity of steel.
+\item Only the hull steel or the steel used in the superstructure and deckhouses.
+\item Individual larger weight groups---e.g.\ outer shell, decks, double bottom---from which the total steel weight can be formed.
+\end{enumerate}
+
+The main input values are the main dimensions, number of decks and construction type.
+
+Empirical methods developed for conventional ships cannot be applied to unconventional ships. Then the following procedure---the original approach is credited to Strohbusch and dates back to 1928---is recommended:
+
+\begin{enumerate}
+\item Calculation of hull steel weight per cross-sectional area or rate per metre ship length for some prominent cross-sections (Fig.\ 5.1).
+\item Plotting of `weight per unit length' over the ship's length.
+\item Determination of the area below the weight curve.
+\item Addition to the weight thus determined of individual weights not included in the running weight per unit length.
+\end{enumerate}
+
+The area below the curve in Fig.\ 5.2 represents the weight.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.65\textwidth]{figure/fig5-1.png}
+\caption*{Figure 5.1 Specific steel weight in relation to length}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\textwidth]{figure/fig5-2.png}
+\caption*{Figure 5.2 Distribution of hull steel weight over the ship's length (for a ship with sheer)}
+\end{figure}
+
+\subsubsection*{Coefficient methods}
+
+Steel weight calculation procedures are often based on formulae of the form:
+\[
+W_{St} = L^a \cdot B^b \cdot D^c \cdot C_B^d \cdot e
+\]
+where $a$--$e$ are constants. Some procedures omit the $C_B$ term. Then the result relates to `type-conventional' $C_B$ values. Some procedures are only implicitly expressed in terms of the main dimensions.
+
+Although most methods do not give details of construction, e.g.\ number of decks, they can nevertheless be sufficiently precise, when relating to a specific ship type and to a particular size range, and are still used in practice at least for a first estimate in the design spiral (Hollenbach, 1994). Moreover, it is assumed that the normal main dimension relationships are maintained, since the exponent of the length changes with variation in length. Carstens (1967) presents a more sophisticated approach also including such details as the number of decks.
+
+Generally, coefficient methods should be calibrated using modern comparable ships. For better accuracy, differences in details of the steel structure and dimensioning loads for project ship and comparison ship should be taken into account. Some examples demonstrate the importance of this point:
+
+\noindent Differences in structural design of tanker bulkheads:
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+Tanker with corrugated bulkheads, spec.\ cargo weight $1.85\;\text{t/m}^3$ & 4420 t steel \\
+Tanker with welded stiffeners & 4150 t steel \\
+\end{tabular}
+\end{center}
+
+\noindent Differences in dimensioning loads for tanker bulkheads:
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+Tanker with 10 tanks, spec.\ cargo weight $1.10\;\text{t/m}^3$ & 3880 t steel \\
+Tanker with 10 tanks, spec.\ cargo weight $1.55\;\text{t/m}^3$ & 4020 t steel \\
+Tanker with 24 tanks, spec.\ cargo weight $2.10\;\text{t/m}^3$ & 4740 t steel \\
+\end{tabular}
+\end{center}
+
+\noindent Differences in ice strengthening for tanker with 10 tanks, spec.\ cargo weight $1.10\;\text{t/m}^3$:
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+Tanker, strengthened for GL E3, no intermediate sections & 440 t \\
+Tanker, strengthened for GL E3, intermediate sections & 220 t \\
+Tanker, strengthened for GL E3, intermediate sections, HT steel & 175 t \\
+\end{tabular}
+\end{center}
+
+\noindent Differences in structural design and loads on ro-ro decks:
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+Ro-ro ship, mild steel, 55 t axle load, no supports & 5700 t \\
+Ro-ro ship, mild steel, 55 t axle load, 2 rows of support & 4970 t \\
+Ro-ro ship, HT steel, 17 t axle load, no supports & 4100 t \\
+\end{tabular}
+\end{center}
+
+Computer-aided design methods allow determination of the areas of plates on the hull and bulkheads quickly and accurately. Also specific weights (per area) of stiffened plates can be quickly determined using the dimensioning tools of classification societies which consider the distance between stiffeners, loads and material.
+
+\subsection*{Some special methods}
+
+\subsubsection*{Containerships}
+
+Miller (1968):
+\begin{align*}
+W_{St} &= 0.000435(L \cdot B \cdot D)^{0.9} \cdot (0.675 + C_B/2) \\
+       &\quad \cdot [0.00585((L/D) - 8.3)^{1.8} + 0.939]
+\end{align*}
+
+\subsubsection*{Dry cargo vessels}
+
+Kerlen (1985):
+\[
+W_{St} = 0.0832 \cdot X \cdot \mathrm{e}^{-5.73 X \cdot 10^{-7}} \quad \text{with } X = \frac{1}{12} L_{pp}^2 \cdot B \cdot \sqrt[3]{C_B}
+\]
+
+Watson and Gilfillan (1977):
+\[
+W_{St} = C_B^{2/3} \cdot \frac{1}{6} L \cdot B \cdot D^{0.72} \cdot [0.002(L/D)^2 + 1]
+\]
+
+\subsubsection*{Tankers}
+
+Det Norske Veritas (1972):
+\[
+W_{St} = \Delta[\alpha_L + \alpha_T(1.009 - 0.004 \cdot (L/B)) \cdot 0.06 \cdot (28.7 - (L/D))]
+\]
+where:
+\begin{align*}
+\alpha_L &= [(0.054 + 0.004\, L/B) \cdot 0.97] / [0.189 \cdot (100\, L/D)^{0.78}] \\
+\alpha_T &= 0.029 + 0.00235 \cdot \Delta/100\,000 \qquad \Delta < 600\,000\;\text{t} \\
+\alpha_T &= 0.0252 \cdot (\Delta/100\,000)^{0.3} \qquad \Delta > 600\,000\;\text{t}
+\end{align*}
+Range of validity:
+\[
+L/D = 10\text{--}14, \quad L/B = 5\text{--}7, \quad L = 150\text{--}480\;\text{m}
+\]
+Normal steel; superstructure and deckhouses are not included.
+
+\noindent Sato (1967):
+\[
+W_{St} = (C_B/0.8)^{1/3} \cdot [5.11 \cdot L^{3.3} \cdot B/D + 2.56 \cdot L^2(B + D)^2]
+\]
+Valid for supertankers.
+
+\subsubsection*{Bulk carriers}
+
+Murray (1964--65):
+\[
+W_{St} = 0.026 \cdot L^{1.65}(B + D + T/2) \cdot (0.5 \cdot C_B + 0.4)/0.8
+\]
+
+\noindent Det Norske Veritas (1972):
+\begin{align*}
+W_{St} &= 4.274 \cdot W^{0.62} \cdot L \cdot (1.215 - 0.035 \cdot L/B) \cdot (0.73 + 0.025 L/B) \\
+       &\quad \cdot (1 + (L - 200)/1800) \cdot (2.42 - 0.07 L/D) \cdot (1.146 - 0.0163 L/D)
+\end{align*}
+$W$ is the section modulus of the midship area. The same limits as for the DNV tanker formula apply, except for $L \le 380\;\text{m}$.
+
+More recently, Harvald and Jensen (1992) evaluated cargo ships built in Danish shipyards from 1960 to 1990 with a substantial number built in 1980--1990. The evaluation gives, with 10\% accuracy:
+\begin{align*}
+W_{St} &= (L \cdot B \cdot D_A) \cdot C_s \\
+C_s &= C_{so} + 0.064\mathrm{e}^{-(0.5u + 0.1u^{2.45})} \text{ where } u = \log_{10}(\Delta/100\;\text{t})
+\end{align*}
+$C_{so}\;[\text{t/m}^3]$ depends on ship type:
+
+\begin{center}
+\begin{tabular}{@{}lrlr@{}}
+support vessels & 0.0974 & bulk carriers & 0.0700 \\
+tugs & 0.0892 & tankers & 0.0752 \\
+cargo ships (1 deck) & 0.0700 & VLCC & 0.0645 \\
+cargo ships (2 decks) & 0.0760 & product carriers & 0.0664 \\
+cargo ships (3 decks) & 0.0820 & reefers & 0.0609 \\
+train ferries & 0.0650 & passenger ships & 0.0580 \\
+rescue vessel & 0.0232 & & \\
+\end{tabular}
+\end{center}
+
+\subsection*{Schneekluth's method for dry-cargo ships}
+
+The method was developed by Schneekluth (1972). The hull steel weight is first determined for individual section panels which then form the basis for plotting a curve of steel weight per unit length. The advantages over other methods are:
+
+\begin{enumerate}
+\item Provides a wider range of variation, even for unusual ratios of cargo ship main dimensions.
+\item Type of construction of longitudinal framing system is taken into account.
+\item Efficient and easy to program.
+\item Effect of $C_B$ considered.
+\end{enumerate}
+
+Initially, the method was developed for dry-cargo ships by evaluating systematically varied cargo-ship sizes and forms subject to the following boundary conditions:
+
+\begin{enumerate}
+\item Dry-cargo ships of flush deck construction with bulkheads extending to the topmost continuous deck. The superstructure is assessed in a separate procedure. Hatches are not included.
+\item Material strengths, number of bulkheads and height of double bottom in hold area comply with GL regulations of 1967, height of double bottom in machinery space raised by 16\%, Class 100A4.
+\item Ship form without bulbous bow and rudder heel.
+\item Single-screw ship with main engine situated aft; hatchway breadth $\approx 0.4B + 1.6\;\text{m}$, overall length of cargo hatchways $\approx 0.5L$.
+\item The following parts of the steel construction are taken directly into account: hatchway structures, engine casing construction, bulwark over 90\% of the ship's length, chain locker, chain pipe and chain deck, reinforcements for anchor winch, rudder bearing and shaft tube.
+\item Approximately 10\% is added to the unit weights to cover the following weights which are not determined individually:
+  \begin{enumerate}
+  \item Increased material scantlings (material management).
+  \item Local reinforcement.
+  \item Heavier construction than prescribed.
+  \item Engine foundations of normal size, masts, posts, rudder body.
+  \item Tank walls in engine room.
+  \end{enumerate}
+\item The following weights are not included in the calculation:
+  \begin{quote}
+  Hatches \\
+  Special installations (e.g.\ deep tanks and local strengthening) \\
+  Bulbous bow \\
+  Rudder heel
+  \end{quote}
+\end{enumerate}
+
+Essentially, the method takes into account only the following main data:
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+$L$ & $[\text{m}]$ & Length between perpendiculars \\
+$L_s$ & $[\text{m}]$ & Length over which sheer extends, $L_s \le L_{pp}$ \\
+$B$ & $[\text{m}]$ & Width \\
+$D$ & $[\text{m}]$ & Depth to topmost continous deck \\
+$T$ & $[\text{m}]$ & Draught at construction waterline \\
+$C_B$ & & Block coefficient to construction waterline \\
+$C_{BD}$ & & Block coefficient to waterline tangential to topmost \\
+         & & continuous deck \\
+$C_M$ & & Block coefficient of midship section to construction waterline \\
+$s_v$ & $[\text{m}]$ & Height of sheer at forward perpendicular \\
+$s_h$ & $[\text{m}]$ & Height of sheer at aft perpendicular \\
+$b$ & $[\text{m}]$ & Height of camber of topmost continuous deck at $L/2$ \\
+$n$ & & number of decks \\
+$\nabla_U$ & $\text{m}^3$ & Volume below topmost continuous deck \\
+\end{tabular}
+\end{center}
+
+In the early design stage, the underdeck volume $\nabla_U$ can be approximated as the sum of the hull volume up to the side deck, sheer volume, camber volume and hatchway volume:
+\[
+\nabla_U = \underbrace{L \cdot B \cdot D \cdot C_{BD}}_{\nabla_D} + \underbrace{L_s \cdot B(s_v + s_h) C_2}_{\nabla_s} + \underbrace{L \cdot B \cdot b \cdot C_3}_{\nabla_b} + \underbrace{\sum l_L \cdot b_L \cdot h_L}_{\nabla_L}
+\]
+
+$\nabla_U$ is the hull volume to main depth, $\nabla_s$ the volume increase through sheer, $\nabla_b$ the volume increase through beam camber, and $\nabla_L$ the hatchway volumes. The hatchway volumes are the sum of the products of hatchway length $l_L$, hatchway breadth $b_L$ and hatchway height $h_L$. A mean value taking account of the camber may be given for $h_L$.
+\begin{align*}
+C_2 &\approx C_{BD}^{2/3}/6 \approx 1/7 \\
+C_3 &\approx 0.7 \cdot C_{BD} \\
+C_{BD} &\approx C_B + C_4 \frac{D - T}{T}(1 - C_B)
+\end{align*}
+with $C_4 \approx 0.25$ for ship forms with little frame flare, \\
+\phantom{with} $C_4 \approx 0.4\text{--}0.7$ for ship forms with marked frame flare.
+
+These formulae are also useful for other design purposes, since the underdeck volume is important in the early design stage.
+
+The hull steel weight is calculated as the product of the underdeck volume $\nabla_U$, the specific volumetric weight $C_1\;[\text{t/m}^3]$ and various corrective factors:
+\begin{align*}
+W_{StR} &= \nabla_U \cdot C_1 \\
+        &\quad \cdot \left[ 1 + 0.033 \left( \frac{L}{D} - 12 \right) \right] \\
+        &\quad \cdot \left[ 1 + 0.06 \left( n - \frac{D}{4\;\text{m}} \right) \right] \\
+        &\quad \cdot \left[ 1 + 0.05 \left( 1.85 - \frac{B}{D} \right) \right] \\
+        &\quad \cdot \left[ 1 + 0.2 \left( \frac{T}{D} - 0.85 \right) \right] \\
+        &\quad \cdot [0.92 + (1 - C_{BD})^2] \\
+        &\quad \cdot [1 + 0.75 C_{BD} (C_M - 0.98)]
+\end{align*}
+
+The formula is applicable for $L/D \ge 9$.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+For normal cargo ships ($L = 60\text{--}180\;\text{m}$): & $C_1 = 0.103 \cdot [1 + 17 \cdot (L/1000 - 0.11)^2]$ \\
+For passenger ships ($L = 80\text{--}150\;\text{m}$): & $C_1 = 0.113\text{--}0.121$ \\
+For reefers ($L = 100\text{--}150\;\text{m}$): & $C_1 = 0.102\text{--}0.116$ \\
+\end{tabular}
+\end{center}
+
+The formula applies to the ship's hull up to the topmost continuous deck. Hence it also contains a `continuous superstructure'. Superstructure and deckhouses situated above this limit are treated separately.
+
+Where the superstructure covers most of the ship's length, a depth increased by the height of this superstructure can be used and the ratios $L/D$, $B/D$, $C_{BD}$ etc.\ formed. Next, the volumes not covered by the continuous superstructure must be estimated and subtracted to give the underdeck volume factor $\nabla_U$.
+
+Tankers, bulkers and containerships are better calculated using the earlier mentioned coefficient method.
+
+The cargo decks of ro-ro ships should be designed for high vehicle axle loads and fork-lift operations. This makes them much heavier than usual. Further additional weights are caused by the limits imposed by the web frame depths. The additional weight of ro-ro ships increases in proportion to the width, i.e.\ the hull steel weight, based on the specifications of a normal dry-cargo vessel, cannot always be corrected using a constant factor.
+
+The result of the hull steel weight equation still has to be corrected for:
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+1. Bulkhead construction method & $+2.5\%\; W_{StR}$ \\
+2. Bulbous bow & $+0.4\text{--}0.7\%\; W_{StR}$ \\
+\quad or related to the bulb volume & $+0.4\;\text{t/m}^3$ \\
+\end{tabular}
+\end{center}
+
+Part of the bulbous bow weight is already included in the calculation result with the underdeck volume.
+
+`Special items' not determined by the steel weight procedure so far include:
+
+\noindent\emph{Deep tanks:} The weight of the additional tank walls is increased by around 30\% to account for wall stiffening.
+
+\noindent\emph{Additional, non-specified bulkheads or specified but not fitted bulkhead (special approval):} Weight of plates plus 40--60\% for welded stiffenings, to be calculated from tank top onwards. The vertical variability in the plating is taken into account.
+
+Further amounts may need to be added for special conditions or construction types. The determining factors are:
+
+\noindent\emph{Bulk cargo, ore:} The classification societies require that vessels carrying bulk and ore should be strengthened. Most important is strengthening of the double bottom. This weight should be estimated separately.
+
+\noindent\emph{Higher double bottom:} If the height of the double bottom exceeds GL specifications, the extra steel weight related to the difference in volume between the normal and the raised double floor in longitudinal frames is around $0.1\;\text{t/m}^3$. The following constructional requirements apply here: longitudinal frames, transverse frames only at the narrow ship's ends. Alterations to the upper boom are taken into account here.
+
+\noindent\emph{Additional steel weight of the higher double bottom:} for longitudinal stiffening the volumetric steel weight is around $0.1\;\text{t/m}^3$. For transverse stiffening, the volumetric steel weight is $(0.1 + x/2000)\;\text{t/m}^3$: $x$ is the percentage increase of the double bottom height compared to GL requirements. If, for example, the double bottom is 10\% higher than required, $0.105\;\text{t/m}^3$ should be assumed.
+
+Floorplates must be on each frame and side girders $4\;\text{m}$ apart. If side-girders are close together the additional steel weight can increase by one-third. The double bottom volume can be approximated by:
+\[
+\nabla_{db} = L \cdot B \cdot h_{db} \left[ C_B - 0.4 \left( 1 - \frac{h_{db}}{T} \right)^2 \sqrt{1 - C_B} \right]
+\]
+with $h_{db}$ the absolute height of the double bottom.
+
+\noindent\emph{Engine foundations:} The weight of the engine foundations has already been dealt with in connection with this method for `normal propulsion systems'. A differential amount must be used for particularly strong plants. Here, $3\text{--}6\;\text{kg/kW}$ or the following power-related unit weights can be assumed for direct-drive propulsion diesel engines:
+\[
+W_{StF} = \frac{27 P_B}{(n + 250) \cdot (15 + P_B/1000)}
+\]
+where $W_{StF}\;[\text{t}]$ is the weight of the engine foundation, $n\;[\text{min}^{-1}]$ the rpm of the engine, and $P_B\;[\text{kW}]$ the power of the engine.
+
+\noindent\emph{Container stowing racks:} These are discussed in Schneekluth's steel weight calculation for containerships (see below).
+
+\noindent\emph{Additions for corrosion:} If, due to special protective anti-corrosion measures (e.g.\ coating), additions for corrosion can be disregarded, the steel weight of large tankers will be reduced by 3--5\%.
+
+As a very rough estimate, the influence of ice strengthening may be estimated following Dudszus and Danckwardt (1982), Carstens (1967) and N.\ N.\ (1975):
+
+\begin{center}
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+Germanischer Lloyd & E & E1 & E2 & E3 & E4 & Polar icebreaker \\
+Finnish ice class & & IC & IB & IA & IA Super & \\
+Add \% in hull steel weight & 2 & 4 & 8 & 13 & 16 & Up to 180 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The Canadian ice class ranges from Arc 1 to Arc 4. A 180\% increase in the hull steel weight can be expected for Arc 4.
+
+\subsection*{Reducing weight by using higher tensile steel}
+
+Higher tensile steel has roughly the same modulus of elasticity as mild shipbuilding steel. For this reason, buckling strength and vibration behaviour of structures should be carefully considered when using higher strength steels instead of mild steel. Use of high tensile steel in bottom and deck can reduce weight by 5--7\%.
+
+\subsection*{Schneekluth method for containerships}
+
+The method (Schneekluth, 1985) is based on the evaluation of systematically varied ship forms and sizes of a containership type corresponding to the level of development at the early 1980s. To isolate the influence of the main data and ratios on the hull steel weight, the construction and building method was kept as uniform as possible over the entire variation range. Checked using statistical investigations, this corresponds reasonably consistently to practical reality and the building method applied in shipyard. The following boundary conditions for the method result:
+
+\subsubsection*{(1) General data on type and construction}
+
+\begin{enumerate}
+\item Full scantling vessel with freeboard in open double-hull construction, i.e.\ with broad hatchways and longitudinal bulkheads below the longitudinal hatchway coamings.
+\item The bulkhead spacings and number of bulkheads are adapted to those of conventional containerships.
+\item The forecastle has an average length 10\% $L$, including its extension which embraces the forward hatchway on both sides.
+\item The forecastle height is $2.7\;\text{m}$ throughout.
+\item Unlike the method described for normal cargo ships, the forecastle steel weight is taken into account directly with the hull steel weight. Correspondingly the forecastle volume is calculated as part of the underdeck volume $\nabla_U$. As in the method used for cargo ships, other superstructure and deckhouses are calculated separately.
+\item The hatchway length (i.e.\ the sum of the aperture lengths) is $0.61\text{--}0.65\, L$.
+\item The hatchway coaming height is $0.8\text{--}1.3\;\text{m}$.
+\item The length of the hatchway area between the foremost and aftmost end coamings is $0.72\text{--}0.74 L$. Where the ship's length is great, the hatchway area consists of two sections forward and aft of the engine room.
+\item The hatchway widths are taken to be restricted, as is usual owing to the pontoon hatch cover weights. On the smallest ships, these are restricted to five container widths (approximately $13.5\;\text{m}$), on the larger ships to four container widths (approximately $10.5\;\text{m}$). Where six and eight containers are positioned adjacently near amidships, allowance is made for a longitudinal web between the hatchways. Where ships have seven, nine and ten adjacent containers, two longitudinal webs are assumed.
+\item Irrespective of the dimensional pattern of container stowage, the main dimensions $L$, $B$, $D$ can also be considered continuously variable on containerships. The apparent inconsistency is particularly noticeable for the width. The statistics of existing ships show, however, that the normal variation range of the side-tank breadth produces the variability required to assume a continuous change in width. On this basis the method starts with an average side-tank breadth of $2.25\;\text{m}$.
+\end{enumerate}
+
+\subsubsection*{(2) Form, speed, propulsion}
+
+\begin{enumerate}
+\item Single-screw vessel with bulbous bow and without rudder heel.
+\item Diesel propulsion with a typical value for the propulsion power of around $0.6\;\text{kW/t}$ displacement. $F_n < 0.26$.
+\item $0.52 \le C_B \le 0.716$.
+\item In ships of short or medium length the engine room lies aft and has a length of 14--15\% $L$. In ships exceeding $200\;\text{m}$ in length the engine room lies forward of the last hold and has a length of 12--13\% $L$.
+\item A normal midship section form will be used.
+\end{enumerate}
+
+\subsubsection*{(3) Construction and strength}
+
+\begin{enumerate}
+\item Standard building method with longitudinal frames in the upper and lower booms and with transverse frames in the side-walls and at the ship's ends.
+\item Material strengths in accordance with GL 1980, Class 100 A4, without ice strengthening. According to the speed range established, bottom reinforcement in the foreship will only be used in the normal, not in the extended, area.
+\item Double bottom height in hold area and in engine room generally 16\% higher than GL minimum. Stepping-down of double bottom at forward end as usual, corresponding to container stowage.
+\item Transverse and longitudinal cross-bars between the hatchways are enlarged to form box beams and are supported at points of intersection. Longitudinal hatchway coamings extend downwards into the wing tank side.
+\item The section modulus is 10\% above the normal minimum value as due to the open design torsional strength has to be considered in addition to the usual longitudinal strength.
+\end{enumerate}
+
+The upper section of the wing tank at a height of $2.4\;\text{m}$ is assumed to be of higher strength steel HF 36 between engine room and forecastle. On ships over $200\;\text{m}$ in length the floor of the gangway, which forms the upper part of the wing tank, also consists of high-tensile (HT) steel. While HT steel is rarely used in the upper decks of smaller ships except for the hatch coamings, in this weight estimation procedure it is considered (in terms of weight) the norm for all ship sizes. HT steel is generally more economical and conventional for containerships longer than $130\;\text{m}$. For all ships, the frame spacing beyond the ship's ends amounts to:
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+Transverse framing & 750--860 mm \\
+Longitudinal framing, bottom & 895 mm \\
+Longitudinal beams & 750 mm \\
+\end{tabular}
+\end{center}
+
+This frame spacing is more than sufficient for the short variants below a length of $130\;\text{m}$. Frame spacing adapted to ship length may produce weight savings of about 5\% for shorter ships.
+
+\subsubsection*{(4) Dimensional constraints}
+
+The method can be applied to ships $100\text{--}250\;\text{m}$ in length and for widths including the Panama maximum width of $32.24\;\text{m}$. The main ratios have been varied within the following limits:
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+$L/B$ & from 7.63 to 4.7, with small ships to 4.0 \\
+$L/D$ & from 15.48 to 8.12 \\
+$B/D$ & from 1.47 to 2.38 \\
+$B/T$ & from 2.4 to 3.9 with $T = 0.61D$ and \\
+      & from 1.84 to 2.98 with $T = 0.8D$ \\
+$C_B$ & from 0.52 to 0.716. \\
+\end{tabular}
+\end{center}
+
+Extrapolation beyond these limits is possible to a certain extent.
+
+\subsubsection*{(5) Steel weights determined in the formula}
+
+The following components and factors are taken into account:
+
+\begin{enumerate}
+\item Forecastle of the above-mentioned standard dimensions.
+\item Bulbous bow.
+\item 'Tween decks in the engine room and hold area (gangway in upper section of wing tank)
+\item Top plates and longitudinal supports of the main engine foundations.
+\item Hatchway coamings (if not extreme in height), chain lockers.
+\item Chain pipes and chain deck pipes.
+\item Increased material strengths (from stock).
+\item Deposited metal.
+\item Bracket plates, minor items and small local reinforcement.
+\item Masts, posts.
+\item Rudder structure.
+\item Local strengthening of inner bottom. This assumes that the side supports roughly fit the corners of the container stack.
+\end{enumerate}
+
+Not included or determined in the formulae are:
+
+\begin{enumerate}
+\item Hatch covers.
+\item Container cell guides.
+\item Ice-strengthening.
+\item Speed or performance-conditioned strengthening such as above average bottom reinforcement in the forebody.
+\item Rudder heel.
+\item Special installations and local strengthening.
+\item Construction types more expensive than regulation, apart from the above-mentioned 10\% increase in midship section strength modulus.
+\end{enumerate}
+
+The input values for the method are virtually the same as those used for a normal cargo ship, except for:
+
+\begin{enumerate}
+\item The deck number is always 1.
+\item The forecastle volume is included in the underdeck volume $\nabla_U$.
+\end{enumerate}
+
+The following equation should be used to calculate the hull steel weight of containerships:
+\begin{align*}
+W_{StR} &= \nabla_U \cdot 0.093 \\
+        &\quad \cdot [1 + 2(L - 120)^2 \cdot 10^{-6}] \\
+        &\quad \cdot \left[ 1 + 0.057 \left( \frac{L}{D} - 12 \right) \right] \\
+        &\quad \cdot \sqrt{\frac{30}{D + 14}} \\
+        &\quad \cdot \left[ 1 + 0.1 \left( \frac{B}{D} - 2.1 \right)^2 \right] \\
+        &\quad \cdot \left[ 1 + 0.2 \left( \frac{T}{D} - 0.85 \right) \right] \\
+        &\quad \cdot [0.92 + (1 - C_{BD})^2]
+\end{align*}
+
+Depending on the steel construction the tolerance margin of the result will be somewhat greater than that of normal cargo ships. The factor before the first bracket may vary between $0.09$ and $0.10$.
+
+The formula is similar to that for normal cargo ships except:
+
+\begin{enumerate}
+\item The underdeck volume $\nabla_U$ contains the volume of a short forecastle and the hatchways.
+\item $L/D \ge 10$.
+\end{enumerate}
+
+\noindent Further corrections:
+
+\begin{enumerate}
+\item Where normal steel is used the following should be added:
+\[
+\Delta W_{St} = 0.035(\sqrt{L} - 10) \cdot \left[ 1 + 0.1 \left( \frac{L}{D} - 12 \right) \right] W_{StR}
+\]
+This correction applies to ships between $100\;\text{m}$ and $180\;\text{m}$ in length. One of the reasons for this addition---relatively large for long ships---is that both the high material strengths in the deck and those of the side-walls must be arranged stepwise.
+\item No correction for the wing tank width is needed. The influence is slight.
+\item This formula can also be applied to containerships with trapezoidal midship sections. These are around 5\% lighter.
+\item As in the method for normal cargo ships, further corrections can be added, i.e.\ for ice-strengthening, different double bottom height, higher speed and higher hatchways.
+\item The unit weight of double bottoms built higher than stipulated by GL amounts to $40 + x/2\;[\text{kg/m}^3]$ when related to the hold difference. Here $x$ is the percentage increase in double bottom height relative to the required minimum by GL. This formula applies to longitudinal frame construction with transverse framing at the ends of the ships and widely spaced longitudinal girders.
+\end{enumerate}
+
+Container cell guides are often included in the steel weight, while lashing material and `cooling bars' are considered to be part of the equipment.
+
+\noindent Weights of container cell guides:
+
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\multicolumn{2}{c}{Container} & & \\
+\cmidrule(r){1-2}
+Type & Length (ft) & Fixed & Detachable \\
+\midrule
+Normal & 20 & 0.70 t/TEU & 1.0 t/TEU \\
+Normal & 40 & 0.45 t/TEU & 0.7 t/TEU \\
+Refrigerated & 20 & 0.75 t/TEU & --- \\
+Refrigerated & 40 & 0.48 t/TEU & --- \\
+\midrule
+Refrigeration & 20 & 0.75 t/TEU & \\
+Pipes & 40 & 0.65 t/TEU & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Where containers are stowed in three stacks, the lashings weigh:
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+For 20 ft containers & 0.024 t/TEU \\
+For 40 ft containers & 0.031 t/TEU \\
+For mixed stowage & 0.043 t/TEU \\
+\end{tabular}
+\end{center}
+
+\subsection*{Position of hull steel centre of mass}
+
+The height of the hull steel centre of weight, disregarding superstructure and deckhouses, is largely independent of ship type and can be determined by:
+\[
+\overline{KG}_{StR} = \left[ 58.3 - 0.157 \cdot (0.824 - C_{BD}) \cdot \left( \frac{L}{D} \right)^2 \right] D_s \cdot 0.01 \approx 0.057 D_s
+\]
+$D_s$ is the depth increased to take account of the sheer and the hatchway volume. The correction for the sheer could be calculated if the sheer continues to around midships. The formula values can be corrected as follows:
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+For bulbous bow & $-0.004\, D$ \\
+For $L/B$ differing from $L/B = 6.5$ & $+0.008 D$ for $\Delta L/B = \pm 1.0$ \\
+\end{tabular}
+\end{center}
+
+If a set of hydrostatic curves is available the steel centre of weight can also be calculated as a function of the height of the sectional area centre of weight (including the hatchways). The hull steel centre of weight is then some 5\% below the centroid of the enclosed volume. The value can be corrected as with the formula given above.
+
+The longitudinal position of the hull steel centre of weight lies
+\begin{enumerate}
+\item approximately at the centre of volume of the capacity curve; or
+\item half-way between the forward perpendicular and the aft edge of the main deck.
+\end{enumerate}
+
+\subsection*{Weights of superstructure and deckhouses}
+
+The method (M\"uller-K\"oster, 1973) is based on the requirements of the classification societies. Scantlings for superstructure and deckhouses are commonly bigger than specified for reasons of production. Therefore, it is recommended to add a further 10\%--25\% to the result of the calculation.
+
+\subsubsection*{Forecastle}
+
+The volumetric weight of a forecastle is:
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+For ships with $L \ge 140\;\text{m}$: & $C_{\text{forecastle}} \approx 0.1\;\text{t/m}^3$ \\
+For ships with $L \approx 120\;\text{m}$: & $C_{\text{forecastle}} \approx 0.13\;\text{t/m}^3$ \\
+\end{tabular}
+\end{center}
+
+The values apply to a forecastle height of $2.5\text{--}3.25\;\text{m}$ and a length of up to 20\% $L_{pp}$.
+
+A forecastle of around one-third $L_{pp}$ in length causes a 10\% decrease in value. If the height of the forecastle extends over two decks, the volumetric weight can be expected to decrease by 5--10\%.
+
+\subsubsection*{Poop}
+
+The volumetric weight of a poop which extends to the forwardmost engine room bulkhead of an engine room located aft is $C_{\text{poop}} = 0.075\;\text{t/m}^3$. A long poop which covers one hold in addition to the engine room is around $0.09\;\text{t/m}^3$.
+
+\subsubsection*{Deckhouses}
+
+Usually the material scantlings of deckhouses are reinforced beyond the requirements of classification societies. This is because:
+\begin{enumerate}
+\item It reduces aligning and straightening out during building.
+\item It strengthens the material against corrosion---especially in the lower area.
+\item The greater distance between stiffeners means less welding.
+\end{enumerate}
+
+These additions are partly included in the method. It is recommended, however, to add 15\% to the following values for winch houses and 7--10\% for other deckhouses. The large amounts added for winch houses include the U supports fixed to the deck as foundations for the winches.
+
+\subsubsection*{Houses with living quarters}
+
+Deckhouses extending over several decks are not regarded as one complex but taken in sections and placed in order of position above the upper deck. Thus in Table 5.2 the deckhouse section situated on the topmost continuous deck is called layer I, the one above this, layer II, etc. So a deckhouse situated on a poop starts with layer II.
+
+\begin{table}[htbp]
+\centering
+\caption*{Table 5.2 Volumetric deckhouse weight $C_{DH}\;[\text{t/m}^3]$ as a function of the area relationship $F_o/F_u$}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & \multicolumn{5}{c}{Layer} \\
+\cmidrule(l){2-6}
+$F_o/F_u$ & I & II & III & IV & Wheelhouse \\
+\midrule
+1.0  & 0.057 & 0.056 & 0.052 & 0.053 & 0.040 \\
+1.25 & 0.064 & 0.063 & 0.059 & 0.060 & 0.045 \\
+1.5  & 0.071 & 0.070 & 0.065 & 0.066 & 0.050 \\
+1.75 & 0.078 & 0.077 & 0.072 & 0.073 & 0.055 \\
+2.0  & 0.086 & 0.084 & 0.078 & 0.080 & 0.060 \\
+2.25 & 0.093 & 0.091 & 0.085 & 0.086 & 0.065 \\
+2.5  & 0.100 & 0.098 & 0.091 & 0.093 & 0.070 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The weight depends on: construction form, number of decks, length of ship, deck height, length of internal walls and the ratio of the upper deck area $F_0$ and outside walkway to the area actually built over $F_u$. Table 5.2 shows the volumetric weight of the individual layers (Fig.\ 5.3).
+
+The weight of one deckhouse section is given by:
+\[
+G_{DH} = C_{DH} \cdot F_u \cdot h \cdot K_1 \cdot K_2 \cdot K_3
+\]
+$C_{DH}\;[\text{t/m}^3]$ from the table, interpolated for intermediate values of $F_o/F_u$ \\
+$h$ is the deck height \\
+Correction $K_1$ for non-standard deck height: $K_1 = 1 + 0.02(h - 2.6)$
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.68\textwidth]{figure/fig5-3.png}
+\caption*{Figure 5.3 Breaking down the deckhouse weight into individual layers}
+\end{figure}
+
+\noindent Correction $K_2$ for non-standard internal walls (which is 4.5 times the deckhouse section length): \\
+$K_2 = 1 + 0.05(4.5 - f_i)$ with $f_i = \text{internal wall length}/\text{deckhouse section length}$ \\
+Correction $K_3$ for ship length: $K_3 = 1 + (L_{pp} - 150) \cdot 0.15/130$ for $100\;\text{m} \le L_{pp} \le 230\;\text{m}$
+
+M\"uller-K\"oster (1973) gives special data for winch houses.
+
+Taking local stiffening below the winch house and the winch foundations themselves into account can make the winch houses considerably heavier. A 70\% addition is recommended here.
+
+The height of the centre of weight for superstructure and deckhouses (in relation to the deck height $h$ in each case) is calculated separately for each deck. It is around $0.76\text{--}0.82h$ if no internal walls exist and $0.7h$ otherwise.
+
+\subsection*{Using light metal}
+
+Owing to the danger of corrosion, only light metal alloys without copper, usually aluminium--magnesium, should be used to save weight. An aluminium superstructure or deckhouse must be insulated on the steel hull side, e.g.\ by putting riveted joints with plastic insulation strips between the plates and small plastic tubes between the rivets and the walls of the rivet holes or by using explosion plated elements.
+
+Since aluminium alloys have a comparatively low melting point, fire protection has to be provided by proper insulation.
+
+The possible weight savings are often over-estimated. The light metal weights of superstructure, deckhouses and possibly other special installations can be assumed to be 45--50\% of the steel weight.
+
+Deckhouses made of lightweight metal cost about 5--7 times the amount of steel deckhouses. It is not only the metal itself which is more expensive than the steel, but also its processing, since most steel processing machines are not designed to work light metal. Welding light metal is also more costly. Hull components made of light metal are often manufactured by specialized firms.
+
+\section{Weight of `equipment and outfit' (E\&O)}
+
+Because ships have increased comfort, weight of E\&O has increased. Despite smaller crews, the weight of outfit has increased because:
+\begin{enumerate}
+\item Greater surface area and space required per man.
+\item The incombustible cabin and corridor walls in use today are heavier than the earlier wooden walls.
+\item Sanitary installations are more extensive.
+\item Air-conditioning systems are heavier than the simple ventilation devices formerly used.
+\item Heat and vibration insulation is now installed.
+\end{enumerate}
+
+The weight of some equipment items has increased over time:
+\begin{enumerate}
+\item The weight of hatches:
+  \begin{enumerate}
+  \item Owing to the application of steel in the lower decks.
+  \item Owing to greater hatchway areas.
+  \item Owing to the requirement for container stowage on the hatches.
+  \end{enumerate}
+\item More comprehensive cargo gear.
+\item Fire prevention measures ($\text{CO}_2$ units and fire-proof insulation).
+\end{enumerate}
+
+In contrast, the hold ceiling is now lighter. Nowadays the side-ceiling of holds is normally omitted and instead of the bottom ceiling it is usually the actual inner bottom which is strengthened. This strengthening is included in the steel weight.
+
+Two methods for subdividing the E\&O components are commonly applied:
+\begin{enumerate}
+\item According to the workshops and the company departments which carry out the work.
+\item According to the function of the components and component groups.
+\end{enumerate}
+
+These or similar component subdivision methods---extended to cover machinery---provide a detailed and comprehensive basis for the whole operation (calculation, construction, preparation, procurement of material) at the shipyard.
+
+Details of a ship's lightweight and its subdivision are rarely published. Neither is there a method to determine the weight of E\&O. If no reliable data on the basis ship exists, published statistical values have to be used. These values may relate to a variety of component and ship sizes. What proportion of the ship's lightweight is made up by E\&O depends to a great extent on the ship type and size.
+
+Better estimates of E\&O weights may be obtained if E\&O is divided into general E\&O and cargo-specific E\&O. The shipyard can use larger databases to derive empirical estimates for the general E\&O.
+
+An exacter knowledge of the E\&O weights can only be gained by breaking down the weight groups and determining each weight individually. This involves gathering information from the subcontractors. As this procedure is rather tedious, the degree of uncertainty for these weight groups remains generally larger than for steel weight.
+
+The following are the main methods used to determine E\&O weights:
+\begin{enumerate}
+\item The construction details are determined and then the individual weights summed. This also enables the centre of weight of this weight group to be ascertained. Furthermore, the method provides a sound basis for the calculation. This very precise method requires a lot of work. It is therefore unsuitable for project work. A comprehensive collection of unit weights for the construction details is also necessary.
+\item The sum total of all E\&O weights is determined by multiplying an empirical coefficient with a known or easily obtainable reference value. This method of attaining a combined determination of all E\&O weights will produce sufficiently precise results only if data for well-evaluated `similar ships' exist. Nevertheless, this method is by far the most simple. If no suitable basis ships and their data are available, the coefficients given in the literature can be used.
+
+The coefficients depend on the ship type, standard of equipment and ship size. Where possible, the coefficients should be related to ship's data which produce a more or less constant value for the ship's size. The coefficient then depends only on ship type and standard of equipment.
+\end{enumerate}
+
+On all types of cargo ships, the equipment weight increases approximately with the square of the linear dimensions. Reference values here are primarily area values, e.g.\ $L \cdot B$ or the 2/3 power of volumes. On passenger ships, however, the equipment weight increases approximately with the `converted volume'. Particularly suitable reference values are:
+\begin{enumerate}
+\item The `converted volume'---including superstructure and deckhouses corresponding to the gross volume of tonnage measurement of 1982.
+\item The steel weight.
+\end{enumerate}
+
+Literature on the subject gives the following reference values:
+\begin{enumerate}
+\item The `converted volume' $L \cdot B \cdot D$ (Henschke, 1965).
+\item The area $(L \cdot B \cdot D_A)^{2/3}$. Here, $D_A$ is `depth-corrected to include the superstructure', i.e.\ the normal depth $D$ increased by an amount equal to the superstructure volume divided by the deck area. The values scatter less in this case than for (1) (Henschke, 1952).
+\item The area $L \cdot B$. Here, too, the values are less scattered than for the reference value $L \cdot B \cdot D$. Weberling (1963) for cargo ships, Weberling (1965) for tankers and reefers, Watson and Gilfillan (1977).
+\item The steel weight $W_{St}$.
+\item The hold volume. Krause and Danckwardt (1965) consider not only summary weights, but also individual contributions to this weight group.
+\item The hold volume associated with the deadweight.
+\end{enumerate}
+
+\subsection*{E\&O weights for various ships}
+
+\subsubsection*{Passenger ships---Cabin ships}
+\[
+W_o = K \cdot \sum \nabla
+\]
+Here, $\sum \nabla$ is the total `converted volume' and $K = 0.036\text{--}0.039\;\text{t/m}^3$.
+
+\subsubsection*{Passenger ships with large car-transporting sections and passenger ships carrying deck passengers}
+
+Formula as above, but $K = 0.04\text{--}0.05\;\text{t/m}^3$.
+
+\subsubsection*{Cargo ships of every type}
+\[
+W_o = K \cdot L \cdot B
+\]
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+Cargo ships & $K = 0.40\text{--}0.45\;\text{t/m}^2$ \\
+Containerships & $K = 0.34\text{--}0.38\;\text{t/m}^2$ \\
+Bulk carriers without cranes: & \\
+with length of around 140 m & $K = 0.22\text{--}0.25\;\text{t/m}^2$ \\
+with length of around 250 m & $K = 0.17\text{--}0.18\;\text{t/m}^2$ \\
+Crude oil tankers: & \\
+with length of around 150 m & $K \approx 0.28\;\text{t/m}^2$ \\
+with length of over 300 m & $K \approx 0.17\;\text{t/m}^2$ \\
+\end{tabular}
+\end{center}
+
+Henschke (1965) gives summary values for E\&O weight on dry-cargo ships and coastal motor vessels:
+\[
+W_o = \frac{0.07 \cdot (2.4 - \nabla_{LR}/W_{dw})^3 + 0.15}{-1 + \log \nabla_{LR}} \cdot \nabla_{LR}
+\]
+\begin{center}
+\begin{tabular}{@{}r@{\;=\;}l@{}}
+$\nabla_{LR}$ & hold volume $[\text{m}^3]$ \\
+$\nabla_{LR}/W_{dw}$ & stowage coefficient $[\text{m}^3/\text{t}]$ \\
+\end{tabular}
+\end{center}
+The formula is applicable in the range $1.2 < \nabla_{LR}/W_{dw} < 2.4$.
+
+The traditional statement that in dry-cargo ships the E\&O weight roughly equals the weight of the engine plant, is no longer valid. The E\&O weight is frequently 1.5--2 times that of the engine plant.
+
+\subsubsection*{Reefers (between $90\;\text{m}$ and $165\;\text{m}$ in length)}
+
+$W_o = 0.055 L^2 + 1.63 \nabla_i^{2/3}$ where $L = L_{pp}$ and $\nabla_i$ is the gross volume of insulated holds. The formula is based on the specifications of reefers built in the 1960s (Carreyette, 1978).
+
+\subsection*{Application of a special group subdivision to determine E\&O weights}
+
+This method entails considerably less work than the precise, but complicated, process of establishing the weights of each construction detail. On the other hand, it is more precise and reliable than determining the overall E\&O weight using only one coefficient.
+
+The individual components are classified according to how they are determined in the calculation and their relationship to type, rather than using aspects of production and function. Four groups are formed and the precise weight breakdown and data of each given. The method is applicable primarily to bale cargo ships and containerships, and has the added benefit of facilitating the estimation of the centre of weight. Modified correctly, the method can also be applied to other ship types.
+
+By putting individual weights into the calculation, the differences in ships of similar size and function which have varying standards of equipment can be partly taken into account. Although some of the less easily calculated weights can still only be ascertained using a coefficient, the degree of variation in the overall result is reduced. There are three main reasons for this:
+\begin{enumerate}
+\item Large individual weights are more precisely known and no longer need to be estimated.
+\item Coefficients are used only where there are relatively authorative reference values (e.g.\ outfit areas) or where the components to be determined are largely independent of the ship type. This diminishes the risk of error.
+\item If there are several individual weights to calculate, it is highly probable that not all the errors will have the same sign. Even though the individual estimations or individual coefficients are no more precise than an overall coefficient for the overall weights group, errors with opposing signs will usually partly cancel each other.
+\end{enumerate}
+
+The following component weights groups are used in the method of Schneekluth.
+
+\subsubsection*{Group I Hatchway covers}
+
+Ship-type dependent; individual weights, relatively easily determined given at least approximate knowledge of hatchway size from contractor specifications or using empirical values.
+
+\subsubsection*{Group II Cargo-handling/access equipment}
+
+Highly dependent on ship type or largely pre-determined for the individual design. Calculated from a limited number of individual weights.
+
+\subsubsection*{Group III Living quarters}
+
+Limited dependence on type; can be determined relatively precisely using coefficients, since the `converted' volume or the surface area of the living quarters provide authorative reference values.
+
+\subsubsection*{Group IV Miscellaneous}
+
+Comprises various components which are difficult to calculate individually, but relatively independent of ship type and thus can be determined using a ship-size-related coefficient.
+
+\subsection*{Breakdown of weight group E\&O with reference values to determine sub-group weights}
+
+\subsubsection*{Group I Hatchway covers}
+
+Group I comprises all cargo hatches and any internal drive mechanisms---but no exterior drive mechanisms.
+
+\subsubsection*{Weather deck---`single pull' with low line system}
+
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & \multicolumn{5}{c}{\emph{Weight in kg/m hatchway length}} \\
+\cmidrule(l){2-6}
+Hatchway breadth [m] & 6 & 8 & 10 & 12 & 14 \\
+Load $1.75\;\text{t/m}^2$ & 826 & 1230 & 1720 & 2360 & 3150 \\
+1 container layer & 826 & 1230 & 1720 & 2360 & 3150 \\
+2 container layers & 945 & 1440 & 2010 & 2700 & 3550 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The 20 ft/20 t containers are calculated as evenly distributed over the length. In the `Piggy Back' system, the weights mentioned above are around 4\% less.
+
+The hatchway cover weight can be approximated using a formula given by Malzahn. The weight of single-pull covers on the weather deck carrying a load of $1.75\;\text{t/m}^2$ is
+\[
+W_l/l = 0.0533 \cdot d^{1.53}
+\]
+where $W_l$ is the cover weight $[\text{t}]$, $l$ the cover length $[\text{m}]$ and $d = \text{the cover breadth}\;[\text{m}]$.
+
+\subsubsection*{Tween deck---folding cover design---not watertight}
+
+The covers are $0.2\;\text{m}$ broader than the clear deck opening.
+
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & \multicolumn{5}{c}{\emph{Weight in kg/m hatchway length}} \\
+\cmidrule(l){2-6}
+Cover breadth [m] & 6 & 8 & 10 & 12 & 14 \\
+Normal load & 845 & 1290 & 1800 & 2440 & 3200 \\
+Fork-lift operation & 900 & 1350 & 1870 & 2540 & 3360 \\
+2 container layers & 930 & 1390 & 1940 & 2600 & 3460 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Using GL specifications, the normal load applies to a deck height of $3.5\;\text{m}$. The fork-lift trucks have double pneumatic tyres and a total weight of 5 t. The container layers consist of 20 ft containers with a 20 t evenly distributed load.
+
+Pontoon covers are lighter (up to around 15\%).
+
+\subsubsection*{Group II Loading equipment}
+
+Derricks, winches, cargo gear, deck cranes, hold ceiling, container lashing units---excluding king posts which are classified under steel weight.
+
+\subsubsection*{Light cargo derricks}
+
+Fabarius (1963) gives derrick weights. These are not discussed here as modern general cargo ships are usually equipped with cranes instead.
+
+\subsubsection*{Winches used for handling cargo}
+
+The weight of cargo-handling winches depends on their lifting capacity, lifting speed and make or construction type (Ehmsen, 1963). Where no published data are available, a weight of 0.6--1 t per ton lifting capacity should be assumed for simple winches. In terms of their pull, winches for derricks with lifting capacity varying according to rigging of cargo cables are designed to the lower value, e.g.\ 3 t for a 3--5 t boom, but have a higher rpm rate for the higher value. They weigh 1--2 t per ton lifting capacity, in relation to the lower lifting value. The other winches---hanger winch, preventer winches, belly guy winches and the control console---weigh roughly the same for one boom pair as the two loading winches together.
+
+\subsubsection*{Deck cranes installed on board}
+
+If manufacturers' data are not available, the dimensions and weights of ships' cranes can be taken from the following table:
+
+\noindent Weights for deck cranes installed on board:
+
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+ & \multicolumn{4}{c}{\emph{Weight (t) at}} \\
+\emph{Max.} & \multicolumn{4}{c}{\emph{max.\ working radius}} \\
+\cmidrule(l){2-5}
+\emph{load (t)} & 15 m & 20 m & 25 m & 30 m \\
+\midrule
+10 & 18 & 22 & 26 & \\
+15 & 24 & 28 & 34 & \\
+20 &    & 32 & 38 & 45 \\
+25 &    & 38 & 44 & 54 \\
+30 &    & 42 & 48 & 57 \\
+35 &    & 46 & 52 & 63 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The height of the centre of weight of the crane in the stowed position (with horizontal jib) is around 20--35\% of the construction height, the greater construction heights tending more towards the lower percentage and vice versa. The heights are measured relative to the mounting plate (i.e.\ to the upper edge of the post).
+
+\subsubsection*{Inner ceiling of hold}
+
+The holds of bale-cargo vessels are rarely fitted with a ceiling (inner planks) today. The extent of the ceiling is either specified by the shipping company or a value typical for the route is used. Should a ceiling be required, its weight is easy to determine. The equivalent volume of wood in the hold---projected area of hold sides multiplied by $0.05\;\text{m}$ thickness---can be used for side-planking with lattices. The bulkhead ceilings and 10\% of the wood weight for supports must be added to this. Pine wood is normally used for the floor ceiling. Longitudinal layers of planks $0.08\;\text{m}$ thick are secured to $0.04\;\text{m} \times 0.08\;\text{m}$ transverse battens arranged above each frame. In the absence of floor ceilings, the steel plate thickness has to be increased, especially in bulk carriers subjected to loads from grab discharge.
+
+\subsubsection*{Group III Accommodation}
+
+The E\&O in the living quarters include:
+\begin{quote}
+Cabin and corridor walls---if not classed as steel weight. \\
+Deck covering, wall and deck ceiling with insulation. \\
+Sanitary installations and associated pipes. \\
+Doors, windows, portholes. \\
+Heating, ventilation, air-conditioning and associated pipes and trunking. \\
+Kitchens, household and steward's inventory. \\
+Furniture, accommodation inventory.
+\end{quote}
+
+All weights appertaining to the accommodation area can be related to the surface area or the associated volume. The engine casing is not included in the following specifications.
+
+The specific volumetric and area weights increase to some extent with the standard of the facilities, the ship's size and the accommodation area, since a larger accommodation area means an increase in pipe weights of every type. The greater volumes typical of larger ships have an effect on the specific weights per unit area. The specific volumetric and unit area weights are:
+\begin{quote}
+For small and medium-sized cargo ships: $160\text{--}170\;\text{kg/m}^2$ or $60\text{--}70\;\text{kg/m}^3$ \\
+For large cargo ships, large tankers, etc.: $180\text{--}200\;\text{kg/m}^2$ or $80\text{--}90\;\text{kg/m}^3$
+\end{quote}
+
+\subsubsection*{Group IV Miscellaneous}
+
+Group IV comprises the following:
+\begin{quote}
+Anchors, chains, hawsers. \\
+Anchor-handling and mooring winches, chocks, bollards, hawse pipes. \\
+Steering gear, wheelhouse console, control console (excluding rudder body). \\
+Refrigeration plant. \\
+Protection, deck covering outside accommodation area. \\
+Davits, boats and life rafts plus mountings. \\
+Railings, gangway ladders, stairs, ladders, doors (outside accommodation area), manhole covers. \\
+Awning supports, tarpaulins. \\
+Fire-fighting equipment, $\text{CO}_2$ systems, fire-proofing. \\
+Pipes, valves and sounding equipment (outside the engine room and accommodation area). \\
+Hold ventilation system. \\
+Nautical devices and electronic apparatus, signaling systems. \\
+Boatswain's inventory.
+\end{quote}
+
+Weight group IV is primarily a function of the ship's size. There is a less marked dependence on ship type. The weight of this group can be approximated by one of the following formulae:
+\begin{align*}
+W_{IV} &= (L \cdot B \cdot D)^{2/3} \cdot C \qquad 0.18\;\text{t/m}^2 < C < 0.26\;\text{t/m}^2 \\
+W_{IV} &= W_{St}^{2/3} \cdot C \qquad\qquad 1\;\text{t}^{1/3} < C < 1.2\;\text{t}^{1/3}
+\end{align*}
+
+\noindent Other groups: For special ships, parts II and IV may be treated separately, e.g.\ hold insulation and refrigeration in reefers or pipes in tankers.
+
+\subsection*{Centres of mass of E\&O}
+
+\begin{enumerate}
+\item If the weights of component details are given, their mass centres can be calculated or estimated. A moment calculation then determines the centre of mass of the group. Determining details of the weight is advantageous in evaluating:
+  \begin{enumerate}
+  \item Weight.
+  \item Centre of mass.
+  \item Price.
+  \end{enumerate}
+\item If the weight is determined initially as a total, this can be divided up into groups. After estimating the group centres of mass, a moment calculation can be conducted.
+\item Using the centres of mass of similar ships---for the whole area of E\&O. Typical values of the overall centre of mass are:
+  \begin{center}
+  \begin{tabular}{@{}ll@{}}
+  Dry-cargo ships & $\overline{KG}_{MO} = 1.00\text{--}1.05 D_A$ \\
+  Tankers & $\overline{KG}_{MO} = 1.02\text{--}1.08 D_A$ \\
+  \end{tabular}
+  \end{center}
+$D_A$ is the depth increased by the ratio superstructure volume divided by the main deck area, i.e.\ the depth is corrected to include the superstructure by increasing the normal depth by the height of the layer produced by distributing the volume of the superstructure on the main deck.
+\end{enumerate}
+
+\section{Weight of engine plant}
+
+The following components and units form the weight of the engine plant:
+\begin{enumerate}
+\item The propulsion unit itself, consisting of engines with and without gearboxes or of a turbine system incorporating steam boilers.
+\item The exhaust system.
+\item The propellers and energy transmission system incorporating shaft, gearbox, shaft mountings, thrust bearing, stern gland.
+\item The electric generators, the cables to the switchboards and the switchboards themselves.
+\item Pumps, compressors, separators.
+\item Pipes belonging to the engine plant, with fillings. This includes all engine room pipes with filling and bilge pipes located in the double bottom for fuel and ballast.
+\item Evaporator and distilling apparatus.
+\item Disposal units for effluents and waste.
+\item Special mechanisms such as cargo refrigeration and, in tankers, the cargo pump systems.
+\item Gratings, floor plates, ladders, sound, vibration and thermal insulation in the engine room.
+\end{enumerate}
+
+\subsection*{Criteria for selection of the propulsion system}
+
+Choice of the propulsion power is arbitrary. However, it must be sufficient for manoeuvring. The choice of the main propulsion unit is influenced to some extent by the weight of the unit, or the sum of the weights of propulsion unit and fuel. This is particularly the case with fast ships, where the installed weight has a considerable bearing on economic efficiency. In diesel engine drive, the upper power limit is also important. If the power requirement exceeds this limit, one of the following can be applied:
+\begin{enumerate}
+\item Several diesel engines via a gearbox.
+\item Multi-screw propulsion with direct-drive diesels or gearbox.
+\item Gasturbines via a gearbox.
+\end{enumerate}
+
+According to Protz (1965), the following criteria are important in the choice of the propulsion unit:
+\begin{enumerate}
+\item Initial costs.
+\item Functional reliability.
+\item Weight.
+\item Spatial requirements.
+\item Fuel consumption.
+\item Fuel type.
+\item Maintenance costs.
+\item Serviceability.
+\item Manoeuvrability.
+\item Noise and vibration.
+\item Controllability.
+\end{enumerate}
+
+\subsection*{Ways of determining weight}
+
+The weights of the complete engine plant can be determined using the following methods:
+\begin{enumerate}
+\item Using known individual component weights.
+\item Using unit weights from similar complete plants.
+\item As a function of the known main engine weight.
+\item Using weight groups which are easy to determine plus residual weight group.
+\end{enumerate}
+
+\subsubsection*{Using individual weights}
+
+Here the weight of water and oil in pipes, boilers and collecting tanks is part of the engine plant weight. The weights of all engine room installations and small components should also be determined.
+
+\subsubsection*{Engine plant weight using unit weights}
+
+If the weight of the plant is established using unit weights of similar complete plants, these will contain specifications for each detail of the engine plant---even the electrical unit, although there is no direct connection between the weight of the propulsion unit and the electrical unit. Ideally the weights of propulsion and electric unit should be treated separately. If the unit weights of existing ships are used as a basis, these should always be related to the nominal power (100\%). The designs of the systems should be similar in the following respects:
+\begin{enumerate}
+\item Type of propulsion unit (diesel engine, steam turbine, gas turbine).
+\item Type of construction (series engine, V-type engine, steam pressure).
+\item RPM of propulsion unit and propeller.
+\item Size of ship and engine room.
+\item Propulsion power.
+\item Auxiliary power.
+\end{enumerate}
+
+Given these conditions, unit weights, often ranging from below $0.1$ to above $0.2\;\text{t/kW}$, give reliable estimates (Krause and Danckwardt, 1965; Ehmsen, 1974a,b).
+
+\subsubsection*{Determination of engine plant weights from main engine weights (for diesel units)}
+
+Although the determination of the weight of the engine plant as a function of a known main engine weight is in itself a rather imprecise method, it will nevertheless produce good results if basis ship data are available. In the absence of manufacturers' specifications, the following values relating to a `dry' engine (without cooling water and lubricant) can be used as approximate unit weights for diesel engines:
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+slow-speed engines (110--140 rpm) & $0.016\text{--}0.045\;\text{t/kW}$ \\
+medium-speed engines in series (400--500 rpm) & $0.012\text{--}0.020\;\text{t/kW}$ \\
+medium-speed V-type engines (400--500 rpm) & $0.008\text{--}0.015\;\text{t/kW}$ \\
+\end{tabular}
+\end{center}
+
+$C$ is also around the upper limit where ships have substantial additional machinery weight (classed as part of the engine plant), e.g.\ tankers, reefers.
+
+\subsubsection*{Gearbox weights}
+
+Gearbox weights are based on catalogue specifications. Factors influencing the weight include power, thrust, speed input and output, the basic design, i.e.\ integral gearbox, planetary gearbox, and whether the gearbox is cast or welded. For welded single-reduction and integral gearboxes giving a propeller speed of 100 rpm, a power-related weight of $0.003\text{--}0.005\;\text{t/kW}$ can be assumed. Where propeller speeds $n$ are not fixed, values can be chosen within the normal limits:
+\[
+W_{Getr} = 0.34\text{--}0.4 \frac{P_B}{n} \frac{\text{t} \cdot \text{rpm}}{\text{kW}}
+\]
+Cast gearboxes are approximately three times as heavy.
+
+\subsubsection*{The use of weight groups to determine engine plant weight}
+
+Using easily determined weight groups to calculate engine plant weight is primarily suitable for diesel units. The weight of the unit can be divided up as follows:
+
+\begin{enumerate}
+\item Propulsion unit \\
+  \begin{tabular}{@{}ll@{}}
+  Engine--- & using catalogue or unit weight \\
+  Gearbox--- & using catalogue or unit weight \\
+  Shafting--- & (without bearing) using classification length and diameter \\
+   & For material with tensile strength $700\;\text{N/mm}^2$, the diameter \\
+   & of the shaft end piece is: \\
+   & $d = 11.5(P_D/n)^{1/3}$ \quad $d$ in cm, $P_D$ in kW, $n$ in rpm \\
+   & The associated weight is: $M/l\;[\text{t/m}] = 0.081(P_D/n)^{2/3}$ \\
+  Propeller--- & A spare propeller may have to be taken into account. \\
+   & The following formula can be used for normal manganese \\
+   & bronze propellers: \\
+   & $W_{\text{Prop}} = D^3 \cdot K(\text{t/m}^3)$ \\
+   & \quad for fixed-pitch propellers: $K \approx 0.18 A_E/A_0 - (Z - 2)/100$ or \\
+   & \qquad $K \approx (d_s/D) \cdot (1.85 A_E/A_0$ \\
+   & \qquad\quad $-(Z - 2)/100)$ \\
+   & \qquad with $d_s$ the shaft diameter \\
+   & Controllable-pitch propellers for cargo ships $K \approx 0.12\text{--}0.14$ \\
+   & Controllable-pitch propellers for warships $K \approx 0.21\text{--}0.25$ \\
+  \end{tabular}
+
+  Ehmsen (1970) gives weights of controllable-pitch propellers. Fixed-pitch propellers on inland vessels are usually heavier than the formulae indicate---the same applies to ice-strengthened propellers and cast-iron spare propellers.
+
+\item Electrical units \\
+  Generators powered by diesel engines operate via direct-drive at the same speed as the engines. For turbo-generators, the turbine speed is reduced by a gearbox to a speed matching the generator characteristics. The shaft generator arrangement (i.e.\ coupling of generator to the main propulsion system) has the following advantages over an electricity-producing system which incorporates special propulsion units for the generators:
+  \begin{enumerate}
+  \item The electricity is produced by the more efficient main engine.
+  \item The normally cheaper fuel oil of the main engine is used to produce the electricity.
+  \item There is no need for any special servicing or repair work to maintain the generator drive.
+  \end{enumerate}
+
+  The use of a shaft generator often requires constant engine speed. This is only compatible with the rest of the on-board operation if controllable-pitch propellers are used and the steaming distance is not too short. Separate electricity producing units must be installed for port activity and reserve requirements.
+
+  In the weight calculation, the electrical unit weight includes the generators and drive engines, usually mounted on the same base. Switchboards and electric cables inside the engine room are determined as part of `other weights' belonging to the engine plant weight. The weight of diesel units is:
+  \[
+  W_{Agg} = 0.001 \cdot \frac{P}{\text{kW}} \cdot \left( 15 + 0.014 \cdot \frac{P}{\text{kW}} \right)
+  \]
+  The output of the individual unit, not the overall generator output, should be entered in this formula (Wangerin, 1954).
+
+  There are two ways to determine the amount of electricity which generators need to produce:
+  \begin{enumerate}
+  \item Take the sum of the electrical requirements and multiply this with an empirical `simultaneity factor'. Check whether there is enough power for the most important consuming units, which in certain operational conditions have to function simultaneously.
+  \item Determine directly using statistical data (Schreiber, 1977).
+  \end{enumerate}
+
+\item Other weights \\
+  Pumps, pipes, sound absorbers, cables, distributors, replacement parts, stairs, platforms, gratings, daily service tanks, air containers, compressors, degreasers, oil cooler, cooling water system, control equipment, control room, heat and sound insulation in the engine room, water and fuel in pipes, engines and boilers. This weight group is a function of the propulsion power, size of ship and engine room and standard insulation. As a rough estimate:
+  \[
+  M = 0.04\text{--}0.07 P\;\text{t/kW}
+  \]
+  The lower values are for large units of over $10\;\text{MW}$.
+
+\item Special weights---on special ships \\
+  \begin{enumerate}
+  \item Cargo pumps and bulk oil pipes.
+  \item Cargo refrigerating system (including air-cooling system without air ducts). Weights of around $0.0003\;\text{t/(kJ/h)}$ or $0.014\;\text{t/m}^3$ net net volume.
+  \end{enumerate}
+
+  The refrigeration system on refrigeration containerships weighs $\sim 1\;\text{t/40 ft}$ container with brine cooling system, $\sim 0.7\;\text{t/40 ft}$ container with direct vaporization. The air ducts on refrigeration containerships weigh $\sim 0.8\;\text{t/40 ft}$ container with brine cooling system, $\sim 1.37\;\text{t/40 ft}$ container with direct vaporization. The insulation is part of weight group `E\&O'. Its weight, including gratings and bins, is $\sim 0.05\text{--}0.06\;\text{t/m}^3$ net net hold volume, or $1.9\;\text{t/40 ft}$ container when transporting bananas, $1.8\;\text{t/20 ft}$ container when transporting meat.
+\end{enumerate}
+
+\subsection*{Propulsion units with electric power transmission}
+
+The total weight of the unit is greater than in direct-drive or geared transmission. Turbine and diesel-electric units are around 20\% heavier than comparable gearbox units. This extra 20\% takes account of the fact that the primary energy producers must be larger to compensate for the losses in the electrical unit.
+
+\subsection*{Development trends in engine plant weights}
+
+Engine weight has decreased as a result of higher supercharging. The weight of the electrical plant has increased corresponding to the increased electrical consumption. Engine room installations have increased due to automation, engine room insulation and heavy oil systems. (Heavy oil systems are considered worthwhile if the output exceeds $1000\;\text{kW}$ and the operational time 3000 hours per year. The limit fluctuates according to the price situation.)
+
+\subsection*{Centre of mass of the engine plant}
+
+The centre of mass of the engine plant is best determined using the weights of the individual groups.
+
+The centre of mass of the main engine in trunk piston engines is situated at $0.35\text{--}0.45$ of the height above the crank-shaft. In crosshead engines, the centre of mass lies at $0.30\text{--}0.35$ of this remaining height.
+
+Where the engine plant is not arranged symmetrically in the engine room, it is advisable to check the transverse position of the centre of mass. If the eccentricity of the centre of mass results in heeling angles greater than $1\text{--}2^\circ$, the weight distribution should be balanced. This can be done with the aid of settling tanks, which are nearly always filled. Where eccentricity is less marked, balancing can be effected via smaller storage tanks.
+
+\section{Weight margin}
+
+A reserve or design margin is necessary in the weight calculation for the following reasons:
+\begin{enumerate}
+\item Weight tolerances in parts supplied by outside manufacturers, e.g.\ in the thickness of rolled plates and in equipment components.
+\item Tolerances in the details of the design, e.g.\ for cement covering in the peak tanks.
+\item Tolerances in the design calculations and results.
+\end{enumerate}
+
+A recommended weight margin is 3\% of the deadweight of a new cargo ship. If the shipbuilder has little experience in designing and constructing the required type of ship, margins in weight and stability should be increased. This is particularly the case if a passenger ship is being built for the first time. If, however, the design is a reconstruction or similar to an existing ship, the margin can be reduced considerably. Smaller marginal weights are one advantage of series production.
+
+Weight margins should be adequate but not excessive. Margins should not be applied simultaneously to individual weights and collective calculations as it is more appropriate to work with one easily controllable weight margin for all purposes.
+
+It is also advisable to create a margin of stability with the weight margin by placing the centre of mass of the margin weight at around $1.2\overline{KG}$ above the keel. The weight margin can be placed at the longitudinal centre of mass $G$.
+
+New regulations and trends in design lead to increasing weights especially for passenger ships.
+
+\section{References}
+
+\begin{description}
+\item[] \textsc{Carreyette, J.} (1978). Preliminary ship cost estimation. \emph{Trans.\ RINA}, p.\ 235
+\item[] \textsc{Carstens, H.} (1967). Ein neues Verfahren zur Bestimmung des Stahlgewichts von Seeschiffen. \emph{Hansa}, p.\ 1864
+\item[] \textsc{Dudszus, A.} and \textsc{Danckwardt, E.} (1982). \emph{Schiffstechnik}. Verlag Technik, p.\ 243
+\item[] \textsc{Ehmsen, E.} (1963). Schiffswinden und Spille. \emph{Handbuch der Werften}, Vol.\ VII. Hansa, p.\ 300
+\item[] \textsc{Ehmsen, E.} (1970). Schiffsgetriebe, Kupplungen und Verstellpropeller. \emph{Handbuch der Werften}, Vol.\ X. Hansa, p.\ 230
+\item[] \textsc{Ehmsen, E.} (1974a). Schiffsantriebsdieselmotorenwinden und Spille. \emph{Handbuch der Werften}, Vol.\ XII. Hansa, p.\ 220
+\item[] \textsc{Ehmsen, E.} (1974b). Schiffsgetriebe. \emph{Handbuch der Werften}, Vol.\ XII. Hansa, p.\ 250
+\item[] \textsc{Fabarius, H.} (1963). Leichtgut--Ladegeschirr. \emph{Handbuch der Werften}. Vol.\ VII. Hansa, p.\ 168
+\item[] \textsc{Harvald, S. A.} and \textsc{Jensen, J. J.} (1992). Steel weight estimation for ships. \emph{PRADS Conference}, Newcastle. Elsevier Applied Science, p.\ 2.1047
+\item[] \textsc{Henschke, W.} (1952). \emph{Schiffbautechnisches Handbuch}. 1st edn, Vol.\ 1, Verlag Technik, p.\ 577
+\item[] \textsc{Henschke, W.} (1965). \emph{Schiffbautechnisches Handbuch}. 2nd edn, Vol.\ 2, Verlag Technik, pp.\ 465, 467
+\item[] \textsc{Hollenbach, U.} (1994). Method for estimating the steel- and light ship weight in ship design. \emph{ICCAS'94}, Bremen, p.\ 4.17
+\item[] \textsc{Kerlen, H.} (1985). \"Uber den Einflu\ss{} der V\"olligkeit auf die Rumpfstahlkosten von Frachtschiffen. IfS Rep.\ 456, Univ.\ Hamburg
+\item[] \textsc{Krause, A.} and \textsc{Danckwardt, E.} (1965). \emph{Schiffbautechnisches Handbuch}. 2nd edn, Vol.\ 2, Verlag Technik, pp.\ 97, 467
+\item[] \textsc{Miller, D.} (1968). \emph{The Economics of Container Ship Subsystem}. Report No.\ 3, Univ.\ of Michigan
+\item[] \textsc{M\"uller-K\"oster, T.} (1973). Ein Beitrag zur Ermittlung des Stahlgewichts von Aufbauten und Decksh\"ausern von Handelsschiffen im Entwurfsstadium. \emph{Hansa}, p.\ 307
+\item[] \textsc{Murray, J. M.} (1964--1965). Large bulk carriers. \emph{Transactions of the Institution of Engineering and Shipbuilding Scotland, IESS}, \textbf{108}, p.\ 203
+\item[] \textsc{N. N.} (1975). Winterschiffahrt und Eisbrecherhilfe in der n\"ordlichen Ostsee. \emph{Hansa}, p.\ 477
+\item[] \textsc{Protz, O.} (1965), Diesel oder Turbine bei Gro\ss{}tankern, \emph{Hansa}, p.\ 637
+\item[] \textsc{Sato, S.} (1967). Effect of Principle Dimensions on Weight and Cost of Large Ships. Society of Naval Architects and Marine Engineers, New York Metropolitan Section
+\item[] \textsc{Schneekluth, H.} (1972). Zur Frage des Rumpfstahlgewichts und des Rumpfstahlschwerpunkts von Handelsschiffen. \emph{Hansa}, p.\ 1554
+\item[] \textsc{Schneekluth, H.} (1985). \emph{Entwerfen von Schiffen}. Koehler, p.\ 281
+\item[] \textsc{Schreiber, H.} (1977). Statistische Untersuchungen zur Bemessung der Generatorleistung von Handelsschiffen. \emph{Hansa}, p.\ 2117
+\item[] \textsc{Wangerin, A.} (1954). Elektrische Schiffsanlagen. \emph{Handbuch der Werften}. Hansa, p.\ 297
+\item[] \textsc{Watson, D. G. M.} and \textsc{Gilfillan, A. W.} (1977). Some ship design methods. \emph{The Naval Architect}, 4; \emph{Transactions RINA}, \textbf{119}, p.\ 279
+\item[] \textsc{Weberling, E.} (1963). Schiffsentwurf. \emph{Handbuch der Werften}, Vol.\ VII, Hansa
+\item[] \textsc{Weberling, E.} (1965). Schiffsentwurf. \emph{Handbuch der Werften}, Vol.\ VIII, Hansa
+\end{description}
+
+\end{document}

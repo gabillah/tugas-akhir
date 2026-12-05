@@ -1,0 +1,333 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+% ============================================================================
+%  BAB 5 -- CONTINUITY EQUATION  (satu file untuk seluruh bab)
+%  Isi: judul bab + pengantar + Learning Objectives,
+%       Section 5.1 (Mathematical Models of Flow),
+%       5.2 (Infinitesimal Fluid Element Fixed in Space),
+%       5.3 (Finite Control Volume Fixed in Space),
+%       5.4 (Infinitesimal Element Moving With the Fluid),
+%       5.5 (Finite Control Volume Moving With the Fluid),
+%       5.6 (Summary) + References, Self Study Problems.
+%  Dapat dikompilasi sendiri (XeLaTeX) atau lewat ../../main.tex
+% ============================================================================
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{5}
+\babSetup
+
+\setcounter{chapter}{4}
+\chapter{Continuity Equation}
+\hdrBab{5}
+
+In Eulerian fluid mechanics, conservation laws may be set up for four different types of control volumes. A control volume may be infinitesimally small or finite in size. Independent of size, a control volume may be fixed in space or moving along with the flow. In this chapter, we discuss the application of all four types of control volumes to the conservation of mass principle. As a result, we obtain four equivalent mathematical models for the conservation of mass principle known as the continuity equation.
+
+\section*{Learning Objectives}
+
+At the end of this chapter students will be able to:
+\begin{itemize}
+  \item define and apply different types of control volumes
+  \item discuss the conservation of mass principle
+  \item derive and apply the continuity equation
+\end{itemize}
+
+% =========================================================================
+%  5.1 Mathematical Models of Flow
+% =========================================================================
+\section{Mathematical Models of Flow}
+
+\margintitle{Finite, infinitesimal, fixed or moving control volume}
+Different mathematical models may be derived for the same conservation principle. The models differ with respect to the size of the control volume (CV) and whether the control volume is fixed or moving. In total, we have four types of control volumes:
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=2pt]
+  \item infinitesimally small fluid element fixed in space
+  \item finite fluid element fixed in space
+  \item infinitesimally small fluid element moving with the fluid
+  \item finite fluid element moving with the fluid
+\end{enumerate}
+
+Figure~\ref{fig:5-1} shows which combination of fixed or moving and finite or infinitesimal control volume yields which form of the conservation law. Finite control volumes lead to integral forms, whereas infinitesimally small control volumes result in differential forms of the conservation laws. Moving control volumes always contain the same fluid mass but may change their shape. They yield so-called nonconservative forms of the equations. Fixed control volumes cannot change their shape or location. Fluid is passing through the CV and may accumulate or recede in it. The resulting equations are in conservative form.
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig5-1-mathematical-models}}
+  \caption{Four types of mathematical models for fluid flows and the resulting form of the conservation law}
+  \label{fig:5-1}
+\end{figure}
+
+\margintitle{Conservative versus nonconservative}
+The distinction conservative versus nonconservative is rather confusing. It refers to properties of the discretized versions of the equations as they appear in numerical solvers. Although the resulting equations may look different, all forms represent the physical principle of conservation of mass, momentum, or energy. For details see Anderson, Jr. (1995, Chapter 2).
+
+As an example, we will derive mathematical models for the conservation of mass principle for all cases (i) through (iv).
+
+% =========================================================================
+%  5.2 Infinitesimal Fluid Element Fixed in Space
+% =========================================================================
+\section{Infinitesimal Fluid Element Fixed in Space}
+
+The sketch in Figure~\ref{fig:5-2} shows a fixed, infinitesimally small control volume $\mathrm{d}V$. The cube is so small that flow velocities are assumed to be constant across each of its six faces. An arrow on each face indicates the mass flux into and out of the fixed fluid element. The arrows in Figure~\ref{fig:5-2} point in a positive coordinate direction if they are on a positive face of the element and vice versa for negative faces of the element. As a consequence, outflow is considered positive and inflow is considered a negative mass flow rate. Conservation of mass requires that
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig5-2-mass-flux-fluid-element}}
+  \caption{Mass flux through the surface of a fluid element}
+  \label{fig:5-2}
+\end{figure}
+
+\begin{align}
+  \text{time rate \textit{decrease} of mass inside }\mathrm{d}V &= \text{mass flow rate \textit{out} of }\mathrm{d}V\text{ through }\mathrm{d}S \nonumber \\
+  \text{or short}\qquad -C &= B \label{eq:5-1}
+\end{align}
+
+In other words, the negative rate of change of mass $C$ in $\mathrm{d}V$ is equal to the net mass outflow per time unit $B$ over the boundary $\mathrm{d}S$ of the control volume $\mathrm{d}V$.
+
+\margintitle{Net mass flux through surface}
+A mass flow rate or mass flux is measured in kilograms per second. The mass flux across a surface element $\mathrm{d}S$ is equal to the product of density, velocity normal to $\mathrm{d}S$, and the surface area. On the face ABCD of the cube, the normal vector is pointing in negative $x$-direction, i.e.\ $\underline{n} = -\underline{i}$. We get for the mass flux:
+\begin{equation}\label{eq:5-2}
+  \text{mass flux through face ABCD:}\quad -(\rho\,\underline{v}^T \underline{i})\,\mathrm{d}S = -(\rho u)\,\mathrm{d}y\mathrm{d}z
+\end{equation}
+
+On the opposite face EFGH with normal vector $\underline{n} = +\underline{i}$, the mass flow rate per area is expressed as a truncated Taylor series of $\rho\underline{v}$. Then, the mass flux through face EFGH is given by:
+\begin{align}
+  &\text{mass flux through face EFGH:} \nonumber \\
+  &\qquad \left[(\rho\underline{v}) + \frac{\partial(\rho\underline{v})}{\partial x}\,\mathrm{d}x\right]^T \underline{i}\,\mathrm{d}S = \left[(\rho u) + \frac{\partial(\rho u)}{\partial x}\,\mathrm{d}x\right]\mathrm{d}y\mathrm{d}z \label{eq:5-3}
+\end{align}
+
+Application of the Taylor series avoids introducing additional unknowns.
+
+Summing the mass flow rates in $x$-direction (\ref{eq:5-2}) and (\ref{eq:5-3}) yields:
+\begin{align}
+  -(\rho u)\,\mathrm{d}y\mathrm{d}z + \left[(\rho u) + \frac{\partial(\rho u)}{\partial x}\,\mathrm{d}x\right]\mathrm{d}y\mathrm{d}z &= \left(-\rho u + \rho u + \frac{\partial(\rho u)}{\partial x}\mathrm{d}x\right)\mathrm{d}y\mathrm{d}z \nonumber \\
+  &= \frac{\partial(\rho u)}{\partial x}\,\mathrm{d}x\mathrm{d}y\mathrm{d}z \nonumber \\
+  &= \frac{\partial(\rho u)}{\partial x}\,\mathrm{d}V \label{eq:5-4}
+\end{align}
+
+The resulting mass fluxes for the remaining four faces are:
+\begin{align}
+  y\text{-direction, faces AEHB and CGFD:}\quad &\frac{\partial(\rho v)}{\partial y}\,\mathrm{d}V \label{eq:5-5} \\
+  z\text{-direction, faces ADFE and BHGC:}\quad &\frac{\partial(\rho w)}{\partial z}\,\mathrm{d}V \label{eq:5-6}
+\end{align}
+
+The sum of Equations~(\ref{eq:5-4}), (\ref{eq:5-5}), and (\ref{eq:5-6}) is equal to the total mass flow rate over the surface $\mathrm{d}S$:
+\begin{equation}\label{eq:5-7}
+  B = \left[\frac{\partial(\rho u)}{\partial x} + \frac{\partial(\rho v)}{\partial y} + \frac{\partial(\rho w)}{\partial z}\right]\mathrm{d}V
+\end{equation}
+
+\margintitle{Rate of change of mass}
+For the rate of change of mass in $\mathrm{d}V$ on the left-hand side of Equation~(\ref{eq:5-1}), we first determine the total mass contained in $\mathrm{d}V$:
+\begin{equation}\label{eq:5-8}
+  \mathrm{d}m = \rho\,\mathrm{d}V = \rho\,\mathrm{d}x\mathrm{d}y\mathrm{d}z
+\end{equation}
+
+We choose a fluid element $\mathrm{d}V$ so small that the density $\rho$ may be assumed constant throughout $\mathrm{d}V$.
+
+The control volume $\mathrm{d}V$ is fixed in space. As a consequence, $\mathrm{d}V$ does not change over time and the rate of change of mass will be
+\begin{equation}\label{eq:5-9}
+  C = \frac{\partial m}{\partial t} = \frac{\partial \rho}{\partial t}\mathrm{d}V
+\end{equation}
+
+We now state the conservation of mass by equating $-C$ and $B$:
+\begin{equation}\label{eq:5-10}
+  -\frac{\partial \rho}{\partial t}\mathrm{d}V = \left[\frac{\partial(\rho u)}{\partial x} + \frac{\partial(\rho v)}{\partial y} + \frac{\partial(\rho w)}{\partial z}\right]\mathrm{d}V
+\end{equation}
+or after division by the volume $\mathrm{d}V$
+\begin{equation}\label{eq:5-11}
+  \frac{\partial \rho}{\partial t} + \frac{\partial(\rho u)}{\partial x} + \frac{\partial(\rho v)}{\partial y} + \frac{\partial(\rho w)}{\partial z} = 0
+\end{equation}
+
+\margintitle{Continuity equation (differential, conservative)}
+Introducing the Nabla operator yields
+\begin{equation}\label{eq:5-12}
+  \frac{\partial \rho}{\partial t} + \underline{\nabla}^T(\rho\underline{v}) = 0
+\end{equation}
+Equation~(\ref{eq:5-12}) represents the conservative, differential form of the continuity equation.
+
+% =========================================================================
+%  5.3 Finite Control Volume Fixed in Space
+% =========================================================================
+\section{Finite Control Volume Fixed in Space}
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig5-3-finite-volume-flux}}
+  \caption{Flux through the surface $S$ of a finite volume $V$ fixed in space}
+  \label{fig:5-3}
+\end{figure}
+
+Next, we investigate a finite control volume $V$ that is fixed in space (Figure~\ref{fig:5-3}). $S$ denotes the surface enclosing the control volume $V$. If mass is neither produced nor destroyed within the control volume $V$, conservation of mass requires that
+\begin{align}
+  \text{time rate \textit{decrease} of mass inside }V &= \text{net mass flow rate \textit{out} of }V\text{ through }S \nonumber \\
+  \text{or short}\qquad -C &= B \label{eq:5-13}
+\end{align}
+
+\margintitle{Net mass flux through surface}
+We begin again with the mass flux $B$ across the control surface $S$. The orientation of the surface is defined by its normal vector $\underline{n}$. By definition, the normal vector is of unit length $|\underline{n}| = 1$ and points out of the fluid domain. The mass flow rate through an infinitesimally small part $\mathrm{d}S$ of the surface is a function of its size and the fluid velocity normal to the surface element:
+\begin{equation}\label{eq:5-14}
+  \rho\,v_n\mathrm{d}S = \rho\,\underline{v}^T \mathrm{d}\underline{S} = \rho\,\underline{v}^T \underline{n}\,\mathrm{d}S
+\end{equation}
+The dot product $v_n = \underline{v}^T \underline{n}$ yields the component of the velocity vector, which points in the direction of the normal vector.
+
+The net mass flow rate through all of $S$ is obtained by integrating Equation~(\ref{eq:5-14}):
+\begin{equation}\label{eq:5-15}
+  B = \iint\limits_{S} \rho\,\underline{v}^T \underline{n}\,\mathrm{d}S
+\end{equation}
+If the integrand is positive, mass leaves the control volume $V$.
+
+\margintitle{Rate of change of mass}
+The mass contained in a fluid element is $\mathrm{d}m = \rho\,\mathrm{d}V$. The total mass in $V$ will be
+\begin{equation}\label{eq:5-16}
+  \int \mathrm{d}m = \iiint\limits_{V} \rho\,\mathrm{d}V
+\end{equation}
+The rate of change with respect to time is:
+\begin{equation}\label{eq:5-17}
+  C = \frac{\partial}{\partial t}\iiint\limits_{V} \rho\,\mathrm{d}V = \iiint\limits_{V} \frac{\partial \rho}{\partial t}\,\mathrm{d}V
+\end{equation}
+Since the volume $V$ is fixed in space, i.e.\ its limits do not change over time, interchanging integration and time differentiation is allowed.
+
+\margintitle{Continuity equation (integral, conservative)}
+In summary, we have $-C = B$ or
+\begin{equation}\label{eq:5-18}
+  -\iiint\limits_{V} \frac{\partial \rho}{\partial t}\,\mathrm{d}V = \iint\limits_{S} \rho\,\underline{v}^T \underline{n}\,\mathrm{d}S
+\end{equation}
+This is the integral, conservative form of the continuity equation.
+
+% =========================================================================
+%  5.4 Infinitesimal Element Moving With the Fluid
+% =========================================================================
+\section{Infinitesimal Element Moving With the Fluid}
+
+Next, we consider an infinitesimally small fluid element $\mathrm{d}V$ moving with the flow. By definition, it always contains the same amount of fluid. However, it may change its shape over time. Since the mass in $\mathrm{d}V$ is constant, its substantial derivative must vanish.
+\begin{equation}\label{eq:5-19}
+  \frac{\mathrm{D}(\mathrm{d}m)}{\mathrm{D}t} = 0
+\end{equation}
+
+We expand the substantial derivative of $\mathrm{d}m = \rho\mathrm{d}V$ by applying the product rule:
+\begin{equation}\label{eq:5-20}
+  \frac{\mathrm{D}(\rho\,\mathrm{d}V)}{\mathrm{D}t} = \mathrm{d}V\frac{\mathrm{D}\rho}{\mathrm{D}t} + \rho\,\frac{\mathrm{D}(\mathrm{d}V)}{\mathrm{D}t} = 0
+\end{equation}
+
+Division by $\mathrm{d}V$ yields:
+\begin{equation}\label{eq:5-21}
+  \frac{\mathrm{D}\rho}{\mathrm{D}t} + \rho\left[\frac{1}{\mathrm{d}V}\frac{\mathrm{D}(\mathrm{d}V)}{\mathrm{D}t}\right] = 0
+\end{equation}
+
+\margintitle{Continuity equation (differential, nonconservative)}
+The term in brackets is the divergence of the velocity field (4.23): $\operatorname{div}\underline{v} = \underline{\nabla}^T \underline{v}$
+\begin{equation}\label{eq:5-22}
+  \frac{\mathrm{D}\rho}{\mathrm{D}t} + \rho\underline{\nabla}^T \underline{v} = 0
+\end{equation}
+We obtained the differential, nonconservative form of the continuity equation.
+
+% =========================================================================
+%  5.5 Finite Control Volume Moving With the Fluid
+% =========================================================================
+\section{Finite Control Volume Moving With the Fluid}
+
+\margintitle{Continuity equation (integral, nonconservative)}
+Finally, a very simple case! By definition, the mass in the moving finite control volume $V$ does not change. Think of a weather balloon released into the atmosphere. It contains a fixed amount of helium, which expands as the outside pressure decreases with increasing altitude. At take-off it will be slack and will burst eventually at high altitude when the pressure difference becomes too great.
+
+The total mass in the control volume $V$ is
+\begin{equation}\label{eq:5-23}
+  m = \iiint\limits_{V} \rho\,\mathrm{d}V
+\end{equation}
+
+If the mass does not change over time, its total derivative must vanish.
+\begin{equation}\label{eq:5-24}
+  \frac{\mathrm{D}m}{\mathrm{D}t} = \frac{\mathrm{D}}{\mathrm{D}t}\iiint\limits_{V} \rho\,\mathrm{d}V = 0
+\end{equation}
+This is the continuity equation in its integral, nonconservative form.
+
+% =========================================================================
+%  5.6 Summary
+% =========================================================================
+\section{Summary}
+
+Despite the different appearances, all four forms of the continuity equation express the same physical principle: conservation of mass. With rigorous mathematical transformations, each form can be converted into the others.
+
+\margintitle{Conversion}
+For instance, the integral, conservative form of Equation~(\ref{eq:5-18}) may be converted into the differential, conservative form of the continuity Equation~(\ref{eq:5-12}). As a first step, we move the integrals in Equation~(\ref{eq:5-18}) onto the same side.
+\[
+  \iiint\limits_{V} \frac{\partial \rho}{\partial t}\,\mathrm{d}V + \iint\limits_{S} \rho\,\underline{v}^T \underline{n}\,\mathrm{d}S = 0
+\]
+
+With the help of the divergence theorem (4.20), the surface integral may be converted into a volume integral.
+\[
+  \iiint\limits_{V} \frac{\partial \rho}{\partial t}\,\mathrm{d}V + \iiint\limits_{V} \underline{\nabla}^T(\rho\,\underline{v})\,\mathrm{d}V = 0
+\]
+
+Both volume integrals have the same limits. Therefore, they may be combined.
+\begin{equation}\label{eq:5-25}
+  \iiint\limits_{V} \left[\frac{\partial \rho}{\partial t} + \underline{\nabla}^T(\rho\,\underline{v})\right]\mathrm{d}V = 0
+\end{equation}
+
+In general, a vanishing integral does not imply that the integrand must be zero as well. Just check the sine function $\sin(x)$ and its definite integral with limits $0$ and $2\pi$. However, we know that the conservation of mass principle must hold true in any control volume, i.e.\ it must hold true not only in $V$ but also in any subdivision of $V$. As a consequence, the integrand must vanish in any infinitesimally small part of $V$ and the integrand must be zero everywhere:
+\begin{equation*}
+  \frac{\partial \rho}{\partial t} + \underline{\nabla}^T(\rho\,\underline{v}) = 0 \tag{\ref{eq:5-12}}
+\end{equation*}
+This is, of course, the differential, conservative form of the continuity equation from page~53. Anderson, Jr. (1995) presents additional conversions.
+
+\margintitle{Application}
+The continuity equation has immediate engineering applications. Study the flow of water through the contraction nozzle depicted in Figure~\ref{fig:5-4}.
+
+As a simplification, we assume that the flow velocity vectors are constant across inlet \tikz[baseline=(char.base)]{\node[shape=circle,draw,inner sep=0.8pt,font=\scriptsize] (char) {1};} and outlet \tikz[baseline=(char.base)]{\node[shape=circle,draw,inner sep=0.8pt,font=\scriptsize] (char) {2};}. The task is to find the outlet velocity as a function of the geometry and inlet velocity. Obviously, the nozzle is a finite, fixed control volume. Hence, the continuity equation~(\ref{eq:5-18}) in its conservative integral form applies.
+
+\setcounter{figure}{3}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig5-4-contraction-nozzle}}
+  \caption{Flow through a contraction nozzle}
+  \label{fig:5-4}
+\end{figure}
+
+Water is considered incompressible, i.e.\ if the temperature does not change, the density is constant and its time derivative vanishes.
+\[
+  \text{because of}\quad \frac{\partial \rho}{\partial t} = 0 \quad \text{the volume integral vanishes:}\quad \iiint\limits_{V} \frac{\partial \rho}{\partial t}\,\mathrm{d}V = 0
+\]
+
+The continuity Equation~(\ref{eq:5-18}) converts into
+\[
+  0 = \iint\limits_{S} \rho\,\underline{v}^T \underline{n}\,\mathrm{d}S
+\]
+This means that the net flow rate across the boundary $S$ of the control volume is zero. In other words, since no fluid may escape through the nozzle wall, the inflow must be equal to the outflow.
+\[
+  0 = \iint\limits_{A_1} \rho\,\underline{v}_1^T \underline{n}_1\,\mathrm{d}S + \iint\limits_{A_2} \rho\,\underline{v}_2^T \underline{n}_2\,\mathrm{d}S
+\]
+
+We substitute the vectors from Figure~\ref{fig:5-4} into this equation and execute the dot products.
+\[
+  0 = \iint\limits_{A_1} -\rho\,\bar{u}_1\,\mathrm{d}S + \iint\limits_{A_2} \rho\,\bar{u}_2\,\mathrm{d}S
+\]
+
+As stated above, the velocities $\bar{u}_1$ and $\bar{u}_2$ are assumed constant across inlet and outlet respectively. Consequently, the velocities may be extracted and the surface integrals result in the inlet and outlet cross section areas.
+\[
+  0 = -\rho\,\bar{u}_1\,A_1 + \rho\,\bar{u}_2\,A_2
+\]
+Therefore,
+\[
+  A_1\,\bar{u}_1 = A_2\,\bar{u}_2
+\]
+and we find that the outlet velocity is proportional to the ratio of inlet to outlet cross section areas.
+\[
+  \bar{u}_2 = \frac{A_1}{A_2}\,\bar{u}_1
+\]
+If $A_1 > A_2$, the velocity will increase, i.e.\ $\bar{u}_2 > \bar{u}_1$. For $A_1/A_2 = 2.5$ and $\bar{u}_1 = 5.0\text{ m/s}$, we get $\bar{u}_2 = 12.5\text{ m/s}$.
+
+% =========================================================================
+%  References & Self Study Problems
+% =========================================================================
+\subsection*{References}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Anderson, Jr., J. (1995). \textit{Computational fluid dynamics -- The basics with applications}. McGraw-Hill, Inc., New York, NY.\par}
+
+\section*{Self Study Problems}
+
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item A balloon is completely filled with water and thrown into a river. What type of control volume does it represent?
+  \item Convert the differential, nonconservative form of the continuity equation~(\ref{eq:5-22}) into its differential, conservative form~(\ref{eq:5-12}). Justify the mathematical operation in every step.
+  \item Convert the integral, nonconservative form of the continuity equation~(\ref{eq:5-24}) into its integral, conservative form~(\ref{eq:5-18}). Justify the mathematical operation in every step. \textit{Hint: make use of the divergence theorem.}
+\end{enumerate}
+
+\end{document}

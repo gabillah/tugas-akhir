@@ -1,0 +1,32 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+% ============================================================================
+%  20-dan-daftar_isi.tex
+%  "main mini" Bab 20 (Wave Theory): Daftar Isi + seluruh bab 20.
+%  Berkas  : 20-wave-theory.tex  (di folder yang sama dengan berkas ini)
+%
+%  Kompilasi (buka berkas ini di TeXworks, mesin XeLaTeX):
+%     XeLaTeX -> XeLaTeX   (daftar pustaka bab ini diketik manual, BibTeX tidak perlu)
+% ============================================================================
+\documentclass[12pt,a4paper,oneside,openright,onecolumn]{book}
+\usepackage{subfiles}
+\input{../../preamble}
+
+\begin{document}
+\hdrBab{20}   % header halaman Daftar Isi = WAVE THEORY
+\frontmatter
+\clearpage
+\tableofcontents
+\clearpage
+
+\gridMulai
+
+\mainmatter
+
+\subfile{20-wave-theory}
+
+% Kunci pengisi: BibTeX berhenti dengan galat "I found no \citation commands" jika tidak ada satu pun \cite.
+\nocite{tanpa_kutipan}
+\bibliography{../../references}
+
+\end{document}

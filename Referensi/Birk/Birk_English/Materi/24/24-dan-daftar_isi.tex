@@ -1,0 +1,32 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+% ============================================================================
+%  24-dan-daftar_isi.tex
+%  "main mini" Bab 24 (Wave Energy and Wave Propagation): Daftar Isi + seluruh bab 24.
+%  Berkas  : 24-wave-energy-and-wave-propagation.tex  (di folder yang sama dengan berkas ini)
+%
+%  Kompilasi (buka berkas ini di TeXworks, mesin XeLaTeX):
+%     XeLaTeX -> XeLaTeX   (daftar pustaka bab ini diketik manual, BibTeX tidak perlu)
+% ============================================================================
+\documentclass[12pt,a4paper,oneside,openright,onecolumn]{book}
+\usepackage{subfiles}
+\input{../../preamble}
+
+\begin{document}
+\hdrBab{24}   % header halaman Daftar Isi = WAVE ENERGY AND WAVE PROPAGATION
+\frontmatter
+\clearpage
+\tableofcontents
+\clearpage
+
+\gridMulai
+
+\mainmatter
+
+\subfile{24-wave-energy-and-wave-propagation}
+
+% Kunci pengisi: BibTeX berhenti dengan galat "I found no \citation commands" jika tidak ada satu pun \cite.
+\nocite{tanpa_kutipan}
+\bibliography{../../references}
+
+\end{document}

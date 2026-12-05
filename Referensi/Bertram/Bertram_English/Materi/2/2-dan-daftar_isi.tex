@@ -1,0 +1,31 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+% ============================================================================
+%  2-dan-daftar_isi.tex
+%  Standalone main for Chapter 2 (Hull form): Table of Contents + Chapter 2.
+%  Source  : 2-hull-form.tex  (in the same folder)
+%
+%  Compilation (XeLaTeX -> XeLaTeX):
+% ============================================================================
+\documentclass[12pt,a4paper,oneside,openright,onecolumn]{book}
+\usepackage{subfiles}
+\input{../../preamble}
+
+\begin{document}
+\hdrBab{2}   % header for Table of Contents = HULL FORM
+\frontmatter
+\clearpage
+\tableofcontents
+\clearpage
+
+\gridMulai
+
+\mainmatter
+
+\subfile{2-hull-form}
+
+% Filler key so BibTeX does not error if no \cite is used.
+\nocite{tanpa_kutipan}
+\bibliography{../../references}
+
+\end{document}

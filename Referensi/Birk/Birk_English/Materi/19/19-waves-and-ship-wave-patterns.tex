@@ -1,0 +1,257 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{19}
+\babSetup
+
+\setcounter{chapter}{18}
+\chapter{Waves and Ship Wave Patterns}
+\hdrBab{19}
+
+Ships generate a very distinctive wave pattern, also known as the Kelvin wave pattern in honor of William Thomson's (Lord Kelvin, \textsuperscript{*}1824 -- \dag 1907) efforts in developing a suitable theory (Thomson, Lord Kelvin). This chapter discusses basic properties of waves and the Kelvin wave pattern utilizing results of linear wave theory. This may serve as a foundation for our more detailed discussion of linear wave theory in subsequent chapters.
+
+\section*{Learning Objectives}
+At the end of this chapter students will be able to:
+\begin{itemize}
+  \item discuss basic wave descriptors like wave height, wave length, and wave period.
+  \item understand the phenomenon of wave dispersion
+  \item distinguish phase velocity and group velocity
+  \item describe ship wave patterns
+\end{itemize}
+
+\section{Wave Length, Period, and Height}
+\margintitle{Free surface waves}
+Before discussing the ship wave pattern itself, we will review some basic properties of water waves. The surface separating the liquid water from the gaseous air is free of parallel shear stresses when the fluids are in equilibrium. In physics, this is called a free surface. Changes in pressure at the free surface, e.g. due to wind or a moving object, create waves, which subsequently propagate across the water surface.
+
+\margintitle{Wave profile}
+Cutting through the water surface parallel to the direction of propagation reveals the wave elevation $\zeta$, which measures the deviation from the calm water level $z = 0$. The wave profile will resemble the solid curve shown in Figure~\ref{fig:19-1}.
+
+\margintitle{Wave length and height}
+The horizontal distance between two wave crests marks the wave length $L_w$. The maximum vertical distance between wave trough and wave crest defines the wave height $H$. Note that the vertical scale is enlarged in Figure~\ref{fig:19-1}. Typically waves have steepness ratios of $H/L_w$ less than $0.05$. In theory, waves will break once they reach a wave steepness of $H/L_w = 1/7$, but usually break before they reach this limit (Michell, 1893).
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig19-1-wave-length-height}}
+  \caption{Definition of wave length $L_w$ and wave height $H$; the vertical scale is exaggerated}
+  \label{fig:19-1}
+\end{figure}
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig19-2-harmonic-wave-elevation}}
+  \caption{Surface elevation of a harmonic, long-crested wave}
+  \label{fig:19-2}
+\end{figure}
+
+\margintitle{Regular, long-crested waves}
+In simulations, we often repeat the same wave profile over and over again: a regular wave. Natural waves are irregular and have to be described by probabilistic methods. Furthermore, the wave profile is assumed to be the same in every plane parallel to the direction of propagation. The crests and troughs of this long-crested wave stretch to infinity in the transverse direction. In linear wave theory, the actual wave profile is approximated by a cosine function.
+\begin{equation}
+  \zeta(z, t) = \zeta_a \cos(kx - \omega t)
+  \label{eq:19-1}
+\end{equation}
+This simplified, harmonic wave is represented in Figure~\ref{fig:19-1} by the dashed curve. Note that the wave crest of the real wave profile is higher than the wave trough is deep. The wave trough is wider than the wave crest.
+
+\margintitle{Wave amplitude}
+In Equation~\eqref{eq:19-1}, $\theta = kx - \omega t$ defines the phase of a wave. Figure~\ref{fig:19-2} shows the wave elevation $\zeta(x, t)$ for one cycle $\theta \in [0, 2\pi]$ from wave crest to wave crest. Since the cosine function is limited to values between $\pm 1$, the wave elevation takes values between $\pm \zeta_a$. Thus, the total range of values for a harmonic wave is two times the wave amplitude $\zeta_a$. The wave amplitude is always positive and defines the maximum deviation of the wave elevation from its mean value $z = 0$.
+
+\margintitle{Wave crests and troughs}
+Wave crests (maxima of $\zeta$) occur at phases equal to even multiples of $\pi$, i.e. $0$, $2\pi$, $4\pi$, etc.:
+\[
+  \max(\zeta(\theta)) = +\zeta_a \qquad \text{for } \theta = 2k\pi \text{ with } k = 0, 1, 2, \dots
+\]
+Wave troughs (minima of $\zeta$) occur when the phase $\theta$ is equal to odd multiples of $\pi$. For harmonic waves, the wave height $H$ is equal to twice the wave amplitude.
+\begin{equation}
+  H = 2\zeta_a
+  \label{eq:19-2}
+\end{equation}
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig19-3-wave-recording-fixed-x}}
+  \caption{Recording of surface elevation of a harmonic, long-crested wave at a fixed position ($x = 0$)}
+  \label{fig:19-3}
+\end{figure}
+
+\margintitle{Wave period}
+Let us consider a wave probe which records the free surface elevation $\zeta(t)$ as a function of time at the fixed position $x = 0$ (Figure~\ref{fig:19-3}). The time that passes between the recording of one wave crest and the next subsequent wave crest is the wave period $T$.
+
+\margintitle{Wave frequency}
+The completion of a single cycle during one period $T$ requires a change in phase of $\Delta\theta$ equal to two $\pi$.
+\[
+  \Delta\theta = 2\pi = (kx - \omega t)_{(x=0, t=T)} = -\omega T
+\]
+In other words, the wave frequency $\omega$ is reciprocal to the wave period $T$.
+\begin{equation}
+  \omega = \frac{2\pi}{T} \qquad\qquad T = \frac{2\pi}{\omega}
+  \label{eq:19-3}
+\end{equation}
+As an angular frequency, the wave frequency measures how much of a single wave cycle is happening in $2\pi$ seconds. Its physical unit is [1/s], however, we often denote it as [rad/s] to distinguish it from a frequency measured in $\text{Hz} = 1/\text{s}$. A wave frequency of $\omega = 1\text{ rad/s}$ means a cycle is completed in $T = 2\pi\text{ s}$ or approximately $6.283$ seconds. With a wave frequency of $\omega = 0.5\text{ rad/s}$, only half of the cycle is completed within $2\pi \approx 6.283$ seconds. The period of this wave would be $T = 4\pi\text{ s} = 12.566$ seconds. Typical wave frequencies for ocean and ship generated waves are in the range of $0.1\text{ rad/s}$ to $2.0\text{ rad/s}$.
+
+\margintitle{Wave length}
+If we take a photograph with a very short exposure time, the wave is captured as a function of space $x$. For convenience, we choose the time $t = 0$. Cutting through the wave in direction of wave progression $x$ reveals the wave length $L_w$ (see Figure~\ref{fig:19-4}). If the wave length is long, the wave is called long. As we will show later, long waves also have a high wave period (small frequency). Short waves have small wave periods and high wave frequencies.
+
+\setcounter{figure}{3}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig19-4-wave-spatial-extension}}
+  \caption{Spatial extension of surface elevation of a linear, harmonic, long-crested wave captured at time ($t = 0$)}
+  \label{fig:19-4}
+\end{figure}
+
+\margintitle{Wave number}
+At any selected point in time $t$, the change in phase of $\Delta\theta$ from one wave crest to the other is still equal to $2\pi$.
+\[
+  \Delta\theta = 2\pi = (kx - \omega t)_{(x=L_w, t=0)} = k L_w
+\]
+The wave number $k$ is the spatial equivalent to the wave frequency. Wave number and wave length are reciprocal.
+\begin{equation}
+  k = \frac{2\pi}{L_w} \qquad\qquad L_w = \frac{2\pi}{k}
+  \label{eq:19-4}
+\end{equation}
+The wave number expresses how much of the wave length fits into a distance of $2\pi$ meter. Wave numbers are noted in the unit 1/m. Some prefer the unit rad/m to indicate the factor $2\pi$. A wave frequency of $k = 1\text{ rad/m}$ is equivalent to a wave length of $L_w = 2\pi\text{ m} \approx 6.283$ meter. With a wave number of $k = 0.1\text{ rad/m}$, a wave is approximately $62.83$ meters long and a tenth of it fits into $2\pi$ meters. Since a wave length is always a positive distance, wave numbers are positive as well.
+
+\margintitle{Phase velocity}
+A wave travels one wave length during one wave period. Therefore, the speed of propagation of a water wave is
+\begin{equation}
+  c = \frac{L_w}{T} = \frac{\omega}{k}
+  \label{eq:19-5}
+\end{equation}
+If you move in lockstep with a wave crest or any other point along the wave, you have to move with velocity $c$. Since you will have a constant phase relationship to the wave, the velocity of wave propagation is known as phase velocity.
+
+\section{Fundamental Observations}
+\margintitle{Wave groups}
+When you throw a pebble into a calm pond, a group of waves is created. Figure~\ref{fig:19-5} shows the vertical displacement of the water surface $\zeta$ along the wave group. As the waves propagate and expand in the form of concentric circles, three observations can be made:
+
+\setcounter{figure}{4}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig19-5-wave-group-snapshot}}
+  \caption{A snapshot of the wave elevation in a wave group}
+  \label{fig:19-5}
+\end{figure}
+
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=3pt]
+  \item Long waves propagate faster than short waves, i.e. if $L_{w1} > L_{w2}$ then $c_1 > c_2$.
+  \item At the front of the wave group, wave amplitude diminishes until the wave vanishes, whereas at the end of the wave group, waves seem to emerge from nothing.
+  \item The waves seem to travel from the back to the front of the group, while the envelope of the wave group moves slower than the individual waves.
+\end{enumerate}
+
+\margintitle{Wave dispersion}
+The first observation (i) is known as wave dispersion. Sound waves of varying frequency all travel with a constant speed, i.e. the speed of sound. Electromagnetic waves of different frequency propagate with the speed of light. In contrast, water waves with small wave frequency (long waves) travel faster than short waves with high wave frequency. Very long waves, like the ones created by tsunamis, may cross whole oceans in a few hours. The phase velocity is also influenced by the water depth $h$. We will derive the exact relationship between wave frequency, water depth, and phase velocity in Section 22.3.
+
+\margintitle{Wave energy}
+Observation (ii) is related to the energy transport in waves. Chapter 24 presents a detailed discussion of wave energy and wave propagation. For now, it may suffice to state that waves contain two types of energy:
+\begin{itemize}
+  \item kinetic energy -- water particles underneath a wave move in elliptical paths. Since water particles have mass and velocity, they possess kinetic energy.
+  \item potential energy -- the up and down of the free surface contains potential energy comparable to the energy of a pendulum. However, potential wave energy propagates with the wave.
+\end{itemize}
+The water is initially at rest in front of the wave group. For the water particles to assume the motion characteristic to waves, potential energy is converted into kinetic energy at the front of the wave. As a consequence, the wave amplitude diminishes. At the back of the wave group, kinetic energy is converted into potential energy and waves emerge. Once all kinetic energy has been converted into potential energy and transported away, the water is at rest again.
+
+\margintitle{Viscous effects}
+Viscosity of the water will dissipate some wave energy during this process. This is especially true for waves of very short length ($< 0.1\text{ m}$), so-called capillary waves. They are also affected by surface tension. Ship and ocean waves have longer wave lengths, and the effects of surface tension and viscosity may be neglected for many engineering applications.
+
+\margintitle{Group velocity}
+The observations (ii) and (iii) are connected. Individual waves travel with their respective phase velocity $c$. As the wave group approaches, water particles are set in motion, but more or less come to rest in their initial position once the wave group has passed. This means that only the potential energy propagates. As we will discuss in Chapter 24, wave energy travels at the group velocity $c_G$. On deep water it is just half of the phase velocity. The envelope of a wave group reflects the reduced speed of the energy transport. For that reason, you will see waves emerge from the back of the wave group, travel through the group to the front, and finally diminish because their energy is used to set water particles in motion. The relationship between group and phase velocity affects the formation of the Kelvin wave pattern, which we will discuss in the following section.
+
+\margintitle{Wave superposition}
+Next time you pass a quiet pond, throw two pebbles into the water a few yards apart. Watch how the two systems of radiated circular waves spread and interact. For the most part, they will just pass each other and continue on undisturbed. A notable change will occur only if the superposition of waves causes wave breaking. You may notice that the waves appear to be circular after a short distance, no matter what the shapes of the pebbles were.
+
+\section{Kelvin Wave Pattern}
+Anything moving at or close enough to the water surface creates waves: You may drag a stick through the water, watch a swan glide across a pond, or observe a koi swimming just underneath the water surface. In all cases, you will observe the wave pattern that is characteristic to all ships traveling the world's oceans, lakes, and rivers.
+
+Thomson (Lord Kelvin) studied the wave pattern created by a traveling point disturbance (Figure~\ref{fig:19-6}). The solid curves represent lines of constant phase, like the position of wave crests. The parametric equations in Figure~\ref{fig:19-6} have been used to create the plot. They represent an approximation of the rather complicated mathematics behind this problem. From Figure~\ref{fig:19-6} and observation, the following features may be discerned for wave patterns:
+
+\setcounter{figure}{5}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig19-6-kelvin-wave-pattern}}
+  \caption{Kelvin wave pattern in deep water}
+  \label{fig:19-6}
+\end{figure}
+
+\begin{itemize}
+  \item \margintitle{Kelvin angle}Waves appear only in a triangular region behind the vessel. Wave elevations rapidly diminish outside of the triangle. In deep water, the interior angle at the tip is 38.94 degrees and is known as the Kelvin angle.
+  \item \margintitle{Kelvin wave pattern}The Kelvin wave pattern consists of two types of waves: divergent waves and transverse waves. We also call the divergent waves `diagonal waves' and the transverse waves `following waves.' Divergent waves appear at the sides of the wave pattern and travel away from the ship's path. Transverse waves follow the ship with their crests and troughs aligned perpendicular to the ship's course.
+  \item \margintitle{Waves follow the ship}Observed from a moving boat, the wave pattern appears to be stationary, which means that the waves themselves propagate with ship speed in the direction of the ship's forward motion.
+  \item \margintitle{Ship speed determines wave length}The wave length $L_w$ depends on the ship's speed and, in some cases, also on the water depth (Figure~\ref{fig:19-7}). The faster a vessel sails, the longer its waves become.
+  \item \margintitle{Wave breaking}Especially at higher speeds or with blunt bows, waves near the bow break, like the waves rolling onto a beach.
+\end{itemize}
+
+\setcounter{figure}{6}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig19-7-kelvin-pattern-velocity}}
+  \caption{Change of Kelvin wave pattern with increasing velocity on deep water}
+  \label{fig:19-7}
+\end{figure}
+
+Linear wave theory provides a relationship for wave length $L_w$ and wave phase velocity $c$.
+\begin{equation}
+  L_w = 2\pi \frac{c^2}{g \tanh(kh)}
+  \label{eq:19-6}
+\end{equation}
+On deep water, the product of wave number $k$ and water depth $h$ is larger than $\pi$, i.e. $kh > \pi$ and $\tanh(k\,h) \approx 1$. The transverse waves progress with the same speed as the disturbance, i.e. $c = v_S$ or
+\begin{equation}
+  c^2 = v_S^2 = Fr^2 g L_{WL}
+  \label{eq:19-7}
+\end{equation}
+We substitute Equation~\eqref{eq:19-7} into \eqref{eq:19-6} and obtain a formula which provides the length of transverse waves as a function of Froude number for deep water.
+\begin{equation}
+  L_w = 2\pi Fr^2 L_{WL} \qquad \text{for } kh > \pi
+  \label{eq:19-8}
+\end{equation}
+
+The photo in Figure~\ref{fig:19-8} may exemplify that Lord Kelvin's theoretical model is a pretty good match to nature. The satellite photo shows a Kelvin wave pattern visualized by clouds in the wake of Amsterdam Island in the Indian Ocean. The volcano on the island creates a Kelvin pattern at the boundary of two layers of air with different temperatures. As warm, moist air is pushed up into cooler air, water condenses and clouds form (wave crests). When the air sinks, it warms up and the clouds dissolve again (wave troughs).
+
+\setcounter{figure}{7}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig19-8-amsterdam-island-clouds}}
+  \caption{Kelvin wave pattern like cloud formation in the slipstream of Amsterdam Island in the southern Indian Ocean. Photo courtesy of NASA Earth Observatory}
+  \label{fig:19-8}
+\end{figure}
+
+\margintitle{Ship wave pattern}
+A ship disturbs the water surface over its whole length rather than just at a single point. Figure~\ref{fig:19-9} shows the simulation of the wave pattern behind a ship hull. The specific shape of the vessel influences the height of the waves and the details of the wave pattern. The basic pattern shape, however, does not change as long as the vessel is sailing on deep water and is carried by its buoyancy. The nature of the wave pattern changes if the vessel maneuvers from displacement to planing mode. A planing vessel no longer produces a Kelvin wave pattern.
+
+\setcounter{figure}{8}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig19-9-ship-wave-pattern-fr026}}
+  \caption{Wave pattern of a ship at $Fr = 0.26$}
+  \label{fig:19-9}
+\end{figure}
+
+\margintitle{Wave propagation}
+Once waves have been generated by a moving vessel, they become independent of the vessel. When the vessel changes its course, newly generated waves will be oriented according to the new course. The waves generated before the course change will continue on their original path. If the vessel stops, wave generation ceases, but the already existing waves continue to spread.
+
+\margintitle{Wave resistance}
+Waves contain and transport energy. Therefore, the creation of waves requires energy. Wave energy grows quadratic with wave amplitude. Provided two waves have the same wave length, a wave with twice the wave height contains four times the energy. In calm water, the moving ship is the only possible source of energy for wave making. Kinetic energy of the ship is constantly converted into wave energy. The loss of energy for the ship results in its wave resistance. As naval architects we aim to minimize the wave height in the wave pattern to minimize the loss of energy (see Chapter 25).
+
+\margintitle{Shallow water effect}
+If the water depth is less than half the wave length, the ocean bottom or river bed will influence the behavior of the waves. A first visible sign is a widening of the Kelvin angle. Unfortunately, shallow water effects also result in increased wave resistance (Schlichting, 1934).
+
+\subsection*{References}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Michell, J. (1893). The hightest wave in water. \textit{Philosophical Magazine Series 5}, 36:430--437.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Schlichting, O. (1934). Schiffswiderstand auf beschr\"ankter Wassertiefe; Widerstand von Seeschiffen auf flachem Wasser. In \textit{Jahrbuch der Schiffbautechnischen Gesellschaft (STG)}, volume 35, pages 127--148. Springer Verlag, Berlin.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Thomson (Lord Kelvin), W. (2011). \textit{On ship waves}, volume 3 of \textit{Cambridge Library Collection -- Physical Sciences}, pages 450--504. Cambridge University Press, Cambridge, United Kingdom. First presented in 1887.\par}
+
+\section*{Self Study Problems}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Define wave height and wave length in your own words.
+  \item How does a real wave profile deviate from a harmonic signal (cosine function)?
+  \item Which geometric properties of a Kelvin wave pattern change when the ship moves into less deep water while maintaining its speed?
+  \item Compute the wave length for a ship sailing with velocity $v_S = 24\text{ kn}$?
+  \item In deep water, a ship creates a wave pattern with a basic wave length of $L_w = 50.0\text{ m}$. How fast is the ship? Compute the wave length and phase velocity of the divergent waves!
+\end{enumerate}
+
+\end{document}

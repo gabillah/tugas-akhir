@@ -1,0 +1,330 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{21}
+\babSetup
+
+\setcounter{chapter}{20}
+\chapter{Linearisasi Kondisi Batas Permukaan Bebas}
+\hdrBab{21}
+
+Dalam bab ini, kita menurunkan secara formal versi terlinearisasi dari kondisi permukaan bebas kinematik dan dinamik yang digunakan dalam teori gelombang. Prosedur ini dikenal sebagai pendekatan perturbasi dan dapat diterapkan pada linearisasi persamaan nonlinear secara umum. Sebagai hasil dari proses linearisasi, kita memperoleh kondisi batas permukaan bebas kinematik dan dinamik yang digunakan dalam teori gelombang linear.
+
+\section*{Tujuan Pembelajaran}
+Pada akhir bab ini mahasiswa diharapkan mampu:
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item menerapkan pendekatan perturbasi
+  \item melakukan linearisasi persamaan nonlinear
+  \item memahami asal-usul kondisi permukaan bebas terlinearisasi
+  \item mengetahui batasan-batasan teori gelombang linear
+\end{itemize}
+
+\section{Pendekatan Perturbasi}
+\margintitle{Kondisi permukaan bebas nonlinear dan implisit}
+Untuk masalah aliran potensial gelombang kita, telah diturunkan dua kondisi batas permukaan bebas. Dua kondisi batas diperlukan karena kita memiliki dua fungsi yang tidak diketahui: potensial kecepatan $\phi(x, y, z, t)$ dan posisi aktual $\zeta(x, y, t)$ dari permukaan bebas relatif terhadap muka air tenang $z = 0$. Sayangnya, kondisi batas ini bersifat:
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item \textit{nonlinear} karena mengandung hasil kali dari fungsi-fungsi yang tidak diketahui $\phi$ dan $\zeta$ atau turunan-turunannya. Akibatnya, persamaan tersebut tidak dapat diselesaikan untuk mengeliminasi satu fungsi yang tidak diketahui dari salah satu dari kedua persamaan tersebut,
+  \item \textit{implisit} karena seluruh suku harus dievaluasi pada permukaan bebas $S_F$ yang belum diketahui dengan $z = \zeta(x, y, t)$.
+\end{itemize}
+
+Solusi analitik umum untuk masalah nonlinear tersebut tidak ada. Oleh karena itu, kita akan melakukan linearisasi kondisi batas permukaan bebas berdasarkan pendekatan perturbasi. Tentu saja, hal ini ada konsekuensinya: solusi dari masalah terlinearisasi hanya akan berlaku dalam batasan tertentu, yang akan kita bahas.
+
+\margintitle{Ekspansi deret}
+Pendekatan perturbasi mengikuti konsep umum deret matematika seperti deret Taylor atau deret Fourier. Gagasannya adalah bahwa suatu solusi dasar pendekatan untuk fungsi yang tidak diketahui diperbaiki dengan suku-suku tambahan yang nilainya semakin lama semakin kecil. Solusi dasar tersebut juga disebut sebagai solusi `orde nol' dan diasumsikan telah diketahui. Suku-suku tambahannya merupakan suku orde pertama, orde kedua, orde ketiga, dan seterusnya.
+
+Fungsi-fungsi yang tidak diketahui, dalam kasus kita potensial kecepatan $\phi$ dan elevasi gelombang $\zeta$, dinyatakan sebagai ekspansi deret pangkat terhadap suatu parameter kecil $\varepsilon$. Deret perturbasi untuk kedua besaran yang tidak diketahui tersebut adalah:
+\begin{align}
+  \phi &= \phi^{(0)} + \varepsilon\phi^{(1)} + \varepsilon^2\phi^{(2)} + \varepsilon^3\phi^{(3)} + \dots \label{eq:21-1} \\
+  \zeta &= \zeta^{(0)} + \varepsilon\zeta^{(1)} + \varepsilon^2\zeta^{(2)} + \varepsilon^3\zeta^{(3)} + \dots \label{eq:21-2}
+\end{align}
+
+Superskrip $(0)$, $(1)$, $(2)$, dan seterusnya menyatakan orde. $\phi^{(\ell)}$ menyatakan potensial kecepatan orde ke-$\ell$ dan $\zeta^{(\ell)}$ menyatakan elevasi gelombang orde ke-$\ell$. Deret perturbasi dapat ditulis secara lebih ringkas sebagai penjumlahan:
+\begin{equation}
+\begin{aligned}
+  \phi(x, y, z, t, \varepsilon) &= \sum_{\ell=0}^{\infty} \varepsilon^{\ell} \phi^{(\ell)}(x, y, z, t), \\
+  \zeta(x, y, t, \varepsilon) &= \sum_{\ell=0}^{\infty} \varepsilon^{\ell} \zeta^{(\ell)}(x, y, t)
+\end{aligned}
+\label{eq:21-3}
+\end{equation}
+
+Parameter kecil $\varepsilon \ll 1$ (yang juga disebut parameter perturbasi) dapat ditafsirkan sebagai kecuraman gelombang tak berdimensi $\varepsilon = k\zeta_a = \frac{2\pi}{L_W}\frac{H}{2} \sim \frac{H}{L_W}$. Jika hal ini terasa terlalu matematis bagi Anda, bayangkan saja penggantian solusi eksak dengan penjumlahan potensial atau elevasi gelombang yang memiliki kontribusi yang menurun dengan cepat
+\begin{equation}
+\begin{aligned}
+  \phi(x, y, z, t) &= \phi^{(0)} + \phi^{(1)} + \phi^{(2)} + \dots \quad \text{dengan } \phi^{(0)} > \phi^{(1)} > \phi^{(2)} > \dots \\
+  \zeta(x, y, t) &= \zeta^{(0)} + \zeta^{(1)} + \zeta^{(2)} + \dots \quad \text{dengan } \zeta^{(0)} > \zeta^{(1)} > \zeta^{(2)} > \dots
+\end{aligned}
+\label{eq:21-4}
+\end{equation}
+
+Berbagai tingkat pendekatan (terhadap solusi eksak) diturunkan dengan memotong ekspansi deret setelah orde yang dipilih. Ekspansi deret terhadap $\varepsilon$ menghasilkan solusi yang dikenal sebagai teori gelombang Stokes. Teori gelombang Stokes hingga orde kelima digunakan dalam hidrodinamika lepas pantai.
+
+\margintitle{Linearisasi}
+Untuk melakukan linearisasi kondisi batas permukaan bebas, kita memotong deret perturbasi setelah suku linear
+\begin{align}
+  \phi &= \phi^{(0)} + \varepsilon\phi^{(1)} + \mathcal{O}(2) \label{eq:21-5} \\
+  \zeta &= \zeta^{(0)} + \varepsilon\zeta^{(1)} + \mathcal{O}(2) \label{eq:21-6}
+\end{align}
+
+Selanjutnya, kita mengasumsikan bahwa suku-suku orde kedua dan yang lebih tinggi yang diwakili oleh $\mathcal{O}(2)$ sangat kecil sehingga dapat diabaikan, dan kita akan menghilangkannya mulai dari titik ini.
+
+\section{Kondisi Permukaan Bebas Kinematik}
+\margintitle{Kondisi batas permukaan bebas kinematik}
+Mari kita terapkan pendekatan perturbasi pada kondisi batas permukaan bebas kinematik (20.12), yang menyatakan persyaratan bahwa tidak ada partikel yang meninggalkan permukaan bebas.
+\begin{equation}
+  -\frac{\partial\zeta}{\partial t} - \frac{\partial\zeta}{\partial x}\frac{\partial\phi}{\partial x} - \frac{\partial\zeta}{\partial y}\frac{\partial\phi}{\partial y} + \frac{\partial\phi}{\partial z} = 0 \quad \text{pada } S_F \text{ dengan } z = \zeta(x, y, t) \tag{20.12}
+\end{equation}
+
+Interpretasi lainnya adalah bahwa kecepatan partikel yang tegak lurus terhadap permukaan harus sama dengan kecepatan permukaan pada arah tersebut.
+
+\margintitle{Menyederhanakan notasi}
+Sebelum melanjutkan, kita menulis ulang kondisi batas tersebut menggunakan subskrip untuk menunjukkan diferensiasi parsial.
+\begin{equation}
+  -\zeta_t - \zeta_x\phi_x - \zeta_y\phi_y + \phi_z = 0 \quad \text{pada } S_F \text{ dengan } z = \zeta(x, y, t) \label{eq:21-7}
+\end{equation}
+
+\margintitle{Substitusi perturbasi ke dalam kondisi batas}
+Sekarang kita mengganti fungsi-fungsi yang tidak diketahui $\phi$ dan $\zeta$ dengan pendekatan perturbasi linearnya.
+\begin{align}
+  -\left(\zeta^{(0)} + \varepsilon\zeta^{(1)}\right)_t &- \left(\zeta^{(0)} + \varepsilon\zeta^{(1)}\right)_x \left(\phi^{(0)} + \varepsilon\phi^{(1)}\right)_x \nonumber \\
+  &- \left(\zeta^{(0)} + \varepsilon\zeta^{(1)}\right)_y \left(\phi^{(0)} + \varepsilon\phi^{(1)}\right)_y + \left(\phi^{(0)} + \varepsilon\phi^{(1)}\right)_z = 0 \nonumber \\
+  &\qquad\qquad\qquad\qquad\qquad\qquad \text{pada } S_F \text{ dengan } z = \zeta^{(0)} + \varepsilon\zeta^{(1)} \label{eq:21-8}
+\end{align}
+
+Perhatikan bahwa kita juga menerapkan perturbasi pada posisi tempat kita memenuhi kondisi batas.
+
+Operator diferensial berlaku pada masing-masing suku, misalnya:
+\[
+  \left(\zeta^{(0)} + \varepsilon\zeta^{(1)}\right)_t = \zeta_t^{(0)} + \varepsilon\zeta_t^{(1)}
+\]
+
+Demikian pula untuk turunan-turunan lainnya. Parameter perturbasi $\varepsilon$ diperlakukan sebagai faktor konstan. Pertama-tama kita melakukan diferensiasi di dalam tanda kurung, lalu menjabarkan hasil kalinya. Persamaan (\ref{eq:21-8}) berubah menjadi
+\begin{align}
+  -\zeta_t^{(0)} - \varepsilon\zeta_t^{(1)} &- \zeta_x^{(0)}\phi_x^{(0)} - \zeta_x^{(0)}\varepsilon\phi_x^{(1)} - \varepsilon\zeta_x^{(1)}\phi_x^{(0)} - \cancelto{\approx 0}{\varepsilon^2\zeta_x^{(1)}\phi_x^{(1)}} \nonumber \\
+  &- \zeta_y^{(0)}\phi_y^{(0)} - \zeta_y^{(0)}\varepsilon\phi_y^{(1)} - \varepsilon\zeta_y^{(1)}\phi_y^{(0)} - \cancelto{\approx 0}{\varepsilon^2\zeta_y^{(1)}\phi_y^{(1)}} \nonumber \\
+  &\qquad\qquad + \phi_z^{(0)} + \varepsilon\phi_z^{(1)} = 0 \nonumber \\
+  &\qquad\qquad\qquad\qquad\qquad\qquad \text{pada } S_F \text{ dengan } z = \zeta^{(0)} + \varepsilon\zeta^{(1)} \label{eq:21-9}
+\end{align}
+
+\margintitle{Mengabaikan kontribusi orde lebih tinggi}
+Hasil kali turunan potensial orde pertama $\phi^{(1)}$ dan elevasi gelombang orde pertama $\zeta^{(1)}$ menghasilkan suku-suku orde kedua sebagaimana ditunjukkan oleh faktor $\varepsilon^2$. Karena kita telah mengabaikan kontribusi orde kedua dalam pendekatan perturbasi kita, maka sangat masuk akal untuk mengabaikan pula suku-suku orde kedua yang baru terbentuk ini.
+
+Persamaan (\ref{eq:21-9}) kini bersifat linear apabila kita menganggap fungsi-fungsi orde nol beserta turunannya telah diketahui. Tidak ada lagi hasil kali antara fungsi orde pertama yang tidak diketahui $\phi^{(1)}$ dan $\zeta^{(1)}$ atau turunan-turunannya satu sama lain. Hal ini juga tercermin dari kenyataan bahwa hanya tersisa suku-suku yang memiliki faktor $\varepsilon$ berpangkat satu.
+
+\margintitle{Belum selesai}
+Namun demikian, kita belum selesai. Kondisi batas tersebut masih harus dipenuhi pada posisi yang belum diketahui $z = \zeta^{(0)} + \varepsilon\zeta^{(1)}$. Hal ini memengaruhi turunan dari potensial orde nol maupun orde pertama. Untuk mengatasi masalah ini, potensial-potensial tersebut diekspansikan dalam deret Taylor terhadap elevasi gelombang orde nol. Turunan terhadap $x$ dari potensial orde nol dapat menjadi contoh.
+\begin{align}
+  \phi_x^{(0)}(x, y, z, t) &= \left.\frac{\partial\phi^{(0)}}{\partial x}\right|_{z=\zeta^{(0)}} + \frac{1}{1!}\left(z - \zeta^{(0)}\right)\left.\frac{\partial^2\phi^{(0)}}{\partial x\partial z}\right|_{z=\zeta^{(0)}} \nonumber \\
+  &\qquad\qquad\qquad + \frac{1}{2!}\left(z - \zeta^{(0)}\right)^2\left.\frac{\partial^3\phi^{(0)}}{\partial x\partial z^2}\right|_{z=\zeta^{(0)}} + \mathcal{O}(3) \label{eq:21-10}
+\end{align}
+
+Tentu saja, semua suku orde dua dan yang lebih tinggi akan diabaikan.
+\begin{equation}
+  \phi_x^{(0)}(x, y, z, t) = \left.\frac{\partial\phi^{(0)}}{\partial x}\right|_{z=\zeta^{(0)}} + \left(z - \zeta^{(0)}\right)\left.\frac{\partial^2\phi^{(0)}}{\partial x\partial z}\right|_{z=\zeta^{(0)}} \label{eq:21-11}
+\end{equation}
+
+Pada permukaan bebas $S_F$ kita memiliki $z = \zeta$. Bersama dengan perturbasi linear kita memperoleh
+\begin{equation}
+  z = \zeta = \zeta^{(0)} + \varepsilon\zeta^{(1)} \qquad \text{atau} \qquad \left(z - \zeta^{(0)}\right) = \varepsilon\zeta^{(1)} \label{eq:21-12}
+\end{equation}
+
+\margintitle{Pendekatan deret Taylor}
+Penerapan hasil ini pada ekspansi deret Taylor dari potensial orde nol menghasilkan
+\begin{equation}
+  \phi_x^{(0)}(x, y, \zeta, t) = \left.\frac{\partial\phi^{(0)}}{\partial x}\right|_{z=\zeta^{(0)}} + \varepsilon\zeta^{(1)}\left.\frac{\partial^2\phi^{(0)}}{\partial x\partial z}\right|_{z=\zeta^{(0)}} \label{eq:21-13}
+\end{equation}
+
+Ekspansi deret Taylor yang sama diterapkan pada semua potensial dan turunan lainnya dalam Persamaan (\ref{eq:21-9}):
+\begin{align}
+  \phi_y^{(0)}(x, y, \zeta, t) &= \left.\frac{\partial\phi^{(0)}}{\partial y}\right|_{z=\zeta^{(0)}} + \varepsilon\zeta^{(1)}\left.\frac{\partial^2\phi^{(0)}}{\partial y\partial z}\right|_{z=\zeta^{(0)}} \label{eq:21-14} \\
+  \phi_z^{(0)}(x, y, \zeta, t) &= \left.\frac{\partial\phi^{(0)}}{\partial z}\right|_{z=\zeta^{(0)}} + \varepsilon\zeta^{(1)}\left.\frac{\partial^2\phi^{(0)}}{\partial z^2}\right|_{z=\zeta^{(0)}} \label{eq:21-15} \\
+  \phi_x^{(1)}(x, y, \zeta, t) &= \left.\frac{\partial\phi^{(1)}}{\partial x}\right|_{z=\zeta^{(0)}} + \varepsilon\zeta^{(1)}\left.\frac{\partial^2\phi^{(1)}}{\partial x\partial z}\right|_{z=\zeta^{(0)}} \label{eq:21-16} \\
+  \phi_y^{(1)}(x, y, \zeta, t) &= \left.\frac{\partial\phi^{(1)}}{\partial y}\right|_{z=\zeta^{(0)}} + \varepsilon\zeta^{(1)}\left.\frac{\partial^2\phi^{(1)}}{\partial y\partial z}\right|_{z=\zeta^{(0)}} \label{eq:21-17} \\
+  \phi_z^{(1)}(x, y, \zeta, t) &= \left.\frac{\partial\phi^{(1)}}{\partial z}\right|_{z=\zeta^{(0)}} + \varepsilon\zeta^{(1)}\left.\frac{\partial^2\phi^{(1)}}{\partial z^2}\right|_{z=\zeta^{(0)}} \label{eq:21-18}
+\end{align}
+
+Turunan orde pertama dan kedua dari potensial-potensial di ruas kanan sekarang dievaluasi pada elevasi gelombang orde nol $\zeta^{(0)}$ yang telah diketahui.
+
+Ruas kanan dari Persamaan (\ref{eq:21-13}) hingga (\ref{eq:21-18}) menggantikan suku-suku yang bersesuaian dalam Persamaan (\ref{eq:21-9}). Kita kembali menggunakan subskrip untuk turunan dan menghilangkan argumen fungsi, namun perlu dicatat bahwa semua turunan potensial dievaluasi pada $z = \zeta^{(0)}$ mulai dari sini.
+\begin{align}
+  -\zeta_t^{(0)} - \varepsilon\zeta_t^{(1)} &- \zeta_x^{(0)}\left(\phi_x^{(0)} + \varepsilon\zeta^{(1)}\phi_{xz}^{(0)}\right) \nonumber \\
+  &- \zeta_x^{(0)}\varepsilon\left(\phi_x^{(1)} + \varepsilon\zeta^{(1)}\phi_{xz}^{(1)}\right) - \varepsilon\zeta_x^{(1)}\left(\phi_x^{(0)} + \varepsilon\zeta^{(1)}\phi_{xz}^{(0)}\right) \nonumber \\
+  &- \zeta_y^{(0)}\left(\phi_y^{(0)} + \varepsilon\zeta^{(1)}\phi_{yz}^{(0)}\right) - \zeta_y^{(0)}\varepsilon\left(\phi_y^{(1)} + \varepsilon\zeta^{(1)}\phi_{yz}^{(1)}\right) \nonumber \\
+  &- \varepsilon\zeta_y^{(1)}\left(\phi_y^{(0)} + \varepsilon\zeta^{(1)}\phi_{yz}^{(0)}\right) + \left(\phi_z^{(0)} + \varepsilon\zeta^{(1)}\phi_{zz}^{(0)}\right) \nonumber \\
+  &+ \varepsilon\left(\phi_z^{(1)} + \varepsilon\zeta^{(1)}\phi_{zz}^{(1)}\right) = 0 \qquad \text{pada } S_F \text{ dengan } z = \zeta^{(0)} \label{eq:21-19}
+\end{align}
+
+Akibatnya, kondisi batas kinematik sekarang diterapkan pada elevasi gelombang orde nol yang diketahui, bukan pada elevasi gelombang eksak yang tidak diketahui.
+
+\margintitle{Kondisi batas permukaan bebas kinematik terlinearisasi}
+Penjabaran hasil kali menghasilkan lima suku orde kedua tambahan yang kemudian kita abaikan. Akhirnya, kita telah mengubah kondisi batas kinematik nonlinear menjadi bentuk terlinearisasinya.
+\begin{align}
+  -\zeta_t^{(0)} - \varepsilon\zeta_t^{(1)} &- \zeta_x^{(0)}\phi_x^{(0)} + \zeta_x^{(0)}\varepsilon\zeta^{(1)}\phi_{xz}^{(0)} - \zeta_x^{(0)}\varepsilon\phi_x^{(1)} - \varepsilon\zeta_x^{(1)}\phi_x^{(0)} \nonumber \\
+  &- \zeta_y^{(0)}\phi_y^{(0)} + \zeta_y^{(0)}\varepsilon\zeta^{(1)}\phi_{yz}^{(0)} - \zeta_y^{(0)}\varepsilon\phi_y^{(1)} - \varepsilon\zeta_y^{(1)}\phi_y^{(0)} \nonumber \\
+  &+ \phi_z^{(0)} + \varepsilon\zeta^{(1)}\phi_{zz}^{(0)} + \varepsilon\phi_z^{(1)} = 0 \qquad \text{pada } S_F \text{ dengan } z = \zeta^{(0)} \label{eq:21-20}
+\end{align}
+
+Hanya elevasi gelombang orde pertama $\zeta^{(1)}$ dan potensial kecepatan orde pertama $\phi^{(1)}$ yang tidak diketahui dalam Persamaan (\ref{eq:21-20}). Persamaan ini bersifat linear karena tidak lagi mengandung hasil kali atau perpangkatan dari fungsi-fungsi yang tidak diketahui maupun turunan-turunannya. Paling jauh suatu fungsi orde pertama dikalikan dengan fungsi-fungsi orde nol yang telah diketahui.
+
+\margintitle{Solusi orde nol}
+Yang tersisa adalah pemilihan solusi orde nol yang sesuai! Namun, sebelum melakukannya, proses linearisasi yang sama diterapkan pada kondisi batas permukaan bebas dinamik. Solusi orde nol diperkenalkan pada Subbab 21.4.
+
+\section{Kondisi Permukaan Bebas Dinamik}
+Kondisi permukaan bebas dinamik berasal dari persamaan Bernoulli tak tunak dan menyatakan persyaratan bahwa tekanan harus konstan di seluruh permukaan bebas $S_F$.
+\begin{equation}
+  \frac{\partial\phi}{\partial t} + \frac{1}{2}|\underline{\nabla}\phi|^2 + gz = 0 \qquad \text{pada } S_F \text{ dengan } z = \zeta(x, y, t) \tag{20.18}
+\end{equation}
+
+Persamaan yang sama terbaca sebagai berikut apabila subskrip kembali digunakan untuk menyatakan diferensiasi parsial.
+\begin{equation}
+  \phi_t + \frac{1}{2}\left[\phi_x^2 + \phi_y^2 + \phi_z^2\right] + gz = 0 \qquad \text{pada } S_F \text{ dengan } z = \zeta(x, y, t) \label{eq:21-21}
+\end{equation}
+
+Selanjutnya, proses yang sama diikuti seperti yang digunakan untuk kondisi batas permukaan bebas kinematik. Hanya tahapan-tahapan utamanya yang diberikan di sini dan pengerjaan langkah demi langkah diserahkan sebagai soal belajar mandiri (lihat halaman 258).
+
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=4pt]
+  \item {\bfseries\small Perturbasi linear}\\
+  Masukkan perturbasi linear
+  \begin{align}
+    \phi &= \phi^{(0)} + \varepsilon\phi^{(1)} \label{eq:21-22} \\
+    \zeta &= \zeta^{(0)} + \varepsilon\zeta^{(1)} \label{eq:21-23}
+  \end{align}
+  ke dalam Persamaan (\ref{eq:21-21}).
+
+  \item Ambil turunan dan jabarkan seluruh hasil kalinya.
+
+  \item {\bfseries\small Abaikan suku orde lebih tinggi}\\
+  Hapus seluruh suku yang sebanding dengan $\varepsilon^2$ (orde kedua, sangat kecil dan dapat diabaikan)! Sebagai hasilnya, untuk kondisi permukaan bebas dinamik kita memperoleh ungkapan berikut:
+  \begin{align}
+    \phi_t^{(0)} + \varepsilon\phi_t^{(1)} &+ \frac{1}{2}\left[\left(\phi_x^{(0)}\right)^2 + \left(\phi_y^{(0)}\right)^2 + \left(\phi_z^{(0)}\right)^2\right] \nonumber \\
+    &+ \varepsilon\phi_x^{(0)}\phi_x^{(1)} + \varepsilon\phi_y^{(0)}\phi_y^{(1)} + \varepsilon\phi_z^{(0)}\phi_z^{(1)} + g\zeta^{(0)} + g\varepsilon\zeta^{(1)} = 0 \nonumber \\
+    &\qquad\qquad\qquad\qquad\qquad\qquad \text{pada } S_F \text{ dengan } z = \zeta^{(0)} + \varepsilon\zeta^{(1)} \label{eq:21-24}
+  \end{align}
+
+  \item {\bfseries\small Ekspansi deret Taylor}\\
+  Turunan-turunan potensial tersebut masih harus dihitung pada lokasi permukaan bebas yang tidak diketahui $z = \zeta^{(0)} + \varepsilon\zeta^{(1)}$. Turunan-turunan tersebut sekali lagi didekati dengan pendekatan deret Taylor terpotong (\ref{eq:21-13}) hingga (\ref{eq:21-18}) serta deret Taylor yang bersesuaian untuk turunan waktu $\phi_t^{(0)}$ dan $\phi_t^{(1)}$ dari potensial orde nol dan orde pertama masing-masing. Kondisi permukaan bebas dinamik sekarang dipenuhi pada elevasi gelombang orde nol $z = \zeta^{(0)}$.
+
+  \item {\bfseries\small Kondisi permukaan bebas dinamik terlinearisasi}\\
+  Setelah penjabaran ulang hasil kali dan penghilangan suku-suku orde kedua, kita memperoleh kondisi batas permukaan bebas dinamik terlinearisasi sebagai berikut:
+  \begin{align}
+    \phi_t^{(0)} + \varepsilon\zeta^{(1)}\phi_{tz}^{(0)} &+ \varepsilon\phi_t^{(1)} + \frac{1}{2}\left[\left(\phi_x^{(0)}\right)^2 + \left(\phi_y^{(0)}\right)^2 + \left(\phi_z^{(0)}\right)^2\right] \nonumber \\
+    &+ \phi_x^{(0)}\varepsilon\zeta^{(1)}\phi_{xz}^{(0)} + \phi_y^{(0)}\varepsilon\zeta^{(1)}\phi_{yz}^{(0)} + \phi_z^{(0)}\varepsilon\zeta^{(1)}\phi_{zz}^{(0)} \nonumber \\
+    &+ \varepsilon\phi_x^{(0)}\phi_x^{(1)} + \varepsilon\phi_x^{(0)}\phi_y^{(1)} + \varepsilon\phi_x^{(0)}\phi_x^{(1)} + g\zeta^{(0)} + g\varepsilon\zeta^{(1)} = 0 \nonumber \\
+    &\qquad\qquad\qquad\qquad\qquad\qquad\qquad \text{pada } S_F \text{ dengan } z = \zeta^{(0)} \label{eq:21-25}
+  \end{align}
+\end{enumerate}
+
+Harus diakui bahwa kondisi batas kinematik dan dinamik tiga dimensi terlinearisasi untuk permukaan bebas, masing-masing (\ref{eq:21-20}) dan (\ref{eq:21-25}), tampak jauh lebih rumit daripada bentuk nonlinearnya. Namun, bentuk terlinearisasi tersebut memiliki dua keunggulan nyata:
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item Elevasi gelombang dan potensial orde pertama yang tidak diketahui hanya dikalikan dengan konstanta atau fungsi orde nol yang diketahui.
+  \item Kondisi-kondisi tersebut diterapkan pada lokasi elevasi gelombang orde nol yang diketahui, bukan pada posisi eksak $\zeta(x, y, t)$.
+\end{itemize}
+
+Akhirnya, pasangan elevasi gelombang dan kecepatan orde nol yang sesuai harus dipilih untuk merumuskan masalah nilai batas terlinearisasi yang telah diperkenalkan pada Subbab 20.3.
+
+\section{Kondisi Permukaan Bebas Terlinearisasi untuk Gelombang}
+\margintitle{Solusi orde nol harus bersifat fisis}
+Potensial orde nol $\phi^{(0)}$ dan elevasi gelombang orde nol $\zeta^{(0)}$ diperkenalkan sebagai solusi dasar dari masalah yang kita asumsikan diketahui. Pada kenyataannya, kita akan memilih suatu solusi dasar. Solusi dasar yang sah harus bersifat fisis, yakni tidak melanggar kondisi-kondisi dasar dari masalah tersebut.
+
+\margintitle{Solusi orde nol paling sederhana}
+Telah disebutkan sebelumnya bahwa teori gelombang linear hanya berlaku untuk gelombang dengan kecuraman kecil
+\begin{equation}
+  \frac{\text{tinggi gelombang}}{\text{panjang gelombang}} = \frac{H}{L_w} \ll 1 \label{eq:21-26}
+\end{equation}
+
+Untuk kecuraman gelombang yang semakin mengecil, gangguan pada permukaan bebas pada akhirnya menjadi tidak terlihat. Jika permukaan tidak bergerak, fluida di bawahnya juga tidak akan bergerak (kita mengabaikan arus). Dengan demikian, himpunan solusi orde nol yang sesuai adalah kasus trivial tanpa elevasi gelombang dan tanpa kecepatan fluida, atau dengan kata lain air tenang. Kita memilih untuk potensial orde nol:
+\begin{equation}
+  \phi^{(0)}(x, y, z, t) \equiv 0 \label{eq:21-27}
+\end{equation}
+dan untuk elevasi gelombang orde nol:
+\begin{equation}
+  \zeta^{(0)}(x, y, t) \equiv 0 \label{eq:21-28}
+\end{equation}
+
+Jelas bahwa turunan-turunan dari solusi orde nol tersebut juga bernilai nol.
+
+\margintitle{Menyederhanakan kondisi batas kinematik}
+Pertama, solusi orde nol disubstitusikan ke dalam kondisi permukaan bebas kinematik terlinearisasi.
+\begin{align}
+  -\cancelto{=0}{\zeta_t^{(0)}} - \varepsilon\zeta_t^{(1)} &- \cancelto{=0}{\zeta_x^{(0)}\phi_x^{(0)}} + \cancelto{=0}{\zeta_x^{(0)}\varepsilon\zeta^{(1)}\phi_{xz}^{(0)}} - \cancelto{=0}{\zeta_x^{(0)}\varepsilon\phi_x^{(1)}} - \cancelto{=0}{\varepsilon\zeta_x^{(1)}\phi_x^{(0)}} \nonumber \\
+  &- \cancelto{=0}{\zeta_y^{(0)}\phi_y^{(0)}} + \cancelto{=0}{\zeta_y^{(0)}\varepsilon\zeta^{(1)}\phi_{yz}^{(0)}} - \cancelto{=0}{\zeta_y^{(0)}\varepsilon\phi_y^{(1)}} - \cancelto{=0}{\varepsilon\zeta_y^{(1)}\phi_y^{(0)}} \nonumber \\
+  &+ \cancelto{=0}{\phi_z^{(0)}} + \cancelto{=0}{\varepsilon\zeta^{(1)}\phi_{zz}^{(0)}} + \varepsilon\phi_z^{(1)} = 0 \qquad \text{pada } S_F \text{ dengan } z = \zeta^{(0)} \label{eq:21-29}
+\end{align}
+
+Yang mengejutkan, hanya dua suku yang tersisa:
+\begin{equation}
+  -\varepsilon\zeta_t^{(1)} + \varepsilon\phi_z^{(1)} = 0 \qquad \text{pada } S_F \text{ dengan } z = \zeta^{(0)} = 0 \label{eq:21-30}
+\end{equation}
+
+\margintitle{Kondisi permukaan bebas kinematik untuk teori gelombang linear}
+Pada titik ini kita dapat menghilangkan parameter perturbasi dan meniadakan superskrip untuk klasifikasi orde pertama. Elevasi gelombang orde pertama dan potensial kecepatan orde pertama merupakan satu-satunya komponen solusi yang tidak lenyap.
+\begin{equation}
+  -\frac{\partial\zeta}{\partial t} + \frac{\partial\phi}{\partial z} = 0 \qquad \text{pada } S_F \text{ dengan } z = 0 \label{eq:21-31}
+\end{equation}
+
+\margintitle{Interpretasi fisis}
+Mari kita mundur sejenak setelah penurunan matematis yang panjang dan melelahkan ini. Turunan potensial terhadap $z$ adalah komponen vertikal $w$ dari kecepatan fluida $\underline{v}$. Turunan waktu dari elevasi gelombang $\partial\zeta/\partial t$ adalah kecepatan permukaan bebas dalam arah-$z$. Sebagaimana diklaim sejak awal, kondisi permukaan bebas kinematik memaksakan bahwa kecepatan relatif antara permukaan bebas dan partikel fluida bernilai nol. Dalam kasus kondisi permukaan bebas kinematik linear, kemiringan permukaan bebas diabaikan. Bahkan, permukaannya diperlakukan seolah-olah datar. Oleh karena itu, kondisi kinematik linear hanya berlaku untuk gelombang dengan kecuraman kecil $H/L_w$.
+
+\margintitle{Menyederhanakan kondisi batas dinamik}
+Penerapan solusi orde nol yang dipilih beserta turunan-turunannya ke dalam kondisi permukaan bebas dinamik (\ref{eq:21-25}) menghasilkan:
+\begin{align}
+  \cancelto{=0}{\phi_t^{(0)}} + \varepsilon\zeta^{(1)}\cancelto{=0}{\phi_{tz}^{(0)}} &+ \varepsilon\phi_t^{(1)} + \frac{1}{2}\left[\cancelto{=0}{\left(\phi_x^{(0)}\right)^2} + \cancelto{=0}{\left(\phi_y^{(0)}\right)^2} + \cancelto{=0}{\left(\phi_z^{(0)}\right)^2}\right] \nonumber \\
+  &+ \cancelto{=0}{\phi_x^{(0)}\varepsilon\zeta^{(1)}\phi_{xz}^{(0)}} + \cancelto{=0}{\phi_y^{(0)}\varepsilon\zeta^{(1)}\phi_{yz}^{(0)}} + \cancelto{=0}{\phi_z^{(0)}\varepsilon\zeta^{(1)}\phi_{zz}^{(0)}} \nonumber \\
+  &+ \cancelto{=0}{\varepsilon\phi_x^{(0)}\phi_x^{(1)}} + \cancelto{=0}{\varepsilon\phi_x^{(0)}\phi_y^{(1)}} + \cancelto{=0}{\varepsilon\phi_x^{(0)}\phi_x^{(1)}} + g\varepsilon\zeta^{(1)} = 0 \nonumber \\
+  &\qquad\qquad\qquad\qquad\qquad\qquad \text{pada } S_F \text{ dengan } z = \zeta^{(0)} = 0 \label{eq:21-32}
+\end{align}
+
+Yang tersisa adalah
+\begin{equation}
+  \varepsilon\phi_t^{(1)} + g\varepsilon\zeta^{(1)} = 0 \qquad \text{pada } S_F \text{ dengan } z = 0 \label{eq:21-33}
+\end{equation}
+
+\margintitle{Kondisi permukaan bebas dinamik untuk teori gelombang linear}
+Sebagaimana pada kondisi permukaan bebas kinematik linear, parameter perturbasi dan superskrip untuk orde pertama dapat dihilangkan karena kita mengetahui bahwa elevasi gelombang dan potensial orde pertama merupakan satu-satunya bagian substansial dari solusi tersebut.
+\begin{equation}
+  \frac{\partial\phi}{\partial t} + g\zeta = 0 \qquad \text{pada } S_F \text{ dengan } z = 0 \label{eq:21-34}
+\end{equation}
+
+Perhatikan bahwa dalam teori gelombang linear, kondisi permukaan bebas dipenuhi pada muka air tenang $z = 0$.
+
+\margintitle{Interpretasi fisis}
+Pada Subbab (15.4), kita telah memperkenalkan persamaan Bernoulli terlinearisasi (15.45)
+\begin{equation}
+  p - p_{\infty} = -\rho\frac{\partial\phi}{\partial t} - \rho g z \tag{15.45}
+\end{equation}
+
+Kondisi batas dinamik mensyaratkan bahwa tekanan bernilai sama di mana-mana pada permukaan bebas dengan $z = \zeta$. Oleh karena itu, selisih tekanan harus lenyap $p - p_{\infty} = 0$ untuk $z = \zeta$.
+\begin{equation}
+  0 = -\rho\frac{\partial\phi}{\partial t} - \rho g \zeta \label{eq:21-35}
+\end{equation}
+
+Membagi persamaan Bernoulli linear yang diterapkan pada permukaan bebas dengan negatif massa jenis fluida $-\rho$ menghasilkan kondisi permukaan bebas dinamik linear (\ref{eq:21-34}). Di sini kita mengabaikan pengaruh suku tekanan dinamik nonlinear $1/2\rho|\underline{v}|^2$, yang kita asumsikan bernilai kecil.
+
+\margintitle{Elevasi gelombang orde pertama}
+Elevasi gelombang orde pertama diturunkan dari kondisi batas permukaan bebas dinamik (\ref{eq:21-34}).
+\begin{equation}
+  \zeta(x, y, t) = -g\left.\frac{\partial\phi}{\partial t}\right|_{z=0} \label{eq:21-36}
+\end{equation}
+
+Pada gelombang berpuncak panjang (\textit{long-crested waves}), elevasi gelombang hanya merupakan fungsi dari $x$ dan waktu $t$.
+
+\section*{Soal Belajar Mandiri}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Linearisasi persamaan diferensial berikut, dengan mengasumsikan solusi dasar orde nol bersifat linear $f^{(0)} = a \cdot z$, dengan $a$ adalah faktor konstan.
+  \[
+    \frac{\partial f}{\partial x}\frac{\partial f}{\partial z} + \frac{\partial^2 f}{\partial z^2}\phi = 0
+  \]
+  Petunjuk: dalam kasus ini ekspansi deret Taylor di sekitar nilai $z$ tertentu tidak diperlukan.
+
+  \item Linearisasi kondisi permukaan bebas dinamik dengan menjalankan secara terperinci langkah 1 hingga 5 pada halaman 254.
+
+  \item Asumsikan aliran tunak (seluruh turunan waktu bernilai nol) dan sederhanakan kondisi batas permukaan bebas kinematik dan dinamik terlinearisasi (\ref{eq:21-20}) dan (\ref{eq:21-25}) terhadap solusi orde nol berikut (linearisasi Neumann-Kelvin):
+  \[
+  \begin{aligned}
+    \phi^{(0)} &= -U\,x && \qquad \text{aliran sejajar dalam arah } x \text{ negatif} \\
+    \zeta^{(0)} &= 0 && \qquad \text{air tenang}
+  \end{aligned}
+  \]
+\end{enumerate}
+
+\end{document}

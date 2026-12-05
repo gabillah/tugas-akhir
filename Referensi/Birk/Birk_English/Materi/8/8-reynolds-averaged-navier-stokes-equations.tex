@@ -1,0 +1,499 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{8}
+\babSetup
+
+\setcounter{chapter}{7}
+\chapter{Reynolds Averaged Navier-Stokes Equations (RANSE)}
+\hdrBab{8}
+
+{\sloppy
+In practice, most available CFD systems do not attempt to solve Equation~(7.12) directly. For high Reynolds numbers direct numerical simulation is still beyond our computational capabilities. Instead, we solve the RANS equations, which are derived by splitting the instantaneous time dependent velocity into an average velocity (still time dependent) and the turbulent velocity. This introduces the initially unknown Reynolds stress tensor. The added unknowns require additional equations to represent the turbulence. Turbulence modeling is still a focus of ongoing research, and several turbulence models of varying complexity are in use for ship resistance computations. We derive the RANSE form of the Navier-Stokes equations for incompressible flow below to illustrate the difference.\par}
+
+\section*{Learning Objectives}
+At the end of this chapter students will be able to:
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item transform the NSE into RANSE
+  \item formulate a dimensionless version of the NSE
+  \item introduce characteristic dimensionless parameters
+  \item explain the challenge of high Reynolds numbers
+\end{itemize}
+
+\section{Mean and Turbulent Velocity}
+\margintitle{Turbulence}
+Most instruments used to measure velocity and pressure report an average quantity. This commonly encompasses averaging over a small volume and a short time period as the instruments are not sensitive enough to follow extremely rapid fluctuations of velocity and pressure like they occur in turbulence. By definition, we assume steady flow to be time independent. Many of our instruments to measure flow velocity, e.g. a Pitot-static tube, will register a constant velocity when they are immersed in a constant stream. However, the flow may still experience rapid fluctuations $u'$ around a constant mean velocity $\overline{u}$, especially in a flow at high Reynolds number (see Figure~\ref{fig:8-1}(a)).
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig8-1-mean-actual-velocities}}
+  \caption{Mean and actual velocities in steady and unsteady turbulent flow}
+  \label{fig:8-1}
+\end{figure}
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig8-2-velocity-turbulence-duct}}
+  \caption{Velocity and turbulence distribution across an air duct}
+  \label{fig:8-2}
+\end{figure}
+
+\margintitle{Measuring turbulence}
+Hot wire anemometers (HWA) are sensitive enough to register rapidly varying turbulent velocities $u'$. An HWA consists primarily of a heated Tungsten wire exposed to the flow. Passing fluid will cool the wire more or less depending on actual flow velocity. The resistance of Tungsten is a function of temperature and even tiny temperature changes cause measurable voltage changes in the attached circuitry.
+
+Figure~\ref{fig:8-2}(a) shows a typical mean velocity distribution found in the cross section of an air duct. Figure~\ref{fig:8-2}(b) presents the magnitude of longitudinal and transverse turbulence. The longitudinal turbulence is parallel to the mean flow. Turbulence occurs in all three coordinate directions and, as the example shows, is not necessarily equal in all coordinate directions. Nevertheless, we often assume that turbulence is isotropic, i.e. equal in all directions. In general, turbulence depends on several factors, including disturbances in the on flow, mean flow velocity, geometry, pressure gradients, etc.
+
+\margintitle{Reynolds' averaging}
+Our numerical tools and associated discretizations (grids) are not capable of resolving the small scale of turbulence in space and time. Osborne Reynolds proposed to divide all relevant flow properties into a mean value and a turbulent fluctuation.
+\begin{equation}
+  \begin{aligned}
+    u(t) &= \overline{u}(t) + u'(t) & \qquad \rho(t) &= \overline{\rho}(t) + \rho'(t) \\
+    v(t) &= \overline{v}(t) + v'(t) & \qquad p(t) &= \overline{p}(t) + p'(t) \\
+    w(t) &= \overline{w}(t) + w'(t) & \qquad \underline{f}(t) &= \overline{\underline{f}}(t) + \underline{f}'(t)
+  \end{aligned}
+  \label{eq:8-1}
+\end{equation}
+
+Mean values of time series are calculated by integrating the series over time and dividing by the length $T$ of the time series.
+\begin{equation}
+  \overline{u} = \frac{1}{T} \int\limits_{0}^{T} u(t)\,\mathrm{d}t
+  \label{eq:8-2}
+\end{equation}
+
+For unsteady flows, $T$ must be small enough to follow the variation of the mean value over time but large enough that the mean value of the turbulent velocity $\overline{u'}$ vanishes.
+\begin{equation}
+  \overline{u'} = \frac{1}{T} \int\limits_{0}^{T} u'(t)\,\mathrm{d}t = 0
+  \label{eq:8-3}
+\end{equation}
+
+Conversion of the NSE into the RANSE starts with introducing the approach Equation~\eqref{eq:8-1} into the basic equations. Here we restrict ourselves to incompressible flows and use the continuity equation~(7.1) and the NSE in the form of Equation~(7.12).
+
+\section{Time Averaged Continuity Equation}
+\margintitle{Application of Reynolds' averaging}
+Starting with the continuity equation, we replace the time dependent velocity by the sum of mean velocity and turbulence.
+\begin{align}
+  \underline{\nabla}^{T} \underline{v}(t) = \underline{\nabla}^{T}
+  \begin{pmatrix} u(t) \\ v(t) \\ w(t) \end{pmatrix}
+  &= \left( \frac{\partial}{\partial x}, \frac{\partial}{\partial y}, \frac{\partial}{\partial z} \right)
+  \begin{pmatrix} \overline{u}(t) + u'(t) \\ \overline{v}(t) + v'(t) \\ \overline{w}(t) + w'(t) \end{pmatrix} = 0 \nonumber \\
+  \frac{\partial}{\partial x}\Big(\overline{u}(t) + u'(t)\Big) &+ \frac{\partial}{\partial y}\Big(\overline{v}(t) + v'(t)\Big) + \frac{\partial}{\partial z}\Big(\overline{w}(t) + w'(t)\Big) = 0
+  \label{eq:8-4}
+\end{align}
+
+Subsequently, we will omit the time argument, which shortens the writing quite a bit. Repeating this substitution for the NSE~(7.12) yields:
+\begin{equation}
+  \begin{aligned}
+    \frac{\partial}{\partial t} \begin{pmatrix} \overline{u} + u' \\ \overline{v} + v' \\ \overline{w} + w' \end{pmatrix}
+    &+ \Big[ \big(\overline{u} + u', \overline{v} + v', \overline{w} + w'\big) \, \underline{\nabla} \Big]
+    \begin{pmatrix} \overline{u} + u' \\ \overline{v} + v' \\ \overline{w} + w' \end{pmatrix} \\
+    &\qquad = \overline{\underline{f}} + \underline{f}' - \frac{1}{\rho}\underline{\nabla}\big(\overline{p} + p'\big) + \nu\boldsymbol{\Delta}
+    \begin{pmatrix} \overline{u} + u' \\ \overline{v} + v' \\ \overline{w} + w' \end{pmatrix}
+  \end{aligned}
+  \label{eq:8-5}
+\end{equation}
+
+So far, we have not modified the continuity and Navier-Stokes equations, we have just introduced the identities from Equation~\eqref{eq:8-1}.
+
+Next, we average Equations~\eqref{eq:8-4} and~\eqref{eq:8-5} over time. That means we integrate both sides of the equations over time and divide by the time period $T$.
+\begin{equation}
+  \frac{1}{T} \int\limits_{0}^{T} \dots \,\mathrm{d}t = \frac{1}{T} \int\limits_{0}^{T} \dots \,\mathrm{d}t
+  \label{eq:8-6}
+\end{equation}
+
+This is a lot of cumbersome writing work. We can take a shortcut by exploiting the rules for forming averages.
+
+\margintitle{Rules for averages}
+In a nutshell, the following computation rules are applied, which can all be derived from basic rules of integration.
+\begin{equation}
+  \begin{array}{llcll}
+    & \dots & & \text{equals} & \dots \\[4pt]
+    (a) & \text{average of a sum} & \overline{g + h} & = \overline{g} + \overline{h} & \text{sum of averages} \\[8pt]
+    (b) & \text{average of an average} & \overline{\overline{g}} & = \overline{g} & \text{average} \\[8pt]
+    (c) & \text{average of a derivative} & \overline{\dfrac{\partial g}{\partial s}} & = \dfrac{\partial \overline{g}}{\partial s} & \text{derivative of the average} \\[12pt]
+    (d) & \text{average of an integral} & \overline{\displaystyle\int g\,\mathrm{d}s} & = \displaystyle\int \overline{g}\,\mathrm{d}s & \text{integral of the average}
+  \end{array}
+  \label{eq:8-7}
+\end{equation}
+and the average of an average $\overline{g}$ multiplied by another function $h$
+\[
+  (e) \qquad \overline{\overline{g} \cdot h} = \overline{g} \cdot \overline{h}
+\]
+is the product of averages. However, the average of a product is not equal to the average of products:
+\begin{equation}
+  \overline{g \cdot h} \neq \overline{g} \cdot \overline{h}
+  \label{eq:8-8}
+\end{equation}
+
+Just consider the sine function $g = \sin(t)$. Its average is zero over one period $T = 2\pi$.
+\begin{align*}
+  \overline{g} = \overline{\sin(t)} &= \frac{1}{T} \int\limits_{0}^{T} \sin(t)\,dt \\
+  &= \frac{1}{2\pi} \Big[ -\cos(t) \Big]_{0}^{2\pi} \\
+  &= \frac{1}{2\pi} \big[ -1 - (-1) \big] \\
+  &= 0
+\end{align*}
+
+However, the average of $g \cdot h$ with $g = \sin(t)$ and $h = \sin(t)$ is clearly not equal to the product of the averages.
+\begin{align*}
+  \overline{g \cdot h} = \overline{\sin(t) \cdot \sin(t)} &= \frac{1}{T} \int\limits_{0}^{T} \sin(t)\sin(t)\,dt \\
+  &= \frac{1}{2\pi} \left[ \frac{t}{2} - \frac{\sin(2t)}{4} \right]_{0}^{2\pi} \\
+  &= \frac{1}{2\pi} \big[ \pi - 0 - 0 + 0 \big] \\
+  &= \frac{1}{2} \neq \overline{\sin(t)} \cdot \overline{\sin(t)}
+\end{align*}
+
+Equipped with the rules for averages, we return to the continuity equation~\eqref{eq:8-4} and Navier-Stokes equations~\eqref{eq:8-5} for incompressible flow.
+
+\margintitle{Reynolds' average of the continuity equation}
+Taking the average of the continuity equation~\eqref{eq:8-4} on both sides yields:
+\[
+  \overline{\frac{\partial}{\partial x}\big(\overline{u} + u'\big) + \frac{\partial}{\partial y}\big(\overline{v} + v'\big) + \frac{\partial}{\partial z}\big(\overline{w} + w'\big)} = \overline{0}
+\]
+
+The average of a constant is equal to the constant. Applying rule~(a) for averages of a sum results in
+\[
+  \overline{\frac{\partial}{\partial x}\big(\overline{u} + u'\big)} + \overline{\frac{\partial}{\partial y}\big(\overline{v} + v'\big)} + \overline{\frac{\partial}{\partial z}\big(\overline{w} + w'\big)} = 0
+\]
+and the average of a derivative is equal to the derivative of the average according to rule~(c):
+\begin{equation}
+  \frac{\partial}{\partial x}\Big(\overline{\overline{u} + u'}\Big) + \frac{\partial}{\partial y}\Big(\overline{\overline{v} + v'}\Big) + \frac{\partial}{\partial z}\Big(\overline{\overline{w} + w'}\Big) = 0
+  \label{eq:8-9}
+\end{equation}
+
+Again, we apply rule~(a):
+\[
+  \frac{\partial}{\partial x}\Big(\overline{\overline{u}} + \overline{u'}\Big) + \frac{\partial}{\partial y}\Big(\overline{\overline{v}} + \overline{v'}\Big) + \frac{\partial}{\partial z}\Big(\overline{\overline{w}} + \overline{w'}\Big) = 0
+\]
+
+Then, forming the derivatives of the sums, we apply rule~(b) and resort the terms:
+\begin{equation}
+  \frac{\partial \overline{u}}{\partial x} + \frac{\partial \overline{v}}{\partial y} + \frac{\partial \overline{w}}{\partial z} + \frac{\partial \overline{u'}}{\partial x} + \frac{\partial \overline{v'}}{\partial y} + \frac{\partial \overline{w'}}{\partial z} = 0
+  \label{eq:8-10}
+\end{equation}
+
+The averages of the turbulent velocities vanish by definition, i.e.
+\[
+  \frac{\partial \overline{u}}{\partial x} + \frac{\partial \overline{v}}{\partial y} + \frac{\partial \overline{w}}{\partial z} + \underbrace{\frac{\partial \overline{u'}}{\partial x}}_{0} + \underbrace{\frac{\partial \overline{v'}}{\partial y}}_{0} + \underbrace{\frac{\partial \overline{w'}}{\partial z}}_{0} = 0
+\]
+
+What remains is the fact that the mean velocities satisfy the continuity equation~\eqref{eq:8-11}.
+\begin{equation}
+  \frac{\partial \overline{u}}{\partial x} + \frac{\partial \overline{v}}{\partial y} + \frac{\partial \overline{w}}{\partial z} = 0
+  \label{eq:8-11}
+\end{equation}
+
+Subtracting Equation~\eqref{eq:8-11} from Equation~\eqref{eq:8-10} reveals that the turbulent velocities themselves also satisfy the continuity equation.
+\begin{equation}
+  \frac{\partial \overline{u'}}{\partial x} + \frac{\partial \overline{v'}}{\partial y} + \frac{\partial \overline{w'}}{\partial z} = 0
+  \label{eq:8-12}
+\end{equation}
+
+We will use this result to our advantage when we deal with the averaging of the Navier-Stokes equations.
+
+\section{Time Averaged Navier-Stokes Equations}
+\margintitle{Reynolds' average of inertia force}
+For the NSE, we illustrate the process using the $x$-component of Equation~\eqref{eq:8-5}. Let us start with the inertia forces (per unit mass) on the left-hand side. With the help of rules~(a) and~(c), the average of the local derivative turns into
+\begin{equation}
+  \overline{\frac{\partial}{\partial t}\big(\overline{u} + u'\big)} = \frac{\partial \overline{\overline{u}}}{\partial t} + \underbrace{\frac{\partial \overline{u'}}{\partial t}}_{0} = \frac{\partial \overline{u}}{\partial t}
+  \label{eq:8-13}
+\end{equation}
+
+The first summand of the convective derivative transforms into
+\begin{align*}
+  \overline{\big(\overline{u} + u'\big)\frac{\partial}{\partial x}\big(\overline{u} + u'\big)}
+  &= \overline{\overline{u}\frac{\partial \overline{u}}{\partial x} + \overline{u}\frac{\partial u'}{\partial x} + u'\frac{\partial \overline{u}}{\partial x} + u'\frac{\partial u'}{\partial x}} \\
+  &= \overline{\overline{u}\frac{\partial \overline{u}}{\partial x}} + \overline{\overline{u}\frac{\partial u'}{\partial x}} + \overline{u'\frac{\partial \overline{u}}{\partial x}} + \overline{u'\frac{\partial u'}{\partial x}} \\
+  &= \overline{u}\frac{\partial \overline{u}}{\partial x} + \overline{u}\frac{\partial \overline{u'}}{\partial x} + \overline{u'}\frac{\partial \overline{u}}{\partial x} + \overline{u'\frac{\partial u'}{\partial x}}
+\end{align*}
+
+The second and third terms on the right-hand side vanish because the mean value of the turbulence is zero: $\overline{u'} \equiv 0$. However, the last term cannot be simplified:
+\begin{equation}
+  \overline{\big(\overline{u} + u'\big)\frac{\partial}{\partial x}\big(\overline{u} + u'\big)} = \overline{u}\frac{\partial \overline{u}}{\partial x} + \overline{u'\frac{\partial u'}{\partial x}}
+  \label{eq:8-14}
+\end{equation}
+
+Applying the same operations to the second and third terms of the convective derivative in Equation~\eqref{eq:8-5} yields
+\begin{equation}
+  \overline{\big(\overline{v} + v'\big)\frac{\partial}{\partial y}\big(\overline{u} + u'\big)} = \overline{v}\frac{\partial \overline{u}}{\partial y} + \overline{v'\frac{\partial u'}{\partial y}}
+  \label{eq:8-15}
+\end{equation}
+and
+\begin{equation}
+  \overline{\big(\overline{w} + w'\big)\frac{\partial}{\partial z}\big(\overline{u} + u'\big)} = \overline{w}\frac{\partial \overline{u}}{\partial z} + \overline{w'\frac{\partial u'}{\partial z}}
+  \label{eq:8-16}
+\end{equation}
+
+\margintitle{Reynolds' average of external forces}
+Next are the external forces per unit mass on the right-hand side of Equation~\eqref{eq:8-5}. Again, the process is shown using the $x$-component as an example.
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Body force
+  \begin{equation}
+    \overline{\overline{f}_{x} + f'_{x}} = \overline{f}_{x} + \overline{f'_{x}} = \overline{f}_{x}
+    \label{eq:8-17}
+  \end{equation}
+  \item Pressure force
+  \begin{equation}
+    \overline{\frac{\partial}{\partial x}\big(\overline{p} + p'\big)} = \frac{\partial \overline{p}}{\partial x} + \frac{\partial \overline{p'}}{\partial x} = \frac{\partial \overline{p}}{\partial x}
+    \label{eq:8-18}
+  \end{equation}
+  \item Viscous force
+  \begin{equation}
+    \begin{aligned}
+      &\overline{\frac{\partial^{2}}{\partial x^{2}}\big(\overline{u} + u'\big) + \frac{\partial^{2}}{\partial y^{2}}\big(\overline{u} + u'\big) + \frac{\partial^{2}}{\partial z^{2}}\big(\overline{u} + u'\big)} \\
+      &\qquad\qquad = \frac{\partial^{2} \overline{u}}{\partial x^{2}} + \frac{\partial^{2} \overline{u}}{\partial y^{2}} + \frac{\partial^{2} \overline{u}}{\partial z^{2}} + \underbrace{\frac{\partial^{2} \overline{u'}}{\partial x^{2}} + \frac{\partial^{2} \overline{u'}}{\partial y^{2}} + \frac{\partial^{2} \overline{u'}}{\partial z^{2}}}_{0} \\
+      &\qquad\qquad = \frac{\partial^{2} \overline{u}}{\partial x^{2}} + \frac{\partial^{2} \overline{u}}{\partial y^{2}} + \frac{\partial^{2} \overline{u}}{\partial z^{2}} \\
+      &\qquad\qquad = \boldsymbol{\Delta}\overline{u}
+    \end{aligned}
+    \label{eq:8-19}
+  \end{equation}
+\end{enumerate}
+
+\margintitle{Reynolds' average of NSE $x$-component}
+We take stock and collect the time averaging results from Equations~\eqref{eq:8-13} through~\eqref{eq:8-19}.
+\begin{equation}
+  \frac{\partial \overline{u}}{\partial t} + \overline{u}\frac{\partial \overline{u}}{\partial x} + \overline{u'\frac{\partial u'}{\partial x}} + \overline{v}\frac{\partial \overline{u}}{\partial y} + \overline{v'\frac{\partial u'}{\partial y}} + \overline{w}\frac{\partial \overline{u}}{\partial z} + \overline{w'\frac{\partial u'}{\partial z}} = \overline{f}_{x} + \frac{\partial \overline{p}}{\partial x} + \boldsymbol{\Delta}\overline{u}
+  \label{eq:8-20}
+\end{equation}
+
+The equation looks similar to Equation~\eqref{eq:8-5} from which we started, except that there are now three additional summands on the left-hand side. We subtract the additional terms to move them over to the right-hand side.
+\begin{equation}
+  \frac{\partial \overline{u}}{\partial t} + \overline{u}\frac{\partial \overline{u}}{\partial x} + \overline{v}\frac{\partial \overline{u}}{\partial y} + \overline{w}\frac{\partial \overline{u}}{\partial z} = \overline{f}_{x} + \frac{\partial \overline{p}}{\partial x} + \boldsymbol{\Delta}\overline{u} - \overline{u'\frac{\partial u'}{\partial x}} - \overline{v'\frac{\partial u'}{\partial y}} - \overline{w'\frac{\partial u'}{\partial z}}
+  \label{eq:8-21}
+\end{equation}
+
+The physics of the new terms will be explained in due course, but first we will modify them slightly. Consider the following expression, which we expand by application of the product rule of differentiation.
+\begin{equation}
+  \begin{aligned}
+    &\frac{\partial}{\partial x}\big(u'u'\big) + \frac{\partial}{\partial y}\big(v'u'\big) + \frac{\partial}{\partial z}\big(w'u'\big) \\
+    &\qquad = u'\frac{\partial u'}{\partial x} + \frac{\partial u'}{\partial x}u' + v'\frac{\partial u'}{\partial y} + \frac{\partial v'}{\partial y}u' + w'\frac{\partial u'}{\partial z} + \frac{\partial w'}{\partial z}u' \\
+    &\qquad = u'\underbrace{\left(\frac{\partial u'}{\partial x} + \frac{\partial v'}{\partial y} + \frac{\partial w'}{\partial z}\right)}_{0} + u'\frac{\partial u'}{\partial x} + v'\frac{\partial u'}{\partial y} + w'\frac{\partial u'}{\partial z}
+  \end{aligned}
+  \label{eq:8-22}
+\end{equation}
+
+In the last line, the terms with factor $u'$ are summarized, and the continuity equation for turbulent velocities~\eqref{eq:8-12} allows us to eliminate the term. The result of this exercise is the following identity:
+\begin{equation}
+  \frac{\partial}{\partial x}\big(u'u'\big) + \frac{\partial}{\partial y}\big(v'u'\big) + \frac{\partial}{\partial z}\big(w'u'\big) = u'\frac{\partial u'}{\partial x} + v'\frac{\partial u'}{\partial y} + w'\frac{\partial u'}{\partial z}
+  \label{eq:8-23}
+\end{equation}
+
+We average both sides of the equation over time.
+\begin{equation}
+  \frac{\partial}{\partial x}\overline{\big(u'u'\big)} + \frac{\partial}{\partial y}\overline{\big(v'u'\big)} + \frac{\partial}{\partial z}\overline{\big(w'u'\big)} = \overline{u'\frac{\partial u'}{\partial x}} + \overline{v'\frac{\partial u'}{\partial y}} + \overline{w'\frac{\partial u'}{\partial z}}
+  \label{eq:8-24}
+\end{equation}
+
+Obviously, the right-hand side is identical to the three new terms in our time averaged $x$-component of the NSE~\eqref{eq:8-21}. We will use the left-hand side of Equation~\eqref{eq:8-24} to replace the three new terms.
+
+\margintitle{RANSE}
+It is left to the reader to repeat the time averaging process with the $y$- and $z$-components of the NSE. As a result, we obtain the RANS equations.
+\begin{equation}
+  \begin{aligned}
+    \frac{\partial \overline{u}}{\partial t} + \big(\overline{\underline{v}}^{T}\underline{\nabla}\big)\overline{u} &= \overline{f}_{x} - \frac{1}{\rho}\frac{\partial \overline{p}}{\partial x} + \nu\boldsymbol{\Delta}\overline{u} - \left[\frac{\partial}{\partial x}\overline{\big(u'u'\big)} + \frac{\partial}{\partial y}\overline{\big(v'u'\big)} + \frac{\partial}{\partial z}\overline{\big(w'u'\big)}\right] \\[6pt]
+    \frac{\partial \overline{v}}{\partial t} + \big(\overline{\underline{v}}^{T}\underline{\nabla}\big)\overline{v} &= \overline{f}_{y} - \frac{1}{\rho}\frac{\partial \overline{p}}{\partial y} + \nu\boldsymbol{\Delta}\overline{v} - \left[\frac{\partial}{\partial x}\overline{\big(u'v'\big)} + \frac{\partial}{\partial y}\overline{\big(v'v'\big)} + \frac{\partial}{\partial z}\overline{\big(w'v'\big)}\right] \\[6pt]
+    \frac{\partial \overline{w}}{\partial t} + \big(\overline{\underline{v}}^{T}\underline{\nabla}\big)\overline{w} &= \overline{f}_{z} - \frac{1}{\rho}\frac{\partial \overline{p}}{\partial z} + \nu\boldsymbol{\Delta}\overline{w} - \left[\frac{\partial}{\partial x}\overline{\big(u'w'\big)} + \frac{\partial}{\partial y}\overline{\big(v'w'\big)} + \frac{\partial}{\partial z}\overline{\big(w'w'\big)}\right]
+  \end{aligned}
+  \label{eq:8-25}
+\end{equation}
+
+At this point, the bars on $\overline{u}$, $\overline{v}$, $\overline{w}$, $\overline{p}$ are omitted with the understanding that $u$, $v$, $w$, and $p$ now represent mean flow quantities without turbulence.
+
+\section{Reynolds Stresses and Turbulence Modeling}
+\margintitle{Reynolds stresses}
+If you study the RANSE~\eqref{eq:8-25}, you will find that the new terms look similar to the stress terms in the conservation of momentum Equations~(6.24), (6.25), and~(6.26). The averaging process has introduced six, yet unknown, averages of the turbulent velocity products $\overline{(u'u')}$, $\overline{(u'v')}$, $\overline{(u'w')}$, $\overline{(v'v')}$, $\overline{(v'w')}$, and $\overline{(w'w')}$. There is a total of nine terms, but six appear in pairs.
+\begin{equation}
+  \overline{(u'v')} = \overline{(v'u')} \qquad\qquad \overline{(u'w')} = \overline{(w'u')} \qquad\qquad \overline{(v'w')} = \overline{(w'v')}
+  \label{eq:8-26}
+\end{equation}
+
+The new unknowns are often referred to as `Reynolds stresses', which is not quite correct. In order to obtain a stress unit $[\text{N/m}^{2}]$, the products of turbulent velocity $[\text{m}^{2}/\text{s}^{2}]$ have to be multiplied by the density of the fluid first.
+
+\margintitle{Reynolds stress tensor}
+The unknown terms are collected into the Reynolds stress tensor $\underline{\underline{\tau}}$.
+\begin{equation}
+  \underline{\underline{\tau}} =
+  \begin{pmatrix}
+    \tau'_{xx} & \tau'_{yx} & \tau'_{zx} \\[4pt]
+    \tau'_{xy} & \tau'_{yy} & \tau'_{zy} \\[4pt]
+    \tau'_{xz} & \tau'_{yz} & \tau'_{zz}
+  \end{pmatrix}
+  = -\rho
+  \begin{pmatrix}
+    \overline{u'u'} & \overline{v'u'} & \overline{w'u'} \\[4pt]
+    \overline{u'v'} & \overline{v'v'} & \overline{w'v'} \\[4pt]
+    \overline{u'w'} & \overline{v'w'} & \overline{w'w'}
+  \end{pmatrix}
+  \label{eq:8-27}
+\end{equation}
+
+Note that the Reynolds stresses are only apparent stresses. Their appearance is a consequence of separating mean and turbulent velocities and averaging the equation over time.
+
+\margintitle{Vector form of RANSE}
+The RANSE~\eqref{eq:8-25} can be cast into a vector form by introducing the Reynolds stress tensor $\underline{\underline{\tau}}$.
+\begin{equation}
+  \frac{\partial \underline{v}}{\partial t} + \big(\underline{v}\underline{\nabla}\big)\underline{v} = \underline{f} - \frac{1}{\rho}\underline{\nabla}p + \nu\boldsymbol{\Delta}\underline{v} + \frac{1}{\rho}\big(\underline{\nabla}^{T}\underline{\underline{\tau}}\big)^{T}
+  \label{eq:8-28}
+\end{equation}
+
+\margintitle{Turbulence models}
+Similar to Stokes' approach, which connected the unknown stresses in the conservation of momentum equations to rates of change in the velocity field, we need to find additional equations for the unknown Reynolds stresses. This is where turbulence models come into play. Turbulence modeling is a very active field of research and we will not dive into details here. The reader may start with the classic book on boundary layer theory by Schlichting and Gersten (2003) and then study turbulence models in depth with Wilcox (2006). There are also excellent websites, like NASA's Turbulence Modeling Resource (Rumsey et al., 2018).
+
+\margintitle{Boussinesq's eddy viscosity hypothesis}
+Some of the turbulence models use only one or two additional equations, which requires that the Reynolds stress tensor is expressed as a function of one or two parameters. In the following, we outline the classic approach introduced by Joseph Valentin Boussinesq (*1842 -- \textdagger 1929), a French mathematician and physicist. Boussinesq (1877) proposed to link the apparent Reynolds stresses to the space derivatives of the mean velocities. This is known as Boussinesq's eddy viscosity hypothesis. Details can also be found in Schmitt (2007).
+
+The hypothesis is based on three basic assumptions.
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=4pt]
+  \item \margintitle{Apparent viscosity}
+  Reynolds stresses are proportional to the eddy viscosity $\mu_{t}$, also called apparent viscosity. In contrast to the dynamic viscosity $\mu$ for Newtonian fluids, eddy viscosity is not a material constant. $\mu_{t}$ still depends on the velocity distribution.
+
+  \item \margintitle{Isotropic turbulence}
+  Turbulence is treated as isotropic, which means the turbulent velocity components $u'$, $v'$, and $w'$ are all of identical magnitude. We require specifically that $\overline{u'u'} = \overline{v'v'} = \overline{w'w'}$. This is definitely a stretch and cannot be true close to walls. As we approach a wall, turbulence normal to the surface must diminish while other components are not affected as much.
+
+  \item \margintitle{Mean kinetic energy of turbulence}
+  The mean kinetic turbulent energy is
+  \begin{equation}
+    k = \frac{1}{2}\left(\overline{u'u'} + \overline{v'v'} + \overline{w'w'}\right)
+    \label{eq:8-29}
+  \end{equation}
+\end{enumerate}
+
+The assumptions lead to the following expression for the Reynolds stress tensor.
+\begin{equation}
+  \underline{\underline{\tau}} =
+  \begin{pmatrix}
+    2\mu_{t}\dfrac{\partial \overline{u}}{\partial x} - \dfrac{2}{3}\rho\,k & \mu_{t}\left(\dfrac{\partial \overline{u}}{\partial y} + \dfrac{\partial \overline{v}}{\partial x}\right) & \mu_{t}\left(\dfrac{\partial \overline{u}}{\partial z} + \dfrac{\partial \overline{w}}{\partial x}\right) \\[14pt]
+    \mu_{t}\left(\dfrac{\partial \overline{u}}{\partial y} + \dfrac{\partial \overline{v}}{\partial x}\right) & 2\mu_{t}\dfrac{\partial \overline{v}}{\partial y} - \dfrac{2}{3}\rho\,k & \mu_{t}\left(\dfrac{\partial \overline{w}}{\partial y} + \dfrac{\partial \overline{v}}{\partial z}\right) \\[14pt]
+    \mu_{t}\left(\dfrac{\partial \overline{u}}{\partial z} + \dfrac{\partial \overline{w}}{\partial x}\right) & \mu_{t}\left(\dfrac{\partial \overline{w}}{\partial y} + \dfrac{\partial \overline{v}}{\partial z}\right) & 2\mu_{t}\dfrac{\partial \overline{w}}{\partial z} - \dfrac{2}{3}\rho\,k
+  \end{pmatrix}
+  \label{eq:8-30}
+\end{equation}
+
+This leaves us with the mean kinetic energy $k$ and the apparent viscosity $\mu_{t}$ as remaining unknowns.
+
+\margintitle{Substituting Reynolds stresses}
+We employ the first row of the new Reynolds stress tensor~\eqref{eq:8-30} and substitute it for the Reynolds stresses in the $x$-component of the RANSE~\eqref{eq:8-25}, i.e.
+\begin{equation}
+  \begin{aligned}
+    -\Bigg[\frac{\partial}{\partial x}&\overline{\big(u'u'\big)} + \frac{\partial}{\partial y}\overline{\big(v'u'\big)} + \frac{\partial}{\partial z}\overline{\big(w'u'\big)}\Bigg] \\
+    &= \frac{1}{\rho}\Bigg\{\frac{\partial}{\partial x}\left[2\mu_{t}\frac{\partial \overline{u}}{\partial x} - \frac{2}{3}\rho k\right] + \frac{\partial}{\partial y}\left[\mu_{t}\left(\frac{\partial \overline{u}}{\partial y} + \frac{\partial \overline{v}}{\partial x}\right)\right] \\
+    &\qquad + \frac{\partial}{\partial z}\left[\mu_{t}\left(\frac{\partial \overline{u}}{\partial z} + \frac{\partial \overline{w}}{\partial x}\right)\right]\Bigg\} \\
+    &= \frac{\partial}{\partial x}\left[2\nu_{t}\frac{\partial \overline{u}}{\partial x} - \frac{2}{3}\rho k\right] + \frac{\partial}{\partial y}\left[\nu_{t}\left(\frac{\partial \overline{u}}{\partial y} + \frac{\partial \overline{v}}{\partial x}\right)\right] \\
+    &\qquad + \frac{\partial}{\partial z}\left[\nu_{t}\left(\frac{\partial \overline{u}}{\partial z} + \frac{\partial \overline{w}}{\partial x}\right)\right]
+  \end{aligned}
+  \label{eq:8-31}
+\end{equation}
+
+For incompressible fluids, the apparent viscosity $\mu_{t}$ is replaced with the eddy kinematic viscosity $\nu_{t} = \mu_{t}/\rho$.
+
+The derivatives on the right-hand side of Equation~\eqref{eq:8-31} must be taken with the product rule because the kinematic eddy viscosity $\nu_{t}$ is a function of spatial variables $x$, $y$, and $z$. We expand the right-hand side accordingly and rearrange its terms.
+\begin{equation}
+  \begin{aligned}
+    -\Bigg[\frac{\partial}{\partial x}&\overline{\big(u'u'\big)} + \frac{\partial}{\partial y}\overline{\big(v'u'\big)} + \frac{\partial}{\partial z}\overline{\big(w'u'\big)}\Bigg] \\
+    &= 2\nu_{t}\frac{\partial^{2} \overline{u}}{\partial x^{2}} + 2\frac{\partial \nu_{t}}{\partial x}\frac{\partial \overline{u}}{\partial x} - \frac{2}{3}\frac{\partial k}{\partial x} \\
+    &\qquad + \frac{\partial \nu_{t}}{\partial y}\left(\frac{\partial \overline{u}}{\partial y} + \frac{\partial \overline{v}}{\partial x}\right) + \nu_{t}\left(\frac{\partial^{2} \overline{u}}{\partial y^{2}} + \frac{\partial^{2} \overline{v}}{\partial x\partial y}\right) \\
+    &\qquad\qquad + \frac{\partial \nu_{t}}{\partial z}\left(\frac{\partial \overline{u}}{\partial z} + \frac{\partial \overline{w}}{\partial x}\right) + \nu_{t}\left(\frac{\partial^{2} \overline{u}}{\partial z^{2}} + \frac{\partial \overline{w}}{\partial x\partial z}\right)
+  \end{aligned}
+  \label{eq:8-32}
+\end{equation}
+
+Rearranging the terms on the right-hand side results in
+\begin{equation}
+  \begin{aligned}
+    -\Bigg[\frac{\partial}{\partial x}&\overline{\big(u'u'\big)} + \frac{\partial}{\partial y}\overline{\big(v'u'\big)} + \frac{\partial}{\partial z}\overline{\big(w'u'\big)}\Bigg] \\
+    &= \nu_{t}\left(\frac{\partial^{2} \overline{u}}{\partial x^{2}} + \frac{\partial^{2} \overline{u}}{\partial y^{2}} + \frac{\partial^{2} \overline{u}}{\partial z^{2}}\right) + \nu_{t}\left(\frac{\partial^{2} \overline{u}}{\partial x^{2}} + \frac{\partial^{2} \overline{v}}{\partial x\partial y} + \frac{\partial^{2} \overline{w}}{\partial x\partial z}\right) \\
+    &\qquad - \frac{2}{3}\frac{\partial k}{\partial x} + \frac{\partial \nu_{t}}{\partial x}\left(\frac{\partial \overline{u}}{\partial x} + \frac{\partial \overline{u}}{\partial x}\right) + \frac{\partial \nu_{t}}{\partial y}\left(\frac{\partial \overline{u}}{\partial y} + \frac{\partial \overline{v}}{\partial x}\right) + \frac{\partial \nu_{t}}{\partial z}\left(\frac{\partial \overline{u}}{\partial z} + \frac{\partial \overline{w}}{\partial x}\right)
+  \end{aligned}
+  \label{eq:8-33}
+\end{equation}
+
+The first pair of parentheses on the right involves the Laplace operator
+\begin{equation}
+  \nu_{t}\left(\frac{\partial^{2} \overline{u}}{\partial x^{2}} + \frac{\partial^{2} \overline{u}}{\partial y^{2}} + \frac{\partial^{2} \overline{u}}{\partial z^{2}}\right) = \boldsymbol{\Delta}\overline{u}
+  \label{eq:8-34}
+\end{equation}
+
+The second parenthesis vanishes because it contains the divergence of the velocity, i.e. the continuity equation for incompressible fluids.
+\begin{equation}
+  \nu_{t}\left(\frac{\partial^{2} \overline{u}}{\partial x^{2}} + \frac{\partial^{2} \overline{v}}{\partial x\partial y} + \frac{\partial^{2} \overline{w}}{\partial x\partial z}\right) = \nu_{t}\frac{\partial}{\partial x}\underbrace{\left(\frac{\partial \overline{u}}{\partial x} + \frac{\partial \overline{v}}{\partial y} + \frac{\partial \overline{w}}{\partial z}\right)}_{\text{conti. eq. incompress. }\underline{\nabla}^{T}\underline{v}=0} = 0
+  \label{eq:8-35}
+\end{equation}
+
+The last three summands can be summarized in a convenient vector form.
+\begin{equation}
+  \begin{aligned}
+    \frac{\partial \nu_{t}}{\partial x}\left(\frac{\partial \overline{u}}{\partial x} + \frac{\partial \overline{u}}{\partial x}\right) + \frac{\partial \nu_{t}}{\partial y}\left(\frac{\partial \overline{u}}{\partial y} + \frac{\partial \overline{v}}{\partial x}\right) &+ \frac{\partial \nu_{t}}{\partial z}\left(\frac{\partial \overline{u}}{\partial z} + \frac{\partial \overline{w}}{\partial x}\right) \\
+    &= \big(\underline{\nabla}\,\nu_{t}\big)^{T}\left(\underline{\nabla}\,\overline{u} + \frac{\partial \overline{\underline{v}}}{\partial x}\right)
+  \end{aligned}
+  \label{eq:8-36}
+\end{equation}
+
+\margintitle{RANSE based on Boussinesq's hypothesis}
+Finally, by substituting Equations~\eqref{eq:8-34}, \eqref{eq:8-35}, and~\eqref{eq:8-36} into Equation~\eqref{eq:8-33}, we obtain for the three Reynolds stress terms on the $x$-component of RANSE the following expressions:
+\begin{equation}
+  -\left[\frac{\partial}{\partial x}\overline{\big(u'u'\big)} + \frac{\partial}{\partial y}\overline{\big(v'u'\big)} + \frac{\partial}{\partial z}\overline{\big(w'u'\big)}\right] = \nu_{t}\boldsymbol{\Delta}\overline{u} - \frac{2}{3}\frac{\partial k}{\partial x} + \big(\underline{\nabla}\,\nu_{t}\big)^{T}\left(\underline{\nabla}\,\overline{u} + \frac{\partial \underline{v}}{\partial x}\right)
+  \label{eq:8-37}
+\end{equation}
+
+Application of the same procedure to the Reynolds stress terms of the $y$- and $z$-components yields a vector form of the RANS equations based on Boussinesq's eddy viscosity hypothesis.
+\begin{equation}
+  \begin{aligned}
+    \frac{\partial \underline{v}}{\partial t} + \big(\underline{v}\underline{\nabla}\big)\underline{v} &= \underline{f} - \frac{1}{\rho}\underline{\nabla}\,p \\
+    &\quad + \big(\nu + \nu_{t}\big)\boldsymbol{\Delta}\underline{v} - \frac{2}{3}\underline{\nabla}\,k + \Big[\big(\underline{\nabla}\,\nu_{t}\big)^{T}\underline{\nabla}\Big]\underline{v} + \Big[\underline{\nabla}\,\underline{v}^{T}\Big]\big(\underline{\nabla}\,\nu_{t}\big)
+  \end{aligned}
+  \label{eq:8-38}
+\end{equation}
+
+Note that the dyadic product $\underline{\nabla}\,\underline{v}^{T}$ results in a $[3\times 3]$ matrix. One can imagine how much more effort turbulent flow computations require by comparing the RANSE~\eqref{eq:8-38} with the equivalent incompressible NSE~(7.12) applied to laminar flow, especially if we consider that Equation~\eqref{eq:8-38} is already a simplified version of RANSE.
+
+\margintitle{Need for turbulence models}
+Together with the continuity equation, we now have four equations for six unknowns.
+\begin{equation}
+  \begin{aligned}
+    \overline{u} &= \overline{u}(x,y,z,t) & \qquad \overline{v} &= \overline{v}(x,y,z,t) & \qquad \overline{w} &= \overline{w}(x,y,z,t) \\
+    \overline{p} &= \overline{p}(x,y,z,t) & \qquad \overline{\nu_{t}} &= \overline{\nu_{t}}(x,y,z,t) & \qquad \overline{k} &= \overline{k}(x,y,z,t)
+  \end{aligned}
+  \label{eq:8-39}
+\end{equation}
+
+Consequently, two additional equations for the eddy viscosity $\nu_{t}$ and the mean turbulent energy $k$ have to be found.
+
+This is accomplished with two equations turbulence models like the $k$-$\omega$ or the $k$-$\varepsilon$ models among others. In the latter, eddy viscosity is expressed as a function of the mean turbulent kinetic energy $k$ and a dissipation rate $\varepsilon$.
+\[
+  \nu_{t} = C_{\mu}\frac{k^{2}}{\varepsilon}
+\]
+$C_{\mu}$ is an adjustable constant. For $k$ and $\varepsilon$, two transport equations are provided which are similar to the NSE themselves.
+
+The resulting system of six coupled, nonlinear partial differential equations has to be discretized and solved considering boundary conditions on the faces of the computational domain. All in all, a difficult and time consuming process. An introduction into CFD can be found in Anderson, Jr. (1995) and Versteeg and Malalasekera (2007).
+
+\subsection*{References}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Anderson, Jr., J. (1995). \textit{Computational fluid dynamics -- The basics with applications}. McGraw-Hill, Inc., New York, NY.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Boussinesq, J. (1877). Essai sur la th\'{e}orie des eaux courantes. \textit{M\'{e}moires pr\'{e}sent\'{e}s par divers savants \`{a} l'Acad\'{e}mie des Sciences}, 23(1):1--680.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Rumsey, C., Smith, B., and Huang, G. (2018). Turbulence modeling resource. \url{http://turbmodels.larc.nasa.gov}. Last visited December 12, 2018.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Schlichting, H. and Gersten, K. (2003). \textit{Boundary-layer theory}. Springer-Verlag, Berlin, Heidelberg, New York, eigth edition. Corrected printing.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Schmitt, F. (2007). About Boussinesq's turbulent viscosity hypothesis: historical remarks and a direct evaluation of its validity. \textit{Comptes Rendus M\'{e}canique}, 335(9--10):617--627.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Versteeg, H. and Malalasekera, W. (2007). \textit{An introduction to computational fluid dynamics: the finite volume method}. Pearson, Harlow, England, second edition.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Wilcox, D. (2006). \textit{Turbulence modeling for CFD}. DCW Industries, La Ca\~{n}ada, California, third edition.\par}
+
+\section*{Self Study Problems}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Explain turbulence in your own words.
+  \item What is the time average of the turbulent velocity components $u'$, $v'$, and $w'$?
+  \item Derive the Reynolds averaged $y$- and $z$- component of the external forces in the Navier-Stokes equation following the example in Equations~\eqref{eq:8-17} to~\eqref{eq:8-19}.
+  \item Why is turbulence model required to solve the Reynolds Averaged Navier Stokes Equations (RANSE)?
+\end{enumerate}
+
+\end{document}

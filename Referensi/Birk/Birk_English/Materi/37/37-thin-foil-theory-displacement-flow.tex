@@ -1,0 +1,362 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\def\Xint#1{\mathchoice
+   {\XXint\displaystyle\textstyle{#1}}%
+   {\XXint\textstyle\scriptstyle{#1}}%
+   {\XXint\scriptstyle\scriptscriptstyle{#1}}%
+   {\XXint\scriptscriptstyle\scriptscriptstyle{#1}}%
+   \!\int}
+\def\XXint#1#2#3{{\setbox0=\hbox{$#1{#2#3}{\int}$ }
+     \vcenter{\hbox{$#2#3$ }}\kern-.6\wd0}}
+\def\dashint{\Xint-}
+\sbfstandalonebab{37}
+\babSetup
+
+\setcounter{chapter}{36}
+\chapter{Thin Foil Theory -- Displacement Flow}
+\hdrBab{37}
+
+In this chapter we continue to discuss the potential flow around a thin foil. The upper and lower sides of the foil are represented by a mean line $f_m$ and a symmetric thickness distribution.
+\begin{equation}
+  f^{\pm}(x) = f_m(x) \pm t(x) \qquad\qquad \text{for } x \in [-c/2, c/2] \label{eq:37-1}
+\end{equation}
+By introducing the requirements that
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item the angle of attack $\alpha$ is small,
+  \item the foil represented by $f^{\pm}(x)$ is thin with $\left|\dfrac{\partial f^{\pm}}{\partial x}\right| \ll 1$, and
+  \item any velocities induced by the disturbance potential $\phi$ are small compared to the parallel stream velocity $\left|\dfrac{\partial \phi}{\partial x}\right| \ll v_0$
+\end{itemize}
+we have been able to split the flow problem into three separate boundary value problems. Here, we solve the first of these boundary value problems which describes the flow around a symmetric foil with finite but small thickness--chord length ratio $t/c$, no camber, and at zero angle of attack.
+
+\section*{Learning Objectives}
+At the end of this chapter students will be able to:
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item state and solve boundary value problems
+  \item understand and apply singularity distributions
+  \item discuss and compute the pressure distributions around symmetric foils
+\end{itemize}
+
+\section{Boundary Value Problem}
+The flow around the symmetric foil at zero angle of attack may be represented by a velocity potential $\Phi$ which consists of two parts: A flow potential $\phi_{\infty}$, which describes the flow in the far field, and a velocity potential $\phi_1$, which describes the disturbance caused by the foil. The potentials are functions of the planar coordinates $x$ and $y$.
+\begin{equation}
+  \Phi(x,y) = \phi_{\infty}(x,y) + \phi_1(x,y) \label{eq:37-2}
+\end{equation}
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig37-1-bvp-symmetric-foil}}
+  \caption{The boundary value problem of a symmetric thin foil with finite thickness and zero angle of attack}
+  \label{fig:37-1}
+\end{figure}
+
+Figure~\ref{fig:37-1} shows the control volume and its boundaries. The boundary value problem for the disturbance potential consists of the Laplace equation and appropriate boundary conditions.
+\begin{equation}
+  \begin{aligned}
+    \boldsymbol{\Delta}\phi_1(x,y) &= 0 &&\text{for } (x,y) \in V \\
+    \frac{\partial \phi_1}{\partial y} &= \mp v_0 \frac{\mathrm{d}t}{\mathrm{d}x} &&\text{for } \;\, x \in \left[-\frac{c}{2}, \frac{c}{2}\right] \text{ and } y = 0^{\pm} \\
+    \phi_1(x,y) &\longrightarrow \text{const.} &&\text{for } \sqrt{x^2+y^2} \to \infty
+  \end{aligned} \label{eq:37-3}
+\end{equation}
+Note that we simplified the body boundary condition according to thin foil theory assumptions.
+
+This problem is similar to the flow around a cylinder or a Rankine oval. The flow around the latter was described by the potentials of a source, a sink, and parallel. This lends credit to the idea that more complicated shapes may be represented by a multitude of sources and sinks. As long as the sum of their strengths vanishes we will obtain a closed contour.
+
+\margintitle{Line distribution of sources}
+Going one step further, we use a line of distributed sources instead of a set of discrete sources and sinks. This is the same concept as a distributed load in mechanics of materials. The source strength $\sigma$ is now given as a `volume' flow per unit length. Note that the `volume' flow in the plane is measured in length units squared per second. We place the sources on the chord line $y=0$ between $x=-c/2$ and $x=+c/2$. The total disturbance potential is obtained by integration along the length of the source distribution.
+\begin{equation}
+  \phi_1(x,y) = \int_{-c/2}^{+c/2} \frac{\sigma(\xi)}{2\pi} \ln\left(\sqrt{(x-\xi)^2+y^2}\right) \mathrm{d}\xi \label{eq:37-4}
+\end{equation}
+
+A pair of coordinates $(x,y)$ marks the point where we want to know the potential or velocity. The integration variable $\xi$ marks the position of sources along the tail--nose line ($\eta = 0$). We have to adjust the yet unknown source strength $\sigma(\xi)$ so that the closed contour looks like our thin foil and represents a streamline of the flow. Therefore we will employ the linearized body boundary condition for the displacement flow from Table~36.1 to find the source strength.
+
+\margintitle{Transverse velocity}
+The derivative of the disturbance potential (\ref{eq:37-4}) with respect to $y$ is part of the body boundary condition. In the potential, both the limits of the integral and the integration variable are independent of $y$, which allows us to interchange integration and differentiation.
+\begin{equation}
+  \frac{\partial \phi_1(x,y)}{\partial y} = \int_{-c/2}^{+c/2} \frac{\sigma(\xi)}{2\pi} \frac{y}{\left((x-\xi)^2+y^2\right)} \mathrm{d}\xi \label{eq:37-5}
+\end{equation}
+
+\margintitle{Evaluating the integral}
+The linearized body boundary condition is satisfied over the tail--nose line on the $x$-axis with $y=0$ instead of the actual foil contour. The integrand in (\ref{eq:37-5}) vanishes everywhere for $y=0$ except for the position $x=\xi$ for which we obtain an undefined expression of the type `0/0.' Without loss of accuracy, we may limit the extent of the integral to some finite interval of length $2\delta$ around $x$. $\delta$ is a small positive number. The regions outside of this area will make no contribution to the integral because the integrand vanishes ($y=0$).
+\begin{equation}
+  \frac{\partial \phi_1(x,y)}{\partial y} = \int_{x-\delta}^{x+\delta} \frac{\sigma(\xi)}{2\pi} \frac{y}{\left((x-\xi)^2+y^2\right)} \mathrm{d}\xi \label{eq:37-6}
+\end{equation}
+
+We make $\delta$ so small that it is safe to assume that the source strength takes the value at $x$, i.e.\ $\sigma(\xi)=\sigma(x)$ for $\xi \in [x-\delta, x+\delta]$. The source strength becomes independent of the integration variable and can be brought in front of the integral sign.
+\begin{equation}
+  \frac{\partial \phi_1(x,y)}{\partial y} = \frac{\sigma(x)}{2\pi} \int_{x-\delta}^{x+\delta} \frac{y}{\left((x-\xi)^2+y^2\right)} \mathrm{d}\xi \label{eq:37-7}
+\end{equation}
+
+We will proceed with caution and search for the value of integral (\ref{eq:37-7}) by letting $y=0\pm\varepsilon$ and compute the limits for $\varepsilon \to +0$ and $\varepsilon \to -0$ if they exist.
+\begin{equation}
+  \frac{\partial \phi_1(x,y=\pm 0)}{\partial y} = \lim_{\varepsilon\to\pm 0} \frac{\sigma(x)}{2\pi} \int_{x-\delta}^{x+\delta} \frac{\varepsilon}{\left((x-\xi)^2+\varepsilon^2\right)} \mathrm{d}\xi \label{eq:37-8}
+\end{equation}
+
+The following variable substitution simplifies the integration:
+\[
+  \lambda = (x-\xi) \qquad\qquad \frac{\mathrm{d}\lambda}{\mathrm{d}\xi} = -1 \quad \text{i.e. } \mathrm{d}\xi = -\mathrm{d}\lambda
+\]
+The limits of the integral transform into
+\[
+  \lambda_l = x-(x-\delta) = +\delta \qquad\qquad \lambda_u = x-(x+\delta) = -\delta
+\]
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\columnwidth]{\subfix{figure/fig37-2-arctan}}
+  \caption{The inverse tangent function}
+  \label{fig:37-2}
+\end{figure}
+
+Substituting $\lambda$ for $\xi$ changes the integral changes into the following form:
+\begin{equation}
+  \frac{\partial \phi_1(x,y=\pm 0)}{\partial y} = \lim_{\varepsilon\to\pm 0} \frac{\sigma(x)}{2\pi} \int_{+\delta}^{-\delta} \frac{\varepsilon}{\left(\lambda^2+\varepsilon^2\right)} (-\mathrm{d}\lambda) \label{eq:37-9}
+\end{equation}
+We switch upper and lower limits and consequently remove the minus sign.
+\begin{equation}
+  \frac{\partial \phi_1(x,y=\pm 0)}{\partial y} = \frac{\sigma(x)}{2\pi} \lim_{\varepsilon\to\pm 0} \int_{-\delta}^{+\delta} \frac{\varepsilon}{\left(\lambda^2+\varepsilon^2\right)} \mathrm{d}\lambda \label{eq:37-10}
+\end{equation}
+
+The antiderivative of the integral of type (\ref{eq:37-10}) is the inverse tangent function arctan() (Figure~\ref{fig:37-2}).
+\begin{align*}
+  \frac{\partial \phi_1(x,y=\pm 0)}{\partial y} &= \frac{\sigma(x)}{2\pi} \lim_{\varepsilon\to\pm 0} \left[\varepsilon\,\frac{1}{\varepsilon} \arctan\left(\frac{\eta}{\varepsilon}\right)\right]_{-\delta}^{+\delta} \\
+  &= \frac{\sigma(x)}{2\pi} \lim_{\varepsilon\to\pm 0} \left(\arctan\left(\frac{\delta}{\varepsilon}\right) - \arctan\left(\frac{-\delta}{\varepsilon}\right)\right)
+\end{align*}
+If $\varepsilon$ approaches zero from the positive side, the first arctan() function's argument will grow toward $+\infty$. Then the function value becomes $+\pi/2$ (see Figure~\ref{fig:37-2}). The argument of the second arctan() grows toward $-\infty$ and the tangent value approaches $-\pi/2$.
+\begin{align}
+  \frac{\partial \phi_1(x,y=+0)}{\partial y} &= \frac{\sigma(x)}{2\pi} \lim_{\varepsilon\to+0} \left(\arctan\left(\frac{\delta}{\varepsilon}\right) - \arctan\left(\frac{-\delta}{\varepsilon}\right)\right) \notag \\
+  &= \frac{\sigma(x)}{2\pi} \left(\frac{\pi}{2} - \frac{-\pi}{2}\right) \notag \\
+  &= +\frac{\sigma(x)}{2} \label{eq:37-11}
+\end{align}
+For the case where $\varepsilon$ approaches zero from the negative side, the signs reverse for the arguments of the arctan() functions.
+\begin{align}
+  \frac{\partial \phi_1(x,y=-0)}{\partial y} &= \frac{\sigma(x)}{2\pi} \lim_{\varepsilon\to-0} \left(\arctan\left(\frac{\delta}{\varepsilon}\right) - \arctan\left(\frac{-\delta}{\varepsilon}\right)\right) \notag \\
+  &= \frac{\sigma(x)}{2\pi} \left(\frac{-\pi}{2} - \frac{\pi}{2}\right) \notag \\
+  &= -\frac{\sigma(x)}{2} \label{eq:37-12}
+\end{align}
+In summary:
+\begin{equation}
+  v_1^+ = \frac{\partial \phi_1(x,+0)}{\partial y} = +\frac{\sigma(x)}{2} \qquad\text{and}\qquad v_1^- = \frac{\partial \phi_1(x,-0)}{\partial y} = -\frac{\sigma(x)}{2} \label{eq:37-13}
+\end{equation}
+
+\margintitle{Normal velocity induced by line sources}
+This result needs some physical interpretation:
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item On the upper side of the foil with $y=+0$ the source distribution generates an upward oriented transverse disturbance velocity of $v_1^+ = +\sigma(x)/2$.
+  \item On the lower side of the foil where $y=-0$ the transverse velocity $v_1^- = -\sigma(x)/2$ is oriented downward with the same magnitude.
+\end{itemize}
+Thus the velocity discontinuously changes when crossing from one side of the foil to the other. The total change in velocity is equal to the source strength $\sigma(x)$. Although this was derived here for a line distribution of sources it is a general feature of source distributions.
+
+\margintitle{Exploiting the body boundary condition}
+Finally, we introduce the result (\ref{eq:37-13}) into the linearized body boundary condition (\ref{eq:37-3}).
+\begin{equation}
+  \frac{\partial \phi_1}{\partial y} = \mp v_0 \frac{\mathrm{d}t}{\mathrm{d}x} \label{eq:37-14}
+\end{equation}
+Therefore, the source strength is proportional to the slope of the thickness distribution:
+\begin{equation}
+  \sigma(x) = -2 v_0 \frac{\mathrm{d}t(x)}{\mathrm{d}x} \label{eq:37-15}
+\end{equation}
+Both the upper and lower sides yield the same result which is expected since we have only one source distribution.
+
+\margintitle{Source strength distribution}
+Figure~\ref{fig:37-3} shows a symmetric foil section and the distribution of source strength over the chord of the foil. The source strength will be negative toward the trailing edge; the sources are actually sinks. At the position of maximum thickness with $\mathrm{d}t/\mathrm{d}x = 0$ the source strength is zero and then grows positive toward the leading edge. If the nose is round and meets the chord line ($y=0$) at a right angle the source strength distribution will have a singularity. Clearly, $|\mathrm{d}t/\mathrm{d}x| \to \infty$ is in violation of our thin foil assumption. A correction is needed to represent the flow correctly in the vicinity of the leading edge (see e.g.\ Lighthill, 1951).
+
+With the source strength distribution known, we can restate the disturbance potential.
+\begin{equation}
+  \phi_1(x,y) = -\frac{v_0}{\pi} \int_{-c/2}^{+c/2} \frac{\mathrm{d}t(\xi)}{\mathrm{d}\xi} \ln\left(\sqrt{(x-\xi)^2+y^2}\right) \mathrm{d}\xi \label{eq:37-16}
+\end{equation}
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig37-3-source-strength}}
+  \caption{The source strength distribution $\sigma(\xi)$ as a function of the slope $\mathrm{d}t/\mathrm{d}x$ of the foil surface}
+  \label{fig:37-3}
+\end{figure}
+
+Since the effect of sources declines with growing distance, the disturbance potential will satisfy the far field condition of the boundary value problem (\ref{eq:37-3}).
+
+\margintitle{Total potential for thickness problem}
+Together with the parallel flow we have a velocity potential for the flow around our thin, symmetric foil at zero angle of attack.
+\begin{equation}
+  \Phi(x,y) = -v_0 x - \frac{v_0}{\pi} \int_{-c/2}^{+c/2} \frac{\mathrm{d}t(\xi)}{\mathrm{d}\xi} \ln\left(\sqrt{(x-\xi)^2+y^2}\right) \mathrm{d}\xi \label{eq:37-17}
+\end{equation}
+
+\section{Pressure Distribution}
+\margintitle{Bernoulli equation for thin foils}
+With the potential (\ref{eq:37-17}) the velocity distribution in the domain around the foil is known. The Bernoulli equation for steady flow allows us to compute the pressure distribution. We ignore the gravity forces assuming that foil and fluid are in equilibrium when at rest.
+\begin{equation}
+  \frac{1}{2}\rho|\underline{\nabla}\,\Phi|^2 + p = \frac{1}{2}\rho\, v_0^2 + p_0 \label{eq:37-18}
+\end{equation}
+The magnitude of the velocity squared $|\underline{\nabla}\,\Phi|^2$ is given by
+\begin{align*}
+  |\underline{\nabla}\,\Phi|^2 &= \left(\frac{\partial \Phi}{\partial x}\right)^2 + \left(\frac{\partial \Phi}{\partial y}\right)^2 \\
+  &= v_0^2 - 2 v_0 \frac{\partial \phi_1}{\partial x} + \left(\frac{\partial \phi_1}{\partial x}\right)^2 + \left(\frac{\partial \phi_1}{\partial y}\right)^2
+\end{align*}
+The latter two terms must be very small if the foil is thin because they are a function of $(\mathrm{d}t/\mathrm{d}x)^2$. These small, quadratic terms will be ignored from hereon forward.
+\begin{equation}
+  |\underline{\nabla}\,\Phi|^2 = v_0^2 - 2 v_0 \frac{\partial \phi_1}{\partial x} \label{eq:37-19}
+\end{equation}
+Substitution of this result into (\ref{eq:37-18}) yields
+\begin{equation}
+  p - p_0 = \rho\, v_0 \frac{\partial \phi_1}{\partial x} \label{eq:37-20}
+\end{equation}
+The pressure coefficient $C_p(x)$ will be
+\begin{equation}
+  C_p(x) = \frac{p-p_0}{\frac{1}{2}\rho\, v_0^2} = \frac{2}{v_0} \frac{\partial \phi_1}{\partial x} \label{eq:37-21}
+\end{equation}
+The $x$-derivative of the disturbance potential (\ref{eq:37-16}) is
+\begin{equation}
+  \frac{\partial \phi_1}{\partial x} = -\frac{v_0}{\pi} \int_{-c/2}^{+c/2} \frac{\mathrm{d}t(\xi)}{\mathrm{d}\xi} \frac{(x-\xi)}{\left((x-\xi)^2+y^2\right)} \mathrm{d}\xi \label{eq:37-22}
+\end{equation}
+The pressure coefficient on the foil surfaces, approximated by $y=\pm 0$, has to be evaluated carefully because the integrand has a singularity for $x=\xi$.
+\begin{equation}
+  C_p(x) = -\frac{2}{\pi} \dashint_{-c/2}^{+c/2} \frac{\mathrm{d}t(\xi)}{\mathrm{d}\xi} \frac{1}{(x-\xi)} \mathrm{d}\xi \label{eq:37-23}
+\end{equation}
+This is called a Cauchy principal value integral, and indicated by the dash through the middle of the integral sign.
+
+\margintitle{Cauchy principal value integral}
+In this case, it can be shown that the integral exists. We abbreviate $\mathrm{d}t/\mathrm{d}\xi = t'$ and split the integral into three parts.
+\begin{align}
+  \dashint_{-c/2}^{+c/2} t'(\xi) \frac{1}{(x-\xi)} \mathrm{d}\xi \notag \\
+  = \int_{-c/2}^{x-\varepsilon} t'(\xi) \frac{1}{(x-\xi)} \mathrm{d}\xi + \dashint_{x-\varepsilon}^{x+\varepsilon} t'(\xi) \frac{1}{(x-\xi)} \mathrm{d}\xi + \int_{x+\varepsilon}^{c/2} t'(\xi) \frac{1}{(x-\xi)} \mathrm{d}\xi \label{eq:37-24}
+\end{align}
+The first and last integral on the right-hand side do not contain singularities. The case $x=\xi$ is not possible. Therefore, the two integrals will exist if $t' = \mathrm{d}t/\mathrm{d}\xi$ is bounded.
+
+The middle integral in Equation (\ref{eq:37-24}) needs further investigation. We assume that $\varepsilon$ is so small that we can extract the derivative of the thickness distribution $t'(\xi)$ from the integral. It will take the value $t'(x)$ at position $x$ along the tail--nose line. The remaining integral is a Cauchy principal value integral, and it has a value, if the limit on the right-hand side exists.
+\begin{align}
+  \dashint_{x-\varepsilon}^{x+\varepsilon} \frac{1}{(x-\xi)} \mathrm{d}\xi &= \lim_{\delta\to+0} \left(\int_{x-\varepsilon}^{x-\delta} \frac{1}{(x-\xi)} \mathrm{d}\xi + \int_{x+\delta}^{x+\varepsilon} \frac{1}{(x-\xi)} \mathrm{d}\xi\right) \notag \\
+  &= \lim_{\delta\to+0} \left(\int_{x-\varepsilon}^{x-\delta} \frac{1}{(x-\xi)} \mathrm{d}\xi - \int_{x+\delta}^{x+\varepsilon} \frac{1}{(\xi-x)} \mathrm{d}\xi\right) \label{eq:37-25}
+\end{align}
+During this conversion the operands switched position in the denominator of the second integral. The resulting minus sign has been extracted from the integral. This avoids negative arguments in the integrand, since $\xi > x$ for the second integral. This is helpful in the subsequent integration because the natural logarithm is undefined for negative arguments.
+
+The remaining integrals can now be solved.
+\[
+  \dashint_{x-\varepsilon}^{x+\varepsilon} \frac{1}{(x-\xi)} \mathrm{d}\xi = \lim_{\delta\to+0} \left(\Big[-\ln(x-\xi)\Big]_{x-\varepsilon}^{x-\delta} - \Big[\ln(\xi-x)\Big]_{x+\delta}^{x+\varepsilon}\right)
+\]
+The additional minus sign in the first antiderivative results from the inner derivative. Finally, we substitute the limits for the integration variable $\xi$:
+\begin{align}
+  \dashint_{x-\varepsilon}^{x+\varepsilon} \frac{1}{(x-\xi)} \mathrm{d}\xi &= \lim_{\delta\to+0} \Big(\Big[-\ln(\delta)+\ln(\varepsilon)\Big] - \Big[\ln(\varepsilon)-\ln(\delta)\Big]\Big) \label{eq:37-26} \\
+  &= \lim_{\delta\to+0} \big(-\ln(\delta)+\ln(\delta)+\ln(\varepsilon)-\ln(\varepsilon)\big) \notag \\
+  &= \lim_{\delta\to+0} \big(0\big) \notag \\
+  &= 0 \notag
+\end{align}
+The limit for $\delta \to 0$ obviously exists. The value of the integral is zero, i.e.\ the middle integral in Equation (\ref{eq:37-24}) makes no contribution to the pressure coefficient. Thus we have proven that the Cauchy principal value integral for the pressure coefficient (\ref{eq:37-23}) exists, if the derivative of the thickness distribution is well behaved.
+
+\section{Elliptical Thickness Distribution}
+\margintitle{Example: elliptical foil section}
+As an example, we investigate the elliptical thickness distribution.
+\begin{equation}
+  t(\xi) = \frac{t_{\max}}{2}\sqrt{1-\left(\frac{2\xi}{c}\right)^2} \qquad\qquad \text{for } \xi \in \left[-\frac{c}{2}, \frac{c}{2}\right] \label{eq:37-27}
+\end{equation}
+Elliptical thickness distributions are not often used, although they are less prone to cavitation than other profile shapes.
+
+\margintitle{Variable substitution}
+Before substituting the elliptical thickness distribution (\ref{eq:37-27}) into the integral for the pressure coefficient (\ref{eq:37-23}), we initiate a variable substitution. The integration variable $\xi$ will be replaced by a polar coordinate $\varphi$ such that
+\begin{equation}
+  \xi = \frac{c}{2}\cos(\varphi) \qquad\qquad \frac{\mathrm{d}\xi}{\mathrm{d}\varphi} = -\frac{c}{2}\sin(\varphi) \qquad\qquad \mathrm{d}\xi = -\frac{c}{2}\sin(\varphi)\,\mathrm{d}\varphi \label{eq:37-28}
+\end{equation}
+The integration limits become:
+\begin{equation}
+  \xi_l = -\frac{c}{2} \;\longrightarrow\; \varphi_l = \pi \qquad\qquad \xi_u = \frac{c}{2} \;\longrightarrow\; \varphi_u = 0 \label{eq:37-29}
+\end{equation}
+The point $(x,0)$, where we evaluate the pressure coefficient along the foil, is transformed in the same way, but it has its own angle $\theta$, independent of the integration variable.
+\begin{equation}
+  x = \frac{c}{2}\cos(\theta) \label{eq:37-30}
+\end{equation}
+with $\theta \in [0,\pi]$.
+
+Over the $\varphi$-axis, the elliptical thickness distribution (\ref{eq:37-27}) is represented by a sine curve.
+\begin{equation}
+  t(\varphi) = \frac{t_{\max}}{2}\sqrt{1-\cos^2(\varphi)} = \frac{t_{\max}}{2}\sin(\varphi) \label{eq:37-31}
+\end{equation}
+
+\margintitle{Derivative of thickness distribution}
+We also need the derivative of the thickness distribution with respect to the integration variable $\xi$.
+\begin{align*}
+  \frac{\mathrm{d}t}{\mathrm{d}\xi} = \frac{\mathrm{d}t}{\mathrm{d}\varphi}\frac{\mathrm{d}\varphi}{\mathrm{d}\xi} = \frac{t_{\max}}{2}\cos(\varphi)\frac{1}{\left(\dfrac{\mathrm{d}\xi}{\mathrm{d}\varphi}\right)}
+\end{align*}
+and with the derivative $\mathrm{d}\xi/\mathrm{d}\varphi$ from (\ref{eq:37-28})
+\begin{align}
+  \frac{\mathrm{d}t}{\mathrm{d}\xi} &= \frac{t_{\max}}{2}\frac{\cos(\varphi)}{\left(-\dfrac{c}{2}\sin(\varphi)\right)} \notag \\
+  &= -\frac{t_{\max}}{c}\frac{\cos(\varphi)}{\sin(\varphi)} \label{eq:37-32}
+\end{align}
+
+\margintitle{Pressure coefficient}
+We introduce the variable substitution (\ref{eq:37-28}), the transformed field point coordinate (\ref{eq:37-30}), and the derivative of the thickness distribution (\ref{eq:37-32}) into Equation (\ref{eq:37-23}) for the pressure coefficient.
+\begin{equation}
+  C_p(\theta) = -\frac{2}{\pi} \dashint_{\pi}^{0} -\frac{t_{\max}}{c}\frac{\cos(\varphi)}{\sin(\varphi)} \frac{1}{\left[\frac{c}{2}\cos(\theta)-\frac{c}{2}\cos(\varphi)\right]} \left(-\frac{c}{2}\sin(\varphi)\right) \mathrm{d}\varphi \label{eq:37-33}
+\end{equation}
+We carefully consolidate the three minus signs into one and extract all constants from the integral.
+\begin{equation}
+  C_p(\theta) = -\frac{2\,t_{\max}}{\pi\, c} \dashint_{\pi}^{0} \frac{\cos(\varphi)}{\sin(\varphi)} \frac{\sin(\varphi)}{\left[\cos(\theta)-\cos(\varphi)\right]} \mathrm{d}\varphi \label{eq:37-34}
+\end{equation}
+Next, we eliminate the $\sin(\varphi)$ in numerator and denominator and extract a factor $-1$ from the denominator which we convert into a reversal of the integration limits.
+\begin{equation}
+  C_p(\theta) = -\frac{2\,t_{\max}}{\pi\, c} \dashint_{0}^{\pi} \frac{\cos(\varphi)}{\left[\cos(\varphi)-\cos(\theta)\right]} \mathrm{d}\varphi \label{eq:37-35}
+\end{equation}
+The Cauchy principal value integral in equation (\ref{eq:37-35}) is not quite so easy to solve.
+
+\margintitle{Glauert integrals}
+Luckily for us, Glauert (1947, pp.\ 92--93)\footnote{Hermann Glauert (*1892 -- $\dagger$1934), British aerodynamicist} solved this as part of a whole group of integrals, which are known in hydrodynamics as Glauert integrals.
+\begin{equation}
+  I_n(\theta) = \dashint_{0}^{\pi} \frac{\cos(n\varphi)}{\left[\cos(\varphi)-\cos(\theta)\right]} \mathrm{d}\varphi = \pi\,\frac{\sin(n\theta)}{\sin(\theta)} \label{eq:37-36}
+\end{equation}
+In our case $n=1$, and the value of the integral $I_1 = \pi$. For the pressure coefficient of an elliptical thickness distribution we obtain a constant negative value:
+\begin{equation}
+  C_p(\theta) = -\frac{2\,t_{\max}}{c} \label{eq:37-37}
+\end{equation}
+This is somewhat surprising because we expect to see the value $C_p=1$ at the aft and forward stagnation points. But then, close to the stagnation points our foil shape violates the primary condition of thin foil theory. At the rounded ends of the elliptical foil section, the derivative $\frac{\partial f}{\partial x} = \frac{\partial t}{\partial x}$ of the shape is anything but small. In fact, it does not exist and its values approach $\pm\infty$.
+
+\margintitle{Examples}
+Overall, the pressure distribution matches the exact potential theory result obtained by conformal mapping quite well. Figure~\ref{fig:37-4} shows the results for an elliptical foil with 10\% thickness to chord length ratio. The minimum $C_p$ value is slightly under predicted by thin foil theory, but it is close to its conformal mapping value. As expected, thin foil theory fails to predict the correct pressure toward trailing and leading edges of the foil.
+
+One could argue that a foil with $t_{\max}/c = 0.10$ is not really a thin foil. Figure~\ref{fig:37-5} shows the result for an elliptical foil section with a thickness to chord length ratio of just 5\%. The minimum $C_p$ value is fairly accurate and the deviations are much smaller toward leading and trailing edges.
+
+Figures~\ref{fig:37-4} and~\ref{fig:37-5} also show the velocity magnitude as derived by conformal mapping. If one plots the magnitude of the velocity derived from thin foil theory, huge discrepancies are found toward the ends of the foil if the transverse velocity component $v_1 = \partial\phi_1/\partial y$ is included. As listed in Equation (\ref{eq:37-14}), $v_1$ is a function of the slope of the thickness distribution. At the ends of the foil, the slope is $\pm\infty$ which renders the velocity prediction as incorrect. Hence, it is common practice to compute the magnitude of the velocity as in Equation (\ref{eq:37-19}) without the parts $u_1^2$ and $v_1^2$.
+\begin{equation}
+  |\underline{\nabla}\,\Phi| = v_0\sqrt{1-\frac{2}{v_0}\frac{\partial \phi_1}{\partial x}} \label{eq:37-38}
+\end{equation}
+
+\subsection*{References}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Glauert, H. (1947). \textit{The elements of airofoil and airscrew theory}. Cambridge University Press, Cambridge, United Kingdom, second edition.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Lighthill, M. (1951). A new approach to thin foil theory. \textit{The Aeronautical Quarterly}, 3(3):193--210.\par}
+
+\setcounter{figure}{3}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig37-4-elliptical-10pct}}
+  \caption{Comparison of thin foil theory and conformal mapping (exact) pressure coefficient for an elliptical foil with thickness to chord length ratio of $t_{\max}/c = 0.10$}
+  \label{fig:37-4}
+\end{figure}
+
+\section*{Self Study Problems}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Summarize the equations that define the linearized boundary value problem for the displacement flow. State the physical meaning of each equation.
+  \item Given is a line distribution of sources along the tail--nose line with strength $\sigma(x)$. By how much changes the transverse velocity $v$ as you move from the underside ($y=0^-$) to the upper side of the source distribution ($y=0^+$)?
+  \item Explain in your own words why the source strength at the leading edge is unbounded in Figure~\ref{fig:37-3}.
+  \item Compute and plot the pressure coefficient over the chord length of an elliptical foil with 7\% thickness--chord length ratio. Use the thin foil approximation.
+  \item Compute the value of the following integral for $\theta=\pi/3$:
+  \begin{equation}
+    I_3(\theta) = \dashint_{0}^{\pi} \frac{\cos(3\varphi)}{\left[\cos(\varphi)-\cos(\theta)\right]} \mathrm{d}\varphi \label{eq:37-39}
+  \end{equation}
+  \setcounter{figure}{4}
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=\columnwidth]{\subfix{figure/fig37-5-elliptical-05pct}}
+    \caption{Comparison of thin foil theory and conformal mapping (exact) pressure coefficient for an elliptical foil with thickness to chord length ratio of $t_{\max}/c = 0.05$}
+    \label{fig:37-5}
+  \end{figure}
+  \item Derive the velocity distribution induced on a thin foil ($x \in [-c/2, c/2]$) by a parabolic thickness distribution
+  \[
+    t(x) = \frac{t_{\max}}{2}\left[1-\left(\frac{2x}{c}\right)^2\right] \qquad\qquad \text{for } -\frac{c}{2} \le x \le \frac{c}{2}
+  \]
+  The parabolic thickness distribution is used to approximate the flow around ogival foil sections. Compare the velocity and pressure distribution with the elliptical thickness distribution.
+\end{enumerate}
+
+\end{document}

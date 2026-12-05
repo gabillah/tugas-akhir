@@ -1,0 +1,266 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{41}
+\babSetup
+
+\setcounter{chapter}{40}
+\chapter{Open Water Test}
+\hdrBab{41}
+
+Main objective of propeller design is the creation of a hull--propeller propulsion system with high efficiency. The system must produce as much thrust as possible for as little power spent as possible. Although great strides has been made in the computational assessment of propeller characteristics, model tests with propellers still play an important part of design verification. Like the ship hull alone is evaluated in the resistance test, we first evaluate the propeller without the influence of the hull. These open water tests are discussed in this chapter.
+
+\section*{Learning Objectives}
+
+At the end of this chapter students will be able to:
+\begin{itemize}
+  \item understand hydrodynamic propeller characteristics
+  \item conduct open water tests and interpret their results
+  \item determine open water efficiency
+\end{itemize}
+
+\section{Test Conditions}
+
+\margintitle{Open water test}
+In Chapter 1 we subdivided the hull--propeller system into parts to simplify the analysis of their hydrodynamic characteristics. The ship hull alone and its resistance when moving with constant speed through deep, calm water are investigated with a resistance test. The thrust created by a propeller and the required torque to generate that thrust are analyzed in an open water test. It is called open water test because the propeller operates in a uniform flow. This may be achieved in two ways:
+\begin{itemize}
+  \item a rotating propeller is moved at constant speed through a towing tank where the water itself is initially at rest
+  \item the test is conducted in a cavitation tunnel where the water streams past the propeller rotating in place
+\end{itemize}
+
+More details are provided in Section~41.3.
+
+\margintitle{Geometric, kinematic, and dynamic similarity}
+Before measurement equipment is set up, laws of similarity have to be considered which govern the model test. Maintaining geometric, kinematic, and dynamic similarity are critical if the results are used for performance prediction of the full scale propeller.
+
+\margintitle{Dimensional analysis}
+The thrust $T$ of a propeller will depend on water density $\rho$ and kinematic viscosity $\nu$. As usual we assume that they are constant throughout the fluid and over the duration of a test. The propeller diameter $D$ may serve a characteristic length. Flow conditions are represented by the speed of advance $v_A$ and the rate of revolution $n$ of the propeller. Gravitational acceleration $g$ and pressure $p$ indicate the magnitude of external forces. In summary, the propeller thrust $T$ is assumed to be a yet unknown function $\mathcal{F}$ of the seven physical variables $(\rho, \nu, g, D, v_A, p, n)$:
+\begin{equation}
+  T = \mathcal{F}(\rho, \nu, g, D, v_A, p, n)
+  \label{eq:41-1}
+\end{equation}
+
+Function $\mathcal{F}$ uses three fundamental physical quantities: force, length, and time with units Newton [N], meter [m], and seconds [s]. Consequently, according to dimensional analysis and the Buckingham $\pi$-theorem the flow problem is characterized by $7 - 3 = 4$ dimensionless numbers.
+\begin{equation}
+  T = \frac{1}{2}\,\rho\,v_A^2\,D^2 \cdot C \cdot f\left(\left[\frac{g\,D}{v_A^2}\right], \left[\frac{p}{\frac{1}{2}\,\rho\,v_A^2}\right], \left[\frac{\nu}{v_A\,D}\right], \left[\frac{n\,D}{v_A}\right]\right)
+  \label{eq:41-2}
+\end{equation}
+
+The unknown function $f$ is essentially equal to the thrust loading coefficient $C_{Th}$. With the constant factor $C = \pi/4$ we may write:
+\begin{equation}
+  C_{Th} = \frac{T}{\frac{1}{2}\,\rho\,v_A^2\,\frac{\pi\,D^2}{4}} = f\left(\left[\frac{g\,D}{v_A^2}\right], \left[\frac{p}{\frac{1}{2}\,\rho\,v_A^2}\right], \left[\frac{\nu}{v_A\,D}\right], \left[\frac{n\,D}{v_A}\right]\right)
+  \label{eq:41-3}
+\end{equation}
+
+The unknown function $f$ may be found by conducting experiments by systematically varying the four dimensionless numbers. The numbers represent different laws of similarity (see Chapter~28).
+
+\margintitle{Propeller Froude number}
+The first dimensionless parameter in Equation~(\ref{eq:41-3}) is equal to the inverse of a squared propeller Froude number
+\[
+  \left[\frac{g\,D}{v_A^2}\right] = \frac{1}{Fr^2}
+\]
+with
+\begin{equation}
+  Fr = \frac{v_A}{\sqrt{g\,D}}
+  \label{eq:41-4}
+\end{equation}
+
+Ship speed and length in waterline for the Froude number of the ship are replaced by speed of advance $v_A$ and propeller diameter $D$, respectively.
+
+The Froude number represents the similarity of inertia and gravity forces. During resistance tests it ensured that the wave pattern and wave resistance are similar to the full scale vessel. Most propellers operate fully submerged, in which case, wave making and gravity forces are of lesser concern.
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.72\columnwidth]{\subfix{figure/fig41-1-velocity-triangle}}
+  \caption{Simplified velocities triangle for an unrolled propeller blade section at radius $x = 0.75$ (induced velocities have been ignored)}
+  \label{fig:41-1}
+\end{figure}
+
+\margintitle{Propeller pressure coefficient}
+The second dimensionless parameter in Equation~(\ref{eq:41-3}) is an Euler number and ensures similarity of inertia and pressure forces.
+\begin{equation}
+  Eu = \left[\frac{2p}{\rho\,v_A^2}\right]
+  \label{eq:41-5}
+\end{equation}
+
+We already learned that in order to keep $Eu$ the same for model and full scale, air pressure above the tank water surface has to be reduced for model tests. This is essential for cavitation tests (see Chapter~45). Fortunately, the thrust generated by the propeller stems from pressure differences on the propeller blades. Therefore, static pressure components may be neglected and thrust at model and full scale are similar if the pressure coefficient is the same, i.e. $C_{PM} = C_{PS} = 2\Delta p/(\rho v_A^2 A_0)$. This will be the case, if the angles of attack are the same for model and full scale propeller blade sections.
+
+\margintitle{Propeller Reynolds number}
+A form of Reynolds number $Re$ is given with the third dimensionless parameter in Equation~(\ref{eq:41-3}).
+\begin{equation}
+  \left[\frac{\nu}{v_A\,D}\right] = \frac{1}{Re} \qquad \text{with} \qquad Re = \frac{v_A\,D}{\nu}
+  \label{eq:41-6}
+\end{equation}
+
+Again, maintaining both, equal Froude number \textit{and} equal Reynolds number for model and full scale vessel, is practically impossible. Since gravity forces are of lesser importance for a deeply submerged propeller, the Reynolds number is kept as high as is feasible with the available testing equipment in order to ensure turbulent boundary layer flow over the propeller blades. However, full similarity of viscous forces ($Re_M = Re_S$) is generally not attainable for model scale propellers.
+
+Since Reynolds numbers are typically lower during open water tests for models than for the full scale propellers, model test results have to be corrected for the full scale propeller.
+
+\margintitle{Propeller advance coefficient}
+Finally, the fourth and last dimensionless parameter in Equation~(\ref{eq:41-3}) is the inverse of the advance coefficient $J$. $J$ is also referred to as advance ratio.
+\begin{equation}
+  \left[\frac{n\,D}{v_A}\right] = \frac{1}{J} \qquad \text{with} \qquad J = \frac{v_A}{n\,D}
+  \label{eq:41-7}
+\end{equation}
+
+$v_A$ is again the speed of advance, $n$ the rate of revolution, and $D$ the diameter of the propeller.
+
+Figure~\ref{fig:41-1} shows a simplified velocity triangle for a propeller blade section. The transverse velocity due to rotation of the propeller grows linearly from zero at the shaft center to its maximum value of $2\pi n R$ at the blade tip. At radius $r$ the transverse velocity is $2\pi n r$. The denominator ($nD$) in Equation~\ref{eq:41-7} is proportional to the transverse speed of the blade tip. The factor $\pi$ has been dropped for simplicity.
+
+The ratio of speed of advance $v_A$ and the transverse velocity ($n\,D$) in Equation~(\ref{eq:41-7}) is a measure for the hydrodynamic pitch of the blade section. If the velocity triangles are similar at model and full scale, blade sections will operate at the same angle of attack. Therefore, keeping advance coefficient equal for model and full scale propeller ensures kinematic similarity.
+\begin{equation}
+  J_M = J_S \quad \longrightarrow \quad \frac{v_{AM}}{n_M\,D_M} = \frac{v_{AS}}{n_S\,D_S}
+  \label{eq:41-8}
+\end{equation}
+
+Dynamic similarity cannot be obtained without kinematic similarity for a scale model propeller. Consequently, maintaining an equal advance coefficient for model scale and full scale propeller is of utmost importance to ensure results of the model test can be used to make a full scale performance prediction.
+
+\margintitle{Hypothetical full dynamic similarity}
+If all four parameters $Fr$, $Re$, $C_p$, and $J$ are equal for two geometrically similar propellers, the propellers have the same thrust coefficient $K_T$. However, as it is the case with the resistance test, full dynamic similarity is usually not attainable in propeller open water tests for practical model scales and test conditions. As a consequence, scaling of the model test results to the full scale propeller requires additional corrections. The corresponding procedure recommended by the ITTC is discussed in Chapter~42.
+
+\section{Propeller Models}
+
+\margintitle{Propeller model accuracy}
+Except for small boat propellers, testing of full scale propellers would be unrealistically expensive. However, due to their complicated shape and tight manufacturing tolerances, model propellers are typically more expensive than ship models. Accurate leading edge shapes and thickness distributions are especially difficult to attain. Modern CAD/CAM and CNC manufacturing tools like 3D printing help to improve the accuracy of propeller models. The ITTC distinguishes two classes of model propellers governed by separate recommended procedures:
+\begin{itemize}
+  \item propellers for open water and propulsion tests (ITTC, 2011)
+  \item propellers for cavitation tests (ITTC, 2005).
+\end{itemize}
+
+\margintitle{Model propellers for open water tests}
+Typical model propellers have diameters in the range of $150\text{ mm} \le D \le 300\text{ mm}$. For open water tests, models should adhere to the following tolerances of their design values (ITTC, 2011):
+
+\begin{center}
+\begin{tabular}{lcl}
+\hline
+diameter & $D$ & $\pm 0.10\text{ mm}$ \\
+thickness & $t$ & $\pm 0.10\text{ mm}$ \\
+blade width & $c$ & $\pm 0.20\text{ mm}$ \\
+mean pitch at each radius & $P/D$ & $\pm 0.50\,\%$ \\
+\hline
+\end{tabular}
+\end{center}
+
+Surfaces of blades and hub should be polished.
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig41-2-towing-tank}}
+  \caption{Open water test of model propeller with propeller boat in towing tank}
+  \label{fig:41-2}
+\end{figure}
+
+\margintitle{Model propellers for cavitation tests}
+Because cavitation phenomena are sensitive to small changes in test parameters, model propellers for cavitation tests must adhere to more detailed requirements which are documented in ITTC (2005). Special attention has to be placed on leading edge geometry and surface quality.
+
+\section{Test Procedure}
+
+The purpose of the open water test is to determine thrust under different operating conditions and the associated torque necessary. Open water refers to the fact that propellers are tested in undisturbed onflow conditions. Tests should be conducted in accordance with ITTC (2014). Two different types of testing facilities may be employed:
+\begin{itemize}
+  \item towing tanks
+  \item cavitation or circulating water tunnels
+\end{itemize}
+
+In towing tanks undisturbed parallel inflow is generated by moving the rotating propeller through the water at speed of advance $v_A$. In cavitation tunnels water streams with velocity $v_A$ past the propeller which is rotating in place.
+
+\margintitle{Towing tank}
+For open water tests in towing tanks, the propeller is mounted on a propeller dynamometer, colloquially called propeller boat (Figure~\ref{fig:41-2}). The propeller boat consists of a vertical sword with a foil shaped cross section and the streamlined casing, which contains the propeller shafting and the actual propeller dynamometer. The propeller dynamometer has sensors for thrust $T$ (force in line with shaft), torque $Q$, and rate of revolution $n$. Advanced propeller dynamometers may feature additional sensors for transverse bearing forces in the support tube which provide data on propeller side forces (transverse to axis) and the center of thrust.
+
+Note that the propeller shaft in the open water test is driving the propeller from behind. The ship hull would be in front of the propeller (see Detail A in Figure~\ref{fig:41-2}). This allows the propeller dynamometer to trail the propeller and avoids disturbing the onflow. The more voluminous parts of the dynamometer should be at least two diameters away from the propeller to avoid influencing the flow through the propeller disk. During testing the propeller shaft is submerged by at least 1.5 times the propeller diameter. This avoids wave generation and other free surface effects like ventilation.
+
+The speed of advance $v_A$ is measured in front of the propeller at the same depth as the propeller shaft (see Figure~\ref{fig:41-2}). In general, it should correspond to the carriage speed.
+
+Before tests with a propeller are conducted, effects of the nose cap are measured by running the dynamometer with a dummy hub without any blades. Measured forces and torque are later subtracted from the values found with the actual propeller model.
+
+\margintitle{Selection of Reynolds number}
+As mentioned above, full dynamic similarity is usually not attained. In the towing tank open water test, the rate of revolution is set to a fixed value $n$ so that the local propeller Reynolds number $Re_{c0}$ is as high as possible.
+\begin{equation}
+  Re_{c0} = \frac{v_1\,c_{0.75}}{\nu}
+  \label{eq:41-9}
+\end{equation}
+with the approximation of the local blade section velocity $v_1$
+\begin{equation}
+  v_1 = \sqrt{v_A^2 + (0.75\pi\,n\,D)^2}
+  \label{eq:41-10}
+\end{equation}
+and the chord length $c_{0.75}$ at radius $r = 0.75R$ of the propeller (Figure~\ref{fig:41-1}). The radius $x = 0.75$ is in the blade region where most of the thrust is generated. Usually the rate of revolution is limited by the range of the thrust sensor in the propeller dynamometer. At $J = 0$ a propeller will generate the largest thrust. The advance coefficient is varied by varying the speed of advance. For each speed of advance setting, values for thrust, torque, and rate of revolution are measured (see Table~42.1 for an example).
+
+\margintitle{Comparison with propulsion test}
+If the same propeller is also used in a propulsion test, a second set of open water tests should be conducted for the Reynolds numbers occurring in the propulsion test. In practice, this means the propeller is run at the same Froude numbers and the same rate of revolutions as the self-propelled model. At a minimum, $Re_{c0}$ must be larger than $200\,000$ to ensure turbulent flow.
+
+\margintitle{Cavitation tunnel}
+For open water tests in a circulating water tunnel or cavitation tunnel, the propeller dynamometer is fixed to the test section of the tunnel (Figure~\ref{fig:41-3}). The water is circulated by a pump. In contrast to the open water test in a towing tank, we keep the flow speed constant because it is more difficult to control than the propeller rate of revolution. The advance coefficient is varied by modifying the rate of revolution of the model propeller. As a consequence, the bollard pull condition ($J = 0$) is unattainable. Depending on the diameter of the model propeller and the size of the cross section of the tank, wall corrections have to be applied to the test data (Glauert, 1947).
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig41-3-cavitation-tunnel}}
+  \caption{Open water test of model propeller in a circulating water tunnel / cavitation tunnel}
+  \label{fig:41-3}
+\end{figure}
+
+\section{Data Reduction}
+
+\margintitle{Thrust and torque coefficients}
+Thrust $T$, torque $Q$, and rate of revolution $n$ are measured at different speeds of advance and converted into three dimensionless coefficients:
+\begin{align}
+  &\text{advance coefficient} & J &= \frac{v_A}{n\,D} \label{eq:41-11} \\[6pt]
+  &\text{thrust coefficient} & K_T &= \frac{T}{\rho\,n^2\,D^4} \label{eq:41-12} \\[6pt]
+  &\text{torque coefficient} & K_Q &= \frac{Q}{\rho\,n^2\,D^5} \label{eq:41-13}
+\end{align}
+
+\margintitle{Open water efficiency}
+The efficiency of the propeller in open water condition $\eta_O$ is given by the ratio of usable power and total power spent, i.e. the ratio of thrust power and delivered power.
+\begin{equation}
+  \eta_O = \frac{P_T}{P_D}
+  \label{eq:41-14}
+\end{equation}
+
+Introducing the definitions for thrust power and delivered power and replacing thrust and torque using the dimensionless coefficients $K_T$ (\ref{eq:41-12}), $K_Q$ (\ref{eq:41-13}), and $J$ (\ref{eq:41-11}) yields:
+\begin{align}
+  \eta_O &= \frac{v_A\,T}{2\pi\,n\,Q} = \frac{v_A\,\rho\,n^2\,D^4\,K_T}{2\pi\,n\,\rho\,n^2\,D^5\,K_Q} \nonumber \\
+         &= \frac{v_A\,K_T}{2\pi\,n\,D\,K_Q} = \frac{1}{2\pi}\,\frac{v_A}{n\,D}\,\frac{K_T}{K_Q} \nonumber \\
+         &= \frac{J}{2\pi}\,\frac{K_T}{K_Q} \label{eq:41-15}
+\end{align}
+
+\setcounter{figure}{3}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\columnwidth]{\subfix{figure/fig41-4-open-water-diagram}}
+  \caption{Typical propeller open water diagram}
+  \label{fig:41-4}
+\end{figure}
+
+\margintitle{Open water diagram}
+The results of the open water test are presented in an open water diagram (Figure~\ref{fig:41-4}). Thrust coefficient $K_T$, torque coefficient $K_Q$, and open water efficiency $\eta_O$ (\ref{eq:41-15}) are plotted as a function of the advance coefficient $J$. The torque coefficient is usually one order of magnitude smaller than the thrust coefficient. Therefore it is common practice to plot ten times the torque coefficient. Keep this in mind when you read torque coefficients off open water diagrams and divide the value by ten before computing dimensional torque. In Figure~\ref{fig:41-4} open water efficiency has the same scale as thrust and torque coefficient but in general they may differ.
+
+Three points in Figure~\ref{fig:41-4} are marked by circled numbers because they represent notable operational conditions for the propeller.
+\begin{itemize}
+  \item[\textcircled{1}] Bollard pull: the propeller produces maximum thrust for advance coefficient $J = 0$, i.e. initially there is no speed of advance although the propeller is rotating ($n > 0$). This reflects the working condition at the beginning of a tow or simply when a boat is getting underway. The angles of attack for the blade sections are very high and close to the geometric pitch angles. High angles of attack will create high lift forces but also require high torque values. The efficiency is zero because thrust power vanishes for $v_A = 0$. Since the propeller is accelerating fluid in its onflow it creates its own speed of advance even if the ship is not moving, i.e. $J > 0$ as soon as the propeller starts producing thrust.
+  \item[\textcircled{2}] Maximum efficiency: the efficiency of the propeller grows steadily with increasing advance coefficient until it reaches a maximum. The propeller shown attains its maximum open water efficiency $\max(\eta_O)$ at $J = 0.75$. Obviously, we would like the propeller to work close to its maximum efficiency in normal operating conditions. For practical reasons, the operational advance coefficient is typically slightly to the left of the maximum efficiency.
+  \item[\textcircled{3}] Zero thrust: at this point the propeller stops producing thrust. Although no thrust is generated the engine is still providing torque to rotate the propeller. The torque at zero thrust is a reflection of the propeller's rotational drag. You may compare this condition to a bicyclist going downhill. At some point the bike will roll faster than he or she can pedal. At point \textcircled{3} the ship is moving so fast that the propeller is no longer able to accelerate water aft. This condition typically occurs during stop maneuvers. The engine is powered down but the ship is still going forward. If the advance coefficient is increased beyond point \textcircled{3}, the propeller is generating negative thrust and helps to slow down the vessel.
+\end{itemize}
+
+The open water diagram shows the thrust generating capability of a propeller for all possible working conditions (advance coefficients $J$). It plays an important role in matching a propeller to a given ship hull.
+
+\subsection*{References}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Glauert, H. (1947). \textit{The elements of airofoil and airscrew theory}. Cambridge University Press, Cambridge, United Kingdom, second edition.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+ITTC (2005). \textit{Model manufacture, propeller models, propeller model accuracy}. International Towing Tank Conference, Recommended Procedures and Guidelines 7.5-01-02-02. Revision 0.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+ITTC (2011). \textit{Ship models}. International Towing Tank Conference, Recommended Procedures and Guidelines 7.5-01-01-01. Revision 3.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+ITTC (2014). \textit{Open water test}. International Towing Tank Conference, Recommended Procedures and Guidelines 7.5-02-03-02.1. Revision 3.\par}
+
+\section*{Self Study Problems}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Why is the advance coefficient $J$ used as the equivalent speed of model and full scale propellers instead of Froude or Reynolds number?
+  \item Discuss the advantages and disadvantages of conducting open water tests in a towing tank versus conduction them in a circulating water tunnel.
+  \item Explain in your own words the characteristics of the points marked \textcircled{1}, \textcircled{2}, and \textcircled{3} in Figure~\ref{fig:41-4}.
+\end{enumerate}
+
+\end{document}

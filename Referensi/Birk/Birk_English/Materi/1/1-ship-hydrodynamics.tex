@@ -1,0 +1,252 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+% ============================================================================
+%  BAB 1 -- SHIP HYDRODYNAMICS  (satu file untuk seluruh bab)
+%  Isi: judul bab + pengantar + Learning Objectives, Section 1.1 (Calm Water
+%       Hydrodynamics), 1.2 (Ship Hydrodynamics and Ship Design), 1.3
+%       (Available Tools), Self Study Problems.
+%  Dapat dikompilasi sendiri (XeLaTeX) atau lewat ../../main.tex
+% ============================================================================
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{1}
+\babSetup
+
+\setcounter{chapter}{0}
+\chapter{Ship Hydrodynamics}
+\hdrBab{1}
+
+The field of ship hydrodynamics considers the interaction of vessels with surrounding fluids. As the prefix `hydro' suggests, we are most concerned with water; however, the air flow around the super structure has to be dealt with as well. In this chapter, we narrow down this broad field and define calm water hydrodynamics as the context of this book. We will also discuss the role and responsibilities of the naval architect in the analysis of ship hydrodynamics and -- in broad terms -- what tools we have at our disposal to solve hydrodynamic tasks in ship design.
+
+\section*{Learning Objectives}
+
+At the end of this chapter students will be able to
+\begin{itemize}
+  \item review the complexity of the ship propulsion problem
+  \item explain the concepts of calm water, trial, service, and open water condition
+  \item understand the role of ship resistance and propulsion in ship design
+  \item distinguish basic tools to predict and investigate hydrodynamic performance
+\end{itemize}
+
+% =========================================================================
+%  [1.1 Calm Water Hydrodynamics]
+% =========================================================================
+\section{Calm Water Hydrodynamics}
+
+\margintitle{The real world}
+Boats and ships crossing any body of water have to negotiate the environment presented by wind, waves, currents, and the boundaries of their domain. Figure~\ref{fig:1-1} shows the major interactions between ship and environment.
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig1-1-ship-natural-habitat}}
+  \caption{Ship sailing in its natural habitat}
+  \label{fig:1-1}
+\end{figure}
+
+\begin{itemize}
+  \item Wind blowing over water creates a seemingly chaotic pattern of waves through which the ship sets its course. Wind and waves may come from different directions relative to the ship's path. A ship will change the shape of waves in its vicinity. This is called wave diffraction. Wind and waves exert forces on the vessel which vary with time.
+  \item Wind and wave forces cause the ship to move. This movement creates additional waves, similar to the waves created by a stone dropped into a pond. This is known as wave radiation.
+  \item Currents may cause the general flow direction to be oblique to the ship's path.
+  \item A ship, even when moving in undisturbed water, creates a well organized wave pattern. It appears in a triangular region behind the ship and consists of divergent and transverse waves.
+  \item Some of the waves created by the vessel will break. A mix of water and air creates a band of froth along the ship's path.
+  \item Small and large eddies appear next to and behind the ship. They are the result of friction between hull and water. A boundary layer forms over the submerged hull surface and merges into a disturbed flow region behind the ship generally known as wake.
+  \item A rotating propeller will generate its own twisted wake, further complicating the flow patterns.
+\end{itemize}
+
+\margintitle{Unsteady flow}
+A moving vessel constantly displaces water and air molecules from their original position. As stated in Newton's laws of motion,\footnote{Sir Isaac Newton (*1642 -- \textdagger 1726), famous English mathematician, astronomer, and physicist. The * marks the year of birth and the \textdagger\ marks the year of death} forces (Latin: actio) must act on the molecules to change magnitude or direction of their velocities. In turn, a reaction force (Latin: reactio) is exerted by water and air on the ship. Vessels are usually self-propelled, i.e.\ they have some means of propulsion. The most common propulsor today is the marine propeller. Sails, oars, paddle wheels, and water jets may be applied depending on purpose, size, and speed of the vessel. Propulsors create the force necessary to overcome the reaction force by water and air. Although power settings of the engine turning the propeller are kept constant, the speed of a vessel will still vary because waves and wind will alter the reaction force. In summary, the flow around a ship hull is time dependent and, as a consequence, the flow will be unsteady.
+
+\margintitle{Calm water condition}
+In order to reduce the number of variables which influence the flow, it is often worthwhile to study phenomena separately. In this book, we will eliminate the time varying components of the flow and ignore for the most part effects of wind, waves, and currents.
+\begin{itemize}
+  \item We consider only the force necessary to move the ship through air and water which are initially at rest.
+  \item Only the waves generated by the ship itself are considered.
+\end{itemize}
+This is known as calm water condition (Figure~\ref{fig:1-2}).
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig1-2-self-propelled-calm-water}}
+  \caption{Self-propelled ship sailing in calm water with constant speed}
+  \label{fig:1-2}
+\end{figure}
+
+\margintitle{Trial condition}
+A ship trial is conducted before final delivery of a new vessel. Performance is measured and compared to the contracted requirements. Trials are conducted in deep, open waters since the vicinity of the sea bottom or shore lines has a negative impact on ship performance. At the time of a trial, the hull is freshly painted and free of any marine growth. Together with the calm water condition this is referred to as trial condition.
+
+\margintitle{Service condition}
+The contract between owner and shipbuilder typically specifies a combination of engine power and ship speed which has to be attained on the ship's trial. However, the naval architect must optimize the vessel for its intended service. A ship will encounter currents, wind, and waves during its voyages. Marine fouling over time will increase the roughness of any hull surface. These are the actual service conditions. As a result, resistance will be higher in service than at the ship's trial. Additional resistance has to be considered during selection of engine and propeller, otherwise the ship will not be able to perform as intended.
+
+Application of calm water or trial conditions leaves us with a greatly simplified scenario depicted in Figure~\ref{fig:1-2}. The ship's velocity is assumed to be constant in direction and magnitude $\underline{v}_s = \text{const.}$\footnote{Underlined quantities, like velocity $\underline{v}$, represent vectors. See the beginning of Chapter 3 for details.} Then all forces acting on the ship must be in equilibrium according to Newton's first law. The propulsor provides exactly the force $\underline{F}_P$ necessary to compensate the force $\underline{F}_R$ exerted by water and air on the ship.
+\begin{equation}\label{eq:1-1}
+  \underline{F}_P + \underline{F}_R = \underline{0}
+\end{equation}
+In ship resistance and propulsion, we are concerned with the steady forward motion. For that reason the discussion may be restricted in many cases to just the force components pointing in longitudinal direction.
+
+\margintitle{Separation of hull and propeller}
+Simulations of the flow around a ship--propulsor system are a challenge even for today's multiprocessor computers. It is also quite difficult to make measurements in this closed system which, according to Equation~(\ref{eq:1-1}), has no resultant external force. Similar problems exist in structural analysis. In order to reveal shear forces and bending moments in a beam, one side of the beam is `removed' to reveal the internal forces. To that effect, the ship--propulsor system is split into two parts which are treated separately:
+
+\margintitle{Total resistance}
+\begin{itemize}
+  \item Bare hull: hull without propulsor and usually without any appendages like rudder, struts, and bilge keels (Figure~\ref{fig:1-3}). We remove the propulsor, which means the bare hull has to be towed to achieve the desired speed. The required tow force is equal to the ship hull's total resistance $R_T$.
+\end{itemize}
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig1-3-towed-bare-hull}}
+  \caption{Towed bare hull (no propeller or appendages) moving in calm water}
+  \label{fig:1-3}
+\end{figure}
+
+\margintitle{Open water condition}
+\begin{itemize}
+  \item Propulsor: the propulsor is removed from the ship and its properties are investigated in undisturbed parallel flow instead of the disturbed flow field generated by the hull (Figure~\ref{fig:1-4}). This is known as open water condition.
+\end{itemize}
+
+\margintitle{Advantages}
+Separation of the hull--propulsor system into its subsystems has advantages which are exploited in experimental studies of ship hydrodynamics:
+\begin{itemize}
+  \item forces of water and air on the hull and the force generated by the propulsor are revealed,
+  \item hulls may be investigated without a specific propulsor, and
+  \item propulsor performance may be determined without the influence of a ship's wake.
+\end{itemize}
+
+\setcounter{figure}{3}
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{\subfix{figure/fig1-4a-behind-condition}}
+    \caption{Propeller working in a nonuniform flow field behind the hull (behind condition)}
+    \label{fig:1-4a}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{\subfix{figure/fig1-4b-open-water-condition}}
+    \caption{Propeller working in a uniform flow (open water condition)}
+    \label{fig:1-4b}
+  \end{subfigure}
+  \caption{Comparison of inflow conditions for a propeller operating in behind and in open water condition}
+  \label{fig:1-4}
+\end{figure}
+
+\margintitle{Disadvantages}
+However, separating hull and propulsor considerably changes the hydrodynamic system. As a consequence, we need to apply corrections to model test and simulation results performed for hull or propulsor alone.
+\begin{itemize}
+  \item The flow around the ship hull will be different for hulls with a propulsor attached and for hulls without a propulsor. This is especially true for marine propellers. Rotating propellers accelerate fluid already upstream of the propeller. Hence, they have a direct impact on the flow around the stern of a vessel.
+  \item Propellers, water jets, or paddle wheels do not operate without a ship attached to them. The hull will create a nonuniform flow field called wake in which the propulsor is working as indicated in Figure~\ref{fig:1-4a}. Therefore, the open water condition with uniform inflow into the propulsor shown in Figure~\ref{fig:1-4b} is an unrealistic, hypothetical case.
+  \item When performance is separately determined for hull and propulsor, the question arises as to how the results are reconciled to make a prediction for the complete hull--propeller system.
+\end{itemize}
+
+\margintitle{Hull-propulsor interaction}
+Although one may argue that it would be better to only investigate the complete hull--propulsor system, it is today's practice to perform model tests and even calculations for the separated components. Effects of the omitted part on the performance of the other part are quantified by additional hydrodynamic characteristics. They will be discussed in Chapter 34 about hull--propeller interaction. This established practice goes back many years, and naval architects have to remind themselves that careful interpretation of these characteristics is required because the quantities they describe do not exist in the original, combined ship--propulsor system.
+
+\margintitle{Book topic}
+The flow of water around the ship in calm water is the topic of this book. First, we will discuss the resistance problem, i.e.\ the flow around a ship hull without its propulsor and the forces associated with this flow. The resistance problem also provides the context for review of the underlying concepts of fluid mechanics. In the second half, we will study the propulsion problem. We examine marine propellers as the most widely used propulsor and finally learn how to combine the results of hull and propeller analysis to solve ship design related propulsion problems.
+
+% =========================================================================
+%  [1.2 Ship Hydrodynamics and Ship Design]
+% =========================================================================
+\section{Ship Hydrodynamics and Ship Design}
+
+\margintitle{Your future job}
+The definition of an effective hull shape is a naval architect's responsibility. Hull geometry significantly impacts the performance of a vessel and must be assessed from earliest design stages until completion of the design.
+
+In a nutshell, the responsibilities of a naval architect charged with the design and hydrodynamic assessment of a hull include:
+\begin{itemize}
+  \item developing a form with minimum powering requirements
+  \item selection and design of an appropriate propulsor of high efficiency
+  \item contributing information about necessary engine power and propulsor specifications to the overall ship design
+  \item ensuring that the vessel behaves well in waves
+  \item ensuring that the vessel is sufficiently course stable and/or maneuverable depending on its mission.
+\end{itemize}
+
+In this book, we consider the first three items related to resistance and propulsion in calm water.
+
+\margintitle{Objective}
+The main objective in this element of ship design is the development of a ship--propulsor combination which provides the most economic and ecological system to fulfill the vessel's mission. Overall size of the ship is usually defined by its purpose and target route. Ports of call, seaways, and canals may impose further limits. Therefore, changes to displacement and principal dimensions for hydrodynamic reasons will be small. The same is usually true for the design speed of merchant vessels. A vessel will become part of a transport chain sustaining a more or less well defined flow of goods. If the vessel is slower than envisioned, it becomes a bottleneck in the transport chain. If it is too fast, it will become idle awaiting the next batch of goods.
+
+\margintitle{Optimization problem}
+Within the design constraints a naval architect composes a hull shape with minimized resistance and develops an optimum propulsor for it. Even better would be to formally optimize the hull--propulsor system for overall high efficiency throughout the operational profile. A formal optimization is unfortunately often skipped for merchant vessels since it requires sophisticated numerical flow simulations and supporting model tests. Steadily increasing and more affordable computational capacities and more robust simulation methods will eventually integrate formal optimization into day-to-day ship design.
+
+\margintitle{Performance prediction}
+For a successful ship design, it is very important to accurately predict the power necessary to achieve the desired cruising or flank speed. The machinery for a main propulsor is usually the most expensive nonmilitary equipment item. An oversized engine wastes space in the ship which could have been used for more (paying) cargo or a smaller (cheaper) ship. Operating costs tend to increase with engine size as well. If the predicted rating for an engine is larger than necessary, your design will be more expensive and your customer might order your competitor's design instead. The ship might not reach its design speed if the naval architect happens to underpredict the power requirements. In many cases there is no easy fix, and shipbuilding contracts commit the shipbuilder or design agent to paying hefty fines if the contracted speed is not achieved. In the worst case, the customer might refuse to take ownership of the ship, leaving a shipbuilder with unpaid bills and an unwanted asset.
+
+\margintitle{Challenges}
+The essential challenge in ship hydrodynamics is to get it right the first time. Most ships are one of a kind designs with investment cost so high that a prototype cannot be built and tested before the actual vessel is constructed. Small series exist for naval vessels and smaller ships like pleasure craft and work boats. Merchant vessel series rarely show more than single digit repeats. Numbers that are typical for aircraft or car models are never reached in shipbuilding. This does not imply that engineering of cars and aircraft is easier. It just means that the economic risk of engineering failures per unit is bigger for ships. In small series, results for the lead ship are exploited in the construction of repeat designs. Again, only minor changes will occur. If the lead vessel does not perform as desired, repeats will be unlikely.
+
+The difficulty of our fluid dynamics problem is augmented by the fact that reliable information about hull shape, resistance, and propulsion is needed early in the design. Except for minor details, the hull shape needs to be settled as soon as possible since it affects not only resistance and propulsion, but also stability, structure, and functionality of the vessel. This leaves very little time for extensive computational analyses or model tests for merchant vessels where the early design time is measured in weeks rather than months. Naval vessels tend to have longer lead times, but in their case additional and often changing mission constraints complicate the design problem.
+
+% =========================================================================
+%  [1.3 Available Tools]
+% =========================================================================
+\section{Available Tools}
+
+\margintitle{Task}
+A moving ship creates a complex flow field in its vicinity. As naval architects we are interested in the physical properties of the flow field like fluid particle velocities, pressure distributions, and their ultimate effects on the performance of a ship. Obtaining quantitative descriptions of the flow processes around a ship hull poses a complex exterior flow problem, characterized by:
+\begin{itemize}
+  \item complicated three-dimensional geometries,
+  \item two fluids (air and water), and
+  \item moving boundaries.
+\end{itemize}
+
+\margintitle{Moving boundaries}
+Although the shape of hull and propeller are known in later design stages, their position in the water and the boundary between air and water will change when the vessel is underway. Changing water pressure along the hull causes it to deviate from its position at rest. In computational fluid dynamics the boundary between air and water is often called free surface. Its wavy shape has to be found as part of the solution.
+
+About 250 years of research and advances in engineering sciences have developed a set of tools which naval architects may employ to make accurate predictions of resistance and propulsion properties. However, ship hydrodynamics is still an active field of research, and improvements to existing methods and new tools for old and new design problems will be developed for the foreseeable future.
+
+\margintitle{Tools}
+In order to obtain the desired data for our ship design, we can perform:
+
+\margintitle{Model tests}
+\begin{itemize}
+  \item model tests, since we have no prototype to test at full scale:
+  \begin{itemize}
+    \item Model tests are well established and arguably the most reliable performance prediction method. The trial speed at a certain power output of the engine has to be predicted within $\pm 0.2$\,kn. Model tests are performed in later stages of the design.
+    \item We cannot satisfy all required physical scaling laws at the same time. Therefore, model test data have to be extrapolated to full scale. This can introduce significant errors if not done properly. Model testing will be discussed later in the book (Chapters 26--30 and 41--44).
+    \item Model tests are considered expensive. However, they are cheap compared with the overall cost of a ship. Model tests are usually done just for the final design to confirm earlier predictions. Modifications might be tested if problems arise which invalidate earlier estimates, and the contracted trial speed might not be reached.
+  \end{itemize}
+\end{itemize}
+
+\margintitle{Estimates}
+\begin{itemize}
+  \item estimates:
+  \begin{itemize}
+    \item Estimates are only acceptable for early design phases.
+    \item Available methods are the result of regression analyses of model test data and ship trial data. The methods are quite simple but not always accurate (about $\pm 10\%$).
+    \item Despite their limited accuracy, estimates are still the method of choice in early design stages. We will discuss current methods in Chapters 31, 50 and 51.
+  \end{itemize}
+\end{itemize}
+
+\margintitle{Numerical analysis}
+\begin{itemize}
+  \item CFD (computational fluid dynamics) simulations:
+  \begin{itemize}
+    \item CFD simulations are time consuming, especially the grid generation, and actual computation may take several hours or even days to complete.
+    \item CFD is not very reliable yet and a lot of experience is needed to produce a valid grid and to select appropriate boundary conditions and process parameters. An expert user can produce results which are as good as a model test, but the occasional user should apply CFD results with great caution.
+    \item Reliable results can be obtained for partial problems, e.g.\ wave resistance computations and related shape optimization of the forebody.
+    \item CFD results are useful to compare and rank design alternatives.
+    \item With the steady increase in computational speed and improvements in flow modeling, CFD will play an increasingly important role in ship resistance and propulsion predictions.
+  \end{itemize}
+\end{itemize}
+
+We will discuss marine model testing and practical estimates at length. CFD, although of increasing accuracy and importance, is not presented here because it requires additional background in numerical methods which does not fit the format of this book.
+
+% =========================================================================
+%  [Self Study Problems]
+% =========================================================================
+\section*{Self Study Problems}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Define the calm water condition.
+  \item Discuss pros and cons of investigating hull and propulsor separately.
+  \item Explain in your own words what total resistance means in ship hydrodynamics.
+  \item Explain what open water condition means and where it is used.
+  \item State the advantages and disadvantages of the separate analyses of hull and propeller.
+  \item Which tools are at the naval architect's disposal for resistance estimates? Discuss their advantages and disadvantages.
+\end{enumerate}
+
+\end{document}

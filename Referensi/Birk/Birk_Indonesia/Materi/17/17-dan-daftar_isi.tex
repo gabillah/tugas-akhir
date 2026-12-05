@@ -1,0 +1,32 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+% ============================================================================
+%  17-dan-daftar_isi.tex
+%  "main mini" Bab 17 (Ideal Flow Around a Long Cylinder): Daftar Isi + seluruh bab 17.
+%  Berkas  : 17-ideal-flow-around-a-long-cylinder.tex  (di folder yang sama dengan berkas ini)
+%
+%  Kompilasi (buka berkas ini di TeXworks, mesin XeLaTeX):
+%     XeLaTeX -> XeLaTeX   (daftar pustaka bab ini diketik manual, BibTeX tidak perlu)
+% ============================================================================
+\documentclass[12pt,a4paper,oneside,openright,onecolumn]{book}
+\usepackage{subfiles}
+\input{../../preamble}
+
+\begin{document}
+\hdrBab{17}   % header halaman Daftar Isi = IDEAL FLOW AROUND A LONG CYLINDER
+\frontmatter
+\clearpage
+\tableofcontents
+\clearpage
+
+\gridMulai
+
+\mainmatter
+
+\subfile{17-ideal-flow-around-a-long-cylinder}
+
+% Kunci pengisi: BibTeX berhenti dengan galat "I found no \citation commands" jika tidak ada satu pun \cite.
+\nocite{tanpa_kutipan}
+\bibliography{../../references}
+
+\end{document}

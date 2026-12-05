@@ -1,0 +1,359 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{29}
+\babSetup
+
+\setcounter{chapter}{28}
+\chapter{Uji Tahanan}
+\hdrBab{29}
+
+Uji tahanan merupakan eksperimen pertama dalam rangkaian pengujian yang secara bersama-sama menjadi dasar untuk memprediksi kinerja sistem lambung--propulsor pada skala penuh. Bab ini merangkum prosedur pengukuran tahanan pada model skala. Pembahasan mencakup kondisi pengujian, pengaturan peralatan, akuisisi data, serta pengolahan hasil pengujian.
+
+\section*{Tujuan Pembelajaran}
+Pada akhir bab ini mahasiswa diharapkan mampu:
+\begin{itemize}
+  \item memahami tujuan uji tahanan
+  \item menyiapkan dan mengatur pelaksanaan uji tahanan
+  \item mengolah dan menginterpretasikan hasil pengujian
+  \item menghitung faktor bentuk dan koefisien tahanan sisa
+\end{itemize}
+
+\section{Prosedur Pengujian}
+\margintitle{Tujuan}
+Uji tahanan memiliki dua tujuan utama:
+\begin{itemize}
+  \item menentukan koefisien tahanan gelombang $C_W$ sebagai fungsi bilangan Froude, dan
+  \item menentukan faktor bentuk $k$.
+\end{itemize}
+
+Uji tahanan secara rutin dilakukan untuk mengonfirmasi estimasi pada tahap awal perancangan kapal. Namun, secara prinsip, prediksi kinerja dapat dilakukan tanpa uji tahanan. Hasil dari uji variasi beban dapat digunakan untuk menggantikan data uji tahanan. Hal ini akan dibahas lebih lanjut pada Subbab 43.4.
+
+\margintitle{Metode prediksi kinerja ITTC 1978}
+Uji tahanan merupakan bagian dari metode prediksi kinerja ITTC 1978. Prosedur tersebut telah direvisi beberapa kali sejak tahun 1978 dan pembaca disarankan untuk merujuk pada edisi terbaru dari prosedur yang direkomendasikan ITTC. Uraian di sini didasarkan pada dokumen yang diterbitkan pada tahun 2017 (ITTC, 2011, 2017a,c,d).
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig29-1-model-setup}}
+  \caption{Pengaturan model kapal untuk uji tahanan}
+  \label{fig:29-1}
+\end{figure}
+
+\margintitle{Pengaturan model}
+Gambar~\ref{fig:29-1} menunjukkan pengaturan tipikal model kapal untuk uji tahanan. Setelah suhu dan massa jenis air diukur, model diberi pemberat (ballast) hingga mencapai volume perpindahan (displacement) yang diinginkan (lihat Subbab 26.2).
+
+Saat ini, tahanan diukur menggunakan sel beban (load cell) yang dipasang pada ujung bawah kolom kaku yang terpasang pada kereta tarik (towing carriage). Gaya tarik dipindahkan dari sel beban ke model melalui sebuah yoke. Yoke tersebut berporos pada bidang vertikal sehingga memungkinkan model bergerak bebas dalam arah heave dan pitch. Titik penarikan terletak pada perpotongan antara garis vertikal yang melalui titik apung memanjang (longitudinal center of buoyancy) model dan perpanjangan garis sumbu poros propeler. Dengan cara tersebut, gaya tarik tidak akan mengubah sikap (attitude) model secara tidak semestinya. Pada beberapa kasus, kemiringan poros mungkin terlalu curam sehingga diperlukan pendekatan alternatif, misalnya menggunakan garis yang melalui pusat bantalan dorong (thrust bearing) sebagai ketinggian titik pemasangan gaya tarik.
+
+Distribusi tekanan di sepanjang lambung kapal yang sedang melaju berubah dibandingkan kondisi kesetimbangan hidrostatisnya. Daerah bertekanan lebih rendah yang luas di bagian dasar kapal menyebabkan sebagian besar kapal tenggelam lebih dalam ke dalam air. Kapal juga dapat mengalami trim sedikit ke buritan atau haluan bergantung pada kecepatan dan bentuk lambung. Transduser linear atau potensiometer heave digunakan untuk mengukur penurunan sarat dinamis (sinkage) di dekat garis tegak haluan dan buritan. Kedua pengukuran sinkage tersebut memungkinkan kita menghitung sinkage rata-rata dan sudut trim saat melaju.
+
+Pemandu (guide) di ujung haluan dan buritan model menjaga agar model tetap sejajar dengan garis tengah tangki uji. Penting untuk memastikan bahwa pemandu tidak memberikan gaya apa pun dalam arah memanjang (tahanan) maupun arah vertikal (sinkage, trim). Pemandu hanya membatasi gerakan sway dan yaw kapal.
+
+\margintitle{Aliran data}
+Gambar~\ref{fig:29-2} menunjukkan aliran data utama. Selama pengujian, data lingkungan yang berkaitan dengan tangki uji dan model diukur secara langsung. Lihat ITTC (2017c) untuk rinciannya.
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig29-2-data-flow}}
+  \caption{Data terukur dan data turunan dalam uji tahanan}
+  \label{fig:29-2}
+\end{figure}
+
+\begin{itemize}
+  \item Suhu air tangki $t_W$ diukur sekurang-kurangnya pada awal dan akhir suatu rangkaian pengujian. Suhu air diambil pada setengah sarat model dengan ketelitian minimal $0.1\,^{\circ}\text{C}$. Pada tangki yang panjang, suhu sebaiknya diukur di beberapa lokasi.
+
+  Suhu diperlukan untuk menentukan massa jenis air $\rho$ dan viskositas kinematik $\nu$. Lihat tabel pada Prosedur yang Direkomendasikan ITTC (ITTC, 2011). Jika tersedia hidrometer, massa jenis sebaiknya diukur secara langsung.
+
+  \item Kecepatan kereta tarik $v_C$ diukur dengan ketelitian hingga $0.1\%$ dari kecepatan maksimum atau $3\text{ mm/s}$, mana yang lebih besar. Namun, yang sebenarnya kita butuhkan untuk analisis adalah kecepatan model $v_M$ terhadap air. Sayangnya, $v_M$ tidak praktis untuk diukur secara langsung. Karena pengujian dilakukan di saluran yang terbatas, pengaruh dinding tangki dan dasar tangki mungkin perlu diperhitungkan. Rinciannya akan dibahas pada paragraf mengenai koreksi blokade di bawah ini.
+
+  \item Tahanan $R_{TM}$ diukur sebagai gaya tarik \textit{horizontal} yang segaris dengan poros propeler dan berada pada posisi titik apung memanjang $LCB$. Sebagaimana telah disebutkan, pengaturan ini menghindari timbulnya efek trim. Gaya tarik harus diukur dengan ketelitian hingga $0.2\%$ dari kapasitas maksimum dinamometer (sel beban) atau $0.05\text{ N}$, mana yang lebih besar (ITTC, 2017c).
+
+  \item Perubahan sikap kapal dicatat sebagai perubahan linear posisi vertikal $z_1$ dan $z_2$ di bagian buritan dan haluan kapal. Sinkage dinamis rata-rata $z_{VM}$ pada $L_{PP}/2$ dan sudut trim $t_V$ dihitung dari $z_1$ dan $z_2$ (lihat halaman 350).
+\end{itemize}
+
+\margintitle{Menjaga praturbulensi}
+Pengujian dilakukan pada beberapa kecepatan tarik yang mencakup seluruh rentang bilangan Froude yang menjadi perhatian bagi kapal skala penuh. Penting untuk menjaga tingkat praturbulensi yang relatif konstan di dalam air tangki tarik selama pengujian berlangsung. Setelah tangki tidak digunakan dalam waktu lama, air menjadi tenang dan turbulensi alami yang ada di dalamnya berkurang. Tingkat praturbulensi memengaruhi transisi laminar--turbulen pada lapisan batas. Tahanan dari pengujian berulang pada kecepatan yang sama akan tidak konsisten apabila tingkat praturbulensi berubah secara signifikan. Oleh karena itu, lazim dilakukan satu kali penarikan berkecepatan lebih tinggi (tanpa pencatatan data) atau menyeret garpu khusus melalui air untuk membangkitkan praturbulensi sebelum rangkaian pengujian sebenarnya dimulai. Setelah itu, kecepatan kereta tarik sebaiknya tidak sekadar dinaikkan secara berurutan dari satu pengujian ke pengujian berikutnya, melainkan divariasikan secara bergantian antara kecepatan tinggi dan rendah.
+
+\margintitle{Data kondisi tunak}
+Pada setiap lintasan uji, model harus dipercepat dari keadaan diam hingga mencapai kecepatan uji yang diinginkan. Akibat fase percepatan transien tersebut, fluktuasi tertentu pada tahanan dapat terjadi bahkan setelah kecepatan konstan tercapai. Tahanan $R_{TM}$ harus diambil sebagai nilai rata-rata dari sekurang-kurangnya 5 siklus. Rentang waktu perata-rataan harus terdiri atas bilangan bulat jumlah siklus penuh.
+
+\section{Reduksi Data Uji Tahanan}
+\margintitle{Hasil pengujian}
+Sebagai hasil pengujian, kita memperoleh tabel berisi tahanan total $R_{TM}(v_C)$ serta pengukuran sinkage $z_1(v_C)$ dan $z_2(v_C)$ sebagai fungsi kecepatan kereta tarik $v_C$. Pada langkah pertama, kecepatan model aktual terhadap air harus ditentukan dari kecepatan kereta tarik dan dimensi tangki. Setelah kecepatan model $v_M$ diketahui, faktor bentuk dan koefisien tahanan sisa dapat ditentukan.
+
+\margintitle{Koreksi blokade}
+Jelas bahwa model bergerak relatif terhadap dinding tangki tarik dengan kecepatan yang sama dengan kecepatan kereta tarik $v_C$. Namun, untuk prediksi kinerja, kecepatan model relatif terhadap fluida di sekitarnya merupakan faktor yang menentukan.
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig29-3-blockage-factor}}
+  \caption{Luas penampang tangki $A$ dan faktor blokade $m$}
+  \label{fig:29-3}
+\end{figure}
+
+Sebagaimana diilustrasikan pada Gambar~\ref{fig:29-3}, luas penampang tangki $A = bh$ sedikit menyempit di sekitar model menjadi $A - A_x$. $A_x$ adalah luas penampang melintang tercelup maksimum dari model. Serupa dengan aliran dalam pipa yang menyempit, air akan mengalir lebih cepat di sekitar model. Anda juga dapat membayangkan model mendorong air ke depan, sehingga menimbulkan kenaikan muka air yang hampir tak terlihat di depan model, dan akibatnya memicu aliran dari haluan ke buritan yang tersuperposisi pada gerak model. Akibat efek blokade ini, kecepatan relatif antara model dan massa air di sekitarnya umumnya sedikit lebih tinggi daripada kecepatan kereta tarik. Seberapa besar peningkatannya terutama bergantung pada faktor blokade $m = A_x / A$ dan bilangan Froude kedalaman $Fr_h = v / \sqrt{gh}$.
+
+\margintitle{Koreksi blokade dan kecepatan model}
+Sebagian besar kolam uji model telah mengembangkan metode koreksi blokade tersendiri dengan mempertimbangkan dimensi tangki dan ukuran model yang biasa diuji. Koreksi blokade dinyatakan sebagai kenaikan relatif kecepatan model terhadap kecepatan kereta tarik $\Delta v / v$. Untuk penampang tangki tarik dan ukuran model yang lazim, kenaikan kecepatan umumnya kurang dari $1\%$. Kecepatan kereta tarik $v_C$ ditambah dengan fraksi kenaikan $\Delta v / v$ untuk memperoleh kecepatan model aktual $v_M$ relatif terhadap air di sekitarnya.
+\begin{equation}
+  v_M = v_C \left( 1 + \frac{\Delta v}{v} \right)
+  \label{eq:29-1}
+\end{equation}
+
+Kolam uji model terdahulu Versuchsanstalt f\"ur Wasserbau und Schiffbau (VWS) di Berlin terkadang cukup menggunakan $\Delta v / v = m$ yang hanya memperhitungkan efek kekekalan massa (Schuster, 1952).
+
+\margintitle{Koreksi blokade Schuster}
+ITTC menyarankan tiga metode koreksi blokade yang berbeda, dua di antaranya cukup sederhana untuk diterapkan (ITTC, 2017c). Schuster (1956) mengusulkan perhitungan koreksi blokade sebagai fungsi faktor blokade $m$, bilangan Froude kedalaman $Fr_h$, serta rasio tahanan viskos terhadap tahanan total.
+\begin{equation}
+  \frac{\Delta v}{v} = \frac{m}{1 - m - Fr_h^2} + \frac{2}{3} \left( 1 - \frac{R_{VM}}{R_{TM}} \right) Fr_h^{10}
+  \label{eq:29-2}
+\end{equation}
+
+Bilangan Froude kedalaman didefinisikan sebagai
+\begin{equation}
+  Fr_h = \frac{v_M}{\sqrt{g\,h}}
+  \label{eq:29-3}
+\end{equation}
+$h$ adalah kedalaman air di dalam tangki tarik pada saat pengujian. $R_{VM}$ adalah tahanan viskos total model.
+
+Hal ini jelas melibatkan dilema `ayam atau telur'. Pada tahap ini, kita hanya mengetahui kecepatan kereta tarik $v_C$, tetapi seharusnya menggunakan kecepatan model aktual $v_M$ untuk menghitung bilangan Froude kedalaman $Fr_h$ (\ref{eq:29-3}) dan memperkirakan tahanan viskos model $R_{VM}$. Karena selisih kecepatannya kecil, tidak akan terlalu berpengaruh jika pada awalnya kita memperkirakan bilangan Froude kedalaman berdasarkan kecepatan kereta tarik alih-alih kecepatan model.
+\begin{equation}
+  \tilde{F}r_h = \frac{v_C}{\sqrt{g\,h}}
+  \label{eq:29-4}
+\end{equation}
+
+Dengan menggunakan pendekatan ini, estimasi awal kecepatan model diturunkan menggunakan bagian pertama yang dominan dari rumus Schuster (\ref{eq:29-2}):
+\begin{equation}
+  \tilde{v}_M = v_C \left( 1 + \frac{m}{1 - m - \tilde{F}r_h^2} \right)
+  \label{eq:29-5}
+\end{equation}
+
+Berbekal kecepatan model perkiraan ini, bilangan Froude kedalaman diperbarui dan tahanan viskos model diestimasi:
+\begin{align}
+  &\text{Estimasi bilangan Froude kedalaman kedua:} & Fr_h &= \frac{\tilde{v}_M}{\sqrt{g\,h}} \label{eq:29-6} \\
+  &\text{Estimasi bilangan Reynolds:} & \tilde{R}e &= \frac{\tilde{v}_M L_{OS_M}}{\nu_M} \label{eq:29-7} \\
+  &\text{Koefisien gesek:} & \tilde{C}_{FM} &= \frac{0.075}{\left[ \log_{10}(\tilde{R}e) - 2 \right]^2} \label{eq:29-8} \\
+  &\text{Estimasi tahanan viskos:} & R_{VM} &= \frac{1}{2} \rho_M \tilde{v}_M^2 S_M \tilde{C}_{FM} \label{eq:29-9}
+\end{align}
+
+Persamaan terakhir belum menyertakan faktor bentuk karena nilainya belum diketahui pada tahap ini. Namun, karena bilangan Froude kedalaman harus memenuhi $Fr_h < 0.7$, faktor untuk suku koreksinya kecil ($Fr_h^{10} < 0.029$). Seluruh besaran kini telah diketahui, dan Persamaan (\ref{eq:29-2}) serta (\ref{eq:29-1}) dapat digunakan untuk menghitung koreksi kecepatan. Proses ini bekerja dengan baik untuk kecepatan sedang dengan $Fr < 0.35$.
+
+\margintitle{Koreksi blokade Tamura}
+Metode koreksi blokade sederhana lainnya diusulkan oleh Tamura (1972). Metode ini menghitung fraksi kenaikan kecepatan dengan rumus berikut:
+\begin{equation}
+  \frac{\Delta v}{v} = 0.67\, m \left[ \frac{L_{WL}}{B} \right]^{\frac{3}{4}} \frac{1}{\left( 1 - Fr_h^2 \right)}
+  \label{eq:29-10}
+\end{equation}
+
+Sekali lagi, kecepatan model diperoleh dari Persamaan (\ref{eq:29-1}). Koreksi blokade Tamura tampak melebih-lebihkan prediksi kecepatan untuk model yang relatif kecil dengan panjang sekitar $3\text{ m}$ yang digunakan di tangki tarik University of New Orleans.
+
+\margintitle{Koefisien tahanan total}
+Setelah kecepatan model aktual $v_M$ diketahui, tahanan terukur dikonversi menjadi koefisien tahanan total tak berdimensi:
+\begin{equation}
+  C_{TM} = \frac{R_{TM}}{\frac{1}{2} \rho\, v_M^2\, S_M}
+  \label{eq:29-11}
+\end{equation}
+
+\textit{Seandainya} kita mampu melaksanakan pengujian dengan \textit{kesamaan dinamis penuh}, nilai $C_{TM}$ juga akan berlaku langsung bagi kapal skala penuh. Sayangnya, hal tersebut \textit{tidak} demikian.
+
+\margintitle{Trim dinamis dan sinkage}
+Selama lintasan uji, pengukuran sinkage dilakukan di dekat buritan dan haluan kapal. Gambar~\ref{fig:29-4} menunjukkan pengaturan umumnya. Panjang $L_1$ dan $L_2$ menandai jarak titik pengukuran dari tengah kapal $L_{PP}/2$.
+
+\margintitle{Sudut trim}
+Sudut trim $t_V$ diperoleh dari rasio selisih sinkage di haluan dan buritan terhadap jarak antar titik pengukuran.
+\begin{equation}
+  t_V = \tan^{-1} \left( \frac{-(z_2 - z_1)}{L_1 + L_2} \right)
+  \label{eq:29-12}
+\end{equation}
+
+Jika kita menggunakan sistem koordinat tangan kanan $<x, y, z>$ dengan sumbu-$x$ mengarah ke haluan dan sumbu-$z$ mengarah ke atas, sudut trim positif $t_V > 0$ akan menyebabkan haluan mengalami trim menunduk (ke bawah).
+
+\setcounter{figure}{3}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig29-4-sinkage-trim}}
+  \caption{Pengukuran dan definisi panjang untuk perhitungan sinkage dan trim (sinkage dan trim diperbesar)}
+  \label{fig:29-4}
+\end{figure}
+
+\margintitle{Sinkage rata-rata}
+Sinkage rata-rata di tengah kapal mengikuti hubungan geometris dasar.
+\begin{equation}
+  z_{VM} = z_1 + \left( \frac{z_2 - z_1}{L_2 + L_1} \right) L_1
+  \label{eq:29-13}
+\end{equation}
+
+Sebagian besar kapal memiliki sinkage negatif, yaitu kapal tenggelam lebih dalam ke dalam air saat melaju. Efek ini bahkan lebih nyata di perairan dangkal dan harus diperhitungkan ketika berlayar cepat di alur perairan dangkal guna mencegah kandas.
+
+\section{Faktor Bentuk \texorpdfstring{$k$}{k}}
+\margintitle{Faktor bentuk}
+Faktor bentuk $k$ diperkenalkan untuk memperbesar koefisien tahanan gesek pelat datar $C_F$ agar mencakup tahanan tekanan viskos yang bergantung pada bilangan Reynolds serta pengaruh bentuk lambung terhadap lapisan batas itu sendiri. Setelah faktor bentuk diketahui, koefisien tahanan gelombang\footnote{Koefisien tahanan sisa $C_R$ digunakan sebagai pengganti $C_W$ pada edisi prosedur dan pedoman yang direkomendasikan ITTC sebelum tahun 2017.} $C_W$ diperoleh dengan menyelesaikan
+\begin{equation}
+  C_{TM} = (1 + k) C_{FM} + C_W
+  \label{eq:29-14}
+\end{equation}
+untuk $C_W$:
+\begin{equation}
+  C_W = C_{TM} - (1 + k) C_{FM}
+  \label{eq:29-15}
+\end{equation}
+
+$C_{FM}$ adalah koefisien garis korelasi model--kapal ITTC 1957 untuk bilangan Reynolds $Re_M$ pada uji model (2.18). Perhatikan bahwa bilangan Froude dihitung berdasarkan panjang garis air $L_{WL}$, sedangkan bilangan Reynolds dihitung berdasarkan panjang permukaan basah $L_{OS}$.
+\begin{equation}
+  Fr = \frac{v_M}{\sqrt{g L_{WL_M}}} \qquad\qquad Re_M = \frac{v_M L_{OS_M}}{\nu_M}
+  \label{eq:29-16}
+\end{equation}
+
+\margintitle{Kendala}
+Faktor bentuk $k$ tidak diterapkan secara universal karena ketidakpastian nilainya cukup tinggi. Antara lain, Gross (1975) mencatat kendala-kendala berikut:
+\begin{itemize}
+  \item kecepatan model yang rendah berarti bilangan Reynolds rendah. Lapisan batas dapat bersifat laminar dan bahaya separasi aliran meningkat (yang tidak akan terjadi pada kapal skala penuh). Memicu lapisan batas menjadi aliran turbulen menjadi lebih sulit. Jika terjadi separasi, peningkatan tahanan akan menyebabkan faktor bentuk menjadi terlalu besar. Sebaliknya, jika aliran batas sebagian besar menjadi laminar tanpa separasi, faktor bentuk dapat menjadi terlalu kecil. Masalah ini akan semakin berat untuk model yang pendek (skala $\lambda$ besar).
+  \item pecahan gelombang (wave breaking) dapat mengganggu kelinearan titik-titik data yang digunakan untuk mencari $k$. Hal ini terutama berlaku bagi kapal dengan koefisien blok yang tinggi.
+  \item efek dinding samping tangki dapat memengaruhi faktor bentuk
+  \item haluan berumbi (bulbous bow) dan transom memengaruhi kelinearan titik-titik data Prohaska
+  \item interaksi lambung--propeler dapat memengaruhi faktor bentuk
+\end{itemize}
+
+Jika faktor bentuk ditetapkan terlalu tinggi, tahanan kapal skala penuh akan terprediksi terlalu rendah karena estimasi tahanan gelombang menjadi terlalu kecil, begitu pula sebaliknya. ITTC sedang membahas rumus-rumus untuk faktor bentuk, namun sejauh ini belum ditemukan rumus yang secara konsisten memperbaiki prediksi kinerja (lihat Gross (1975) dan Subbab 18.1). Metode paling andal untuk menentukan faktor bentuk diusulkan oleh Prohaska (1966) dan direkomendasikan oleh ITTC.
+
+\margintitle{Metode Prohaska}
+Apabila tidak terjadi separasi lapisan batas, selisih antara tahanan total dan tahanan viskos adalah tahanan gelombang. Teori tahanan gelombang linear memprediksi bahwa untuk kecepatan rendah $Fr < 0.2$, tahanan gelombang tumbuh sebanding dengan pangkat empat bilangan Froude dengan faktor konstan $\alpha$.
+\begin{equation}
+  C_W \approx \alpha Fr^4 \qquad \text{untuk } Fr < 0.2
+  \label{eq:29-17}
+\end{equation}
+
+Hal ini dikonfirmasi oleh hasil eksperimen untuk bilangan Froude $Fr < 0.2$. Kita mensubstitusikan asumsi (\ref{eq:29-17}) ke dalam Persamaan (\ref{eq:29-14}) dan membaginya dengan koefisien korelasi model--kapal ITTC 1957 $C_{FM}$.
+\begin{equation}
+  \frac{C_{TM}}{C_{FM}} = (1 + k) \frac{C_{FM}}{C_{FM}} + \alpha \frac{Fr^4}{C_{FM}}
+  \label{eq:29-18}
+\end{equation}
+
+Persamaan (\ref{eq:29-18}) dapat ditafsirkan sebagai persamaan garis lurus, dengan $b = (1 + k)$ sebagai perpotongan sumbu-$y$, $\alpha$ sebagai kemiringan (slope), dan $x = \frac{Fr^4}{C_{FM}}$ sebagai variabel bebas.
+\begin{equation}
+  y = b + \alpha x
+  \label{eq:29-19}
+\end{equation}
+
+Kita memplot ruas kiri dan kanan dari (\ref{eq:29-18}) sebagai titik-titik data $(x_i, y_i) = \left( \frac{Fr^4}{C_{FM}}, \frac{C_{TM}}{C_{FM}} \right)$. Menurut Persamaan (\ref{eq:29-18}) dan (\ref{eq:29-19}), titik-titik data seharusnya membentuk garis lurus untuk kecepatan model dengan $Fr < 0.2$ (Gambar~\ref{fig:29-5}). ITTC merekomendasikan untuk hanya menggunakan titik-titik data pada rentang $Fr \in [0.1, 0.2]$. Jika kecepatan terlalu rendah ($Fr < 0.1$), galat dalam pengukuran tahanan dapat menghasilkan prediksi faktor bentuk yang keliru.
+
+\setcounter{figure}{4}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig29-5-prohaska-method}}
+  \caption{Metode Prohaska untuk menentukan faktor bentuk $k$}
+  \label{fig:29-5}
+\end{figure}
+
+Holtrop (2001) menyarankan untuk memilih data yang digunakan dalam perhitungan faktor bentuk secara cermat. Titik-titik data $\left( C_{TM}/C_{FM},\, Fr^4/C_{FM} \right)$ yang turun tajam pada nilai $Fr^4/C_{FM}$ kecil merupakan indikasi kemungkinan adanya efek aliran laminar. Jika bilangan Reynolds menjadi terlalu kecil, aliran dapat kembali menjadi laminar di hilir pembangkit turbulensi (relaminarisasi). Jika titik-titik data $\left( C_{TM}/C_{FM},\, Fr^4/C_{FM} \right)$ naik tajam untuk nilai $Fr^4/C_{FM}$ kecil, hal itu dapat mengindikasikan terjadinya separasi aliran. Namun, kenaikan nilai tersebut juga dapat disebabkan oleh transom yang tercelup terlalu dalam pada kecepatan rendah sehingga menimbulkan gaya hambat tekanan (pressure drag) yang signifikan. Hal yang sama berlaku untuk haluan berumbi yang tercelup sebagian. Pengamatan yang cermat terhadap pola aliran dan pola gelombang selama pengujian diperlukan untuk memilih himpunan data yang sesuai.
+
+\margintitle{Regresi linear}
+Faktor bentuk dapat ditentukan secara grafis dari perpotongan sumbu-$y$ atau lebih baik lagi dengan regresi linear. Bergantung pada seberapa lambat model dapat ditarik tanpa terjadi separasi aliran, data mungkin perlu diekstrapolasi cukup jauh menuju $Fr \longrightarrow 0$. Pertama, hitung nilai rata-rata $\bar{x}$ dan $\bar{y}$ dari pasangan nilai $x_i$ dan $y_i$ yang digunakan ($M$ pasangan).
+\begin{align}
+  \bar{x} &= \frac{1}{M} \sum_{i=1}^{M} x_i = \frac{1}{M} \sum_{i=1}^{M} \frac{Fr_i^4}{C_{FM_i}} \label{eq:29-20} \\
+  \bar{y} &= \frac{1}{M} \sum_{i=1}^{M} y_i = \frac{1}{M} \sum_{i=1}^{M} \frac{C_{TM_i}}{C_{FM_i}} \label{eq:29-21}
+\end{align}
+
+Kemiringan $\alpha$ diberikan oleh
+\begin{equation}
+  \alpha = \frac{\displaystyle\sum_{i=1}^{M} (x_i - \bar{x})(y_i - \bar{y})}{\displaystyle\sum_{i=1}^{M} (x_i - \bar{x})^2}
+  \label{eq:29-22}
+\end{equation}
+
+Perpotongan sumbu-$y$ diperoleh dari
+\begin{equation}
+  b = \bar{y} - \alpha \bar{x}
+  \label{eq:29-23}
+\end{equation}
+dan faktor bentuk $k$ adalah
+\begin{equation}
+  k = b - 1
+  \label{eq:29-24}
+\end{equation}
+
+Pada beberapa kasus, asumsi $C_W = \alpha Fr^4$ tidak berhasil dengan baik. Jika titik-titik data tidak menunjukkan hubungan linear, pangkat yang lebih tinggi dari 4, yaitu 5 atau 6, dapat dicoba.
+
+\margintitle{Faktor bentuk skala penuh}
+Faktor bentuk $k$ yang diperoleh untuk model juga digunakan untuk kapal skala penuh. Lagipula, $k$ menyatakan pengaruh bentuk, dan bentuk model serta kapal skala penuh seharusnya identik. Namun, lapisan batasnya tidak sebangun; pada model, lapisan batas relatif lebih tebal. Terdapat bukti bahwa asumsi $k_M = k_S$ tidak sepenuhnya tepat, tetapi sejauh ini belum ada estimasi yang konsisten untuk efek skala pada faktor bentuk. Nilai faktor bentuk biasanya berada pada rentang $k \in [0.1, 0.4]$. Kapal yang ramping cenderung memiliki nilai lebih kecil dibandingkan kapal dengan koefisien blok tinggi. Faktor bentuk untuk kapal yang sama akan bervariasi dari satu kondisi muatan ke kondisi muatan lainnya.
+
+\section{Koefisien Tahanan Gelombang \texorpdfstring{$C_W$}{CW}}
+\margintitle{Koefisien tahanan gelombang}
+Akhirnya, dengan kecepatan model $v_M$ dan faktor bentuk $k$ yang telah diketahui, kita dapat memperoleh koefisien tahanan gelombang $C_W$. Jika belum dilakukan, hitung bilangan Reynolds $Re_M$ untuk semua kecepatan model $v_M$
+\begin{equation}
+  Re_M = \frac{v_M L_{OS_M}}{\nu_M}
+  \label{eq:29-25}
+\end{equation}
+yang menghasilkan koefisien korelasi model--kapal ITTC 1957
+\begin{equation}
+  C_{FM} = \frac{0.075}{\left[ \log_{10}(Re_M) - 2 \right]^2}
+  \tag{2.18}
+\end{equation}
+
+Terakhir, koefisien tahanan gelombang diperoleh dari Persamaan (\ref{eq:29-15}).
+\begin{equation}
+  C_W = C_{TM} - (1 + k) C_{FM}
+  \tag{29.15}
+\end{equation}
+
+\margintitle{Koefisien tahanan sisa}
+Pada kasus di mana faktor bentuk tidak dapat ditemukan secara eksperimental dan nilai estimasinya tidak berlaku, koefisien tahanan sisa $C_R$ menggantikan koefisien tahanan gelombang.
+\begin{equation}
+  C_R = C_{TM} - C_{FM} \qquad \text{tanpa faktor bentuk}
+  \label{eq:29-26}
+\end{equation}
+
+\margintitle{Koefisien tahanan gelombang skala penuh}
+Berdasarkan asumsi dasar Froude bahwa tahanan sisa hanya bergantung pada bilangan Froude $Fr$, koefisien tahanan gelombang $C_W$ (atau $C_R$) yang diturunkan untuk model diterapkan pada kapal skala penuh untuk bilangan Froude yang sama dan kecepatan yang bersesuaian.
+\begin{equation}
+  C_W = C_{WM} = C_{WS}
+  \label{eq:29-27}
+\end{equation}
+
+Contoh numerik disajikan pada akhir bab berikutnya.
+
+\section{Gaya Koreksi Gesekan Kulit \texorpdfstring{$F_D$}{FD}}
+\margintitle{Gaya pengurangan gesekan}
+Hasil tambahan dari uji tahanan adalah gaya koreksi gesekan kulit $F_D$ (ITTC, 2017b). Untuk setiap lintasan uji propulsi, koreksi gesekan kulit $F_D$ dihitung terlebih dahulu dan diberikan kepada model sebagai gaya tarik tambahan. Gaya ini mengoreksi pembebanan berlebih yang sebaliknya akan dialami oleh propeler model selama uji propulsi.
+\begin{equation}
+  F_D = \frac{1}{2} \rho\, v_M^2\, S_M \left[ (1 + k)(C_{FM} - C_{FS}) - \Delta C_F \right]
+  \label{eq:29-28}
+\end{equation}
+
+Pengabaian koreksi gesekan kulit $\Delta C_F$ menghasilkan nilai yang tidak tepat bagi parameter interaksi lambung--propeler (lihat Bab 34).
+
+Tentu saja, jika koefisien tahanan sisa ditentukan dengan metode Froude ($k = 0$), faktor bentuk juga dihilangkan dalam perhitungan pengurangan gesekan kulit.
+\begin{equation}
+  F_D = \frac{1}{2} \rho\, v_M^2\, S_M \left[ (C_{FM} - C_{FS}) - \Delta C_F \right]
+  \label{eq:29-29}
+\end{equation}
+
+Alternatif untuk menerapkan gaya pengurangan gesekan tertentu adalah melakukan pengujian dengan variasi beban pada propeler. Pembahasan ini akan kita lanjutkan ketika membahas propulsi.
+
+\subsection*{Daftar Pustaka}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Gross, A. (1975). Form factor. In \textit{Proceedings of the 14\textsuperscript{th} ITTC}, pages 576--590, Ottawa, Canada. International Towing Tank Conference. Report of the Performance Committee, Appendix 4.\par
+Holtrop, J. (2001). Extrapolation of propulsion tests for ships with appendages and complex propulsors. \textit{Marine Technology}, 38(3):145--157.\par
+ITTC (2011). \textit{Fresh water and seawater properties}. International Towing Tank Conference, Recommended Procedures and Guidelines 7.5-02-01-03. Revision 2.\par
+ITTC (2017a). \textit{1978 ITTC performance prediction method}. International Towing Tank Conference, Recommended Procedures and Guidelines 7.5-02-03-01.4. Revision 4.\par
+ITTC (2017b). \textit{Propulsion/bollard pull test}. International Towing Tank Conference, Recommended Procedures and Guidelines 7.5-02-03-01.1. Revision 5.\par
+ITTC (2017c). \textit{Resistance test}. International Towing Tank Conference, Recommended Procedures and Guidelines 7.5-02-02-01. Revision 4.\par
+ITTC (2017d). \textit{Ship models}. International Towing Tank Conference, Recommended Procedures and Guidelines 7.5-01-01-01. Revision 4.\par
+Prohaska, C. (1966). A simple method for the evaluation of the form factor and the low speed wave resistance. In \textit{Proceedings of the 11\textsuperscript{th} ITTC}, pages 65--66, Tokyo, Japan. International Towing Tank Conference. Resistance Session, Written Contributions.\par
+Schuster, S. (1952). Untersuchungen \"uber Str\"omungs- und Widerstandsverh\"altnisse bei der Fahrt von Schiffen in beschr\"anktem Wasser. In \textit{Jahrbuch der Schiffbautechnischen Gesellschaft}, volume 46, pages 244--288. Springer-Verlag, Berlin.\par
+Schuster, S. (1956). Beitrag zur Frage der Kanalkorrektur bei Modellversuchen. \textit{Schiffstechnik/Ship Technology Research}, 3:93--96.\par
+Tamura, K. (1972). Study on the blockage correction. \textit{Journal of the Society of Naval Architects of Japan}, 1972(131):17--28.\par}
+
+\section*{Soal Belajar Mandiri}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Rangkumlah data yang diperoleh selama uji tahanan dan sebutkan besaran-besaran yang diturunkan dari data terukur tersebut.
+  \item Diskusikan mengapa model kapal diberi pemberat (ballast) berdasarkan berat, bukan berdasarkan sarat.
+  \item Mengapa kecepatan model relatif terhadap air di sekitarnya lebih tinggi daripada kecepatan kereta tarik aktual?
+  \item Jelaskan mengapa sikap (attitude) kapal yang sedang bergerak berubah dibandingkan posisinya saat diam.
+  \item Mengapa faktor bentuk yang ditentukan untuk model juga digunakan untuk kapal skala penuh?
+  \item Apa perbedaan utama antara koefisien tahanan sisa dan koefisien tahanan gelombang? Apa kesamaan di antara keduanya?
+\end{enumerate}
+
+\end{document}

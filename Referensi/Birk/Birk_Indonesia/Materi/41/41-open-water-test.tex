@@ -1,0 +1,266 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{41}
+\babSetup
+
+\setcounter{chapter}{40}
+\chapter{Uji Air Terbuka}
+\hdrBab{41}
+
+Tujuan utama perancangan propeler adalah menciptakan sistem propulsi lambung--propeler dengan efisiensi tinggi. Sistem tersebut harus menghasilkan gaya dorong (\textit{thrust}) sebesar mungkin dengan daya yang dikeluarkan sekecil mungkin. Meskipun kemajuan pesat telah dicapai dalam penilaian komputasional karakteristik propeler, uji model dengan propeler tetap memegang peranan penting dalam verifikasi desain. Sebagaimana lambung kapal saja dievaluasi dalam uji tahanan, kita terlebih dahulu mengevaluasi propeler tanpa pengaruh lambung. Uji air terbuka (\textit{open water test}) ini dibahas pada bab ini.
+
+\section*{Tujuan Pembelajaran}
+
+Pada akhir bab ini mahasiswa akan mampu:
+\begin{itemize}
+  \item memahami karakteristik hidrodinamika propeler
+  \item melaksanakan uji air terbuka dan menginterpretasikan hasilnya
+  \item menentukan efisiensi air terbuka
+\end{itemize}
+
+\section{Kondisi Pengujian}
+
+\margintitle{Uji air terbuka}
+Pada Bab 1 kita telah membagi sistem lambung--propeler menjadi beberapa bagian untuk menyederhanakan analisis karakteristik hidrodinamikanya. Lambung kapal saja beserta tahanannya saat bergerak dengan kecepatan konstan melalui perairan dalam dan air tenang diselidiki dengan uji tahanan. Gaya dorong yang dihasilkan oleh propeler serta torsi yang diperlukan untuk membangkitkan gaya dorong tersebut dianalisis dalam uji air terbuka. Pengujian ini disebut uji air terbuka karena propeler bekerja dalam aliran seragam. Hal ini dapat dicapai dengan dua cara:
+\begin{itemize}
+  \item propeler yang berputar digerakkan pada kecepatan konstan melintasi kolam tarik (\textit{towing tank}) yang airnya mula-mula dalam keadaan diam
+  \item pengujian dilakukan di dalam terowongan kavitasi (\textit{cavitation tunnel}) di mana air mengalir melewati propeler yang berputar di tempat
+\end{itemize}
+
+Penjelasan lebih rinci diberikan pada Subbab~41.3.
+
+\margintitle{Kesebangunan geometrik, kinematik, dan dinamik}
+Sebelum peralatan pengukuran disiapkan, hukum-hukum kesebangunan yang mengatur uji model harus dipertimbangkan. Menjaga kesebangunan geometrik, kinematik, dan dinamik sangatlah krusial apabila hasil pengujian digunakan untuk memprediksi performa propeler skala penuh.
+
+\margintitle{Analisis dimensi}
+Gaya dorong $T$ suatu propeler bergantung pada massa jenis air $\rho$ dan viskositas kinematik $\nu$. Seperti biasa, kita mengasumsikan keduanya konstan di seluruh fluida dan sepanjang durasi pengujian. Diameter propeler $D$ dapat berfungsi sebagai panjang karakteristik. Kondisi aliran direpresentasikan oleh kecepatan maju (\textit{speed of advance}) $v_A$ dan laju putaran $n$ propeler. Percepatan gravitasi $g$ dan tekanan $p$ menyatakan besarnya gaya-gaya eksternal. Singkatnya, gaya dorong propeler $T$ diasumsikan sebagai fungsi $\mathcal{F}$ yang belum diketahui dari tujuh variabel fisika $(\rho, \nu, g, D, v_A, p, n)$:
+\begin{equation}
+  T = \mathcal{F}(\rho, \nu, g, D, v_A, p, n)
+  \label{eq:41-1}
+\end{equation}
+
+Fungsi $\mathcal{F}$ menggunakan tiga besaran fisika dasar: gaya, panjang, dan waktu dengan satuan Newton [N], meter [m], dan detik [s]. Akibatnya, menurut analisis dimensi dan teorema $\pi$ Buckingham, persoalan aliran ini dicirikan oleh $7 - 3 = 4$ bilangan tak berdimensi.
+\begin{equation}
+  T = \frac{1}{2}\,\rho\,v_A^2\,D^2 \cdot C \cdot f\left(\left[\frac{g\,D}{v_A^2}\right], \left[\frac{p}{\frac{1}{2}\,\rho\,v_A^2}\right], \left[\frac{\nu}{v_A\,D}\right], \left[\frac{n\,D}{v_A}\right]\right)
+  \label{eq:41-2}
+\end{equation}
+
+Fungsi $f$ yang belum diketahui tersebut pada dasarnya sama dengan koefisien pembebanan gaya dorong (\textit{thrust loading coefficient}) $C_{Th}$. Dengan faktor konstanta $C = \pi/4$, kita dapat menulis:
+\begin{equation}
+  C_{Th} = \frac{T}{\frac{1}{2}\,\rho\,v_A^2\,\frac{\pi\,D^2}{4}} = f\left(\left[\frac{g\,D}{v_A^2}\right], \left[\frac{p}{\frac{1}{2}\,\rho\,v_A^2}\right], \left[\frac{\nu}{v_A\,D}\right], \left[\frac{n\,D}{v_A}\right]\right)
+  \label{eq:41-3}
+\end{equation}
+
+Fungsi $f$ yang belum diketahui dapat ditemukan melalui eksperimen dengan memvariasikan keempat bilangan tak berdimensi tersebut secara sistematis. Bilangan-bilangan tersebut merepresentasikan berbagai hukum kesebangunan (lihat Bab~28).
+
+\margintitle{Bilangan Froude propeler}
+Parameter tak berdimensi pertama pada Persamaan~(\ref{eq:41-3}) sama dengan kebalikan dari kuadrat bilangan Froude propeler
+\[
+  \left[\frac{g\,D}{v_A^2}\right] = \frac{1}{Fr^2}
+\]
+dengan
+\begin{equation}
+  Fr = \frac{v_A}{\sqrt{g\,D}}
+  \label{eq:41-4}
+\end{equation}
+
+Kecepatan kapal dan panjang garis air pada bilangan Froude kapal masing-masing digantikan oleh kecepatan maju $v_A$ dan diameter propeler $D$.
+
+Bilangan Froude merepresentasikan kesebangunan antara gaya inersia dan gaya gravitasi. Selama uji tahanan, bilangan ini memastikan bahwa pola gelombang dan tahanan gelombang sebangun dengan kapal skala penuh. Sebagian besar propeler beroperasi terendam penuh, sehingga dalam kasus tersebut pembentukan gelombang dan gaya gravitasi menjadi kurang berpengaruh.
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.72\columnwidth]{\subfix{figure/fig41-1-velocity-triangle}}
+  \caption{Segitiga kecepatan yang disederhanakan untuk penampang daun propeler yang dibentangkan pada jari-jari $x = 0.75$ (kecepatan induksi diabaikan)}
+  \label{fig:41-1}
+\end{figure}
+
+\margintitle{Koefisien tekanan propeler}
+Parameter tak berdimensi kedua pada Persamaan~(\ref{eq:41-3}) adalah bilangan Euler yang menjamin kesebangunan antara gaya inersia dan gaya tekanan.
+\begin{equation}
+  Eu = \left[\frac{2p}{\rho\,v_A^2}\right]
+  \label{eq:41-5}
+\end{equation}
+
+Telah kita pelajari bahwa untuk menjaga nilai $Eu$ tetap sama antara skala model dan skala penuh, tekanan udara di atas permukaan air kolam harus diturunkan pada pengujian model. Hal ini sangat penting untuk uji kavitasi (lihat Bab~45). Untungnya, gaya dorong yang dihasilkan oleh propeler berasal dari perbedaan tekanan pada daun-daun propeler. Oleh karena itu, komponen tekanan statis dapat diabaikan, dan gaya dorong pada skala model serta skala penuh akan sebangun apabila koefisien tekanannya sama, yaitu $C_{PM} = C_{PS} = 2\Delta p/(\rho v_A^2 A_0)$. Kondisi ini tercapai apabila sudut serang (\textit{angle of attack}) sama untuk penampang daun propeler skala model dan skala penuh.
+
+\margintitle{Bilangan Reynolds propeler}
+Suatu bentuk bilangan Reynolds $Re$ diberikan oleh parameter tak berdimensi ketiga pada Persamaan~(\ref{eq:41-3}).
+\begin{equation}
+  \left[\frac{\nu}{v_A\,D}\right] = \frac{1}{Re} \qquad \text{dengan} \qquad Re = \frac{v_A\,D}{\nu}
+  \label{eq:41-6}
+\end{equation}
+
+Sekali lagi, mempertahankan bilangan Froude \textit{dan} bilangan Reynolds yang sama sekaligus untuk model dan kapal skala penuh secara praktis tidak mungkin dilakukan. Karena gaya gravitasi kurang penting bagi propeler yang terendam cukup dalam, bilangan Reynolds dijaga setinggi mungkin sesuai kemampuan peralatan uji yang tersedia guna memastikan aliran lapisan batas turbulen pada daun-daun propeler. Namun demikian, kesebangunan penuh gaya viskos ($Re_M = Re_S$) umumnya tidak dapat dicapai pada propeler skala model.
+
+Karena bilangan Reynolds selama uji air terbuka untuk model biasanya lebih rendah dibandingkan propeler skala penuh, hasil uji model harus dikoreksi untuk propeler skala penuh.
+
+\margintitle{Koefisien maju propeler}
+Akhirnya, parameter tak berdimensi keempat dan terakhir pada Persamaan~(\ref{eq:41-3}) adalah kebalikan dari koefisien maju (\textit{advance coefficient}) $J$. Nilai $J$ juga disebut sebagai rasio maju (\textit{advance ratio}).
+\begin{equation}
+  \left[\frac{n\,D}{v_A}\right] = \frac{1}{J} \qquad \text{dengan} \qquad J = \frac{v_A}{n\,D}
+  \label{eq:41-7}
+\end{equation}
+
+$v_A$ kembali menyatakan kecepatan maju, $n$ laju putaran, dan $D$ diameter propeler.
+
+Gambar~\ref{fig:41-1} menunjukkan segitiga kecepatan yang disederhanakan untuk suatu penampang daun propeler. Kecepatan melintang akibat putaran propeler bertambah secara linear dari nol di pusat poros hingga mencapai nilai maksimum $2\pi n R$ di ujung daun (\textit{blade tip}). Pada jari-jari $r$, kecepatan melintangnya adalah $2\pi n r$. Penyebut ($nD$) pada Persamaan~(\ref{eq:41-7}) sebanding dengan kecepatan melintang ujung daun. Faktor $\pi$ dihilangkan demi penyederhanaan.
+
+Perbandingan antara kecepatan maju $v_A$ dan kecepatan melintang ($n\,D$) pada Persamaan~(\ref{eq:41-7}) merupakan ukuran bagi kisaran hidrodinamika (\textit{hydrodynamic pitch}) penampang daun. Jika segitiga kecepatan sebangun pada skala model dan skala penuh, penampang daun akan bekerja pada sudut serang yang sama. Oleh karena itu, menjaga koefisien maju tetap sama untuk propeler skala model dan skala penuh menjamin kesebangunan kinematik.
+\begin{equation}
+  J_M = J_S \quad \longrightarrow \quad \frac{v_{AM}}{n_M\,D_M} = \frac{v_{AS}}{n_S\,D_S}
+  \label{eq:41-8}
+\end{equation}
+
+Kesebangunan dinamik tidak dapat diperoleh tanpa kesebangunan kinematik pada model skala propeler. Akibatnya, menjaga kesamaan koefisien maju antara propeler skala model dan skala penuh merupakan hal yang paling utama untuk memastikan hasil uji model dapat digunakan guna memprediksi performa skala penuh.
+
+\margintitle{Kesebangunan dinamik penuh hipotetis}
+Apabila keempat parameter $Fr$, $Re$, $C_p$, dan $J$ bernilai sama untuk dua propeler yang sebangun secara geometrik, kedua propeler tersebut memiliki koefisien gaya dorong $K_T$ yang sama. Namun, sebagaimana halnya pada uji tahanan, kesebangunan dinamik penuh biasanya tidak dapat dicapai dalam uji air terbuka propeler untuk skala model dan kondisi pengujian yang praktis. Sebagai konsekuensinya, penskalaan hasil uji model ke propeler skala penuh memerlukan koreksi tambahan. Prosedur terkait yang direkomendasikan oleh ITTC dibahas pada Bab~42.
+
+\section{Model Propeler}
+
+\margintitle{Akurasi model propeler}
+Kecuali untuk propeler perahu kecil, pengujian propeler skala penuh akan sangat mahal secara tidak realistis. Namun, karena bentuknya yang rumit dan toleransi manufaktur yang ketat, model propeler biasanya lebih mahal dibandingkan model kapal. Bentuk tepi serang (\textit{leading edge}) dan distribusi ketebalan yang akurat sangat sulit dicapai. Perangkat manufaktur CAD/CAM modern dan CNC seperti pencetakan 3D membantu meningkatkan akurasi model propeler. ITTC membedakan dua kelas model propeler yang diatur oleh prosedur rekomendasi terpisah:
+\begin{itemize}
+  \item propeler untuk uji air terbuka dan uji propulsi (ITTC, 2011)
+  \item propeler untuk uji kavitasi (ITTC, 2005).
+\end{itemize}
+
+\margintitle{Model propeler untuk uji air terbuka}
+Model propeler umumnya memiliki diameter dalam rentang $150\text{ mm} \le D \le 300\text{ mm}$. Untuk uji air terbuka, model harus memenuhi toleransi berikut terhadap nilai desainnya (ITTC, 2011):
+
+\begin{center}
+\begin{tabular}{lcl}
+\hline
+diameter & $D$ & $\pm 0.10\text{ mm}$ \\
+ketebalan & $t$ & $\pm 0.10\text{ mm}$ \\
+lebar daun & $c$ & $\pm 0.20\text{ mm}$ \\
+pitch rata-rata pada setiap jari-jari & $P/D$ & $\pm 0.50\,\%$ \\
+\hline
+\end{tabular}
+\end{center}
+
+Permukaan daun dan bos (\textit{hub}) harus dipoles halus.
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig41-2-towing-tank}}
+  \caption{Uji air terbuka model propeler dengan perahu propeler di kolam tarik}
+  \label{fig:41-2}
+\end{figure}
+
+\margintitle{Model propeler untuk uji kavitasi}
+Karena fenomena kavitasi peka terhadap perubahan kecil pada parameter pengujian, model propeler untuk uji kavitasi harus memenuhi persyaratan yang lebih rinci sebagaimana didokumentasikan dalam ITTC (2005). Perhatian khusus harus diberikan pada geometri tepi serang dan kualitas permukaan.
+
+\section{Prosedur Pengujian}
+
+Tujuan uji air terbuka adalah menentukan gaya dorong pada berbagai kondisi operasi beserta torsi terkait yang diperlukan. Istilah air terbuka (\textit{open water}) merujuk pada fakta bahwa propeler diuji dalam kondisi aliran masuk yang tidak terganggu. Pengujian harus dilakukan sesuai dengan ITTC (2014). Dua jenis fasilitas pengujian yang berbeda dapat digunakan:
+\begin{itemize}
+  \item kolam tarik (\textit{towing tank})
+  \item terowongan kavitasi atau terowongan air sirkulasi (\textit{circulating water tunnel})
+\end{itemize}
+
+Di kolam tarik, aliran masuk sejajar yang tidak terganggu dibangkitkan dengan menggerakkan propeler yang berputar melintasi air pada kecepatan maju $v_A$. Di terowongan kavitasi, air mengalir dengan kecepatan $v_A$ melewati propeler yang berputar di tempat.
+
+\margintitle{Kolam tarik}
+Untuk uji air terbuka di kolam tarik, propeler dipasang pada dinamometer propeler yang secara umum disebut perahu propeler (\textit{propeller boat}) (Gambar~\ref{fig:41-2}). Perahu propeler terdiri atas bilah vertikal (\textit{sword}) berpenampang hidrofoil dan selubung ramping (\textit{streamlined casing}) yang menampung sistem poros propeler dan dinamometer propeler sesungguhnya. Dinamometer propeler memiliki sensor untuk gaya dorong $T$ (gaya segaris dengan poros), torsi $Q$, dan laju putaran $n$. Dinamometer propeler tingkat lanjut dapat dilengkapi sensor tambahan untuk gaya bantalan melintang di dalam tabung penyangga yang memberikan data gaya samping propeler (tegak lurus sumbu) dan pusat gaya dorong.
+
+Perhatikan bahwa poros propeler pada uji air terbuka menggerakkan propeler dari belakang. Lambung kapal seharusnya berada di depan propeler (lihat Detail A pada Gambar~\ref{fig:41-2}). Susunan ini memungkinkan dinamometer propeler berada di belakang propeler dan menghindari gangguan terhadap aliran masuk. Bagian dinamometer yang berpenampang lebih besar harus berjarak sekurang-kurangnya dua kali diameter dari propeler agar tidak memengaruhi aliran melalui cakram propeler. Selama pengujian, poros propeler dibenamkan sekurang-kurangnya 1.5 kali diameter propeler. Hal ini mencegah timbulnya gelombang dan efek permukaan bebas lainnya seperti ventilasi.
+
+Kecepatan maju $v_A$ diukur di depan propeler pada kedalaman yang sama dengan poros propeler (lihat Gambar~\ref{fig:41-2}). Secara umum, nilai ini harus sesuai dengan kecepatan kereta tarik (\textit{carriage}).
+
+Sebelum pengujian dengan propeler dilakukan, pengaruh penutup hidung poros (\textit{nose cap}) diukur dengan menjalankan dinamometer menggunakan bos tiruan (\textit{dummy hub}) tanpa daun propeler. Gaya dan torsi yang terukur nantinya dikurangkan dari nilai-nilai yang diperoleh dengan model propeler sesungguhnya.
+
+\margintitle{Pemilihan bilangan Reynolds}
+Sebagaimana disebutkan di atas, kesebangunan dinamik penuh biasanya tidak tercapai. Pada uji air terbuka di kolam tarik, laju putaran ditetapkan pada suatu nilai tetap $n$ sehingga bilangan Reynolds lokal propeler $Re_{c0}$ bernilai setinggi mungkin.
+\begin{equation}
+  Re_{c0} = \frac{v_1\,c_{0.75}}{\nu}
+  \label{eq:41-9}
+\end{equation}
+dengan pendekatan kecepatan lokal penampang daun $v_1$
+\begin{equation}
+  v_1 = \sqrt{v_A^2 + (0.75\pi\,n\,D)^2}
+  \label{eq:41-10}
+\end{equation}
+dan panjang tali busur (\textit{chord length}) $c_{0.75}$ pada jari-jari $r = 0.75R$ propeler (Gambar~\ref{fig:41-1}). Jari-jari $x = 0.75$ berada di daerah daun tempat sebagian besar gaya dorong dibangkitkan. Biasanya laju putaran dibatasi oleh rentang ukur sensor gaya dorong pada dinamometer propeler. Pada $J = 0$, propeler akan menghasilkan gaya dorong terbesar. Koefisien maju divariasikan dengan mengubah-ubah kecepatan maju. Untuk setiap pengaturan kecepatan maju, nilai gaya dorong, torsi, dan laju putaran diukur (lihat Tabel~42.1 sebagai contoh).
+
+\margintitle{Perbandingan dengan uji propulsi}
+Apabila propeler yang sama juga digunakan dalam uji propulsi, serangkaian uji air terbuka kedua harus dilakukan untuk bilangan Reynolds yang terjadi pada uji propulsi. Dalam praktiknya, hal ini berarti propeler dijalankan pada bilangan Froude dan laju putaran yang sama dengan model swagerak (\textit{self-propelled model}). Sekurang-kurangnya, $Re_{c0}$ harus lebih besar dari $200\,000$ untuk menjamin aliran turbulen.
+
+\margintitle{Terowongan kavitasi}
+Untuk uji air terbuka di terowongan air sirkulasi atau terowongan kavitasi, dinamometer propeler dipasang tetap pada seksi uji terowongan (Gambar~\ref{fig:41-3}). Air disirkulasikan oleh sebuah pompa. Berbeda dengan uji air terbuka di kolam tarik, kita mempertahankan kecepatan aliran tetap konstan karena kecepatan aliran lebih sulit dikendalikan dibandingkan laju putaran propeler. Koefisien maju divariasikan dengan mengubah laju putaran model propeler. Akibatnya, kondisi tarik tambat (\textit{bollard pull}, $J = 0$) tidak dapat dicapai. Bergantung pada diameter model propeler dan ukuran penampang lintang tangki, koreksi dinding harus diterapkan pada data hasil uji (Glauert, 1947).
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig41-3-cavitation-tunnel}}
+  \caption{Uji air terbuka model propeler di dalam terowongan air sirkulasi / terowongan kavitasi}
+  \label{fig:41-3}
+\end{figure}
+
+\section{Reduksi Data}
+
+\margintitle{Koefisien gaya dorong dan torsi}
+Gaya dorong $T$, torsi $Q$, dan laju putaran $n$ diukur pada berbagai kecepatan maju dan dikonversi menjadi tiga koefisien tak berdimensi:
+\begin{align}
+  &\text{koefisien maju} & J &= \frac{v_A}{n\,D} \label{eq:41-11} \\[6pt]
+  &\text{koefisien gaya dorong} & K_T &= \frac{T}{\rho\,n^2\,D^4} \label{eq:41-12} \\[6pt]
+  &\text{koefisien torsi} & K_Q &= \frac{Q}{\rho\,n^2\,D^5} \label{eq:41-13}
+\end{align}
+
+\margintitle{Efisiensi air terbuka}
+Efisiensi propeler pada kondisi air terbuka $\eta_O$ diberikan oleh perbandingan antara daya berguna dan daya total yang dikeluarkan, yaitu perbandingan antara daya dorong (\textit{thrust power}) dan daya yang disalurkan (\textit{delivered power}).
+\begin{equation}
+  \eta_O = \frac{P_T}{P_D}
+  \label{eq:41-14}
+\end{equation}
+
+Dengan memasukkan definisi daya dorong dan daya yang disalurkan serta mengganti gaya dorong dan torsi menggunakan koefisien tak berdimensi $K_T$ (\ref{eq:41-12}), $K_Q$ (\ref{eq:41-13}), dan $J$ (\ref{eq:41-11}), diperoleh:
+\begin{align}
+  \eta_O &= \frac{v_A\,T}{2\pi\,n\,Q} = \frac{v_A\,\rho\,n^2\,D^4\,K_T}{2\pi\,n\,\rho\,n^2\,D^5\,K_Q} \nonumber \\
+         &= \frac{v_A\,K_T}{2\pi\,n\,D\,K_Q} = \frac{1}{2\pi}\,\frac{v_A}{n\,D}\,\frac{K_T}{K_Q} \nonumber \\
+         &= \frac{J}{2\pi}\,\frac{K_T}{K_Q} \label{eq:41-15}
+\end{align}
+
+\setcounter{figure}{3}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\columnwidth]{\subfix{figure/fig41-4-open-water-diagram}}
+  \caption{Diagram air terbuka propeler tipikal}
+  \label{fig:41-4}
+\end{figure}
+
+\margintitle{Diagram air terbuka}
+Hasil uji air terbuka disajikan dalam bentuk diagram air terbuka (Gambar~\ref{fig:41-4}). Koefisien gaya dorong $K_T$, koefisien torsi $K_Q$, dan efisiensi air terbuka $\eta_O$ (\ref{eq:41-15}) diplot sebagai fungsi dari koefisien maju $J$. Koefisien torsi biasanya satu orde besaran lebih kecil daripada koefisien gaya dorong. Oleh karena itu, lazim untuk memplot sepuluh kali nilai koefisien torsi. Ingatlah hal ini ketika Anda membaca koefisien torsi dari diagram air terbuka dan bagilah nilainya dengan sepuluh sebelum menghitung torsi berdimensi. Pada Gambar~\ref{fig:41-4}, efisiensi air terbuka memiliki skala yang sama dengan koefisien gaya dorong dan koefisien torsi, tetapi secara umum skalanya dapat berbeda.
+
+Tiga titik pada Gambar~\ref{fig:41-4} ditandai dengan angka dalam lingkaran karena titik-titik tersebut merepresentasikan kondisi operasi propeler yang penting.
+\begin{itemize}
+  \item[\textcircled{1}] Kondisi tarik tambat (\textit{bollard pull}): propeler menghasilkan gaya dorong maksimum untuk koefisien maju $J = 0$, yaitu mula-mula tidak ada kecepatan maju meskipun propeler berputar ($n > 0$). Kondisi ini mencerminkan keadaan kerja pada awal penarikan tunda atau saat kapal mulai bergerak dari keadaan diam. Sudut serang untuk penampang daun sangat besar dan mendekati sudut kisaran geometrik (\textit{geometric pitch angle}). Sudut serang yang besar akan menghasilkan gaya angkat yang tinggi, tetapi juga memerlukan nilai torsi yang tinggi. Efisiensinya bernilai nol karena daya dorong lenyap untuk $v_A = 0$. Karena propeler mempercepat fluida pada aliran masuknya, propeler menciptakan kecepatan majunya sendiri meskipun kapal tidak bergerak, yaitu $J > 0$ segera setelah propeler mulai menghasilkan gaya dorong.
+  \item[\textcircled{2}] Efisiensi maksimum: efisiensi propeler meningkat secara bertahap seiring bertambahnya koefisien maju hingga mencapai nilai maksimum. Propeler yang ditunjukkan mencapai efisiensi air terbuka maksimum $\max(\eta_O)$ pada $J = 0.75$. Tentu saja kita menginginkan propeler bekerja mendekati efisiensi maksimumnya dalam kondisi operasi normal. Karena alasan praktis, koefisien maju operasional biasanya berada sedikit di sebelah kiri titik efisiensi maksimum.
+  \item[\textcircled{3}] Gaya dorong nol: pada titik ini propeler berhenti menghasilkan gaya dorong. Meskipun tidak ada gaya dorong yang dibangkitkan, mesin tetap memberikan torsi untuk memutar propeler. Torsi pada kondisi gaya dorong nol merupakan cerminan dari tahanan rotasi propeler. Kondisi ini dapat diumpamakan seperti pengendara sepeda yang menuruni bukit. Pada suatu titik, sepeda akan melaju lebih cepat daripada kemampuannya mengayuh. Pada titik \textcircled{3}, kapal bergerak begitu cepat sehingga propeler tidak lagi mampu mempercepat air ke arah buritan. Kondisi ini biasanya terjadi selama manuver berhenti (\textit{stop maneuver}). Daya mesin diturunkan tetapi kapal masih melaju ke depan. Apabila koefisien maju ditingkatkan melampaui titik \textcircled{3}, propeler akan menghasilkan gaya dorong negatif dan membantu memperlambat laju kapal.
+\end{itemize}
+
+Diagram air terbuka menunjukkan kemampuan pembangkitan gaya dorong suatu propeler untuk seluruh kondisi kerja yang mungkin (koefisien maju $J$). Diagram ini berperan penting dalam mencocokkan propeler dengan lambung kapal tertentu.
+
+\subsection*{Daftar Pustaka}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Glauert, H. (1947). \textit{The elements of airofoil and airscrew theory}. Cambridge University Press, Cambridge, United Kingdom, second edition.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+ITTC (2005). \textit{Model manufacture, propeller models, propeller model accuracy}. International Towing Tank Conference, Recommended Procedures and Guidelines 7.5-01-02-02. Revision 0.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+ITTC (2011). \textit{Ship models}. International Towing Tank Conference, Recommended Procedures and Guidelines 7.5-01-01-01. Revision 3.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+ITTC (2014). \textit{Open water test}. International Towing Tank Conference, Recommended Procedures and Guidelines 7.5-02-03-02.1. Revision 3.\par}
+
+\section*{Soal Belajar Mandiri}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Mengapa koefisien maju $J$ digunakan sebagai kesetaraan kecepatan antara propeler skala model dan skala penuh, alih-alih bilangan Froude atau bilangan Reynolds?
+  \item Diskusikan kelebihan dan kekurangan melakukan uji air terbuka di kolam tarik dibandingkan dengan melakukannya di terowongan air sirkulasi.
+  \item Jelaskan dengan kata-kata Anda sendiri karakteristik titik-titik yang ditandai \textcircled{1}, \textcircled{2}, dan \textcircled{3} pada Gambar~\ref{fig:41-4}.
+\end{enumerate}
+
+\end{document}

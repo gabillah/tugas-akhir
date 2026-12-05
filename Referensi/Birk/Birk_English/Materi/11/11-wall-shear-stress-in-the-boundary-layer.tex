@@ -1,0 +1,560 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{11}
+\babSetup
+
+\setcounter{chapter}{10}
+\chapter{Wall Shear Stress in the Boundary Layer}
+\hdrBab{11}
+
+In this chapter we apply our knowledge of boundary layers to discover a relationship between flow properties and the resultant wall shear stress which is at the root of frictional resistance. The discussion makes use of the conservation of mass and momentum principles, and you will see that it is very similar to the examples from Chapter~9.
+
+\section*{Learning Objectives}
+At the end of this chapter students will be able to:
+\begin{itemize}[leftmargin=1.8em, itemsep=3pt]
+  \item apply conservation principles for mass and momentum to boundary layer flow problems
+  \item further understand the implications of the assumptions made in boundary layer theory
+  \item define boundary layer thickness, displacement thickness, and momentum thickness
+\end{itemize}
+
+\section{Control Volume Selection}
+
+As a control volume $V$, we cut a thin sliver with length $\mathrm{d}x$ out of the boundary layer (see Figure~\ref{fig:11-1}). For convenience, we assume that the $x$-axis points along the wall and the $y$-axis normal to the wall. In addition, we restrict ourselves to two-dimensional, incompressible, and steady flow. In order to check the physical units in the equations, we assume that the control volume is of width $b$ in the direction of the third, invisible $z$-axis. Note that the normal vector $\underline{n}$ points out of the control volume everywhere on $S$ and that the control volume is fixed in space.
+
+The boundary $S$ of the control volume is split into four parts. Starting on the left and going clockwise we have:
+
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item An inlet surface $S_{\mathrm{AB}}$, marked by the letters AB. Fluid is flowing into the control volume through the inlet.
+  \item The outer edge of the boundary layer $S_{\mathrm{BC}}$ stretches between B and C. Note that this boundary does not represent a streamline. There will be a mass flow across this boundary (see Equation~(11.10)).
+  \item On the right side, we have the outlet $S_{\mathrm{CD}}$ marked by letters CD.
+  \item Finally, a piece of the wall forms the lower boundary $S_{\mathrm{DA}}$ marked with letters DA.
+\end{enumerate}
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig11-1-control-volume}}
+  \caption{Cross section through a finite, fixed control volume $V$ in the boundary layer}
+  \label{fig:11-1}
+\end{figure}
+
+\section{Conservation of Mass in the Boundary Layer}
+
+\margintitle{Integral form of continuity equation}
+Conservation of mass states that in a control volume $V$ the rate of change of mass must be equal to the resultant mass flow across the boundary $S$ of the control volume. We express this physical principle with the continuity equation. Its integral, conservative form was derived in Chapter~5.
+\begin{equation}
+  \underbrace{\iiint\limits_{V} \frac{\partial \rho}{\partial t}\,\mathrm{d}V}_{\substack{\text{rate of change}\\ \text{of mass in } V}}
+  \;=\;
+  \underbrace{- \iint\limits_{S} \rho\,\underline{v}^{T}\underline{n}\,\mathrm{d}S}_{\substack{\text{resultant mass flow}\\ \text{across boundary } S}}
+  \tag{5.18}
+\end{equation}
+
+\margintitle{Steady flow in a fixed control volume}
+Since the density $\rho$ is constant and the control volume is fixed in space, the volume integral on the left-hand side vanishes for incompressible, steady flow.
+\begin{equation}
+  \iiint\limits_{V} \frac{\partial \rho}{\partial t}\,\mathrm{d}V \;=\; 0
+  \label{eq:11-1}
+\end{equation}
+
+Consequently, at any given moment, as much fluid is flowing out as is flowing into the control volume.
+
+\margintitle{Mass flux across boundaries}
+We split the surface integral into four integrals, one for each part of the boundary. Each integral represents the mass flux $\dot{m}_{ij}$ across the boundary $S_{ij}$.
+\begin{equation}
+  0 \;=\; \iint\limits_{S} \rho\,\underline{v}^{T}\underline{n}\,\mathrm{d}S \;=\; \dot{m}_{\mathrm{AB}} + \dot{m}_{\mathrm{BC}} + \dot{m}_{\mathrm{CD}} + \dot{m}_{\mathrm{DA}}
+  \label{eq:11-2}
+\end{equation}
+
+Let us discuss the individual contributions to the overall mass flux using the definitions from Figure~\ref{fig:11-1}:
+
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=6pt]
+  \item \margintitle{Mass flux through inlet}
+  The mass flux over the inlet boundary $S_{\mathrm{AB}}$ is
+  \begin{equation}
+    \dot{m}_{\mathrm{AB}} \;=\; \iint\limits_{S_{\mathrm{AB}}} \rho\,\underline{v}^{T}\underline{n}\,\mathrm{d}S \qquad \text{with}
+    \label{eq:11-3}
+  \end{equation}
+  \begin{equation}
+    \text{velocity } \underline{v}(x,y) = \begin{pmatrix} u(x,y) \\ v(x,y) \end{pmatrix}
+    \quad \text{and normal } \underline{n}_{\mathrm{AB}}(x,y) = \begin{pmatrix} -1 \\ 0 \end{pmatrix}
+    \label{eq:11-4}
+  \end{equation}
+
+  The surface element $\mathrm{d}S$ is simply the product of depth $b$ (not visible in Figure~\ref{fig:11-1}) and a differential step $\mathrm{d}y$ in $y$-direction:
+  \begin{equation}
+    \mathrm{d}S \;=\; b\,\mathrm{d}y
+    \label{eq:11-5}
+  \end{equation}
+
+  The double integral reduces to a single integral over the boundary layer thickness $\delta(x)$. We get for the mass flux
+  \begin{equation}
+    \dot{m}_{\mathrm{AB}} \;=\; \int\limits_{0}^{\delta(x)} \rho\,(u,v)^{T} \begin{pmatrix} -1 \\ 0 \end{pmatrix} b\,\mathrm{d}y \;=\; -b \int\limits_{0}^{\delta(x)} \rho\,u(x,y)\,\mathrm{d}y
+    \label{eq:11-6}
+  \end{equation}
+
+  Without any knowledge about the velocity distribution, we cannot proceed any further at the moment.
+
+  \item \margintitle{Mass flux through outlet}
+  We keep the boundary layer limit $S_{\mathrm{BC}}$ for last and tackle the outlet $S_{\mathrm{CD}}$ next. Its normal vector points in the positive $x$-axis direction.
+  \[
+    \underline{n}_{\mathrm{CD}}(x + \mathrm{d}x, y) \;=\; \begin{pmatrix} 1 \\ 0 \end{pmatrix} \;=\; -\underline{n}_{\mathrm{AB}}
+  \]
+
+  Over the short distance $\mathrm{d}x$, boundary layer thickness $\delta$ and horizontal velocity $u$ have changed in a yet unknown manner. To avoid introducing even more unknowns, we develop the mass outflow as a Taylor series expansion of the inflow. Since the normal vector of $S_{\mathrm{CD}}$ points in the opposite direction, we take the negative of the Taylor series. It may be truncated after its linear term because $\mathrm{d}x$ is small.
+  \begin{equation}
+    \dot{m}_{\mathrm{CD}} \;=\; -\left( \dot{m}_{\mathrm{AB}} + \frac{\partial \dot{m}_{\mathrm{AB}}}{\partial x}\,\mathrm{d}x \right)
+    \label{eq:11-7}
+  \end{equation}
+
+  Substituting the result for $\dot{m}_{\mathrm{AB}}$ from Equation~(11.6) yields:
+  \begin{align}
+    \dot{m}_{\mathrm{CD}} &= -b \left[ -\int\limits_{0}^{\delta(x)} \rho\,u(x,y)\,\mathrm{d}y - \frac{\partial}{\partial x} \left( \int\limits_{0}^{\delta(x)} \rho\,u(x,y)\,\mathrm{d}y \right) \mathrm{d}x \right] \nonumber \\
+    &= b \left[ \int\limits_{0}^{\delta(x)} \rho\,u(x,y)\,\mathrm{d}y + \frac{\partial}{\partial x} \left( \int\limits_{0}^{\delta(x)} \rho\,u(x,y)\,\mathrm{d}y \right) \mathrm{d}x \right]
+    \label{eq:11-8}
+  \end{align}
+
+  \item \margintitle{No mass flux through wall}
+  Determining the mass flow across the wall $S_{\mathrm{DA}}$ is easy for a change: it is a wall, so nothing can flow through it.
+  \begin{equation}
+    \dot{m}_{\mathrm{DA}} \;=\; 0
+    \label{eq:11-9}
+  \end{equation}
+
+  \item \margintitle{Mass flux through boundary layer limit}
+  Finally, we have to address the mass flow across the boundary layer edge $S_{\mathrm{BC}}$. Considering the facts that nothing flows through the wall and that the mass fluxes for inlet and outlet are different, something must flow across the outer boundary to balance inflow and outflow.
+
+  We employ Equation~(11.2) to determine the respective mass flow.
+  \[
+    \dot{m}_{\mathrm{BC}} \;=\; -\dot{m}_{\mathrm{AB}} - \dot{m}_{\mathrm{CD}} - \dot{m}_{\mathrm{DA}}
+  \]
+
+  With $\dot{m}_{\mathrm{DA}} = 0$ we have
+  \begin{align}
+    \dot{m}_{\mathrm{BC}} &= -\dot{m}_{\mathrm{AB}} - \dot{m}_{\mathrm{CD}} \nonumber \\
+    &= -b\,\frac{\partial}{\partial x} \left( \int\limits_{0}^{\delta(x)} \rho\,u(x,y)\,\mathrm{d}y \right) \mathrm{d}x
+    \label{eq:11-10}
+  \end{align}
+
+  The mass flow $\dot{m}_{\mathrm{BC}}$ is the difference between inflow and outflow which makes sense if nothing flows through the wall part of the boundary. Let us keep this result~(11.10) in mind, since we will need it shortly.
+\end{enumerate}
+
+\section{Conservation of Momentum in the Boundary Layer}
+
+Conservation of momentum states that the rate of change of momentum in $V$ is equal to the sum of external forces acting on the control volume according to Newton's second law. We are interested in the force and shear stress acting parallel to the wall, i.e.\ in this case the $x$-direction.
+
+\margintitle{Integral form of conservation of momentum principle}
+For our finite, fixed control volume, we apply an integral form of the conservation of momentum equations (see Chapter~9), but use only its $x$-component. The $y$- and $z$-components are obtained by replacing $\rho\,u$ with $\rho\,v$ or $\rho\,w$ and the corresponding external force component.
+\begin{equation}
+  \frac{\partial}{\partial t} \iiint\limits_{V} \rho u\,\mathrm{d}V + \iint\limits_{S} \rho\,u\bigl(\underline{v}^{T}\underline{n}\bigr)\,\mathrm{d}S \;=\; \sum (\text{external forces in } x\text{-direction})
+  \tag{9.1}
+\end{equation}
+
+The volume integral vanishes for steady, incompressible flow in a fixed control volume.
+
+Body and surface forces contribute to the sum of external forces. Recalling assumption~8 of boundary layer theory from page~115, we neglect the body forces. Only the sum of surface forces $F_{S_{x}}$ remains.
+\begin{equation}
+  \iint\limits_{S} \rho\,u\bigl(\underline{v}^{T}\underline{n}\bigr)\,\mathrm{d}S \;=\; F_{S_{x}}
+  \label{eq:11-11}
+\end{equation}
+
+\subsection{Momentum flux over boundary of control volume}
+
+As for the conservation of mass, we split the surface integral on the left-hand side representing the $x$-momentum flux through $S$ into four parts.
+\begin{equation}
+  \iint\limits_{S} \rho\,u\bigl(\underline{v}^{T}\underline{n}\bigr)\,\mathrm{d}S \;=\; \dot{M}_{\mathrm{AB}} + \dot{M}_{\mathrm{BC}} + \dot{M}_{\mathrm{CD}} + \dot{M}_{\mathrm{DA}}
+  \label{eq:11-12}
+\end{equation}
+
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=6pt]
+  \item \margintitle{Momentum flux through inlet}
+  We start with the inlet boundary $S_{\mathrm{AB}}$. Velocity vector $\underline{v}$, normal vector $\underline{n}$, and surface element $\mathrm{d}S$ remain the same as in Equations~(11.4) and~(11.5). Thus, we get for the momentum flux in $x$
+  \begin{align}
+    \dot{M}_{\mathrm{AB}} &= \iint\limits_{S_{\mathrm{AB}}} \rho\,u\bigl(\underline{v}^{T}\underline{n}\bigr)\,\mathrm{d}S \;=\; \int\limits_{0}^{\delta(x)} (\rho\,u)(u,v)^{T} \begin{pmatrix} -1 \\ 0 \end{pmatrix} b\,\mathrm{d}y \nonumber \\
+    &= -b \int\limits_{0}^{\delta(x)} (\rho\,u)\,u\,\mathrm{d}y
+    \label{eq:11-13}
+  \end{align}
+
+  \item \margintitle{Momentum flux through outlet}
+  The strategy used for the mass transport through the outlet is also employed for the momentum flux: we develop the flux through the outlet as a Taylor series expansion of the flux through the inlet. Again, the change in orientation of the normal vector from inlet to outlet triggers a change in sign for the Taylor series:
+  \begin{equation}
+    \dot{M}_{\mathrm{CD}} \;=\; -\left( \dot{M}_{\mathrm{AB}} + \frac{\partial \dot{M}_{\mathrm{AB}}}{\partial x}\,\mathrm{d}x \right)
+    \label{eq:11-14}
+  \end{equation}
+
+  Substituting the result for $\dot{M}_{\mathrm{AB}}$ from Equation~(11.13) yields:
+  \begin{align}
+    \dot{M}_{\mathrm{CD}} &= -b \left[ -\int\limits_{0}^{\delta(x)} (\rho\,u)\,u\,\mathrm{d}y - \frac{\partial}{\partial x} \left( \int\limits_{0}^{\delta(x)} (\rho\,u)\,u\,\mathrm{d}y \right) \mathrm{d}x \right] \nonumber \\
+    &= b \left[ \int\limits_{0}^{\delta(x)} (\rho\,u)\,u\,\mathrm{d}y + \frac{\partial}{\partial x} \left( \int\limits_{0}^{\delta(x)} (\rho\,u)\,u\,\mathrm{d}y \right) \mathrm{d}x \right]
+    \label{eq:11-15}
+  \end{align}
+
+  \item \margintitle{No momentum flux through wall}
+  Like the mass transport, momentum flux through the wall $S_{\mathrm{DA}}$ vanishes because the velocity and normal vectors are perpendicular to each other and, consequently, their dot product vanishes, i.e.\ $(\underline{v}^{T}\underline{n}) = 0$.
+  \begin{equation}
+    \dot{M}_{\mathrm{DA}} \;=\; 0
+    \label{eq:11-16}
+  \end{equation}
+
+  \item \margintitle{Momentum flux through boundary layer limit}
+  Finally, the momentum flux $\dot{M}_{\mathrm{BC}}$ through the outer boundary $S_{\mathrm{BC}}$ needs some careful consideration.
+
+  At the edge of the boundary layer, the velocity is equal to the exterior flow speed $u_{e}$. In the general case of a curved body, the exterior flow velocity $u_{e}$ will change over the length $\mathrm{d}x$.
+  \begin{equation}
+    u_{e}(x + \mathrm{d}x) \;=\; u_{e}(x) + \frac{\partial u_{e}(x)}{\partial x}\,\mathrm{d}x
+    \label{eq:11-17}
+  \end{equation}
+
+  \margintitle{Mean velocity}
+  We cannot say how much specifically without any knowledge about the body shape. However, the derivative $\partial u_{e}/\partial x$ in Equation~(11.17) is considered constant if $\mathrm{d}x$ is sufficiently small. That allows us to accurately estimate the mean horizontal velocity $\bar{u}_{e}$ for the boundary BC.
+  \begin{equation}
+    \bar{u}_{e} \;=\; \frac{1}{2} \left( u_{e} + u_{e} + \frac{\partial u_{e}}{\partial x}\,\mathrm{d}x \right) \;=\; u_{e} + \frac{1}{2}\,\frac{\partial u_{e}}{\partial x}\,\mathrm{d}x
+    \label{eq:11-18}
+  \end{equation}
+
+  The momentum (in $x$-direction) flowing through the boundary BC is approximately equal to the product of mass flow times the mean velocity $\bar{u}_{e}$.
+  \begin{align}
+    \dot{M}_{\mathrm{BC}} &= \iint\limits_{S_{\mathrm{BC}}} \rho\,u\bigl(\underline{v}^{T}\underline{n}\bigr)\,\mathrm{d}S \nonumber \\
+    &\approx \bar{u}_{e} \iint\limits_{S_{\mathrm{BC}}} \rho\,\bigl(\underline{v}^{T}\underline{n}\bigr)\,\mathrm{d}S \nonumber \\
+    &= \bar{u}_{e}\,\dot{m}_{\mathrm{BC}}
+    \label{eq:11-19}
+  \end{align}
+
+  Now it is time to substitute the result for the mass flux over BC~(11.10) into the Equation~(11.19) for the momentum flux. Using Equation~(11.18) to replace the mean velocity $\bar{u}_{e}$ yields:
+  \begin{align}
+    \dot{M}_{\mathrm{BC}} &= \left( u_{e} + \frac{1}{2}\,\frac{\partial u_{e}}{\partial x}\,\mathrm{d}x \right) \left[ -b\,\frac{\partial}{\partial x} \left( \int\limits_{0}^{\delta(x)} \rho\,u\,\mathrm{d}y \right) \mathrm{d}x \right] \nonumber \\
+    &= -b\,u_{e}\,\frac{\partial}{\partial x} \left( \int\limits_{0}^{\delta(x)} \rho\,u\,\mathrm{d}y \right) \mathrm{d}x - \underbrace{b\,\frac{1}{2}\,\frac{\partial u_{e}}{\partial x}\,\frac{\partial}{\partial x} \left( \int\limits_{0}^{\delta(x)} \rho\,u\,\mathrm{d}y \right) (\mathrm{d}x)^{2}}_{\approx\; 0}
+    \label{eq:11-20}
+  \end{align}
+
+  The last term is proportional to $(\mathrm{d}x)^{2}$ and therefore of second order small. Like before in the Taylor series, we neglect second order and higher order terms.
+  \begin{equation}
+    \dot{M}_{\mathrm{BC}} \;=\; -b\,u_{e}\,\frac{\partial}{\partial x} \left( \int\limits_{0}^{\delta(x)} \rho\,u\,\mathrm{d}y \right) \mathrm{d}x
+    \label{eq:11-21}
+  \end{equation}
+\end{enumerate}
+
+\margintitle{Resultant momentum flux}
+All parts of the momentum flux have been computed and are ready to be assembled into the resultant momentum flux equation. We substitute the results for $\dot{M}_{\mathrm{AB}}$~(11.13), $\dot{M}_{\mathrm{CD}}$~(11.15), $\dot{M}_{\mathrm{DA}}$~(11.16), and $\dot{M}_{\mathrm{BC}}$~(11.21) back into Equation~(11.12).
+\begin{align}
+  \iint\limits_{S} \rho\,u\bigl(\underline{v}^{T}\underline{n}\bigr)\,\mathrm{d}S &= \dot{M}_{\mathrm{AB}} + \dot{M}_{\mathrm{CD}} + \dot{M}_{\mathrm{DA}} + \dot{M}_{\mathrm{BC}} \nonumber \\
+  &= -b \int\limits_{0}^{\delta(x)} (\rho\,u)\,u\,\mathrm{d}y \nonumber \\
+  &\qquad + b \left[ \int\limits_{0}^{\delta(x)} (\rho\,u)\,u\,\mathrm{d}y + \frac{\partial}{\partial x} \left( \int\limits_{0}^{\delta(x)} (\rho\,u)\,u\,\mathrm{d}y \right) \mathrm{d}x \right] \nonumber \\
+  &\qquad + 0 - b\,u_{e}\,\frac{\partial}{\partial x} \left( \int\limits_{0}^{\delta(x)} \rho\,u\,\mathrm{d}y \right) \mathrm{d}x
+  \label{eq:11-22}
+\end{align}
+
+Obviously, the first two integrals in Equation~(11.22) cancel each other out. We obtain the following expression for the total $x$-momentum flux across the boundary $S$ of our fluid element $V$.
+\begin{equation}
+  \iint\limits_{S} \rho\,u\bigl(\underline{v}^{T}\underline{n}\bigr)\,\mathrm{d}S \;=\; b\,\frac{\partial}{\partial x} \left( \int\limits_{0}^{\delta(x)} (\rho\,u)\,u\,\mathrm{d}y \right) \mathrm{d}x - b\,u_{e}\,\frac{\partial}{\partial x} \left( \int\limits_{0}^{\delta(x)} \rho\,u\,\mathrm{d}y \right) \mathrm{d}x
+  \label{eq:11-23}
+\end{equation}
+
+\subsection{Surface forces acting on control volume}
+
+We now turn to the right-hand side of the conservation of momentum Equation~(11.11), the sum of external forces. As mentioned above, only surface forces $F_{S_{x}}$ in the $x$-direction need to be considered.
+
+\margintitle{Surface forces to consider}
+Before we dive into the mathematics of it, let us take a look at physics, geometry, and our assumptions. Surface forces result from pressure acting normal to the surface or from shear stress acting tangential to the surface. Since the normal vectors of inlet and outlet boundaries AB and CD are parallel to the $x$-axis, only pressure forces will have an effect. Shear forces on AB and CD act perpendicular to the $x$-axis. On the outer boundary BC, we have reached the exterior flow and, as per boundary layer theory assumptions, we may neglect viscous forces there. Consequently, only a pressure force is acting on boundary BC. On the wall DA, shear forces and pressure forces will be present. However, the wall is parallel to the $x$-axis and its normal vector $\underline{n}_{\mathrm{DA}}$ points in $y$-direction. The resulting pressure force will have no component in $x$-direction. Finally, remember that, according to our conclusions from the boundary layer equations, pressure $p(x)$ is constant across the boundary layer as long as the boundary layer is sufficiently thin.
+
+We move on to the forces acting on the individual boundaries.
+
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=6pt]
+  \item \margintitle{Pressure force on inlet}
+  The exterior flow pressure $p(x)$ acts on the inlet surface $S_{\mathrm{AB}}$. As usual, a pressure force is computed by integration of pressure over the surface. Directions of differential forces are determined by the direction of the normal vector.
+  \begin{equation}
+    \underline{F}_{S_{\mathrm{AB}}} \;=\; -\iint\limits_{S_{\mathrm{AB}}} p\,\underline{n}_{\mathrm{AB}}\,\mathrm{d}S
+    \label{eq:11-24}
+  \end{equation}
+
+  For the inlet surface, this simplifies considerably as both pressure and normal vector are constant across the inlet surface. As a consequence, the resultant pressure force in $x$-direction reduces to the product of pressure and area. The rectangular inlet area is equal to the product of boundary layer thickness $\delta(x)$ (height) and depth $b$.
+  \begin{equation}
+    F_{S_{\mathrm{AB}_{x}}} \;=\; p(x)\,\delta(x)\,b
+    \label{eq:11-25}
+  \end{equation}
+
+  \item \margintitle{Pressure force on outlet}
+  The same is true for the outlet surface $S_{\mathrm{CD}}$. Again, pressure and normal vector are constant. However, they both have changed by a differential amount. In addition, we have to consider that the pressure force will act against the positive $x$-direction.
+  \[
+    F_{S_{\mathrm{CD}_{x}}} \;=\; -\left( p(x) + \frac{\partial p(x)}{\partial x}\,\mathrm{d}x \right)\left( \delta(x) + \frac{\partial \delta(x)}{\partial x}\,\mathrm{d}x \right) b
+  \]
+
+  Expanding the products results in:
+  \begin{align*}
+    F_{S_{\mathrm{CD}_{x}}} &= -p(x)\,\delta(x)\,b - \delta(x)\,\frac{\partial p(x)}{\partial x}\,\mathrm{d}x\,b \\
+    &\qquad - p(x)\,\frac{\partial \delta(x)}{\partial x}\,\mathrm{d}x\,b - \underbrace{\frac{\partial p(x)}{\partial x}\,\frac{\partial \delta(x)}{\partial x}\,(\mathrm{d}x)^{2}\,b}_{\approx\; 0}
+  \end{align*}
+
+  The last term is proportional to $(\mathrm{d}x)^{2}$ and thus of second order small. Neglecting the second order term, we obtain for the pressure force on the outlet:
+  \begin{equation}
+    F_{S_{\mathrm{CD}_{x}}} \;=\; -p(x)\,\delta(x)\,b - \delta(x)\,\frac{\partial p(x)}{\partial x}\,\mathrm{d}x\,b - p(x)\,\frac{\partial \delta(x)}{\partial x}\,\mathrm{d}x\,b
+    \label{eq:11-26}
+  \end{equation}
+
+  \item \margintitle{Friction force on wall}
+  As discussed above, the pressure force has no component in $x$-direction. The force acting on the fluid in $y$-direction is the reaction force which keeps the wall in place. The only $x$-component for the exterior force results from the yet unknown shear stress $\tau_{w}$.
+  \begin{equation}
+    \underline{F}_{S_{\mathrm{DA}}} \;=\; -\iint\limits_{S_{\mathrm{DA}}} \tau_{w}\,\underline{i}\,\mathrm{d}S
+    \label{eq:11-27}
+  \end{equation}
+
+  The vector $\underline{i} = (1,0)^{T}$ is the unit vector in positive $x$-direction and represents the tangent vector to the surface $S_{\mathrm{DA}}$.
+
+  \margintitle{Mean wall shear stress}
+  As with all other flow quantities, we develop the value at point~D as a Taylor series based on the value $\tau_{w}(x)$ at point~A (Figure~\ref{fig:11-2}(a)). Like the mean exterior flow velocity~(11.18), we estimate the mean shear stress $\bar{\tau}_{w}(x)$ acting over the short distance $\mathrm{d}x$ to be:
+  \begin{equation}
+    \bar{\tau}_{w} \;=\; \frac{1}{2} \left( \tau_{w} + \tau_{w} + \frac{\partial \tau_{w}}{\partial x}\,\mathrm{d}x \right) \;=\; \tau_{w} + \frac{1}{2}\,\frac{\partial \tau_{w}}{\partial x}\,\mathrm{d}x
+    \label{eq:11-28}
+  \end{equation}
+
+  Note that although the force on the wall points in positive $x$-direction, i.e.\ the fluid attempts to drag the plate with it, we have to consider the forces acting on the fluid. The wall exerts a force on the control volume against the motion of the fluid.
+
+  \setcounter{figure}{1}
+  \begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.48\columnwidth}
+      \centering
+      \includegraphics[width=\textwidth]{\subfix{figure/fig11-2a-wall-shear-stress}}
+      \caption{Mean shear stress acting on the wall $S_{\mathrm{DA}}$}
+      \label{fig:11-2a}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\columnwidth}
+      \centering
+      \includegraphics[width=\textwidth]{\subfix{figure/fig11-2b-outer-pressure}}
+      \caption{Mean pressure acting on the outer limit of the boundary layer $S_{\mathrm{BC}}$}
+      \label{fig:11-2b}
+    \end{subfigure}
+    \caption{Surface forces acting on the control volume}
+    \label{fig:11-2}
+  \end{figure}
+
+  With the mean shear stress being constant ($\bar{\tau}_{w} = \text{const.}$) over the small area $S_{\mathrm{DA}} = \mathrm{d}x\,b$, the integral in Equation~(11.27) reduces to the product of mean shear stress and area.
+  \begin{equation}
+    F_{S_{\mathrm{DA}_{x}}} \;=\; -\bar{\tau}_{w}\,\mathrm{d}x\,b
+    \label{eq:11-29}
+  \end{equation}
+
+  \item \margintitle{Pressure force on boundary layer limit}
+  Finally, a pressure force is acting on the outer edge of the boundary layer $S_{\mathrm{BC}}$. The transverse velocity derivative vanishes, $\partial u/\partial y = 0$ for $y = \delta(x)$. Therefore, no shear stress acts on the outer limit of the boundary layer. This is in accord with our assumption that the exterior flow may be treated as inviscid flow.
+
+  In analogy to the mean shear stress on the wall, we compute a mean pressure $\bar{p}$ acting on the surface $S_{\mathrm{BC}} = \mathrm{d}s\,b$ (see Figure~\ref{fig:11-2}(b)).
+  \begin{equation}
+    \bar{p} \;=\; \frac{1}{2} \left( p + p + \frac{\partial p}{\partial x}\,\mathrm{d}x \right) \;=\; p + \frac{1}{2}\,\frac{\partial p}{\partial x}\,\mathrm{d}x
+    \label{eq:11-30}
+  \end{equation}
+
+  The resultant pressure force will be:
+  \begin{equation}
+    \underline{F}_{S_{\mathrm{BC}}} \;=\; -\iint\limits_{S_{\mathrm{BC}}} p\,\underline{n}_{\mathrm{BC}}\,\mathrm{d}S
+    \label{eq:11-31}
+  \end{equation}
+
+  Assuming that pressure $p$ and normal vector $\underline{n}_{\mathrm{BC}}$ are constant with
+  \[
+    p \;=\; \bar{p} \qquad\qquad \underline{n}_{\mathrm{BC}} \;=\; \begin{pmatrix} -\sin(\alpha) \\ \cos(\alpha) \end{pmatrix}
+  \]
+  the vectorial pressure force is
+  \begin{equation}
+    \underline{F}_{S_{\mathrm{BC}}} \;=\; -\bar{p}\,\underline{n}_{\mathrm{BC}}\,\mathrm{d}s\,b
+    \label{eq:11-32}
+  \end{equation}
+
+  The length $\mathrm{d}s$ of the boundary layer edge will be slightly larger than the length of the wall $\mathrm{d}x$ and the angle $\alpha$ is derived from the geometry of the cross section through the control volume $V$. The sine of $\alpha$ is equal to the ratio of $\mathrm{d}\delta$ and $\mathrm{d}s$
+  \[
+    \sin(\alpha) \;=\; \frac{\mathrm{d}\delta}{\mathrm{d}s}
+  \]
+  Using this geometric relationship, the $x$-component of the pressure force becomes
+  \begin{align}
+    F_{S_{\mathrm{BC}_{x}}} &= \bar{p}\,\sin(\alpha)\,\mathrm{d}s\,b \nonumber \\
+    &= \bar{p}\,\frac{\mathrm{d}\delta}{\mathrm{d}s}\,\mathrm{d}s\,b \nonumber \\
+    &= \bar{p}\,\mathrm{d}\delta\,b
+    \label{eq:11-33}
+  \end{align}
+
+  The total differential $\mathrm{d}\delta$ of the boundary layer thickness is equal to
+  \begin{equation}
+    \mathrm{d}\delta \;=\; \frac{\partial \delta}{\partial x}\,\mathrm{d}x
+    \label{eq:11-34}
+  \end{equation}
+
+  {\sloppy
+  Therefore, using Equation~(11.34) and the equation for the mean pressure~(11.30), the pressure force~(11.33) becomes:\par}
+  \begin{align}
+    F_{S_{\mathrm{BC}_{x}}} &= \left( p + \frac{1}{2}\,\frac{\partial p}{\partial x}\,\mathrm{d}x \right)\left( \frac{\partial \delta}{\partial x}\,\mathrm{d}x \right) b \nonumber \\
+    &= p\,\frac{\partial \delta}{\partial x}\,\mathrm{d}x\,b + \underbrace{\frac{1}{2}\,\frac{\partial p}{\partial x}\,\frac{\partial \delta}{\partial x}\,(\mathrm{d}x)^{2}\,b}_{\approx\; 0}
+    \label{eq:11-35}
+  \end{align}
+
+  Yet again, we will ignore the second order term proportional to the small quantity $(\mathrm{d}x)^{2}$.
+\end{enumerate}
+
+\margintitle{Sum of external forces}
+Summarizing the results~(11.25), (11.26), (11.29), and~(11.35), we compute the total force $F_{S_{x}}$ on the surface $S$ acting in $x$-direction. For convenience we omit the position argument, knowing that pressure $p = p(x)$, boundary layer thickness $\delta = \delta(x)$, and wall shear stress $\tau_{w} = \tau_{w}(x)$ are functions of $x$.
+\begin{align}
+  F_{S_{x}} &= p\,\delta\,b - p\,\delta\,b - \delta\,\frac{\partial p}{\partial x}\,\mathrm{d}x\,b - p\,\frac{\partial \delta}{\partial x}\,\mathrm{d}x\,b + p\,\frac{\partial \delta}{\partial x}\,\mathrm{d}x\,b - \tau_{w}\,\mathrm{d}x\,b \nonumber \\
+  &= -\tau_{w}\,\mathrm{d}x\,b - \delta\,\frac{\partial p}{\partial x}\,\mathrm{d}x\,b
+  \label{eq:11-36}
+\end{align}
+
+\margintitle{Conservation of momentum equation}
+Equipped with the resultant momentum flux~(11.23) and the resultant exterior force~(11.36), the conservation of momentum equation is assembled.
+\begin{align}
+  b\,\frac{\partial}{\partial x} \left( \int\limits_{0}^{\delta(x)} (\rho\,u)\,u\,\mathrm{d}y \right) \mathrm{d}x &- b\,u_{e}\,\frac{\partial}{\partial x} \left( \int\limits_{0}^{\delta(x)} \rho\,u(x,y)\,\mathrm{d}y \right) \mathrm{d}x \nonumber \\
+  &= -\tau_{w}\,\mathrm{d}x\,b - \frac{\partial p}{\partial x}\,\delta(x)\,\mathrm{d}x\,b
+  \label{eq:11-37}
+\end{align}
+
+Dividing by the wall surface $(\mathrm{d}x\,b)$ and solving for the unknown wall shear stress $\tau_{w}$ yields:
+\begin{equation}
+  \tau_{w}(x) \;=\; -\frac{\partial}{\partial x} \left( \int\limits_{0}^{\delta(x)} (\rho\,u)\,u\,\mathrm{d}y \right) + u_{e}\,\frac{\partial}{\partial x} \left( \int\limits_{0}^{\delta(x)} \rho\,u\,\mathrm{d}y \right) - \delta(x)\,\frac{\partial p}{\partial x}
+  \label{eq:11-38}
+\end{equation}
+
+Equation~(11.38) relates the wall shear stress to the flow properties in the control volume. In order to compute the shear stress and the resultant resistance, we would have to know the exterior flow velocity $u_{e}(x)$, the boundary layer thickness $\delta(x)$, the velocity distribution within the boundary layer $u(x,y)$, and the pressure distribution $p(x)$. Right now, we do not have enough equations to resolve this.
+
+\margintitle{Express pressure as function of velocity}
+We can eliminate the pressure from this equation by employing the Bernoulli equation~(14.8) which is derived from the Euler equations (see later in Chapter~14). The Bernoulli equation relates pressure and flow velocity. As stated before, we consider the flow to be steady and neglect the influence of body forces. The exterior flow is inviscid as per boundary layer assumptions. If we add the condition that the flow is irrotational, i.e.\ $\operatorname{rot}\underline{v} = \underline{0}$, the exterior flow may be treated as potential flow (see Chapter~15). Under these conditions the Bernoulli equation states that the sum of pressure $p$ and dynamic pressure $1/2\,\rho\,u_{e}^{2}$ remains constant at all points in the flow.
+\begin{equation}
+  p + \frac{1}{2}\,\rho\,u_{e}^{2} \;=\; \text{const.}
+  \label{eq:11-39}
+\end{equation}
+
+At point~B we have pressure $p$ and exterior flow velocity $u_{e}$. At point~C both may have changed by small amounts, which we approximate by Taylor series expansion. Thus, setting up Bernoulli's equation between points~B and~C yields:
+\begin{equation}
+  p + \frac{1}{2}\,\rho\,u_{e}^{2} \;=\; p + \frac{\partial p}{\partial x}\,\mathrm{d}x + \frac{1}{2}\,\rho \left( u_{e} + \frac{\partial u_{e}}{\partial x}\,\mathrm{d}x \right)^{2} \;=\; \text{const.}
+  \label{eq:11-40}
+\end{equation}
+
+We expand the terms and ignore the second order term at the end:
+\[
+  p + \frac{1}{2}\,\rho\,u_{e}^{2} \;=\; p + \frac{\partial p}{\partial x}\,\mathrm{d}x + \frac{1}{2}\,\rho\,u_{e}^{2} + \rho\,u_{e}\,\frac{\partial u_{e}}{\partial x}\,\mathrm{d}x + \underbrace{\frac{1}{2}\,\rho \left( \frac{\partial u_{e}}{\partial x} \right)^{2} (\mathrm{d}x)^{2}}_{\approx\; 0}
+\]
+
+The result is an expression for the pressure gradient as a function of the exterior flow velocity and its derivative.
+\begin{equation}
+  \frac{\partial p}{\partial x} \;=\; -\rho\,u_{e}\,\frac{\partial u_{e}}{\partial x}
+  \label{eq:11-41}
+\end{equation}
+
+We use Equation~(11.41) to replace the pressure term in our Equation~(11.38) for the shear stress:
+\begin{equation}
+  \tau_{w}(x) \;=\; -\frac{\partial}{\partial x} \left( \int\limits_{0}^{\delta(x)} (\rho\,u)\,u\,\mathrm{d}y \right) + u_{e}\,\frac{\partial}{\partial x} \left( \int\limits_{0}^{\delta(x)} \rho\,u\,\mathrm{d}y \right) + \delta(x)\,\rho\,u_{e}\,\frac{\partial u_{e}}{\partial x}
+  \label{eq:11-42}
+\end{equation}
+
+This is still not the final form of the equation we need.
+
+\margintitle{Simplifying the equation for wall shear stress}
+Study the following expression where the right-hand side is derived by applying the product rule: $u_{e}(x)$ is representing the first factor and the integral the second $x$-dependent factor.
+\begin{equation}
+  \frac{\partial}{\partial x} \left( u_{e} \int\limits_{0}^{\delta(x)} (\rho\,u)\,\mathrm{d}y \right) \;=\; \frac{\partial u_{e}}{\partial x} \int\limits_{0}^{\delta(x)} (\rho\,u)\,\mathrm{d}y + u_{e}\,\frac{\partial}{\partial x} \left( \int\limits_{0}^{\delta(x)} \rho\,u\,\mathrm{d}y \right)
+  \label{eq:11-43}
+\end{equation}
+
+The last integral also appears in Equation~(11.42) for the shear stress. We rearrange Equation~(11.43) to solve for this integral:
+\begin{equation}
+  u_{e}\,\frac{\partial}{\partial x} \left( \int\limits_{0}^{\delta(x)} \rho\,u\,\mathrm{d}y \right) \;=\; \frac{\partial}{\partial x} \left( u_{e} \int\limits_{0}^{\delta(x)} (\rho\,u)\,\mathrm{d}y \right) - \frac{\partial u_{e}}{\partial x} \int\limits_{0}^{\delta(x)} (\rho\,u)\,\mathrm{d}y
+  \label{eq:11-44}
+\end{equation}
+
+We substitute the right-hand side for the integral in Equation~(11.42) which -- at first glance -- seems to complicate the equation. We are almost there!
+\begin{align}
+  \tau_{w}(x) &= -\frac{\partial}{\partial x} \left( \int\limits_{0}^{\delta(x)} (\rho\,u)\,u\,\mathrm{d}y \right) + \frac{\partial}{\partial x} \left( u_{e} \int\limits_{0}^{\delta(x)} (\rho\,u)\,\mathrm{d}y \right) \nonumber \\
+  &\qquad - \frac{\partial u_{e}}{\partial x} \int\limits_{0}^{\delta(x)} (\rho\,u)\,\mathrm{d}y + \delta(x)\,\rho\,u_{e}\,\frac{\partial u_{e}}{\partial x}
+  \label{eq:11-45}
+\end{align}
+
+Remember that the exterior flow velocity $u_{e}(x)$ is a function of $x$ only. Consequently, we can move the factor $u_{e}$ in front of the second integral underneath the integral sign. From the last two terms, we factor out the derivative $\partial u_{e}/\partial x$:
+\begin{align}
+  \tau_{w}(x) &= -\frac{\partial}{\partial x} \left( \int\limits_{0}^{\delta(x)} (\rho\,u)\,u\,\mathrm{d}y \right) + \frac{\partial}{\partial x} \left( \int\limits_{0}^{\delta(x)} (\rho\,u)\,u_{e}\,\mathrm{d}y \right) \nonumber \\
+  &\qquad + \frac{\partial u_{e}}{\partial x} \left[ -\int\limits_{0}^{\delta(x)} (\rho\,u)\,\mathrm{d}y + \delta(x)\,\rho\,u_{e} \right]
+  \label{eq:11-46}
+\end{align}
+
+The first two integrals can be combined because a sum of derivatives is equal to the derivative of a sum.
+\begin{equation}
+  \tau_{w}(x) \;=\; \frac{\partial}{\partial x} \left( \int\limits_{0}^{\delta(x)} (\rho\,u)\bigl(u_{e} - u\bigr)\,\mathrm{d}y \right) + \frac{\partial u_{e}}{\partial x} \left[ -\int\limits_{0}^{\delta(x)} (\rho\,u)\,\mathrm{d}y + \delta(x)\,\rho\,u_{e} \right]
+  \label{eq:11-47}
+\end{equation}
+
+In order to combine the terms in square brackets, we rewrite the last term:
+\begin{equation}
+  \delta(x)\,\rho\,u_{e} \;=\; \int\limits_{0}^{\delta(x)} 1\,\mathrm{d}y\,\rho\,u_{e} \;=\; \int\limits_{0}^{\delta(x)} \rho\,u_{e}\,\mathrm{d}y
+  \label{eq:11-48}
+\end{equation}
+
+Again, we utilized that density $\rho$ and exterior flow velocity $u_{e}$ are not functions of $y$ within the boundary layer.
+\begin{equation}
+  \tau_{w}(x) \;=\; \frac{\partial}{\partial x} \left( \int\limits_{0}^{\delta(x)} \rho\,u\bigl(u_{e} - u\bigr)\,\mathrm{d}y \right) + \frac{\partial u_{e}}{\partial x} \int\limits_{0}^{\delta(x)} \rho\bigl(u_{e} - u\bigr)\,\mathrm{d}y
+  \label{eq:11-49}
+\end{equation}
+
+Finally, we normalize the velocities in the integrands by multiplying them with $u_{e}^{2}/u_{e}^{2}$ and $u_{e}/u_{e}$ respectively and extract from the integrals all factors which are independent of the integration variable $y$.
+\begin{equation}
+  \tau_{w}(x) \;=\; \frac{\partial}{\partial x} \left[ \rho\,u_{e}^{2} \int\limits_{0}^{\delta(x)} \frac{u}{u_{e}} \left( 1 - \frac{u}{u_{e}} \right) \mathrm{d}y \right] + \frac{\partial u_{e}}{\partial x}\,(\rho\,u_{e}) \int\limits_{0}^{\delta(x)} \left( 1 - \frac{u}{u_{e}} \right) \mathrm{d}y
+  \label{eq:11-50}
+\end{equation}
+
+The remaining integrals in Equation~(11.50) have special meaning in boundary layer theory and will be explained in more detail in the following two subsections.
+
+\subsection{Displacement thickness}
+
+The last integral in Equation~(11.50) is the displacement thickness.
+\begin{equation}
+  \delta_{1} \;=\; \int\limits_{0}^{\delta(x)} \left( 1 - \frac{u}{u_{e}} \right) \mathrm{d}y
+  \label{eq:11-51}
+\end{equation}
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig11-3-displacement-thickness}}
+  \caption{Definition of displacement thickness $\delta_{1}$ and displacement effect on exterior flow}
+  \label{fig:11-3}
+\end{figure}
+
+The displacement thickness $\delta_{1}$ can be interpreted as a `thickening' of the body. Mathematically, the integral in Equation~11.51 is equal to the gray shaded area in Figure~\ref{fig:11-3}(a). It is a measure of how much less viscous fluid flows through the boundary layer compared with an inviscid fluid. The displacement thickness can be used to include the displacement effects of the boundary layer in inviscid flow calculations. The body is enlarged by $\delta_{1}$ which usually improves the prediction of wave patterns and streamlines (see Figure~\ref{fig:11-3}(b)).
+
+\subsection{Momentum thickness}
+
+The first integral in Equation~(11.50) is the momentum thickness.
+\begin{equation}
+  \Theta \;=\; \int\limits_{0}^{\delta(x)} \frac{u}{u_{e}} \left( 1 - \frac{u}{u_{e}} \right) \mathrm{d}y
+  \label{eq:11-52}
+\end{equation}
+
+Momentum thickness $\Theta$ is a measure of how much momentum is lost in the boundary layer. As we will see, $\Theta$ plays an important role in the computation of the wall shear stress and the frictional resistance.
+
+\section{Wall Shear Stress}
+
+Introducing displacement thickness $\delta_{1}$~(11.51) and momentum thickness $\Theta$~(11.52) into Equation~(11.50) for the wall shear stress yields:
+\begin{equation}
+  \tau_{w}(x) \;=\; \frac{\partial}{\partial x} \left( \rho\,u_{e}^{2}\,\Theta \right) + \rho\,u_{e}\,\frac{\partial u_{e}}{\partial x}\,\delta_{1}
+  \label{eq:11-53}
+\end{equation}
+
+This is a general result of boundary layer theory. The partial differential equation~(11.53) for the shear stress involves three unknown functions and their derivatives:
+
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item exterior flow velocity $u_{e}$,
+  \item displacement thickness $\delta_{1}$, and
+  \item momentum thickness $\Theta$.
+\end{enumerate}
+
+Displacement and momentum thickness, in turn, depend on the boundary layer thickness $\delta$, which is used as the upper limit for the defining integrals. We will discuss an approximate solution of the shear stress equation~(11.53) in the next chapter. It will get us a step closer to an answer on how to determine the frictional resistance of a ship.
+
+\section*{Self Study Problems}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Annotate the text in this chapter by indicating which assumption of boundary layer theory is used in each step.
+  \item Why is the outer limit of the boundary layer not a streamline?
+  \item Consider the following velocity profile for a laminar boundary layer:
+  \[
+    \frac{u}{u_{e}} \;=\; \sin\!\left( \frac{\pi\,y}{2\,\delta} \right)
+  \]
+  Compute displacement and momentum thickness (as functions of boundary layer thickness $\delta$).
+  \item How does Equation~(11.53) change when a flow with vanishing pressure gradient $\partial p/\partial x = 0$ is considered? \textit{Hint: Go back to Equation~(11.38) and perform the steps used in simplifying the equation for shear stress.}
+\end{enumerate}
+
+\end{document}

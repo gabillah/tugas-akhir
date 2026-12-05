@@ -1,0 +1,362 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\def\Xint#1{\mathchoice
+   {\XXint\displaystyle\textstyle{#1}}%
+   {\XXint\textstyle\scriptstyle{#1}}%
+   {\XXint\scriptstyle\scriptscriptstyle{#1}}%
+   {\XXint\scriptscriptstyle\scriptscriptstyle{#1}}%
+   \!\int}
+\def\XXint#1#2#3{{\setbox0=\hbox{$#1{#2#3}{\int}$ }
+     \vcenter{\hbox{$#2#3$ }}\kern-.6\wd0}}
+\def\dashint{\Xint-}
+\sbfstandalonebab{37}
+\babSetup
+
+\setcounter{chapter}{36}
+\chapter{Teori Foil Tipis -- Aliran Perpindahan}
+\hdrBab{37}
+
+Pada bab ini kita melanjutkan pembahasan mengenai aliran potensial di sekitar foil tipis. Sisi atas dan sisi bawah foil direpresentasikan oleh garis tengah (\textit{mean line}) $f_m$ dan distribusi ketebalan yang simetris.
+\begin{equation}
+  f^{\pm}(x) = f_m(x) \pm t(x) \qquad\qquad \text{for } x \in [-c/2, c/2] \label{eq:37-1}
+\end{equation}
+Dengan memberlakukan persyaratan bahwa
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item sudut serang $\alpha$ bernilai kecil,
+  \item foil yang direpresentasikan oleh $f^{\pm}(x)$ adalah tipis dengan $\left|\dfrac{\partial f^{\pm}}{\partial x}\right| \ll 1$, dan
+  \item setiap kecepatan yang diinduksi oleh potensial gangguan $\phi$ bernilai kecil dibandingkan dengan kecepatan aliran paralel $\left|\dfrac{\partial \phi}{\partial x}\right| \ll v_0$
+\end{itemize}
+kita dapat membagi masalah aliran menjadi tiga masalah nilai batas yang terpisah. Di sini, kita menyelesaikan masalah nilai batas pertama yang menggambarkan aliran di sekitar foil simetris dengan rasio ketebalan terhadap panjang tali busur (\textit{chord}) $t/c$ yang berhingga namun kecil, tanpa lengkung (\textit{camber}), dan pada sudut serang nol.
+
+\section*{Tujuan Pembelajaran}
+Setelah menyelesaikan bab ini, mahasiswa diharapkan mampu:
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item menyatakan dan menyelesaikan masalah nilai batas
+  \item memahami dan menerapkan distribusi singularitas
+  \item membahas dan menghitung distribusi tekanan di sekitar foil simetris
+\end{itemize}
+
+\section{Masalah Nilai Batas}
+Aliran di sekitar foil simetris pada sudut serang nol dapat direpresentasikan oleh sebuah potensial kecepatan $\Phi$ yang terdiri atas dua bagian: sebuah potensial aliran $\phi_{\infty}$, yang menggambarkan aliran pada medan jauh, dan sebuah potensial kecepatan $\phi_1$, yang menggambarkan gangguan yang disebabkan oleh foil. Potensial-potensial tersebut merupakan fungsi dari koordinat planar $x$ dan $y$.
+\begin{equation}
+  \Phi(x,y) = \phi_{\infty}(x,y) + \phi_1(x,y) \label{eq:37-2}
+\end{equation}
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig37-1-bvp-symmetric-foil}}
+  \caption{Masalah nilai batas dari foil tipis simetris dengan ketebalan berhingga dan sudut serang nol}
+  \label{fig:37-1}
+\end{figure}
+
+Gambar~\ref{fig:37-1} menunjukkan volume kontrol dan batas-batasnya. Masalah nilai batas untuk potensial gangguan terdiri atas persamaan Laplace dan syarat batas yang sesuai.
+\begin{equation}
+  \begin{aligned}
+    \boldsymbol{\Delta}\phi_1(x,y) &= 0 &&\text{for } (x,y) \in V \\
+    \frac{\partial \phi_1}{\partial y} &= \mp v_0 \frac{\mathrm{d}t}{\mathrm{d}x} &&\text{for } \;\, x \in \left[-\frac{c}{2}, \frac{c}{2}\right] \text{ and } y = 0^{\pm} \\
+    \phi_1(x,y) &\longrightarrow \text{const.} &&\text{for } \sqrt{x^2+y^2} \to \infty
+  \end{aligned} \label{eq:37-3}
+\end{equation}
+Perhatikan bahwa kita menyederhanakan syarat batas benda sesuai dengan asumsi teori foil tipis.
+
+Masalah ini serupa dengan aliran di sekitar silinder atau oval Rankine. Aliran di sekitar oval Rankine dijelaskan oleh potensial dari sebuah sumber (\textit{source}), sebuah serapan (\textit{sink}), dan aliran paralel. Hal ini mendukung gagasan bahwa bentuk yang lebih kompleks dapat direpresentasikan oleh sekumpulan besar sumber dan serapan. Selama jumlah kekuatannya saling meniadakan (bernilai nol), kita akan memperoleh kontur tertutup.
+
+\margintitle{Distribusi garis sumber}
+Melangkah lebih jauh, kita menggunakan garis sumber yang terdistribusi alih-alih sekumpulan sumber dan serapan diskret. Konsep ini sama seperti beban terdistribusi dalam mekanika bahan. Kekuatan sumber $\sigma$ kini dinyatakan sebagai laju aliran `volume' per satuan panjang. Perhatikan bahwa aliran `volume' pada bidang diukur dalam satuan panjang kuadrat per detik. Kita menempatkan sumber-sumber tersebut pada garis tali busur $y=0$ di antara $x=-c/2$ dan $x=+c/2$. Potensial gangguan total diperoleh melalui integrasi sepanjang distribusi sumber tersebut.
+\begin{equation}
+  \phi_1(x,y) = \int_{-c/2}^{+c/2} \frac{\sigma(\xi)}{2\pi} \ln\left(\sqrt{(x-\xi)^2+y^2}\right) \mathrm{d}\xi \label{eq:37-4}
+\end{equation}
+
+Sepasang koordinat $(x,y)$ menandai titik tempat kita ingin mengetahui potensial atau kecepatan. Variabel integrasi $\xi$ menandai posisi sumber sepanjang garis ekor--hidung ($\eta = 0$). Kita harus menyesuaikan kekuatan sumber $\sigma(\xi)$ yang belum diketahui sehingga kontur tertutupnya menyerupai foil tipis kita dan merepresentasikan garis arus (\textit{streamline}) dari aliran. Oleh karena itu, kita akan menggunakan syarat batas benda terlinearisasi untuk aliran perpindahan dari Tabel~36.1 guna menemukan kekuatan sumber tersebut.
+
+\margintitle{Kecepatan transversal}
+Turunan dari potensial gangguan (\ref{eq:37-4}) terhadap $y$ merupakan bagian dari syarat batas benda. Pada potensial tersebut, baik batas integral maupun variabel integrasi tidak bergantung pada $y$, sehingga kita dapat menukar urutan integrasi dan diferensiasi.
+\begin{equation}
+  \frac{\partial \phi_1(x,y)}{\partial y} = \int_{-c/2}^{+c/2} \frac{\sigma(\xi)}{2\pi} \frac{y}{\left((x-\xi)^2+y^2\right)} \mathrm{d}\xi \label{eq:37-5}
+\end{equation}
+
+\margintitle{Mengevaluasi integral}
+Syarat batas benda terlinearisasi dipenuhi di sepanjang garis ekor--hidung pada sumbu-$x$ dengan $y=0$ alih-alih pada kontur foil yang sebenarnya. Integran pada (\ref{eq:37-5}) bernilai nol di mana-mana untuk $y=0$ kecuali pada posisi $x=\xi$, di mana kita memperoleh bentuk tak tentu bertipe `0/0'. Tanpa mengurangi ketelitian, kita dapat membatasi rentang integral pada suatu interval berhingga sepanjang $2\delta$ di sekitar $x$. $\delta$ adalah bilangan positif yang kecil. Daerah di luar area ini tidak memberikan kontribusi terhadap integral karena integrannya bernilai nol ($y=0$).
+\begin{equation}
+  \frac{\partial \phi_1(x,y)}{\partial y} = \int_{x-\delta}^{x+\delta} \frac{\sigma(\xi)}{2\pi} \frac{y}{\left((x-\xi)^2+y^2\right)} \mathrm{d}\xi \label{eq:37-6}
+\end{equation}
+
+Kita memilih $\delta$ sedemikian kecil sehingga aman untuk mengasumsikan bahwa kekuatan sumber bernilai sama dengan nilainya di $x$, yaitu $\sigma(\xi)=\sigma(x)$ untuk $\xi \in [x-\delta, x+\delta]$. Kekuatan sumber menjadi tidak bergantung pada variabel integrasi dan dapat dikeluarkan ke depan tanda integral.
+\begin{equation}
+  \frac{\partial \phi_1(x,y)}{\partial y} = \frac{\sigma(x)}{2\pi} \int_{x-\delta}^{x+\delta} \frac{y}{\left((x-\xi)^2+y^2\right)} \mathrm{d}\xi \label{eq:37-7}
+\end{equation}
+
+Kita akan melanjutkan dengan hati-hati dan mencari nilai integral (\ref{eq:37-7}) dengan mengambil $y=0\pm\varepsilon$ serta menghitung limit untuk $\varepsilon \to +0$ dan $\varepsilon \to -0$ jika limitnya ada.
+\begin{equation}
+  \frac{\partial \phi_1(x,y=\pm 0)}{\partial y} = \lim_{\varepsilon\to\pm 0} \frac{\sigma(x)}{2\pi} \int_{x-\delta}^{x+\delta} \frac{\varepsilon}{\left((x-\xi)^2+\varepsilon^2\right)} \mathrm{d}\xi \label{eq:37-8}
+\end{equation}
+
+Substitusi variabel berikut menyederhanakan integrasi:
+\[
+  \lambda = (x-\xi) \qquad\qquad \frac{\mathrm{d}\lambda}{\mathrm{d}\xi} = -1 \quad \text{i.e. } \mathrm{d}\xi = -\mathrm{d}\lambda
+\]
+Batas-batas integral bertransformasi menjadi
+\[
+  \lambda_l = x-(x-\delta) = +\delta \qquad\qquad \lambda_u = x-(x+\delta) = -\delta
+\]
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\columnwidth]{\subfix{figure/fig37-2-arctan}}
+  \caption{Fungsi tangen invers}
+  \label{fig:37-2}
+\end{figure}
+
+Mensubstitusikan $\lambda$ menggantikan $\xi$ mengubah integral ke dalam bentuk berikut:
+\begin{equation}
+  \frac{\partial \phi_1(x,y=\pm 0)}{\partial y} = \lim_{\varepsilon\to\pm 0} \frac{\sigma(x)}{2\pi} \int_{+\delta}^{-\delta} \frac{\varepsilon}{\left(\lambda^2+\varepsilon^2\right)} (-\mathrm{d}\lambda) \label{eq:37-9}
+\end{equation}
+Kita menukar batas atas dan batas bawah sehingga tanda minus dapat dihilangkan.
+\begin{equation}
+  \frac{\partial \phi_1(x,y=\pm 0)}{\partial y} = \frac{\sigma(x)}{2\pi} \lim_{\varepsilon\to\pm 0} \int_{-\delta}^{+\delta} \frac{\varepsilon}{\left(\lambda^2+\varepsilon^2\right)} \mathrm{d}\lambda \label{eq:37-10}
+\end{equation}
+
+Antiturunan dari integral bertipe (\ref{eq:37-10}) adalah fungsi tangen invers arctan() (Gambar~\ref{fig:37-2}).
+\begin{align*}
+  \frac{\partial \phi_1(x,y=\pm 0)}{\partial y} &= \frac{\sigma(x)}{2\pi} \lim_{\varepsilon\to\pm 0} \left[\varepsilon\,\frac{1}{\varepsilon} \arctan\left(\frac{\eta}{\varepsilon}\right)\right]_{-\delta}^{+\delta} \\
+  &= \frac{\sigma(x)}{2\pi} \lim_{\varepsilon\to\pm 0} \left(\arctan\left(\frac{\delta}{\varepsilon}\right) - \arctan\left(\frac{-\delta}{\varepsilon}\right)\right)
+\end{align*}
+Jika $\varepsilon$ mendekati nol dari sisi positif, argumen fungsi arctan() pertama akan membesar menuju $+\infty$. Maka nilai fungsinya menjadi $+\pi/2$ (lihat Gambar~\ref{fig:37-2}). Argumen fungsi arctan() kedua membesar menuju $-\infty$ dan nilai tangen inversnya mendekati $-\pi/2$.
+\begin{align}
+  \frac{\partial \phi_1(x,y=+0)}{\partial y} &= \frac{\sigma(x)}{2\pi} \lim_{\varepsilon\to+0} \left(\arctan\left(\frac{\delta}{\varepsilon}\right) - \arctan\left(\frac{-\delta}{\varepsilon}\right)\right) \notag \\
+  &= \frac{\sigma(x)}{2\pi} \left(\frac{\pi}{2} - \frac{-\pi}{2}\right) \notag \\
+  &= +\frac{\sigma(x)}{2} \label{eq:37-11}
+\end{align}
+Untuk kasus ketika $\varepsilon$ mendekati nol dari sisi negatif, tanda-tandanya berbalik untuk argumen fungsi arctan().
+\begin{align}
+  \frac{\partial \phi_1(x,y=-0)}{\partial y} &= \frac{\sigma(x)}{2\pi} \lim_{\varepsilon\to-0} \left(\arctan\left(\frac{\delta}{\varepsilon}\right) - \arctan\left(\frac{-\delta}{\varepsilon}\right)\right) \notag \\
+  &= \frac{\sigma(x)}{2\pi} \left(\frac{-\pi}{2} - \frac{\pi}{2}\right) \notag \\
+  &= -\frac{\sigma(x)}{2} \label{eq:37-12}
+\end{align}
+Secara ringkas:
+\begin{equation}
+  v_1^+ = \frac{\partial \phi_1(x,+0)}{\partial y} = +\frac{\sigma(x)}{2} \qquad\text{and}\qquad v_1^- = \frac{\partial \phi_1(x,-0)}{\partial y} = -\frac{\sigma(x)}{2} \label{eq:37-13}
+\end{equation}
+
+\margintitle{Kecepatan normal akibat garis sumber}
+Hasil ini memerlukan interpretasi fisis:
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item Pada sisi atas foil dengan $y=+0$, distribusi sumber menghasilkan kecepatan gangguan transversal yang mengarah ke atas sebesar $v_1^+ = +\sigma(x)/2$.
+  \item Pada sisi bawah foil di mana $y=-0$, kecepatan transversal $v_1^- = -\sigma(x)/2$ mengarah ke bawah dengan besar yang sama.
+\end{itemize}
+Dengan demikian, kecepatan berubah secara diskontinu ketika melintasi dari satu sisi foil ke sisi lainnya. Perubahan total kecepatannya sama dengan kekuatan sumber $\sigma(x)$. Meskipun hal ini diturunkan di sini untuk distribusi garis sumber, hal tersebut merupakan sifat umum dari distribusi sumber.
+
+\margintitle{Memanfaatkan syarat batas benda}
+Akhirnya, kita memasukkan hasil (\ref{eq:37-13}) ke dalam syarat batas benda terlinearisasi (\ref{eq:37-3}).
+\begin{equation}
+  \frac{\partial \phi_1}{\partial y} = \mp v_0 \frac{\mathrm{d}t}{\mathrm{d}x} \label{eq:37-14}
+\end{equation}
+Oleh karena itu, kekuatan sumber berbanding lurus dengan kemiringan distribusi ketebalan:
+\begin{equation}
+  \sigma(x) = -2 v_0 \frac{\mathrm{d}t(x)}{\mathrm{d}x} \label{eq:37-15}
+\end{equation}
+Baik sisi atas maupun sisi bawah menghasilkan nilai yang sama, yang memang diharapkan karena kita hanya memiliki satu distribusi sumber.
+
+\margintitle{Distribusi kekuatan sumber}
+Gambar~\ref{fig:37-3} memperlihatkan penampang foil simetris dan distribusi kekuatan sumber di sepanjang tali busur foil. Kekuatan sumber bernilai negatif ke arah tepi belakang (\textit{trailing edge}); sumber tersebut sebenarnya berupa serapan (\textit{sink}). Pada posisi ketebalan maksimum dengan $\mathrm{d}t/\mathrm{d}x = 0$, kekuatan sumber bernilai nol dan kemudian bertambah positif ke arah tepi depan (\textit{leading edge}). Jika bagian hidung berbentuk bulat dan bertemu dengan garis tali busur ($y=0$) secara tegak lurus, distribusi kekuatan sumber akan memiliki singularitas. Jelas bahwa $|\mathrm{d}t/\mathrm{d}x| \to \infty$ melanggar asumsi foil tipis kita. Diperlukan koreksi untuk merepresentasikan aliran secara tepat di sekitar tepi depan (lihat misalnya Lighthill, 1951).
+
+Dengan diketahuinya distribusi kekuatan sumber, kita dapat menuliskan kembali potensial gangguan.
+\begin{equation}
+  \phi_1(x,y) = -\frac{v_0}{\pi} \int_{-c/2}^{+c/2} \frac{\mathrm{d}t(\xi)}{\mathrm{d}\xi} \ln\left(\sqrt{(x-\xi)^2+y^2}\right) \mathrm{d}\xi \label{eq:37-16}
+\end{equation}
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig37-3-source-strength}}
+  \caption{Distribusi kekuatan sumber $\sigma(\xi)$ sebagai fungsi dari kemiringan $\mathrm{d}t/\mathrm{d}x$ permukaan foil}
+  \label{fig:37-3}
+\end{figure}
+
+Karena pengaruh sumber berkurang seiring bertambahnya jarak, potensial gangguan akan memenuhi syarat medan jauh dari masalah nilai batas (\ref{eq:37-3}).
+
+\margintitle{Potensial total untuk masalah ketebalan}
+Bersama dengan aliran paralel, kita memiliki potensial kecepatan untuk aliran di sekitar foil tipis simetris kita pada sudut serang nol.
+\begin{equation}
+  \Phi(x,y) = -v_0 x - \frac{v_0}{\pi} \int_{-c/2}^{+c/2} \frac{\mathrm{d}t(\xi)}{\mathrm{d}\xi} \ln\left(\sqrt{(x-\xi)^2+y^2}\right) \mathrm{d}\xi \label{eq:37-17}
+\end{equation}
+
+\section{Distribusi Tekanan}
+\margintitle{Persamaan Bernoulli untuk foil tipis}
+Dengan potensial (\ref{eq:37-17}), distribusi kecepatan dalam domain di sekitar foil telah diketahui. Persamaan Bernoulli untuk aliran tunak memungkinkan kita menghitung distribusi tekanan. Kita mengabaikan gaya gravitasi dengan mengasumsikan bahwa foil dan fluida berada dalam kesetimbangan saat diam.
+\begin{equation}
+  \frac{1}{2}\rho|\underline{\nabla}\,\Phi|^2 + p = \frac{1}{2}\rho\, v_0^2 + p_0 \label{eq:37-18}
+\end{equation}
+Besar kuadrat kecepatan $|\underline{\nabla}\,\Phi|^2$ diberikan oleh
+\begin{align*}
+  |\underline{\nabla}\,\Phi|^2 &= \left(\frac{\partial \Phi}{\partial x}\right)^2 + \left(\frac{\partial \Phi}{\partial y}\right)^2 \\
+  &= v_0^2 - 2 v_0 \frac{\partial \phi_1}{\partial x} + \left(\frac{\partial \phi_1}{\partial x}\right)^2 + \left(\frac{\partial \phi_1}{\partial y}\right)^2
+\end{align*}
+Kedua suku terakhir pasti sangat kecil jika foil tipis karena merupakan fungsi dari $(\mathrm{d}t/\mathrm{d}x)^2$. Suku-suku kuadratik yang kecil ini akan diabaikan mulai dari sini dan seterusnya.
+\begin{equation}
+  |\underline{\nabla}\,\Phi|^2 = v_0^2 - 2 v_0 \frac{\partial \phi_1}{\partial x} \label{eq:37-19}
+\end{equation}
+Substitusi hasil ini ke dalam (\ref{eq:37-18}) menghasilkan
+\begin{equation}
+  p - p_0 = \rho\, v_0 \frac{\partial \phi_1}{\partial x} \label{eq:37-20}
+\end{equation}
+Koefisien tekanan $C_p(x)$ adalah
+\begin{equation}
+  C_p(x) = \frac{p-p_0}{\frac{1}{2}\rho\, v_0^2} = \frac{2}{v_0} \frac{\partial \phi_1}{\partial x} \label{eq:37-21}
+\end{equation}
+Turunan-$x$ dari potensial gangguan (\ref{eq:37-16}) adalah
+\begin{equation}
+  \frac{\partial \phi_1}{\partial x} = -\frac{v_0}{\pi} \int_{-c/2}^{+c/2} \frac{\mathrm{d}t(\xi)}{\mathrm{d}\xi} \frac{(x-\xi)}{\left((x-\xi)^2+y^2\right)} \mathrm{d}\xi \label{eq:37-22}
+\end{equation}
+Koefisien tekanan pada permukaan foil, yang dihampiri oleh $y=\pm 0$, harus dievaluasi dengan cermat karena integrannya memiliki singularitas pada $x=\xi$.
+\begin{equation}
+  C_p(x) = -\frac{2}{\pi} \dashint_{-c/2}^{+c/2} \frac{\mathrm{d}t(\xi)}{\mathrm{d}\xi} \frac{1}{(x-\xi)} \mathrm{d}\xi \label{eq:37-23}
+\end{equation}
+Integral ini disebut integral nilai utama Cauchy, dan ditandai dengan garis miring kecil di tengah tanda integral.
+
+\margintitle{Integral nilai utama Cauchy}
+Dalam kasus ini, dapat ditunjukkan bahwa integral tersebut ada. Kita menyingkat $\mathrm{d}t/\mathrm{d}\xi = t'$ dan memecah integral menjadi tiga bagian.
+\begin{align}
+  \dashint_{-c/2}^{+c/2} t'(\xi) \frac{1}{(x-\xi)} \mathrm{d}\xi \notag \\
+  = \int_{-c/2}^{x-\varepsilon} t'(\xi) \frac{1}{(x-\xi)} \mathrm{d}\xi + \dashint_{x-\varepsilon}^{x+\varepsilon} t'(\xi) \frac{1}{(x-\xi)} \mathrm{d}\xi + \int_{x+\varepsilon}^{c/2} t'(\xi) \frac{1}{(x-\xi)} \mathrm{d}\xi \label{eq:37-24}
+\end{align}
+Integral pertama dan terakhir di ruas kanan tidak mengandung singularitas. Kasus $x=\xi$ tidak mungkin terjadi. Oleh karena itu, kedua integral tersebut akan ada jika $t' = \mathrm{d}t/\mathrm{d}\xi$ terbatas.
+
+Integral tengah pada Persamaan~(\ref{eq:37-24}) memerlukan penyelidikan lebih lanjut. Kita mengasumsikan bahwa $\varepsilon$ sangat kecil sehingga kita dapat mengeluarkan turunan distribusi ketebalan $t'(\xi)$ dari dalam integral. Turunan tersebut akan mengambil nilai $t'(x)$ pada posisi $x$ sepanjang garis ekor--hidung. Integral yang tersisa merupakan integral nilai utama Cauchy, dan memiliki nilai jika limit pada ruas kanan ada.
+\begin{align}
+  \dashint_{x-\varepsilon}^{x+\varepsilon} \frac{1}{(x-\xi)} \mathrm{d}\xi &= \lim_{\delta\to+0} \left(\int_{x-\varepsilon}^{x-\delta} \frac{1}{(x-\xi)} \mathrm{d}\xi + \int_{x+\delta}^{x+\varepsilon} \frac{1}{(x-\xi)} \mathrm{d}\xi\right) \notag \\
+  &= \lim_{\delta\to+0} \left(\int_{x-\varepsilon}^{x-\delta} \frac{1}{(x-\xi)} \mathrm{d}\xi - \int_{x+\delta}^{x+\varepsilon} \frac{1}{(\xi-x)} \mathrm{d}\xi\right) \label{eq:37-25}
+\end{align}
+Selama pengubahan ini, posisi operan pada penyebut integral kedua bertukar tempat. Tanda minus yang dihasilkan telah dikeluarkan dari integral. Hal ini menghindari argumen negatif dalam integran, karena $\xi > x$ untuk integral kedua. Ini membantu dalam integrasi berikutnya karena logaritma natural tidak terdefinisi untuk argumen negatif.
+
+Integral yang tersisa kini dapat diselesaikan.
+\[
+  \dashint_{x-\varepsilon}^{x+\varepsilon} \frac{1}{(x-\xi)} \mathrm{d}\xi = \lim_{\delta\to+0} \left(\Big[-\ln(x-\xi)\Big]_{x-\varepsilon}^{x-\delta} - \Big[\ln(\xi-x)\Big]_{x+\delta}^{x+\varepsilon}\right)
+\]
+Tanda minus tambahan pada antiturunan pertama berasal dari turunan dalam. Akhirnya, kita mensubstitusikan batas-batas untuk variabel integrasi $\xi$:
+\begin{align}
+  \dashint_{x-\varepsilon}^{x+\varepsilon} \frac{1}{(x-\xi)} \mathrm{d}\xi &= \lim_{\delta\to+0} \Big(\Big[-\ln(\delta)+\ln(\varepsilon)\Big] - \Big[\ln(\varepsilon)-\ln(\delta)\Big]\Big) \label{eq:37-26} \\
+  &= \lim_{\delta\to+0} \big(-\ln(\delta)+\ln(\delta)+\ln(\varepsilon)-\ln(\varepsilon)\big) \notag \\
+  &= \lim_{\delta\to+0} \big(0\big) \notag \\
+  &= 0 \notag
+\end{align}
+Limit untuk $\delta \to 0$ jelas ada. Nilai integral tersebut adalah nol, artinya integral tengah pada Persamaan~(\ref{eq:37-24}) tidak memberikan kontribusi apa pun terhadap koefisien tekanan. Dengan demikian kita telah membuktikan bahwa integral nilai utama Cauchy untuk koefisien tekanan (\ref{eq:37-23}) ada, apabila turunan distribusi ketebalannya berperilaku baik.
+
+\section{Distribusi Ketebalan Eliptik}
+\margintitle{Contoh: penampang foil eliptik}
+Sebagai contoh, kita menyelidiki distribusi ketebalan eliptik.
+\begin{equation}
+  t(\xi) = \frac{t_{\max}}{2}\sqrt{1-\left(\frac{2\xi}{c}\right)^2} \qquad\qquad \text{for } \xi \in \left[-\frac{c}{2}, \frac{c}{2}\right] \label{eq:37-27}
+\end{equation}
+Distribusi ketebalan eliptik jarang digunakan, meskipun bentuk ini lebih tidak rentan terhadap kavitasi dibandingkan bentuk profil lainnya.
+
+\margintitle{Substitusi variabel}
+Sebelum mensubstitusikan distribusi ketebalan eliptik (\ref{eq:37-27}) ke dalam integral untuk koefisien tekanan (\ref{eq:37-23}), kita melakukan substitusi variabel. Variabel integrasi $\xi$ akan digantikan oleh koordinat polar $\varphi$ sedemikian rupa sehingga
+\begin{equation}
+  \xi = \frac{c}{2}\cos(\varphi) \qquad\qquad \frac{\mathrm{d}\xi}{\mathrm{d}\varphi} = -\frac{c}{2}\sin(\varphi) \qquad\qquad \mathrm{d}\xi = -\frac{c}{2}\sin(\varphi)\,\mathrm{d}\varphi \label{eq:37-28}
+\end{equation}
+Batas-batas integrasi menjadi:
+\begin{equation}
+  \xi_l = -\frac{c}{2} \;\longrightarrow\; \varphi_l = \pi \qquad\qquad \xi_u = \frac{c}{2} \;\longrightarrow\; \varphi_u = 0 \label{eq:37-29}
+\end{equation}
+Titik $(x,0)$, tempat kita mengevaluasi koefisien tekanan di sepanjang foil, ditransformasikan dengan cara yang sama, tetapi memiliki sudutnya sendiri $\theta$, yang tidak bergantung pada variabel integrasi.
+\begin{equation}
+  x = \frac{c}{2}\cos(\theta) \label{eq:37-30}
+\end{equation}
+dengan $\theta \in [0,\pi]$.
+
+Pada sumbu-$\varphi$, distribusi ketebalan eliptik (\ref{eq:37-27}) direpresentasikan oleh kurva sinus.
+\begin{equation}
+  t(\varphi) = \frac{t_{\max}}{2}\sqrt{1-\cos^2(\varphi)} = \frac{t_{\max}}{2}\sin(\varphi) \label{eq:37-31}
+\end{equation}
+
+\margintitle{Turunan distribusi ketebalan}
+Kita juga memerlukan turunan distribusi ketebalan terhadap variabel integrasi $\xi$.
+\begin{align*}
+  \frac{\mathrm{d}t}{\mathrm{d}\xi} = \frac{\mathrm{d}t}{\mathrm{d}\varphi}\frac{\mathrm{d}\varphi}{\mathrm{d}\xi} = \frac{t_{\max}}{2}\cos(\varphi)\frac{1}{\left(\dfrac{\mathrm{d}\xi}{\mathrm{d}\varphi}\right)}
+\end{align*}
+dan dengan turunan $\mathrm{d}\xi/\mathrm{d}\varphi$ dari (\ref{eq:37-28})
+\begin{align}
+  \frac{\mathrm{d}t}{\mathrm{d}\xi} &= \frac{t_{\max}}{2}\frac{\cos(\varphi)}{\left(-\dfrac{c}{2}\sin(\varphi)\right)} \notag \\
+  &= -\frac{t_{\max}}{c}\frac{\cos(\varphi)}{\sin(\varphi)} \label{eq:37-32}
+\end{align}
+
+\margintitle{Koefisien tekanan}
+Kita memasukkan substitusi variabel (\ref{eq:37-28}), koordinat titik medan tertransformasi (\ref{eq:37-30}), dan turunan distribusi ketebalan (\ref{eq:37-32}) ke dalam Persamaan~(\ref{eq:37-23}) untuk koefisien tekanan.
+\begin{equation}
+  C_p(\theta) = -\frac{2}{\pi} \dashint_{\pi}^{0} -\frac{t_{\max}}{c}\frac{\cos(\varphi)}{\sin(\varphi)} \frac{1}{\left[\frac{c}{2}\cos(\theta)-\frac{c}{2}\cos(\varphi)\right]} \left(-\frac{c}{2}\sin(\varphi)\right) \mathrm{d}\varphi \label{eq:37-33}
+\end{equation}
+Kita dengan cermat menggabungkan ketiga tanda minus menjadi satu dan mengeluarkan semua konstanta dari integral.
+\begin{equation}
+  C_p(\theta) = -\frac{2\,t_{\max}}{\pi\, c} \dashint_{\pi}^{0} \frac{\cos(\varphi)}{\sin(\varphi)} \frac{\sin(\varphi)}{\left[\cos(\theta)-\cos(\varphi)\right]} \mathrm{d}\varphi \label{eq:37-34}
+\end{equation}
+Selanjutnya, kita mengeliminasi $\sin(\varphi)$ pada pembilang dan penyebut serta mengeluarkan faktor $-1$ dari penyebut yang kita ubah menjadi pembalikan batas integrasi.
+\begin{equation}
+  C_p(\theta) = -\frac{2\,t_{\max}}{\pi\, c} \dashint_{0}^{\pi} \frac{\cos(\varphi)}{\left[\cos(\varphi)-\cos(\theta)\right]} \mathrm{d}\varphi \label{eq:37-35}
+\end{equation}
+Integral nilai utama Cauchy pada Persamaan~(\ref{eq:37-35}) tidak terlalu mudah untuk diselesaikan.
+
+\margintitle{Integral Glauert}
+Beruntung bagi kita, Glauert (1947, hlm.\ 92--93)\footnote{Hermann Glauert (*1892 -- $\dagger$1934), ahli aerodinamika Inggris} menyelesaikan integral ini sebagai bagian dari seluruh kelompok integral, yang dalam hidrodinamika dikenal sebagai integral Glauert.
+\begin{equation}
+  I_n(\theta) = \dashint_{0}^{\pi} \frac{\cos(n\varphi)}{\left[\cos(\varphi)-\cos(\theta)\right]} \mathrm{d}\varphi = \pi\,\frac{\sin(n\theta)}{\sin(\theta)} \label{eq:37-36}
+\end{equation}
+Dalam kasus kita $n=1$, dan nilai integralnya $I_1 = \pi$. Untuk koefisien tekanan dari distribusi ketebalan eliptik kita memperoleh nilai negatif yang konstan:
+\begin{equation}
+  C_p(\theta) = -\frac{2\,t_{\max}}{c} \label{eq:37-37}
+\end{equation}
+Hal ini agak mengejutkan karena kita mengharapkan nilai $C_p=1$ pada titik stagnasi buritan dan haluan. Namun, di dekat titik-titik stagnasi tersebut bentuk foil kita melanggar syarat utama teori foil tipis. Pada ujung-ujung membulat dari penampang foil eliptik, turunan $\frac{\partial f}{\partial x} = \frac{\partial t}{\partial x}$ dari bentuknya sama sekali tidak kecil. Faktanya, turunan tersebut tidak ada dan nilainya mendekati $\pm\infty$.
+
+\margintitle{Contoh}
+Secara keseluruhan, distribusi tekanan cukup cocok dengan hasil teori potensial eksak yang diperoleh melalui pemetaan konformal. Gambar~\ref{fig:37-4} menunjukkan hasil untuk foil eliptik dengan rasio ketebalan terhadap panjang tali busur sebesar 10\%. Nilai $C_p$ minimum sedikit diprediksi lebih rendah oleh teori foil tipis, tetapi dekat dengan nilai pemetaan konformalnya. Seperti yang diperkirakan, teori foil tipis gagal memprediksi tekanan yang benar ke arah tepi belakang dan tepi depan foil.
+
+Seseorang dapat berargumen bahwa foil dengan $t_{\max}/c = 0.10$ bukanlah foil tipis yang sesungguhnya. Gambar~\ref{fig:37-5} menunjukkan hasil untuk penampang foil eliptik dengan rasio ketebalan terhadap panjang tali busur hanya 5\%. Nilai $C_p$ minimum cukup akurat dan penyimpangannya jauh lebih kecil ke arah tepi depan dan tepi belakang.
+
+Gambar~\ref{fig:37-4} dan~\ref{fig:37-5} juga menunjukkan besar kecepatan yang diturunkan melalui pemetaan konformal. Jika seseorang memplot besar kecepatan yang diturunkan dari teori foil tipis, perbedaan besar ditemukan ke arah ujung-ujung foil apabila komponen kecepatan transversal $v_1 = \partial\phi_1/\partial y$ disertakan. Sebagaimana tercantum pada Persamaan~(\ref{eq:37-14}), $v_1$ merupakan fungsi dari kemiringan distribusi ketebalan. Pada ujung-ujung foil, kemiringannya bernilai $\pm\infty$ yang membuat prediksi kecepatannya tidak tepat. Oleh karena itu, merupakan praktik umum untuk menghitung besar kecepatan seperti pada Persamaan~(\ref{eq:37-19}) tanpa bagian $u_1^2$ dan $v_1^2$.
+\begin{equation}
+  |\underline{\nabla}\,\Phi| = v_0\sqrt{1-\frac{2}{v_0}\frac{\partial \phi_1}{\partial x}} \label{eq:37-38}
+\end{equation}
+
+\subsection*{Daftar Pustaka}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Glauert, H. (1947). \textit{The elements of airofoil and airscrew theory}. Cambridge University Press, Cambridge, United Kingdom, second edition.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Lighthill, M. (1951). A new approach to thin foil theory. \textit{The Aeronautical Quarterly}, 3(3):193--210.\par}
+
+\setcounter{figure}{3}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig37-4-elliptical-10pct}}
+  \caption{Perbandingan koefisien tekanan teori foil tipis dan pemetaan konformal (eksak) untuk foil eliptik dengan rasio ketebalan terhadap panjang tali busur $t_{\max}/c = 0.10$}
+  \label{fig:37-4}
+\end{figure}
+
+\section*{Soal Belajar Mandiri}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Ringkaslah persamaan-persamaan yang mendefinisikan masalah nilai batas terlinearisasi untuk aliran perpindahan. Nyatakan arti fisis dari masing-masing persamaan.
+  \item Diketahui suatu distribusi garis sumber di sepanjang garis ekor--hidung dengan kekuatan $\sigma(x)$. Berapa besar perubahan kecepatan transversal $v$ saat Anda bergerak dari sisi bawah ($y=0^-$) ke sisi atas distribusi sumber ($y=0^+$)?
+  \item Jelaskan dengan kata-kata Anda sendiri mengapa kekuatan sumber pada tepi depan tidak terbatas pada Gambar~\ref{fig:37-3}.
+  \item Hitung dan plot koefisien tekanan di sepanjang panjang tali busur sebuah foil eliptik dengan rasio ketebalan terhadap panjang tali busur 7\%. Gunakan hampiran foil tipis.
+  \item Hitunglah nilai integral berikut untuk $\theta=\pi/3$:
+  \begin{equation}
+    I_3(\theta) = \dashint_{0}^{\pi} \frac{\cos(3\varphi)}{\left[\cos(\varphi)-\cos(\theta)\right]} \mathrm{d}\varphi \label{eq:37-39}
+  \end{equation}
+  \setcounter{figure}{4}
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=\columnwidth]{\subfix{figure/fig37-5-elliptical-05pct}}
+    \caption{Perbandingan koefisien tekanan teori foil tipis dan pemetaan konformal (eksak) untuk foil eliptik dengan rasio ketebalan terhadap panjang tali busur $t_{\max}/c = 0.05$}
+    \label{fig:37-5}
+  \end{figure}
+  \item Turunkan distribusi kecepatan yang diinduksi pada foil tipis ($x \in [-c/2, c/2]$) oleh distribusi ketebalan parabolik
+  \[
+    t(x) = \frac{t_{\max}}{2}\left[1-\left(\frac{2x}{c}\right)^2\right] \qquad\qquad \text{for } -\frac{c}{2} \le x \le \frac{c}{2}
+  \]
+  Distribusi ketebalan parabolik digunakan untuk menghampiri aliran di sekitar penampang foil ogival. Bandingkan distribusi kecepatan dan tekanannya dengan distribusi ketebalan eliptik.
+\end{enumerate}
+
+\end{document}

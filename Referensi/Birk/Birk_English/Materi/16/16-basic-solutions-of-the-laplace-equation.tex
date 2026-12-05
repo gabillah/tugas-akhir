@@ -1,0 +1,515 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{16}
+\babSetup
+
+\setcounter{chapter}{15}
+\chapter{Basic Solutions of the Laplace Equation}
+\hdrBab{16}
+
+The Laplace equation forms the basis of potential theory.
+\begin{equation}
+  \boldsymbol{\Delta}\phi = 0
+  \label{eq:16-1}
+\end{equation}
+It is a linear, homogeneous, partial differential equation of second order. Because it is homogeneous, it has an infinite number of solutions. Its linearity implies that linear combinations of solutions form another solution to the Laplace equation (16.1). In fluid mechanics, solutions to the Laplace equation represent velocity potentials. This chapter introduces basic potentials which are often used as building blocks for potentials which describe more complicated flow patterns. Besides the parallel flow potential, we discuss singularities like source, vortex, and dipole, as well as combinations of these and their resulting flow fields.
+
+\section*{Learning Objectives}
+At the end of this chapter students will be able to:
+\begin{itemize}
+  \item discuss basic building blocks of potential flows
+  \item derive velocity fields from potentials
+  \item superimpose singularities to represent more complex flows
+\end{itemize}
+
+\section{Uniform Parallel Flow}
+
+\margintitle{Uniform parallel flow}
+The most basic flow pattern is a uniform flow field, which features the same velocity vector at every point of the domain. This flow is known as parallel flow. For example, the velocity vector of a flow of constant magnitude $U_\infty$ in negative $x$-direction is given as
+\begin{equation}
+  \underline{v}(x,y,z) = \underline{\nabla}\phi_\infty = -\underline{\nabla}(U_\infty\,x) = -\begin{pmatrix} U_\infty \\ 0 \\ 0 \end{pmatrix}
+  \label{eq:16-2}
+\end{equation}
+The corresponding velocity potential is the scalar function
+\begin{equation}
+  \phi_\infty(x,y,z) = -U_\infty\,x
+  \label{eq:16-3}
+\end{equation}
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.72\columnwidth]{\subfix{figure/fig16-1-planar-uniform-flow}}
+  \caption{Planar uniform flow at angle $\alpha$}
+  \label{fig:16-1}
+\end{figure}
+
+Sometimes we desire uniform flow at a given angle $\alpha$ with respect to the coordinate system. The velocity potential
+\begin{equation}
+  \phi_\infty(x,y,z) = -U_\infty\left[x\cos(\alpha) - y\sin(\alpha)\right]
+  \label{eq:16-4}
+\end{equation}
+describes a planar flow rotated clockwise by $\alpha$ (Figure 16.1). Its gradient yields the following velocity vector:
+\begin{equation}
+  \underline{v}(x,y,z) = \underline{\nabla}\phi_\infty = \begin{pmatrix} u \\ v \\ w \end{pmatrix} = \begin{pmatrix} -U_\infty\cos(\alpha) \\ U_\infty\sin(\alpha) \\ 0 \end{pmatrix}
+  \label{eq:16-5}
+\end{equation}
+The speed is as before $|\underline{v}| = U_\infty$.
+
+Obviously, all second order space derivatives of the parallel flow potential $\phi_\infty$ vanish. Therefore, it satisfies the Laplace equation.
+\begin{equation}
+  \frac{\partial^2\phi_\infty}{\partial x^2} + \frac{\partial^2\phi_\infty}{\partial y^2} + \frac{\partial^2\phi_\infty}{\partial z^2} = 0
+  \label{eq:16-6}
+\end{equation}
+
+\section{Sources and Sinks}
+
+\margintitle{Source}
+A source is a point in space, or on a plane, from which a volume flow emanates. Picture the water flowing out from a natural spring or a garden stone with a hole drilled through fed by a pond pump. Fluid will flow equally in every direction if the surrounding landscape is radially symmetric. The thick, solid lines in Figure 16.2 represent such a flow pattern.
+
+\margintitle{2D source potential}
+The corresponding velocity potential in two dimensions is
+\begin{equation}
+  \phi_s(\underline{p},\underline{q}) = \frac{\sigma}{2\pi}\ln(|\underline{p}-\underline{q}|)
+  \label{eq:16-7}
+\end{equation}
+The source strength $\sigma$ controls how much volume is discharged by the source per unit time. It has the unit cubic meter per second in space and meter squared per second in a planar flow. The source turns into a sink if the strength $\sigma$ becomes negative which means that a sink removes fluid from the domain. Lines of constant velocity potential form concentric circles around the source (see ---$\,\cdot\cdot\,$--- lines in Figure 16.2). A proof that the velocity potential in Equation (16.7) satisfies the Laplace equation is left as a self study problem.
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\columnwidth]{\subfix{figure/fig16-2-source-sink-origin}}
+  \caption{Streamlines ($\psi = \text{const.}$) and isolines of velocity potential for a planar source/sink flow. $\underline{q}^T = (\xi,\eta)$ is the location of the source}
+  \label{fig:16-2}
+\end{figure}
+
+\margintitle{Source and field point}
+The point $\underline{q}$ in Equation (16.7) fixes the location of the source. We call it a source point.
+\begin{equation}
+  \text{2D flows}\quad \underline{q} = \begin{pmatrix} \xi \\ \eta \end{pmatrix} \qquad\qquad \text{3D flows}\quad \underline{q} = \begin{pmatrix} \xi \\ \eta \\ \zeta \end{pmatrix}
+  \label{eq:16-8}
+\end{equation}
+In Figure 16.2, the source point is identical to the origin $\underline{q}^T = (0,0)$. The vector $\underline{p}$ marks the point where we inquire about flow properties. We call it field or collocation point.
+\begin{equation}
+  \text{2D flows}\quad \underline{p} = \begin{pmatrix} x \\ y \end{pmatrix} \qquad\qquad \text{3D flows}\quad \underline{p} = \begin{pmatrix} x \\ y \\ z \end{pmatrix}
+  \label{eq:16-9}
+\end{equation}
+We will make use of the distance $r_{pq}$ between source point and field point in a number of cases. For two-dimensional problems $r_{pq}$ is
+\begin{equation}
+  r_{pq} = |\underline{p}-\underline{q}| = \sqrt{(x-\xi)^2 + (y-\eta)^2} \qquad \text{in 2D}
+  \label{eq:16-10}
+\end{equation}
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\columnwidth]{\subfix{figure/fig16-3-source-sink-offset}}
+  \caption{Streamlines ($\psi = \text{const.}$) and equipotential lines for a planar source/sink flow; the source/sink is located at $(\xi,\eta) = (2.5, 1.3)^T$}
+  \label{fig:16-3}
+\end{figure}
+
+In three-dimensional problems use
+\begin{equation}
+  r_{pq} = \sqrt{(x-\xi)^2 + (y-\eta)^2 + (z-\zeta)^2} \qquad \text{in 3D}
+  \label{eq:16-11}
+\end{equation}
+
+\margintitle{Velocity field}
+The velocity vector of the two-dimensional source flow in Cartesian coordinates is
+\begin{equation}
+  \underline{v}_s(\underline{p}) = \underline{\nabla}\phi_s = \underline{\nabla}\left[\frac{\sigma}{2\pi}\ln\left(|\underline{p}-\underline{q}|\right)\right] = \frac{\sigma}{2\pi} \begin{pmatrix} \dfrac{(x-\xi)}{r_{pq}^2} \\[10pt] \dfrac{(y-\eta)}{r_{pq}^2} \end{pmatrix}
+  \label{eq:16-12}
+\end{equation}
+The velocity vector is tangent to the streamlines. As shown in Figures 16.2 and 16.3, streamlines for source flows are radials emanating from the source in a regular pattern. Fluid is flowing away from the source point if $\sigma$ is positive and it is flowing toward the source point if $\sigma < 0$. In Figure 16.3, the source point $q$ has been moved off the origin of the coordinate system. The resulting formulas for source potential (16.7) and velocity field (16.12) are useful for the assembly of more complicated flow patterns.
+
+\margintitle{Singularity}
+Note that the velocity vector does not exist if field point and source point are identical, i.e.\ $\underline{p} = \underline{q}$. The flow velocity becomes infinite as we approach the source:
+\[
+  |\underline{v}_s| \longrightarrow \infty \quad \text{for}\quad \underline{p} \longrightarrow \underline{q}
+\]
+Because the Function (16.7) is singular for $\underline{p} = \underline{q}$, we call the source/sink a singularity. Later we will discuss other basic solutions of the Laplace equation which classify as singularities. Strictly speaking, a singularity does not satisfy the Laplace equation at the source point. Therefore, equations involving singularities always have to be treated with care during integration and differentiation.
+
+\margintitle{2D source in polar coordinates}
+Sometimes it is more convenient to describe a two-dimensional flow in polar coordinates. The source potential and its gradient are given by
+\begin{equation}
+  \phi_s(r,\varphi) = \frac{\sigma}{2\pi}\ln\left(\sqrt{\left(r\cos(\varphi)-\xi\right)^2 + \left(r\sin(\varphi)-\eta\right)^2}\right)
+  \label{eq:16-13}
+\end{equation}
+Here, the polar coordinate $r$ is measured from the origin and not from the position of the source (Figure 16.3). It is only equal to the distance between source and field point if the source point is at the origin.
+\begin{align}
+  \underline{v}_s(r,\varphi) &= \underline{\nabla}\phi_s(r,\varphi) \nonumber \\
+  &= \begin{pmatrix}
+    \dfrac{\partial}{\partial r}\left[\dfrac{\sigma}{2\pi}\ln\left(\sqrt{\left(r\cos(\varphi)-\xi\right)^2 + \left(r\sin(\varphi)-\eta\right)^2}\right)\right] \\[14pt]
+    \dfrac{1}{r}\dfrac{\partial}{\partial\varphi}\left[\dfrac{\sigma}{2\pi}\ln\left(\sqrt{\left(r\cos(\varphi)-\xi\right)^2 + \left(r\sin(\varphi)-\eta\right)^2}\right)\right]
+  \end{pmatrix} \nonumber \\[8pt]
+  &= \frac{\sigma}{2\pi}\begin{pmatrix}
+    \dfrac{\left[r - \xi\cos(\varphi) - \eta\sin(\varphi)\right]}{\left(r\cos(\varphi)-\xi\right)^2 + \left(r\sin(\varphi)-\eta\right)^2} \\[14pt]
+    \dfrac{\left[\xi\sin(\varphi) - \eta\cos(\varphi)\right]}{\left(r\cos(\varphi)-\xi\right)^2 + \left(r\sin(\varphi)-\eta\right)^2}
+  \end{pmatrix}
+  \label{eq:16-14}
+\end{align}
+Always remember that the components of the velocity vector in polar coordinates generally do not point in $x$- and $y$-direction. They point in radial $\underline{e}_r$ and tangential $\underline{e}_\varphi$ direction (see point $\underline{p}$ in Figure 16.3).
+
+\margintitle{3D source potential}
+The velocity potential for a source in three dimensions is slightly different. It is also known as a Rankine source, named after the Scottish engineer William J.M. Rankine (*1820--\textdagger 1872).
+\begin{equation}
+  \phi_s(\underline{p},\underline{q}) = \frac{-\sigma}{4\,\pi\,r_{pq}} \qquad \text{with } r_{pq} = |\underline{p}-\underline{q}|
+  \label{eq:16-15}
+\end{equation}
+The factor $-1/(4\pi)$ ensures that the flow is directed away from the source point $\underline{q}$ for positive source strength $\sigma$ and the volume flow is equal to the value of $\sigma$ in cubic meter per second.
+
+\margintitle{3D source velocity field}
+Its velocity field consists of streamlines that emanate from $\underline{q}$ equally in all directions.
+\begin{equation}
+  \underline{v}_s(\underline{p}) = \underline{\nabla}\left(\frac{-\sigma}{4\,\pi\,r_{pq}}\right) = \begin{pmatrix}
+    \dfrac{\sigma}{4\pi}\dfrac{(x-\xi)}{r_{pq}^3} \\[12pt]
+    \dfrac{\sigma}{4\pi}\dfrac{(y-\eta)}{r_{pq}^3} \\[12pt]
+    \dfrac{\sigma}{4\pi}\dfrac{(z-\zeta)}{r_{pq}^3}
+  \end{pmatrix}
+  \label{eq:16-16}
+\end{equation}
+
+\setcounter{figure}{3}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\columnwidth]{\subfix{figure/fig16-4-planar-vortex-flow}}
+  \caption{Streamlines ($\psi = \text{const.}$) and equipotential lines for a planar vortex flow; the vortex is located at $\underline{q} = (2.5, 1.3)^T$}
+  \label{fig:16-4}
+\end{figure}
+
+Distributions of Rankine sources over body surfaces play an important role in modern numerical methods for displacement flow and wave resistance calculations (see Section 25.4).
+
+\section{Vortex}
+
+\margintitle{2D vortex potential}
+Two-dimensional vortex flow was introduced as an example of potential flow in Figure 15.3(b). At first glance, streamlines and equipotential lines of the vortex in Figure 16.4 look like the corresponding illustration of the source flow in Figure 16.3. However, streamlines and equipotential lines are interchanged. For the vortex, streamlines form concentric circles whereas for the source, streamlines are radials. Fluid is rotating around the vortex center. The narrowing of streamlines indicates that the flow velocity is increasing rapidly with decreasing distance from the center $\underline{q}$.
+
+\margintitle{Cartesian coordinates}
+In Cartesian coordinates, the potential of a 2D vortex located at the source point\footnote{It is common practice to call the location of any singularity `source point.'} $\underline{q}^T = (\xi,\eta)$ is given by
+\begin{equation}
+  \phi_v(x,y) = \frac{\gamma}{2\pi}\arctan\left(\frac{y-\eta}{x-\xi}\right)
+  \label{eq:16-17}
+\end{equation}
+
+\margintitle{2D vortex velocity field}
+Its velocity field is provided by the gradient of $\phi_v$.
+\begin{equation}
+  \underline{v}_v = \underline{\nabla}\phi_v = \frac{\gamma}{2\pi}\begin{pmatrix}
+    \dfrac{-(y-\eta)}{\left[(x-\xi)^2 + (y-\eta)^2\right]} \\[12pt]
+    \dfrac{(x-\xi)}{\left[(x-\xi)^2 + (y-\eta)^2\right]}
+  \end{pmatrix}
+  \label{eq:16-18}
+\end{equation}
+Again, we have a singular point at $\underline{q} = \underline{p}$ at which the velocity would be infinite.
+
+\margintitle{Polar coordinates}
+The velocity potential of a vortex at the origin is given by the function
+\begin{equation}
+  \phi_v(r,\varphi) = \frac{\gamma}{2\pi}\,\varphi \qquad \text{for } \underline{q} = (0,0)^T
+  \label{eq:16-19}
+\end{equation}
+As expected, the corresponding velocity vector has no component in radial direction and the tangential velocity declines with increasing distance $r$ from the vortex.
+\begin{equation}
+  \underline{v}_v(r,\varphi) = \underline{\nabla}\phi_v(r,\varphi) = \frac{\gamma}{2\pi}\begin{pmatrix} 0 \\[6pt] \dfrac{1}{r} \end{pmatrix} \qquad \text{for } \underline{q} = (0,0)^T
+  \label{eq:16-20}
+\end{equation}
+
+\margintitle{2D vortex circulation}
+We compute the circulation $\Gamma_v$ for the vortex flow. We select a streamline located an arbitrary distance $r_{pq} = |\underline{p}-\underline{q}|$ away from the vortex as the integration path $C$. Since the velocity vector is always tangent to a streamline, the tangent vector of the circular integration path is equal to
+\begin{equation}
+  \underline{s} = \frac{\underline{v}_v}{|\underline{v}_v|}
+  \label{eq:16-21}
+\end{equation}
+Equation (14.41) allows us to compute the circulation of the vortex flow.
+\begin{equation}
+  \Gamma_v = \oint_C \underline{v}_v^T \underline{s}\,\mathrm{d}s = \oint_C \underline{v}_v^T \frac{\underline{v}_v}{|\underline{v}_v|}\,\mathrm{d}s = \oint_C |\underline{v}_v|\,\mathrm{d}s
+  \label{eq:16-22}
+\end{equation}
+The magnitude of velocity (16.18) is constant along each streamline and inversely proportional to the distance $r_{pq}$.
+\begin{equation}
+  |\underline{v}_v| = \frac{\gamma}{2\pi}\sqrt{\frac{\left[-(x-\xi)\right]^2 + (y-\eta)^2}{\left[(x-\xi)^2 + (y-\eta)^2\right]^2}} = \frac{\gamma}{2\pi\,r_{pq}}
+  \label{eq:16-23}
+\end{equation}
+This result is confirmed by Equation (16.20), which shows the velocity vector in polar coordinates for a vortex at the origin. The magnitude of the tangential velocity is equal to (16.23).
+
+\margintitle{Circulation and vortex strength}
+Substitution of this result into the integral of Equation (16.22) yields
+\begin{equation}
+  \Gamma_v = \frac{\gamma}{2\pi\,r_{pq}}\oint_C \mathrm{d}s = \frac{\gamma}{2\pi\,r_{pq}}\,2\pi\,r_{pq} = \gamma
+  \label{eq:16-24}
+\end{equation}
+The remaining path integral is equal to the circumference of a circle with radius $r_{pq}$. Thus, the vortex strength $\gamma$ is equal to the circulation of the vortex. In addition, the circulation is constant and independent of the radius $r_{pq}$.
+
+\setcounter{figure}{4}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.72\columnwidth]{\subfix{figure/fig16-5-superposition-source-sink}}
+  \caption{Superposition of parallel flow and a source/sink pair}
+  \label{fig:16-5}
+\end{figure}
+
+At this point it is worthwhile to point out that the vortex strength and the circulation are nonzero: $\gamma = \Gamma_v \neq 0$. This seems to violate the assumption of irrotational flow which forms the basis of potential flow theory. As explained in Section 15.2, it is sufficient if the curl of the velocity vector vanishes in all simply connected regions. However, any path that includes the vortex is multiply connected. The velocity field is singular for $\underline{p} = \underline{q}$. As a consequence, the vortex location $\underline{q}$ cannot be a part of the domain. In self-study problem \#4, you may show that the circulation vanishes for any path that does not include the vortex itself.
+
+\section{Combinations of Singularities}
+
+Before we discuss additional singularities, an example may show how they are used in the description of more complex and more practical flow patterns. Exploiting the linearity of the Laplace equation, new velocity potentials may be formed by linear superposition of singularities.
+
+\subsection{Rankine oval}
+
+\margintitle{Superposition of parallel flow, source, and sink}
+A classic example is the Rankine oval (Rankine, 1881). Its flow pattern is described by a velocity potential which consists of parallel flow, a source of strength $+\sigma$, and a sink of strength $-\sigma$.
+\begin{equation}
+  \phi = -U_\infty x + \frac{\sigma}{2\pi}\ln\sqrt{(x-a)^2 + y^2} - \frac{\sigma}{2\pi}\ln\sqrt{(x+a)^2 + y^2}
+  \label{eq:16-25}
+\end{equation}
+As illustrated in Figure 16.5, the source at $x = +a$ is facing the parallel flow which points in negative $x$-axis direction. The sink is located at $x = -a$.
+
+Differentiation of the potential with respect to $x$ (position of the field point) produces the horizontal component of the velocity vector. This requires multiple applications of the chain rule.
+\begin{align*}
+  u = \frac{\partial\phi}{\partial x} = -U_\infty &+ \frac{\sigma}{2\pi}\frac{1}{\sqrt{(x-a)^2+y^2}}\left(\frac{1}{2}\right)\frac{2(x-a)}{\sqrt{(x-a)^2+y^2}} \\
+  &- \frac{\sigma}{2\pi}\frac{1}{\sqrt{(x+a)^2+y^2}}\left(\frac{1}{2}\right)\frac{2(x+a)}{\sqrt{(x+a)^2+y^2}}
+\end{align*}
+\begin{equation}
+  u = -U_\infty + \frac{\sigma}{2\pi}\frac{(x-a)}{\left[(x-a)^2 + y^2\right]} - \frac{\sigma}{2\pi}\frac{(x+a)}{\left[(x+a)^2 + y^2\right]}
+  \label{eq:16-26}
+\end{equation}
+
+The $y$-derivative of the potential yields the transverse velocity component:
+\begin{align}
+  v = \frac{\partial\phi}{\partial y} &= \frac{\sigma}{2\pi}\frac{1}{\sqrt{(x-a)^2+y^2}}\left(\frac{1}{2}\right)\frac{(2y)}{\sqrt{(x-a)^2+y^2}} \nonumber \\
+  &\qquad - \frac{\sigma}{2\pi}\frac{1}{\sqrt{(x+a)^2+y^2}}\left(\frac{1}{2}\right)\frac{(2y)}{\sqrt{(x+a)^2+y^2}} \nonumber \\
+  &= \frac{\sigma}{2\pi}\frac{(y)}{\left[(x-a)^2 + y^2\right]} - \frac{\sigma}{2\pi}\frac{(y)}{\left[(x+a)^2 + y^2\right]}
+  \label{eq:16-27}
+\end{align}
+
+In summary, the velocity field is given by the vector
+\begin{align}
+  \underline{v} &= \underline{\nabla}\phi = \begin{pmatrix} \dfrac{\partial\phi}{\partial x} \\[10pt] \dfrac{\partial\phi}{\partial y} \end{pmatrix} \nonumber \\[6pt]
+  &= \begin{pmatrix}
+    -U_\infty + \dfrac{\sigma}{2\pi}\dfrac{(x-a)}{\left[(x-a)^2 + y^2\right]} - \dfrac{\sigma}{2\pi}\dfrac{(x+a)}{\left[(x+a)^2 + y^2\right]} \\[12pt]
+    \dfrac{\sigma}{2\pi}\dfrac{(y)}{\left[(x-a)^2 + y^2\right]} - \dfrac{\sigma}{2\pi}\dfrac{(y)}{\left[(x+a)^2 + y^2\right]}
+  \end{pmatrix}
+  \label{eq:16-28}
+\end{align}
+
+\margintitle{Rankine oval}
+Figure 16.6 shows an example of the flow field generated by the superposition of parallel flow in negative $x$-axis direction, a source of strength $\sigma$, and a sink of strength $-\sigma$. Parallel, source, and sink flow are symmetric with respect to the $x$-axis. It is fair to assume that the flow resulting from superposition is symmetric to the $x$-axis as well, which is confirmed by the streamlines in Figure 16.6. A striking feature of the flow is the dividing streamline which splits the flow into two independent regions.
+\begin{itemize}
+  \item interior flow -- Fluid originating from the source is diverted toward the sink which swallows fluid at the same rate as it emanates from the source.
+  \item exterior flow -- The parallel flow (from right to left in Figure 16.6 is diverted around the interior flow between source and sink.
+\end{itemize}
+
+The dividing streamline encloses the interior flow. Since fluid particles never cross streamlines, no fluid exchange happens between interior and exterior flow. As a consequence, we may interpret the dividing streamline as a material body contour. The body is known as a Rankine oval or Rankine ovoid.
+
+We investigate the flow field and search for stagnation points, i.e.\ points at which the fluid velocity vanishes $|\underline{v}| = 0$. In order to find the coordinates $(x_s, y_s)^T$ of the stagnation points we use the conditions $u = 0$ and $v = 0$. Starting with the latter, the second component of Equation (16.28) yields the statement
+\begin{equation}
+  v = \frac{\sigma}{2\pi}\frac{(y_s)}{\left[(x_s-a)^2 + y_s^2\right]} - \frac{\sigma}{2\pi}\frac{(y_s)}{\left[(x_s+a)^2 + y_s^2\right]} = 0
+  \label{eq:16-29}
+\end{equation}
+
+\setcounter{figure}{5}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.82\columnwidth]{\subfix{figure/fig16-6-rankine-oval-flow}}
+  \caption{Flow field for a Rankine oval, a superposition of parallel flow, source, and sink}
+  \label{fig:16-6}
+\end{figure}
+
+The equality is satisfied for $a = 0$ or $y_s = 0$. $a = 0$ would put source and sink together at the origin and they would cancel each other. Only the parallel flow would remain. Therefore, stagnation points must be located on the $x$-axis with $y_s = 0$. This corresponds to the points where the dividing streamline splits and reunites.
+
+We exploit $y_s = 0$ and study the second condition:
+\begin{equation}
+  u = 0 = -U_\infty + \frac{\sigma}{2\pi}\frac{(x_s-a)}{\left[(x_s-a)^2 + y_s^2\right]} - \frac{\sigma}{2\pi}\frac{(x_s+a)}{\left[(x_s+a)^2 + y_s^2\right]}
+  \label{eq:16-30}
+\end{equation}
+With $y_s = 0$ this simplifies to
+\begin{align}
+  0 &= -U_\infty + \frac{\sigma}{2\pi}\frac{(x_s-a)}{\left[(x_s-a)^2\right]} - \frac{\sigma}{2\pi}\frac{(x_s+a)}{\left[(x_s+a)^2\right]} \nonumber \\
+  &= -U_\infty + \frac{\sigma}{2\pi}\left[\frac{(x_s+a) - (x_s-a)}{(x_s-a)(x_s+a)}\right] \nonumber \\
+  &= -U_\infty + \frac{\sigma}{2\pi}\left[\frac{2a}{(x_s^2 - a^2)}\right]
+  \label{eq:16-31}
+\end{align}
+
+\setcounter{figure}{6}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\columnwidth]{\subfix{figure/fig16-7-rankine-oval-velocity-pressure}}
+  \caption{Velocity and pressure distribution along the dividing streamline (Rankine oval, $U_\infty = 1.0\text{ m/s}$, $\sigma = 2\pi\text{ m}^2/\text{s}$)}
+  \label{fig:16-7}
+\end{figure}
+
+We solve this for the $x$-coordinates of the stagnation points:
+\begin{align}
+  U_\infty(x_s^2 - a^2) &= \frac{\sigma\,a}{\pi} \nonumber \\
+  x_s^2 &= \frac{\sigma\,a}{\pi\,U_\infty} + a^2 \nonumber \\
+  x_s &= \pm\sqrt{\frac{\sigma\,a}{\pi\,U_\infty} + a^2}
+  \label{eq:16-32}
+\end{align}
+
+For the values $U_\infty = 1.0\text{ m/s}$, $\sigma = 2\pi\text{ m}^2/\text{s}$, and $a = 1.0\text{ m}$ used in Figure 16.6, the half length of the Rankine oval is $x_s = 1.732\text{ m}$.
+
+\margintitle{Velocity distribution}
+Figure 16.7 illustrates velocity and pressure distribution along the dividing streamline. Far in front ($x \longrightarrow \infty$) and far behind ($x \longrightarrow -\infty$) the Rankine oval, the fluid flows in negative $x$-axis direction with velocity $\underline{v}^T = (-U_\infty, 0)$. Obviously, the velocity vanishes at the forward stagnation point $(+x_s, 0)$. The onflow splits at the stagnation point. While fluid is diverted up or down, it accelerates and reaches its maximum velocity at the largest width of the body at $x = 0$. For $-x_s < x < 0$, fluid decelerates until it reaches the aft stagnation point at $-x_s$. Behind the body fluid accelerates again until the disturbance of the source and sink pair has declined.
+
+\margintitle{Pressure distribution}
+The dimensionless pressure distribution follows from the Bernoulli equation for steady flow, Equation (15.44).
+\begin{equation}
+  C_p = \frac{p - p_\infty}{\frac{1}{2}\rho U_\infty^2} = 1 - \frac{|\underline{v}|^2}{U_\infty^2}
+  \label{eq:16-33}
+\end{equation}
+
+\setcounter{figure}{7}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.72\columnwidth]{\subfix{figure/fig16-8-dipole-creation}}
+  \caption{Creation of a dipole (doublet) by superposition of source and sink}
+  \label{fig:16-8}
+\end{figure}
+
+Obviously, we ignored the hydrostatic pressure in this by assuming it is constant in the plane of the flow.
+
+The actual computation of $C_p$ is quite tedious and a computer program has been employed to create the data in Figure 16.7. First, the dividing streamline was located by tracking a fluid particle over time through integration of the velocity vector. Next, the pressure coefficient has been computed using the stored locations and velocity values.
+
+\subsection{Dipole}
+
+\margintitle{Combination of source and sink}
+Imagine a source of strength $\sigma > 0$ is placed at the origin $\underline{q}^{(+)} = (0,0)^T$ and a sink of strength $-\sigma$ is placed further to the left on the negative $x$-axis at $\underline{q}^{(-)} = (-h,0)^T$. Figure 16.8 illustrates the setup.
+
+The combined velocity potential of the source/sink arrangement is
+\begin{equation}
+  \phi_{ss} = \frac{-\sigma}{2\pi}\ln\sqrt{(x+h)^2 + y^2} + \frac{\sigma}{2\pi}\ln\sqrt{x^2 + y^2}
+  \label{eq:16-34}
+\end{equation}
+If the distance $h$ is reduced to zero, source $+\sigma$ and sink $-\sigma$ will cancel each other, unless we keep the product of source strength and distance constant. We define the new parameter $\mu = \sigma\,h > 0$ and investigate the limit of the potential $\phi_{ss}$ (16.34) for $h \longrightarrow 0$.
+\begin{align}
+  \lim_{h \to 0}\phi_{ss} &= \lim_{h \to 0}\left[\frac{-\sigma\,h}{2\pi\,h}\left(\ln\sqrt{(x+h)^2 + y^2} - \ln\sqrt{x^2 + y^2}\right)\right] \nonumber \\
+  &= \frac{-\sigma\,h}{2\pi\,h}\lim_{h \to 0}\left[\ln\sqrt{(x+h)^2 + y^2} - \ln\sqrt{x^2 + y^2}\right] \nonumber \\
+  &= \frac{-\mu}{2\pi}\lim_{h \to 0}\left[\frac{\ln\sqrt{(x+h)^2 + y^2} - \ln\sqrt{x^2 + y^2}}{h}\right]
+  \label{eq:16-35}
+\end{align}
+The limit value of the term in square brackets looks like the definition of a first order partial derivative with respect to $x$.
+\[
+  \frac{\partial f}{\partial x} = \lim_{h \to 0}\frac{f(x+h) - f(x)}{h}
+\]
+In our case, the function is $f = \ln\sqrt{x^2 + y^2}$. Replacing the limit value in Equation (16.35) with the first order $x$-derivative results in a new potential which is known as dipole or doublet potential.
+\begin{align}
+  \phi_d &= \frac{-\mu}{2\pi}\frac{\partial}{\partial x}\left(\ln\sqrt{x^2 + y^2}\right) \label{eq:16-36} \\
+  &= \frac{-\mu}{2\pi}\frac{(x)}{(x^2 + y^2)} \label{eq:16-37}
+\end{align}
+
+Essentially, the dipole potential is the negative derivative of the source potential. Only, the source strength $\sigma$ is exchanged for the dipole strength $\mu$.
+
+\margintitle{2D dipole in polar coordinates}
+The dipole potential above may also be expressed in polar coordinates.
+\begin{equation}
+  \phi_d(r,\varphi) = \frac{-\mu}{2\pi}\frac{\cos(\varphi)}{r}
+  \label{eq:16-38}
+\end{equation}
+This follows from Equation (16.37) with the substitutions from Equation (15.28): $x = r\cos(\varphi)$ and $x^2 + y^2 = r^2$.
+
+The velocity field is defined in radial and tangential components as
+\begin{equation}
+  \underline{v}_d(r,\varphi) = \underline{\nabla}\phi_d(r,\varphi) = \frac{\mu}{2\pi}\begin{pmatrix} \dfrac{\cos(\varphi)}{r^2} \\[12pt] \dfrac{\sin(\varphi)}{r^2} \end{pmatrix} \qquad \text{for } \underline{q} = (0,0)^T
+  \label{eq:16-39}
+\end{equation}
+
+\margintitle{Cylinder flow}
+With the specific dipole strength of
+\begin{equation}
+  \mu = 2\pi\,U_\infty\,R^2
+  \label{eq:16-40}
+\end{equation}
+the velocity potential (16.38) becomes identical to the disturbance potential (17.25), which we will also find as part of the solution of a boundary value problem (see Chapter 17). The dipole potential, with axis in positive $x$-direction, combined with a parallel flow in negative $x$-axis direction represents the flow around a long cylinder of radius $R$. The velocity potential for the cylinder flow is equal to
+\begin{equation}
+  \phi_{\text{cyl}}(r,\varphi) = -U_\infty r\cos(\varphi) - \frac{U_\infty R^2}{r}\cos(\varphi)
+  \label{eq:16-41}
+\end{equation}
+in polar coordinates. In Cartesian coordinates we may state it as
+\begin{equation}
+  \phi_{\text{cyl}}(x,y) = -U_\infty x - U_\infty R^2\frac{x}{(x^2 + y^2)}
+  \label{eq:16-42}
+\end{equation}
+
+\margintitle{2D dipole potential}
+If the source point $\underline{q} = (\xi,\eta)^T$ is moved away from the origin, the potential of a dipole in Cartesian coordinates is equal to
+\begin{equation}
+  \phi_d = -\frac{\partial\phi_s}{\partial x} = \frac{-\mu}{2\pi}\frac{(x-\xi)}{\left[(x-\xi)^2 + (y-\eta)^2\right]}
+  \label{eq:16-43}
+\end{equation}
+
+Figure 16.9(a) shows the corresponding pattern of streamlines and equipotential lines. The curves form an orthogonal mesh, with sets of circles that are all tangent to two perpendicular lines through the source point.
+
+\margintitle{2D dipole velocity field}
+As before, the components of the velocity vector follow from the gradient of the dipole potential.
+\begin{equation}
+  \underline{v}_d = \underline{\nabla}\phi_d = \frac{\mu}{2\pi}\begin{pmatrix}
+    \dfrac{(x-\xi)^2 - (y-\eta)^2}{\left[(x-\xi)^2 + (y-\eta)^2\right]^2} \\[12pt]
+    \dfrac{2(x-\xi)(y-\eta)}{\left[(x-\xi)^2 + (y-\eta)^2\right]^2}
+  \end{pmatrix}
+  \label{eq:16-44}
+\end{equation}
+
+\margintitle{Dipole axis}
+Dipoles have a distinct axis. The dipole described by the potential in Equation (16.43) is moving fluid through the source point in positive $x$-axis direction. The axis of the dipole may be oriented in any direction $\underline{s}$. The directional derivative of the source potential in direction $-\underline{s}$ defines the corresponding dipole potential.
+\begin{equation}
+  \phi_d = -\frac{\partial\phi_s}{\partial s} = -\underline{s}^T \underline{\nabla}\phi_s
+  \label{eq:16-45}
+\end{equation}
+This equation is valid in two-dimensional and three-dimensional flow. For a directional vector
+\[
+  \underline{s} = \begin{pmatrix} \cos(\alpha) \\ \sin(\alpha) \end{pmatrix}
+\]
+with $|\underline{s}| = 1$ we get
+\begin{equation}
+  \phi_d = \frac{-\mu}{2\pi}\left[\frac{(x-\xi)\cos(\alpha)}{\left[(x-\xi)^2 + (y-\eta)^2\right]} + \frac{(y-\eta)\sin(\alpha)}{\left[(x-\xi)^2 + (y-\eta)^2\right]}\right]
+  \label{eq:16-46}
+\end{equation}
+The axis of the dipole depicted in Figure 16.9(b) is rotated by $\alpha = 65$ degrees with respect to the positive $x$-axis.
+
+\section{Singularity Distributions}
+
+\margintitle{Superposition of discrete singularities}
+Cylinder and Rankine oval flow serve as examples of flows around simple geometries modeled by superposition of velocity potentials. More complex flow patterns may be modeled by adding more singularities of varying strength. A closed body contour is usually obtained if the total strength of sources and sinks adds up to zero.
+
+\margintitle{Line and surface distributions}
+Rather than using discrete singularities, it is more efficient to distribute them along contours or boundary surfaces. Later we will use line distributions of sources and vortices to model the flow past thin lifting foils. Sources and dipoles play an important role in the numerical solution of potential flow problems. It can be shown that any potential flow may be represented by distributions of sources and dipoles over the boundaries of the fluid domain. For details see Katz and Plotkin (2001).
+
+\setcounter{figure}{8}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig16-9-planar-dipole-flows}}
+  \caption{Streamlines ($\psi = \text{const.}$) and isolines of velocity potential for planar dipole flows. Dipole is located at $(\xi,\eta) = (2.5, 1.3)^T$}
+  \label{fig:16-9}
+\end{figure}
+
+\subsection*{References}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Katz, J. and Plotkin, A. (2001). \emph{Low-speed aerodynamics}. Cambridge Aerospace Series. Cambridge University Press, New York, NY, second edition.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Rankine, W. (1881). Elementary demonstrations of principles relating to stream-lines. In Millar, W., editor, \emph{Miscellaneous scientific papers}, chapter XXXI., pages 522--529. Charles Griffin and Company, London. Originally published in \emph{The Engineer}, Otc. 16, 1868.\par}
+
+\section*{Self Study Problems}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Show that the two-dimensional source potential
+  \[
+    \phi_s(\underline{p},\underline{q}) = \frac{\sigma}{2\pi}\ln(r) \qquad \text{with } r = \sqrt{(x-\xi)^2 + (y-\eta)^2}
+  \]
+  satisfies the Laplace equation for $\underline{p} \neq \underline{q}$.
+
+  \item Demonstrate that the three-dimensional source potential
+  \[
+    \phi_s(\underline{p},\underline{q}) = \frac{-\sigma}{4\pi\,r} \qquad \text{with } r = \sqrt{(x-\xi)^2 + (y-\eta)^2 + (z-\zeta)^2}
+  \]
+  satisfies the Laplace equation for $\underline{p} \neq \underline{q}$.
+
+  \item Employ Equations (16.45) and (16.15) to derive the velocity potential of a three-dimensional dipole whose axis points in positive $x$-direction.
+
+  \item A vortex flow is irrotational in any area which excludes the vortex itself. Show that the circulation vanishes along an arbitrary path $C$ as shown in the figure below.
+  \begin{center}
+    \includegraphics[width=0.6\columnwidth]{\subfix{figure/fig16-ssp4-vortex-path}}
+  \end{center}
+\end{enumerate}
+
+\end{document}

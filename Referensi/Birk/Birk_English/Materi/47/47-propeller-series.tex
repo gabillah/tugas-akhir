@@ -1,0 +1,376 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+% ============================================================================
+%  BAB 47 -- PROPELLER SERIES  (satu file untuk seluruh bab)
+%  Isi: pengantar + Learning Objectives, Section 47.1 (Wageningen B-Series),
+%       47.2 (Wageningen B-Series Polynomials), 47.3 (Other Propeller Series)
+%       + References, Self Study Problems.
+%  Dapat dikompilasi sendiri (XeLaTeX) atau lewat ../../main.tex
+% ============================================================================
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{47}   % aktif hanya jika file ini dikompilasi sendiri
+\babSetup
+
+% =========================================================================
+%  BAB 47 -- PROPELLER SERIES  (disalin dari 47-591-599.pdf)
+% =========================================================================
+\setcounter{chapter}{46}
+\chapter{Propeller Series Data}
+\hdrBab{47}
+
+The propeller is an essential piece in most ship propulsion systems. Its performance characteristics have to be estimated early in the design because powering requirements of the ship and the resulting engine selection have repercussions on the ship's general layout. Naval architects aim to select a propeller which combines hull and propeller into a highly efficient propulsion system. Propeller series data is a very useful asset in this process. A propeller series is a set of propellers in which key propeller characteristics have been systematically varied. Many different propeller series have been developed over the years, and data has been published to varying degrees. In this chapter we concentrate on the Wageningen B-Series (Oosterveld and van Oossanen, 1975; Kuiper, 1992). The series covers a wide range of principal propeller characteristics. Its data is available in the form of charts and regression polynomials. References for other propeller series are presented at the end of the chapter.
+
+\section*{Learning Objectives}
+
+At the end of this chapter students will be able to:
+\begin{itemize}
+  \item understand the definition of systematic propeller series
+  \item compute propeller characteristics from regression polynomials
+  \item know about important propeller series
+\end{itemize}
+
+% =========================================================================
+%  47.1 Wageningen B-Series
+% =========================================================================
+\section{Wageningen B-Series}
+
+\margintitle{Origin}
+The Wageningen B-Series was developed in the middle of the 20th century and is the most extensive propeller series (Troost, 1938, 1940, 1951). Its name refers to the town Wageningen, which is the home of the Netherlands Ship Model Basin (NSMB). NSMB is now called MARIN (Maritime Research Institute Netherlands). In older books the series might be referred to as Troost series. The series encompasses a total of 120 propellers with systematic variations of number of blades $Z$, expanded area ratio $A_E/A_0$, and pitch--diameter ratio $P/D$. The Wageningen B-Series propeller had been among the first to use aerofoil shaped section profiles. Circular segment (ogival) sections have only been used from radius $x = 0.6$ to the blade tip. Figure~35.9 shows the blade sections within the expanded view. The propellers feature a 15 degree rake which is rather high by modern standards.
+
+\begin{table}[H]
+  \centering
+  \caption{Basic characteristics of the propellers in the Wageningen B-Series. For each combination of $Z$ and $A_E/A_0$ propellers with $P/D = 0.5, 0.6, 0.8, 1.0, 1.2$, and $1.4$ have been tested}
+  \label{tab:b_series_chars}
+  \small
+  \begin{tabular}{ccccccccccccc}
+    \hline
+    $Z$ & \multicolumn{12}{c}{expanded area ratios $A_E/A_0$} \\
+    \hline
+    2 & 0.30 & & & & & & & & & & & \\
+    3 & & 0.35 & & 0.50 & & 0.65 & & 0.80 & & & & \\
+    4 & & & 0.40 & & 0.55 & & 0.70 & & 0.85 & 1.00 & & \\
+    5 & & & & 0.45 & & 0.60 & & 0.75 & & & 1.05 & \\
+    6 & & & & & 0.50 & & 0.65 & & 0.80 & & & \\
+    7 & & & & & & 0.55 & & 0.70 & & 0.85 & & \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\margintitle{Data range}
+There are twenty different combinations of $Z$ and $A_E/A_0$, and for each of the combinations six pitch--diameter ratios have been tested. Table~\ref{tab:b_series_chars} summarizes the 20 basic combinations. Over the years propellers have been added to the series and several adjustments have been made. For instance, the first set of propellers with $Z = 4$ blades featured a reduction of the pitch by 20\% from radius $x = 0.475$ to the hub. This feature was removed for propellers with less or more than four blades. The original blade contour was widened later to improve cavitation characteristics. This shape was called the BB-Series and equations presented here refer to this form (Kuiper, 1992). The hydrodynamic characteristics of the Wageningen B-Series tests have been reported in graphical form as open water diagrams and as regression formulas. The set of data was extended with open water tests under cavitation conditions.
+
+% =========================================================================
+%  47.2 Wageningen B-Series Polynomials
+% =========================================================================
+\section{Wageningen B-Series Polynomials}
+
+\margintitle{Regression analysis}
+Oosterveld and van Oossanen (1975) present a detailed analysis of the available open water test results for the Wageningen B-Series. Coefficients are provided to retrieve blade and foil section shapes and to compute the thrust and torque coefficients as a function of the basic propeller characteristics diameter $D$, number of blades $Z$, expanded area ratio $A_E/A_0$, pitch--diameter ratio $P/D$, and the advance ratio $J$.
+
+For our studies in ship propulsion, we need the open water thrust and torque curves. Oosterveld and van Oossanen (1975) provide regression formulas for thrust and torque coefficients:
+\begin{align}
+  K_T &= \sum_{i=0}^{38} a_i\, J^{b_i} \left(\frac{P}{D}\right)^{c_i} \left(\frac{A_E}{A_0}\right)^{d_i} Z^{e_i} \label{eq:kt_poly} \\
+  K_Q &= \sum_{i=0}^{46} a_i\, J^{b_i} \left(\frac{P}{D}\right)^{c_i} \left(\frac{A_E}{A_0}\right)^{d_i} Z^{e_i} \label{eq:kq_poly}
+\end{align}
+The necessary coefficients $a_i$ and exponents $b_i$, $c_i$, $d_i$, and $e_i$ for the thrust coefficient $K_T$ are listed in Table~\ref{tab:kt_poly}. Coefficients and exponents for Equation~\eqref{eq:kq_poly} can be found in Table~\ref{tab:kq_poly}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig47-1-open-water-chart-b4-85}}
+  \caption{Open water chart for a Wageningen B-Series propeller with $Z = 4$ and $A_E/A_0 = 0.85$ derived from $K_T$ and $K_Q$ polynomials Equations~\eqref{eq:kt_poly} and~\eqref{eq:kq_poly}}
+  \label{fig:b4_85}
+\end{figure}
+
+The open water efficiency $\eta_O$ follows from Equation~(41.15): $\eta_O = (K_T/K_Q) J/(2\pi)$. Figure~\ref{fig:b4_85} shows an open water chart based on the polynomials. Note that the open water efficiency has its own scale on the right-hand side of the plot. The key `B4-85' used in the title identifies the propeller:
+\begin{itemize}
+  \item B obviously stands for Wageningen B-Series.
+  \item The number 4 indicates the number of blades $Z = 4$.
+  \item The value after the hyphen (or sometimes a dot) represents the expanded area ratio multiplied by 100, i.e.\ in Figure~\ref{fig:b4_85} it is $A_E/A_0 = 0.85$.
+\end{itemize}
+For example, B6.105 or B6-105 stand for a Wageningen B-Series propeller with $Z = 6$ blades and an expanded area ratio of $A_E/A_0 = 105/100 = 1.05$.
+
+Studying thrust, torque, and open water efficiency curves in Figure~\ref{fig:b4_85}, it is obvious that thrust and torque increase with increasing pitch--diameter ratio $P/D$. At the same advance coefficient $J$, a propeller with higher $P/D$ produces more thrust but also requires more torque, i.e.\ engine power. The picture is not quite as simple for the open water efficiency $\eta_O$. The maximum achievable open water efficiency also grows with the pitch--diameter ratio, at least for the range of $P/D$-values shown. However, for a given advance coefficient $J$, a higher pitch--diameter ratio might not necessarily provide a better open water efficiency. Compare the open water efficiency curves in Figure~\ref{fig:b4_85} at $J = 0.6$! The $\eta_O$-curve for $P/D = 0.8$ has the largest open water efficiency whereas the efficiencies for $P/D = 1.0$, $1.2$, and $1.4$ are smaller. Thus a propeller with high pitch--diameter ratio will be efficient only if it operates at a high advance coefficient. We will learn how to find the best combination of advance coefficient and pitch--diameter ratio in the following chapter.
+
+\begin{table}[H]
+  \centering
+  \caption{Factors and exponents for thrust coefficient polynomials of Wageningen B-Series propellers (Oosterveld and van Oossanen, 1975)}
+  \label{tab:kt_poly}
+  \scriptsize
+  \begin{tabular}{@{}rlcccc@{\qquad}rlcccc@{}}
+    \hline
+    \multicolumn{12}{c}{\textbf{Open Water Thrust Coefficient $K_T$}} \\
+    $i$ & $a_i$ & $b_i$ & $c_i$ & $d_i$ & $e_i$ & $i$ & $a_i$ & $b_i$ & $c_i$ & $d_i$ & $e_i$ \\
+    \hline
+     0 & $+0.00880496$ & 0 & 0 & 0 & 0 & 20 & $+0.010465$     & 1 & 6 & 2 & 0 \\
+     1 & $-0.204554$   & 1 & 0 & 0 & 0 & 21 & $-0.00648272$   & 2 & 6 & 2 & 0 \\
+     2 & $+0.166351$   & 0 & 1 & 0 & 0 & 22 & $-0.00841728$   & 0 & 3 & 0 & 1 \\
+     3 & $+0.158114$   & 0 & 2 & 0 & 0 & 23 & $+0.0168424$    & 1 & 3 & 0 & 1 \\
+     4 & $-0.147581$   & 2 & 0 & 1 & 0 & 24 & $-0.00102296$   & 3 & 3 & 0 & 1 \\
+     5 & $-0.481497$   & 1 & 1 & 1 & 0 & 25 & $-0.0317791$    & 0 & 3 & 1 & 1 \\
+     6 & $+0.415437$   & 0 & 2 & 1 & 0 & 26 & $+0.018604$     & 1 & 0 & 2 & 1 \\
+     7 & $+0.0144043$  & 0 & 0 & 0 & 1 & 27 & $-0.00410798$   & 0 & 2 & 2 & 1 \\
+     8 & $-0.0530054$  & 2 & 0 & 0 & 1 & 28 & $-0.000606848$  & 0 & 0 & 0 & 2 \\
+     9 & $+0.0143481$  & 0 & 1 & 0 & 1 & 29 & $-0.0049819$    & 1 & 0 & 0 & 2 \\
+    10 & $+0.0606826$  & 1 & 1 & 0 & 1 & 30 & $+0.0025983$    & 2 & 0 & 0 & 2 \\
+    11 & $-0.0125894$  & 0 & 0 & 1 & 1 & 31 & $-0.000560528$  & 3 & 0 & 0 & 2 \\
+    12 & $+0.0109689$  & 1 & 0 & 1 & 1 & 32 & $-0.00163652$   & 1 & 2 & 0 & 2 \\
+    13 & $-0.133698$   & 0 & 3 & 0 & 0 & 33 & $-0.000328787$  & 1 & 6 & 0 & 2 \\
+    14 & $+0.00638407$ & 0 & 6 & 0 & 0 & 34 & $+0.000116502$  & 2 & 6 & 0 & 2 \\
+    15 & $-0.00132718$ & 2 & 6 & 0 & 0 & 35 & $+0.000690904$  & 0 & 0 & 1 & 2 \\
+    16 & $+0.168496$   & 3 & 0 & 1 & 0 & 36 & $+0.00421749$   & 0 & 3 & 1 & 2 \\
+    17 & $-0.0507214$  & 0 & 0 & 2 & 0 & 37 & $+0.0000565229$ & 3 & 6 & 1 & 2 \\
+    18 & $+0.0854559$  & 2 & 0 & 2 & 0 & 38 & $-0.00146564$   & 0 & 3 & 2 & 2 \\
+    19 & $-0.0504475$  & 3 & 0 & 2 & 0 &    &                 &   &   &   &   \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\margintitle{Viscous scale effects}
+All model propellers in the series have a diameter of $D = 240\,\mathrm{mm}$ and some scale effects due to the model scale Reynolds numbers are expected. The polynomials~\eqref{eq:kt_poly} and~\eqref{eq:kq_poly} have been normalized to a Reynolds number $Re_{0.75}$ of $2 \cdot 10^6$. The Reynolds number $Re_{0.75}$ is based on the chord length at radius $x = 0.75$. As resultant flow speed the combined magnitude of axial and rotational speed is used and induced velocities are ignored.
+\begin{equation}\label{eq:re075}
+  Re_{0.75} = \frac{c_{0.75}\sqrt{v_A^2 + (0.75\,\pi\,n\,D)^2}}{\nu}
+\end{equation}
+The chord length $c_{0.75}$ at radius $x = 0.75$ may be estimated with Equation~\eqref{eq:chord_cx}.
+\begin{equation}\label{eq:chord_cx}
+  c(x) = C_r(x)\,\frac{D}{Z}\left(\frac{A_E}{A_0}\right)
+\end{equation}
+Values for the coefficient $C_r$ are listed in Table~\ref{tab:thickness_chord}.
+
+\margintitle{Full scale thrust and torque}
+The results from thrust and torque coefficient polynomials~\eqref{eq:kt_poly} and~\eqref{eq:kq_poly} should be corrected for the full scale Reynolds number. The correction may be computed via the ITTC procedure described in Chapter~42 (ITTC, 2014) or the following regression polynomials (Oosterveld and van Oossanen, 1975).
+\begin{align}
+  \Delta K_T &= \sum_{i=0}^{8}  a_i\, J^{b_i} \left(\frac{P}{D}\right)^{c_i} \left(\frac{A_E}{A_0}\right)^{d_i} Z^{e_i} \log_{10}(Re_{0.75} - 0.301)^{f_i} \label{eq:dkt_poly} \\
+  \Delta K_Q &= \sum_{i=0}^{12} a_i\, J^{b_i} \left(\frac{P}{D}\right)^{c_i} \left(\frac{A_E}{A_0}\right)^{d_i} Z^{e_i} \log_{10}(Re_{0.75} - 0.301)^{f_i} \label{eq:dkq_poly}
+\end{align}
+Coefficients for the Reynolds number corrections to thrust and torque coefficients are provided in Tables~\ref{tab:re_corr}(a) and~\ref{tab:re_corr}(b) respectively.
+
+\begin{table}[H]
+  \centering
+  \caption{Factors and exponents for torque coefficient polynomials of Wageningen B-Series propellers (Oosterveld and van Oossanen, 1975)}
+  \label{tab:kq_poly}
+  \scriptsize
+  \begin{tabular}{@{}rlcccc@{\qquad}rlcccc@{}}
+    \hline
+    \multicolumn{12}{c}{\textbf{Open Water Torque Coefficient $K_Q$}} \\
+    $i$ & $a_i$ & $b_i$ & $c_i$ & $d_i$ & $e_i$ & $i$ & $a_i$ & $b_i$ & $c_i$ & $d_i$ & $e_i$ \\
+    \hline
+     0 & $+0.00379368$ & 0 & 0 & 0 & 0 & 24 & $-0.0397722$    & 0 & 3 & 2 & 0 \\
+     1 & $+0.00886523$ & 2 & 0 & 0 & 0 & 25 & $-0.00350024$   & 0 & 6 & 2 & 0 \\
+     2 & $-0.032241$   & 1 & 1 & 0 & 0 & 26 & $-0.0106854$    & 3 & 0 & 0 & 1 \\
+     3 & $+0.00344778$ & 0 & 2 & 0 & 0 & 27 & $+0.00110903$   & 3 & 3 & 0 & 1 \\
+     4 & $-0.0408811$  & 0 & 1 & 1 & 0 & 28 & $-0.000313912$  & 0 & 6 & 0 & 1 \\
+     5 & $-0.108009$   & 1 & 1 & 1 & 0 & 29 & $+0.0035985$    & 3 & 0 & 1 & 1 \\
+     6 & $-0.0885381$  & 2 & 1 & 1 & 0 & 30 & $-0.00142121$   & 0 & 6 & 1 & 1 \\
+     7 & $+0.188561$   & 0 & 2 & 1 & 0 & 31 & $-0.00383637$   & 1 & 0 & 2 & 1 \\
+     8 & $-0.00370871$ & 1 & 0 & 0 & 1 & 32 & $+0.0126803$    & 0 & 2 & 2 & 1 \\
+     9 & $+0.00513696$ & 0 & 1 & 0 & 1 & 33 & $-0.00318278$   & 2 & 3 & 2 & 1 \\
+    10 & $+0.0209449$  & 1 & 1 & 0 & 1 & 34 & $+0.00334268$   & 0 & 6 & 2 & 1 \\
+    11 & $+0.00474319$ & 2 & 1 & 0 & 1 & 35 & $-0.00183491$   & 1 & 1 & 0 & 2 \\
+    12 & $-0.00723408$ & 2 & 0 & 1 & 1 & 36 & $+0.000112451$  & 3 & 2 & 0 & 2 \\
+    13 & $+0.00438388$ & 1 & 1 & 1 & 1 & 37 & $-0.0000297228$ & 3 & 6 & 0 & 2 \\
+    14 & $-0.0269403$  & 0 & 2 & 1 & 1 & 38 & $+0.000269551$  & 1 & 0 & 1 & 2 \\
+    15 & $+0.0558082$  & 3 & 0 & 1 & 0 & 39 & $+0.00083265$   & 2 & 0 & 1 & 2 \\
+    16 & $+0.0161886$  & 0 & 3 & 1 & 0 & 40 & $+0.00155334$   & 0 & 2 & 1 & 2 \\
+    17 & $+0.00318086$ & 1 & 3 & 1 & 0 & 41 & $+0.000302683$  & 0 & 6 & 1 & 2 \\
+    18 & $+0.015896$   & 0 & 0 & 2 & 0 & 42 & $-0.0001843$    & 0 & 0 & 2 & 2 \\
+    19 & $+0.0471729$  & 1 & 0 & 2 & 0 & 43 & $-0.000425399$  & 0 & 3 & 2 & 2 \\
+    20 & $+0.0196283$  & 3 & 0 & 2 & 0 & 44 & $+0.0000869243$ & 3 & 3 & 2 & 2 \\
+    21 & $-0.0502782$  & 0 & 1 & 2 & 0 & 45 & $-0.0004659$    & 0 & 6 & 2 & 2 \\
+    22 & $-0.030055$   & 3 & 1 & 2 & 0 & 46 & $+0.0000554194$ & 1 & 6 & 2 & 2 \\
+    23 & $+0.0417122$  & 2 & 2 & 2 & 0 &    &                 &   &   &   &   \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Coefficients for the estimate of maximum thickness and chord length of Wageningen B-Series propellers (Kuiper, 1992). For convenience values have been added at radii $x = 0.15$, $0.25$, and $0.75$ by interpolation}
+  \label{tab:thickness_chord}
+  \small
+  \begin{tabular}{cccc}
+    \hline
+    $x = r/R$ & $A_r$ & $B_r$ & $C_r$ \\
+    \hline
+    0.15  & 0.0588  & 0.00425  & 1.473 \\
+    0.20  & 0.0526  & 0.0040   & 1.600 \\
+    0.25  & 0.0495  & 0.00375  & 1.719 \\
+    0.30  & 0.0464  & 0.0035   & 1.832 \\
+    0.40  & 0.0402  & 0.0030   & 2.023 \\
+    0.50  & 0.0340  & 0.0025   & 2.163 \\
+    0.60  & 0.0278  & 0.0020   & 2.243 \\
+    0.70  & 0.0216  & 0.0015   & 2.247 \\
+    0.75  & 0.0185  & 0.00125  & 2.208 \\
+    0.80  & 0.0154  & 0.0010   & 2.132 \\
+    0.85  & 0.0123  & 0.00075  & 2.005 \\
+    0.90  & 0.0092  & 0.0005   & 1.798 \\
+    0.95  & 0.0061  & 0.00025  & 1.434 \\
+    0.975 & 0.00455 & 0.000125 & 1.122 \\
+    1.0   & 0.003   & 0.000    & 0.000 \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\margintitle{Thickness to chord length ratio}
+The ITTC procedure also requires the thickness to chord length ratio $t_{\max}/c$. The maximum thickness of the standard form is given by Equation~\eqref{eq:tmax}.
+\begin{equation}\label{eq:tmax}
+  t_{\max}(x) = D\bigl(A_r(x) - B_r(x)Z\bigr)
+\end{equation}
+Note that structural strength may require thicker blade sections in some cases. Values for the coefficients $A_r$ and $B_r$ are also found in Table~\ref{tab:thickness_chord}. The original data from Kuiper (1992) do not contain values for the radii $0.15$ (already within hub), $0.25$, and $0.75$. These values have been found by interpolation through the given data points.
+
+In contrast to the equivalent full scale correction in the ITTC method (see Equations~(42.11) and~(42.12)), $\Delta K_T$~\eqref{eq:dkt_poly} and $\Delta K_Q$~\eqref{eq:dkq_poly} are added to the values determined with Equations~\eqref{eq:kt_poly} and~\eqref{eq:kq_poly}.
+\begin{equation}\label{eq:kts_kqs_add}
+  K_{TS} = K_T + \Delta K_T \qquad K_{QS} = K_Q + \Delta K_Q
+\end{equation}
+The correction $\Delta K_Q$ should be negative and $\Delta K_T$ should be positive for Reynolds numbers $Re_{0.75} > 2 \cdot 10^6$.
+
+\begin{table}[H]
+  \centering
+  \caption{Factors and exponents for Reynolds number effects on thrust coefficient and torque coefficient of Wageningen B-Series propellers (Oosterveld and van Oossanen, 1975)}
+  \label{tab:re_corr}
+  \scriptsize\setlength{\tabcolsep}{1.6pt}
+  \begin{tabular}{@{}|r|l|c|c|c|c|c|@{\hspace{4pt}}r|l|c|c|c|c|c|@{}}
+    \hline
+    \multicolumn{7}{c}{\textbf{(a) Coefficients and exponents for thrust correction $\Delta K_T$}} & \multicolumn{7}{c}{\textbf{(b) Coefficients and exponents for torque correction $\Delta K_Q$}} \\
+    $i$ & $a_i$ & $b_i$ & $c_i$ & $d_i$ & $e_i$ & $f_i$ & $i$ & $a_i$ & $b_i$ & $c_i$ & $d_i$ & $e_i$ & $f_i$ \\
+    \hline
+    0 & $+0.000353485$  & 0 & 0 & 0 & 0 & 0 &  0 & $-0.000591412$  & 0 & 0 & 0 & 0 & 0 \\
+    1 & $-0.00333758$   & 2 & 0 & 1 & 0 & 0 &  1 & $+0.00696898$   & 0 & 1 & 0 & 0 & 0 \\
+    2 & $-0.00478125$   & 1 & 1 & 1 & 0 & 0 &  2 & $-0.0000666654$ & 0 & 6 & 0 & 1 & 0 \\
+    3 & $+0.000257792$  & 2 & 0 & 1 & 0 & 2 &  3 & $+0.0160818$    & 0 & 0 & 2 & 0 & 0 \\
+    4 & $+0.0000643192$ & 2 & 6 & 0 & 0 & 1 &  4 & $-0.000938091$  & 0 & 1 & 0 & 0 & 1 \\
+    5 & $-0.0000110636$ & 2 & 6 & 0 & 0 & 2 &  5 & $-0.00059593$   & 0 & 2 & 0 & 0 & 1 \\
+    6 & $-0.0000276305$ & 2 & 0 & 1 & 1 & 2 &  6 & $+0.0000782099$ & 0 & 2 & 0 & 0 & 2 \\
+    7 & $+0.0000954$    & 1 & 1 & 1 & 1 & 1 &  7 & $+0.0000052199$ & 2 & 0 & 1 & 1 & 1 \\
+    8 & $+0.0000032049$ & 1 & 3 & 1 & 2 & 1 &  8 & $-0.00000088538$& 1 & 1 & 1 & 1 & 2 \\
+      &                 &   &   &   &   &   &  9 & $+0.0000230171$ & 0 & 6 & 0 & 1 & 1 \\
+      &                 &   &   &   &   &   & 10 & $-0.00000184341$& 0 & 6 & 0 & 1 & 2 \\
+      &                 &   &   &   &   &   & 11 & $-0.00400252$   & 0 & 0 & 2 & 0 & 1 \\
+      &                 &   &   &   &   &   & 12 & $+0.000220915$  & 0 & 0 & 2 & 0 & 2 \\
+    \hline
+  \end{tabular}
+\end{table}
+
+% =========================================================================
+%  47.3 Other Propeller Series
+% =========================================================================
+\section{Other Propeller Series}
+
+This section briefly summarizes other propeller series with references for further study. An extensive summary of different propeller series is given in Carlton (2007).
+
+\margintitle{Gawn series}
+The Gawn series is a set of 37 three-bladed propellers with pitch--diameter ratios between $0.4$ and $2.0$ and expanded area ratios from $0.2$ to $1.1$ (Gawn, 1953). Its extended blade shapes are elliptical and only ogival sections have been used. Although the geometry is outdated, this series is important because its model propellers are exceptionally large with a diameter of $20\,\mathrm{in}$ ($508\,\mathrm{mm}$). The series data therefore has very little to no scale effects. In addition, the Gawn series also covers a wide pitch--diameter ratio which makes it applicable to high-speed and naval vessels. Blount and Hubble (1981) provide regression polynomials analog to the ones for the Wageningen B-Series. The polynomials are also published in Carlton (2007).
+
+\margintitle{King's College Admiralty (KCA) series}
+The open water tests for the Gawn series were conducted in a towing tank and performance under cavitation conditions was originally not investigated. However, Gawn and Burrill (1957) tested a set of 30 slightly smaller propellers with $16\,\mathrm{in}$ ($406.4\,\mathrm{mm}$) diameter in the cavitation tunnel of the King's College, Newcastle, UK\footnote{In 1963 King's College was renamed into University of Newcastle upon Tyne}. The series was conceived for fast naval vessels, hence the name King's College Admiralty or short KCA series. It is also referred to as Gawn-Burrill series. Nowadays it is mostly used as design basis for high-speed small craft.
+
+\margintitle{Newton--Rader series}
+Additional information for propeller performance under cavitation conditions may be derived from the Newton--Rader series (Newton and Rader, 1961). This series consists of 12 three-bladed propellers. Expanded area ratios of $A_E/A_0 = 0.48$, $0.71$, and $0.95$ have been tested each with four pitch--diameter ratios between $P/D = 1.04$ and $2.08$. This series is of interest for the design of small high-speed craft where significant cavitation is suspected.
+
+\margintitle{DTMB skewed propeller series}
+The effect of skew on the propeller was investigated by Boswell (1971). Open water and cavitation data is reported for four propellers with skews of $0$, $36$, $72$, and $108$ degree at the blade tip. No other propeller characteristics were modified besides the skew. Therefore, this mini-series is not suitable for propeller selection. Nevertheless, the propellers provide important test cases for computer codes that predict effects of skew on propeller performance.
+
+\margintitle{Ducted propellers, Ka-Series}
+Oosterveld (1970) conducted extensive open water and cavitation tests with ducted propellers, the so called Ka-Series. Regression polynomials are provided for thrust and torque of the propeller as well as the influence of the nozzle (duct). Four different nozzle types have been investigated.
+
+\margintitle{Controllable pitch propellers}
+Series data are limited for controllable pitch propellers. Data for three-bladed propellers can be found in Gutsche and Schroeder (1963) and Chu et al.\ (1979). Hansen (1967) reports data for five different controllable pitch propellers with four blades.
+
+MARIN recently added the Wageningen C- and D-Series to its portfolio which provide data for controllable pitch propellers with and without duct. Dang et al.\ (2013) provide some results in the form of charts but regression polynomials have not yet been released to the public.
+
+In the following two Chapters we will use propeller series data to select a suitable propeller for a ship. Chapter~48 explains the principal propeller selection tasks and process. Chapter~49 provides two extended examples.
+
+% =========================================================================
+%  References
+% =========================================================================
+\section*{References}
+\addcontentsline{toc}{section}{References}
+
+\begin{list}{}{\setlength{\leftmargin}{1.5em}\setlength{\itemindent}{-1.5em}\setlength{\parsep}{4pt}}\item[]
+Blount, D. and Hubble, E. (1981). Sizing segmental section commercially available propellers for small craft. In \textit{Transactions of SNAME}, volume~89. The Society of Naval Architects and Marine Engineers.
+
+Boswell, R. (1971). Design, cavitation performance, and open-water performance of series of research skewed propellers. Report 3339, Naval Ship Research Development Center, Washington, D.C.
+
+Carlton, J. (2007). \textit{Marine propellers and propulsion}. Butterworth-Heinemann, Oxford, United Kingdom.
+
+Chu, C., Chan, Z., She, Y., and Yuan, V. (1979). The 3-bladed JD-CPP series. In \textit{4\textsuperscript{th} Lips Propeller Symposium}, pages 53--82, Drunen, The Netherlands.
+
+Dang, J., van den Boom, H., and Ligtelijn, J. (2013). The Wageningen C- and D-series propellers. In \textit{Proc.\ of the FAST 2013 Conference}, Amsterdam, The Netherlands. Paper ID 61.
+
+Gawn, R. (1953). Effect of pitch and blade width on propeller performance. In \textit{Transactions of The Royal Institution of Naval Architects (RINA)}, volume~95. The Royal Institution of Naval Architects.
+
+Gawn, R. and Burrill, L. (1957). Effect of cavitation on the performance of a series of 16 in.\ model propellers. In \textit{Transactions of The Royal Institution of Naval Architects (RINA)}, volume~99. The Royal Institution of Naval Architects.
+
+Gutsche, F. and Schroeder, G. (1963). Freifahrversuche an Propellern mit festen und verstellbaren Fl\"ugeln `voraus' und `r\"uckw\"arts'. \textit{Schiffbauforschung}, 2(4):146--154.
+
+Hansen, E. (1967). Thrust and blade spindle torque measurements of five controllable pitch propeller designs for MSO 421. Report 2325, Naval Ship Research and Development Center, Washington, D.C.
+
+ITTC (2014). \textit{Open water test}. International Towing Tank Conference, Recommended Procedures and Guidelines 7.5-02-03-02.1. Revision 3.
+
+Kuiper, G. (1992). \textit{The Wageningen propeller series}. Publication 92-001. Maritime Research Institute Netherlands (MARIN), Wageningen, The Netherlands.
+
+Newton, R. and Rader, H. (1961). Performance data of propellers for high speed craft. In \textit{Transactions of The Royal Institution of Naval Architects (RINA)}, volume~103. The Royal Institution of Naval Architects.
+
+Oosterveld, M. (1970). \textit{Wake adapted ducted propellers}. NSBM Publication 345, Netherlands Ship Model Basin, Wageningen, The Netherlands. NSBM is now MARIN.
+
+Oosterveld, M. and van Oossanen, P. (1975). Further computer-analyzed data of the Wageningen B-screw series. \textit{International Shipbuilding Progress}, 22:251--261.
+
+Troost, L. (1938). Open water test series with modern propeller forms. \textit{Transactions of the North East Coast Institution of Engineers and Shipbuilders (NECIES)}, 54.
+
+Troost, L. (1940). Open water test series with modern propeller forms II. three bladed propellers. \textit{Transactions of the North East Coast Institution of Engineers and Shipbuilders (NECIES)}, 56.
+
+Troost, L. (1951). Open water test series with modern propeller forms III. Two bladed and five bladed propellers-- extension of the three and five bladed b-series. \textit{Transactions of the North East Coast Institution of Engineers and Shipbuilders (NECIES)}, 67.
+\end{list}
+
+% =========================================================================
+%  Self Study Problems
+% =========================================================================
+\section*{Self Study Problems}
+\addcontentsline{toc}{section}{Self Study Problems}
+
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=6pt]
+  \item The Wageningen B-Series was developed more than 50 years ago. Explain why it is still relevant.
+  \item Why are there polynomials to correct thrust and torque for full scale Reynolds numbers for the Wageningen B-Series but not for the Gawn series?
+  \item What is the Newton-Rader propeller series known for?
+  \item Implement the Wageningen B-Series polynomials as a program (use Python, Matlab, or similar) so that you can compute and visualize propeller open water characteristics. The following table provides some test data:
+\end{enumerate}
+
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabular}{rcccccc}
+    \hline
+    \textbf{Prop 1} & \multicolumn{6}{c}{$Z = 4,\; P/D = 0.7000,\; A_E/A_0 = 0.5500$} \\
+    \hline
+    $J$:       & 0.000000 & 0.200000 & 0.400000 & 0.600000 & 0.800000 & 1.000000 \\
+    $K_T$:     & 0.293034 & 0.235922 & 0.163956 & 0.080357 & $-0.011655$ & $-0.108858$ \\
+    $10K_Q$:   & 0.314941 & 0.265489 & 0.202513 & 0.125021 & 0.032021 & $-0.077478$ \\
+    \hline
+    \textbf{Prop 2} & \multicolumn{6}{c}{$Z = 5,\; P/D = 0.7000,\; A_E/A_0 = 0.5500$} \\
+    \hline
+    $J$:       & 0.000000 & 0.200000 & 0.400000 & 0.600000 & 0.800000 & 1.000000 \\
+    $K_T$:     & 0.304817 & 0.247985 & 0.173682 & 0.084871 & $-0.015485$ & $-0.124422$ \\
+    $10K_Q$:   & 0.325948 & 0.279672 & 0.218642 & 0.138134 & 0.033421 & $-0.100223$ \\
+    \hline
+    \textbf{Prop 3} & \multicolumn{6}{c}{$Z = 4,\; P/D = 0.9000,\; A_E/A_0 = 0.5500$} \\
+    \hline
+    $J$:       & 0.000000 & 0.200000 & 0.400000 & 0.600000 & 0.800000 & 1.000000 \\
+    $K_T$:     & 0.382545 & 0.327866 & 0.258221 & 0.176763 & 0.086647 & $-0.008971$ \\
+    $10K_Q$:   & 0.502623 & 0.442389 & 0.366125 & 0.273048 & 0.162376 & 0.033326 \\
+    \hline
+    \textbf{Prop 4} & \multicolumn{6}{c}{$Z = 5,\; P/D = 0.9000,\; A_E/A_0 = 0.7000$} \\
+    \hline
+    $J$:       & 0.000000 & 0.200000 & 0.400000 & 0.600000 & 0.800000 & 1.000000 \\
+    $K_T$:     & 0.413463 & 0.353818 & 0.276834 & 0.186159 & 0.085442 & $-0.021668$ \\
+    $10K_Q$:   & 0.550275 & 0.483373 & 0.396737 & 0.290990 & 0.166755 & 0.024655 \\
+    \hline
+    \textbf{Prop 5} & \multicolumn{6}{c}{$Z = 6,\; P/D = 1.0000,\; A_E/A_0 = 0.9500$} \\
+    \hline
+    $J$:       & 0.000000 & 0.200000 & 0.400000 & 0.600000 & 0.800000 & 1.000000 \\
+    $K_T$:     & 0.500113 & 0.434368 & 0.349707 & 0.250456 & 0.140944 & 0.025498 \\
+    $10K_Q$:   & 0.754051 & 0.666074 & 0.552772 & 0.420127 & 0.274123 & 0.120741 \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\end{document}

@@ -1,0 +1,359 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{29}
+\babSetup
+
+\setcounter{chapter}{28}
+\chapter{Resistance Test}
+\hdrBab{29}
+
+The resistance test is the first in a series of experiments which together provide the basis for a performance prediction of the full scale hull--propulsor system. This chapter summarizes the procedures for measuring the resistance of a scale model. It discusses test conditions, arrangements, data acquisition, and processing of the test results.
+
+\section*{Learning Objectives}
+At the end of this chapter students will be able to:
+\begin{itemize}
+  \item understand the purpose of resistance tests
+  \item prepare and set up resistance tests
+  \item process and interpret test results
+  \item calculate form factor and residuary resistance coefficient
+\end{itemize}
+
+\section{Test Procedure}
+\margintitle{Purpose}
+A resistance test serves two purposes:
+\begin{itemize}
+  \item determine the wave resistance coefficient $C_W$ as a function of Froude number, and
+  \item ascertain a form factor $k$.
+\end{itemize}
+
+Resistance tests are routinely performed to confirm the estimates of early ship design. However, strictly speaking, performance predictions could be done without a resistance test. Results of a load variation test may be used to substitute for the resistance test data. This will be discussed later in Section 43.4.
+
+\margintitle{ITTC 1978 performance prediction method}
+The resistance test is part of the ITTC 1978 performance prediction method. The procedure has been revised several times since 1978 and the reader is advised to consult the latest issues of the ITTC recommended procedures. The description here is based on the documents issued in 2017 (ITTC, 2011, 2017a,c,d).
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig29-1-model-setup}}
+  \caption{Ship model set up for resistance test}
+  \label{fig:29-1}
+\end{figure}
+
+\margintitle{Model setup}
+Figure~\ref{fig:29-1} shows a typical model setup for a resistance test. After water temperature and density have been measured, the model is ballasted to the desired volumetric displacement (see Section 26.2).
+
+Nowadays, resistance is measured with a load cell attached to the lower end of a stiff column which itself is fastened to the towing carriage. The towing force is transferred from the load cell to the model through a yoke. The yoke pivots in the vertical plane and allows the model to heave and pitch freely. The towing point is located at the intersection of the vertical line through the longitudinal center of buoyancy of the model and the extended line of the propeller shaft. That way, the towing force will not unduly change the attitude of the model. In some cases, shaft inclination might be too steep and alternative approaches are needed, e.g. use a line through the center of the thrust bearing as the height of the towing force attachment point.
+
+The pressure distribution over the hull of a ship underway changes compared to its hydrostatic equilibrium. A large area of lower pressure over the ship bottom causes most ships to sink deeper into the water. They also might trim slightly aft or forward depending on speed and hull shape. Linear transducers or heave potentiometers are used to measure sinkage close to the fore and aft perpendiculars. The two sinkage measurements enable us to compute mean sinkage and running trim angle.
+
+Guides at the forward and aft ends of the model keep the model in line with the center line of the tank. It is important that the guides do not impose any force in longitudinal direction (resistance) or vertical direction (sinkage, trim). They restrict only sway and yaw motion of the vessel.
+
+\margintitle{Data flow}
+Figure~\ref{fig:29-2} shows the principal data flow. During the tests environmental data related to the tank and the model are directly measured. See ITTC (2017c) for details.
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig29-2-data-flow}}
+  \caption{Measured and derived data in the resistance test}
+  \label{fig:29-2}
+\end{figure}
+
+\begin{itemize}
+  \item Tank water temperature $t_W$ is measured at least at the beginning and the end of a series of tests. Water temperature is taken at half the draft of the model with at least $0.1\,^{\circ}\text{C}$ of accuracy. In a long tank, temperature should be measured at several locations.
+
+  The temperature is needed to determine water density $\rho$ and kinematic viscosity $\nu$. See the tables in the ITTC Recommended Procedures (ITTC, 2011). If a hydrometer is available, the density should be measured directly.
+
+  \item The carriage speed $v_C$ is measured to within $0.1\%$ of the maximum speed or $3\text{ mm/s}$ whichever is larger. However, what we really need for our analysis is the model speed $v_M$ through the water. Unfortunately, $v_M$ is impractical to measure. Since we conduct our test in confined channels, influences of the tank walls and the tank bottom may have to be considered. Details will be discussed in the paragraphs on blockage correction below.
+
+  \item Resistance $R_{TM}$ is measured as a \textit{horizontal} towing force in line with the propeller shaft and at the longitudinal center of buoyancy location $LCB$. As mentioned, this arrangement avoids trim effects. The tow force should be measured within $0.2\%$ of the maximum capacity of the dynamometer (load cell) or $0.05\text{ N}$, whichever is larger (ITTC, 2017c).
+
+  \item Changes in vessel attitude are recorded as linear changes in vertical position $z_1$ and $z_2$ toward the aft and fore ends of the vessel. Mean dynamic sinkage $z_{VM}$ at $L_{PP}/2$ and trim angle $t_V$ are calculated from $z_1$ and $z_2$ (see page 350).
+\end{itemize}
+
+\margintitle{Maintaining preturbulence}
+Tests are conducted for several towing velocities covering the whole range of Froude numbers of interest for the full scale vessel. It is important to keep a relatively constant level of preturbulence in the towing tank water throughout the tests. After long periods of inactivity in the tank, water has settled down and its naturally appearing turbulence has diminished. The level of preturbulence is affecting the laminar--turbulent transition in the boundary layer. Resistance from repeated tests at the same speed will be in disagreement, if the levels of preturbulence have changed significantly. Therefore, it is custom to perform a higher speed run (without data recording) or drag a special fork through the water to attain preturbulence before the actual test sequence commences. Afterward, carriage speeds should not be simply increased from test to test, but alternate between high and low speeds.
+
+\margintitle{Steady state data}
+In each run the model has to be accelerated from zero to the actual speed. Due to the transient acceleration phase, certain fluctuations of the resistance can be expected even once a steady speed has been reached. The resistance $R_{TM}$ should be taken as the mean value of at least 5 cycles. The time window for averaging should consist of an integer number of full cycles.
+
+\section{Reduction of Resistance Test Data}
+\margintitle{Test results}
+As a result of the tests, we obtain a table with total resistance $R_{TM}(v_C)$, sinkage measurements $z_1(v_C)$, $z_2(v_C)$ as a function of carriage speed $v_C$. In a first step, the actual model speed through the water has to be determined from carriage speed and tank dimensions. Once the model speed $v_M$ is known, form factor and residuary resistance coefficient may be determined.
+
+\margintitle{Blockage correction}
+Obviously, a model moves at a speed relative to the towing tank walls which matches the carriage speed $v_C$. However, for the performance prediction the speed of a model relative to the surrounding fluid is the determining factor.
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig29-3-blockage-factor}}
+  \caption{Tank cross section area $A$ and blockage factor $m$}
+  \label{fig:29-3}
+\end{figure}
+
+As Figure~\ref{fig:29-3} illustrates, the cross section of the tank $A = bh$ narrows at the model slightly to $A - A_x$. $A_x$ is the maximum submerged sectional area of the model. Comparable to a flow in a narrowing pipe, the water will speed up around the model. You can also imagine the model pushing the water, which creates an indiscernible rise of the water ahead of the model, and thus causing a flow from bow to stern which is superimposed to the model movement. As a result of blockage, the relative velocity between model and the surrounding body of water is commonly higher than the carriage speed by a small fraction. How much faster mainly depends on the blockage factor $m = A_x / A$ and the depth Froude number $Fr_h = v / \sqrt{gh}$.
+
+\margintitle{Blockage correction and model speed}
+Most model basins have developed their own blockage correction methods considering their tank dimensions and the size of models they typically investigate. Blockage corrections are expressed as relative increase of model speed over carriage speed $\Delta v / v$. For typical towing tank cross sections and model sizes, the increase in velocity is typically less than $1\%$. The carriage velocity $v_C$ is augmented by the fractional increase $\Delta v / v$ to obtain the actual model speed $v_M$ relative to the surrounding water.
+\begin{equation}
+  v_M = v_C \left( 1 + \frac{\Delta v}{v} \right)
+  \label{eq:29-1}
+\end{equation}
+
+The former model basin Versuchsanstalt f\"ur Wasserbau und Schiffbau (VWS) in Berlin sometimes simply used $\Delta v / v = m$ which accounts for conservation of mass effects only (Schuster, 1952).
+
+\margintitle{Schuster's blockage correction}
+ITTC suggests three different blockage correction methods, two of which are fairly simple to implement (ITTC, 2017c). Schuster (1956) suggests to compute the blockage correction as a function of the blockage factor $m$, the depth Froude number $Fr_h$, and the ratio of viscous and total resistance.
+\begin{equation}
+  \frac{\Delta v}{v} = \frac{m}{1 - m - Fr_h^2} + \frac{2}{3} \left( 1 - \frac{R_{VM}}{R_{TM}} \right) Fr_h^{10}
+  \label{eq:29-2}
+\end{equation}
+
+The depth Froude number is defined as
+\begin{equation}
+  Fr_h = \frac{v_M}{\sqrt{g\,h}}
+  \label{eq:29-3}
+\end{equation}
+$h$ is the water depth in the towing tank at the time of the test. $R_{VM}$ is the total viscous resistance of the model.
+
+This obviously involves a `chicken or egg' dilemma. At this point, we only know the carriage speed $v_C$, but we should use the actual model speed $v_M$ to compute the depth Froude number $Fr_h$ (\ref{eq:29-3}) and to estimate the viscous model resistance $R_{VM}$. Due to the small differences in speed, it will not matter much, if we initially estimate the depth Froude number based on the carriage speed instead of the model speed.
+\begin{equation}
+  \tilde{F}r_h = \frac{v_C}{\sqrt{g\,h}}
+  \label{eq:29-4}
+\end{equation}
+
+Using this approximation, a first estimate for the model velocity is derived utilizing the first and dominant part of Schuster's formula (\ref{eq:29-2}):
+\begin{equation}
+  \tilde{v}_M = v_C \left( 1 + \frac{m}{1 - m - \tilde{F}r_h^2} \right)
+  \label{eq:29-5}
+\end{equation}
+
+Equipped with this approximate model speed, the depth Froude number is updated and the viscous resistance of the model is estimated:
+\begin{align}
+  &\text{Second depth Froude number estimate:} & Fr_h &= \frac{\tilde{v}_M}{\sqrt{g\,h}} \label{eq:29-6} \\
+  &\text{Reynolds number estimate:} & \tilde{R}e &= \frac{\tilde{v}_M L_{OS_M}}{\nu_M} \label{eq:29-7} \\
+  &\text{Friction coefficient:} & \tilde{C}_{FM} &= \frac{0.075}{\left[ \log_{10}(\tilde{R}e) - 2 \right]^2} \label{eq:29-8} \\
+  &\text{Viscous resistance estimate:} & R_{VM} &= \frac{1}{2} \rho_M \tilde{v}_M^2 S_M \tilde{C}_{FM} \label{eq:29-9}
+\end{align}
+
+The latter does not include a form factor as it is unknown at this point. However, since the depth Froude number should satisfy $Fr_h < 0.7$, the factor for the correction is small ($Fr_h^{10} < 0.029$). All quantities are now known, and Equations (\ref{eq:29-2}) and (\ref{eq:29-1}) may be employed to compute the speed correction. This process works well for moderate speeds with $Fr < 0.35$.
+
+\margintitle{Tamura's blockage correction}
+Another simple blockage correction method has been proposed by Tamura (1972). It computes the fractional increase in speed from the following formula:
+\begin{equation}
+  \frac{\Delta v}{v} = 0.67\, m \left[ \frac{L_{WL}}{B} \right]^{\frac{3}{4}} \frac{1}{\left( 1 - Fr_h^2 \right)}
+  \label{eq:29-10}
+\end{equation}
+
+Again, model speed follows from Equation (\ref{eq:29-1}). Tamura's blockage correction seems to overpredict the speed for the relatively small models of about $3\text{ m}$ length used in the towing tank at the University of New Orleans.
+
+\margintitle{Total resistance coefficient}
+With the actual model speed $v_M$ known, the measured resistance is converted into a dimensionless total resistance coefficient:
+\begin{equation}
+  C_{TM} = \frac{R_{TM}}{\frac{1}{2} \rho\, v_M^2\, S_M}
+  \label{eq:29-11}
+\end{equation}
+
+\textit{If} we would have been able to conduct the test under \textit{full dynamic similarity}, $C_{TM}$ would also apply to the full scale vessel. Unfortunately, this is \textit{not} the case.
+
+\margintitle{Dynamic trim and sinkage}
+During the test run, sinkage measurements are taken near stern and bow of the vessel. Figure~\ref{fig:29-4} shows the general setup. The lengths $L_1$ and $L_2$ mark the distances of the measurement points from midships $L_{PP}/2$.
+
+\margintitle{Trim angle}
+The trim angle $t_V$ follows from the ratio of difference in sinkage fore and aft and the distance between the measurement points.
+\begin{equation}
+  t_V = \tan^{-1} \left( \frac{-(z_2 - z_1)}{L_1 + L_2} \right)
+  \label{eq:29-12}
+\end{equation}
+
+If we use a right handed $<x, y, z>$-coordinate system with $x$-axis pointing forward and the $z$-axis pointing upwards, a positive trim angle $t_V > 0$ will cause the bow to trim down.
+
+\setcounter{figure}{3}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig29-4-sinkage-trim}}
+  \caption{Measurements and length definitions for the computation of sinkage and trim (sinkage and trim are exaggerated)}
+  \label{fig:29-4}
+\end{figure}
+
+\margintitle{Mean sinkage}
+Mean sinkage at midships follows from basic geometrical relationships.
+\begin{equation}
+  z_{VM} = z_1 + \left( \frac{z_2 - z_1}{L_2 + L_1} \right) L_1
+  \label{eq:29-13}
+\end{equation}
+
+Most vessels will have negative sinkage, i.e. they settle deeper into the water when underway. This effect is even more pronounced in shallow water and has to be considered when sailing fast in shallow waterways in order to prevent grounding.
+
+\section{Form Factor \texorpdfstring{$k$}{k}}
+\margintitle{Form factor}
+The form factor $k$ has been introduced to augment the flat plate frictional resistance coefficient $C_F$ to include the Reynolds number dependent viscous pressure resistance and form effects on the boundary layer itself. Once a form factor is known, the wave resistance coefficient\footnote{The residuary resistance coefficient $C_R$ was used instead of $C_W$ in editions of the ITTC recommended procedures and guidelines before 2017.} $C_W$ is found by solving
+\begin{equation}
+  C_{TM} = (1 + k) C_{FM} + C_W
+  \label{eq:29-14}
+\end{equation}
+for $C_W$:
+\begin{equation}
+  C_W = C_{TM} - (1 + k) C_{FM}
+  \label{eq:29-15}
+\end{equation}
+
+$C_{FM}$ is the ITTC 1957 model--ship correlation line coefficient for the Reynolds number $Re_M$ of the model test (2.18). Note that the Froude number is computed based on the waterline length $L_{WL}$, but the Reynolds number is computed based on the length over wetted surface $L_{OS}$.
+\begin{equation}
+  Fr = \frac{v_M}{\sqrt{g L_{WL_M}}} \qquad\qquad Re_M = \frac{v_M L_{OS_M}}{\nu_M}
+  \label{eq:29-16}
+\end{equation}
+
+\margintitle{Difficulties}
+Form factors $k$ are not universally applied because the uncertainty in their values is high. Among others, Gross (1975) lists the following difficulties:
+\begin{itemize}
+  \item low model speed means low Reynolds number. The boundary layer may be laminar and the danger of separation increases (which will not happen at the full scale vessel). Tripping the boundary layer into turbulent flow may be more difficult. If separation occurs, the increased resistance will cause the form factor to be too large. On the other hand, if the boundary flow becomes mostly laminar without separation form factors may become too small. This problem will be compounded for short models (large scale $\lambda$).
+  \item wave breaking may disturb the linearity of the data points used to find $k$. This is especially true for vessels with high block coefficient.
+  \item side wall effects may influence the form factor
+  \item bulbous bow and transom affect the linearity of the Prohaska data points
+  \item hull--propeller interaction may influence the form factor
+\end{itemize}
+
+If the form factor is set too high, resistance of the full scale vessel will be underpredicted, because the wave resistance estimate will be too low and vice versa. ITTC is discussing formulas for the form factor, but so far no formula has been found that consistently improves the performance prediction (see Gross (1975) and Section 18.1). The most reliable method to determine the form factor was suggested by Prohaska (1966) and is recommended by the ITTC.
+
+\margintitle{Prohaska's method}
+If no boundary layer separation occurs, the difference between total and viscous resistance is the wave resistance. Linear wave resistance theory predicts that for slow speeds $Fr < 0.2$ wave resistance is growing with the fourth power of the Froude number with a constant factor $\alpha$.
+\begin{equation}
+  C_W \approx \alpha Fr^4 \qquad \text{for } Fr < 0.2
+  \label{eq:29-17}
+\end{equation}
+
+This is confirmed by experimental results for Froude numbers $Fr < 0.2$. We substitute assumption (\ref{eq:29-17}) into Equation (\ref{eq:29-14}) and divide by the ITTC 1957 model--ship correlation coefficient $C_{FM}$.
+\begin{equation}
+  \frac{C_{TM}}{C_{FM}} = (1 + k) \frac{C_{FM}}{C_{FM}} + \alpha \frac{Fr^4}{C_{FM}}
+  \label{eq:29-18}
+\end{equation}
+
+Equation (\ref{eq:29-18}) may be interpreted as the equation of a straight line, where $b = (1 + k)$ becomes the $y$-intercept, $\alpha$ is the slope, and $x = \frac{Fr^4}{C_{FM}}$ is the variable.
+\begin{equation}
+  y = b + \alpha x
+  \label{eq:29-19}
+\end{equation}
+
+We plot left- and right-hand side of (\ref{eq:29-18}) as data points $(x_i, y_i) = \left( \frac{Fr^4}{C_{FM}}, \frac{C_{TM}}{C_{FM}} \right)$. According to Equations (\ref{eq:29-18}) and (\ref{eq:29-19}), the data points should align in a straight line for model speeds with $Fr < 0.2$ (Figure~\ref{fig:29-5}). ITTC recommends to use only data points in the range of $Fr \in [0.1, 0.2]$. If the speed is too low ($Fr < 0.1$), errors in the resistance measurements may lead to incorrect form factor predictions.
+
+\setcounter{figure}{4}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig29-5-prohaska-method}}
+  \caption{Method of Prohaska to determine the form factor $k$}
+  \label{fig:29-5}
+\end{figure}
+
+Holtrop (2001) suggests to carefully select the data used to compute the form factor. Data points $\left( C_{TM}/C_{FM},\, Fr^4/C_{FM} \right)$ which drop sharply for small $Fr^4/C_{FM}$ are an indication of possible laminar flow effects. If the Reynolds number becomes too small, the flow may become laminar again downstream of the turbulence generator (relaminarization). If data points $\left( C_{TM}/C_{FM},\, Fr^4/C_{FM} \right)$ rise sharply for small $Fr^4/C_{FM}$ values, it might be an indication of flow separation. However, rising values may also be caused by a transom that is too deeply submerged for low speeds and, consequently, creates significant pressure drag. The same is true for a partially submerged bulbous bow. Careful observation of flow and wave patterns during the tests is required to choose a suitable data set.
+
+\margintitle{Linear regression}
+The form factor can be determined graphically from the $y$-intercept or better by linear regression. Depending on how slow the model could be towed without flow separation, data may have to be extrapolated to $Fr \longrightarrow 0$ quite a bit. First, compute the mean values $\bar{x}$ and $\bar{y}$ of the used $x_i$ and $y_i$ values ($M$ pairs).
+\begin{align}
+  \bar{x} &= \frac{1}{M} \sum_{i=1}^{M} x_i = \frac{1}{M} \sum_{i=1}^{M} \frac{Fr_i^4}{C_{FM_i}} \label{eq:29-20} \\
+  \bar{y} &= \frac{1}{M} \sum_{i=1}^{M} y_i = \frac{1}{M} \sum_{i=1}^{M} \frac{C_{TM_i}}{C_{FM_i}} \label{eq:29-21}
+\end{align}
+
+The slope $\alpha$ is given by
+\begin{equation}
+  \alpha = \frac{\displaystyle\sum_{i=1}^{M} (x_i - \bar{x})(y_i - \bar{y})}{\displaystyle\sum_{i=1}^{M} (x_i - \bar{x})^2}
+  \label{eq:29-22}
+\end{equation}
+
+The $y$-intercept follows from
+\begin{equation}
+  b = \bar{y} - \alpha \bar{x}
+  \label{eq:29-23}
+\end{equation}
+and the form factor $k$ is
+\begin{equation}
+  k = b - 1
+  \label{eq:29-24}
+\end{equation}
+
+In some cases, the assumption $C_W = \alpha Fr^4$ does not work out. If the data points do not show a linear relationship, higher powers than 4, i.e. 5 or 6, may be tried.
+
+\margintitle{Full scale form factor}
+The form factor $k$ found for the model is also used for the full scale vessel. After all, $k$ expresses a form effect, and the shapes of model and full scale vessel ought to be identical. The boundary layers are, however, not similar. It is relatively thicker on the model. There is some evidence that the assumption $k_M = k_S$ is not entirely correct, but so far no consistent estimate for the scale effects on the form factor has been developed. Form factor values typically fall into the range $k \in [0.1, 0.4]$. Slender vessels tend to have smaller values than vessels with high block coefficient. The form factor will vary for the same vessel from loading condition to loading condition.
+
+\section{Wave Resistance Coefficient \texorpdfstring{$C_W$}{CW}}
+\margintitle{Wave resistance coefficient}
+Finally, with model speed $v_M$ and form factor $k$ known, we can extract the wave resistance coefficient $C_W$. If not yet done, compute the Reynolds number $Re_M$ for all model velocities $v_M$
+\begin{equation}
+  Re_M = \frac{v_M L_{OS_M}}{\nu_M}
+  \label{eq:29-25}
+\end{equation}
+which leads to the ITTC 1957 model--ship correlation coefficient
+\begin{equation}
+  C_{FM} = \frac{0.075}{\left[ \log_{10}(Re_M) - 2 \right]^2}
+  \tag{2.18}
+\end{equation}
+
+Finally, the wave resistance coefficient follows from Equation (\ref{eq:29-15}).
+\begin{equation}
+  C_W = C_{TM} - (1 + k) C_{FM}
+  \tag{29.15}
+\end{equation}
+
+\margintitle{Residuary resistance coefficient}
+In cases where a form factor cannot be found experimentally and the estimates do not apply, the residuary resistance coefficient $C_R$ replaces the wave resistance coefficient.
+\begin{equation}
+  C_R = C_{TM} - C_{FM} \qquad \text{without form factor}
+  \label{eq:29-26}
+\end{equation}
+
+\margintitle{Full scale wave resistance coefficient}
+Based on Froude's fundamental assumption that the residuary resistance depends only on the Froude number $Fr$, the wave resistance coefficient $C_W$ (or $C_R$) derived for the model is applied to the full scale vessel for the same Froude number and corresponding speed.
+\begin{equation}
+  C_W = C_{WM} = C_{WS}
+  \label{eq:29-27}
+\end{equation}
+
+A numerical example is presented at the end of the following chapter.
+
+\section{Skin Friction Correction Force \texorpdfstring{$F_D$}{FD}}
+\margintitle{Friction deduction force}
+An additional result of the resistance test is the skin friction correction force $F_D$ (ITTC, 2017b). For each run of the propulsion test, a skin friction correction $F_D$ is precomputed and applied to the model as an additional towing force. It corrects the otherwise excessive loading of the model propeller during the propulsion test.
+\begin{equation}
+  F_D = \frac{1}{2} \rho\, v_M^2\, S_M \left[ (1 + k)(C_{FM} - C_{FS}) - \Delta C_F \right]
+  \label{eq:29-28}
+\end{equation}
+
+Omission of the skin friction correction $\Delta C_F$ results in incorrect values for the hull--propeller interaction parameters (see Chapter 34).
+
+Of course, if the residuary resistance coefficient is determined with Froude's method ($k = 0$), the form factor is also omitted in the calculation of the skin friction deduction.
+\begin{equation}
+  F_D = \frac{1}{2} \rho\, v_M^2\, S_M \left[ (C_{FM} - C_{FS}) - \Delta C_F \right]
+  \label{eq:29-29}
+\end{equation}
+
+An alternative to applying a specific friction deduction force is to do tests with load variations on the propeller. We will get back to this when we discuss propulsion.
+
+\subsection*{References}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Gross, A. (1975). Form factor. In \textit{Proceedings of the 14\textsuperscript{th} ITTC}, pages 576--590, Ottawa, Canada. International Towing Tank Conference. Report of the Performance Committee, Appendix 4.\par
+Holtrop, J. (2001). Extrapolation of propulsion tests for ships with appendages and complex propulsors. \textit{Marine Technology}, 38(3):145--157.\par
+ITTC (2011). \textit{Fresh water and seawater properties}. International Towing Tank Conference, Recommended Procedures and Guidelines 7.5-02-01-03. Revision 2.\par
+ITTC (2017a). \textit{1978 ITTC performance prediction method}. International Towing Tank Conference, Recommended Procedures and Guidelines 7.5-02-03-01.4. Revision 4.\par
+ITTC (2017b). \textit{Propulsion/bollard pull test}. International Towing Tank Conference, Recommended Procedures and Guidelines 7.5-02-03-01.1. Revision 5.\par
+ITTC (2017c). \textit{Resistance test}. International Towing Tank Conference, Recommended Procedures and Guidelines 7.5-02-02-01. Revision 4.\par
+ITTC (2017d). \textit{Ship models}. International Towing Tank Conference, Recommended Procedures and Guidelines 7.5-01-01-01. Revision 4.\par
+Prohaska, C. (1966). A simple method for the evaluation of the form factor and the low speed wave resistance. In \textit{Proceedings of the 11\textsuperscript{th} ITTC}, pages 65--66, Tokyo, Japan. International Towing Tank Conference. Resistance Session, Written Contributions.\par
+Schuster, S. (1952). Untersuchungen \"uber Str\"omungs- und Widerstandsverh\"altnisse bei der Fahrt von Schiffen in beschr\"anktem Wasser. In \textit{Jahrbuch der Schiffbautechnischen Gesellschaft}, volume 46, pages 244--288. Springer-Verlag, Berlin.\par
+Schuster, S. (1956). Beitrag zur Frage der Kanalkorrektur bei Modellversuchen. \textit{Schiffstechnik/Ship Technology Research}, 3:93--96.\par
+Tamura, K. (1972). Study on the blockage correction. \textit{Journal of the Society of Naval Architects of Japan}, 1972(131):17--28.\par}
+
+\section*{Self Study Problems}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Summarize the data acquired during a resistance test and state the quantities derived from the measured data.
+  \item Discuss why models are ballasted based on weight rather than draft.
+  \item Why is the speed of the model relative to the surrounding water higher than the actual carriage speed?
+  \item Explain why the attitude changes for a moving ship compared to its position at rest.
+  \item Why is the form factor determined for the model also used for the full scale vessel?
+  \item What is the major difference between the residuary resistance coefficient and the wave resistance coefficient? What do they have in common?
+\end{enumerate}
+
+\end{document}

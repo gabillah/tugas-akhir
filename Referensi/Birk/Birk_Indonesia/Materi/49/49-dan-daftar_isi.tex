@@ -1,0 +1,26 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+% ============================================================================
+%  49-dan-daftar_isi.tex
+%  "main mini" Bab 49 (Propeller Design Examples): Daftar Isi + seluruh bab 49.
+%  Berkas  : 49-propeller-design.tex  (di folder yang sama dengan berkas ini)
+%
+%  Kompilasi (buka berkas ini di TeXworks, mesin XeLaTeX):
+%     XeLaTeX -> XeLaTeX
+% ============================================================================
+\documentclass[12pt,a4paper,oneside,openright,onecolumn]{book}
+\usepackage{subfiles}
+\input{../../preamble}
+
+\begin{document}
+\hdrBab{49}   % header halaman Daftar Isi = HULL--PROPELLER MATCHING EXAMPLES
+\frontmatter
+\clearpage
+\tableofcontents
+\clearpage
+
+\mainmatter
+
+\subfile{49-propeller-design}
+
+\end{document}

@@ -1,0 +1,1334 @@
+% ============================================================================
+%  preamble.tex  --  isi preamble ASLI Matematika.tex (tidak diubah),
+%  dipindah dari baris setelah \documentclass sampai sebelum \begin{document}.
+%  Dimuat oleh main.tex lewat  \input{\subfix{preamble}}.
+%  Satu-satunya tambahan: blok "PEMISAHAN FILE" di bagian paling bawah.
+% ============================================================================
+\newcommand{\hdrtopik}{GEOMETRI}\newcommand{\hdrsize}{\normalsize}
+\raggedbottom
+ 
+% ==============================
+%  \section*{PACKAGES UTAMA}%
+% ==============================
+ 
+% --- Encoding & Font ---
+%  \subsection*{Encoding \& Font}%
+\usepackage{fontspec}           % Font selection untuk XeLaTeX
+\usepackage{comment}            % Block comment dengan environment \begin{comment}
+\usepackage{fontawesome5}       % Ikon FontAwesome 5 (\faGithub, \faEnvelope, dst.)
+ 
+% --- Layout Halaman ---
+%  \subsection*{Layout Halaman}%
+\usepackage{geometry}           % Pengaturan margin dan ukuran halaman
+%\usepackage{showframe}          % Tampilkan garis batas margin di PDF (debug layout)
+%\usepackage{layout}             % \layout command: cetak diagram visual margin (debug)
+\usepackage{pdflscape}
+\usepackage{afterpage}
+ 
+% --- Header & Footer ---
+%  \subsection*{Header \& Footer}%
+\usepackage{fancyhdr}           % Custom header dan footer
+ 
+% --- Teks & Paragraf ---
+%  \subsection*{Teks \& Paragraf}%
+\usepackage{setspace}           % Pengaturan spasi baris
+\usepackage{indentfirst}        % Indentasi paragraf pertama
+\usepackage[none]{hyphenat}     % Nonaktifkan hyphenation
+\setlength{\emergencystretch}{3em}
+ 
+% --- Matematika ---
+%  \subsection*{Matematika}%
+\usepackage{amsmath}            % AMS math
+% Taruh setelah \usepackage{amsmath}
+\setlength{\abovedisplayskip}{1.15pt}
+\setlength{\belowdisplayskip}{1.15pt}
+\setlength{\abovedisplayshortskip}{1.15pt}
+\setlength{\belowdisplayshortskip}{1.15pt}
+\usepackage{amssymb}            % Simbol AMS
+\usepackage{amsthm}             % \theoremstyle, \newtheorem, \newtheorem* (theorem-like environments)
+\usepackage{cancel}             % \cancelto untuk pencoretan suku orde tinggi / nol (dipakai Bab 21)
+\allowdisplaybreaks             % Izinkan page break di dalam align environment
+ 
+% --- Kotak Berwarna (tcolorbox) ---
+%  \subsection*{tcolorbox}%
+% Diperlukan oleh \tcbset{...} di seksi CUSTOM COMMANDS.
+% Opsi "most" memuat semua library umum (breakable, skins, hooks, dst.).
+\usepackage[most]{tcolorbox}
+ 
+% --- Bingkai Gabungan (mdframed) ---
+%  \subsection*{mdframed}%
+% Dipakai KHUSUS untuk bingkai gabungan satu nomor soal di bagian Latihan
+% Soal (lihat "COUNTER & ENVIRONMENT SOAL"). Bagian ini SENGAJA tidak pakai
+% tcolorbox: cukup garis tipis sudut tajam, tanpa fitur judul/warna latar
+% tcolorbox yang lebih berat. "etoolbox" dipakai untuk \AtBeginEnvironment,
+% supaya \item di dalam enumerate/itemize bersarang (opsi pilihan ganda)
+% tidak ikut memicu buka/tutup bingkai.
+%\usepackage{mdframed}
+\usepackage[framemethod=tikz]{mdframed}   % tikz: agar backgroundcolor=none valid (latar transparan)
+\usepackage{etoolbox}
+ 
+% --- Kimia ---
+% \subsection*{Kimia}
+\usepackage{chemfig}                % Struktur molekul (berbasis TikZ)
+\usepackage[version=4]{mhchem}      % Formula dan persamaan reaksi kimia
+\usepackage{chemmacros}             % Reaksi skema: \schemestart ... \schemestop
+% --- Pengaturan chemfig global ---
+\setchemfig{
+  atom sep       = 2.0em,   % panjang ikatan
+  bond offset    = 2pt,
+  double bond sep= 3pt,
+  bond style     = {line width=0.6pt},
+}
+ 
+% --- Gambar ---
+%  \subsection*{Gambar}%
+\usepackage{graphicx}           % Import gambar
+\usepackage{float}              % Kontrol posisi float (opsi [H])
+\usepackage[justification=centering]{caption}  % Kustomisasi caption, rata tengah
+\DeclareCaptionLabelSeparator{space}{ }         % Separator: spasi saja, bukan ": "
+\captionsetup{labelseparator=space, labelfont=bf}             % Terapkan separator spasi ke semua caption
+\usepackage{subcaption}         % Sub-caption untuk sub-figure (jangan load subfig)
+% CATATAN: subcaption tidak boleh dipakai bersamaan dengan subfig.
+\usepackage{pgf}                % Base untuk TikZ
+\usepackage{tikz}               % Gambar inline TikZ
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc, shapes.misc, automata, decorations.pathmorphing, angles, decorations.markings}
+ 
+% --- Tabel ---
+%  \subsection*{Tabel}%
+\usepackage{array}              % Kolom tabel yang lebih fleksibel
+\usepackage{longtable}          % Tabel panjang multi-halaman
+\usepackage{tabularx}           % Tabel dengan kolom lebar fleksibel (X)
+\usepackage{multirow}           % Sel tabel multi-baris
+\usepackage{booktabs}            % \toprule, \midrule, \bottomrule (dipakai Bab 23, 31, 32, 34, 35, 44, 46)
+\usepackage{multicol}           % Kolom ganda (Index)
+\usepackage{hhline}             % Garis horisontal ganda dalam tabel
+ 
+% --- Warna ---
+%  \subsection*{Warna}%
+% PERBAIKAN: opsi "dvipsnames" ditambahkan agar warna seperti BrickRed
+% (dipakai di listing/tcolorbox) dikenali xcolor. Baris asli dipertahankan:
+%\usepackage[table]{xcolor}      % Pengelolaan warna (dengan dukungan warna tabel)
+\usepackage[table,dvipsnames]{xcolor}      % Pengelolaan warna (dengan dukungan warna tabel + dvipsnames)
+
+% --- Sorotan Kuning di dalam align/align* ---
+%  \subsection*{Sorotan kuning}%
+% Pemakaian di dalam align*: bungkus tiap sel yang ingin disorot, mis.
+%   \kuning{\angle BAD} &\kuning{{}= \angle BDA} && \kuning{(BA = BD)} \\
+% Tanda "{}" di depan "=" menjaga jarak tanda sama dengan di dalam kotak.
+% Celah antarkolom align tetap putih, jadi hasilnya berupa blok-blok kuning.
+\newcommand{\kuning}[1]{{\setlength{\fboxsep}{1pt}\colorbox{yellow}{$\displaystyle #1$}}}
+ 
+% --- Referensi & Hyperlink ---
+%  \subsection*{Referensi \& Hyperlink}%
+% --- Bibliografi: natbib + BibTeX (tanpa Biber) ---
+% Compile order di TeXworks: XeLaTeX -> BibTeX -> XeLaTeX -> XeLaTeX
+% MASALAH: natbib mode [authoryear] konflik dengan entry "IEEEexample:BSTcontrol"
+% di references.bib yang tidak memiliki field author/year. natbib mencetak error:
+%   "Bibliography not compatible with author-year citations."
+% SOLUSI A (direkomendasikan): hapus atau pindahkan entry IEEEexample:BSTcontrol
+%   dari references.bib — entry itu hanya template kontrol IEEEtran, bukan referensi nyata.
+% SOLUSI B (darurat, aktif di bawah): tambah opsi [numbers] agar natbib tidak memaksa
+%   format author-year untuk semua entry. Namun ini mengubah gaya sitasi ke numerik.
+%   Jika tetap ingin author-year, gunakan SOLUSI A.
+% Baris asli (dipertahankan sebagai komentar):
+%   \usepackage[authoryear,sort,round]{natbib}
+%   \usepackage[authoryear,sort,round,nonamebreak]{natbib}   % (gaya lama: author-year)
+%   \bibliographystyle{apalike}                                % (gaya lama: APA-like)
+\usepackage[numbers,sort&compress,square]{natbib}  % Sitasi numerik: [1], [2], [1--3]
+\bibliographystyle{unsrt}                          % Nomor sesuai urutan kemunculan sitasi
+ 
+\usepackage{hyperref}           % Hyperlink dalam PDF
+\usepackage{pdfpages}           % Include halaman PDF eksternal (cover standalone)
+\hypersetup{
+  colorlinks = true,            % Link berwarna (bukan kotak)
+  linkcolor  = blue,           % Warna link internal
+  citecolor  = blue,           % Warna sitasi
+  urlcolor   = blue,           % Warna URL
+}
+ 
+% --- Daftar & Enumerasi ---
+%  \subsection*{Daftar \& Enumerasi}%
+\usepackage{enumitem}           % Kontrol layout daftar
+\setlist{
+  topsep    = 0pt,
+  partopsep = 0pt,
+  parsep    = 0pt,
+  itemsep   = 4.6pt,
+}
+ 
+% --- Kode Program ---
+%  \subsection*{Kode Program}%
+\usepackage{listings}           % Tampilkan source code dengan syntax highlighting
+\lstset{
+  language=C++,                 % Bahasa default: C++
+  basicstyle=\ttfamily\small,   % Font monospace ukuran kecil
+  keywordstyle=\color{RoyalBlue}\bfseries,       % Keyword
+  commentstyle=\color{ForestGreen}\itshape,        % Komentar miring
+  stringstyle=\ttfamily\color{BrickRed},        % String monospace
+  numbers=left,                 % Nomor baris di kiri
+  numberstyle=\color{gray}\tiny,            % Ukuran nomor baris
+  numbersep=8pt,                % Jarak nomor ke kode
+  frame=single,                 % Kotak border di sekeliling kode
+  breaklines=true,              % Bungkus baris panjang otomatis
+  tabsize=4,                    % Ukuran tab
+  showstringspaces=false,       % Jangan tampilkan spasi dalam string
+  % MASALAH: captionpos=a bukan nilai valid; nilai yang diterima adalah b (bottom) atau t (top).
+  % Ganti dengan captionpos=b (caption di bawah) atau captionpos=t (di atas).
+  captionpos=b,                 % Posisi caption (b=bawah, t=atas)
+  breakatwhitespace=false,
+  breakindent=20pt,          % indentasi lanjutan baris
+  postbreak=\mbox{\textcolor{red}{$\hookrightarrow$}\space},  % tanda panah di ujung break
+  columns=flexible,          % spasi antar karakter lebih fleksibel
+  mathescape=true,           % izinkan inline math $...$ di dalam lstlisting
+}
+ 
+% --- Algoritma ---
+%  \subsection*{Algoritma}%
+% KONFLIK: algorithm + algorithm2e TIDAK boleh dimuat bersamaan.
+% Keduanya mendefinisikan \algorithm → error "Command already defined".
+%
+% PILIHAN A (aktif): algorithmicx style (gaya \begin{algorithm} + \begin{algorithmic})
+%   → \usepackage{algorithm} + \usepackage{algpseudocode}
+%   → Perintah: \Require, \Ensure, \State, \If, \For, \While, \Return, dst.
+%
+% PILIHAN B (nonaktif): algorithm2e style (gaya \KwIn, \KwOut, \For...\{}...)
+%   → \usepackage[ruled,linesnumbered,algochapter]{algorithm2e}
+%   → Untuk beralih: komentari Pilihan A, aktifkan Pilihan B.
+%
+% ---- PILIHAN A (AKTIF) ----
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\algrenewcommand\algorithmicrequire{\textbf{Masukan:}}
+\algrenewcommand\algorithmicensure{\textbf{Keluaran:}}
+% Penggunaan Pilihan A:
+%   \begin{algorithm}[H]
+%     \caption{Judul Algoritma}
+%     \begin{algorithmic}[1]
+%       \Require input $x$
+%       \Ensure  output $y$
+%       \For{$i \leftarrow 1$ \textbf{to} $n$}
+%         \State lakukan sesuatu
+%       \EndFor
+%     \end{algorithmic}
+%   \end{algorithm}
+%
+% ---- PILIHAN B (NONAKTIF — aktifkan dengan hapus tanda % di bawah, komentari Pilihan A) ----
+%\usepackage[ruled,linesnumbered,algochapter]{algorithm2e}
+%\SetAlgorithmName{Algoritma}{algoritma}{Daftar Algoritma}
+%\SetAlgoCaptionSeparator{\space}
+% Penggunaan Pilihan B:
+%   \begin{algorithm}[H]
+%     \caption{Judul Algoritma}
+%     \KwIn{Input: $x$}
+%     \KwOut{Output: $y$}
+%     \For{$i \leftarrow 1$ \KwTo $n$}{
+%       lakukan sesuatu\;
+%     }
+%   \end{algorithm}
+ 
+% --- Heading ---
+%  \subsection*{Heading}%
+\usepackage{titlesec}           % Kontrol format heading
+ 
+% --- Daftar Isi ---
+%  \subsection*{Daftar Isi}%
+\usepackage{tocloft}            % Kontrol format entri daftar isi
+\usepackage{tocbibind}          % Masukkan daftar pustaka ke daftar isi otomatis
+ 
+ 
+% =========================
+%  \section*{PENGATURAN FONT}%
+% =========================
+ 
+% --- Font Utama: Times New Roman ---
+% File font ada di C:\Windows\Fonts
+\setmainfont{Times New Roman}   % Font body untuk semua bab, seksi, dan teks
+ 
+% --- Font Cover: Trebuchet MS ---
+% Dideklarasikan sebagai font family bernama \trebuchet
+% Penggunaan di cover: {\trebuchet ...}
+\newfontfamily\trebuchet{Trebuchet MS}
+ 
+ 
+% ==============================
+%  \section*{PENGATURAN SPASI \& PARAGRAF}%
+% ==============================
+ 
+\setstretch{1.15}               
+ 
+\setlength{\parindent}{0.9cm}
+ 
+ 
+% ==============================
+%  \section*{PENGATURAN GEOMETRY}%
+% ==============================
+ 
+% PERUBAHAN: margin diubah sesuai permintaan (halaman 2 kolom DAN daftar isi 1 kolom
+% memakai margin yang sama). Dokumen memakai opsi oneside, sehingga
+% inner = margin kiri dan outer = margin kanan.
+% Baris asli dipertahankan sebagai komentar di bawah (tidak dihapus):
+%\geometry{
+%  top    = 3cm,
+%  bottom = 3cm,
+%  inner  = 3cm,
+%  outer  = 9cm,
+%}
+% PERUBAHAN: inner=4cm, outer=3cm, top=bottom=3cm (oneside, 1 kolom). Versi sebelumnya (inner=outer=1cm) dikomentari:
+%\geometry{top=3cm, bottom=3cm, inner=1cm, outer=1cm}
+\geometry{
+  top        = 3cm,
+  bottom     = 3cm,
+  inner      = 4cm,
+  outer      = 3cm,
+  headheight = 24pt,
+}
+ 
+ 
+% ==============================
+%  \section*{PENGATURAN TWOCOLUMN}%
+% ==============================
+ 
+% Isi buku (frontmatter definisi, semua bab, daftar pustaka) tampil 2 KOLOM:
+% kelas dokumen memakai opsi [twocolumn] (lihat main.tex dan berkas *-dan-daftar_isi.tex).
+% Daftar isi otomatis 1 KOLOM: \tableofcontents pada kelas book berpindah ke
+% \onecolumn lalu kembali ke \twocolumn setelah daftar isi selesai.
+% GARIS VERTIKAL di tengah antara kolom kiri dan kolom kanan dibuat oleh
+% \columnseprule di bawah ini (hanya tampil di halaman 2 kolom, tidak di daftar isi).
+\setlength{\columnsep}{0.4cm}       % Jarak antar kolom
+\setlength{\columnseprule}{0.4pt} % Ketebalan garis pemisah antar kolom (0pt = tanpa garis, warna default = hitam/warna teks)
+ 
+ 
+% ==============================
+%  \section*{PENGATURAN WARNA}%
+% ==============================
+ 
+\definecolor{tableheader}{RGB}{173, 216, 230}  % Biru muda untuk header tabel
+ 
+ 
+% ==============================
+%  \section*{PENGATURAN DAFTAR ISI}%
+% ==============================
+ 
+% Kedalaman entri yang ditampilkan di daftar isi
+% 0=chapter, 1=section, 2=subsection, 3=subsubsection
+\setcounter{tocdepth}{3}
+ 
+% Dots untuk semua level
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsubsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftdotsep}{1.5}  % Makin kecil = makin rapat
+ 
+% Format label chapter: tanpa prefix "BAB" (template artikel)
+\renewcommand{\cftchappresnum}{} %{BAB }
+\renewcommand{\cftchapaftersnum}{}
+\setlength{\cftchapnumwidth}{1.6cm}
+
+% --- CHECKBOX di Daftar Isi DAN di judul isi (chapter/section/subsection/soal) ---
+% (Di isi buku, \checkbox dipasang pada label \titleformat{\chapter,\section,\subsection,\subsubsection}
+%  dan pada label environment soalblok, tepat di kiri penomoran.)
+% Setiap entri Daftar Isi (\chapter, \section, \subsection, \subsubsection, dan
+% entri \addcontentsline seperti "Soal No. ...") diberi kotak centang kosong
+% (\checkbox) DIDEMPETKAN tepat di sebelah kiri penomoran entri tersebut, mengikuti
+% indentasi tiap tingkat (bukan di tepi kiri halaman).
+%   - \checkbox       : kotak kosong 2.4 mm (warna hitam, tidak ikut warna link)
+%   - \tocchkgap      : jarak kotak ke nomor/judul
+%   - \tocchkwidth    : lebar kotak + jarak; ditambahkan ke lebar kolom nomor
+%                       (\cft...numwidth) agar judul tetap sejajar seperti semula
+% Dipasang lewat \cft<tingkat>font (dijalankan tocloft tepat sebelum nomor/judul
+% entri), sehingga entri tanpa nomor (Soal, Daftar Pustaka, \chapter*) ikut mendapat kotak.
+\newlength{\tocchkgap}
+\setlength{\tocchkgap}{1.5mm}
+\newlength{\tocchkwidth}
+\setlength{\tocchkwidth}{4mm}
+\newcommand{\checkbox}{%
+  \begingroup
+    \fboxsep=0pt \fboxrule=0.4pt
+    \textcolor{black}{\raisebox{-0.2ex}{\fbox{\rule{0pt}{2.4mm}\rule{2.4mm}{0pt}}}}%
+  \endgroup}
+\newcommand{\tocchkbox}{\checkbox\hspace{\tocchkgap}}
+
+\addtolength{\cftchapnumwidth}{\tocchkwidth}
+\addtolength{\cftsecnumwidth}{\tocchkwidth}
+\addtolength{\cftsubsecnumwidth}{\tocchkwidth}
+\addtolength{\cftsubsubsecnumwidth}{\tocchkwidth}
+
+\renewcommand{\cftchapfont}{\tocchkbox\bfseries}
+\renewcommand{\cftsecfont}{\tocchkbox}
+\renewcommand{\cftsubsecfont}{\tocchkbox}
+\renewcommand{\cftsubsubsecfont}{\tocchkbox}
+ 
+% Judul DAFTAR ISI: 10pt, bold, centered (PERBAIKAN: sebelumnya 12pt/14pt)
+\renewcommand{\cfttoctitlefont}{%
+  \hspace*{\fill}\bfseries\fontsize{10}{12}\selectfont}
+\renewcommand{\cftaftertoctitle}{\hspace*{\fill}}
+ 
+% Judul DAFTAR GAMBAR: 10pt, bold, centered (PERBAIKAN: sebelumnya 12pt/14pt)
+\renewcommand{\cftloftitlefont}{%
+  \hspace*{\fill}\bfseries\fontsize{10}{12}\selectfont}
+\renewcommand{\cftafterloftitle}{\hspace*{\fill}}
+ 
+% Judul DAFTAR TABEL: 10pt, bold, centered (PERBAIKAN: sebelumnya 12pt/14pt)
+\renewcommand{\cftlottitlefont}{%
+  \hspace*{\fill}\bfseries\fontsize{10}{12}\selectfont}
+\renewcommand{\cftafterlottitle}{\hspace*{\fill}}
+ 
+% Override nama list (caption bahasa Indonesia)
+% Langsung \renewcommand tanpa babel, karena tidak ada \addto tanpa babel
+\renewcommand{\contentsname}{DAFTAR ISI}    % Judul \tableofcontents
+\renewcommand{\bibname}{DAFTAR PUSTAKA}
+\renewcommand{\listfigurename}{DAFTAR GAMBAR}
+\renewcommand{\listtablename}{DAFTAR TABEL}
+\renewcommand{\tablename}{\textbf{Tabel}} %{Tabel}
+\renewcommand{\figurename}{\textbf{Gambar}} %{Gambar}
+ 
+ 
+% ==============================
+%  \section*{PENGATURAN PENOMORAN}%
+% ==============================
+\setcounter{secnumdepth}{3}     % Kedalaman penomoran: chapter, section, subsection
+ 
+\renewcommand{\thesection}{\thechapter.\arabic{section}.}
+\renewcommand{\thesubsection}{\thechapter.\arabic{section}.\arabic{subsection}.}
+\renewcommand{\thesubsubsection}{\thechapter.\arabic{section}.\arabic{subsection}.\arabic{subsubsection}.}
+ 
+\counterwithin{figure}{section}
+\counterwithin{table}{section}
+% Format nomor gambar/tabel:
+\renewcommand{\thefigure}{\thechapter.\arabic{figure}.}
+\renewcommand{\thetable}{\thechapter.\arabic{table}.}
+ 
+ 
+% =========================
+%  \section*{PENGATURAN FORMAT HEADING}%
+% =========================
+ 
+% --- Heading 1: BAB (chapter) ---
+% Format: "BAB 1" + baris baru + judul, 10pt, bold, centered (PERBAIKAN: sebelumnya 12pt)
+\titleformat{\chapter}[block]
+  {\centering\bfseries\normalsize}  % Font: normalsize (10pt, mengikuti basis dokumen), bold, tengah
+  {\checkbox\hspace{\tocchkgap}BAB \thechapter\\}  % PERUBAHAN: ditambah \checkbox di kiri nomor. Label: kosong (template artikel, tanpa "BAB X") %{BAB \thechapter}
+  {0pt}                             % sep = 0pt
+  {}                                % Judul langsung tanpa baris baru %{\\[0pt]}
+\titlespacing{\chapter}
+  {0pt}   % Indent kiri
+  {0pt}   % Jarak sebelum chapter
+  {6pt}   % Jarak setelah chapter ke teks pertama
+ 
+% --- Heading 2: section (1.1) ---
+% Format: "1.1 Judul", 10pt, bold (PERBAIKAN: sebelumnya 12pt)
+\titleformat{\section}[block]
+  {\bfseries\normalsize}  % Font: normalsize (10pt, mengikuti basis dokumen), bold
+  {\checkbox\hspace{\tocchkgap}\thesection}  % PERUBAHAN: ditambah \checkbox di kiri nomor. Label: "1.1"
+  {1em}                   % Jarak label ke judul
+  {}
+\titlespacing{\section}
+  {0pt}   % Indent kiri
+  {1ex}   % Jarak sebelum section
+  {1ex}   % Jarak setelah section ke teks
+ 
+% --- Heading 3: subsection (1.1.1) ---
+% Format: "1.1.1 Judul", 10pt, bold (PERBAIKAN: sebelumnya 12pt)
+\titleformat{\subsection}[block]
+  {\bfseries\normalsize}  % Font: normalsize (10pt, mengikuti basis dokumen), bold
+  {\checkbox\hspace{\tocchkgap}\thesubsection}  % PERUBAHAN: ditambah \checkbox di kiri nomor. Label: "1.1.1"
+  {1em}                   % Jarak label ke judul
+  {}
+\titlespacing{\subsection}
+  {0pt}   % Indent kiri
+  {2ex}   % Jarak sebelum subsection
+  {1ex}   % Jarak setelah subsection ke teks
+ 
+% --- Heading 4: subsubsection (1.1.1.1) ---
+% Format: "1.1.1.1 Judul", 10pt, bold (PERBAIKAN: sebelumnya 12pt)
+\titleformat{\subsubsection}[block]
+  {\bfseries\normalsize}  % Font: normalsize (10pt, mengikuti basis dokumen), bold
+  {\checkbox\hspace{\tocchkgap}\thesubsubsection}  % PERUBAHAN: ditambah \checkbox di kiri nomor. Label: "1.1.1.1"
+  {1em}                   % Jarak label ke judul
+  {}
+\titlespacing{\subsubsection}
+  {0pt}   % Indent kiri
+  {2ex}   % Jarak sebelum subsubsection
+  {1ex}   % Jarak setelah subsubsection ke teks
+ 
+ 
+% =========================
+%  \section*{PENGATURAN HEADER \& FOOTER}%
+% =========================
+ 
+\pagestyle{fancy}
+\fancyhf{}                      % Bersihkan header/footer bawaan
+\fancyhead[L]{\bfseries\hdrsize DAFFA GABILLAH MAULANA GAPUR -- \hdrtopik}  % Header nama di setiap halaman
+%\fancyhead[L]{\bfseries DAFFA GABILLAH MAULANA GAPUR}  % Header nama di setiap halaman
+%\fancyhead[R]{\newline\bfseries GEOMETRI}  % Header nama di setiap halaman
+\fancyfoot[C]{\thepage}         % Nomor halaman di tengah footer
+\renewcommand{\headrulewidth}{0pt}  % Tanpa garis bawah header
+ 
+% --- Page style untuk halaman landscape ---
+% Nomor halaman diletakkan secara horizontal (ikut rotasi landscape)
+% menggunakan TikZ overlay di pojok kanan bawah fisik kertas.
+\fancypagestyle{landscapepage}{%
+  \fancyhf{}%
+  \renewcommand{\headrulewidth}{0pt}%
+\fancyhead[L]{\bfseries\hdrsize DAFFA GABILLAH MAULANA GAPUR -- \hdrtopik}
+%\fancyhead[L]{\bfseries DAFFA GABILLAH MAULANA GAPUR}
+%\fancyhead[R]{\bfseries GEOMETRI}  % Header nama di setiap halaman
+  \fancyhead[C]{%
+    \begin{tikzpicture}[remember picture, overlay]
+      \node[rotate=90, anchor=south east]
+        at ([xshift=-1.5cm, yshift=14.85cm]current page.south east)
+        {\thepage};
+    \end{tikzpicture}%
+  }%
+}
+
+% Halaman "plain" (mis. halaman pembuka \chapter) secara default di kelas
+% book TIDAK memakai pagestyle "fancy", sehingga header akan hilang di
+% halaman-halaman tersebut kecuali di-override seperti berikut:
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+\fancyhead[L]{\bfseries\hdrsize DAFFA GABILLAH MAULANA GAPUR -- \hdrtopik}
+%  \fancyhead[L]{\bfseries DAFFA GABILLAH MAULANA GAPUR}%
+%\fancyhead[R]{\bfseries GEOMETRI}  % Header nama di setiap halaman
+  \fancyfoot[C]{\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+ 
+% =========================
+%  \section*{PENGATURAN BIBLIOGRAFI}%
+% =========================
+ 
+% Judul "DAFTAR PUSTAKA": 10pt, bold, centered — override format chapter lokal
+% (PERBAIKAN: sebelumnya 12pt)
+\makeatletter
+\renewcommand{\bibsection}{%
+  \begingroup
+    \titleformat{\chapter}[block]
+      {\centering\bfseries\fontsize{10}{10}\selectfont}
+      {}{}{}
+    \titlespacing{\chapter}{0pt}{0pt}{6pt}
+    \chapter*{\bibname}%
+  \endgroup
+  \@mkboth{\bibname}{\bibname}%
+}
+\makeatother
+ 
+% Hanging indent dan spasi antar entri daftar pustaka
+\setlength{\bibhang}{1.27cm}
+\setlength{\bibsep}{6pt}
+ 
+
+ 
+% =========================
+%  \section*{PENGATURAN TIKZ}%
+% =========================
+ 
+% --- Style TikZ untuk flowchart ---
+\tikzset{
+  startstop/.style={
+    rounded rectangle,
+    minimum width=3.5cm, minimum height=0.9cm,
+    draw, thick, align=center, font=\small,
+  },
+  process/.style={
+    rectangle,
+    minimum width=4cm, minimum height=1cm,
+    draw, thick, align=center, font=\small,
+  },
+  decision/.style={
+    diamond, aspect=2.8,
+    minimum width=4.5cm, minimum height=1.2cm,
+    draw, thick, align=center, font=\small,
+  },
+  data/.style={
+    trapezium, trapezium left angle=70, trapezium right angle=110,
+    minimum width=3.8cm, minimum height=0.9cm,
+    draw, thick, align=center, font=\small,
+  },
+  connector/.style={
+    rectangle,
+    minimum width=0.7cm, minimum height=0.7cm,
+    draw, thick, align=center, font=\small,
+  },
+  arrow/.style={-{Latex[length=2mm]}, thick},
+}
+ 
+
+% ============================================================
+% ===  BACKGROUND GRID (DAERAH KOSONG KANAN HALAMAN)  ========
+%  \section*{BACKGROUND GRID}
+% ============================================================
+% Grid kotak-kotak matematika 5mm x 5mm pada daerah kosong kanan halaman.
+%
+% GEOMETRI HALAMAN (A4 = 210mm x 297mm):
+%   left  = 4cm  => teks mulai dari x = 40mm
+%   right = 9cm  => teks berakhir di x = 210 - 90 = 120mm
+%   top   = 2cm  => teks mulai dari y = 297 - 20 = 277mm (dari bawah)
+%   bottom= 1.5cm=> teks berakhir di y = 15mm (dari bawah)
+%
+% AREA GRID: daerah kosong dari x=120mm s.d. x=210mm (lebar 90mm),
+%            tinggi dari y_bawah=15mm s.d. y_atas=277mm (= 262mm)
+%
+% Koordinat eso-pic \AtPageLowerLeft: origin pojok kiri-bawah kertas.
+% TikZ digunakan untuk menggambar grid secara langsung.
+%
+% Cara kerja:
+%   \gridAktif  = true  --> grid digambar pada setiap halaman (aktif di \mainmatter)
+%   \gridAktif  = false --> grid tidak digambar (default, aktif di \frontmatter)
+%   \gridMulai  --> aktifkan grid (panggil di \mainmatter)
+%   \gridHenti  --> nonaktifkan grid (panggil jika perlu menonaktifkan)
+%
+% Warna grid: abu-abu muda (grid matematika kotak-kotak buku tulis)
+\definecolor{gridColor}{RGB}{180, 200, 220}  % Biru-abu muda, mirip kertas grid matematika
+
+\newif\ifgridAktif
+\gridAktiffalse   % Default: grid tidak aktif
+
+% --- Command untuk mengaktifkan grid pada halaman mainmatter ---
+% PERUBAHAN: grid dimatikan. \gridMulai dibuat tidak melakukan apa pun; definisi asli dipertahankan sebagai \gridMulaiAsli.
+\newcommand{\gridMulai}{}
+\newcommand{\gridMulaiAsli}{%
+  \gridAktiftrue%
+  % Daftarkan gambar grid ke latar belakang setiap halaman via eso-pic
+  % (eso-pic sudah ter-load oleh showframe secara internal)
+  \AddToShipoutPictureBG{%
+    \ifgridAktif%
+      \AtPageLowerLeft{%
+        % Koordinat dalam unit pt -- konversi: 1mm = 2.84527pt
+        % x_start = 120mm, y_start = 0mm (tepi bawah lembar), width = 90mm
+        % Garis vertikal: menjulang penuh dari y=0mm s.d. y=297mm (tinggi A4 penuh)
+        % Garis horizontal: dari y=15mm (bottom=1.5cm) s.d. y=277mm (top=2cm)
+        % Grid 5mm x 5mm
+        \begin{tikzpicture}[remember picture, overlay]
+          % Posisi origin tikzpicture: pojok kiri-bawah halaman
+          \begin{scope}[shift={(0mm, 0mm)}]
+            % Gambar grid VERTIKAL (garis sejajar sumbu Y) setiap 5mm
+            % dari x=0 s.d. x=90mm, memanjang PENUH dari tepi bawah ke tepi atas lembar
+            % (y=0mm s.d. y=297mm) -- tidak terpotong oleh header/footer
+            \foreach \x in {0,5,...,210} {
+              \draw[gridColor, line width=0.3pt] (\x mm, 0mm) -- (\x mm, 297mm);
+            }
+            % Gambar grid HORIZONTAL (garis sejajar sumbu X) setiap 5mm
+            % dari y=15mm (margin bawah 1.5cm) s.d. y=277mm (margin atas 2cm)
+            % Tinggi area teks = 297 - 20 - 15 = 262mm
+            \foreach \y in {0,5,10,...,300} {
+              \draw[gridColor, line width=0.3pt] (0mm, \y mm) -- (210mm, \y mm);
+            }
+            % Garis batas kiri area grid (border vertikal di x=0 / x_lembar=120mm)
+            % juga menjulang penuh dari tepi bawah ke tepi atas lembar
+            \draw[gridColor, line width=0.3pt] (0mm, 0mm) -- (0mm, 297mm);
+          \end{scope}
+        \end{tikzpicture}%
+      }%
+    \fi%
+  }%
+}
+
+% --- Command untuk menonaktifkan grid (jika diperlukan) ---
+\newcommand{\gridHenti}{%
+  \gridAktiffalse%
+}
+
+ 
+% =========================
+%  \section{CUSTOM COMMANDS}%
+% =========================
+ 
+% ------------
+% \subsection{Theorem-like Environments}
+% ------------
+\theoremstyle{definition}
+\newtheorem{definisi}{Definisi}[section]
+\newtheorem{contoh}{Contoh}[section]
+\newtheorem{soal}{Soal}[section]
+\theoremstyle{plain}
+\newtheorem{teorema}{Teorema}[section]
+\newtheorem{lema}{Lema}[section]
+\newtheorem{korolari}{Korolari}[section]
+\theoremstyle{remark}
+\newtheorem*{catatan}{Catatan}
+\newtheorem*{solusi}{Solusi}
+\newtheorem*{observasi}{Observasi}
+ 
+% ------------
+% \subsection{tcolorbox kustom}
+% ------------
+\tcbset{
+    kotak soal/.style={
+        enhanced, breakable,
+        colback=NavyBlue!5, colframe=NavyBlue!60,
+        fonttitle=\bfseries,
+        title={\faQuestion\; Soal No. },
+        attach boxed title to top left={yshift=-2mm, xshift=4mm},
+        boxed title style={colback=NavyBlue!70, colframe=NavyBlue}
+    },
+    kotak jawaban/.style={
+        enhanced, breakable,
+        colback=ForestGreen!5, colframe=ForestGreen!55,
+        fonttitle=\bfseries,
+        title={\faCheckCircle\; Solusi},
+        attach boxed title to top left={yshift=-2mm, xshift=4mm},
+        boxed title style={colback=ForestGreen!65, colframe=ForestGreen}
+    },
+    kotak info/.style={
+        enhanced,
+        colback=Goldenrod!10, colframe=Goldenrod!70,
+        fonttitle=\bfseries,
+        title={\faInfoCircle\; Informasi Kunci},
+        attach boxed title to top left={yshift=-2mm, xshift=4mm},
+        boxed title style={colback=Goldenrod!80, colframe=Goldenrod}
+    },
+    kotak rumus/.style={
+        enhanced, breakable,
+        colback=BrickRed!5, colframe=BrickRed!50,
+        fonttitle=\bfseries,
+        % MASALAH: \faSuperscript tidak tersedia di paket fontawesome5.
+        % Ikon ini berasal dari FontAwesome 4. Ganti dengan ikon yang tersedia,
+        % misalnya \faCalculator, \faDivide, atau hapus ikon ini sama sekali.
+        % Baris asli yang bermasalah:
+        %   title={\faSuperscript\; Rumus Utama},
+        title={\faCalculator\; Rumus Utama},  % PERBAIKAN: \faSuperscript → \faCalculator
+        attach boxed title to top left={yshift=-2mm, xshift=4mm},
+        boxed title style={colback=BrickRed!65, colframe=BrickRed},
+        % Ditambahkan agar bisa memakai \tcbsubtitle{...} di dalam kotak ini
+        % (menggabungkan beberapa "Langkah" dalam SATU frame, seperti pada
+        % kotak gabungan di bagian Latihan Soal).
+        subtitle style={
+            boxrule=0.4pt, sharp corners,
+            fonttitle=\bfseries,
+            left=4pt, right=4pt, top=2pt, bottom=2pt,
+        },
+    },
+}
+
+% --------------------------------------------------------------
+% TAMBAHAN: kepala "Langkah N: ..." berwarna untuk dipakai DI DALAM
+% mdframed (bukan tcolorbox). \tcbsubtitle tidak bisa dipakai sendirian
+% tanpa tcolorbox induk, jadi dibuat kotak mini terpisah dengan tampilan
+% warna PERSIS SAMA seperti sebelumnya (colback=BrickRed!75!white,
+% colframe=BrickRed); hanya teks argumennya yang berbeda tiap panggilan.
+\definecolor{langkahbg}{RGB}{236,123,115}    % latar merah (padanan RGB dari BrickRed!70!white)
+\newtcolorbox{langkahbarbox}{
+  colback=langkahbg,
+  boxrule=0pt, sharp corners,
+  left=1pt, right=1pt, top=6pt, bottom=6pt,
+  boxsep=0pt,
+  fontupper=\bfseries,   % TIDAK pakai \sffamily -> tetap Times New Roman (ikut \setmainfont), konsisten dengan label soalblok/catatanblok/solusiblok
+}
+\newcommand{\langkahbar}[1]{%
+  \begin{langkahbarbox}#1\end{langkahbarbox}%
+}
+
+% --------------------------------------------------------------
+% Bagian Latihan Soal TIDAK memakai tcolorbox. Warna latar HANYA
+% diberikan pada kata-kata label itu sendiri ("Soal No. [...]",
+% "Catatan No. [...]", "Solusi No. [...]"), dicetak dengan \colorbox
+% biasa (latar warna, tanpa garis bingkai pada label itu sendiri).
+% Teks isi/badan di bawah label TIDAK diberi latar warna apa pun.
+%   - soalblok     -> label "Soal No. [...]"    latar biru
+%   - catatanblok  -> label "Catatan No. [...]" latar oranye
+%   - solusiblok   -> label "Solusi No. [...]"  latar hijau
+%
+% BINGKAI GABUNGAN (mdframed), otomatis per nomor soal:
+% Semua blok (soalblok + catatanblok + solusiblok + blok Tambahan) dalam
+% SATU nomor soal yang sama otomatis digabung dalam SATU bingkai penuh
+% (garis tipis hitam, sudut tajam). Mekanismenya: \item di dalam
+% environment "soallist" (lihat "COUNTER & ENVIRONMENT SOAL" di bawah)
+% dimodifikasi supaya tiap kali \item baru dipanggil, bingkai nomor
+% SEBELUMNYA otomatis ditutup lalu bingkai nomor BARU otomatis dibuka.
+% Soal-soal yang SUDAH DITULIS tidak perlu diedit sama sekali.
+%
+% CATATAN TEKNIS (jangan dihapus, penting jika ada error "Too deeply
+% nested" di kemudian hari): \item TIDAK BOLEH diganti secara permanen
+% dalam scope soallist, karena environment seperti "quote"/"trivlist"
+% (dan mekanisme internal mdframed) memanggil "\item\relax" sendiri saat
+% dibuka. Karena itu, \item HANYA diganti versi custom TEPAT SEBELUM
+% dipakai user, dan SELALU dikembalikan ke makna asli (\soalorigitem)
+% sesaat sebelum \begin{mdframed}/\end{mdframed} dipanggil. \AtBeginEnvironment
+% untuk enumerate/itemize di bawah ini WAJIB ada: tanpa itu, opsi pilihan
+% ganda (A)/(B)/(C) di dalam soalblok akan ikut memicu buka/tutup bingkai
+% dan merusak penomoran opsi.
+\mdfdefinestyle{bingkaisoal}{%
+  linecolor=black, linewidth=0.5pt,
+  backgroundcolor=none,               % TAMBAH: latar transparan, grid terlihat
+  roundcorner=0pt,                    % sudut tajam (sharp corner)
+  innerleftmargin=2pt, innerrightmargin=2pt,
+  innertopmargin=2pt, innerbottommargin=2pt,
+  skipabove=4pt, skipbelow=4pt,       % jarak ke konten sebelum/sesudah bingkai
+  splittopskip=0pt, splitbottomskip=0pt, % jarak saat bingkai terpotong kolom/halaman
+}
+
+%\begin{mdframed}[style=bingkaisoaltitle, frametitle=Judul Bingkai]
+%\end{mdframed}
+\newif\ifsoalframeopen
+\soalframeopenfalse
+% CATATAN: bukan cuma enumerate/itemize -- environment "center", "quote",
+% "quotation", "flushleft", "flushright", "description", "verse" JUGA
+% dibangun dari trivlist/list dan sama-sama memanggil "\item\relax" di
+% internalnya saat dibuka. Semua harus di-shield, kalau tidak akan muncul
+% error "Extra }, or forgotten \endgroup" / "\begin{mdframed} ... ended by
+% \end{...}" begitu salah satu environment ini dipakai di dalam soal.
+\newcommand{\soalshieldenv}[1]{\AtBeginEnvironment{#1}{\ifdefined\soalorigitem\let\item\soalorigitem\fi}}
+\soalshieldenv{enumerate}
+\soalshieldenv{itemize}
+\soalshieldenv{center}
+\soalshieldenv{quote}
+\soalshieldenv{quotation}
+\soalshieldenv{flushleft}
+\soalshieldenv{flushright}
+\soalshieldenv{description}
+\soalshieldenv{verse}
+ 
+\definecolor{soalbg}{RGB}{173,216,230}     % latar biru (label Soal)
+\definecolor{catatanbg}{RGB}{255,200,120}  % latar oranye (label Catatan)
+\definecolor{solusibg}{RGB}{188,230,188}   % latar hijau (label Solusi)
+ 
+% "soalblok": dipakai SEKALI per soal, tepat setelah "\item \label{...}".
+% Nomor soal (mis. "[1.1]") diambil otomatis dari \thesoallistctr.
+%
+% PERBAIKAN: \soalmasalah{...} DIHIDUPKAN KEMBALI (bukan dihapus). Panggil
+% "\soalmasalah{...}" SEBELUM "\begin{soalblok}" untuk menampilkan cuplikan
+% matematika singkat di sebelah label, contoh:
+%   \soalmasalah{$-x-2<0$}
+%   \begin{soalblok}
+%   ...
+%   \end{soalblok}
+% akan mencetak label "Soal No. [1.1] $-x-2<0$". Jika \soalmasalah TIDAK
+% dipanggil, label tetap tampil seperti biasa ("Soal No. [x.y]" saja).
+% Entri Daftar Isi kini ikut menampilkan cuplikan matematika yang sama
+% ("Soal No. [1.1] $-x-2<0$"), bukan hanya nomornya saja.
+\newcommand{\soalmasalahkosong}{}
+\let\currentsoalmasalah\soalmasalahkosong
+\newcommand{\soalmasalah}[1]{\renewcommand{\currentsoalmasalah}{#1}}
+\newenvironment{soalblok}{%
+  \par\noindent\colorbox{soalbg}{%
+    \begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+      \strut\checkbox\hspace{\tocchkgap}\textbf{Soal No.~\thesoallistctr}% PERUBAHAN: ditambah \checkbox di kiri label soal
+      \ifx\currentsoalmasalah\soalmasalahkosong\else\ \currentsoalmasalah\fi
+      \strut
+    \end{minipage}%
+  }%
+  \phantomsection
+  % PERBAIKAN (integrasi sub-file): "Latihan Soal" kini berupa \subsection (2.7.3.),
+  % bukan \section lagi. Agar entri soal tetap bersarang di bawahnya pada Daftar Isi,
+  % levelnya diturunkan dari "subsection" ke "subsubsection". Baris asli dikomentari.
+  \ifx\currentsoalmasalah\soalmasalahkosong
+    %\addcontentsline{toc}{subsection}{Soal No.~\thesoallistctr}%
+    \addcontentsline{toc}{subsubsection}{Soal No.~\thesoallistctr}%
+  \else
+    %\addcontentsline{toc}{subsection}{Soal No.~\thesoallistctr\ \currentsoalmasalah}%
+    \addcontentsline{toc}{subsubsection}{Soal No.~\thesoallistctr\ \currentsoalmasalah}%
+  \fi
+  \par\smallskip\noindent\ignorespaces
+}{%
+  \par\let\currentsoalmasalah\soalmasalahkosong
+}
+ 
+% "catatanblok": opsional, hanya dipakai jika soal punya catatan.
+\newenvironment{catatanblok}{%
+  \par\noindent\colorbox{catatanbg}{\bfseries\strut Catatan Soal No.~\thesoallistctr}%
+  \par\smallskip\noindent\ignorespaces
+}{%
+  \par
+}
+ 
+% "solusiblok": dipakai SEKALI per soal untuk pembahasan.
+\newenvironment{solusiblok}{%
+  \par\noindent\colorbox{solusibg}{\bfseries\strut Solusi Soal No.~\thesoallistctr}%
+  \par\smallskip\noindent\ignorespaces
+}{%
+  \par
+}
+
+\newenvironment{catatanTambahanBlok}{%
+  \par\noindent\colorbox{catatanbg}{\bfseries\strut Catatan Tambahan Soal No.~\thesoallistctr}%
+  \par\smallskip\noindent\ignorespaces
+}{%
+  \par
+}
+
+\newenvironment{soalTambahanBlok}{%
+  \refstepcounter{soaltambahanctr}%
+  \phantomsection
+  \par\noindent\colorbox{catatanbg}{\bfseries\strut Soal Tambahan Soal No.~\thesoaltambahanctr}%
+  \par\smallskip\noindent\ignorespaces
+}{%
+  \par
+}
+
+\newenvironment{solusiSoalTambahanBlok}{%
+  \par\noindent\colorbox{catatanbg}{\bfseries\strut Solusi Soal Tambahan Soal No.~\thesoaltambahanctr}%
+  \par\smallskip\noindent\ignorespaces
+}{%
+  \par
+}
+ 
+% ------------
+% \subsection{Halaman kosong tanpa keterangan}
+% ------------
+\newcommand{\cleardoublepageblank}{%
+  \clearpage
+  \ifodd\value{page}\else
+    \thispagestyle{empty}
+    \vspace*{\fill}
+    \vspace*{\fill}
+    \clearpage
+  \fi
+}
+ 
+% ------------
+% \subsection{Halaman kosong dengan keterangan}
+% ------------
+\newcommand{\cleardoublepagekosong}{%
+  \clearpage
+  \ifodd\value{page}\else
+    \thispagestyle{empty}
+    \vspace*{\fill}
+    \begin{center}
+      \textit{(Halaman ini sengaja dikosongkan)}
+    \end{center}
+    \vspace*{\fill}
+    \clearpage
+  \fi
+}
+ 
+% ----------------
+% \subsection{eqr}
+% ----------------
+\newcommand{\eqr}[1]{\hyperref[#1]{\scriptsize(\ref*{#1})}}
+ 
+% ------------
+% \subsection{Notasi}
+% ------------
+ 
+% ------------
+% \subsection{Nama file PDF sumber artikel (untuk \includegraphics crop)}
+% ------------
+% MASALAH: Nilai \articlepdf dikosongkan. Jika perintah ini digunakan dalam
+% \includegraphics{...}, kompilasi akan error karena path file tidak diberikan.
+% Isi dengan nama/path file PDF yang sesuai, misalnya: \newcommand{\articlepdf}{nama-file}
+\newcommand{\articlepdf}{} %isi
+ 
+% ------------
+% \subsection{COUNTER & ENVIRONMENT SOAL}
+% ------------
+% Counter "soal" di-reset tiap chapter; format: \thechapter.\arabic{soal}
+% Contoh: soal ke-2 di Bab 1 → label "1.2"
+% Penggunaan: \ref{soal:1.2} mencetak "1.2" secara otomatis.
+% ------------
+% PERBAIKAN (lanjutan): Baris "\newcounter{soal}[chapter]" di bawah ini SEHARUSNYA
+% sudah diganti menjadi "\newcounter{soallistctr}[chapter]" sesuai catatan di atas,
+% namun pada draft sebelumnya baris ini masih tertulis "soal" — yang akan bentrok
+% dengan counter "soal" bawaan \newtheorem{soal}{Soal}[section] (error "Counter soal
+% already defined"). Baris asli (bermasalah) dipertahankan sebagai komentar:
+%\newcounter{soal}[chapter]
+%\renewcommand{\thesoal}{\textbf{(\thechapter.\arabic{soal}).}}
+ 
+% PERBAIKAN: counter baru "soallistctr", direset tiap chapter, KHUSUS untuk
+% environment soallist (tidak bentrok dengan counter "soal" milik \newtheorem).
+% PERBAIKAN PENOMORAN: counter soal kini di-reset per SECTION (bukan per chapter),
+% sehingga nomor soal berbentuk [bab.section.n], mis. [2.7.1]. Baris asli:
+%\newcounter{soallistctr}[chapter]
+\newcounter{soallistctr}[section]
+% Penyimpan nomor terakhir per section: \usecounter pada list me-nol-kan soallistctr
+% di awal TIAP soallist, padahal satu section bisa punya beberapa soallist
+% (mis. Binomial Newton, Titik-titik Penting). Nomor dilanjutkan lewat counter ini.
+\newcounter{soalresume}[section]
+% PERBAIKAN: \newcounter di atas SUDAH otomatis membuat \thesoallistctr,
+% sehingga \newcommand di bawah ini akan bentrok (error "already defined").
+% Baris asli dipertahankan sebagai komentar, diganti \renewcommand:
+%\newcommand{\thesoallistctr}{\textbf{(\thechapter.\arabic{soallistctr}).}}
+%\renewcommand{\thesoallistctr}{\textbf{[\thechapter.\arabic{soallistctr}]}}  % asli (per chapter)
+\renewcommand{\thesoallistctr}{\textbf{[\thechapter.\arabic{section}.\arabic{soallistctr}]}}
+
+% PERBAIKAN: counter baru "soaltambahanctr", KHUSUS untuk penomoran bersarang
+% pada environment "soalTambahanBlok"/"solusiSoalTambahanBlok". Counter ini
+% didaftarkan sebagai anak dari "soallistctr" (opsi [soallistctr]), sehingga
+% OTOMATIS di-reset ke 0 setiap kali "soallistctr" melangkah (yaitu setiap
+% \item baru pada environment soallist) -- dan otomatis ikut ter-reset pula
+% saat "chapter" berganti (rantai reset chapter -> soallistctr -> soaltambahanctr).
+% Setiap pemanggilan \begin{soalTambahanBlok} akan menambah nomor ini +1,
+% sehingga beberapa soal tambahan dalam SATU nomor soal akan ternomori urut:
+%   Soal No. [1.2] -> soal tambahan pertama: [1.2.1], kedua: [1.2.2], dst.
+%   Soal No. [1.3] -> soal tambahan pertama: [1.3.1], kedua: [1.3.2], dst.
+\newcounter{soaltambahanctr}[soallistctr]
+%\renewcommand{\thesoaltambahanctr}{\textbf{[\thechapter.\arabic{soallistctr}.\arabic{soaltambahanctr}]}}  % asli
+\renewcommand{\thesoaltambahanctr}{\textbf{[\thechapter.\arabic{section}.\arabic{soallistctr}.\arabic{soaltambahanctr}]}}
+ 
+% ------------
+% \subsection{Judul soal otomatis masuk Daftar Isi}
+% ------------
+% Entri Daftar Isi ("Soal No. [x.y]") ditambahkan otomatis di dalam
+% environment \soalblok itu sendiri (lihat definisi \soalblok di atas,
+% bagian "Kotak Berwarna"), sehingga tiap soal cukup:
+%   "\item \label{soal:noX}" lalu (opsional) "\soalmasalah{...}"
+%   lalu langsung "\begin{soalblok}".
+% \soalmasalah{...} HANYA memengaruhi teks label berwarna di dalam
+% \soalblok (menambahkan cuplikan matematika di sana); TIDAK menambah
+% entri Daftar Isi tambahan.
+ 
+% Environment "soallist": list bernomor "1.X" dengan indentasi bersih.
+% \item dimodifikasi agar OTOMATIS menutup bingkai nomor sebelumnya (jika
+% ada) lalu membuka bingkai baru untuk nomor soal ini (lihat penjelasan
+% teknis lengkap di komentar "BINGKAI GABUNGAN" pada definisi soalblok).
+\newenvironment{soallist}{%
+  \phantomsection\label{subsec:soal-soal-\thechapter.\arabic{section}}% LABEL: wajib ada label pada tiap subsection
+  \soalframeopenfalse
+  \begin{list}{}%
+    {%
+      \usecounter{soallistctr}%
+      \setlength{\leftmargin}{0pt}%
+      % PERBAIKAN: itemindent diset 0pt (semula \parindent). Nilai \parindent
+      % di sini membuat label "Soal No. [...]" (paragraf PERTAMA setelah
+      % \item, di dalam bingkai mdframed) tergeser ke kanan dibanding label
+      % "Catatan"/"Solusi" (paragraf berikutnya) walau sudah dipanggil
+      % \noindent -- karena \itemindent adalah properti list, bukan
+      % \parindent biasa yang bisa dibatalkan \noindent. Baris asli:
+      %   \setlength{\itemindent}{\parindent}%
+      \setlength{\itemindent}{0pt}%
+      \setlength{\listparindent}{\parindent}%
+      \setlength{\topsep}{6.9pt}%
+      \setlength{\itemsep}{11.5pt}%
+      \setlength{\parsep}{0pt}%
+    }%
+  \setcounter{soallistctr}{\value{soalresume}}% lanjutkan nomor dari soallist sebelumnya di section yang sama
+  \let\soalorigitem\item
+  \newcommand{\mysoalitem}{%
+    \let\item\soalorigitem
+    \ifsoalframeopen
+      \end{mdframed}%
+      \soalframeopenfalse
+    \fi
+    \soalorigitem
+    \begin{mdframed}[style=bingkaisoal]%
+    \soalframeopentrue
+    \let\item\mysoalitem
+  }%
+  \let\item\mysoalitem
+}{%
+  \let\item\soalorigitem
+  \ifsoalframeopen
+    \end{mdframed}%
+    \soalframeopenfalse
+  \fi
+  \setcounter{soalresume}{\value{soallistctr}}%
+  \end{list}%
+}
+ 
+
+
+% =========================
+% \chapter*{MULAI DOKUMEN}
+% =========================
+
+% =========================================================================
+%  TAMBAHAN UNTUK BAB 4 (GEOMETRI) -- gaya "Kawan Tanding Olimpiade Matematika"
+%  Blok ini sengaja ditaruh TEPAT sebelum \begin{document} agar tidak
+%  mengubah bagian preamble lain. Penomoran Definisi/Teorema/Sifat/Akibat/
+%  Lemma/Contoh memakai SATU counter bersama per subbab (4.1.1, 4.1.2, ...),
+%  persis seperti buku sumber.
+% =========================================================================
+\renewcommand{\proofname}{\upshape\bfseries Bukti}
+\renewcommand{\qedsymbol}{$\square$}
+
+\newcounter{ktomctr}[section]
+\renewcommand{\thektomctr}{\thechapter.\arabic{section}.\arabic{ktomctr}}
+
+% busur AB
+\newcommand{\busur}[1]{\overset{\frown}{#1}}
+
+% titik + label untuk gambar TikZ:  \ktitik[posisi]{nama-koordinat}{label}
+\newcommand{\ktitik}[3][above]{%
+  \fill (#2) circle (1pt);
+  \node[#1,inner sep=1.5pt,font=\small] at (#2) {$#3$};}
+
+% Kotak bergaris tipis untuk Definisi/Teorema/Sifat/Akibat/Lemma.
+% Pemakaian:  \begin{kteorema}[Judul opsional]{label-opsional} ... \end{kteorema}
+\newcommand{\ktomstart}[3]{%
+  \refstepcounter{ktomctr}%
+  \ifx\relax#3\relax\else\label{#3}\fi
+  \begin{tcolorbox}[breakable,enhanced jigsaw,colback=white,colframe=black,
+      boxrule=0.5pt,sharp corners,left=4pt,right=4pt,top=3pt,bottom=3pt,
+      before skip=6pt,after skip=6pt]%
+  \textbf{#1~\thektomctr}\ifx\relax#2\relax\else\ (#2)\fi.\ \itshape\ignorespaces}
+\newcommand{\ktomend}{\end{tcolorbox}}
+\newcommand{\ktomenv}[2]{%
+  \newenvironment{#1}[2][]{\ktomstart{#2}{##1}{##2}}{\ktomend}}
+\ktomenv{kdefinisi}{Definisi}
+\ktomenv{kteorema}{Teorema}
+\ktomenv{ksifat}{Sifat}
+\ktomenv{kakibat}{Akibat}
+\ktomenv{klema}{Lemma}
+\ktomenv{kcontohbox}{Contoh}
+
+% TAMBAHAN UNTUK BAB 5 (KOMBINATORIKA):
+% Proposisi (bernomor, berbagi counter ktomctr dengan Definisi/Teorema/dst.)
+\ktomenv{kproposisi}{Proposisi}
+% Aksioma (kotak yang sama, TANPA nomor, judul tebal bebas, mis. "Aksioma pertama").
+% Pemakaian:  \begin{kaksioma}{Aksioma pertama} ... \end{kaksioma}
+\newenvironment{kaksioma}[1]{%
+  \begin{tcolorbox}[breakable,enhanced jigsaw,colback=white,colframe=black,
+      boxrule=0.5pt,sharp corners,left=4pt,right=4pt,top=3pt,bottom=3pt,
+      before skip=6pt,after skip=6pt]%
+  \textbf{#1}\par\itshape\ignorespaces}{\end{tcolorbox}}
+
+% Contoh tanpa kotak:  \begin{kcontoh}[(OSK 2005)]{label-opsional} ... \end{kcontoh}
+\newenvironment{kcontoh}[2][]{%
+  \par\medskip\refstepcounter{ktomctr}%
+  \ifx\relax#2\relax\else\label{#2}\fi
+  \noindent\textbf{Contoh~\thektomctr}\ifx\relax#1\relax\else\ #1\fi\textbf{.}\ \itshape\ignorespaces}{%
+  \par\smallskip}
+
+% Komentar
+\newenvironment{kkomentar}{\par\smallskip\noindent\textbf{Komentar.}\ \ignorespaces}{\par\smallskip}
+
+% \input{gambar_bab4}   % dinonaktifkan: gambar TikZ kini ditaruh langsung di tempatnya (di dalam dokumen)
+
+
+% =========================================================================
+%  PEMISAHAN FILE (paket subfiles)  --  TAMBAHAN BARU, tidak ada di file asli
+% =========================================================================
+% 1) Header halaman per bab.
+%    Memakai \gdef (GLOBAL), bukan \renewcommand, karena \subfile membungkus isi
+%    tiap file dalam sebuah group: \renewcommand lokal akan hilang begitu file
+%    selesai dibaca sehingga header bab berikutnya salah.
+%    Dipanggil di 0X-.../00-bab.tex, dan oleh \sbfstandalone saat sebuah section
+%    dikompilasi sendiri. Mengubah header sebuah bab cukup di satu tempat ini.
+\newcommand{\sethdrbab}[2]{\gdef\hdrtopik{#1}\gdef\hdrsize{#2}}
+\newcommand{\hdrBabPendahuluan}{\sethdrbab{PENDAHULUAN}{\footnotesize}}
+\newcommand{\hdrBabAljabar}{\sethdrbab{ALJABAR}{\footnotesize}}
+\newcommand{\hdrBabTeoriBilangan}{\sethdrbab{TEORI BILANGAN}{\footnotesize}}
+\newcommand{\hdrBabGeometri}{\sethdrbab{GEOMETRI}{\normalsize}}
+% Di file asli, bab Kombinatorika tidak mengatur header, jadi header-nya tetap
+% "GEOMETRI". Perilaku itu dipertahankan di sini. Untuk memperbaikinya, ganti
+% dengan:  \sethdrbab{KOMBINATORIKA}{\footnotesize}  (atau ukuran yang diinginkan).
+\newcommand{\hdrBabKombinatorika}{\sethdrbab{GEOMETRI}{\normalsize}}
+
+% 2) Mode mandiri. Dua makro ini HANYA bekerja bila sebuah sub-file dikompilasi
+%    sendiri (class subfiles). Saat dijalankan lewat main.tex keduanya tidak
+%    melakukan apa pun, sehingga nomor bab/section tetap mengalir normal.
+%    \sbfstandalone{bab}{section}{header-bab}  -> untuk file section:
+%        mengatur nomor bab & section (mis. 2 dan 4 => "2.4."), header bab, dan grid.
+%    \sbfstandalonebab{bab}                    -> untuk 00-bab.tex:
+%        mengatur counter agar \chapter menghasilkan "BAB <bab>", dan grid.
+\newcommand{\sbfstandalone}[3]{%
+  \ifSubfilesClassLoaded{%
+    \setcounter{chapter}{#1}%
+    \setcounter{section}{\numexpr#2-1\relax}%
+    #3%
+    \gridMulai
+  }{}%
+}
+\newcommand{\sbfstandalonebab}[1]{%
+  \ifSubfilesClassLoaded{%
+    \setcounter{chapter}{\numexpr#1-1\relax}%
+    \gridMulai
+  }{}%
+}
+
+
+% =========================================================================
+%  PREAMBLE DARI pertidaksamaan-tingkat-dasar.tex  (dipindahkan ke sini)
+% =========================================================================
+% File 02-aljabar/pertidaksamaan-tingkat-dasar.tex dahulu berupa dokumen mandiri
+% dengan preamble sendiri (+ \documentclass). Seluruh preamble itu SUDAH identik
+% dengan preamble di atas, kecuali tiga hal berikut. Ketiganya dicatat di sini
+% (sebagai komentar, tidak dihapus) agar tidak ada baris yang hilang.
+%
+% 1) Gaya sitasi. Versi lama memakai author-year; ini sama dengan "gaya lama" yang
+%    sudah dikomentari pada bagian BIBLIOGRAFI di atas. (File tsb tidak bersitasi.)
+%\usepackage[authoryear,sort,round,nonamebreak]{natbib}  % nonamebreak: toleran terhadap entry tanpa author
+%\bibliographystyle{apalike}                 % Gaya bibliografi APA-like, sort abjad otomatis
+%
+% 2) Header halaman. Versi lama menulis topik secara tetap ("PERTIDAKSAMAAN"):
+%\fancyhead[L]{\bfseries DAFFA GABILLAH MAULANA GAPUR -- PERTIDAKSAMAAN}  % Header nama di setiap halaman
+%%\fancyhead[R]{\newline\bfseries PERTIDAKSAMAAN}  % Header nama di setiap halaman
+%\fancyhead[L]{\bfseries DAFFA GABILLAH MAULANA GAPUR -- PERTIDAKSAMAAN}
+%%\fancyhead[R]{\bfseries PERTIDAKSAMAAN}  % Header nama di setiap halaman
+%    Pada preamble ini topik header diambil dari \hdrtopik/\hdrsize (diatur per bab).
+%    Makro di bawah mereproduksi header lama bila diinginkan. TIDAK dipakai secara
+%    bawaan: file tsb kini berada di Bab 2 sehingga memakai \hdrBabAljabar.
+%    Untuk memakainya saat file tsb dikompilasi SENDIRI, ganti \hdrBabAljabar menjadi
+%    \hdrBabPertidaksamaan pada baris \sbfstandalone-nya. Di dalam buku, header
+%    ditentukan oleh 00-bab.tex bab yang bersangkutan (Bab 2 => ALJABAR).
+\newcommand{\hdrBabPertidaksamaan}{\sethdrbab{PERTIDAKSAMAAN}{\normalsize}}
+
+% =========================================================================
+%  BUKU BIRK -- GABUNGAN BAB 1 s.d. 51  (blok ini ditambahkan saat penggabungan)
+%  Isi preamble di atas identik di semua bab. Di bawah ini hanya makro
+%  khusus-bab: header halaman (\hdrBabN), pengaturan nomor gambar/tabel, dll.
+% =========================================================================
+% Judul samping (margin heading); karena margin halaman hanya 1 cm, dicetak
+% sebagai judul tebal kecil tepat di atas paragraf yang bersangkutan.
+\newcommand{\margintitle}[1]{%
+  \par\addvspace{3pt}\noindent{\bfseries\small #1}\par\nopagebreak\noindent}
+% Label judul samping gaya Bab 50 (Holtrop and Mennen)
+\newcommand{\mh}[1]{\noindent\textsf{\textbf{\scriptsize #1}}\enspace\ignorespaces}
+
+% Header halaman Daftar Isi
+\newcommand{\hdrBabDaftarIsi}{\sethdrbab{DAFTAR ISI}{\footnotesize}}
+
+% Pengaturan nomor gambar/tabel yang dipakai Bab 1--44, 46, 47
+\newcommand{\babSetup}{%
+  \renewcommand{\figurename}{\textbf{Figure}}%
+  \renewcommand{\tablename}{\textbf{Table}}%
+  \counterwithout*{table}{section}%
+  \renewcommand{\thefigure}{\thechapter.\arabic{figure}}%
+  \renewcommand{\thetable}{\thechapter.\arabic{table}}%
+}
+
+
+% Header halaman per bab: \hdrBab{N} dipanggil tepat setelah \chapter (Bab 1--44, 46, 47);
+% Bab 45, 48--51 memakai nama makro sendiri.
+
+\newcommand{\hdrBab}[1]{\csname hdrBabData#1\endcsname}
+
+\expandafter\def\csname hdrBabData1\endcsname{\sethdrbab{MAIN DIMENSIONS}{\footnotesize}}
+
+\expandafter\def\csname hdrBabData2\endcsname{\sethdrbab{HULL FORM}{\footnotesize}}
+
+\expandafter\def\csname hdrBabData3\endcsname{\sethdrbab{OPTIMIZATION}{\footnotesize}}
+
+\expandafter\def\csname hdrBabData4\endcsname{\sethdrbab{PROPULSION}{\footnotesize}}
+
+\expandafter\def\csname hdrBabData5\endcsname{\sethdrbab{WEIGHTS}{\footnotesize}}
+
+\expandafter\def\csname hdrBabData6\endcsname{\sethdrbab{RESISTANCE AND POWERING}{\footnotesize}}
+
+\expandafter\def\csname hdrBabData7\endcsname{\sethdrbab{SPECIAL CASES OF THE NAVIER-STOKES EQUATIONS}{\footnotesize}}
+
+\expandafter\def\csname hdrBabData8\endcsname{\sethdrbab{REYNOLDS AVERAGED NAVIER-STOKES EQUATIONS (RANSE)}{\footnotesize}}
+
+\expandafter\def\csname hdrBabData9\endcsname{\sethdrbab{APPLICATION OF THE CONSERVATION PRINCIPLES}{\footnotesize}}
+
+\expandafter\def\csname hdrBabData10\endcsname{\sethdrbab{BOUNDARY LAYER THEORY}{\footnotesize}}
+
+\expandafter\def\csname hdrBabData11\endcsname{\sethdrbab{WALL SHEAR STRESS IN THE BOUNDARY LAYER}{\footnotesize}}
+
+\expandafter\def\csname hdrBabData12\endcsname{\sethdrbab{BOUNDARY LAYER OF A FLAT PLATE}{\footnotesize}}
+
+\expandafter\def\csname hdrBabData13\endcsname{\sethdrbab{FRICTIONAL RESISTANCE}{\footnotesize}}
+
+\expandafter\def\csname hdrBabData14\endcsname{\sethdrbab{INVISCID FLOW}{\footnotesize}}
+
+\expandafter\def\csname hdrBabData15\endcsname{\sethdrbab{POTENTIAL FLOW}{\footnotesize}}
+
+\expandafter\def\csname hdrBabData16\endcsname{\sethdrbab{BASIC SOLUTIONS OF THE LAPLACE EQUATION}{\footnotesize}}
+
+\expandafter\def\csname hdrBabData17\endcsname{\sethdrbab{IDEAL FLOW AROUND A LONG CYLINDER}{\footnotesize}}
+
+\expandafter\def\csname hdrBabData18\endcsname{\sethdrbab{VISCOUS PRESSURE RESISTANCE}{\footnotesize}}
+
+\expandafter\def\csname hdrBabData19\endcsname{\sethdrbab{WAVES AND SHIP WAVE PATTERNS}{\footnotesize}}
+
+\expandafter\def\csname hdrBabData20\endcsname{\sethdrbab{WAVE THEORY}{\footnotesize}}
+
+\expandafter\def\csname hdrBabData21\endcsname{\sethdrbab{LINEARIZATION OF FREE SURFACE BOUNDARY CONDITIONS}{\footnotesize}}
+
+\expandafter\def\csname hdrBabData22\endcsname{\sethdrbab{LINEAR WAVE THEORY}{\footnotesize}}
+
+\expandafter\def\csname hdrBabData23\endcsname{\sethdrbab{WAVE PROPERTIES}{\footnotesize}}
+
+\expandafter\def\csname hdrBabData24\endcsname{\sethdrbab{WAVE ENERGY AND WAVE PROPAGATION}{\footnotesize}}
+
+\expandafter\def\csname hdrBabData25\endcsname{\sethdrbab{SHIP WAVE RESISTANCE}{\footnotesize}}
+
+\expandafter\def\csname hdrBabData26\endcsname{\sethdrbab{SHIP MODEL TESTING}{\footnotesize}}
+
+\expandafter\def\csname hdrBabData27\endcsname{\sethdrbab{DIMENSIONAL ANALYSIS}{\footnotesize}}
+
+\expandafter\def\csname hdrBabData28\endcsname{\sethdrbab{LAWS OF SIMILITUDE}{\footnotesize}}
+
+\expandafter\def\csname hdrBabData29\endcsname{\sethdrbab{RESISTANCE TEST}{\footnotesize}}
+
+\expandafter\def\csname hdrBabData30\endcsname{\sethdrbab{FULL SCALE RESISTANCE PREDICTION}{\footnotesize}}
+
+\expandafter\def\csname hdrBabData31\endcsname{\sethdrbab{RESISTANCE ESTIMATES -- GULDHAMMER AND HARVALD'S METHOD}{\footnotesize}}
+
+\expandafter\def\csname hdrBabData32\endcsname{\sethdrbab{INTRODUCTION TO SHIP PROPULSION}{\footnotesize}}
+
+\expandafter\def\csname hdrBabData33\endcsname{\sethdrbab{MOMENTUM THEORY OF THE PROPELLER}{\footnotesize}}
+
+\expandafter\def\csname hdrBabData34\endcsname{\sethdrbab{HULL--PROPELLER INTERACTION}{\footnotesize}}
+
+\expandafter\def\csname hdrBabData35\endcsname{\sethdrbab{PROPELLER GEOMETRY}{\footnotesize}}
+
+\expandafter\def\csname hdrBabData36\endcsname{\sethdrbab{LIFTING FOILS}{\footnotesize}}
+
+\expandafter\def\csname hdrBabData37\endcsname{\sethdrbab{THIN FOIL THEORY -- DISPLACEMENT FLOW}{\footnotesize}}
+
+\expandafter\def\csname hdrBabData38\endcsname{\sethdrbab{THIN FOIL THEORY -- LIFTING FLOW}{\footnotesize}}
+
+\expandafter\def\csname hdrBabData39\endcsname{\sethdrbab{THIN FOIL THEORY -- LIFTING FLOW PROPERTIES}{\footnotesize}}
+
+\expandafter\def\csname hdrBabData40\endcsname{\sethdrbab{LIFTING WINGS}{\footnotesize}}
+
+\expandafter\def\csname hdrBabData41\endcsname{\sethdrbab{OPEN WATER TEST}{\footnotesize}}
+
+\expandafter\def\csname hdrBabData42\endcsname{\sethdrbab{FULL SCALE PROPELLER PERFORMANCE}{\footnotesize}}
+
+\expandafter\def\csname hdrBabData43\endcsname{\sethdrbab{PROPULSION TEST}{\footnotesize}}
+
+\expandafter\def\csname hdrBabData44\endcsname{\sethdrbab{ITTC 1978 PERFORMANCE PREDICTION METHOD}{\footnotesize}}
+
+\newcommand{\hdrBabCavitation}{\sethdrbab{CAVITATION}{\footnotesize}}
+
+\expandafter\def\csname hdrBabData46\endcsname{\sethdrbab{CAVITATION PREVENTION}{\footnotesize}}
+
+\expandafter\def\csname hdrBabData47\endcsname{\sethdrbab{PROPELLER SERIES DATA}{\footnotesize}}
+
+\expandafter\def\csname hdrBabData48\endcsname{\sethdrbab{PROPELLER DESIGN PROCESS}{\footnotesize}}
+\newcommand{\hdrBabPropellerSelection}{\hdrBab{48}}
+
+\expandafter\def\csname hdrBabData49\endcsname{\sethdrbab{HULL--PROPELLER MATCHING EXAMPLES}{\footnotesize}}
+\newcommand{\hdrBabPropellerDesign}{\hdrBab{49}}
+
+\expandafter\def\csname hdrBabData50\endcsname{\sethdrbab{HOLTROP AND MENNEN}{\footnotesize}}
+\newcommand{\hdrBabHoltrop}{\hdrBab{50}}
+
+\expandafter\def\csname hdrBabData51\endcsname{\sethdrbab{HOLLENBACH'S METHOD}{\footnotesize}}
+\newcommand{\hdrBabHollenbach}{\hdrBab{51}}
+
+
+% Pengaturan khusus Bab 45 (Cavitation)
+\newcommand{\cavSetup}{%
+  \renewcommand{\figurename}{\textbf{Figure}}%
+  \renewcommand{\thefigure}{\thechapter.\arabic{figure}}%
+}
+
+
+% Pengaturan khusus Bab 48 (Propeller Selection)
+\newcommand{\propSetupSelection}{%
+  \renewcommand{\figurename}{\textbf{Figure}}%
+  \renewcommand{\thefigure}{\thechapter.\arabic{figure}}%
+  \renewcommand{\tablename}{\textbf{Table}}%
+  \renewcommand{\thetable}{\thechapter.\arabic{table}}%
+  \renewcommand{\theequation}{\thechapter.\arabic{equation}}%
+}
+
+
+% Pengaturan khusus Bab 49 (Propeller Design)
+\newcommand{\propSetupDesign}{%
+  \counterwithout{figure}{section}%
+  \counterwithout{table}{section}%
+  \renewcommand{\figurename}{\textbf{Figure}}%
+  \renewcommand{\tablename}{\textbf{Table}}%
+  \renewcommand{\thefigure}{\thechapter.\arabic{figure}}%
+  \renewcommand{\thetable}{\thechapter.\arabic{table}}%
+}
+
+
+% Pengaturan khusus Bab 51 (Hollenbach)
+\newcommand{\hollSetup}{%
+  \renewcommand{\figurename}{\textbf{Figure}}%
+  \renewcommand{\tablename}{\textbf{Table}}%
+  \counterwithout*{table}{section}%
+  \renewcommand{\thefigure}{\thechapter.\arabic{figure}}%
+  \renewcommand{\thetable}{\thechapter.\arabic{table}}%
+}
+
+
+% Singkatan notasi matematika Bab 51
+\newcommand{\Fr}{\mathit{Fr}}
+\newcommand{\CRBT}{C_{R_{BT}}}
+\newcommand{\CRstd}{\tilde{C}_{R_{\mathrm{std}}}}

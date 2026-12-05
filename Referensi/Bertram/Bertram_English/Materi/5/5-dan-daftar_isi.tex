@@ -1,0 +1,32 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+% ============================================================================
+%  5-dan-daftar_isi.tex
+%  Standalone main for Chapter 5 (Computation of weights and centres of mass):
+%  Table of Contents + Chapter 5.
+%  Source  : 5-weights.tex  (in the same folder)
+%
+%  Compilation (XeLaTeX -> XeLaTeX):
+% ============================================================================
+\documentclass[12pt,a4paper,oneside,openright,onecolumn]{book}
+\usepackage{subfiles}
+\input{../../preamble}
+
+\begin{document}
+\hdrBab{5}   % header for Table of Contents = WEIGHTS
+\frontmatter
+\clearpage
+\tableofcontents
+\clearpage
+
+\gridMulai
+
+\mainmatter
+
+\subfile{5-weights}
+
+% Filler key so BibTeX does not error if no \cite is used.
+\nocite{tanpa_kutipan}
+\bibliography{../../references}
+
+\end{document}

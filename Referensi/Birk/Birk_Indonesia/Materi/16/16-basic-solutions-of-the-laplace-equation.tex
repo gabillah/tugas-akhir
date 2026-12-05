@@ -1,0 +1,515 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{16}
+\babSetup
+
+\setcounter{chapter}{15}
+\chapter{Solusi Dasar Persamaan Laplace}
+\hdrBab{16}
+
+Persamaan Laplace merupakan dasar dari teori potensial.
+\begin{equation}
+  \boldsymbol{\Delta}\phi = 0
+  \label{eq:16-1}
+\end{equation}
+Persamaan ini adalah persamaan diferensial parsial orde kedua yang linier dan homogen. Karena bersifat homogen, persamaan ini memiliki jumlah solusi yang tak terhingga. Sifat liniernya mengimplikasikan bahwa kombinasi linier dari solusi-solusi tersebut juga membentuk solusi lain bagi Persamaan Laplace (16.1). Dalam mekanika fluida, solusi persamaan Laplace merepresentasikan potensial kecepatan. Bab ini memperkenalkan potensial-potensial dasar yang sering digunakan sebagai blok penyusun bagi potensial yang menggambarkan pola aliran yang lebih kompleks. Selain potensial aliran paralel, kita membahas singularitas seperti sumber (\emph{source}), vorteks, dan dipol, serta kombinasi dari unsur-unsur tersebut beserta medan aliran yang dihasilkannya.
+
+\section*{Tujuan Pembelajaran}
+Pada akhir bab ini mahasiswa diharapkan mampu:
+\begin{itemize}
+  \item membahas blok penyusun dasar aliran potensial
+  \item menurunkan medan kecepatan dari potensial
+  \item menyuperposisikan singularitas untuk merepresentasikan aliran yang lebih kompleks
+\end{itemize}
+
+\section{Aliran Paralel Seragam}
+
+\margintitle{Aliran paralel seragam}
+Pola aliran yang paling dasar adalah medan aliran seragam, yang memiliki vektor kecepatan yang sama pada setiap titik dalam domain. Aliran ini dikenal sebagai aliran paralel. Sebagai contoh, vektor kecepatan dari aliran dengan besar konstan $U_\infty$ pada arah sumbu-$x$ negatif diberikan sebagai
+\begin{equation}
+  \underline{v}(x,y,z) = \underline{\nabla}\phi_\infty = -\underline{\nabla}(U_\infty\,x) = -\begin{pmatrix} U_\infty \\ 0 \\ 0 \end{pmatrix}
+  \label{eq:16-2}
+\end{equation}
+Potensial kecepatan yang bersesuaian adalah fungsi skalar
+\begin{equation}
+  \phi_\infty(x,y,z) = -U_\infty\,x
+  \label{eq:16-3}
+\end{equation}
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.72\columnwidth]{\subfix{figure/fig16-1-planar-uniform-flow}}
+  \caption{Aliran seragam planar pada sudut $\alpha$}
+  \label{fig:16-1}
+\end{figure}
+
+Terkadang kita menginginkan aliran seragam pada sudut tertentu $\alpha$ terhadap sistem koordinat. Potensial kecepatan
+\begin{equation}
+  \phi_\infty(x,y,z) = -U_\infty\left[x\cos(\alpha) - y\sin(\alpha)\right]
+  \label{eq:16-4}
+\end{equation}
+menggambarkan aliran planar yang diputar searah jarum jam sebesar $\alpha$ (Gambar 16.1). Gradiennya menghasilkan vektor kecepatan berikut:
+\begin{equation}
+  \underline{v}(x,y,z) = \underline{\nabla}\phi_\infty = \begin{pmatrix} u \\ v \\ w \end{pmatrix} = \begin{pmatrix} -U_\infty\cos(\alpha) \\ U_\infty\sin(\alpha) \\ 0 \end{pmatrix}
+  \label{eq:16-5}
+\end{equation}
+Laju alirannya sama seperti sebelumnya, yaitu $|\underline{v}| = U_\infty$.
+
+Jelas bahwa seluruh turunan ruang orde kedua dari potensial aliran paralel $\phi_\infty$ bernilai nol. Oleh karena itu, potensial ini memenuhi persamaan Laplace.
+\begin{equation}
+  \frac{\partial^2\phi_\infty}{\partial x^2} + \frac{\partial^2\phi_\infty}{\partial y^2} + \frac{\partial^2\phi_\infty}{\partial z^2} = 0
+  \label{eq:16-6}
+\end{equation}
+
+\section{Sumber dan Benaman}
+
+\margintitle{Sumber}
+Sumber (\emph{source}) adalah suatu titik di dalam ruang, atau pada suatu bidang, yang memancarkan aliran volume. Bayangkan air yang mengalir keluar dari mata air alami atau batu taman berlubang yang dipasok oleh pompa kolam. Fluida akan mengalir secara merata ke segala arah apabila kondisi di sekitarnya simetris secara radial. Garis-garis tebal dan utuh pada Gambar 16.2 merepresentasikan pola aliran semacam ini.
+
+\margintitle{Potensial sumber 2D}
+Potensial kecepatan yang bersesuaian dalam dua dimensi adalah
+\begin{equation}
+  \phi_s(\underline{p},\underline{q}) = \frac{\sigma}{2\pi}\ln(|\underline{p}-\underline{q}|)
+  \label{eq:16-7}
+\end{equation}
+Kekuatan sumber $\sigma$ mengendalikan seberapa besar volume yang dipancarkan oleh sumber per satuan waktu. Besaran ini memiliki satuan meter kubik per detik dalam ruang tiga dimensi dan meter persegi per detik dalam aliran planar. Sumber berubah menjadi benaman (\emph{sink}) apabila kekuatan $\sigma$ bernilai negatif, yang berarti benaman menyerap fluida keluar dari domain. Garis-garis potensial kecepatan konstan membentuk lingkaran konsentris di sekitar sumber (lihat garis ---$\,\cdot\cdot\,$--- pada Gambar 16.2). Pembuktian bahwa potensial kecepatan pada Persamaan (16.7) memenuhi persamaan Laplace dibiarkan sebagai soal belajar mandiri.
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\columnwidth]{\subfix{figure/fig16-2-source-sink-origin}}
+  \caption{Garis arus ($\psi = \text{const.}$) dan garis isolin potensial kecepatan untuk aliran sumber/benaman planar. $\underline{q}^T = (\xi,\eta)$ adalah lokasi sumber}
+  \label{fig:16-2}
+\end{figure}
+
+\margintitle{Titik sumber dan titik medan}
+Titik $\underline{q}$ pada Persamaan (16.7) menetapkan lokasi sumber. Kita menyebutnya sebagai titik sumber (\emph{source point}).
+\begin{equation}
+  \text{2D flows}\quad \underline{q} = \begin{pmatrix} \xi \\ \eta \end{pmatrix} \qquad\qquad \text{3D flows}\quad \underline{q} = \begin{pmatrix} \xi \\ \eta \\ \zeta \end{pmatrix}
+  \label{eq:16-8}
+\end{equation}
+Pada Gambar 16.2, titik sumber berimpit dengan titik asal $\underline{q}^T = (0,0)$. Vektor $\underline{p}$ menandai titik tempat kita meninjau sifat-sifat aliran. Kita menyebutnya sebagai titik medan atau titik kolokasi (\emph{field} atau \emph{collocation point}).
+\begin{equation}
+  \text{2D flows}\quad \underline{p} = \begin{pmatrix} x \\ y \end{pmatrix} \qquad\qquad \text{3D flows}\quad \underline{p} = \begin{pmatrix} x \\ y \\ z \end{pmatrix}
+  \label{eq:16-9}
+\end{equation}
+Kita akan menggunakan jarak $r_{pq}$ antara titik sumber dan titik medan dalam sejumlah kasus. Untuk permasalahan dua dimensi, $r_{pq}$ adalah
+\begin{equation}
+  r_{pq} = |\underline{p}-\underline{q}| = \sqrt{(x-\xi)^2 + (y-\eta)^2} \qquad \text{in 2D}
+  \label{eq:16-10}
+\end{equation}
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\columnwidth]{\subfix{figure/fig16-3-source-sink-offset}}
+  \caption{Garis arus ($\psi = \text{const.}$) dan garis ekuipotensial untuk aliran sumber/benaman planar; sumber/benaman terletak pada $(\xi,\eta) = (2.5, 1.3)^T$}
+  \label{fig:16-3}
+\end{figure}
+
+Pada permasalahan tiga dimensi digunakan
+\begin{equation}
+  r_{pq} = \sqrt{(x-\xi)^2 + (y-\eta)^2 + (z-\zeta)^2} \qquad \text{in 3D}
+  \label{eq:16-11}
+\end{equation}
+
+\margintitle{Medan kecepatan}
+Vektor kecepatan aliran sumber dua dimensi dalam koordinat Kartesian adalah
+\begin{equation}
+  \underline{v}_s(\underline{p}) = \underline{\nabla}\phi_s = \underline{\nabla}\left[\frac{\sigma}{2\pi}\ln\left(|\underline{p}-\underline{q}|\right)\right] = \frac{\sigma}{2\pi} \begin{pmatrix} \dfrac{(x-\xi)}{r_{pq}^2} \\[10pt] \dfrac{(y-\eta)}{r_{pq}^2} \end{pmatrix}
+  \label{eq:16-12}
+\end{equation}
+Vektor kecepatan selalu menyinggung garis arus. Sebagaimana ditunjukkan pada Gambar 16.2 dan 16.3, garis arus untuk aliran sumber berbentuk garis-garis radial yang memancar keluar dari sumber dalam pola yang teratur. Fluida mengalir menjauhi titik sumber apabila $\sigma$ positif dan mengalir menuju titik sumber apabila $\sigma < 0$. Pada Gambar 16.3, titik sumber $q$ telah digeser menjauhi titik asal sistem koordinat. Rumus-rumus yang dihasilkan untuk potensial sumber (16.7) dan medan kecepatan (16.12) berguna untuk menyusun pola aliran yang lebih kompleks.
+
+\margintitle{Singularitas}
+Perhatikan bahwa vektor kecepatan tidak terdefinisi apabila titik medan dan titik sumber berimpit, yakni $\underline{p} = \underline{q}$. Kecepatan aliran menjadi tak terhingga saat kita mendekati sumber:
+\[
+  |\underline{v}_s| \longrightarrow \infty \quad \text{for}\quad \underline{p} \longrightarrow \underline{q}
+\]
+Karena Fungsi (16.7) bersifat singular pada $\underline{p} = \underline{q}$, kita menyebut sumber/benaman sebagai singularitas. Nantinya kita akan membahas solusi-solusi dasar persamaan Laplace lainnya yang tergolong sebagai singularitas. Secara ketat, suatu singularitas tidak memenuhi persamaan Laplace pada titik sumbernya. Oleh karena itu, persamaan yang melibatkan singularitas harus selalu ditangani dengan hati-hati saat dilakukan integrasi dan diferensiasi.
+
+\margintitle{Sumber 2D dalam koordinat polar}
+Terkadang lebih praktis untuk mendeskripsikan aliran dua dimensi dalam koordinat polar. Potensial sumber dan gradiennya diberikan oleh
+\begin{equation}
+  \phi_s(r,\varphi) = \frac{\sigma}{2\pi}\ln\left(\sqrt{\left(r\cos(\varphi)-\xi\right)^2 + \left(r\sin(\varphi)-\eta\right)^2}\right)
+  \label{eq:16-13}
+\end{equation}
+Di sini, koordinat polar $r$ diukur dari titik asal dan bukan dari posisi sumber (Gambar 16.3). Nilai $r$ hanya sama dengan jarak antara titik sumber dan titik medan apabila titik sumber berada di titik asal.
+\begin{align}
+  \underline{v}_s(r,\varphi) &= \underline{\nabla}\phi_s(r,\varphi) \nonumber \\
+  &= \begin{pmatrix}
+    \dfrac{\partial}{\partial r}\left[\dfrac{\sigma}{2\pi}\ln\left(\sqrt{\left(r\cos(\varphi)-\xi\right)^2 + \left(r\sin(\varphi)-\eta\right)^2}\right)\right] \\[14pt]
+    \dfrac{1}{r}\dfrac{\partial}{\partial\varphi}\left[\dfrac{\sigma}{2\pi}\ln\left(\sqrt{\left(r\cos(\varphi)-\xi\right)^2 + \left(r\sin(\varphi)-\eta\right)^2}\right)\right]
+  \end{pmatrix} \nonumber \\[8pt]
+  &= \frac{\sigma}{2\pi}\begin{pmatrix}
+    \dfrac{\left[r - \xi\cos(\varphi) - \eta\sin(\varphi)\right]}{\left(r\cos(\varphi)-\xi\right)^2 + \left(r\sin(\varphi)-\eta\right)^2} \\[14pt]
+    \dfrac{\left[\xi\sin(\varphi) - \eta\cos(\varphi)\right]}{\left(r\cos(\varphi)-\xi\right)^2 + \left(r\sin(\varphi)-\eta\right)^2}
+  \end{pmatrix}
+  \label{eq:16-14}
+\end{align}
+Selalu ingat bahwa komponen vektor kecepatan dalam koordinat polar pada umumnya tidak mengarah ke arah-$x$ dan arah-$y$. Komponen-komponen tersebut mengarah ke arah radial $\underline{e}_r$ dan arah tangensial $\underline{e}_\varphi$ (lihat titik $\underline{p}$ pada Gambar 16.3).
+
+\margintitle{Potensial sumber 3D}
+Potensial kecepatan untuk sumber dalam tiga dimensi sedikit berbeda. Potensial ini juga dikenal sebagai sumber Rankine, yang dinamai menurut insinyur Skotlandia William J.M. Rankine (*1820--\textdagger 1872).
+\begin{equation}
+  \phi_s(\underline{p},\underline{q}) = \frac{-\sigma}{4\,\pi\,r_{pq}} \qquad \text{with } r_{pq} = |\underline{p}-\underline{q}|
+  \label{eq:16-15}
+\end{equation}
+Faktor $-1/(4\pi)$ memastikan bahwa aliran diarahkan menjauhi titik sumber $\underline{q}$ untuk kekuatan sumber $\sigma$ yang positif dan debit aliran volumenya sama dengan nilai $\sigma$ dalam meter kubik per detik.
+
+\margintitle{Medan kecepatan sumber 3D}
+Medan kecepatannya terdiri atas garis-garis arus yang memancar dari $\underline{q}$ secara merata ke segala arah.
+\begin{equation}
+  \underline{v}_s(\underline{p}) = \underline{\nabla}\left(\frac{-\sigma}{4\,\pi\,r_{pq}}\right) = \begin{pmatrix}
+    \dfrac{\sigma}{4\pi}\dfrac{(x-\xi)}{r_{pq}^3} \\[12pt]
+    \dfrac{\sigma}{4\pi}\dfrac{(y-\eta)}{r_{pq}^3} \\[12pt]
+    \dfrac{\sigma}{4\pi}\dfrac{(z-\zeta)}{r_{pq}^3}
+  \end{pmatrix}
+  \label{eq:16-16}
+\end{equation}
+
+\setcounter{figure}{3}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\columnwidth]{\subfix{figure/fig16-4-planar-vortex-flow}}
+  \caption{Garis arus ($\psi = \text{const.}$) dan garis ekuipotensial untuk aliran vorteks planar; vorteks terletak pada $\underline{q} = (2.5, 1.3)^T$}
+  \label{fig:16-4}
+\end{figure}
+
+Distribusi sumber Rankine pada permukaan benda memainkan peran penting dalam metode numerik modern untuk perhitungan aliran perpindahan (\emph{displacement flow}) dan tahanan gelombang (lihat Subbab 25.4).
+
+\section{Vorteks}
+
+\margintitle{Potensial vorteks 2D}
+Aliran vorteks dua dimensi telah diperkenalkan sebagai contoh aliran potensial pada Gambar 15.3(b). Sekilas, garis arus dan garis ekuipotensial dari vorteks pada Gambar 16.4 tampak seperti ilustrasi yang bersesuaian untuk aliran sumber pada Gambar 16.3. Namun demikian, garis arus dan garis ekuipotensialnya saling bertukar posisi. Untuk vorteks, garis arus membentuk lingkaran konsentris sedangkan untuk sumber, garis arus berupa garis radial. Fluida berputar mengelilingi pusat vorteks. Menyempitnya jarak antargaris arus menunjukkan bahwa kecepatan aliran meningkat dengan cepat seiring berkurangnya jarak dari pusat $\underline{q}$.
+
+\margintitle{Koordinat Kartesian}
+Dalam koordinat Kartesian, potensial dari vorteks 2D yang terletak pada titik sumber\footnote{Sudah menjadi kelaziman untuk menyebut lokasi singularitas apa pun sebagai `titik sumber'.} $\underline{q}^T = (\xi,\eta)$ diberikan oleh
+\begin{equation}
+  \phi_v(x,y) = \frac{\gamma}{2\pi}\arctan\left(\frac{y-\eta}{x-\xi}\right)
+  \label{eq:16-17}
+\end{equation}
+
+\margintitle{Medan kecepatan vorteks 2D}
+Medan kecepatannya diperoleh dari gradien $\phi_v$.
+\begin{equation}
+  \underline{v}_v = \underline{\nabla}\phi_v = \frac{\gamma}{2\pi}\begin{pmatrix}
+    \dfrac{-(y-\eta)}{\left[(x-\xi)^2 + (y-\eta)^2\right]} \\[12pt]
+    \dfrac{(x-\xi)}{\left[(x-\xi)^2 + (y-\eta)^2\right]}
+  \end{pmatrix}
+  \label{eq:16-18}
+\end{equation}
+Sekali lagi, kita memiliki titik singular pada $\underline{q} = \underline{p}$ di mana kecepatannya menjadi tak terhingga.
+
+\margintitle{Koordinat polar}
+Potensial kecepatan dari vorteks di titik asal diberikan oleh fungsi
+\begin{equation}
+  \phi_v(r,\varphi) = \frac{\gamma}{2\pi}\,\varphi \qquad \text{for } \underline{q} = (0,0)^T
+  \label{eq:16-19}
+\end{equation}
+Sebagaimana diharapkan, vektor kecepatan yang bersesuaian tidak memiliki komponen dalam arah radial dan kecepatan tangensialnya menurun seiring bertambahnya jarak $r$ dari vorteks.
+\begin{equation}
+  \underline{v}_v(r,\varphi) = \underline{\nabla}\phi_v(r,\varphi) = \frac{\gamma}{2\pi}\begin{pmatrix} 0 \\[6pt] \dfrac{1}{r} \end{pmatrix} \qquad \text{for } \underline{q} = (0,0)^T
+  \label{eq:16-20}
+\end{equation}
+
+\margintitle{Sirkulasi vorteks 2D}
+Kita menghitung sirkulasi $\Gamma_v$ untuk aliran vorteks. Kita memilih sebuah garis arus yang berjarak sembarang $r_{pq} = |\underline{p}-\underline{q}|$ dari vorteks sebagai lintasan integrasi $C$. Karena vektor kecepatan selalu menyinggung garis arus, vektor singgung dari lintasan integrasi melingkar tersebut sama dengan
+\begin{equation}
+  \underline{s} = \frac{\underline{v}_v}{|\underline{v}_v|}
+  \label{eq:16-21}
+\end{equation}
+Persamaan (14.41) memungkinkan kita menghitung sirkulasi dari aliran vorteks.
+\begin{equation}
+  \Gamma_v = \oint_C \underline{v}_v^T \underline{s}\,\mathrm{d}s = \oint_C \underline{v}_v^T \frac{\underline{v}_v}{|\underline{v}_v|}\,\mathrm{d}s = \oint_C |\underline{v}_v|\,\mathrm{d}s
+  \label{eq:16-22}
+\end{equation}
+Besar kecepatan (16.18) bernilai konstan sepanjang setiap garis arus dan berbanding terbalik dengan jarak $r_{pq}$.
+\begin{equation}
+  |\underline{v}_v| = \frac{\gamma}{2\pi}\sqrt{\frac{\left[-(x-\xi)\right]^2 + (y-\eta)^2}{\left[(x-\xi)^2 + (y-\eta)^2\right]^2}} = \frac{\gamma}{2\pi\,r_{pq}}
+  \label{eq:16-23}
+\end{equation}
+Hasil ini dikonfirmasi oleh Persamaan (16.20), yang menunjukkan vektor kecepatan dalam koordinat polar untuk vorteks di titik asal. Besar kecepatan tangensialnya sama dengan (16.23).
+
+\margintitle{Sirkulasi dan kekuatan vorteks}
+Substitusi hasil ini ke dalam integral pada Persamaan (16.22) menghasilkan
+\begin{equation}
+  \Gamma_v = \frac{\gamma}{2\pi\,r_{pq}}\oint_C \mathrm{d}s = \frac{\gamma}{2\pi\,r_{pq}}\,2\pi\,r_{pq} = \gamma
+  \label{eq:16-24}
+\end{equation}
+Integral lintasan yang tersisa sama dengan keliling lingkaran berjari-jari $r_{pq}$. Dengan demikian, kekuatan vorteks $\gamma$ sama dengan sirkulasi vorteks tersebut. Selain itu, sirkulasi ini bernilai konstan dan tidak bergantung pada jari-jari $r_{pq}$.
+
+\setcounter{figure}{4}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.72\columnwidth]{\subfix{figure/fig16-5-superposition-source-sink}}
+  \caption{Superposisi aliran paralel dan pasangan sumber/benaman}
+  \label{fig:16-5}
+\end{figure}
+
+Pada titik ini perlu ditekankan bahwa kekuatan vorteks dan sirkulasinya tidak bernilai nol: $\gamma = \Gamma_v \neq 0$. Hal ini seolah-olah melanggar asumsi aliran irotasional yang menjadi dasar teori aliran potensial. Sebagaimana dijelaskan pada Subbab 15.2, cukup apabila \emph{curl} dari vektor kecepatan bernilai nol di seluruh daerah yang terhubung sederhana (\emph{simply connected}). Namun, setiap lintasan yang melingkupi vorteks bersifat terhubung ganda (\emph{multiply connected}). Medan kecepatannya bersifat singular pada $\underline{p} = \underline{q}$. Akibatnya, lokasi vorteks $\underline{q}$ tidak dapat menjadi bagian dari domain. Pada soal belajar mandiri \#4, Anda dapat menunjukkan bahwa sirkulasi bernilai nol untuk setiap lintasan yang tidak melingkupi vorteks itu sendiri.
+
+\section{Kombinasi Singularitas}
+
+Sebelum kita membahas singularitas tambahan, suatu contoh dapat menunjukkan bagaimana singularitas digunakan dalam menggambarkan pola aliran yang lebih kompleks dan lebih praktis. Dengan memanfaatkan sifat linier persamaan Laplace, potensial kecepatan baru dapat dibentuk melalui superposisi linier dari singularitas-singularitas.
+
+\subsection{Oval Rankine}
+
+\margintitle{Superposisi aliran paralel, sumber, dan benaman}
+Contoh klasik adalah oval Rankine (Rankine, 1881). Pola alirannya dideskripsikan oleh potensial kecepatan yang terdiri atas aliran paralel, sumber berkekuatan $+\sigma$, dan benaman berkekuatan $-\sigma$.
+\begin{equation}
+  \phi = -U_\infty x + \frac{\sigma}{2\pi}\ln\sqrt{(x-a)^2 + y^2} - \frac{\sigma}{2\pi}\ln\sqrt{(x+a)^2 + y^2}
+  \label{eq:16-25}
+\end{equation}
+Sebagaimana diilustrasikan pada Gambar 16.5, sumber pada $x = +a$ berhadapan dengan aliran paralel yang mengarah ke arah sumbu-$x$ negatif. Benaman terletak pada $x = -a$.
+
+Diferensiasi potensial terhadap $x$ (posisi titik medan) menghasilkan komponen horizontal dari vektor kecepatan. Langkah ini memerlukan penerapan aturan rantai beberapa kali.
+\begin{align*}
+  u = \frac{\partial\phi}{\partial x} = -U_\infty &+ \frac{\sigma}{2\pi}\frac{1}{\sqrt{(x-a)^2+y^2}}\left(\frac{1}{2}\right)\frac{2(x-a)}{\sqrt{(x-a)^2+y^2}} \\
+  &- \frac{\sigma}{2\pi}\frac{1}{\sqrt{(x+a)^2+y^2}}\left(\frac{1}{2}\right)\frac{2(x+a)}{\sqrt{(x+a)^2+y^2}}
+\end{align*}
+\begin{equation}
+  u = -U_\infty + \frac{\sigma}{2\pi}\frac{(x-a)}{\left[(x-a)^2 + y^2\right]} - \frac{\sigma}{2\pi}\frac{(x+a)}{\left[(x+a)^2 + y^2\right]}
+  \label{eq:16-26}
+\end{equation}
+
+Turunan potensial terhadap $y$ menghasilkan komponen kecepatan melintang:
+\begin{align}
+  v = \frac{\partial\phi}{\partial y} &= \frac{\sigma}{2\pi}\frac{1}{\sqrt{(x-a)^2+y^2}}\left(\frac{1}{2}\right)\frac{(2y)}{\sqrt{(x-a)^2+y^2}} \nonumber \\
+  &\qquad - \frac{\sigma}{2\pi}\frac{1}{\sqrt{(x+a)^2+y^2}}\left(\frac{1}{2}\right)\frac{(2y)}{\sqrt{(x+a)^2+y^2}} \nonumber \\
+  &= \frac{\sigma}{2\pi}\frac{(y)}{\left[(x-a)^2 + y^2\right]} - \frac{\sigma}{2\pi}\frac{(y)}{\left[(x+a)^2 + y^2\right]}
+  \label{eq:16-27}
+\end{align}
+
+Secara ringkas, medan kecepatannya diberikan oleh vektor
+\begin{align}
+  \underline{v} &= \underline{\nabla}\phi = \begin{pmatrix} \dfrac{\partial\phi}{\partial x} \\[10pt] \dfrac{\partial\phi}{\partial y} \end{pmatrix} \nonumber \\[6pt]
+  &= \begin{pmatrix}
+    -U_\infty + \dfrac{\sigma}{2\pi}\dfrac{(x-a)}{\left[(x-a)^2 + y^2\right]} - \dfrac{\sigma}{2\pi}\dfrac{(x+a)}{\left[(x+a)^2 + y^2\right]} \\[12pt]
+    \dfrac{\sigma}{2\pi}\dfrac{(y)}{\left[(x-a)^2 + y^2\right]} - \dfrac{\sigma}{2\pi}\dfrac{(y)}{\left[(x+a)^2 + y^2\right]}
+  \end{pmatrix}
+  \label{eq:16-28}
+\end{align}
+
+\margintitle{Oval Rankine}
+Gambar 16.6 menunjukkan contoh medan aliran yang dibangkitkan oleh superposisi aliran paralel dalam arah sumbu-$x$ negatif, sumber berkekuatan $\sigma$, dan benaman berkekuatan $-\sigma$. Aliran paralel, sumber, dan benaman bersifat simetris terhadap sumbu-$x$. Wajar untuk mengasumsikan bahwa aliran hasil superposisinya juga simetris terhadap sumbu-$x$, yang dikonfirmasi oleh garis-garis arus pada Gambar 16.6. Ciri mencolok dari aliran ini adalah garis arus pemisah (\emph{dividing streamline}) yang membagi aliran menjadi dua daerah yang saling bebas.
+\begin{itemize}
+  \item aliran interior -- Fluida yang berasal dari sumber dibelokkan menuju benaman yang menyerap fluida dengan laju yang sama dengan laju pemancarannya dari sumber.
+  \item aliran eksterior -- Aliran paralel (dari kanan ke kiri pada Gambar 16.6) dibelokkan mengitari aliran interior antara sumber dan benaman.
+\end{itemize}
+
+Garis arus pemisah melingkupi aliran interior. Karena partikel fluida tidak pernah melintasi garis arus, tidak ada pertukaran fluida yang terjadi antara aliran interior dan aliran eksterior. Akibatnya, kita dapat menafsirkan garis arus pemisah sebagai kontur benda material. Benda ini dikenal sebagai oval Rankine atau ovoid Rankine.
+
+Kita menyelidiki medan aliran tersebut dan mencari titik-titik stagnasi, yakni titik-titik di mana kecepatan fluida lenyap $|\underline{v}| = 0$. Untuk mencari koordinat $(x_s, y_s)^T$ dari titik-titik stagnasi kita menggunakan syarat $u = 0$ dan $v = 0$. Dimulai dari syarat kedua, komponen kedua dari Persamaan (16.28) menghasilkan pernyataan
+\begin{equation}
+  v = \frac{\sigma}{2\pi}\frac{(y_s)}{\left[(x_s-a)^2 + y_s^2\right]} - \frac{\sigma}{2\pi}\frac{(y_s)}{\left[(x_s+a)^2 + y_s^2\right]} = 0
+  \label{eq:16-29}
+\end{equation}
+
+\setcounter{figure}{5}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.82\columnwidth]{\subfix{figure/fig16-6-rankine-oval-flow}}
+  \caption{Medan aliran untuk oval Rankine, suatu superposisi aliran paralel, sumber, dan benaman}
+  \label{fig:16-6}
+\end{figure}
+
+Kesamaan ini terpenuhi untuk $a = 0$ atau $y_s = 0$. Nilai $a = 0$ akan menempatkan sumber dan benaman bersama-sama di titik asal sehingga keduanya saling meniadakan, dan hanya aliran paralel yang tersisa. Oleh karena itu, titik-titik stagnasi harus terletak pada sumbu-$x$ dengan $y_s = 0$. Hal ini bersesuaian dengan titik-titik tempat garis arus pemisah terbelah dan menyatu kembali.
+
+Kita memanfaatkan $y_s = 0$ dan menelaah syarat kedua:
+\begin{equation}
+  u = 0 = -U_\infty + \frac{\sigma}{2\pi}\frac{(x_s-a)}{\left[(x_s-a)^2 + y_s^2\right]} - \frac{\sigma}{2\pi}\frac{(x_s+a)}{\left[(x_s+a)^2 + y_s^2\right]}
+  \label{eq:16-30}
+\end{equation}
+Dengan $y_s = 0$ persamaan ini disederhanakan menjadi
+\begin{align}
+  0 &= -U_\infty + \frac{\sigma}{2\pi}\frac{(x_s-a)}{\left[(x_s-a)^2\right]} - \frac{\sigma}{2\pi}\frac{(x_s+a)}{\left[(x_s+a)^2\right]} \nonumber \\
+  &= -U_\infty + \frac{\sigma}{2\pi}\left[\frac{(x_s+a) - (x_s-a)}{(x_s-a)(x_s+a)}\right] \nonumber \\
+  &= -U_\infty + \frac{\sigma}{2\pi}\left[\frac{2a}{(x_s^2 - a^2)}\right]
+  \label{eq:16-31}
+\end{align}
+
+\setcounter{figure}{6}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\columnwidth]{\subfix{figure/fig16-7-rankine-oval-velocity-pressure}}
+  \caption{Distribusi kecepatan dan tekanan sepanjang garis arus pemisah (oval Rankine, $U_\infty = 1.0\text{ m/s}$, $\sigma = 2\pi\text{ m}^2/\text{s}$)}
+  \label{fig:16-7}
+\end{figure}
+
+Kita menyelesaikan persamaan ini untuk memperoleh koordinat-$x$ titik stagnasi:
+\begin{align}
+  U_\infty(x_s^2 - a^2) &= \frac{\sigma\,a}{\pi} \nonumber \\
+  x_s^2 &= \frac{\sigma\,a}{\pi\,U_\infty} + a^2 \nonumber \\
+  x_s &= \pm\sqrt{\frac{\sigma\,a}{\pi\,U_\infty} + a^2}
+  \label{eq:16-32}
+\end{align}
+
+Untuk nilai $U_\infty = 1.0\text{ m/s}$, $\sigma = 2\pi\text{ m}^2/\text{s}$, dan $a = 1.0\text{ m}$ yang digunakan pada Gambar 16.6, setengah panjang oval Rankine adalah $x_s = 1.732\text{ m}$.
+
+\margintitle{Distribusi kecepatan}
+Gambar 16.7 mengilustrasikan distribusi kecepatan dan tekanan sepanjang garis arus pemisah. Jauh di depan ($x \longrightarrow \infty$) dan jauh di belakang ($x \longrightarrow -\infty$) oval Rankine, fluida mengalir dalam arah sumbu-$x$ negatif dengan kecepatan $\underline{v}^T = (-U_\infty, 0)$. Jelas bahwa kecepatan lenyap pada titik stagnasi depan $(+x_s, 0)$. Aliran datang terbelah pada titik stagnasi tersebut. Saat fluida dibelokkan ke atas atau ke bawah, fluida mengalami percepatan dan mencapai kecepatan maksimumnya pada lebar terbesar benda di $x = 0$. Untuk $-x_s < x < 0$, fluida mengalami perlambatan hingga mencapai titik stagnasi belakang di $-x_s$. Di belakang benda, fluida kembali mengalami percepatan hingga gangguan dari pasangan sumber dan benaman melemah.
+
+\margintitle{Distribusi tekanan}
+Distribusi tekanan tak berdimensi mengikuti persamaan Bernoulli untuk aliran tunak, Persamaan (15.44).
+\begin{equation}
+  C_p = \frac{p - p_\infty}{\frac{1}{2}\rho U_\infty^2} = 1 - \frac{|\underline{v}|^2}{U_\infty^2}
+  \label{eq:16-33}
+\end{equation}
+
+\setcounter{figure}{7}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.72\columnwidth]{\subfix{figure/fig16-8-dipole-creation}}
+  \caption{Pembentukan dipol (\emph{doublet}) melalui superposisi sumber dan benaman}
+  \label{fig:16-8}
+\end{figure}
+
+Jelas bahwa kita mengabaikan tekanan hidrostatis di sini dengan mengasumsikan nilainya konstan pada bidang aliran.
+
+Perhitungan $C_p$ secara langsung cukup melelahkan sehingga sebuah program komputer digunakan untuk menghasilkan data pada Gambar 16.7. Pertama, garis arus pemisah ditentukan dengan melacak partikel fluida terhadap waktu melalui integrasi vektor kecepatan. Selanjutnya, koefisien tekanan dihitung menggunakan lokasi dan nilai kecepatan yang tersimpan.
+
+\subsection{Dipol}
+
+\margintitle{Kombinasi sumber dan benaman}
+Bayangkan sebuah sumber berkekuatan $\sigma > 0$ ditempatkan di titik asal $\underline{q}^{(+)} = (0,0)^T$ dan sebuah benaman berkekuatan $-\sigma$ ditempatkan lebih jauh ke kiri pada sumbu-$x$ negatif di $\underline{q}^{(-)} = (-h,0)^T$. Gambar 16.8 mengilustrasikan susunan ini.
+
+Potensial kecepatan gabungan dari susunan sumber/benaman tersebut adalah
+\begin{equation}
+  \phi_{ss} = \frac{-\sigma}{2\pi}\ln\sqrt{(x+h)^2 + y^2} + \frac{\sigma}{2\pi}\ln\sqrt{x^2 + y^2}
+  \label{eq:16-34}
+\end{equation}
+Jika jarak $h$ diperkecil hingga nol, sumber $+\sigma$ dan benaman $-\sigma$ akan saling meniadakan, kecuali jika kita menjaga hasil kali antara kekuatan sumber dan jarak tetap konstan. Kita mendefinisikan parameter baru $\mu = \sigma\,h > 0$ dan menyelidiki limit potensial $\phi_{ss}$ (16.34) untuk $h \longrightarrow 0$.
+\begin{align}
+  \lim_{h \to 0}\phi_{ss} &= \lim_{h \to 0}\left[\frac{-\sigma\,h}{2\pi\,h}\left(\ln\sqrt{(x+h)^2 + y^2} - \ln\sqrt{x^2 + y^2}\right)\right] \nonumber \\
+  &= \frac{-\sigma\,h}{2\pi\,h}\lim_{h \to 0}\left[\ln\sqrt{(x+h)^2 + y^2} - \ln\sqrt{x^2 + y^2}\right] \nonumber \\
+  &= \frac{-\mu}{2\pi}\lim_{h \to 0}\left[\frac{\ln\sqrt{(x+h)^2 + y^2} - \ln\sqrt{x^2 + y^2}}{h}\right]
+  \label{eq:16-35}
+\end{align}
+Nilai limit dari suku di dalam tanda kurung siku menyerupai definisi turunan parsial orde pertama terhadap $x$.
+\[
+  \frac{\partial f}{\partial x} = \lim_{h \to 0}\frac{f(x+h) - f(x)}{h}
+\]
+Dalam kasus kita, fungsinya adalah $f = \ln\sqrt{x^2 + y^2}$. Menggantikan nilai limit pada Persamaan (16.35) dengan turunan-$x$ orde pertama menghasilkan suatu potensial baru yang dikenal sebagai potensial dipol atau \emph{doublet}.
+\begin{align}
+  \phi_d &= \frac{-\mu}{2\pi}\frac{\partial}{\partial x}\left(\ln\sqrt{x^2 + y^2}\right) \label{eq:16-36} \\
+  &= \frac{-\mu}{2\pi}\frac{(x)}{(x^2 + y^2)} \label{eq:16-37}
+\end{align}
+
+Pada dasarnya, potensial dipol adalah negatif dari turunan potensial sumber. Hanya saja, kekuatan sumber $\sigma$ digantikan oleh kekuatan dipol $\mu$.
+
+\margintitle{Dipol 2D dalam koordinat polar}
+Potensial dipol di atas juga dapat dinyatakan dalam koordinat polar.
+\begin{equation}
+  \phi_d(r,\varphi) = \frac{-\mu}{2\pi}\frac{\cos(\varphi)}{r}
+  \label{eq:16-38}
+\end{equation}
+Persamaan ini diperoleh dari Persamaan (16.37) dengan substitusi dari Persamaan (15.28): $x = r\cos(\varphi)$ dan $x^2 + y^2 = r^2$.
+
+Medan kecepatan didefinisikan dalam komponen radial dan tangensial sebagai
+\begin{equation}
+  \underline{v}_d(r,\varphi) = \underline{\nabla}\phi_d(r,\varphi) = \frac{\mu}{2\pi}\begin{pmatrix} \dfrac{\cos(\varphi)}{r^2} \\[12pt] \dfrac{\sin(\varphi)}{r^2} \end{pmatrix} \qquad \text{for } \underline{q} = (0,0)^T
+  \label{eq:16-39}
+\end{equation}
+
+\margintitle{Aliran silinder}
+Dengan kekuatan dipol khusus sebesar
+\begin{equation}
+  \mu = 2\pi\,U_\infty\,R^2
+  \label{eq:16-40}
+\end{equation}
+potensial kecepatan (16.38) menjadi identik dengan potensial gangguan (17.25), yang juga akan kita temukan sebagai bagian dari solusi suatu masalah nilai batas (lihat Bab 17). Potensial dipol, dengan sumbu ke arah-$x$ positif, yang digabungkan dengan aliran paralel ke arah sumbu-$x$ negatif merepresentasikan aliran mengelilingi sebuah silinder panjang berjari-jari $R$. Potensial kecepatan untuk aliran silinder tersebut sama dengan
+\begin{equation}
+  \phi_{\text{cyl}}(r,\varphi) = -U_\infty r\cos(\varphi) - \frac{U_\infty R^2}{r}\cos(\varphi)
+  \label{eq:16-41}
+\end{equation}
+dalam koordinat polar. Dalam koordinat Kartesian kita dapat menyatakannya sebagai
+\begin{equation}
+  \phi_{\text{cyl}}(x,y) = -U_\infty x - U_\infty R^2\frac{x}{(x^2 + y^2)}
+  \label{eq:16-42}
+\end{equation}
+
+\margintitle{Potensial dipol 2D}
+Apabila titik sumber $\underline{q} = (\xi,\eta)^T$ digeser menjauhi titik asal, potensial dipol dalam koordinat Kartesian sama dengan
+\begin{equation}
+  \phi_d = -\frac{\partial\phi_s}{\partial x} = \frac{-\mu}{2\pi}\frac{(x-\xi)}{\left[(x-\xi)^2 + (y-\eta)^2\right]}
+  \label{eq:16-43}
+\end{equation}
+
+Gambar 16.9(a) menunjukkan pola garis arus dan garis ekuipotensial yang bersesuaian. Kurva-kurva tersebut membentuk jaring ortogonal, dengan himpunan lingkaran yang semuanya menyinggung dua garis saling tegak lurus yang melalui titik sumber.
+
+\margintitle{Medan kecepatan dipol 2D}
+Seperti sebelumnya, komponen-komponen vektor kecepatan diperoleh dari gradien potensial dipol.
+\begin{equation}
+  \underline{v}_d = \underline{\nabla}\phi_d = \frac{\mu}{2\pi}\begin{pmatrix}
+    \dfrac{(x-\xi)^2 - (y-\eta)^2}{\left[(x-\xi)^2 + (y-\eta)^2\right]^2} \\[12pt]
+    \dfrac{2(x-\xi)(y-\eta)}{\left[(x-\xi)^2 + (y-\eta)^2\right]^2}
+  \end{pmatrix}
+  \label{eq:16-44}
+\end{equation}
+
+\margintitle{Sumbu dipol}
+Dipol memiliki sumbu yang khas. Dipol yang dijelaskan oleh potensial pada Persamaan (16.43) menggerakkan fluida melewati titik sumber dalam arah sumbu-$x$ positif. Sumbu dipol dapat diarahkan ke sembarang arah $\underline{s}$. Turunan berarah dari potensial sumber dalam arah $-\underline{s}$ mendefinisikan potensial dipol yang bersesuaian.
+\begin{equation}
+  \phi_d = -\frac{\partial\phi_s}{\partial s} = -\underline{s}^T \underline{\nabla}\phi_s
+  \label{eq:16-45}
+\end{equation}
+Persamaan ini berlaku pada aliran dua dimensi maupun tiga dimensi. Untuk vektor arah
+\[
+  \underline{s} = \begin{pmatrix} \cos(\alpha) \\ \sin(\alpha) \end{pmatrix}
+\]
+dengan $|\underline{s}| = 1$ kita peroleh
+\begin{equation}
+  \phi_d = \frac{-\mu}{2\pi}\left[\frac{(x-\xi)\cos(\alpha)}{\left[(x-\xi)^2 + (y-\eta)^2\right]} + \frac{(y-\eta)\sin(\alpha)}{\left[(x-\xi)^2 + (y-\eta)^2\right]}\right]
+  \label{eq:16-46}
+\end{equation}
+Sumbu dipol yang digambarkan pada Gambar 16.9(b) diputar sebesar $\alpha = 65$ derajat terhadap sumbu-$x$ positif.
+
+\section{Distribusi Singularitas}
+
+\margintitle{Superposisi singularitas diskrit}
+Aliran silinder dan oval Rankine menjadi contoh aliran mengelilingi geometri sederhana yang dimodelkan melalui superposisi potensial kecepatan. Pola aliran yang lebih kompleks dapat dimodelkan dengan menambahkan lebih banyak singularitas dengan kekuatan yang bervariasi. Kontur benda tertutup umumnya diperoleh apabila jumlah total kekuatan sumber dan benaman sama dengan nol.
+
+\margintitle{Distribusi garis dan permukaan}
+Alih-alih menggunakan singularitas diskrit, lebih efisien untuk mendistribusikannya sepanjang kontur atau permukaan batas. Nantinya kita akan menggunakan distribusi garis dari sumber dan vorteks untuk memodelkan aliran melewati foil pengangkat tipis (\emph{thin lifting foil}). Sumber dan dipol memainkan peran penting dalam penyelesaian numerik permasalahan aliran potensial. Dapat ditunjukkan bahwa setiap aliran potensial dapat direpresentasikan oleh distribusi sumber dan dipol pada batas-batas domain fluida. Untuk rincian lebih lanjut lihat Katz dan Plotkin (2001).
+
+\setcounter{figure}{8}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig16-9-planar-dipole-flows}}
+  \caption{Garis arus ($\psi = \text{const.}$) dan garis isolin potensial kecepatan untuk aliran dipol planar. Dipol terletak pada $(\xi,\eta) = (2.5, 1.3)^T$}
+  \label{fig:16-9}
+\end{figure}
+
+\subsection*{Daftar Pustaka}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Katz, J. and Plotkin, A. (2001). \emph{Low-speed aerodynamics}. Cambridge Aerospace Series. Cambridge University Press, New York, NY, second edition.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Rankine, W. (1881). Elementary demonstrations of principles relating to stream-lines. In Millar, W., editor, \emph{Miscellaneous scientific papers}, chapter XXXI., pages 522--529. Charles Griffin and Company, London. Originally published in \emph{The Engineer}, Otc. 16, 1868.\par}
+
+\section*{Soal Belajar Mandiri}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Tunjukkan bahwa potensial sumber dua dimensi
+  \[
+    \phi_s(\underline{p},\underline{q}) = \frac{\sigma}{2\pi}\ln(r) \qquad \text{with } r = \sqrt{(x-\xi)^2 + (y-\eta)^2}
+  \]
+  memenuhi persamaan Laplace untuk $\underline{p} \neq \underline{q}$.
+
+  \item Buktikan bahwa potensial sumber tiga dimensi
+  \[
+    \phi_s(\underline{p},\underline{q}) = \frac{-\sigma}{4\pi\,r} \qquad \text{with } r = \sqrt{(x-\xi)^2 + (y-\eta)^2 + (z-\zeta)^2}
+  \]
+  memenuhi persamaan Laplace untuk $\underline{p} \neq \underline{q}$.
+
+  \item Gunakan Persamaan (16.45) dan (16.15) untuk menurunkan potensial kecepatan dari dipol tiga dimensi yang sumbunya mengarah ke arah-$x$ positif.
+
+  \item Aliran vorteks bersifat irotasional di daerah mana pun yang tidak mencakup vorteks itu sendiri. Tunjukkan bahwa sirkulasi bernilai nol sepanjang lintasan sembarang $C$ sebagaimana ditunjukkan pada gambar di bawah ini.
+  \begin{center}
+    \includegraphics[width=0.6\columnwidth]{\subfix{figure/fig16-ssp4-vortex-path}}
+  \end{center}
+\end{enumerate}
+
+\end{document}

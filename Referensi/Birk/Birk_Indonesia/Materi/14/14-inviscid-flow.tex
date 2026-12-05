@@ -1,0 +1,464 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{14}
+\babSetup
+
+\setcounter{chapter}{13}
+\chapter{Aliran Tak Viskos}
+\hdrBab{14}
+
+Sebagaimana dinyatakan pada Subbab~7.2, koefisien gaya tegangan geser pada air bernilai sangat kecil. Kita akan membahas sejumlah kondisi aliran di mana fluida diperlakukan sebagai fluida tak viskos (\emph{inviscid}), yaitu dengan menetapkan viskositas kinematiknya sama dengan nol:
+\begin{equation}
+  \nu = 0 \qquad \text{untuk fluida tak viskos}
+  \label{eq:14-1}
+\end{equation}
+Asumsi ini menghasilkan banyak penyelesaian praktis dalam mekanika fluida. Namun, kita harus berhati-hati dalam menafsirkan hasilnya karena fluida tak viskos yang sesungguhnya tidak pernah ada. Fluida tak viskos yang bersifat hipotetis ini juga dikenal sebagai fluida ideal.
+
+Setelah mendefinisikan persamaan Euler, kita akan menurunkan persamaan Bernoulli yang penting untuk suatu garis arus (\emph{streamline}). Persamaan ini menghubungkan tekanan dan kecepatan aliran serta digunakan secara luas dalam mekanika fluida. Selanjutnya, kita akan menurunkan bentuk-bentuk persamaan Bernoulli yang lebih khusus untuk jenis aliran tertentu. Bab ini juga memperkenalkan konsep rotasi, vortisitas, dan sirkulasi.
+
+\section*{Tujuan Pembelajaran}
+Pada akhir bab ini mahasiswa diharapkan mampu:
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item mengidentifikasi persamaan Euler
+  \item membahas dan menerapkan persamaan Bernoulli
+  \item mendefinisikan vortisitas dan sirkulasi
+\end{itemize}
+
+\section{Persamaan Euler untuk Aliran Tak Termampatkan}
+\margintitle{Persamaan Euler}
+Persamaan kekekalan momentum untuk fluida tak viskos dirumuskan oleh Euler (1757) sekitar 75 tahun sebelum Navier memasukkan gaya-gaya viskos ke dalam persamaan kekekalan momentum versinya. Kita dapat memperoleh persamaan Euler untuk kekekalan momentum bagi fluida tak termampatkan ($\rho = \text{const.}$) dan tak viskos dengan menetapkan viskositas kinematik sama dengan nol ($\nu = 0$) dan, sebagai konsekuensinya, menghilangkan suku terakhir pada persamaan Navier-Stokes~(7.12).
+\begin{equation}
+  \frac{\partial \underline{v}}{\partial t} + \left(\underline{v}^{T}\underline{\nabla}\right)\underline{v} = \underline{f} - \frac{1}{\rho}\underline{\nabla} p \qquad \text{Persamaan Euler}
+  \label{eq:14-2}
+\end{equation}
+Ini merupakan bentuk diferensial konservatif dari persamaan Euler dalam koordinat Kartesius.
+
+\margintitle{Penerapan yang cermat diperlukan}
+Penyelesaian persamaan Euler akan memberikan hasil yang keliru untuk tahanan total suatu benda, karena persamaan ini mengabaikan efek viskos yang terjadi di dalam lapisan batas. Meskipun tidak sekompleks persamaan Navier-Stokes, Persamaan~(\ref{eq:14-2}) tetap menjadi tantangan besar dalam penyelesaian numerik. Tugas-tugas mendasar berupa diskretisasi domain tiga dimensi dan penyelesaian sistem persamaan linear berukuran besar tetap harus dilakukan. Meskipun demikian, persamaan Euler tetap menjadi dasar bagi penyelesaian praktis berbagai persoalan penting dalam hidrodinamika kapal seperti teori gelombang, tahanan gelombang, permukaan pengangkat (\emph{lifting surfaces}), dan teori propeler. Hal ini memerlukan beberapa batasan tambahan selain asumsi dasar pada Persamaan~(\ref{eq:14-2}) bahwa fluida bersifat tak termampatkan dan tak viskos.
+
+\margintitle{Bentuk alternatif persamaan Euler}
+Bentuk Persamaan Euler~(\ref{eq:14-2}) yang sedikit berbeda diperoleh dengan memodifikasi ruas kirinya menggunakan identitas vektor berikut.
+\begin{equation}
+  \left(\underline{v}^{T}\underline{\nabla}\right)\underline{v} = \frac{1}{2}\underline{\nabla}\left(\underline{v}^{T}\underline{v}\right) - \underline{v}\times\left(\underline{\nabla}\times\underline{v}\right)
+  \label{eq:14-3}
+\end{equation}
+Identitas vektor ini dapat dibuktikan dengan menguraikan suku-suku pada kedua ruas.
+
+Substitusi identitas~(\ref{eq:14-3}) ke dalam persamaan Euler~(\ref{eq:14-2}) di atas menghasilkan
+\begin{equation}
+  \frac{\partial \underline{v}}{\partial t} + \frac{1}{2}\underline{\nabla}\left(\underline{v}^{T}\underline{v}\right) - \underline{v}\times\left(\underline{\nabla}\times\underline{v}\right) = \underline{f} - \frac{1}{\rho}\underline{\nabla} p
+  \label{eq:14-4}
+\end{equation}
+Bentuk kedua dari persamaan Euler ini nantinya akan kita gunakan untuk menurunkan persamaan Bernoulli yang penting bagi \emph{aliran potensial}. Pada aliran potensial, suku terakhir di ruas kiri bernilai nol karena \emph{curl} dari kecepatan fluida lenyap, yaitu $\nabla \times \underline{v} = \underline{0}$. Aliran semacam ini disebut \emph{tak berotasi} (\emph{irrotational}). Pembahasan lebih lanjut mengenai hal ini disajikan pada Bab~15.
+
+\section{Persamaan Bernoulli}
+Suku-suku dalam persamaan Euler~(\ref{eq:14-2}) menyatakan gaya per satuan massa. Integrasi gaya-gaya tersebut sepanjang suatu garis arus menghasilkan usaha yang dilakukan oleh gaya-gaya itu. Tentu saja, untuk aliran tak tunak (\emph{unsteady flow}), hal ini hanya merupakan potret sesaat karena garis arus dapat berubah seiring waktu. Sebelum melakukan integrasi ini, mari kita tinjau terlebih dahulu geometri dan kinematika persoalan tersebut (Gambar~\ref{fig:14-1}).
+
+\margintitle{Vektor singgung}
+Garis singgung $\underline{s}$ terhadap garis arus merupakan vektor satuan dengan panjang $|\underline{s}| = 1$.
+\[
+  \underline{s} = (s_x, s_y, s_z)^{T}
+\]
+Koordinat-koordinatnya $s_x$, $s_y$, dan $s_z$ menyatakan kosinus sudut yang dibentuk garis arus dengan sumbu-sumbu koordinat pada titik tersebut.
+
+Elemen garis $\mathrm{d}\underline{s}$ dari garis arus didefinisikan sebagai vektor yang membentang sejauh jarak infinitesimal $\mathrm{d}s$ ke arah singgung.
+\begin{equation}
+  \mathrm{d}\underline{s} = \begin{pmatrix} \mathrm{d}x \\ \mathrm{d}y \\ \mathrm{d}z \end{pmatrix} \qquad \text{dengan panjang} \quad \mathrm{d}s = \sqrt{\mathrm{d}x^{2} + \mathrm{d}y^{2} + \mathrm{d}z^{2}}
+  \label{eq:14-5}
+\end{equation}
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig14-1-fluid-element-streamline}}
+  \caption{Elemen fluida $\mathrm{d}m$ bergerak dari titik A ke titik B sepanjang garis arus}
+  \label{fig:14-1}
+\end{figure}
+
+\margintitle{Vektor kecepatan}
+Berdasarkan definisi, vektor kecepatan $\underline{v}$ selalu menyinggung garis arus pada setiap saat.
+\[
+  \underline{v} = \begin{pmatrix} u \\ v \\ w \end{pmatrix} \qquad \text{dengan laju} \quad |\underline{v}| = \sqrt{u^{2} + v^{2} + w^{2}}
+\]
+Akibatnya, baik elemen garis $\mathrm{d}\underline{s}$ maupun kecepatan $\underline{v}$ dapat ditulis ulang sebagai hasil kali vektor singgung $\underline{s}$ dengan panjangnya masing-masing.
+\begin{equation}
+  \mathrm{d}\underline{s} = \underline{s}\,\mathrm{d}s \qquad\qquad \underline{v} = \underline{s}\,|\underline{v}|
+  \label{eq:14-6}
+\end{equation}
+
+\margintitle{Usaha dalam medan vektor}
+Usaha sering didefinisikan sebagai gaya dikalikan jarak tempuh. Namun, dalam ruang 3D, vektor gaya dan gerak tidak selalu sejajar. Hanya bagian gaya yang mengarah searah dengan gerak yang akan berkontribusi pada usaha yang dilakukan terhadap suatu elemen fluida. Perkalian titik (\emph{dot product}) memungkinkan kita menghitung komponen vektor gaya $\underline{F}$ yang mengarah searah elemen garis $\mathrm{d}\underline{s}$. Usaha yang dilakukan oleh gaya $\underline{F}$ sepanjang jarak $\mathrm{d}s$ sama dengan
+\begin{equation}
+  \mathrm{d}W = \mathrm{d}\underline{s}^{T}\underline{F} = \underline{s}^{T}\underline{F}\,\mathrm{d}s
+  \label{eq:14-7}
+\end{equation}
+Tentu saja, kita mengasumsikan bahwa $\mathrm{d}s$ sangat kecil sehingga gaya dianggap konstan sepanjang jarak $\mathrm{d}s$.
+
+\margintitle{Integral garis}
+Integrasi elemen usaha diferensial $\mathrm{d}W$ sepanjang garis arus menghasilkan usaha total yang dilakukan antara titik A dan B. Kita melakukan perkalian titik Persamaan~(\ref{eq:14-2}) dengan vektor singgung satuan $\underline{s}$ dan memperoleh gaya-gaya per satuan massa yang mengarah searah gerak. Selanjutnya, kita mengintegrasikan gaya-gaya per satuan massa tersebut sepanjang garis arus dari titik A ke titik B.
+\begin{equation}
+  \int\limits_{s_{\mathrm{A}}}^{s_{\mathrm{B}}} \underline{s}^{T}\frac{\partial \underline{v}}{\partial t}\,\mathrm{d}s
+  + \int\limits_{s_{\mathrm{A}}}^{s_{\mathrm{B}}} \underline{s}^{T}\left(\underline{v}^{T}\underline{\nabla}\right)\underline{v}\,\mathrm{d}s
+  = \int\limits_{s_{\mathrm{A}}}^{s_{\mathrm{B}}} \underline{s}^{T}\underline{f}\,\mathrm{d}s
+  - \int\limits_{s_{\mathrm{A}}}^{s_{\mathrm{B}}} \underline{s}^{T}\frac{1}{\rho}\underline{\nabla} p\,\mathrm{d}s
+  \label{eq:14-8}
+\end{equation}
+
+\margintitle{Kajian suku kedua}
+Kita akan meninjau masing-masing integral secara terpisah dan memulai dengan integral kedua pada ruas kiri Persamaan~(\ref{eq:14-8}). Integrannya mengandung perkalian titik antara vektor kecepatan dan operator Nabla. Kita mensubstitusikan vektor kecepatan dengan hasil kali vektor singgung dan laju, yaitu $\underline{v} = \underline{s}|\underline{v}|$.
+\begin{equation}
+  \left(\underline{v}^{T}\underline{\nabla}\right) = \left(\underline{s}|\underline{v}|\right)^{T}\underline{\nabla} = |\underline{v}|\underline{s}^{T}\underline{\nabla}
+  \label{eq:14-9}
+\end{equation}
+Laju $|\underline{v}|$ merupakan besaran skalar dan dapat dikeluarkan dari perkalian titik. Perkalian titik antara suatu vektor satuan dan operator Nabla disebut \emph{turunan berarah} (\emph{directional derivative}).
+\begin{equation}
+  \underline{s}^{T}\underline{\nabla} = \frac{\partial}{\partial s}
+  \label{eq:14-10}
+\end{equation}
+Turunan ini menyatakan komponen gradien yang mengarah searah vektor satuan (dalam hal ini $\underline{s}$). Secara bersamaan kita peroleh:
+\begin{equation}
+  \left(\underline{v}^{T}\underline{\nabla}\right) = |\underline{v}|\frac{\partial}{\partial s}
+  \label{eq:14-11}
+\end{equation}
+Kita substitusikan hasil ini ke dalam integral kedua pada Persamaan~(\ref{eq:14-8}).
+\begin{equation}
+  \int\limits_{s_{\mathrm{A}}}^{s_{\mathrm{B}}} \underline{s}^{T}\left(\underline{v}^{T}\underline{\nabla}\right)\underline{v}\,\mathrm{d}s
+  = \int\limits_{s_{\mathrm{A}}}^{s_{\mathrm{B}}} \underline{s}^{T}\left(|\underline{v}|\frac{\partial}{\partial s}\right)\underline{v}\,\mathrm{d}s
+  = \int\limits_{s_{\mathrm{A}}}^{s_{\mathrm{B}}} \left(\underline{s}\,|\underline{v}|\right)^{T}\frac{\partial \underline{v}}{\partial s}\,\mathrm{d}s
+  = \int\limits_{s_{\mathrm{A}}}^{s_{\mathrm{B}}} \underline{v}^{T}\frac{\partial \underline{v}}{\partial s}\,\mathrm{d}s
+  \label{eq:14-12}
+\end{equation}
+Sekali lagi, kita memanfaatkan fakta bahwa faktor skalar dalam perkalian titik dapat dipindahkan dari satu operan ke operan lainnya serta bahwa $\underline{v} = \underline{s}\,|\underline{v}|$.
+
+Kita menerapkan aturan hasil kali pada ungkapan berikut:
+\begin{equation}
+  \frac{\partial}{\partial s}\left(\underline{v}^{T}\underline{v}\right)
+  = \underline{v}^{T}\frac{\partial \underline{v}}{\partial s} + \left(\frac{\partial \underline{v}}{\partial s}\right)^{T}\underline{v}
+  = 2\,\underline{v}^{T}\frac{\partial \underline{v}}{\partial s}
+  \label{eq:14-13}
+\end{equation}
+Perkalian dengan $1/2$ menghasilkan ungkapan alternatif untuk integran pada integral kedua.
+\begin{equation}
+  \underline{v}^{T}\frac{\partial \underline{v}}{\partial s} = \frac{1}{2}\frac{\partial}{\partial s}\left(\underline{v}^{T}\underline{v}\right)
+  \label{eq:14-14}
+\end{equation}
+\begin{equation}
+  \int\limits_{s_{\mathrm{A}}}^{s_{\mathrm{B}}} \underline{s}^{T}\left(\underline{v}^{T}\underline{\nabla}\right)\underline{v}\,\mathrm{d}s
+  = \int\limits_{s_{\mathrm{A}}}^{s_{\mathrm{B}}} \underline{v}^{T}\frac{\partial \underline{v}}{\partial s}\,\mathrm{d}s
+  = \frac{1}{2}\int\limits_{s_{\mathrm{A}}}^{s_{\mathrm{B}}} \frac{\partial}{\partial s}\left(\underline{v}^{T}\underline{v}\right)\mathrm{d}s
+  \label{eq:14-15}
+\end{equation}
+Integral dari turunan suatu fungsi adalah fungsi itu sendiri. Oleh karena itu, integral kedua pada Persamaan~(\ref{eq:14-8}) menghasilkan
+\begin{equation}
+  \int\limits_{s_{\mathrm{A}}}^{s_{\mathrm{B}}} \underline{s}^{T}\left(\underline{v}^{T}\underline{\nabla}\right)\underline{v}\,\mathrm{d}s
+  = \frac{1}{2}\int\limits_{s_{\mathrm{A}}}^{s_{\mathrm{B}}} \frac{\partial}{\partial s}\left(\underline{v}^{T}\underline{v}\right)\mathrm{d}s
+  = \frac{1}{2}\left[\left(\underline{v}^{T}\underline{v}\right)\right]_{s_{\mathrm{A}}}^{s_{\mathrm{B}}}
+  \label{eq:14-16}
+\end{equation}
+Karena perkalian titik suatu vektor dengan dirinya sendiri sama dengan kuadrat panjangnya, usaha per satuan massa yang berkaitan dengan percepatan konvektif adalah
+\begin{equation}
+  \int\limits_{s_{\mathrm{A}}}^{s_{\mathrm{B}}} \underline{s}^{T}\left(\underline{v}^{T}\underline{\nabla}\right)\underline{v}\,\mathrm{d}s
+  = \frac{1}{2}\left[|\underline{v}|^{2}\right]_{s_{\mathrm{A}}}^{s_{\mathrm{B}}}
+  = \frac{1}{2}|\underline{v}_{\mathrm{B}}|^{2} - \frac{1}{2}|\underline{v}_{\mathrm{A}}|^{2}
+  \label{eq:14-17}
+\end{equation}
+dengan $\underline{v}_{\mathrm{A}}$ dan $\underline{v}_{\mathrm{B}}$ berturut-turut menyatakan vektor kecepatan di titik A dan titik B. Ungkapan di ruas kanan setara dengan pertambahan energi kinetik per satuan massa.
+
+\margintitle{Kajian suku ketiga}
+Selanjutnya, kita meninjau lebih dekat integral gaya badan (\emph{body forces}) per satuan massa, yaitu integral pertama pada ruas kanan Persamaan~(\ref{eq:14-8}). Gaya gravitasi merupakan satu-satunya gaya badan yang berarti untuk dipertimbangkan di sini. Dengan demikian, vektor gaya badan $\underline{f}$ per satuan massa mengarah ke arah $z$ negatif ($z$ bernilai positif ke atas) dengan besar $g$ (percepatan gravitasi).
+\begin{equation}
+  \int\limits_{s_{\mathrm{A}}}^{s_{\mathrm{B}}} \underline{s}^{T}\underline{f}\,\mathrm{d}s
+  = \int\limits_{s_{\mathrm{A}}}^{s_{\mathrm{B}}} \left(s_x, s_y, s_z\right)
+    \begin{pmatrix} 0 \\ 0 \\ -g \end{pmatrix}\mathrm{d}s
+  = \int\limits_{s_{\mathrm{A}}}^{s_{\mathrm{B}}} \left(-g\,s_z\right)\mathrm{d}s
+  \label{eq:14-18}
+\end{equation}
+Hasil kali kosinus $s_z$ dari sudut antara elemen lintasan dan sumbu vertikal dengan panjang $\mathrm{d}s$ dari elemen lintasan tersebut sama dengan diferensial $\mathrm{d}z = s_z\,\mathrm{d}s$. Usaha per satuan massa akibat gaya gravitasi kemudian hanya bergantung pada jarak vertikal $(z_{\mathrm{B}} - z_{\mathrm{A}})$ antara titik A dan B, sebuah fakta yang tentu masih Anda ingat dari pelajaran fisika.
+\begin{equation}
+  \int\limits_{s_{\mathrm{A}}}^{s_{\mathrm{B}}} \underline{s}^{T}\underline{f}\,\mathrm{d}s
+  = -\int\limits_{z_{\mathrm{A}}}^{z_{\mathrm{B}}} g\,\mathrm{d}z
+  = -g\left(z_{\mathrm{B}} - z_{\mathrm{A}}\right)
+  \label{eq:14-19}
+\end{equation}
+Untuk integral usaha yang dilakukan oleh gaya tekanan (gaya permukaan), kita menggunakan temuan dari integral-integral sebelumnya.
+\begin{align}
+  -\int\limits_{s_{\mathrm{A}}}^{s_{\mathrm{B}}} \underline{s}^{T}\frac{1}{\rho}\underline{\nabla} p\,\mathrm{d}s
+  &= -\frac{1}{\rho}\int\limits_{s_{\mathrm{A}}}^{s_{\mathrm{B}}} \underline{s}^{T}\underline{\nabla} p\,\mathrm{d}s
+   = -\frac{1}{\rho}\int\limits_{s_{\mathrm{A}}}^{s_{\mathrm{B}}} \frac{\partial p}{\partial s}\,\mathrm{d}s
+   = -\frac{1}{\rho}\left[p\right]_{s_{\mathrm{A}}}^{s_{\mathrm{B}}} \nonumber \\
+  &= -\frac{1}{\rho}\left(p_{\mathrm{B}} - p_{\mathrm{A}}\right)
+  \label{eq:14-20}
+\end{align}
+
+\margintitle{Persamaan Bernoulli untuk aliran tak tunak}
+Akhirnya, kita substitusikan hasil-hasil integral~(\ref{eq:14-17}), (\ref{eq:14-19}), dan (\ref{eq:14-20}) ke dalam Persamaan~(\ref{eq:14-8}).
+\begin{equation}
+  \int\limits_{s_{\mathrm{A}}}^{s_{\mathrm{B}}} \underline{s}^{T}\frac{\partial \underline{v}}{\partial t}\,\mathrm{d}s
+  + \frac{1}{2}|\underline{v}_{\mathrm{B}}|^{2} - \frac{1}{2}|\underline{v}_{\mathrm{A}}|^{2}
+  = -g\left(z_{\mathrm{B}} - z_{\mathrm{A}}\right) - \frac{1}{\rho}\left(p_{\mathrm{B}} - p_{\mathrm{A}}\right)
+  \label{eq:14-21}
+\end{equation}
+Kita mengalikan persamaan tersebut dengan massa jenis, memindahkan suku-suku yang bergantung pada posisi awal A ke ruas kanan, dan memindahkan suku-suku yang bergantung pada titik akhir B ke ruas kiri. Hasilnya dikenal sebagai persamaan Bernoulli untuk aliran tak tunak.
+\begin{equation}
+  \rho\int\limits_{s_{\mathrm{A}}}^{s_{\mathrm{B}}} \underline{s}^{T}\frac{\partial \underline{v}}{\partial t}\,\mathrm{d}s
+  + \frac{1}{2}\rho\,|\underline{v}_{\mathrm{B}}|^{2} + \rho\,g\,z_{\mathrm{B}} + p_{\mathrm{B}}
+  = \frac{1}{2}\rho\,|\underline{v}_{\mathrm{A}}|^{2} + \rho\,g\,z_{\mathrm{A}} + p_{\mathrm{A}}
+  \label{eq:14-22}
+\end{equation}
+Persamaan ini dapat digunakan, misalnya, untuk menghitung tekanan pukulan air (\emph{water hammer}) yang terjadi di dalam saluran aliran ketika sebuah katup ditutup secara tiba-tiba.
+
+Perhatikan bahwa titik A dan B terletak pada garis arus yang sama. Ruas kanan dari persamaan Bernoulli tak tunak~(\ref{eq:14-22}) dapat dinyatakan secara praktis sebagai suatu konstanta.
+\begin{equation}
+  \rho\int\limits_{s_{\mathrm{A}}}^{s_{\mathrm{B}}} \underline{s}^{T}\frac{\partial \underline{v}}{\partial t}\,\mathrm{d}s
+  + \frac{1}{2}\rho\,|\underline{v}_{\mathrm{B}}|^{2} + \rho\,g\,z_{\mathrm{B}} + p_{\mathrm{B}}
+  = C_{\mathrm{A}}
+  \label{eq:14-23}
+\end{equation}
+Konstanta $C_{\mathrm{A}}$ biasanya berubah dari satu garis arus ke garis arus lainnya.
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig14-2-contraction-nozzle-manometer}}
+  \caption{Menentukan laju aliran dengan mengukur beda tekanan pada nosel kontraksi}
+  \label{fig:14-2}
+\end{figure}
+
+\margintitle{Persamaan Bernoulli untuk aliran tunak}
+Integral lintasan yang tersisa di ruas kiri lenyap untuk aliran tunak karena $\partial \underline{v}/\partial t = 0$.
+\begin{equation}
+  \frac{1}{2}\rho\,|\underline{v}_{\mathrm{B}}|^{2} + \rho\,g\,z_{\mathrm{B}} + p_{\mathrm{B}}
+  = \frac{1}{2}\rho\,|\underline{v}_{\mathrm{A}}|^{2} + \rho\,g\,z_{\mathrm{A}} + p_{\mathrm{A}}
+  \label{eq:14-24}
+\end{equation}
+Persamaan~(\ref{eq:14-24}) menegaskan hasil penting bahwa jumlah tekanan dinamik, hidrostatik, dan tekanan ambien bernilai konstan sepanjang suatu garis arus (aliran tak viskos).
+\begin{equation}
+  \frac{1}{2}\rho\,|\underline{v}|^{2} + \rho\,g\,z + p = \text{const.}
+  \label{eq:14-25}
+\end{equation}
+Kita akan menurunkan versi-versi persamaan Bernoulli yang lebih khusus pada pembahasan selanjutnya.
+
+\margintitle{Penerapan persamaan Bernoulli}
+Persamaan Bernoulli merupakan perangkat penting dalam mengevaluasi sifat-sifat aliran. Tinjau aliran melalui nosel kontraksi pada sebuah terowongan kavitasi (Gambar~\ref{fig:14-2}). Kita hendak menentukan kecepatan aliran dari perbedaan tekanan antara sisi masuk dan sisi keluar. Pompa sirkulasi mengalirkan air melalui nosel dari kiri ke kanan. Kita mengasumsikan aliran bersifat tunak dan tak termampatkan. Terowongan ini dilengkapi dengan lubang sadap tekanan (\emph{pressure taps}) sebelum dan sesudah nosel, yang dipasang tegak lurus terhadap arah aliran. Sebuah manometer pipa-U, yang diisi air raksa atau fluida lain yang lebih ramah lingkungan, mengukur perbedaan tekanan antara sisi masuk dan sisi keluar.
+
+\margintitle{Kekekalan massa}
+Prinsip kekekalan massa mengharuskan fluks massa bernilai sama pada sisi masuk \textcircled{\footnotesize 1} dan sisi keluar \textcircled{\footnotesize 2}. Untuk aliran tunak dan tak termampatkan, persamaan kontinuitas untuk suatu volume atur tetap mensyaratkan bahwa aliran neto melintasi permukaan volume atur bernilai nol.
+\begin{equation}
+  \iint\limits_{S} \rho\left(\underline{v}^{T}\underline{n}\right)\mathrm{d}S = -v_1\,A_1 + v_2\,A_2 = 0
+  \qquad \text{atau} \qquad
+  v_1 = v_2\,\frac{A_2}{A_1}
+  \label{eq:14-26}
+\end{equation}
+
+\margintitle{Kekekalan momentum}
+Persamaan Bernoulli merupakan representasi kita atas prinsip kekekalan momentum. Kita menuliskan kembali Persamaan~(\ref{eq:14-24}) untuk aliran tunak sepanjang garis arus antara sisi masuk dan sisi keluar.
+\begin{equation}
+  \frac{1}{2}\rho\,|\underline{v}_1|^{2} + \rho\,g\,z_1 + p_1
+  = \frac{1}{2}\rho\,|\underline{v}_2|^{2} + \rho\,g\,z_2 + p_2
+  \label{eq:14-27}
+\end{equation}
+Sepanjang garis sumbu terowongan, tekanan hidrostatik tetap tidak berubah ($z_1 = z_2$). Hal ini menghilangkan suku tekanan hidrostatik $\rho g z$ pada kedua ruas. Kita menyelesaikan persamaan yang tersisa untuk kecepatan $v_2$.
+\begin{equation}
+  v_2 = \sqrt{\frac{2}{\rho}\,\frac{p_1 - p_2}{\left[1 - \left(\dfrac{A_2}{A_1}\right)^{2}\right]}}
+  \label{eq:14-28}
+\end{equation}
+
+\margintitle{Perbedaan tekanan}
+Manometer pipa-U mengukur perbedaan tekanan $p_1 - p_2$. Kesetimbangan hidrostatik antara lengan kiri dan kanan manometer mensyaratkan bahwa
+\begin{equation}
+  p_1 = p_2 + \rho_{Hg}\,g\,\Delta h \quad \text{atau} \quad p_1 - p_2 = \rho_{Hg}\,g\,\Delta h
+  \label{eq:14-29}
+\end{equation}
+Kita mensubstitusikan hasil ini ke dalam Persamaan~(\ref{eq:14-28}):
+\begin{equation}
+  v_2 = \sqrt{\frac{\rho_{Hg}}{\rho}\,\frac{2\,g\,\Delta h}{\left[1 - \left(\dfrac{A_2}{A_1}\right)^{2}\right]}}
+  \label{eq:14-30}
+\end{equation}
+Massa jenis air tawar di dalam tangki adalah $\rho = 998.2072\ \text{kg/m}^{3}$ (untuk suhu 20~$^{\circ}$C) dan massa jenis air raksa adalah $\rho_{Hg} = 13579.04\ \text{kg/m}^{3}$. Jika diketahui sebuah terowongan kavitasi dengan rasio kontraksi $A_2/A_1 = 0.4$ dan pembacaan manometer sebesar $\Delta h = 85.2\ \text{mm}$ air raksa, maka kecepatan pada sisi keluar \textcircled{\footnotesize 2} adalah
+\begin{equation}
+  v_2 = \sqrt{\frac{13579.04}{998.2072} \cdot \frac{2 \cdot 9.807\ \text{m/s}^{2}\ 0.0852\ \text{m}}{\left[1 - 0.4^{2}\right]}} \approx 5.202\ \text{m/s}
+  \label{eq:14-31}
+\end{equation}
+Rasio massa jenis yang tinggi antara fluida ukur dan air (di sini $\rho_{Hg}/\rho$) memungkinkan pengukuran perbedaan tekanan yang besar. Air raksa sekitar 13.5 kali lebih berat daripada air. Namun, air raksa merupakan racun berbahaya dan berisiko bagi lingkungan. Oleh karena itu, manometer yang diisi air raksa harus ditangani dengan sangat hati-hati. Minyak berwarna dapat digunakan sebagai fluida ukur alternatif.
+
+\section{Rotasi, Vortisitas, dan Sirkulasi}
+\margintitle{Gerakan elemen fluida}
+Kita mempelajari suatu elemen fluida diferensial yang bergerak mengikuti aliran. Secara umum, suatu elemen fluida akan mengalami perubahan posisi dan bentuk melalui empat cara yang berbeda:
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=2pt]
+  \item translasi
+  \item peregangan (deformasi linear)
+  \item rotasi
+  \item geseran (deformasi sudut)
+\end{enumerate}
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig14-3-translation-linear-deformation}}
+  \caption{Translasi dan deformasi linear pada suatu elemen fluida}
+  \label{fig:14-3}
+\end{figure}
+
+\margintitle{Translasi dan peregangan}
+{\sloppy
+Untuk mempermudah visualisasi, untuk sementara kita membatasi pembahasan pada aliran planar (dua dimensi). Ketika elemen fluida berpindah posisi pada bidang $x$-$y$ (translasi), elemen tersebut juga dapat memanjang dan memendek (peregangan). Misalkan elemen fluida memiliki panjang sisi $\mathrm{d}x$ dan $\mathrm{d}y$ serta luas $\mathrm{d}S = \mathrm{d}x\mathrm{d}y$ pada waktu $t$ (Gambar~\ref{fig:14-3}). Kecepatan horizontal di sudut A adalah $u$ dan di sudut B adalah $u + (\partial u/\partial x)\,\mathrm{d}x$. Nilai di sudut B ini kembali diperoleh melalui ekspansi deret Taylor yang dipotong setelah suku linear.\par}
+
+Jarak $u\mathrm{d}t$ dan $v\mathrm{d}t$ menyatakan translasi elemen fluida secara keseluruhan. Pada waktu $t+\mathrm{d}t$, panjang sisi $\overline{\text{AB}}$ berubah dari $\mathrm{d}x$ menjadi panjang baru $\mathrm{d}x + (\partial u/\partial x)\,\mathrm{d}x\mathrm{d}t$ akibat perbedaan kecepatan di titik A dan B. Pada arah vertikal, panjang sisi $\overline{\text{AD}}$ berubah dari $\mathrm{d}y$ menjadi $\mathrm{d}y + (\partial v/\partial y)\,\mathrm{d}y\mathrm{d}t$ (Gambar~\ref{fig:14-3}). Untuk elemen fluida bergerak yang berisi fluida tak termampatkan ($\rho = \text{const.}$), kekekalan massa mensyaratkan bahwa luas (untuk aliran planar, atau volume untuk aliran 3D) elemen tersebut tetap konstan. Jika satu sisi memanjang, sisi lainnya harus memendek.
+\begin{align*}
+  \text{luas pada waktu } t &= \text{luas pada waktu } t + \mathrm{d}t \\
+  \mathrm{d}x\mathrm{d}y &= \overline{\text{AB}} \cdot \overline{\text{AD}} \\
+    &= \left(\mathrm{d}x + \frac{\partial u}{\partial x}\mathrm{d}x\mathrm{d}t\right)\left(\mathrm{d}y + \frac{\partial v}{\partial y}\mathrm{d}y\mathrm{d}t\right)
+\end{align*}
+Kita uraikan hasil kali pada ruas kanan dan bagi kedua ruas dengan luas $\mathrm{d}S = \mathrm{d}x\mathrm{d}y$. Perubahan luas permukaan yang tersisa harus bernilai nol:
+\[
+  0 = \frac{\partial u}{\partial x}\mathrm{d}x\mathrm{d}y\mathrm{d}t
+    + \frac{\partial v}{\partial y}\mathrm{d}x\mathrm{d}y\mathrm{d}t
+    + \frac{\partial u}{\partial x}\frac{\partial v}{\partial y}\mathrm{d}x\mathrm{d}y\mathrm{d}t^{2}
+\]
+Suku terakhir sebanding dengan $\mathrm{d}t^{2}$, yaitu merupakan besaran kecil orde kedua. Karena sebelumnya kita telah memotong suku-suku berorde lebih tinggi dalam ekspansi deret Taylor untuk kecepatan, maka konsisten pula untuk mengabaikan suku orde kedua ini. Persamaan yang tersisa dibagi dengan luas $\mathrm{d}S = \mathrm{d}x\mathrm{d}y$, sehingga kita peroleh persamaan kontinuitas dua dimensi untuk fluida tak termampatkan.
+\begin{equation}
+  \frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} = 0
+  \label{eq:14-32}
+\end{equation}
+Bentuk persamaan kontinuitas ini mengharuskan bahwa pemanjangan pada satu arah disertai dengan pemendekan pada arah lainnya. Akibatnya, luas atau volume tetap konstan. Tentu saja hal ini tidak selalu berlaku bagi fluida termampatkan seperti udara.
+
+\setcounter{figure}{3}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig14-4-rotation-angular-deformation}}
+  \caption{Rotasi dan deformasi sudut pada suatu elemen fluida}
+  \label{fig:14-4}
+\end{figure}
+
+\margintitle{Rotasi dan geseran}
+Gambar~\ref{fig:14-4} menjelaskan pengaruh perubahan kecepatan terhadap rotasi dan deformasi sudut elemen fluida. Seperti halnya kecepatan horizontal $u$, kecepatan melintang $v$ juga dapat berubah sepanjang sisi $\overline{\text{AB}}$. Selama selang waktu singkat $\mathrm{d}t$, titik B akan naik di atas titik A sejauh
+\[
+  \left(v + \frac{\partial v}{\partial x}\mathrm{d}x\right)\mathrm{d}t - v\,\mathrm{d}t = \frac{\partial v}{\partial x}\mathrm{d}x\,\mathrm{d}t
+\]
+Akibatnya, sisi $\overline{\text{AB}}$ berputar sebesar sudut $\mathrm{d}\alpha_1$ mengelilingi titik A dengan
+\[
+  \tan(\mathrm{d}\alpha_1) = \frac{\dfrac{\partial v}{\partial x}\mathrm{d}x\,\mathrm{d}t}{\mathrm{d}x} = \frac{\partial v}{\partial x}\mathrm{d}t \approx \mathrm{d}\alpha_1
+\]
+Untuk sudut-sudut kecil berlaku $\sin(\mathrm{d}\alpha_1) \approx \mathrm{d}\alpha_1$ dan $\cos(\mathrm{d}\alpha_1) \approx 1$. Oleh karena itu, $\tan(\mathrm{d}\alpha_1) \approx \mathrm{d}\alpha_1$. Kecepatan sudut $\omega_1$ dari sisi $\overline{\text{AB}}$ menjadi
+\begin{equation}
+  \omega_1 = \frac{\mathrm{d}\alpha_1}{\mathrm{d}t} = \frac{\partial v}{\partial x}
+  \label{eq:14-33}
+\end{equation}
+Sisi $\overline{\text{AD}}$ dari elemen fluida bergerak ke arah $x$. Jika titik D bergerak lebih cepat daripada titik A, sisi $\overline{\text{AD}}$ akan berputar searah jarum jam mengelilingi titik A (Gambar~\ref{fig:14-4}). Karena kita menggunakan tanda positif untuk rotasi berlawanan arah jarum jam pada sisi $\overline{\text{AB}}$, maka rotasi searah jarum jam bernilai negatif.
+
+Sisi $\overline{\text{AD}}$ berputar sebesar sudut $\mathrm{d}\alpha_2$ dengan
+\[
+  \tan(\mathrm{d}\alpha_2) = -\frac{\dfrac{\partial u}{\partial y}\mathrm{d}y\,\mathrm{d}t}{\mathrm{d}y} = -\frac{\partial u}{\partial y}\mathrm{d}t
+\]
+Kita mengasumsikan $\mathrm{d}\alpha_2$ kecil dan memperoleh kecepatan sudut sisi $\overline{\text{AD}}$
+\begin{equation}
+  \omega_2 = \frac{\mathrm{d}\alpha_2}{\mathrm{d}t} = -\frac{\partial u}{\partial y}
+  \label{eq:14-34}
+\end{equation}
+
+\margintitle{Rotasi}
+Kita mendefinisikan nilai rata-rata dari kecepatan sudut $\omega_1$ dan $\omega_2$ sebagai kecepatan sudut elemen tersebut. Sumbu rotasinya tegak lurus terhadap bidang $x$-$y$ dan sejajar dengan sumbu $z$.
+\begin{equation}
+  \omega_z = \frac{1}{2}\left(\omega_1 + \omega_2\right) = \frac{1}{2}\left(\frac{\partial v}{\partial x} - \frac{\partial u}{\partial y}\right)
+  \label{eq:14-35}
+\end{equation}
+Dengan meninjau rotasi elemen fluida masing-masing pada bidang $y$-$z$ dan bidang $z$-$x$, diperoleh kecepatan sudut terhadap sumbu $x$ dan sumbu $y$.
+\begin{equation}
+  \omega_x = \frac{1}{2}\left(\frac{\partial w}{\partial y} - \frac{\partial v}{\partial z}\right)
+  \label{eq:14-36}
+\end{equation}
+\begin{equation}
+  \omega_y = \frac{1}{2}\left(\frac{\partial u}{\partial z} - \frac{\partial w}{\partial x}\right)
+  \label{eq:14-37}
+\end{equation}
+Dengan merangkum Persamaan~(\ref{eq:14-35}) hingga~(\ref{eq:14-37}), diperoleh vektor umum kecepatan sudut $\underline{\omega}$ untuk suatu elemen fluida tiga dimensi $\mathrm{d}V$.
+\begin{equation}
+  \underline{\omega}
+  = \frac{1}{2}\begin{pmatrix} \omega_x \\ \omega_y \\ \omega_z \end{pmatrix}
+  = \frac{1}{2}\begin{pmatrix}
+      \dfrac{\partial w}{\partial y} - \dfrac{\partial v}{\partial z} \\[8pt]
+      \dfrac{\partial u}{\partial z} - \dfrac{\partial w}{\partial x} \\[8pt]
+      \dfrac{\partial v}{\partial x} - \dfrac{\partial u}{\partial y}
+    \end{pmatrix}
+  = \frac{1}{2}\left(\underline{\nabla}\times\underline{v}\right)
+  = \frac{1}{2}\operatorname{rot}\underline{v}
+  \label{eq:14-38}
+\end{equation}
+Rotasi kecepatan $\operatorname{rot}\underline{v}$ juga dikenal sebagai $\operatorname{curl}\underline{v}$.
+
+\margintitle{Vortisitas}
+Vektor vortisitas $\underline{\gamma}$ didefinisikan sebagai dua kali kecepatan sudut.
+\begin{equation}
+  \underline{\gamma} = 2\,\underline{\omega} = \underline{\nabla}\times\underline{v} = \operatorname{rot}\underline{v}
+  \label{eq:14-39}
+\end{equation}
+Menurut teorema-teorema Helmholtz dalam mekanika fluida, vortisitas tidak dapat berubah di dalam fluida tak viskos (Helmholtz, 1978). Informasi lebih lanjut mengenai teorema Helmholtz diberikan pada Subbab~40.1. Pembangkitan dan disipasi vortisitas hanya dapat dijelaskan oleh teori aliran viskos.
+
+\margintitle{Sirkulasi}
+Hal ini membawa kita pada konsep sirkulasi. Sirkulasi $\Gamma$ didefinisikan sebagai integral garis dari proyeksi kecepatan $\underline{v}$ pada suatu lintasan tertutup $C$ (Gambar~\ref{fig:14-5}). Proyeksi tersebut dihitung sebagai perkalian titik dan oleh karena itu merupakan suatu besaran skalar.
+\begin{equation}
+  \Gamma = \oint\limits_{C} \underline{v}^{T}\underline{s}\,\mathrm{d}s
+  \label{eq:14-40}
+\end{equation}
+
+\setcounter{figure}{4}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig14-5-definition-circulation}}
+  \caption{Definisi sirkulasi $\Gamma$}
+  \label{fig:14-5}
+\end{figure}
+
+\setcounter{figure}{5}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig14-6-symmetric-foil-circulation}}
+  \caption{Foil simetris dengan aliran pengangkat ($\Gamma \neq 0$) dan aliran tanpa gaya angkat ($\Gamma = 0$)}
+  \label{fig:14-6}
+\end{figure}
+
+Integral ini serupa dengan integral usaha yang telah kita bahas pada awal bab ini.
+
+Teorema integral Stokes memperlihatkan hubungan antara sirkulasi dan vortisitas:
+\begin{equation}
+  \Gamma = \oint\limits_{C} \underline{v}^{T}\underline{s}\,\mathrm{d}s
+  = \iint\limits_{S} \left(\underline{\nabla}\times\underline{v}\right)^{T}\underline{n}\,\mathrm{d}S
+  = \iint\limits_{S} \underline{\gamma}^{T}\underline{n}\,\mathrm{d}S
+  \label{eq:14-41}
+\end{equation}
+Sirkulasi sama dengan vortisitas yang diintegrasikan terhadap permukaan $S$ yang dilingkupi oleh lintasan $C$.
+
+Sekilas, sirkulasi $\Gamma$ tampak sebagai konsep matematis yang agak abstrak. Namun, sirkulasi sangat penting dalam teori potensial dan dalam menggambarkan aliran yang menghasilkan gaya angkat sebagaimana terjadi pada foil, misalnya daun kemudi (\emph{rudder}) dan daun propeler (Gambar~\ref{fig:14-6}). Foil asimetris yang memiliki kelengkungan (\emph{camber}), atau foil simetris pada sudut serang tak nol, menghasilkan gaya angkat yang tegak lurus terhadap aliran datang. Menurut teorema gaya angkat Kutta-Joukowsky, gaya angkat $L$ sebanding dengan massa jenis fluida $\rho$, kecepatan aliran datang $U_{\infty}$, dan sirkulasi $\Gamma$. Foil simetris pada sudut serang nol tidak akan menghasilkan gaya angkat, dan sirkulasinya bernilai nol. Kita akan kembali membahas hal ini ketika mempelajari teori foil dan propeler.
+
+\subsection*{Daftar Pustaka}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Euler, L. (1757). Principes g\'{e}n\'{e}raux du mouvement des fluides. Dalam \emph{M\'{e}moires de l'Acad\'{e}mie des Sciences de Berlin}, volume 11, halaman 274--315.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Helmholtz, H. (1978). On the integrals of the hydrodynamic equations that correspond to vortex motions. Diterjemahkan oleh Uwe Parpart. \emph{Int. Journal of Fusion Energy}, 1(3--4):41--68. Aslinya diterbitkan dalam bahasa Jerman di Journal f\"{u}r die reine und angewandte Mathematik, 56:25--55, 1858.\par}
+
+\section*{Soal Belajar Mandiri}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Tunjukkan bahwa identitas vektor pada Persamaan~(\ref{eq:14-3}) adalah benar.
+  \[
+    \left(\underline{v}^{T}\underline{\nabla}\right)\underline{v} = \frac{1}{2}\underline{\nabla}\left(\underline{v}^{T}\underline{v}\right) - \underline{v}\times\left(\underline{\nabla}\times\underline{v}\right) \tag{14.3}
+  \]
+  \item Jelaskan perbedaan antara persamaan Euler dan persamaan Navier-Stokes.
+  \item Fungsi penting apa yang dijalankan oleh persamaan Bernoulli?
+  \item Sebutkan kondisi-kondisi di mana Persamaan Bernoulli~(\ref{eq:14-24}) dapat diterapkan.
+  \item Definisikan dan jelaskan sirkulasi.
+  \item Tinjau medan kecepatan berikut:
+  \[
+    \underline{v} = \frac{\gamma}{2\pi}
+    \begin{pmatrix}
+      \dfrac{-y}{\left[x^{2} + y^{2}\right]} \\[10pt]
+      \dfrac{x}{\left[x^{2} + y^{2}\right]} \\[10pt]
+      0
+    \end{pmatrix}
+  \]
+  Hitunglah vektor vortisitas $\underline{\gamma}$.
+\end{enumerate}
+
+\end{document}

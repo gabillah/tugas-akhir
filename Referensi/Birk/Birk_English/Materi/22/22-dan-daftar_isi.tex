@@ -1,0 +1,32 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+% ============================================================================
+%  22-dan-daftar_isi.tex
+%  "main mini" Bab 22 (Linear Wave Theory): Daftar Isi + seluruh bab 22.
+%  Berkas  : 22-linear-wave-theory.tex  (di folder yang sama dengan berkas ini)
+%
+%  Kompilasi (buka berkas ini di TeXworks, mesin XeLaTeX):
+%     XeLaTeX -> XeLaTeX   (daftar pustaka bab ini diketik manual, BibTeX tidak perlu)
+% ============================================================================
+\documentclass[12pt,a4paper,oneside,openright,onecolumn]{book}
+\usepackage{subfiles}
+\input{../../preamble}
+
+\begin{document}
+\hdrBab{22}   % header halaman Daftar Isi = LINEAR WAVE THEORY
+\frontmatter
+\clearpage
+\tableofcontents
+\clearpage
+
+\gridMulai
+
+\mainmatter
+
+\subfile{22-linear-wave-theory}
+
+% Kunci pengisi: BibTeX berhenti dengan galat "I found no \citation commands" jika tidak ada satu pun \cite.
+\nocite{tanpa_kutipan}
+\bibliography{../../references}
+
+\end{document}

@@ -1,0 +1,32 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+% ============================================================================
+%  39-dan-daftar_isi.tex
+%  "main mini" Bab 39 (Lift Force and Lift Coefficient): Daftar Isi + seluruh bab 39.
+%  Berkas  : 39-lift-force-and-lift-coefficient.tex  (di folder yang sama dengan berkas ini)
+%
+%  Kompilasi (buka berkas ini di TeXworks, mesin XeLaTeX):
+%     XeLaTeX -> XeLaTeX   (daftar pustaka bab ini diketik manual, BibTeX tidak perlu)
+% ============================================================================
+\documentclass[12pt,a4paper,oneside,openright,onecolumn]{book}
+\usepackage{subfiles}
+\input{../../preamble}
+
+\begin{document}
+\hdrBab{39}   % header halaman Daftar Isi = THIN FOIL THEORY -- LIFTING FLOW PROPERTIES
+\frontmatter
+\clearpage
+\tableofcontents
+\clearpage
+
+\gridMulai
+
+\mainmatter
+
+\subfile{39-lift-force-and-lift-coefficient}
+
+% Kunci pengisi: BibTeX berhenti dengan galat "I found no \citation commands" jika tidak ada satu pun \cite.
+\nocite{tanpa_kutipan}
+\bibliography{../../references}
+
+\end{document}

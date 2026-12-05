@@ -1,0 +1,319 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\providecommand{\Xint}[1]{\mathchoice
+  {\XXint\displaystyle\textstyle{#1}}%
+  {\XXint\textstyle\scriptstyle{#1}}%
+  {\XXint\scriptstyle\scriptscriptstyle{#1}}%
+  {\XXint\scriptscriptstyle\scriptscriptstyle{#1}}%
+  \!\int}
+\providecommand{\XXint}[3]{{\setbox0=\hbox{$#1{#2#3}{\int}$ }
+  \vcenter{\hbox{$#2#3$ }}\kern-.6\wd0}}
+\providecommand{\dashint}{\Xint-}
+
+\sbfstandalonebab{38}
+\babSetup
+
+\setcounter{chapter}{37}
+\chapter{Teori Foil Tipis -- Aliran Gaya Angkat}
+\hdrBab{38}
+
+Tugas yang tersisa dalam menyelesaikan aliran di sekitar foil tipis adalah mencari ekspresi untuk potensial gangguan $\phi_2$ dan $\phi_3$ yang menggambarkan aliran gaya angkat. Kita akan menggunakan hasil tersebut untuk mempelajari sifat-sifat dasar foil pengangkat. Pertama, kita mendefinisikan masalah nilai batas gabungan untuk aliran gaya angkat yang akan diselesaikan untuk potensial aliran gaya angkat gabungan $\phi_{23}$.
+\begin{equation}\label{eq:38-1}
+  \phi_{23} \;=\; \phi_2 + \phi_3
+\end{equation}
+Potensial gangguan $\phi_{23}$ merepresentasikan pengaruh lengkungan (\textit{camber}) dan sudut serang terhadap aliran. Penyelesaiannya didasarkan pada ekspansi deret yang dikembangkan oleh Glauert (1947).
+
+\section*{Tujuan Pembelajaran}
+Pada akhir bab ini mahasiswa diharapkan mampu:
+\begin{itemize}
+  \item memahami dan menerapkan distribusi garis vorteks untuk menyimulasikan aliran gaya angkat
+  \item memahami makna fisik dari kondisi Kutta
+  \item menghitung koefisien gaya angkat dan sudut serang ideal untuk foil tipis
+\end{itemize}
+
+\section{Masalah Foil Pengangkat}
+\margintitle{Masalah nilai batas}
+Masalah gaya angkat meninjau suatu pelat tipis tak-hingga dengan lengkungan (\textit{camber}) yang beroperasi pada sudut serang $\alpha$ (Gambar~\ref{fig:38-1}). Kita akan menyelesaikannya dengan asumsi bahwa fluida bersifat tak-termampatkan, tak-viskos, dan tak-berotasi pada daerah terhubung sederhana. Oleh karena itu, kita dapat menerapkan teori aliran potensial. Potensial kecepatan total terdiri atas aliran sejajar dan potensial gangguan $\phi_{23}$ karena ketebalan diasumsikan nol $t(x) = 0$ untuk masalah gaya angkat.
+\begin{equation}\label{eq:38-2}
+  \Phi(x,y) \;=\; \phi_{\infty} + \phi_{23} \;=\; -v_0 \cos(\alpha) + v_0 \sin(\alpha) + \phi_{23}
+\end{equation}
+Pembangkitan gaya angkat memerlukan sirkulasi tak-nol $\Gamma \neq 0$. Oleh sebab itu, aliran harus memiliki komponen yang berputar mengelilingi foil (lihat juga Gambar~14.6). Jelas bahwa seluruh potensial kecepatan harus memenuhi persamaan Laplace.
+\begin{equation}\label{eq:38-3}
+  \Delta \Phi \;=\; 0 \qquad \text{dan} \qquad \Delta \phi_{23} \;=\; 0
+\end{equation}
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig38-1-bvp-thin-cambered-plate}}
+  \caption{Masalah nilai batas untuk pelat melengkung tipis tak-hingga pada sudut serang $\alpha$}
+  \label{fig:38-1}
+\end{figure}
+
+Syarat batas benda untuk kontur foil terdiri atas bagian-bagian dari Persamaan~(36.31) yang melibatkan lengkungan $f_m$ dan sudut serang $\alpha$.
+\begin{equation}\label{eq:38-4}
+  \frac{\partial \phi_{23}^{\pm}}{\partial y} \;=\; -\frac{\partial f_m}{\partial x} v_0 - \alpha v_0 \qquad \text{untuk } y = \pm 0
+\end{equation}
+Sebagai konsekuensi dari asumsi foil tipis kita, syarat batas benda dipenuhi di sepanjang sumbu-$x$ antara tepi belakang dan tepi depan $x \in [-c/2, c/2]$. Gangguan terhadap aliran sejajar yang disebabkan oleh foil harus lenyap jauh dari benda. Hal ini dapat dinyatakan sebagai
+\begin{equation}\label{eq:38-5}
+  \phi_{23} \;=\; \text{konst.} \quad \text{untuk } r \longrightarrow \infty \qquad \text{atau} \qquad \underline{\nabla}\phi_{23} \;=\; \underline{0} \quad \text{untuk } r \longrightarrow \infty.
+\end{equation}
+
+\margintitle{Kondisi Kutta}
+Selain syarat batas benda dan syarat medan jauh, kita juga harus menerapkan kondisi Kutta. Kondisi Kutta menegakkan pengamatan fisik bahwa aliran meninggalkan tepi belakang dengan mulus. Jika, secara hipotetis, fluida mengalir memutari tepi belakang yang tajam, hal itu akan menimbulkan kecepatan aliran yang sangat tinggi hingga tak-hingga. Kondisi Kutta dapat diterapkan dengan berbagai cara.
+\begin{itemize}
+  \item Salah satu cara untuk menerapkan kondisi Kutta adalah dengan mensyaratkan tekanan yang sama pada sisi atas dan sisi bawah foil tepat di tepi belakang, yaitu $p^+ = p^-$ pada $x = -c/2$. Perbedaan tekanan akan memaksa fluida mengalir memutari tepi belakang dari sisi bertekanan tinggi ke sisi bertekanan lebih rendah.
+  \item Sebagai alternatif, kita dapat memberlakukan kondisi Kutta sebagai persyaratan kinematik, yaitu vektor kecepatan di tepi belakang harus sama untuk sisi atas dan sisi bawah $\underline{v}^+ = \underline{v}^-$ pada $x = -c/2$.
+\end{itemize}
+
+\margintitle{Potensial gangguan aliran gaya angkat}
+Kita ketahui dari pembahasan pertama kita mengenai gaya angkat (halaman 438) bahwa sirkulasi diperlukan untuk menciptakan laju aliran yang lebih cepat di sisi atas dan laju aliran yang lebih lambat di sisi bawah foil. Pada dasarnya, suatu pola aliran, seperti yang dihasilkan oleh sebuah vorteks, harus disertakan ke dalam aliran. Distribusi sumber (\textit{source}) telah digunakan untuk merepresentasikan potensial gangguan yang berkaitan dengan distribusi ketebalan. Demikian pula, potensial gangguan untuk aliran gaya angkat dapat didasarkan pada distribusi vorteks. Dengan potensial vorteks 2D dari Bab~16, kita mendefinisikan potensial gangguan sebagai
+\begin{equation}\label{eq:38-6}
+  \phi_{23}(x,y) \;=\; \int_{-c/2}^{+c/2} \frac{\gamma(\xi)}{2\pi} \arctan\left( \frac{y}{x - \xi} \right) \mathrm{d}\xi
+\end{equation}
+Perhatikan bahwa koordinat $\xi$ menandai posisi suatu vorteks. Pengaruhnya diamati pada titik medan $(x,y)$. Besaran yang tidak diketahui dalam potensial tersebut adalah kekuatan vorteks $\gamma(\xi)$. Berdasarkan rancangannya, potensial gangguan $\phi_{23}$ akan memenuhi persamaan Laplace karena integral tersebut merupakan gabungan dari banyak potensial vorteks yang semuanya memenuhi persamaan Laplace. Potensial~\eqref{eq:38-6} juga memenuhi syarat medan jauh karena pengaruh sebuah vorteks lenyap jauh dari titik asalnya.
+
+\margintitle{Medan kecepatan distribusi garis vorteks}
+Sebelum menyelesaikan masalah nilai batas, kita meninjau medan kecepatan yang didefinisikan oleh potensial gangguan $\phi_{23}$~\eqref{eq:38-6}. Vektor kecepatan sama dengan gradien dari potensial.
+\begin{equation}\label{eq:38-7}
+  \underline{v}_{23} \;=\; \underline{\nabla}\phi_{23} \;=\; \begin{pmatrix} \dfrac{\partial \phi_{23}}{\partial x} \\[1.5ex] \dfrac{\partial \phi_{23}}{\partial y} \end{pmatrix} \;=\; \begin{pmatrix} u_{23} \\[1ex] v_{23} \end{pmatrix}
+\end{equation}
+
+\margintitle{Komponen kecepatan horizontal $u_{23}$}
+Untuk komponen kecepatan horizontal kita harus menghitung turunan-$x$ dari Persamaan~\eqref{eq:38-6}.
+\begin{equation}\label{eq:38-8}
+  \frac{\partial \phi_{23}}{\partial x} \;=\; \frac{\partial}{\partial x} \int_{-c/2}^{+c/2} \frac{\gamma(\xi)}{2\pi} \arctan\left( \frac{y}{x - \xi} \right) \mathrm{d}\xi
+\end{equation}
+Batas integrasi bernilai konstan dan variabel integrasinya adalah $\xi$, yaitu posisi elemen vorteks alih-alih lokasi $x$ dari titik medan. Oleh karena itu, diferensiasi dan integrasi dapat dipertukarkan. Di dalam integran, hanya fungsi tangen invers $\arctan()$ yang merupakan fungsi dari $x$.
+\begin{equation}\label{eq:38-9}
+  \frac{\partial \phi_{23}}{\partial x} \;=\; \int_{-c/2}^{+c/2} \frac{\gamma(\xi)}{2\pi} \frac{\partial}{\partial x} \left[ \arctan\left( \frac{y}{x - \xi} \right) \right] \mathrm{d}\xi
+\end{equation}
+Turunan orde pertama dari fungsi tangen invers sama dengan
+\[
+  \frac{\mathrm{d}}{\mathrm{d}z} \arctan(z) \;=\; \frac{1}{1+z^2}
+\]
+Menerapkan hasil ini beserta aturan rantai untuk $z = y/(x - \xi)$ menghasilkan
+\begin{equation}\label{eq:38-10}
+  u_{23}^{\pm}(x,y) \;=\; \frac{\partial \phi_{23}}{\partial x} \;=\; \int_{-c/2}^{+c/2} \frac{\gamma(\xi)}{2\pi} \left( \frac{-y}{\left[(x - \xi)^2 + y^2\right]} \right) \mathrm{d}\xi
+\end{equation}
+Kecuali tanda minus, dan kekuatan vorteks $\gamma(\xi)$ yang menggantikan kekuatan sumber, integral ini identik dengan turunan-$y$ dari distribusi sumber (37.5) pada bab sebelumnya.
+
+Antara tepi belakang ($x = -c/2$) dan tepi depan ($x = c/2$), integran pada Persamaan~\eqref{eq:38-10} lenyap untuk $y = \pm 0$, kecuali pada titik $\xi = x$. Untuk mengevaluasi bentuk tak-tentu yang muncul, kita menjalankan proses limit yang sama seperti yang digunakan pada Persamaan~(37.5) hingga (37.13). Hasilnya, kecepatan horizontal pada sumbu-$x$ $y = \pm 0$ sama dengan setengah kekuatan vorteks.
+\begin{equation}\label{eq:38-11}
+  u_{23}^{\pm}(x, y = \pm 0) \;=\; \frac{\partial \phi_{23}(x, y = \pm 0)}{\partial x} \;=\; \mp \frac{\gamma(x)}{2} \qquad \text{untuk } x \in [-c/2, c/2]
+\end{equation}
+Pada sisi atas foil $y = +0$, kecepatan horizontal tambahan $u_{23}^+$ mengarah ke arah sumbu-$x$ negatif sehingga memperkuat aliran datang horizontal $-v_0 \cos\alpha$. Pada sisi tekan foil, $u_{23}^-$ mengarah ke arah sumbu-$x$ positif dan mengurangi laju aliran horizontal keseluruhan.
+
+Melintasi suatu distribusi garis kekuatan sumber, komponen kecepatan yang terinduksi secara vertikal melonjak sebesar kekuatan sumber $\sigma$. Jika kita berpindah dari sisi bawah ke sisi atas suatu distribusi garis vorteks, kecepatan horizontal berubah sebesar negatif dari kekuatan vorteks $\gamma$.
+
+\margintitle{Tinjauan ulang kondisi Kutta}
+Persamaan~\eqref{eq:38-11} memiliki makna penting bagi kondisi Kutta. Karena distribusi vorteks menginduksi kecepatan horizontal yang berarah berlawanan pada permukaan atas dan bawah foil, kondisi Kutta harus memaksakan agar kekuatan vorteks lenyap di tepi belakang.
+\begin{equation}\label{eq:38-12}
+  \gamma(x = -c/2) \;=\; 0 \qquad \text{kondisi Kutta}
+\end{equation}
+Jika tidak, kita tidak dapat memastikan bahwa kecepatan aliran di tepi belakang sama pada sisi atas dan bawah sebagaimana disyaratkan oleh kondisi Kutta.
+
+\margintitle{Komponen kecepatan transversal $v_{23}$}
+{\sloppy
+Komponen kecepatan transversal diperoleh dari turunan-$y$ dari Persamaan~\eqref{eq:38-6}.\par}
+\begin{equation}\label{eq:38-13}
+  \frac{\partial \phi_{23}}{\partial y} \;=\; \frac{\partial}{\partial y} \int_{-c/2}^{+c/2} \frac{\gamma(\xi)}{2\pi} \arctan\left( \frac{y}{x - \xi} \right) \mathrm{d}\xi
+\end{equation}
+Sekali lagi, mempertukarkan diferensiasi dan integrasi bersama dengan turunan dasar $\arctan$ dan aturan rantai menghasilkan kecepatan gangguan transversal
+\begin{equation}\label{eq:38-14}
+  v_{23} \;=\; \int_{-c/2}^{+c/2} \frac{\gamma(\xi)}{2\pi} \left( \frac{x - \xi}{(x - \xi)^2 + y^2} \right) \mathrm{d}\xi
+\end{equation}
+Ini merupakan jenis integral yang sama dengan yang ditemukan untuk turunan-$x$ dari distribusi sumber (37.22).
+
+{\sloppy
+Syarat batas benda dievaluasi pada sumbu-$x$. Dari Persamaan~\eqref{eq:38-14} diperoleh integral nilai utama Cauchy untuk $y = \pm 0$.\par}
+\begin{equation}\label{eq:38-15}
+  v_{23}(x, y = \pm 0) \;=\; -\dashint_{-c/2}^{+c/2} \frac{\gamma(\xi)}{2\pi} \frac{1}{(x - \xi)} \, \mathrm{d}\xi
+\end{equation}
+Untuk $x = \xi$ integrannya tidak ada, tetapi pada halaman 453 dan 454 telah ditunjukkan bahwa integral tersebut memiliki nilai hingga, selama kekuatan vorteks terbatas.
+
+\section{Penyelesaian Klasik Glauert}
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig38-2-glauert-series-elements}}
+  \caption{Empat suku pertama dari deret trigonometri Glauert untuk kekuatan vorteks $\gamma$}
+  \label{fig:38-2}
+\end{figure}
+
+\margintitle{Memanfaatkan syarat batas benda}
+Langkah berikutnya adalah menghitung kekuatan vorteks yang tidak diketahui. Karena potensial gangguan kita memenuhi seluruh syarat kecuali syarat batas benda, kita hanya dapat menggunakan syarat batas benda tersebut untuk mencari kekuatan vorteks sebagai fungsi geometri foil. Menggabungkan Persamaan~\eqref{eq:38-4} dan \eqref{eq:38-15} menghubungkan kekuatan vorteks dengan distribusi lengkungan dan sudut serang.
+\begin{equation}\label{eq:38-16}
+  -\dashint_{-c/2}^{+c/2} \frac{\gamma(\xi)}{2\pi} \frac{1}{(x - \xi)} \, \mathrm{d}\xi \;=\; -\frac{\partial f_m}{\partial x} v_0 - \alpha v_0
+\end{equation}
+Pada titik ini, kita dapat mengganti turunan parsial dari distribusi lengkungan dengan turunan biasa karena hanya $x$ yang tersisa sebagai variabel.
+
+\margintitle{Deret Glauert untuk kekuatan vorteks}
+Glauert (1947) mengusulkan deret trigonometri untuk mengaproksimasi kekuatan vorteks yang tidak diketahui.
+\begin{equation}\label{eq:38-17}
+  \gamma(\varphi) \;=\; 2 v_0 \left[ A_0 \frac{1 + \cos(\varphi)}{\sin(\varphi)} + \sum_{n=1}^{\infty} A_n \sin(n\varphi) \right]
+\end{equation}
+Gambar~\ref{fig:38-2} menunjukkan bentuk empat suku pertama dari ekspansi deret~\eqref{eq:38-17}. Perhatikan bahwa deret tersebut secara implisit memenuhi kondisi Kutta $\gamma(x = -c/2) = 0$. Semua fungsi dalam deret bernilai nol di tepi belakang $\varphi = \pi$.
+\begin{equation}\label{eq:38-18}
+  \gamma(\varphi = \pi) \;=\; 0 \qquad \text{kondisi Kutta}
+\end{equation}
+Deret Glauert~\eqref{eq:38-17} menggunakan transformasi variabel yang sama seperti yang dipakai pada Subbab~37.3 untuk distribusi ketebalan eliptis. Variabel integrasi $\xi$ digantikan oleh koordinat polar $\varphi$ sedemikian sehingga
+\begin{equation}\tag{37.28}
+  \xi \;=\; \frac{c}{2} \cos(\varphi) \qquad \frac{\mathrm{d}\xi}{\mathrm{d}\varphi} \;=\; -\frac{c}{2} \sin(\varphi) \qquad \mathrm{d}\xi \;=\; -\frac{c}{2} \sin(\varphi) \, \mathrm{d}\varphi
+\end{equation}
+Akibatnya, batas-batas integrasi menjadi:
+\begin{equation}\label{eq:38-19}
+  \xi_l = -\frac{c}{2} \longrightarrow \varphi_l = \pi \qquad\qquad \xi_u = \frac{c}{2} \longrightarrow \varphi_u = 0
+\end{equation}
+Tepi depan berada di $\varphi = 0$ dan tepi belakang berada di $\varphi = \pi$. Titik medan $(x, 0)$ ditulis ulang sebagai
+\begin{equation}\label{eq:38-20}
+  x \;=\; \frac{c}{2} \cos(\theta)
+\end{equation}
+Sudut posisi $\theta$ juga mengambil nilai dari selang $[0, \pi]$.
+
+\margintitle{Syarat batas benda untuk aliran gaya angkat}
+Mensubstitusikan (37.28), \eqref{eq:38-19}, dan \eqref{eq:38-20} ke dalam Persamaan~\eqref{eq:38-16} mengubah syarat batas benda ke dalam bentuk berikut:
+\begin{equation}\label{eq:38-21}
+  -\dashint_{0}^{\pi} \frac{\gamma(\varphi)}{2\pi} \frac{\sin(\varphi)}{\big(\cos(\varphi) - \cos(\theta)\big)} \, \mathrm{d}\varphi \;=\; -\frac{\mathrm{d}f_m}{\mathrm{d}x} v_0 - \alpha v_0
+\end{equation}
+Kita mengganti kekuatan vorteks $\gamma$ dengan representasi deretnya~\eqref{eq:38-17}, dan membagi persamaan tersebut dengan kecepatan aliran datang $v_0$.
+\begin{equation}\label{eq:38-22}
+  -\frac{1}{\pi} \dashint_{0}^{\pi} \left[ A_0 \frac{1 + \cos(\varphi)}{\sin(\varphi)} + \sum_{n=1}^{\infty} A_n \sin(n\varphi) \right] \frac{\sin(\varphi)}{\big(\cos(\varphi) - \cos(\theta)\big)} \, \mathrm{d}\varphi \;=\; -\frac{\mathrm{d}f_m}{\mathrm{d}x} - \alpha
+\end{equation}
+Tujuannya adalah mendefinisikan koefisien deret yang tidak diketahui $A_n$ sebagai fungsi dari kemiringan garis tengah (\textit{camber line}) dan sudut serang. Untuk keperluan ini, integral pada ruas kiri Persamaan~\eqref{eq:38-22} dipecah menjadi integral-integral terpisah, yang masing-masing hanya memuat satu koefisien yang tidak diketahui $A_n$.
+\begin{equation}\label{eq:38-23}
+  \begin{aligned}
+    I \;&=\; -\frac{1}{\pi} \dashint_{0}^{\pi} \left[ A_0 \frac{1 + \cos(\varphi)}{\sin(\varphi)} + \sum_{n=1}^{\infty} A_n \sin(n\varphi) \right] \frac{\sin(\varphi)}{\big(\cos(\varphi) - \cos(\theta)\big)} \, \mathrm{d}\varphi \\
+        &=\; \sum_{n=0}^{\infty} I_n \;=\; I_0 + I_1 + I_2 + \ldots
+  \end{aligned}
+\end{equation}
+
+\margintitle{Integral $I_0$}
+Integral pertama hanya melibatkan koefisien $A_0$.
+\begin{align*}
+  I_0 \;&=\; -\frac{1}{\pi} \dashint_{0}^{\pi} \left( A_0 \frac{1 + \cos(\varphi)}{\sin(\varphi)} \right) \frac{\sin(\varphi)}{\big(\cos(\varphi) - \cos(\theta)\big)} \, \mathrm{d}\varphi \\
+        &=\; -\frac{A_0}{\pi} \dashint_{0}^{\pi} \frac{1 + \cos(\varphi)}{\big(\cos(\varphi) - \cos(\theta)\big)} \, \mathrm{d}\varphi \\
+        &=\; -\frac{A_0}{\pi} \left[ \dashint_{0}^{\pi} \frac{1}{\big(\cos(\varphi) - \cos(\theta)\big)} \, \mathrm{d}\varphi + \dashint_{0}^{\pi} \frac{\cos(\varphi)}{\big(\cos(\varphi) - \cos(\theta)\big)} \, \mathrm{d}\varphi \right]
+\end{align*}
+Kedua integral yang dihasilkan keduanya merupakan integral Glauert (37.36) (lihat Subbab~37.3) dan masing-masing menghasilkan $0$ dan $\pi$.
+\begin{equation}\label{eq:38-24}
+  I_0 \;=\; -\frac{A_0}{\pi} \big[ 0 + \pi \big] \;=\; -A_0
+\end{equation}
+Hasil tersebut ternyata sangat sederhana. Tentu saja, hal ini berkaitan dengan pemilihan fungsi spesifik yang menyertai koefisien $A_0$ dalam ekspansi deret.
+
+\margintitle{Integral $I_n$, $n > 0$}
+Integral-integral yang tersisa juga dapat direduksi menjadi integral Glauert.
+\begin{align*}
+  I_n \;&=\; -\frac{1}{\pi} \dashint_{0}^{\pi} \big[ A_n \sin(n\varphi) \big] \frac{\sin(\varphi)}{\big(\cos(\varphi) - \cos(\theta)\big)} \, \mathrm{d}\varphi \\
+        &=\; -\frac{A_n}{\pi} \dashint_{0}^{\pi} \frac{\sin(n\varphi) \sin(\varphi)}{\big(\cos(\varphi) - \cos(\theta)\big)} \, \mathrm{d}\varphi
+\end{align*}
+Langkah selanjutnya memerlukan bantuan sebuah identitas trigonometri:
+\begin{equation}\label{eq:38-25}
+  \sin(n\varphi)\sin(\varphi) \;=\; \frac{1}{2} \big[ \cos\big((n - 1)\varphi\big) - \cos\big((n + 1)\varphi\big) \big]
+\end{equation}
+Identitas ini jarang ditemukan dalam buku teks, tetapi dapat diturunkan menggunakan rumus Euler:
+\begin{equation}\label{eq:38-26}
+  \sin(x) \;=\; \frac{\mathrm{e}^{\mathrm{i}x} - \mathrm{e}^{-\mathrm{i}x}}{2i} \qquad \text{dan} \qquad \cos(x) \;=\; \frac{\mathrm{e}^{\mathrm{i}x} + \mathrm{e}^{-\mathrm{i}x}}{2}
+\end{equation}
+Dengan menerapkan rumus fungsi sinus untuk argumen $n\varphi$ dan $\varphi$ diperoleh:
+\begin{align*}
+  \sin(n\varphi)\sin(\varphi) \;&=\; \frac{1}{2\mathrm{i}} \Big( \mathrm{e}^{\mathrm{i}n x} - \mathrm{e}^{-\mathrm{i}n x} \Big) \frac{1}{2\mathrm{i}} \Big( \mathrm{e}^{\mathrm{i}x} - \mathrm{e}^{-\mathrm{i}x} \Big) \\
+  &=\; -\frac{1}{4} \Big[ \mathrm{e}^{\mathrm{i}(n+1)x} - \mathrm{e}^{\mathrm{i}(n-1)x} - \mathrm{e}^{-\mathrm{i}(n-1)x} + \mathrm{e}^{-\mathrm{i}(n+1)x} \Big] \\
+  &=\; -\frac{1}{2} \left[ \frac{\mathrm{e}^{\mathrm{i}(n+1)x} + \mathrm{e}^{-\mathrm{i}(n+1)x}}{2} - \frac{\mathrm{e}^{\mathrm{i}(n-1)x} + \mathrm{e}^{-\mathrm{i}(n-1)x}}{2} \right]
+\end{align*}
+Rumus untuk kosinus memungkinkan kita mentransformasi kembali ekspresi tersebut ke dalam domain riil yang membuktikan identitas~\eqref{eq:38-25}.
+\begin{align*}
+  \sin(n\varphi)\sin(\varphi) \;&=\; -\frac{1}{2} \big[ \cos\big((n + 1)\varphi\big) - \cos\big((n - 1)\varphi\big) \big] \\
+  &=\; \frac{1}{2} \big[ \cos\big((n - 1)\varphi\big) - \cos\big((n + 1)\varphi\big) \big]
+\end{align*}
+Dengan bantuan Persamaan~\eqref{eq:38-25}, integral $I_n$ dipecah menjadi dua integral Glauert.
+\begin{align*}
+  I_n \;&=\; -\frac{A_n}{2\pi} \left[ \dashint_{0}^{\pi} \frac{\cos\big((n - 1)\varphi\big)}{\big(\cos(\varphi) - \cos(\theta)\big)} \, \mathrm{d}\varphi - \dashint_{0}^{\pi} \frac{\cos\big((n + 1)\varphi\big)}{\big(\cos(\varphi) - \cos(\theta)\big)} \, \mathrm{d}\varphi \right] \\
+        &=\; -\frac{A_n}{2} \left[ \frac{\sin\big((n - 1)\theta\big)}{\sin(\theta)} - \frac{\sin\big((n + 1)\theta\big)}{\sin(\theta)} \right]
+\end{align*}
+Suku-suku ini, pada gilirannya, dapat disederhanakan menjadi
+\begin{equation}\label{eq:38-27}
+  I_n \;=\; A_n \left[ \frac{\cos(n\theta)\sin(\theta)}{\sin(\theta)} \right] \;=\; A_n \cos(n\theta)
+\end{equation}
+Konversi ini menggunakan identitas trigonometri:
+\begin{equation}\label{eq:38-28}
+  \sin\big((n - 1)\theta\big) - \sin\big((n + 1)\theta\big) \;=\; -2 \cos(n\theta)\sin(\theta)
+\end{equation}
+
+\margintitle{Koefisien deret}
+Dengan mengumpulkan hasil dari Persamaan~\eqref{eq:38-24} dan \eqref{eq:38-27}, integral $I$~\eqref{eq:38-23} disederhanakan menjadi
+\begin{equation}\label{eq:38-29}
+  I \;=\; I_0 + \sum_{n=1}^{\infty} I_n \;=\; -A_0 + \sum_{n=1}^{\infty} A_n \cos(n\theta)
+\end{equation}
+Kembali ke syarat batas benda dalam bentuk~\eqref{eq:38-22}, integral di ruas kiri digantikan dengan ruas kanan Persamaan~\eqref{eq:38-29}.
+\begin{equation}\label{eq:38-30}
+  -A_0 + \sum_{n=1}^{\infty} A_n \cos(n\theta) \;=\; -\frac{\mathrm{d}f_m}{\mathrm{d}x} - \alpha
+\end{equation}
+Ini merupakan hubungan geometris murni, yang dapat dimanfaatkan untuk menghitung koefisien $A_n$ dengan $n = 0, 1, 2, \ldots$.
+
+\margintitle{Koefisien $A_0$}
+Untuk memperoleh persamaan eksplisit bagi koefisien-koefisien tersebut, pertama-tama kita kalikan Persamaan~\eqref{eq:38-30} dengan $\cos(k\theta)$ pada kedua ruasnya.
+\begin{equation}\label{eq:38-31}
+  -A_0 \cos(k\theta) + \sum_{n=1}^{\infty} A_n \cos(n\theta)\cos(k\theta) \;=\; -\frac{\mathrm{d}f_m}{\mathrm{d}x}\cos(k\theta) - \alpha \cos(k\theta)
+\end{equation}
+$k$ adalah bilangan bulat sembarang. Selanjutnya, kita mengintegralkan kedua ruas secara formal terhadap posisi titik medan $\theta$ dari tepi depan $\theta = 0$ hingga tepi belakang $\theta = \pi$.
+\begin{equation}\label{eq:38-32}
+  \begin{aligned}
+    -A_0 \int_{0}^{\pi} \cos(k\theta) \, \mathrm{d}\theta &+ \sum_{n=1}^{\infty} A_n \int_{0}^{\pi} \cos(n\theta)\cos(k\theta) \, \mathrm{d}\theta \\
+    &= -\int_{0}^{\pi} \frac{\mathrm{d}f_m}{\mathrm{d}x} \cos(k\theta) \, \mathrm{d}\theta - \alpha \int_{0}^{\pi} \cos(k\theta) \, \mathrm{d}\theta
+  \end{aligned}
+\end{equation}
+Persamaan~\eqref{eq:38-32} memuat dua integral yang dapat diselesaikan secara langsung:
+\begin{equation}\label{eq:38-33}
+  \int_{0}^{\pi} \cos(k\theta) \, \mathrm{d}\theta \;=\; \begin{cases} \pi & \text{untuk } k = 0 \\ 0 & \text{untuk } k > 0 \end{cases}
+\end{equation}
+\begin{equation}\label{eq:38-34}
+  \int_{0}^{\pi} \cos(n\theta)\cos(k\theta) \, \mathrm{d}\theta \;=\; \begin{cases} \dfrac{\pi}{2} & \text{untuk } k = n \\[1.5ex] 0 & \text{untuk } k \neq n \end{cases}
+\end{equation}
+
+\margintitle{Koefisien $A_0$}
+Jika dipilih $k = 0$, syarat batas benda foil tipis kita~\eqref{eq:38-32} untuk masalah gaya angkat menjadi
+\begin{equation}\label{eq:38-35}
+  -A_0 \pi + \sum_{n=1}^{\infty} A_n \, 0 \;=\; -\int_{0}^{\pi} \frac{\mathrm{d}f_m}{\mathrm{d}x} \, \mathrm{d}\theta - \alpha \pi
+\end{equation}
+Semua integral di dalam penjumlahan bernilai nol karena $k = 0$ dan $n \ge 1$ dan, akibatnya, $k \neq n$. Hal ini secara efektif mengeliminasi seluruh koefisien kecuali $A_0$, dan kita peroleh
+\begin{equation}\label{eq:38-36}
+  A_0 \;=\; \alpha + \frac{1}{\pi} \int_{0}^{\pi} \frac{\mathrm{d}f_m}{\mathrm{d}x} \, \mathrm{d}\theta
+\end{equation}
+
+\margintitle{Koefisien $A_n$}
+Untuk setiap bilangan bulat $k > 0$, Persamaan~\eqref{eq:38-32} tereduksi menjadi
+\begin{equation}\label{eq:38-37}
+  -A_0 \, 0 + A_k \frac{\pi}{2} \;=\; -\int_{0}^{\pi} \frac{\mathrm{d}f_m}{\mathrm{d}x} \cos(k\theta) \, \mathrm{d}\theta - \alpha \, 0
+\end{equation}
+atau
+\begin{equation}\label{eq:38-38}
+  A_n \;=\; -\frac{2}{\pi} \int_{0}^{\pi} \frac{\mathrm{d}f_m}{\mathrm{d}x} \cos(n\theta) \, \mathrm{d}\theta \qquad \text{untuk } n = 1, 2, 3, \ldots
+\end{equation}
+Dengan demikian, untuk geometri foil dan sudut serang yang diketahui kita dapat menghitung koefisien $A_n$ sebanyak yang diperlukan guna mendefinisikan potensial gangguan $\phi_{23}$ secara akurat bagi aliran gaya angkat. Persamaan~\eqref{eq:38-36} dan \eqref{eq:38-38} dapat dimanfaatkan dalam aproksimasi numerik. Jika garis tengah foil didiskretisasi, kemiringan $\mathrm{d}f_m/\mathrm{d}x$ dapat diaproksimasi dengan beda hingga antar-ofset. Selanjutnya, integral-integral tersebut dapat diselesaikan secara numerik dengan aturan trapesium atau metode lain yang lebih akurat.
+
+\section*{Daftar Pustaka}
+\addcontentsline{toc}{section}{Daftar Pustaka}
+\begin{list}{}{\setlength{\leftmargin}{1.5em}\setlength{\itemindent}{-1.5em}\setlength{\parsep}{4pt}}\item[]
+Glauert, H. (1947). \textit{The elements of airofoil and airscrew theory}. Cambridge University Press, Cambridge, United Kingdom, second edition.
+\end{list}
+
+\section*{Soal Belajar Mandiri}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Dimulai dari Persamaan~\eqref{eq:38-10}, turunkan secara eksplisit kecepatan horizontal
+  \[
+    u_{23}(x, y = \pm 0) \;=\; \mp \frac{\gamma(x)}{2}
+  \]
+  yang diinduksi oleh distribusi garis vorteks pada sisi atas dan sisi bawah sumbu-$x$ antara tepi belakang dan tepi depan.
+  \item Diberikan suatu distribusi garis vorteks di sepanjang garis ekor--hidung dengan kekuatan $\gamma(x)$. Sebesar apa perubahan kecepatan horizontal $u$ ketika Anda berpindah dari sisi bawah ($y = 0^-$) ke sisi atas distribusi vorteks ($y = 0^+$)?
+  \item Buktikan identitas trigonometri~\eqref{eq:38-28} menggunakan rumus Euler~\eqref{eq:38-26}.
+  \item Anda adalah bagian dari tim penyintas dan sebagai insinyur perkapalan tim Anda ditugaskan membangun sebuah perahu yang ditopang hidrofoil. Anda memiliki tiga pelat baja lurus yang dapat Anda las menjadi bentuk foil sederhana seperti ditunjukkan di bawah ini. Fungsi $f_m$ menggambarkan garis tengah dan bentuk foil.
+  \begin{center}
+    \includegraphics[width=0.95\linewidth]{\subfix{figure/fig38-3-self-study-foil}}
+  \end{center}
+  Dengan menggunakan hasil teori foil tipis, perkirakan koefisien gaya angkat penampang $C_l$ sebagai fungsi dari rasio lengkungan maksimum $f_0/c$ dan sudut serang $\alpha$. \textit{Petunjuk}: integral dapat dipecah menjadi integral-integral pada bagian-bagian rentang integrasi.
+\end{enumerate}
+
+\end{document}

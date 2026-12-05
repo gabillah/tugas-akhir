@@ -1,0 +1,298 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+% ============================================================================
+%  BAB 45 -- CAVITATION  (satu file untuk seluruh bab)
+%  Isi: judul bab + pengantar + Learning Objectives, Section 45.1 (Cavitation
+%       Phenomenon), 45.2 (Cavitation Inception), 45.3 (Locations and Types of
+%       Cavitation), 45.4 (Detrimental Effects of Cavitation) + References,
+%       Self Study Problems.
+%  Dapat dikompilasi sendiri (XeLaTeX) atau lewat ../../main.tex
+% ============================================================================
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{45}   % aktif hanya jika file ini dikompilasi sendiri
+\cavSetup
+
+% =========================================================================
+%  [00-bab]
+% =========================================================================
+% =========================================================================
+%  BAB 45 -- CAVITATION  (disalin dari 45-572-582.pdf)
+% =========================================================================
+% Nomor bab disamakan dengan PDF sumber (Chapter 45), sehingga \chapter menghasilkan "BAB 45".
+\setcounter{chapter}{44}
+\chapter{Kavitasi}
+% Header halaman bab ini (makro global, lihat preamble.tex)
+\hdrBabCavitation
+
+Zat yang dikenal sebagai air (H$_2$O) berada dalam tiga fasa: sebagai zat cair (air), padat (es), atau gas (uap). Transisi mendadak dari fasa cair menjadi fasa gas disebut kavitasi. Kavitasi dapat terjadi pada semua aliran yang memiliki kecepatan aliran lokal tinggi dan disertai tekanan rendah. Dalam sistem kelautan, propeler dan foil angkat khususnya rentan terhadap fenomena kavitasi. Kavitasi juga dapat terjadi pada pompa dan sistem perpipaan. Bab ini membahas fenomena kavitasi, di mana kavitasi cenderung terjadi, serta dampak negatif yang dapat ditimbulkannya. Langkah-langkah perancangan untuk mencegah kavitasi dibahas pada bab berikutnya.
+
+\section*{Tujuan Pembelajaran}
+
+Pada akhir bab ini mahasiswa diharapkan mampu:
+\begin{itemize}
+  \item menjelaskan dan mengidentifikasi kavitasi
+  \item mengkuantifikasi kecenderungan terjadinya kavitasi dengan bilangan kavitasi
+  \item mengetahui dampak buruk kavitasi
+\end{itemize}
+
+% =========================================================================
+%  [01-cavitation-phenomenon]
+% =========================================================================
+\section{Fenomena Kavitasi}
+
+Air (H$_2$O) berada dalam tiga fasa yang berbeda:
+\margintitle{Fasa Air}
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=2pt]
+  \item padat sebagai es,
+  \item cair sebagai air, dan
+  \item gas sebagai uap.
+\end{enumerate}
+
+Fasa yang muncul bergantung pada kombinasi suhu dan tekanan. Hubungan tersebut divisualisasikan dalam diagram fasa seperti yang ditunjukkan pada Gambar~\ref{fig:phase}. Es padat terbentuk pada suhu di bawah titik beku (0\,$^{\circ}$C) dan (tidak ditampilkan di sini) pada suhu lebih tinggi di bawah tekanan yang sangat tinggi. Untuk suhu di atas 0\,$^{\circ}$C, es berubah menjadi cair. Jika kombinasi tekanan dan suhu turun di bawah tekanan uap, es atau air berubah menjadi uap. Tekanan uap disebut juga tekanan jenuh.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig45-1-phase-diagram}}
+  \caption{Diagram fasa sederhana air tawar}
+  \label{fig:phase}
+\end{figure}
+
+\margintitle{Mendidih atau berkavitasi?}
+Kita tertarik pada transisi dari fasa cair ke fasa gas. Berdasarkan diagram fasa Gambar~\ref{fig:phase}, transisi dari fasa cair ke fasa gas dapat terjadi melalui dua cara berbeda:
+\begin{itemize}
+  \item Jika suhu dinaikkan pada tekanan konstan, air akan berubah dari cair menjadi uap. Pada diagram fasa kita bergerak secara horizontal dari kiri ke kanan. Pada tekanan atmosfer standar sebesar 101\,325\,Pa, transisi dari cair menjadi uap terjadi pada suhu 100\,$^{\circ}$C. Ini dikenal sebagai titik didih. Anda mengamati gelembung-gelembung muncul dari dasar panci berisi air mendidih. Gelembung tersebut pecah di permukaan bebas dan melepaskan uap ke udara. Sebagaimana telah disebutkan, suhu dianggap konstan untuk pola aliran di sekitar kapal dan propeler. Dengan demikian, cara pertama transisi dari cair ke gas ini tidak berlaku.
+  \item Pada suhu konstan, transisi ke fasa gas dapat dipicu oleh penurunan tekanan. Kita bergerak secara vertikal pada diagram fasa. Pada tingkat tekanan uap $p_v$, air berubah menjadi fasa gasnya. Hal ini disebut kavitasi. Tekanan uap $p_v$ meningkat seiring kenaikan suhu, yaitu kavitasi lebih mungkin terjadi di air hangat dibandingkan di air dingin.
+\end{itemize}
+
+\margintitle{Kavitasi}
+Ketika tekanan dalam suatu aliran mendekati tekanan uap, fluida menguap dalam sekejap. Kavitasi adalah terbentuknya rongga-rongga berisi uap di dalam zat cair. Umumnya, udara terlarut atau butiran pasir halus berfungsi sebagai inti (nukleus) bagi gelembung tersebut. Rongga-rongga tersebut bergerak mengikuti aliran dan runtuh (kolaps) ketika mencapai daerah dengan tekanan lingkungan yang lebih tinggi. Fenomena ini terjadi pada setiap sistem hidrodinamika atau hidrolika di mana tekanan rendah ditimbulkan oleh fluida atau benda yang bergerak.
+
+Kavitasi merupakan proses yang sangat tak-tunak (unsteady) dan bergantung pada berbagai sifat fluida serta karakteristik aliran, sehingga prediksi kavitasi dan pengaruhnya terhadap kinerja secara akurat menjadi sulit. Kesulitan ini berlaku baik untuk metode numerik maupun metode eksperimental.
+
+% =========================================================================
+%  [02-cavitation-inception]
+% =========================================================================
+\section{Inisiasi Kavitasi}
+
+\margintitle{Bilangan kavitasi}
+Salah satu tujuan dalam perancangan sistem hidrodinamika adalah menghindari atau setidaknya menunda kavitasi. Bilangan kavitasi $\sigma$ digunakan sebagai ukuran untuk mengkuantifikasi kecenderungan terjadinya kavitasi.
+\begin{equation}\label{eq:sigma}
+  \sigma \;=\; \frac{p_0 - p_v}{\tfrac{1}{2}\rho\, v^2}
+\end{equation}
+Pembilang $p_0 - p_v$ mengukur selisih antara tekanan statis dalam aliran $p_0$ dan tekanan uap $p_v$. Penyebutnya adalah tekanan dinamis $q$.
+\begin{equation}\label{eq:q}
+  q \;=\; \tfrac{1}{2}\rho v^2
+\end{equation}
+Bilangan kavitasi menyatakan ketahanan suatu aliran terhadap kavitasi. Semakin besar bilangan kavitasi, semakin kecil kemungkinan terjadinya kavitasi. Tekanan statis $p_0$ yang tinggi menurunkan bahaya kavitasi (bilangan kavitasi $\sigma$ lebih tinggi). Hal ini dapat dicapai dengan membenamkan foil atau propeler lebih dalam. Kecepatan aliran yang tinggi meningkatkan tekanan dinamis yang memperbesar kemungkinan kavitasi (bilangan kavitasi $\sigma$ lebih kecil).
+
+\margintitle{Penurunan tekanan}
+Tinjau aliran dua dimensi fluida tak-kental (inviscid) di sekitar penampang foil yang ditunjukkan pada Gambar~\ref{fig:foil}. Dua titik, A dan B, ditandai sepanjang garis arus (streamline) yang sama. Pada titik A fluida memiliki kecepatan $v_0$ dan tekanan statis total $p_0$. Menurut persamaan Bernoulli (14.25) untuk aliran tunak, jumlah tekanan statis total dan tekanan dinamis bernilai konstan.
+\begin{equation}\label{eq:bernoulli}
+  p_0 + \tfrac{1}{2}\rho v_0^2 \;=\; p_1 + \tfrac{1}{2}\rho v_1^2 \;=\; \text{const.}
+\end{equation}
+Pada titik B di sisi punggung foil, kecepatan $v_1$ akan lebih besar daripada $v_0$, dan sebagai akibatnya, tekanan $p_1$ lebih kecil daripada $p_0$.
+
+Penurunan tekanan $\Delta p$ antara titik A dan B diberikan oleh
+\begin{equation}\label{eq:dp}
+  \Delta p \;=\; p_1 - p_0 \;=\; \tfrac{1}{2}\rho\bigl(v_0^2 - v_1^2\bigr)
+\end{equation}
+Dalam kasus ini, tekanan menurun dari A ke B, sehingga penurunan tekanan $\Delta p$ bernilai negatif. Penulisan ulang bagian kiri Persamaan~(\ref{eq:dp}) di atas menghasilkan:
+\begin{equation}\label{eq:p1}
+  p_1 \;=\; p_o + \Delta p
+\end{equation}
+Peningkatan sudut serang $\alpha$ akan menurunkan tekanan $p_1$ lebih lanjut dan $|\Delta p(\alpha_2)| > |\Delta p(\alpha_1)|$ ketika $\alpha_2 > \alpha_1$. Dapat terjadi keadaan di mana $\Delta p$ menjadi sama dengan $-p_0$, dan tekanan di titik B mencapai nol.
+\begin{equation}\label{eq:p1zero}
+  p_1 \;=\; p_0 + \Delta p \;=\; p_0 - p_0 \;=\; 0 \qquad \text{untuk } \Delta p = -p_0
+\end{equation}
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig45-2-foil-pressure}}
+  \caption{Aliran di sekitar penampang foil yang mengalami kavitasi beserta distribusi tekanan untuk sisi punggung (atas) dan sisi muka (bawah)}
+  \label{fig:foil}
+\end{figure}
+
+Hal ini merupakan batas teoretis. Tekanan di titik B tidak dapat turun di bawah nol karena air tidak mampu menahan tegangan tarik. Aliran akan terputus disertai terbentuknya rongga-rongga uap. Dalam praktiknya hal ini sudah terjadi ketika tekanan uap atau tekanan jenuh $p_v > 0$ tercapai:
+\begin{equation}\label{eq:p1v}
+  p_1 \;=\; p_v \;=\; p_0 + \Delta p \qquad \text{untuk } \Delta p = -p_0 + p_v
+\end{equation}
+atau
+\begin{equation}\label{eq:incept}
+  \Delta p \;=\; p_v - p_0 \;=\; -(p_0 - p_v) \qquad \text{inisiasi kavitasi}
+\end{equation}
+Tekanan uap $p_v$ tempat fluida berubah fasa bergantung pada suhu. Nilai-nilainya telah diberikan sebelumnya pada Bab~3.
+
+Pembagian dengan tekanan dinamis $q$ (\ref{eq:q}) menjadikan Persamaan~(\ref{eq:incept}) tak berdimensi:
+\begin{equation}\label{eq:inceptnd}
+  \frac{\Delta p}{q} \;=\; \frac{-(p_0 - p_v)}{q} \qquad \text{inisiasi kavitasi}
+\end{equation}
+Nilai mutlak dari ruas kanan sama dengan bilangan kavitasi $\sigma$. $p_0$ adalah tekanan statis total, dan $q = \tfrac{1}{2}\rho v_0^2$ merepresentasikan aliran masuk (inflow).
+
+\margintitle{Inisiasi kavitasi}
+Bilangan kavitasi $\sigma$ mencirikan ketahanan aliran terhadap kavitasi. Jika perubahan tekanan negatif menjadi lebih besar daripada bilangan kavitasi, kavitasi akan terjadi.
+\begin{equation}\label{eq:inceptcond}
+  -\frac{\Delta p}{q} \;>\; \sigma \qquad \text{inisiasi kavitasi}
+\end{equation}
+Inisiasi kavitasi ini ditunjukkan pada Gambar~\ref{fig:foil} untuk nilai contoh $\sigma = 1.2$. Gelembung kavitasi akan muncul dan membesar di daerah dengan
+\[
+  -C_p \;>\; \sigma \;=\; 1.2
+\]
+Rongga-rongga tersebut akan memanjang ke arah hilir dari daerah ini tetapi akan mulai runtuh akibat meningkatnya tekanan di luar rongga.
+
+\margintitle{Bilangan kavitasi aliran bebas}
+Kemampuan suatu aliran untuk menahan kavitasi bergantung pada kombinasi tekanan statis $p_0$ dan kecepatan aliran. Tekanan statis $p_0$ yang tinggi akan menurunkan bahaya inisiasi kavitasi. Kecepatan yang tinggi akan meningkatkan risiko kavitasi. Kedua besaran tersebut dapat bervariasi cukup besar dalam suatu rezim aliran tertentu. Kombinasi tekanan statis dan kecepatan yang sesuai harus dipilih untuk mendefinisikan bilangan kavitasi yang menjadi ciri khas aliran tersebut. Pilihan yang umum adalah bilangan kavitasi aliran bebas dan bilangan kavitasi propeler. Bilangan kavitasi aliran bebas $\sigma_0$ dibentuk dari kecepatan aliran seragam $v_0$ di medan jauh (far field) dan tekanan statis total pada kedalaman $h$ dari benda yang ditinjau.
+\begin{equation}\label{eq:sigma0}
+  \sigma_0 \;=\; \frac{p_A + \rho\, g\, h - p_v}{\tfrac{1}{2}\rho\, v_0^2}
+\end{equation}
+Perhatikan bahwa tekanan atmosfer $p_A$ pada Persamaan~(\ref{eq:sigma0}) biasanya merupakan bagian terbesar dari tekanan statis total.
+
+\margintitle{Bilangan kavitasi propeler}
+Kecepatan pada daun propeler merupakan fungsi dari kecepatan maju $v_A$ dan laju putaran $n$. Laju putaran menghasilkan kecepatan aliran melintang yang meningkat secara linear seiring bertambahnya jarak dari pusat poros. Kecepatan aliran tertinggi dijumpai pada ujung daun propeler. Karena sebagian besar gaya dorong (thrust) dihasilkan di daerah sekitar jari-jari $r/R = 0.7$, jari-jari 70\% sering digunakan untuk menghitung kecepatan aliran representatif $v_1$.
+\begin{equation}\label{eq:v1-b45}
+  v_1 \;=\; \sqrt{v_A^2 + (\pi\, n\, 0.7D)^2}
+\end{equation}
+Kedalaman benam juga bervariasi cukup besar sepanjang diameter propeler karena sumbunya kurang lebih horizontal. Kedalaman benam akan paling kecil untuk daun pada posisi pukul 12, dan kavitasi selalu muncul pertama kali pada daun yang berada di posisi tegak ke atas. Pada sebagian besar kasus, kedalaman benam poros propeler $h_0$ dijadikan dasar untuk menghitung tekanan statis, meskipun definisi lain juga digunakan dalam literatur terkait. Bilangan kavitasi propeler $\sigma_b$ didefinisikan sebagai
+\begin{equation}\label{eq:sigmab}
+  \sigma_b \;=\; \frac{p_A + \rho g h_0 - p_v}{\tfrac{1}{2}\rho\bigl(v_A^2 + (\pi\, n\, 0.7D)^2\bigr)}
+\end{equation}
+Kita akan kembali membahas hal ini pada bab berikutnya untuk memilih karakteristik propeler yang meminimalkan atau mencegah kavitasi.
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig45-3-cavitation-types}}
+  \caption{Lokasi dan jenis-jenis umum kavitasi}
+  \label{fig:types}
+\end{figure}
+
+% =========================================================================
+%  [03-locations-types]
+% =========================================================================
+\section{Lokasi dan Jenis Kavitasi}
+
+Kavitasi diidentifikasi berdasarkan tampilan visual dan lokasinya. Gambar~\ref{fig:types} menggambarkan jenis-jenis umum kavitasi pada sebuah propeler berdaun empat.
+
+\margintitle{Kavitasi vorteks ujung dan vorteks hub}
+Kecepatan aliran tertinggi terjadi di dekat ujung daun propeler dan khususnya pada vorteks ujung (tip vortex). Pada mulanya, hanya sebagian vorteks ujung dari daun di posisi tegak ke atas yang akan berkavitasi karena tekanannya telah turun hingga mencapai tekanan uap. Kavitasi akan terjadi pada setiap daun saat melewati posisi pukul dua belas dan menghilang kembali sampai daun berikutnya melintas. Jika kecepatan aliran meningkat lebih lanjut, kavitasi vorteks ujung akan dimulai pada seluruh ujung daun dan bertahan terkadang hingga beberapa putaran sampai kecepatan yang menurun menyebabkan gelembung kavitasi runtuh lebih jauh ke hilir (lihat Gambar~\ref{fig:tipbubble}). Vorteks juga terlepas dari pangkal (root) setiap daun. Vorteks-vorteks pangkal tersebut bergabung menjadi satu vorteks hub tunggal. Jika tekanan dalam vorteks hub turun hingga tekanan uap, untaian gelembung kavitasi yang kontinu akan muncul di belakang hub. Kavitasi vorteks hub tidak tampak pada foto yang ditunjukkan dalam Gambar~\ref{fig:tipbubble}. Propeler dipasang pada kondisi air terbuka (open water) dengan dinamometer propeler berada di hilir propeler sehingga mengganggu vorteks hub.
+
+\setcounter{figure}{3}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig45-4-tip-vortex-bubble}}
+  \caption{Uji air terbuka model propeler berdaun lima di terowongan kavitasi; kavitasi vorteks ujung dan kavitasi gelembung}
+  \label{fig:tipbubble}
+\end{figure}
+
+\margintitle{Kavitasi gelembung dan kavitasi awan}
+Seiring berkembangnya pola kavitasi, tekanan juga akan turun pada sisi punggung (sisi isap) daun propeler dan gelembung-gelembung kavitasi pun muncul. Pada awalnya, gelembung-gelembung tunggal dapat dikenali saat bermunculan dan segera runtuh di bagian hilir. Gambar~\ref{fig:tipbubble} memperlihatkan kavitasi gelembung pada sisi punggung daun propeler. Di dekat ujung daun, kelompok-kelompok gelembung membentuk awan yang terbawa hanyut ke arah hilir. Kumpulan gelembung yang berselang-seling ini disebut kavitasi awan (cloud cavitation).
+
+\margintitle{Kavitasi lembaran}
+Gambar~\ref{fig:types} menunjukkan kavitasi lembaran (sheet cavitation) pada daun di posisi pukul dua belas dan pukul tiga. Kavitasi lembaran berkembang ketika tekanan turun di bawah tekanan uap sepanjang bentangan tepi serang (leading edge) suatu daun propeler. Kavitasi ini bermula di dekat ujung daun dan tumbuh seiring meningkatnya kecepatan aliran dan menurunnya tekanan ke arah hub serta melintasi tali busur (chord) daun. Karena tekanan statis yang lebih kecil, kavitasi lembaran meluas pada area yang lebih besar di daun pada posisi pukul 12 dibandingkan daun lainnya. Pada gambar ditunjukkan cakupan sekitar 10\% dari luas permukaan daun. Kondisi ini boleh dikatakan merupakan kondisi terburuk yang masih dapat diterima untuk operasi berkelanjutan. Jika kavitasi tidak dapat dihindari, perancang kapal berupaya membatasi pola kavitasi lembaran hingga kurang dari 5\% seperti yang ditunjukkan pada daun di posisi pukul tiga.
+
+\margintitle{Kavitasi propeler--lambung}
+Kapal dengan propeler yang relatif besar, yang hanya menyisakan jarak bebas (clearance) minimum antara ujung daun dan lambung, terkadang mengalami kavitasi propeler--lambung. Sebuah vorteks terbentuk sesaat di antara ujung daun dan permukaan lambung di dekatnya. Jika tekanannya cukup rendah, vorteks tersebut berkavitasi seperti halnya vorteks ujung. Proses yang sangat tak-tunak ini mengakibatkan peningkatan kebisingan dan getaran.
+
+\setcounter{figure}{4}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig45-5-sheet-cavitation}}
+  \caption{Uji air terbuka model propeler berdaun lima di terowongan kavitasi; daun propeler tertutup seluruhnya oleh kavitasi lembaran}
+  \label{fig:sheet}
+\end{figure}
+
+\margintitle{Kavitasi sisi muka}
+Kavitasi umumnya terlihat pada sisi isap daun propeler. Namun, kavitasi sisi muka (face cavitation) dapat terjadi jika sudut serang penampang daun menjadi negatif. Hal ini sering terjadi ketika laju putaran propeler sedang melambat sementara kapal masih melaju ke depan mendekati kecepatan awalnya. Efek yang sama dapat terjadi pada propeler pitch terkendali (controllable pitch propeller) ketika dioperasikan di luar kondisi desainnya.
+
+\margintitle{Propeler berkavitasi penuh}
+Kavitasi menjadi masalah bagi semua propeler dengan pembebanan tinggi (gaya dorong tinggi dan diameter kecil) atau kecepatan tinggi (kecepatan kapal tinggi dan/atau laju putaran tinggi). Sebagai aturan praktis: jika kapal Anda melaju lebih cepat dari 35 knot, kavitasi tidak akan dapat dihindari. Gambar~\ref{fig:sheet} menunjukkan sebuah propeler yang mengalami kavitasi penuh. Seluruh daun propeler terselubungi sepenuhnya oleh kavitasi lembaran. Penurunan kinerja yang serius dapat diperkirakan terjadi. Propeler yang dirancang untuk kondisi operasi ini memiliki penampang daun dengan tepi serang tajam dan tepi belakang tumpul. Susunan ini menghasilkan rongga lembaran yang stabil di sepanjang tali busur yang runtuh di hilir foil sehingga menghindari erosi pada daun propeler.
+
+% =========================================================================
+%  [04-detrimental-effects]
+% =========================================================================
+\section{Dampak Buruk Kavitasi}
+
+\margintitle{Dampak buruk}
+Kavitasi menimbulkan beberapa dampak negatif. Foil angkat, pompa, dan propeler akan mengalami:
+\begin{itemize}
+  \item kehilangan gaya angkat, gaya dorong, dan efisiensi
+  \item getaran dan kebisingan
+  \item kerusakan daun akibat erosi
+\end{itemize}
+
+\margintitle{Kehilangan gaya dorong dan efisiensi}
+Dalam diagram air terbuka propeler, dampak kavitasi pertama kali terlihat pada rasio maju (advance ratio) yang lebih rendah di mana pembebanan propeler tinggi. Penurunan gaya dorong yang nyata teramati. Meskipun torsi juga menurun, gaya dorong turun lebih cepat sehingga mengakibatkan hilangnya efisiensi propeler (Gambar~\ref{fig:thrust}). Pada awalnya hal ini tidak memengaruhi efisiensi puncak propeler. Namun, seiring menurunnya bilangan kavitasi, pengaruh kavitasi menyebar ke bagian daun propeler yang lebih luas dan memengaruhi kondisi kerja pada rasio maju $J$ yang lebih tinggi. Pada akhirnya kehilangan gaya dorong di seluruh rentang operasi akan menyebabkan penurunan signifikan pada efisiensi puncak propeler.
+
+\setcounter{figure}{5}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig45-6-thrust-loss}}
+  \caption{Kehilangan gaya dorong dan efisiensi akibat kavitasi}
+  \label{fig:thrust}
+\end{figure}
+
+\margintitle{Kebisingan}
+Kavitasi sesungguhnya dapat terdengar sebelum terlihat. Bayangkan suara kerikil yang menghantam permukaan keras. Seiring menguatnya kavitasi, suara berderak yang terus-menerus dapat terdengar. Kebisingan itu sendiri menjadi perhatian bagi kapal perang. Operator sonar yang terlatih dapat memanfaatkan kebisingan kavitasi untuk mengidentifikasi kelas kapal. Saat ini, perancang kapal juga harus mempertimbangkan dampak lingkungan dari kebisingan, terutama pengaruhnya terhadap mamalia laut.
+
+\margintitle{Getaran}
+Sifat kavitasi yang sangat tak-tunak dengan pembentukan dan keruntuhan rongga secara terus-menerus menimbulkan gelombang kejut bertekanan tinggi yang mampu mengeksitasi daun propeler, daun kemudi (rudder), dan pelat lambung di sekitarnya hingga menimbulkan getaran yang terukur. Hal ini menambah jejak akustik (signature) kapal, menimbulkan ketidaknyamanan bagi awak dan penumpang, serta dapat menyebabkan kerusakan kelelahan (fatigue damage) dalam jangka panjang.
+
+\margintitle{Erosi}
+Mekanisme yang menyebabkan erosi pada material yang cukup kuat masih menjadi topik penelitian yang berkelanjutan. Kerusakan terjadi ketika gelembung kavitasi runtuh, bukan ketika gelembung tersebut terbentuk. Dua mekanisme telah diidentifikasi:
+\begin{itemize}
+  \item semburan mikro (micro-jet) dan
+  \item gelombang kejut bertekanan tinggi
+\end{itemize}
+
+\setcounter{figure}{6}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig45-7-bubble-life}}
+  \caption{Siklus hidup gelembung kavitasi}
+  \label{fig:bubble}
+\end{figure}
+
+Gambar~\ref{fig:bubble} menggambarkan siklus hidup singkat suatu gelembung kavitasi. Prosesnya dimulai dari sebuah inti (nukleus) yang bergerak memasuki daerah bertekanan sama dengan tekanan uap. Udara yang terlarut dalam fluida atau partikel padat kecil dapat berperan sebagai inti. Air di sekitar inti menguap dan terbentuklah gelembung kavitasi. Gelembung tersebut terisi uap pada tekanan jenuh dan membesar selama tekanan tetap rendah. Begitu gelembung bergerak memasuki daerah dengan tekanan yang meningkat, gelembung tersebut runtuh. Rekaman gerak lambat memperlihatkan bahwa gelembung melipat ke dalam sehingga membentuk semburan air mikro bertekanan tinggi. Semburan air tersebut cukup kuat untuk mengikis material dari daun propeler dan foil. Material yang sangat keras dan terpoles lebih tahan terhadap kerusakan, tetapi kavitasi yang berlangsung terus-menerus pada akhirnya akan merusak semua material yang lazim digunakan dalam pembuatan kapal. Gelembung yang runtuh juga memancarkan gelombang kejut bertekanan tinggi dengan puncak tekanan sesaat sebesar beberapa ribu atmosfer. Gelombang tekanan ini menimbulkan suara berderak dan dapat menyebabkan deformasi elastis maupun plastis pada daun propeler serta pelat lambung.
+
+Kavitasi masih merupakan bidang penelitian yang terus berkembang. Berbagai prosiding konferensi dan sejumlah buku ajar tersedia untuk studi lebih lanjut. Buku karya Franc dan Michel (2004) dapat menjadi titik awal untuk pembahasan yang lebih ilmiah mengenai kavitasi dan dinamika gelembung kavitasi. Pada bab berikutnya, kita membahas langkah-langkah perancangan sederhana untuk mencegah kavitasi dalam kondisi operasi normal.
+
+\subsection*{Daftar Pustaka}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Franc, J.-P.\ dan Michel, J.-M.\ (2004). \textit{Fundamentals of cavitation}. Fluid Mechanics and Its Applications (Book 76). Kluwer Academic Publishers, Dordrecht, Belanda. ISBN 978-1402022326.\par}
+
+% =========================================================================
+%  [05-self-study-problems]
+% =========================================================================
+\section*{Soal Belajar Mandiri}
+
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Jelaskan dengan kata-kata Anda sendiri perbedaan antara mendidih dan kavitasi.
+  \item Diskusikan pengaruh kedalaman benam dan kecepatan aliran terhadap kemampuan suatu aliran untuk menahan kavitasi.
+  \item Bagian mana saja dari sebuah hidrofoil yang cenderung mengalami kavitasi?
+  \item Ringkaslah dampak-dampak negatif dari kavitasi.
+  \item Sebuah propeler beroperasi pada kondisi berikut.
+\end{enumerate}
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\hline
+\multicolumn{2}{c}{\textbf{Data propeler}}\\
+\hline
+diameter propeler & $D = 3.210$ m\\
+laju putaran & $n = 160.00$ rpm\\
+kecepatan maju & $v_A = 9.120$ m/s\\
+kedalaman benam poros & $h_0 = 2.900$ m\\
+tekanan udara standar & $p_A = 1013.250$ hPa\\
+percepatan gravitasi & $g = 9.807$ m/s$^2$\\
+suhu air laut & $t_W = 15.000$\,$^{\circ}$C\\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{enumerate}[label={},leftmargin=1.8em]
+  \item Hitunglah bilangan kavitasi propeler $\sigma_b$ menurut Persamaan~(\ref{eq:sigmab}).
+\end{enumerate}
+
+\end{document}

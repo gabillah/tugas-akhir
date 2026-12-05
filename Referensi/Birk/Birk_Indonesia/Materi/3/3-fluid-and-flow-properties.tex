@@ -1,0 +1,600 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+% ============================================================================
+%  BAB 3 -- SIFAT-SIFAT FLUIDA DAN ALIRAN  (satu file untuk seluruh bab)
+%  Isi: judul bab + pengantar + Tujuan Pembelajaran, Subbab 3.1 (Catatan
+%       mengenai Notasi), 3.2 (Sifat-Sifat Fluida), 3.3 (Pemodelan dan
+%       Visualisasi Aliran), 3.4 (Tekanan) + Daftar Pustaka, Soal Belajar Mandiri.
+%  Dapat dikompilasi sendiri (XeLaTeX) atau lewat ../../main.tex
+% ============================================================================
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{3}   % aktif hanya jika file ini dikompilasi sendiri
+\babSetup
+
+% =========================================================================
+%  BAB 3 -- SIFAT-SIFAT FLUIDA DAN ALIRAN  (disalin dari 3-57-71.pdf)
+% =========================================================================
+\setcounter{chapter}{2}
+\chapter{Sifat-Sifat Fluida dan Aliran}
+\hdrBab{3}
+
+Hidrodinamika kapal berkaitan dengan aliran air dan udara di sekitar lambung serta bangunan atas kapal. Pada bab ini kita merumuskan konsep-konsep dasar mengenai fluida dan merangkum sifat-sifat fisis yang penting bagi hidrodinamika kapal. Mekanika fluida menggunakan berbagai metode pengamatan dan perumusan matematis untuk memperoleh sifat-sifat fisis dalam suatu aliran fluida: kecepatan, tekanan, rapat massa, dan temperatur. Perbedaan antara perumusan gerak fluida menurut Lagrange dan Euler dijelaskan secara rinci, dan tinjauan singkat mengenai hidrostatika memperkukuh pemahaman konsep tekanan serta gaya tekanan.
+
+\section*{Tujuan Pembelajaran}
+
+Pada akhir bab ini mahasiswa diharapkan mampu:
+\begin{itemize}
+  \item menjelaskan perbedaan antara zat padat dan fluida
+  \item mengetahui sifat-sifat dasar air dan udara
+  \item membedakan antara mekanika Lagrangian dan Eulerian
+  \item memahami dan menerapkan konsep tekanan fluida
+\end{itemize}
+
+% =========================================================================
+%  3.1 Catatan mengenai Notasi
+% =========================================================================
+\section{Catatan mengenai Notasi}
+
+\margintitle{Vektor}
+Dalam buku ini, persamaan-persamaan sedapat mungkin dinyatakan dalam bentuk vektor. Apakah suatu besaran merupakan skalar atau vektor seharusnya tampak jelas dari notasinya, bukan hanya dari konteksnya. Di banyak buku teks, vektor dinyatakan dengan simbol huruf cetak tebal atau panah kecil di atas simbol tersebut. Kedua metode tersebut terasa kurang praktis. Simbol cetak tebal sulit direproduksi di papan tulis dan terkadang sulit dibedakan dari huruf berbobot normal. Simbol panah membutuhkan waktu penulisan yang terlalu lama. Untuk kepraktisan, digunakan notasi yang lazim dipakai dalam catatan tulisan tangan. Vektor ditandai dengan satu garis bawah, misalnya vektor kecepatan dalam ruang adalah
+\begin{equation}\label{eq:3-1}
+  \underline{v} \;=\; \begin{pmatrix} u \\ v \\ w \end{pmatrix}
+\end{equation}
+
+Perhatikan bahwa vektor $\underline{v}$ menyatakan kecepatan yang memiliki besar dan arah, sedangkan skalar $v$ menyatakan komponen kecepatan melintang atau dalam beberapa kasus besarnya kecepatan. Komponen-komponen vektor $u$, $v$, dan $w$ menunjukkan seberapa besar kontribusi masing-masing vektor basis terhadap vektor total. Untuk sistem koordinat Kartesian, kita menggunakan vektor-vektor basis
+\begin{equation}\label{eq:3-2}
+  \underline{i} \;=\; \begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix} \qquad\qquad
+  \underline{j} \;=\; \begin{pmatrix} 0 \\ 1 \\ 0 \end{pmatrix} \qquad\qquad
+  \underline{k} \;=\; \begin{pmatrix} 0 \\ 0 \\ 1 \end{pmatrix}
+\end{equation}
+Vektor-vektor basis tersebut memiliki panjang satuan dan saling tegak lurus (ortogonal) satu sama lain. Jelas bahwa vektor kecepatan sama dengan $\underline{v} = u\underline{i} + v\underline{j} + w\underline{k}$. Besar atau panjang suatu vektor didefinisikan sebagai akar kuadrat dari jumlah kuadrat komponen-komponennya. Sebagai contoh, besar dari suatu vektor kecepatan adalah
+\begin{equation}\label{eq:3-3}
+  |\underline{v}| \;=\; \sqrt{u^2 + v^2 + w^2}
+\end{equation}
+
+\margintitle{Matriks}
+Matriks ditandai dengan garis bawah ganda sebagai perluasan dari notasi vektor.
+\begin{equation}\label{eq:3-4}
+  \underline{\underline{A}} \;=\; \begin{pmatrix}
+    a_{11} & a_{12} & a_{13} \\
+    a_{21} & a_{22} & a_{23} \\
+    a_{31} & a_{32} & a_{33}
+  \end{pmatrix}
+\end{equation}
+
+Persamaan~(\ref{eq:3-4}) menunjukkan matriks persegi $\underline{\underline{A}}$ berdimensi $[3 \times 3]$, yakni memiliki tiga baris dan tiga kolom. Suatu vektor setara dengan matriks yang hanya memiliki satu kolom.
+
+\margintitle{Transposisi}
+Operator pangkat $^{T}$ mentransposisi vektor kolom menjadi vektor baris. Penggunaan transposisi $^{T}$ secara tepat memungkinkan kita menerapkan aturan perkalian matriks untuk operasi perkalian titik (dot product).
+
+\margintitle{Perkalian titik}
+Perkalian titik dari dua vektor disebut juga hasil kali dalam (inner product). Operasi ini menghasilkan skalar dan merupakan salah satu operasi vektor yang paling penting, yang akan sering ditemui dalam buku ini. Perkalian titik dijalankan sebagaimana perkalian matriks:
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Dua matriks berukuran $[m \times n]$ dan $[n \times l]$ hanya dapat dikalikan apabila jumlah kolom matriks pertama $n$ sama dengan jumlah baris $n$ matriks kedua. Matriks hasilnya memiliki jumlah baris sebanyak matriks pertama dan jumlah kolom sebanyak matriks kedua, yakni $[m \times n] \cdot [n \times l] \rightarrow [m \times l]$. Untuk perkalian titik dua vektor tiga dimensi, kita mengalikan matriks baris berukuran $[1 \times 3]$ (karena transposisi vektor kolom) dengan matriks berukuran $[3 \times 1]$. Hasilnya adalah matriks trivial berukuran $[1 \times 1]$ yang setara dengan suatu skalar.
+  \item Perkalian matriks dilakukan dengan mengalikan satu baris matriks pertama dengan satu kolom matriks kedua elemen demi elemen, lalu menjumlahkan hasil-hasil kali tersebut. Dalam perkalian titik, setiap operan hanya memiliki satu baris atau satu kolom untuk dikalikan. Oleh karena itu, hasilnya berupa skalar.
+\end{enumerate}
+
+\margintitle{Perkalian silang}
+Berbeda dengan perkalian titik yang menghasilkan skalar, perkalian silang (cross product) dari dua vektor menghasilkan suatu vektor. Perkalian silang hanya terdefinisi dengan baik dalam ruang tiga dimensi.
+\begin{equation}\label{eq:3-5}
+  \underline{a} \times \underline{b} \;=\; \underline{c}
+\end{equation}
+
+Vektor hasil $\underline{c}$ tegak lurus terhadap bidang yang dibentuk oleh vektor $\underline{a}$ dan $\underline{b}$. Jika $\underline{a}$ dan $\underline{b}$ sejajar, perkalian silangnya akan menghasilkan vektor nol $\underline{c} = (0, 0, 0)^{T}$, yakni tidak memiliki arah maupun panjang.
+
+\margintitle{Contoh perkalian titik}
+Diketahui dua vektor $\underline{p}^{T} = (x, y, z)$ dan $\underline{q}^{T} = (\xi, \eta, \zeta)$. Dengan mengasumsikan vektor-vektor basis membentuk himpunan ortogonal, perkalian titiknya adalah:
+\begin{equation}\label{eq:3-6}
+  \underline{p}^{T} \underline{q} \;=\; (x, y, z) \begin{pmatrix} \xi \\ \eta \\ \zeta \end{pmatrix} \;=\; x\,\xi + y\,\eta + z\,\zeta
+\end{equation}
+
+Dengan memasukkan nilai angka untuk komponen-komponen vektornya, diperoleh bentuk berikut
+\begin{equation}\label{eq:3-7}
+  \underline{p}^{T} \underline{q} \;=\; (1, 2, 3) \begin{pmatrix} 4 \\ 5 \\ 6 \end{pmatrix} \;=\; 1 \cdot 4 + 2 \cdot 5 + 3 \cdot 6 \;=\; 32
+\end{equation}
+
+Secara geometris, perkalian titik merepresentasikan panjang proyeksi satu vektor ke arah vektor lainnya.
+
+\margintitle{Sifat perkalian titik}
+Perkalian titik bersifat komutatif, yakni urutan operan dapat ditukar tanpa memengaruhi hasilnya.
+\begin{equation}\label{eq:3-8}
+  \underline{p}^{T} \underline{q} \;=\; \underline{q}^{T} \underline{p}
+\end{equation}
+
+Perkalian titik bernilai nol jika $\underline{p}$ dan $\underline{q}$ saling tegak lurus satu sama lain. Jika Anda melakukan perkalian titik suatu vektor $\underline{v}^{T} = (u, v, w)$ dengan dirinya sendiri, hasilnya sama dengan kuadrat besar vektor $\underline{v}$.
+\begin{equation}\label{eq:3-9}
+  \underline{v}^{T} \underline{v} \;=\; |\underline{v}|^2 \;=\; u^2 + v^2 + w^2
+\end{equation}
+
+\margintitle{Contoh perkalian silang}
+Menggunakan vektor $\underline{p}$ dan $\underline{q}$ di atas dalam perkalian silang menghasilkan
+\begin{align}
+  \underline{p} \times \underline{q} &= \begin{pmatrix} x \\ y \\ z \end{pmatrix} \times \begin{pmatrix} \xi \\ \eta \\ \zeta \end{pmatrix} = \begin{vmatrix} \underline{i} & \underline{j} & \underline{k} \\ x & y & z \\ \xi & \eta & \zeta \end{vmatrix} \nonumber \\
+  &= \underline{i}(y\zeta - z\eta) + \underline{j}(z\xi - x\zeta) + \underline{k}(x\eta - y\xi) = \begin{pmatrix} y\zeta - z\eta \\ z\xi - x\zeta \\ x\eta - y\xi \end{pmatrix} \label{eq:3-10}
+\end{align}
+
+Dengan menggunakan angka-angka seperti di atas:
+\begin{align}
+  \underline{c} = \underline{p} \times \underline{q} &= \begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix} \times \begin{pmatrix} 4 \\ 5 \\ 6 \end{pmatrix} = \begin{vmatrix} \underline{i} & \underline{j} & \underline{k} \\ 1 & 2 & 3 \\ 4 & 5 & 6 \end{vmatrix} \nonumber \\
+  &= \underline{i}(2 \cdot 6 - 3 \cdot 5) + \underline{j}(3 \cdot 4 - 1 \cdot 6) + \underline{k}(1 \cdot 5 - 2 \cdot 4) = \begin{pmatrix} -3 \\ 6 \\ -3 \end{pmatrix} \label{eq:3-11}
+\end{align}
+
+Periksa hasilnya dengan memastikan bahwa $\underline{c}$ tegak lurus terhadap $\underline{a}$ dan $\underline{b}$ melalui pembuktian bahwa perkalian titiknya bernilai nol, yakni $\underline{c}^{T}\underline{a} = 0$ dan $\underline{c}^{T}\underline{b} = 0$.
+
+% =========================================================================
+%  3.2 Sifat-Sifat Fluida
+% =========================================================================
+\section{Sifat-Sifat Fluida}
+
+\margintitle{Apa itu fluida?}
+Kapal bergerak dalam lingkungan yang dibentuk oleh fluida air dan udara. Meskipun kita semua memiliki gambaran tentang fluida, pengertiannya tidak mudah diungkapkan dengan kata-kata. Berbeda dengan zat padat, fluida dalam keadaan diam tidak mampu menahan tegangan geser eksternal. Zat padat yang diberi beban tegangan geser eksternal akan mengalami deformasi hingga tegangan internalnya menyeimbangkan tegangan eksternal tersebut. Deformasi zat padat berhenti setelah kesetimbangan tercapai. Sebaliknya, fluida akan terus bergerak (mengalir) hingga tegangan geser eksternalnya hilang.
+
+\margintitle{Zat cair versus gas}
+Fluida mencakup zat cair dan gas. Sejumlah massa gas tidak memiliki bentuk maupun volume yang tetap. Gas akan mengisi seluruh ruang wadahnya secara penuh karena gaya tarik-menarik antar-molekulnya yang sangat kecil. Jika wadah tidak tertutup, gas akan keluar. Zat cair juga tidak memiliki bentuk yang tetap, tetapi memiliki volume yang pasti. Karena gaya tarik-menarik antar-molekulnya tergolong sedang, zat cair akan mengikuti bentuk wadah penyimpannya, namun tetap mempertahankan volumenya dan tidak memenuhi seluruh isi wadah. Dengan adanya gravitasi, zat cair umumnya membentuk permukaan bebas yang terdefinisi jelas. Beberapa material, misalnya kaca, memiliki sifat fluida tetapi mengalir sedemikian lambat sehingga lebih sering kita perlakukan sebagai zat padat.
+
+\margintitle{Air tawar}
+Zat cair yang ditinjau dalam hidrodinamika kapal adalah air. Secara kimiawi, air merupakan gabungan hidrogen dan oksigen (H$_2$O). Bergantung pada kombinasi temperatur dan tekanan, air berada dalam tiga fase: padat sebagai es, cair sebagai air, dan gas sebagai uap. Berbagai kadar garam, udara, dan partikel mikroskopis terlarut di dalam air alami. Untuk menyeragamkan standar, komunitas internasional membentuk \emph{International Association for the Properties of Water and Steam} (IAPWS, \url{www.iapws.org}), yang bertugas menetapkan sifat-sifat standar bagi air murni. ITTC telah mengadopsi pedoman IAPWS dan memasukkannya ke dalam himpunan prosedur rekomendasinya sendiri (IAPWS, 2011; ITTC, 2011).
+
+\margintitle{Air laut}
+Perbedaan mendasar antara air tawar dan air laut terletak pada kandungan garamnya atau secara singkat disebut salinitas. Salinitas cukup bervariasi di berbagai samudra di Bumi. \emph{Intergovernmental Oceanographic Commission} (IOC) telah menetapkan salinitas absolut standar sebesar 35,16504\,g garam per satu kilogram air laut. Dalam prosedur rekomendasi ITTC, sifat-sifat air laut diambil dari IOC et al.\ (2010) dan dilengkapi dengan korelasi dari Sharqawy et al.\ (2010).
+
+\subsection{Sifat-sifat air}
+
+Hanya beberapa sifat air yang didefinisikan dalam dokumen rujukan tersebut yang relevan bagi pembahasan hidrodinamika kapal:
+\begin{itemize}
+  \item rapat massa (densitas),
+  \item viskositas, dan
+  \item tekanan uap.
+\end{itemize}
+
+Ketiga besaran tersebut merupakan fungsi dari temperatur fluida.
+
+\margintitle{Rapat massa}
+Rapat massa mengukur tingkat kerapatan materi dan dinyatakan sebagai satuan massa per satuan volume, misalnya kg/m$^3$. Sebagaimana telah disebutkan sebelumnya, untuk temperatur tertentu, rapat massa diperlakukan sebagai konstanta pada sebagian besar aplikasi hidrodinamika kapal.
+
+\margintitle{Viskositas}
+Viskositas merupakan ukuran gesekan internal dan menyatakan seberapa kental atau lengket suatu fluida. Viskositas suatu fluida dinyatakan sebagai salah satu dari dua bentuk berikut:
+\begin{itemize}
+  \item viskositas dinamik $\mu$, diukur dalam satuan gaya dikali waktu per luas, yakni Ns/m$^2$ atau kg/(ms), atau sebagai
+  \item viskositas kinematis $\nu$, yang didefinisikan sebagai perbandingan antara viskositas dinamik dan rapat massa.
+  \begin{equation}\label{eq:3-12}
+    \nu \;=\; \frac{\mu}{\rho}
+  \end{equation}
+  Viskositas kinematis $\nu$ dinyatakan dalam satuan m$^2$/s.
+\end{itemize}
+
+Dalam hidrodinamika kapal, viskositas kinematis $\nu$ lebih sering digunakan karena lebih praktis bagi fluida dengan rapat massa konstan.
+
+\margintitle{Tekanan uap}
+Terkadang molekul-molekul zat cair terlepas dan membentuk uap (gas) di atas permukaan zat cair. Tekanan uap merupakan ukuran kecenderungan molekul untuk berpindah dari fase cair ke fase uap. Semakin tinggi tekanan uap suatu zat cair, semakin besar kemungkinan terjadinya perpindahan fase tersebut. Tekanan uap air bernilai rendah pada temperatur ruang. Hanya ketika air dipanaskan hingga titik didihnya (sekitar 100\,$^{\circ}$C), tekanan uapnya mencapai tingkat tekanan atmosfer. Perpindahan dari fase cair ke fase uap tidak hanya terjadi di permukaan zat cair, melainkan juga di dalam zat cair itu sendiri. Hal ini dapat diamati dari gelembung-gelembung yang muncul di dasar panci berisi air mendidih saat memasak pasta. Temperatur tinggi jarang terjadi dalam hidrodinamika kapal. Namun, terkadang tekanan di dalam aliran turun di bawah tekanan uap sehingga terbentuk gelembung-gelembung berisi uap di dalam fluida. Fenomena ini disebut kavitasi, yang menimbulkan banyak dampak merugikan. Rincian mengenai fenomena ini serta cara pencegahannya disajikan pada Bab~45 dan~46.
+
+\margintitle{Sifat-sifat air tawar}
+Sebagian besar uji model dilakukan di kolam pengujian yang diisi air tawar guna menghindari paparan sifat korosif air laut terhadap sensor dan peralatan elektronik yang sensitif. Tabel~\ref{tab:3-1} menyajikan sifat-sifat air tawar untuk rentang temperatur air yang lazim dijumpai pada fasilitas eksperimental. Prosedur rekomendasi ITTC hendaknya dirujuk untuk nilai-nilai pada temperatur lainnya (ITTC, 2011).
+
+\margintitle{Sifat-sifat air laut standar}
+Temperatur air di samudra dunia sangat bervariasi: mulai dari 30\,$^{\circ}$C yang hangat di Laut Karibia hingga tepat di bawah titik beku di perairan Arktik. Namun demikian, prediksi tahanan untuk perancangan kapal umumnya dilakukan pada air laut bertemperatur 15\,$^{\circ}$C. Besaran-besaran relevan dari Prosedur Rekomendasi ITTC untuk sifat air tawar dan air laut (ITTC, 2011) adalah:
+\begin{itemize}
+  \item rapat massa: \hspace{4.5em} $\rho_S = 1026.021\text{ kg/m}^3$
+  \item viskositas kinematis: \hspace{0.5em} $\nu_S = 1.1892 \cdot 10^{-6}\text{ m}^2\text{/s}$ \hspace{2em} air laut
+  \item tekanan uap: \hspace{2.1em} $p_{vs} = 1670.82\text{ Pa}$
+\end{itemize}
+
+Gambar~\ref{fig:3-1} membandingkan rapat massa, viskositas kinematis, dan tekanan uap air tawar serta air laut pada rentang temperatur air yang umum. Nilai-nilai pada Tabel~\ref{tab:3-1} dan Gambar~\ref{fig:3-1} dihitung untuk tekanan atmosfer standar sebesar 101\,325\,Pa. Dokumen standar perlu dirujuk apabila sifat-sifat fluida dibutuhkan untuk tingkat tekanan yang jauh berbeda, seperti yang terjadi pada penyelaman laut dalam.
+
+\setcounter{table}{0}
+{\footnotesize
+\renewcommand{\arraystretch}{0.95}
+\begin{longtable}{c c c c}
+\caption{Sifat-sifat air tawar}\label{tab:3-1} \\
+\hline
+$t_W$ & $\rho$ & $\nu$ & $p_v$ \\
+$[^{\circ}\text{C}]$ & $[\text{kg/m}^3]$ & $[10^{-6}\text{ m}^2\text{/s}]$ & $[\text{Pa}]$ \\
+\hline
+\endfirsthead
+\multicolumn{4}{c}{\tablename\ \thetable\ (lanjutan)} \\
+\hline
+$t_W$ & $\rho$ & $\nu$ & $p_v$ \\
+$[^{\circ}\text{C}]$ & $[\text{kg/m}^3]$ & $[10^{-6}\text{ m}^2\text{/s}]$ & $[\text{Pa}]$ \\
+\hline
+\endhead
+\hline
+\endfoot
+15.0 & 999.103 & 1.1386 & 1705.74 \\
+15.1 & 999.088 & 1.1356 & 1716.76 \\
+15.2 & 999.072 & 1.1326 & 1727.84 \\
+15.3 & 999.057 & 1.1296 & 1738.98 \\
+15.4 & 999.041 & 1.1267 & 1750.19 \\
+15.5 & 999.026 & 1.1237 & 1761.46 \\
+15.6 & 999.010 & 1.1208 & 1772.79 \\
+15.7 & 998.994 & 1.1179 & 1784.18 \\
+15.8 & 998.978 & 1.1150 & 1795.64 \\
+15.9 & 998.962 & 1.1121 & 1807.17 \\
+16.0 & 998.946 & 1.1092 & 1818.76 \\
+16.1 & 998.930 & 1.1064 & 1830.41 \\
+16.2 & 998.913 & 1.1035 & 1842.13 \\
+16.3 & 998.897 & 1.1007 & 1853.92 \\
+16.4 & 998.880 & 1.0978 & 1865.77 \\
+16.5 & 998.863 & 1.0950 & 1877.69 \\
+16.6 & 998.847 & 1.0922 & 1889.68 \\
+16.7 & 998.830 & 1.0894 & 1901.73 \\
+16.8 & 998.813 & 1.0866 & 1913.85 \\
+16.9 & 998.795 & 1.0839 & 1926.04 \\
+17.0 & 998.778 & 1.0811 & 1938.29 \\
+17.1 & 998.761 & 1.0784 & 1950.61 \\
+17.2 & 998.743 & 1.0756 & 1963.01 \\
+17.3 & 998.725 & 1.0729 & 1975.47 \\
+17.4 & 998.708 & 1.0702 & 1988.00 \\
+17.5 & 998.690 & 1.0675 & 2000.60 \\
+17.6 & 998.672 & 1.0648 & 2013.27 \\
+17.7 & 998.654 & 1.0621 & 2026.01 \\
+17.8 & 998.635 & 1.0594 & 2038.82 \\
+17.9 & 998.617 & 1.0568 & 2051.70 \\
+18.0 & 998.599 & 1.0541 & 2064.66 \\
+18.1 & 998.580 & 1.0515 & 2077.68 \\
+18.2 & 998.561 & 1.0489 & 2090.78 \\
+18.3 & 998.543 & 1.0462 & 2103.95 \\
+18.4 & 998.524 & 1.0436 & 2117.19 \\
+18.5 & 998.505 & 1.0410 & 2130.50 \\
+18.6 & 998.486 & 1.0385 & 2143.89 \\
+18.7 & 998.467 & 1.0359 & 2157.35 \\
+18.8 & 998.447 & 1.0333 & 2170.89 \\
+18.9 & 998.428 & 1.0308 & 2184.50 \\
+19.0 & 998.408 & 1.0282 & 2198.18 \\
+19.1 & 998.389 & 1.0257 & 2211.94 \\
+19.2 & 998.369 & 1.0232 & 2225.78 \\
+19.3 & 998.349 & 1.0207 & 2239.69 \\
+19.4 & 998.329 & 1.0182 & 2253.68 \\
+19.5 & 998.309 & 1.0157 & 2267.74 \\
+19.6 & 998.289 & 1.0132 & 2281.88 \\
+19.7 & 998.269 & 1.0107 & 2296.10 \\
+19.8 & 998.248 & 1.0083 & 2310.39 \\
+19.9 & 998.228 & 1.0058 & 2324.76 \\
+20.0 & 998.207 & 1.0034 & 2339.21 \\
+\end{longtable}
+}
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\columnwidth]{\subfix{figure/fig3-1-water-properties}}
+  \caption{Sifat-sifat air tawar dan air laut sebagai fungsi temperatur}
+  \label{fig:3-1}
+\end{figure}
+
+\subsection{Sifat-sifat udara}
+
+\margintitle{Rapat massa udara}
+Sifat-sifat udara agak kurang mendapat perhatian dalam hidrodinamika kapal. Rapat massa udara sekitar 800 kali lebih kecil daripada rapat massa air. Oleh karena itu, gaya-gaya yang bekerja pada lambung kapal jauh lebih penting bagi tahanan dan propulsi kapal dalam kondisi air tenang dibandingkan gaya-gaya pada bangunan atasnya. Kita hanya memanfaatkan nilai rapat massa udara dalam konteks prediksi tahanan kapal. Rapat massa udara bergantung pada temperatur, ketinggian di atas permukaan laut, dan kandungan kelembapan. Untuk udara kering bersuhu 15\,$^{\circ}$C, model \emph{International Standard Atmosphere} (ISA) menetapkan rapat massa udara sebesar $\rho_A = 1.225\text{ kg/m}^3$ (ISO, 1975).
+
+\margintitle{Viskositas kinematis udara}
+Simulasi aliran di sekitar bangunan atas kapal juga memerlukan nilai viskositas kinematis. Untuk udara kering bersuhu 15\,$^{\circ}$C di permukaan laut, viskositas kinematisnya adalah $\nu_A = 1.4657 \cdot 10^{-5}\text{ m}^2\text{/s}$. Nilai ini satu orde besaran lebih tinggi dibandingkan viskositas kinematis air, yang tampak berlawanan dengan intuisi. Udara sebenarnya kurang kental dibandingkan air. Namun, Anda harus membandingkan viskositas dinamiknya agar hal ini tampak jelas. Viskositas dinamik udara kering adalah $\mu_S = 1.7955 \cdot 10^{-5}\text{ Ns/m}^2$ sedangkan untuk air laut sebesar $\mu_S = 122.0144 \cdot 10^{-5}\text{ Ns/m}^2$. Hanya karena rapat massanya jauh lebih rendah, viskositas kinematis udara menjadi lebih besar daripada air laut (lihat Persamaan~(\ref{eq:3-12})).
+
+\subsection{Percepatan jatuh bebas}
+
+\margintitle{Percepatan gravitasi standar}
+Percepatan gravitasi $g$ atau percepatan jatuh bebas tentu tidak bersifat khusus untuk fluida tertentu, namun tetap penting dalam aliran fluida. Komunitas internasional menetapkan nilai standar untuk percepatan gravitasi (BIPM, 1901):
+\begin{equation}\label{eq:3-13}
+  g \;=\; 9.80665\,\frac{\text{m}}{\text{s}^2} \qquad \text{percepatan gravitasi standar}
+\end{equation}
+Untuk aplikasi keteknikan, kita sering menggunakan nilai pembulatan $g = 9.807\text{ m/s}^2$.
+
+\margintitle{Pengaruh lintang geografis}
+Akan tetapi, percepatan gravitasi bervariasi menurut lintang geografis dan ketinggian di atas permukaan laut. Oleh karena itu, nilai standar mungkin tidak cukup teliti untuk kalibrasi peralatan pengujian model. Percepatan gravitasi maksimum terjadi di daerah kutub sebesar $g_p = 9.8321849378\text{ m/s}^2$. Karena penampang lintang bola bumi berbentuk elips, lokasi di dekat Khatulistiwa berjarak lebih jauh dari pusat Bumi. Akibatnya, wilayah tersebut memiliki nilai $g$ yang lebih rendah. Percepatan gravitasi di Khatulistiwa adalah $g_e = 9.7803253359\text{ m/s}^2$. Untuk suatu lokasi pada lintang $\theta$, percepatan gravitasi dapat dihitung menggunakan rumus berikut:
+\begin{equation}\label{eq:3-14}
+  g(\theta) \;=\; g_e\,\frac{[1 + k\sin^2(\theta)]}{\sqrt{1 - e^2\sin^2(\theta)}}
+\end{equation}
+\begin{center}
+  dengan konstanta $k = 0.00193185265$ dan $e^2 = 0.00669437999$
+\end{center}
+
+Data dan rumus tersebut dinyatakan menurut \emph{World Geodetic System 1984} (WGS 84, lihat misalnya NIMA, 2000).
+
+\margintitle{Percepatan gravitasi lokal}
+Percepatan gravitasi juga dipengaruhi oleh berbagai endapan mineral serta perubahan ketebalan kerak Bumi. Physikalisch-Technische Bundesanstalt di Jerman menyediakan laman web di \url{https://www.ptb.de/cartoweb3/SISproject.php}, yang memungkinkan pengguna memasukkan bujur, lintang, dan ketinggian di atas permukaan laut untuk memperoleh nilai percepatan gravitasi pada suatu lokasi tertentu.
+
+% =========================================================================
+%  3.3 Pemodelan dan Visualisasi Aliran
+% =========================================================================
+\section{Pemodelan dan Visualisasi Aliran}
+
+\margintitle{Kinematika dan kinetika}
+Mata kuliah dasar dinamika memperkenalkan kinematika dan kinetika benda bergerak. Kinematika menggambarkan gerakan materi, sedangkan kinetika menghubungkan gerakan tersebut dengan penyebabnya, yakni gaya-gaya yang bekerja pada benda. Secara khusus, Anda telah mempelajari hukum kedua Newton yang menyatakan bahwa gaya inersia $m\,\underline{a}$ sama dengan resultan gaya eksternal yang bekerja pada benda.
+\[
+  m\,\underline{a} \;=\; \underline{F}_{\text{eksternal}} \;=\; \sum_{i} \underline{F}_i
+\]
+
+\margintitle{Mekanika Lagrangian}
+Mengikuti gerak benda-benda secara individual dan mendeskripsikan gerakannya merupakan perumusan mekanika Lagrangian. Pendekatan ini dinamai menurut Joseph-Louis Lagrange ($*$1733 -- $\dagger$1813), seorang matematikawan Italia yang menggantikan Leonard Euler sebagai direktur matematika di Akademi Ilmu Pengetahuan Prusia di Berlin. Anda dapat menemukan rinciannya pada buku teks dinamika Anda atau, sebagai pengantar, membaca artikel tentang mekanika Lagrangian di Wikipedia (\url{http://en.wikipedia.org/wiki/Lagrangian_mechanics}).\footnote{Terdapat dua video lama namun sangat instruktif yang menjelaskan perbedaan antara deskripsi Lagrangian dan Eulerian dalam aliran fluida. Bagian~1: \url{http://www.youtube.com/watch?v=Xg6L-dnUZ8c} dan Bagian~2: \url{http://www.youtube.com/watch?v=BRj3BptzhnA}}
+
+Deskripsi Lagrangian menyatakan besaran-besaran fisis (kecepatan, momentum, dan sebagainya) sebagai sifat dari suatu bagian materi bermassa $m$. Hal ini diperlukan untuk merumuskan hukum gerak kedua Newton. Namun, pendekatan Lagrangian kurang sesuai untuk mendeskripsikan gerak fluida karena kita harus melacak partikel fluida dalam jumlah tak terhingga untuk menggambarkan suatu aliran secara utuh.
+
+\margintitle{Mekanika Eulerian}
+Lebih praktis untuk mempelajari perkembangan sifat-sifat fisis terhadap waktu pada berbagai posisi di dalam domain fluida. Jean-Baptiste le Rond d'Alembert, seorang matematikawan, fisikawan, filsuf, dan teoretikus musik asal Prancis, memperkenalkan jenis pemodelan matematis kontinum semacam ini. Namun, kini kita menyebutnya deskripsi Eulerian. Pendekatan ini dinamai menurut matematikawan dan fisikawan Swiss Leonard Euler (dibaca `Oiler', $*$1707 -- $\dagger$1783), yang menggunakan metode ini untuk merumuskan persamaan dasar gerak bagi fluida tak viskos (invisid). Kita akan mempelajarinya lebih lanjut pada Bab~7 dan~14. Dalam perumusan Eulerian, sifat-sifat fisis aliran dideskripsikan sebagai fungsi ruang $\underline{x}^{T} = (x, y, z)$ dan waktu $t$. Sebagai contoh, fungsi tekanan adalah $p = p(x, y, z, t)$. Pendekatan ini dikenal pula sebagai teori medan. Bab~4 mengulas turunan substansial, yang mengonversi sifat-sifat aliran dari koordinat Eulerian ke koordinat Lagrangian.
+
+Deskripsi medan aliran dalam koordinat Eulerian memiliki dua keunggulan:
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=3pt]
+  \item Untuk banyak pola aliran, terdapat suatu sistem koordinat di mana deskripsi Eulerian menjadi tidak bergantung pada waktu. Sebagai contoh, mendeskripsikan aliran di sekitar benda yang bergerak maju dengan kecepatan konstan dalam sistem koordinat yang terikat pada benda tersebut (ikut bergerak dengan kecepatan yang sama) menjadikan medan alirannya tunak (steady). Ketika Anda menjadi penumpang di atas kapal yang bergerak mantap di air tenang, pola gelombang yang Anda amati di belakang kapal tidak akan berubah terhadap waktu.
+  \item Deskripsi Eulerian selaras dengan alat ukur sifat aliran yang kita gunakan. Kita tidak memiliki sensor tekanan yang dapat ditempelkan pada sebuah partikel fluida dan melacak perubahan kecepatan sepanjang lintasan partikel tersebut. Sebaliknya, kita menempatkan tabung Pitot-statis ke dalam fluida untuk mengukur kecepatan terhadap waktu di lokasi-lokasi terpilih. Tabung Pitot-statis dinamai menurut insinyur hidraulika Prancis Henri Pitot ($*$1695--$\dagger$1771). Alat ini sebenarnya mengukur tekanan dinamik yang sebanding dengan kuadrat kecepatan aliran.
+\end{enumerate}
+
+\margintitle{Sifat-sifat aliran}
+Oleh karena rapat massa dan temperatur dianggap konstan dalam hidrodinamika kapal, tujuannya adalah menemukan distribusi kecepatan dan tekanan yang bergantung pada ruang dan waktu.
+\begin{align}
+  &\text{vektor kecepatan} & \underline{v} &= \begin{pmatrix} u(x, y, z, t) \\ v(x, y, z, t) \\ w(x, y, z, t) \end{pmatrix} \label{eq:3-15} \\
+  &\text{tekanan} & p &= p(x, y, z, t) \label{eq:3-16}
+\end{align}
+Pengetahuan mengenai sifat-sifat aliran ini memungkinkan kita menghitung gaya-gaya yang bekerja pada kapal.
+
+\margintitle{Prinsip-prinsip dasar}
+Tiga prinsip dasar mekanika kontinum tersedia untuk merumuskan model matematis aliran:
+\begin{itemize}
+  \item kekekalan massa,
+  \item kekekalan momentum, dan
+  \item kekekalan energi.
+\end{itemize}
+
+Kita akan memusatkan perhatian pada dua prinsip pertama tersebut. Kekekalan massa menghasilkan persamaan kontinuitas. Kekekalan momentum setara dengan hukum kedua Newton dan menghasilkan persamaan Navier-Stokes. Untuk aplikasi dalam hidrodinamika kapal, persamaan kekekalan energi sering kali tidak digunakan secara langsung karena kedua persamaan lainnya sudah memadai untuk mendeskripsikan aliran dengan temperatur, viskositas, dan rapat massa yang konstan. Akan tetapi, kekekalan energi kerap dipakai dalam pemodelan turbulensi.
+
+\margintitle{Garis lintasan}
+Pola aliran dapat divisualisasikan dengan berbagai cara. Jika Anda mengikuti suatu objek dan merekam lintasannya, Anda melihat garis lintasannya (pathline). Amati saja terbang seekor burung atau perhatikan sehelai daun yang hanyut mengikuti arus sungai. Tentu saja, mengamati garis lintasan suatu partikel fluida di dalam aliran hampir mustahil dilakukan karena kita tidak dapat dengan mudah mengidentifikasi partikel secara individual. Namun, untuk keperluan visualisasi, partikel-partikel kecil yang sangat reflektif dapat digunakan.
+
+\margintitle{Garis jejak}
+Aliran juga dapat divisualisasikan dengan memasukkan semburan zat cair berwarna atau asap secara terus-menerus ke dalam aliran. Asap masuk ke dalam aliran pada satu titik tetap. Garis-garis asap yang tampak memancar dari titik tersebut dinamakan garis jejak (streaklines). Sebagai contoh, asap yang mengepul dari lilin yang baru saja dipadamkan membentuk suatu garis jejak.
+
+\margintitle{Garis arus}
+Yang paling dikenal luas adalah garis arus (streamlines). Garis ini merupakan garis yang menyinggung vektor kecepatan di setiap titik yang dilaluinya. Karena aliran menyinggung vektor kecepatan, fluida tidak menyeberangi garis arus. Dengan demikian, garis arus membagi aliran ke dalam beberapa wilayah. Garis arus dapat dihitung dari perumusan Eulerian. Namun, memvisualisasikan garis arus tidak sesederhana itu. Anda dapat menaburkan partikel-partikel reflektif ke dalam aliran lalu memotretnya dengan waktu pencahayaan (exposure time) yang cukup lama. Partikel akan tampak sebagai goresan pendek pada foto yang dapat ditafsirkan sebagai vektor kecepatan. Menggambar kurva yang menyinggung vektor-vektor tersebut akan merekonstruksi garis arus. Dalam aliran tak tunak (unsteady), garis arus akan terus berubah. Untuk aliran yang tidak bergantung waktu (aliran tunak/steady), garis lintasan, garis jejak, dan garis arus adalah identik, sehingga visualisasinya jauh lebih mudah.
+
+% =========================================================================
+%  3.4 Tekanan
+% =========================================================================
+\section{Tekanan}
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.72\columnwidth]{\subfix{figure/fig3-2-pressure-force-surface-element}}
+  \caption{Gaya tekanan $\mathrm{d}\underline{F}_p$ yang bekerja pada elemen permukaan kecil}
+  \label{fig:3-2}
+\end{figure}
+
+\margintitle{Tekanan dan gaya tekanan}
+Tekanan adalah besarnya gaya per satuan luas yang diberikan oleh satu benda terhadap benda lainnya. Besaran ini sebanding dengan beban terdistribusi dalam teori balok. Tekanan merupakan besaran skalar. Arah gaya resultannya ditentukan oleh vektor normal $\underline{n}$ dari permukaan tempat tekanan tersebut bekerja. Dengan demikian, suatu tekanan $p$ menimbulkan gaya $\mathrm{d}\underline{F}_p$ pada elemen luas permukaan yang sangat kecil $\mathrm{d}S$ dengan vektor normal $\underline{n}$ (Gambar~\ref{fig:3-2}).
+\begin{equation}\label{eq:3-17}
+  \mathrm{d}\underline{F}_p \;=\; p\,\underline{n}\,\mathrm{d}S
+\end{equation}
+
+Bergantung pada orientasi vektor normal $\underline{n}$, persamaan tersebut dapat memiliki tanda minus di depannya. Dalam buku ini, vektor normal mengarah ke dalam benda, yakni keluar dari domain fluida. Oleh sebab itu, tekanan positif menghasilkan gaya searah dengan vektor normal.
+
+Integrasi pada seluruh permukaan benda $S_b$ menghasilkan gaya tekanan total $\underline{F}_p$.
+\begin{equation}\label{eq:3-18}
+  \underline{F}_p \;=\; \iint_{S_b} p\,\underline{n}\,\mathrm{d}S
+\end{equation}
+
+Untuk geometri yang kompleks seperti lambung kapal, integral tersebut harus diselesaikan dengan metode numerik. Namun, dalam hidrodinamika kapal, menentukan nilai tekanan $p$ itu sendiri merupakan persoalan yang jauh lebih menantang.
+
+\margintitle{Hidrostatika}
+Kasus yang lebih sederhana adalah benda yang berada dalam fluida diam. Tinjau kubus kecil yang ditunjukkan pada Gambar~\ref{fig:3-3} yang terendam di dalam air. Sisi-sisinya sejajar dengan sumbu-sumbu sistem koordinat dan sumbu-$z$ mengarah ke atas. Volume kubus adalah $\Delta V = \Delta x \Delta y \Delta z$. Kubus tidak bergerak, sehingga berada dalam kesetimbangan hidrostatis. Gaya-gaya eksternal yang bekerja pada kubus adalah beratnya $\underline{F}_g$ serta gaya-gaya tekanan pada keenam sisinya. Prinsip Archimedes menyatakan bahwa gaya apung sama dengan berat air yang dipindahkan oleh benda (dan pada benda mengapung yang setimbang, berat benda sama dengan berat air yang dipindahkan).
+\begin{equation}\label{eq:3-19}
+  \underline{F}_g \;=\; \rho \begin{pmatrix} 0 \\ 0 \\ -g \end{pmatrix} \Delta V
+\end{equation}
+
+Untuk kemudahan, kita mengasumsikan kubus berukuran sangat kecil sehingga tekanan dapat dianggap konstan pada setiap sisi kubus. Dalam keadaan demikian, integral gaya tekanan~(\ref{eq:3-18}) menyederhana menjadi tekanan dikalikan luas, karena vektor normal juga konstan pada setiap sisi. Komponen-komponen gaya tekanan yang bekerja pada kubus adalah:
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.72\columnwidth]{\subfix{figure/fig3-3-cube-hydrostatic-equilibrium}}
+  \caption{Gaya-gaya pada sebuah kubus kecil dalam kesetimbangan hidrostatis}
+  \label{fig:3-3}
+\end{figure}
+
+\begin{equation}\label{eq:3-20}
+  \begin{aligned}
+    &\text{arah-}x: &\qquad F_{px} &= -(p_{x2} - p_{x1})\,\Delta y \Delta z \\
+    &\text{arah-}y: &\qquad F_{py} &= -(p_{y2} - p_{y1})\,\Delta x \Delta z \\
+    &\text{arah-}z: &\qquad F_{pz} &= -(p_{z2} - p_{z1})\,\Delta x \Delta y
+  \end{aligned}
+\end{equation}
+
+\margintitle{Kesetimbangan hidrostatis}
+Karena kubus tidak bergerak, seluruh gaya harus berada dalam kesetimbangan:
+\begin{equation}\label{eq:3-21}
+  -\begin{pmatrix}
+    (p_{x2} - p_{x1})\,\Delta y \Delta z \\
+    (p_{y2} - p_{y1})\,\Delta x \Delta z \\
+    (p_{z2} - p_{z1})\,\Delta x \Delta y
+  \end{pmatrix}
+  + \rho \begin{pmatrix} 0 \\ 0 \\ -g \end{pmatrix} \Delta V \;=\; 0
+\end{equation}
+
+Kita membagi persamaan tersebut dengan volume kubus $\Delta V = \Delta x \Delta y \Delta z$.
+\begin{equation}\label{eq:3-22}
+  -\begin{pmatrix}
+    \dfrac{(p_{x2} - p_{x1})}{\Delta x} \\[8pt]
+    \dfrac{(p_{y2} - p_{y1})}{\Delta y} \\[8pt]
+    \dfrac{(p_{z2} - p_{z1})}{\Delta z}
+  \end{pmatrix}
+  + \rho \begin{pmatrix} 0 \\ 0 \\ -g \end{pmatrix} \;=\; 0
+\end{equation}
+
+\margintitle{Kubus berukuran sangat kecil}
+Dengan memperkecil ukuran kubus hingga tak terhingga kecilnya (infinitesimal), yakni $\Delta x \rightarrow \mathrm{d}x$, $\Delta y \rightarrow \mathrm{d}y$, dan $\Delta z \rightarrow \mathrm{d}z$, vektor pertama berubah menjadi gradien tekanan $\mathrm{grad}\,p$.
+\begin{equation}\label{eq:3-23}
+  -\begin{pmatrix}
+    \dfrac{\partial p}{\partial x} \\[8pt]
+    \dfrac{\partial p}{\partial y} \\[8pt]
+    \dfrac{\partial p}{\partial z}
+  \end{pmatrix}
+  + \rho \begin{pmatrix} 0 \\ 0 \\ -g \end{pmatrix} \;=\; 0
+\end{equation}
+
+Beberapa kesimpulan penting diperoleh dari analisis ini:
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=4pt]
+  \item Komponen-$x$ dan komponen-$y$ dari persamaan tersebut menyatakan bahwa tekanan hidrostatis bernilai konstan pada arah horizontal karena turunan-turunannya lenyap.
+  \begin{equation}\label{eq:3-24}
+    \frac{\partial p}{\partial x} \;=\; \frac{\partial p}{\partial y} \;=\; 0 \quad \longrightarrow \quad p \text{ konstan terhadap } x \text{ dan } y \text{ saat fluida diam}
+  \end{equation}
+
+  \item \margintitle{Teorema dasar hidrostatika}
+  Dari komponen-$z$ persamaan tersebut kita menyimpulkan:
+  \[
+    -\frac{\partial p}{\partial z} - \rho\,g \;=\; 0
+  \]
+  Karena menurut kesimpulan~(i) tekanan $p$ hanya bergantung pada $z$, kita dapat menuliskan:
+  \begin{equation}\label{eq:3-25}
+    \mathrm{d}p + \rho g\,\mathrm{d}z \;=\; 0
+  \end{equation}
+  Persamaan terakhir ini dikenal sebagai teorema dasar hidrostatika. Integrasi formal terhadap $z$ menghasilkan:
+  \begin{equation}\label{eq:3-26}
+    p + \rho g z \;=\; \text{konst.}
+  \end{equation}
+
+  \item Yang kurang tampak secara langsung adalah hasil untuk gaya tekanan pada kubus infinitesimal: vektor pertama pada Persamaan~(\ref{eq:3-23}) menyatakan gaya tekanan resultan pada elemen fluida $\mathrm{d}V$ per satuan volume. Dengan demikian, hasilnya sama dengan Persamaan~(\ref{eq:3-17}):
+  \begin{equation}\label{eq:3-27}
+    \mathrm{d}\underline{F}_p \;=\; p\,\underline{n}\,\mathrm{d}S \;=\; -\mathrm{grad}\,p\,\mathrm{d}V
+  \end{equation}
+  Gradien dari suatu skalar adalah vektor dari turunan-turunan spasialnya
+  \begin{equation}\label{eq:3-28}
+    \mathrm{grad}\,p \;=\; \begin{pmatrix}
+      \dfrac{\partial p}{\partial x} \\[8pt]
+      \dfrac{\partial p}{\partial y} \\[8pt]
+      \dfrac{\partial p}{\partial z}
+    \end{pmatrix}
+  \end{equation}
+  Integrasi formal Persamaan~(\ref{eq:3-27}) menghasilkan teorema integral Gauss:
+  \begin{equation}\label{eq:3-29}
+    \iint_{S} p\,\underline{n}\,\mathrm{d}S \;=\; -\iiint_{V} \mathrm{grad}\,p\,\mathrm{d}V
+  \end{equation}
+\end{enumerate}
+
+\margintitle{Tekanan hidrostatis}
+Gambar~\ref{fig:3-4} menggambarkan kolom air dalam kesetimbangan hidrostatis. Kolom tersebut membentang dari permukaan air pada $z_0$ hingga kedalaman $z = -h < 0$. Tekanan atmosfer $p_A$ tercatat di atas permukaan air. Menurut kesimpulan~(i), tidak ada gaya yang bekerja pada bidang horizontal. Oleh karena itu, kita dapat membatasi kondisi kesetimbangan statis hanya pada arah-$z$.
+\begin{equation}\label{eq:3-30}
+  0 \;=\; -p_A\,\mathrm{d}S + p(z)\,\mathrm{d}S - \rho g\,\mathrm{d}V
+\end{equation}
+Pembagian dengan luas penampang lintang $\mathrm{d}S$ dan penataan ulang suku-sukunya menghasilkan persamaan yang sangat dikenal untuk distribusi tekanan statis di dalam fluida.
+\begin{equation}\label{eq:3-31}
+  p(z) \;=\; p_A + \rho g\,h
+\end{equation}
+Jika kita meletakkan titik asal sistem koordinat di permukaan air $z_0 = 0$, persamaan tersebut menyederhana menjadi:
+\begin{equation}\label{eq:3-32}
+  p(z) \;=\; p_A - \rho g\,z
+\end{equation}
+Perhatikan bahwa $z$ bernilai negatif untuk lokasi-lokasi di bawah permukaan air.
+
+\setcounter{figure}{3}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.58\columnwidth]{\subfix{figure/fig3-4-water-column}}
+  \caption{Tekanan hidrostatis dalam sebuah kolom air}
+  \label{fig:3-4}
+\end{figure}
+
+\setcounter{figure}{4}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.68\columnwidth]{\subfix{figure/fig3-5-pressure-distribution-ship}}
+  \caption{Distribusi tekanan di sekitar kapal}
+  \label{fig:3-5}
+\end{figure}
+
+\margintitle{Gaya tekanan pada kapal terapung}
+Hubungan~(\ref{eq:3-29}) dapat digunakan untuk membuktikan prinsip Archimedes. Kita menghitung gaya tekanan yang bekerja pada sebuah kapal yang terapung. Sebagaimana ditunjukkan pada Gambar~\ref{fig:3-5}, tekanan atmosfer konstan $p_A$ bekerja pada seluruh permukaan $S_d$ di atas garis air, yakni kita mengabaikan perubahan kecil tekanan atmosfer sepanjang sarat udara (air draft) kapal. Permukaan basah $S$ di bawah garis air menerima tekanan $p(z)$ dari Persamaan~(\ref{eq:3-32}), yang bervariasi sepanjang sarat kapal.
+
+Menyelesaikan integral~(\ref{eq:3-18}) untuk permukaan-permukaan yang kompleks tersebut akan menjadi pekerjaan yang sangat berat. Beruntung, Persamaan~(\ref{eq:3-29}) memberikan penyelesaian yang jauh lebih sederhana. Persamaan tersebut memungkinkan kita mengubah integral permukaan menjadi integral volume.
+\begin{align}
+  \underline{F}_p &= \iint_{S+S_d} p\,\underline{n}\,\mathrm{d}S \nonumber \\
+  &= -\iiint_{V+V_d} \mathrm{grad}\,p\,\mathrm{d}V \label{eq:3-33}
+\end{align}
+
+$V$ dan $V_d$ masing-masing adalah volume yang berkaitan dengan permukaan di bawah air $S$ dan permukaan di atas air $S_d$.
+
+Tekanan $p$ merupakan fungsi yang terdiri atas dua bagian.
+\begin{equation}\label{eq:3-34}
+  p \;=\; \begin{cases}
+    p_A & \text{untuk } z > 0 \\
+    p_A - \rho g z & \text{untuk } z \leq 0
+  \end{cases}
+\end{equation}
+
+Untuk kasus pertama, $z > 0$, di atas permukaan air, gradiennya adalah vektor nol karena turunan dari suatu konstanta bernilai nol.
+\begin{equation}\label{eq:3-35}
+  \mathrm{grad}\,p \;=\; \mathrm{grad}\,p_A \;=\; \begin{pmatrix} 0 \\ 0 \\ 0 \end{pmatrix} \qquad \text{untuk } z > 0
+\end{equation}
+
+Di bawah garis air, gradien tekanan berubah menjadi
+\begin{equation}\label{eq:3-36}
+  \mathrm{grad}\,p \;=\; \mathrm{grad}\,(p_A - \rho g z) \;=\; \begin{pmatrix} 0 \\ 0 \\ -\rho g \end{pmatrix} \qquad \text{untuk } z \leq 0
+\end{equation}
+
+Akibatnya, bagian konstan dari tekanan tidak akan menghasilkan gaya resultan. Karena kita tidak membatasi pembahasan pada bentuk tertentu, hasil ini bersifat umum: tekanan konstan yang \emph{bekerja pada seluruh sisi} suatu benda tidak menghasilkan gaya resultan.
+
+\margintitle{Gaya apung}
+Sesuai perkiraan, bagian tak-nol dari gaya tekanan mengarah pada arah vertikal. Karena gradien $p$ bernilai nol di atas garis air, integral volume dapat dibatasi hanya pada volume yang tercelup $V$.
+\[
+  F_{pz} \;=\; -\iiint_{V} (-\rho g)\,\mathrm{d}V
+\]
+
+Integrannya konstan di seluruh volume sehingga dapat dikeluarkan dari integral.
+\[
+  F_{pz} \;=\; -(-\rho g)\iiint_{V} \mathrm{d}V
+\]
+
+Kedua tanda minus saling meniadakan dan integral yang tersisa menghasilkan volume perpindahan (displacement volume) $V$ dari kapal.
+\begin{equation}\label{eq:3-37}
+  F_{pz} \;=\; \rho g\,V
+\end{equation}
+
+Hasil tersebut menyatakan bahwa gaya apung mengarah ke atas dan besarnya sama dengan berat air yang dipindahkan, yang merupakan prinsip Archimedes.
+
+% =========================================================================
+%  Daftar Pustaka
+% =========================================================================
+\subsection*{Daftar Pustaka}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+BIPM (1901). Resolution of the 3rd CGPM. \url{https://www1.bipm.org/en/CGPM/db/3/2/}. Online; accessed 10-July-2018.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+IAPWS (2011). Revised supplementary release on properties of liquid water at 0.1 MPa. IAPWS SR6-08(2011), The International Association for the Properties of Water and Steam, Plzen, Czech Republic.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+IOC, SCOR, and IAPSO (2010). The international thermodynamic equation of seawater -- 2010: Calculation and use of thermodynamic properties. Manuals and Guides No.~56, Intergovernmental Oceanographic Commission. UNESCO (English), 196 pp.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+ISO (1975). Standard atmosphere. ISO 2533:1975, International Organization for Standardization, Geneva, Switzerland.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+ITTC (2011). \emph{Fresh water and seawater properties}. International Towing Tank Conference, Recommended Procedures and Guidelines 7.5-02-01-03. Revision~2.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+NIMA (2000). Department of Defense World Geodetic System 1984. Technical Report NIMA TR8350.2, third edition, Amendment~1, National Imagery and Mapping Agency.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Sharqawy, M., Lienhard~V, J., and Zubair, S. (2010). Thermophysical properties of seawater: A review of existing correlations and data. \emph{Desalination and Water Treatment}, 16:354--380.\par}
+
+% =========================================================================
+%  Soal Belajar Mandiri
+% =========================================================================
+\section*{Soal Belajar Mandiri}
+
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=4pt]
+  \item Hitunglah perkalian titik antara vektor hasil $\underline{c}$ pada Persamaan~(\ref{eq:3-11}) dengan argumen $\underline{p}$ dan $\underline{q}$ dari perkalian silang tersebut. Keduanya harus bernilai nol karena $\underline{c}$ harus tegak lurus terhadap $\underline{p}$ dan $\underline{q}$.
+
+  \item Unduhlah versi terbaru dokumen sifat-sifat air tawar dan air laut dari situs web ITTC di \url{www.ittc.info} (ITTC, 2011).
+
+  \item Bacalah halaman Wikipedia mengenai L.~Euler dan J.-L.~Lagrange.
+
+  \item Sebuah kapal tenggelam akan diangkat oleh sebuah SSCV (\emph{semisubmersible crane vessel}) dengan kapasitas angkat sebesar 12\,000 metrik ton. Displacement volume kapal saat terapung adalah $V = 6\,000\text{ m}^3$.
+
+  \begin{center}
+    \includegraphics[width=0.52\columnwidth]{\subfix{figure/fig3-p4-sscv-sunken-ship}}
+  \end{center}
+
+  Kapal tersebut kini terisi penuh oleh air dan duduk di dasar laut pada perairan berkedalaman $h = 45\text{ m}$. Luas bidang kontak dengan dasar laut adalah $A_{\text{bottom}} = 160\text{ m}^2$. Tidak terdapat air di antara dasar kapal dan pasir. Rapat massa air laut adalah $\rho = 1026.021\text{ kg/m}^3$ dan tekanan atmosfer adalah $p_A = 101\,325\text{ Pa}$. Percepatan gravitasi dalam satuan SI adalah $g = 9.807\text{ m/s}^2$.
+
+  Apakah crane tersebut mampu mengangkat kapal yang tenggelam? Dukunglah jawaban Anda dengan perhitungan gaya angkat yang dibutuhkan.
+\end{enumerate}
+
+\end{document}

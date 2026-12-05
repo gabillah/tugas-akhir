@@ -1,0 +1,525 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{22}
+\babSetup
+
+\setcounter{chapter}{21}
+\chapter{Teori Gelombang Linier}
+\hdrBab{22}
+
+Setelah menjelaskan secara menyeluruh model matematika untuk gelombang berpuncak panjang (\textit{long-crested waves}), kini saatnya untuk menyelesaikan persoalan nilai batas tersebut. Dalam bab ini, persoalan nilai batas yang telah dilinierisasi diselesaikan untuk kasus dua dimensi dari gelombang berpuncak panjang yang merambat ke arah-$x$ positif. Sekali lagi, metode pemisahan variabel diterapkan untuk menurunkan potensial kecepatan yang kini bergantung pada waktu. Dengan bekal potensial tersebut, kita akan mempelajari perilaku dan sifat-sifat gelombang.
+
+\section*{Tujuan Pembelajaran}
+Pada akhir bab ini mahasiswa diharapkan mampu:
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item menerapkan teori potensial pada gelombang air
+  \item menyelesaikan persoalan aliran potensial
+  \item menghitung bilangan gelombang
+  \item membedakan formulasi eksak dari pendekatan perairan dalam
+\end{itemize}
+
+\section{Solusi Persoalan Nilai Batas Linier}
+\margintitle{Ringkasan model matematika}
+Persoalan nilai batas yang telah dilinierisasi untuk gelombang berpuncak panjang telah diperkenalkan dalam Subbab~20.3. Bab~21 menyajikan uraian rinci mengenai proses linierisasi. Solusi dari persoalan nilai batas~(20.30) (dituliskan kembali di bawah ini) akan menghasilkan suatu potensial kecepatan yang menggambarkan aliran tak tunak (\textit{unsteady}) pada gelombang dengan kecuraman gelombang kecil.
+
+Persamaan Laplace (kekekalan massa)
+\begin{equation}
+  \boldsymbol{\Delta}\phi(\underline{x}, t) = \frac{\partial^2 \phi}{\partial x^2} + \frac{\partial^2 \phi}{\partial z^2} = 0
+  \qquad \underline{x} = (x, z)^T \in V
+  \label{eq:22-1}
+\end{equation}
+
+syarat batas permukaan bebas linier umum
+\begin{equation}
+  \frac{\partial^2 \phi}{\partial t^2} + g \frac{\partial \phi}{\partial z} = 0
+  \qquad \underline{x} \text{ dengan } z = 0
+  \label{eq:22-2}
+\end{equation}
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig22-1-fluid-domain}}
+  \caption{Domain fluida dua dimensi yang disederhanakan untuk gelombang reguler berpuncak panjang}
+  \label{fig:22-1}
+\end{figure}
+
+syarat batas dasar laut
+\begin{equation}
+  \frac{\partial \phi}{\partial z} = 0
+  \qquad \underline{x} \text{ pada } S_B,\; z = -h
+  \label{eq:22-3}
+\end{equation}
+
+syarat batas medan jauh
+\begin{equation}
+  c = \text{konst.} \ge 0
+  \qquad \text{di } S_\infty \text{ untuk } |x| \to \infty
+  \label{eq:22-4}
+\end{equation}
+
+Sistem koordinat, domain fluida, dan batas-batasnya digambarkan pada Gambar~22.1. Titik asal berada pada muka air tenang $z = 0$. Dengan sumbu-$z$ mengarah ke atas, titik-titik di dalam domain fluida $V$ memiliki koordinat-$z$ negatif, $z \le 0$. Perhatikan bahwa syarat batas permukaan bebas linier~(22.2) dipenuhi pada muka air tenang $z = 0$ dan bukan pada permukaan bebas terdislokasi $S_F$ dengan $z = \zeta(x, t)$ yang belum diketahui.
+
+\margintitle{Pemisahan variabel}
+Potensial kecepatan merupakan fungsi dari $x$, $z$, dan waktu $t$. Oleh karena itu, kita mencari solusi yang menyatakan potensial tersebut sebagai hasil kali dari tiga fungsi $X(x)$, $Z(z)$, dan $T(t)$. Masing-masing fungsi ini hanya bergantung pada satu variabel bebas.
+\begin{equation}
+  \phi(x, z, t) = X(x)\,Z(z)\,T(t)
+  \label{eq:22-5}
+\end{equation}
+
+Pendekatan ini disebut pemisahan variabel karena mengubah persamaan diferensial parsial Laplace menjadi suatu himpunan tiga persamaan diferensial biasa yang simultan.
+
+Turunan spasial orde kedua dari potensial~(22.5) diperlukan untuk persamaan Laplace.
+\begin{equation}
+  \begin{aligned}
+    \frac{\partial^2 \phi}{\partial x} &= \frac{\partial^2}{\partial x^2}\bigl(X\,Z\,T\bigr) = \frac{\partial^2 X}{\partial x^2}\,Z\,T = X_{xx}\,Z\,T \\
+    \frac{\partial^2 \phi}{\partial z} &= \frac{\partial^2}{\partial z^2}\bigl(X\,Z\,T\bigr) = X\,\frac{\partial^2 Z}{\partial z^2}\,T = X\,Z_{zz}\,T
+  \end{aligned}
+  \label{eq:22-6}
+\end{equation}
+
+Dengan menyubstitusikan turunan~(22.6) ke dalam~(22.1) dan menggunakan subskrip untuk menyatakan pendiferensialan, persamaan Laplace menjadi:
+\begin{equation}
+  X_{xx}\,Z\,T + X\,Z_{zz}\,T = 0
+  \qquad \text{untuk } \underline{x} = (x, z)^T \text{ di } V
+  \label{eq:22-7}
+\end{equation}
+
+Ingat bahwa potensial orde nol $\phi^{(0)} \equiv 0$ menggambarkan fluida dalam keadaan diam. Oleh karena itu, dapat dipastikan bahwa $X\,Z \ne 0$, sehingga kita dapat membagi Persamaan~(22.7) dengan $X Z$:
+\begin{equation}
+  \left[\frac{X_{xx}}{X} + \frac{Z_{zz}}{Z}\right] T = 0
+  \label{eq:22-8}
+\end{equation}
+
+Agar hal ini berlaku setiap saat, suku di dalam kurung siku harus lenyap, yakni
+\begin{equation}
+  \frac{X_{xx}}{X} + \frac{Z_{zz}}{Z} = 0
+  \label{eq:22-9}
+\end{equation}
+
+Pecahan pertama hanya merupakan fungsi dari $x$. Pecahan kedua hanya bergantung pada $z$. Akibatnya, kedua pecahan tersebut akan sama untuk semua $(x, z)$ hanya jika keduanya bernilai konstan dalam $(x, z)$ dan salah satunya merupakan negatif dari yang lain.
+\begin{equation}
+  \frac{X_{xx}}{X} = -\frac{Z_{zz}}{Z} = \text{konst.} = C
+  \label{eq:22-10}
+\end{equation}
+
+\margintitle{Persamaan diferensial biasa}
+Persamaan~(22.10) dapat dipisah menjadi dua persamaan diferensial biasa yang dihubungkan oleh konstanta yang sama $C$
+\begin{equation}
+  \begin{aligned}
+    \text{untuk } X(x)\text{:} &\qquad \frac{X_{xx}}{X} = C \\
+    \text{untuk } Z(z)\text{:} &\qquad -\frac{Z_{zz}}{Z} = C
+  \end{aligned}
+  \label{eq:22-11}
+\end{equation}
+
+Kita memilih konstanta tersebut bernilai $C = -k^2$ dengan $k$ sebagai bilangan gelombang (\textit{wave number}). Persamaan~(22.11) masing-masing dikalikan dengan $X$ dan $Z$, dan seluruh suku dipindahkan ke ruas kiri.
+\begin{align}
+  X_{xx} + k^2 X &= 0 \label{eq:22-12} \\
+  Z_{zz} - k^2 Z &= 0 \label{eq:22-13}
+\end{align}
+
+\margintitle{Solusi untuk $X$}
+Solusi komplementer dari persamaan diferensial biasa dalam $x$~(22.12) adalah suatu fungsi yang turunan orde keduanya sama dengan negatif dari fungsi itu sendiri, kecuali sebuah faktor konstanta. Fungsi sinus dan kosinus termasuk dalam jenis ini. Namun, kita tidak mengetahui yang mana di antara keduanya. Karena kombinasi sinus dan kosinus juga memungkinkan, kita mendefinisikan
+\begin{equation}
+  X = C_1 \mathrm{e}^{\mathrm{i} k x}
+  \label{eq:22-14}
+\end{equation}
+
+Fungsi eksponensial menggabungkan sinus dan kosinus melalui rumus Euler untuk bilangan kompleks $\mathrm{e}^{\mathrm{i} x} = \cos x + \mathrm{i}\sin x$. Notasi kompleks merupakan alat matematika yang sangat berguna karena menyederhanakan pengolahan persamaan-persamaan kita secara signifikan. Akan tetapi, medan kecepatan bersifat riil dan hanya bagian riil dari potensial kecepatan yang dihasilkan yang memiliki makna fisis.
+
+Pendiferensialan Persamaan~(22.14) sebanyak dua kali dan penyubstitusiannya kembali menunjukkan bahwa fungsi ini memang merupakan solusi dari PDB~(22.12). Syarat batas akan digunakan kemudian untuk menentukan konstanta baru $C_1$ yang secara umum berbeda dari konstanta $C$ di atas.
+
+\margintitle{Solusi untuk $Z$}
+PDB kedua~(22.13) dipenuhi oleh fungsi-fungsi yang turunan orde keduanya sama dengan fungsi itu sendiri. Kali ini fungsi sinus dan kosinus hiperbolik sudah memadai. Dengan memilih kosinus hiperbolik, solusi umum untuk~(22.13) diberikan oleh
+\begin{equation}
+  Z = C_2 \cosh(k z + \alpha_2)
+  \label{eq:22-15}
+\end{equation}
+
+\margintitle{Solusi untuk $T$}
+Akhirnya, diperlukan solusi untuk fungsi yang bergantung waktu $T$. Persamaan~(22.7) tidak berguna karena hanya akan menghasilkan solusi trivial $T \equiv 0$. Sebagai gantinya, hasil kali~(22.5) $\phi = X\,Y\,Z$ dimasukkan ke dalam syarat batas permukaan bebas linier umum~(22.2).
+\begin{equation}
+  \phi_{tt} + g\,\phi_z = X\,Z\,T_{tt} + g\,X\,Z_z\,T = 0
+  \qquad \text{untuk } z = 0
+  \label{eq:22-16}
+\end{equation}
+
+Pembagian dengan hasil kali $X\,Z$ menghasilkan
+\begin{equation}
+  T_{tt} + g \left.\frac{Z_z}{Z}\right|_{z=0} T = 0
+  \label{eq:22-17}
+\end{equation}
+
+Ekspresi $Z_Z / Z$ harus dievaluasi pada $z = 0$ karena Persamaan~(22.17) diturunkan dari syarat batas permukaan bebas. $z$ adalah satu-satunya variabel dalam ekspresi $Z_Z / Z$. Akibatnya, suku $g Z_z / Z|_{z=0}$ bernilai konstan. Kita memilih
+\begin{equation}
+  g \left.\frac{Z_z}{Z}\right|_{z=0} = \omega^2
+  \label{eq:22-18}
+\end{equation}
+dengan $\omega$ adalah frekuensi gelombang.
+
+Persamaan diferensial biasa untuk $T$ memiliki jenis yang sama dengan PDB~(22.14) untuk $X$.
+\begin{equation}
+  T_{tt} + \omega^2 T = 0
+  \label{eq:22-19}
+\end{equation}
+
+Solusi komplementer yang sesuai adalah
+\begin{equation}
+  T = C_3 \mathrm{e}^{-\mathrm{i}\omega t}
+  \label{eq:22-20}
+\end{equation}
+
+Tanda minus dalam argumen fungsi eksponensial tersebut dipilih secara sengaja. Kita akan membahas hal ini kembali saat mengulas syarat medan jauh.
+
+Sejauh ini, solusi untuk potensial kecepatan menggunakan hasil dari Persamaan~(22.14), (22.15), dan~(22.20) adalah:
+\begin{equation}
+  \phi(x, z, t) = X(x)\,Z(z)\,T(t) = C_1 C_2 C_3 \cosh(k z + \alpha_2)\,\mathrm{e}^{\mathrm{i} k x}\mathrm{e}^{-\mathrm{i}\omega t}
+  \label{eq:22-21}
+\end{equation}
+
+Hasil kali dari beberapa konstanta tetap merupakan sebuah konstanta. Kita menyubstitusikan $C_4 = C_1 C_2 C_3$ dan memperoleh
+\begin{equation}
+  \phi(x, z, t) = C_4 \cosh(k z + \alpha_2)\,\mathrm{e}^{\mathrm{i} k x}\mathrm{e}^{-\mathrm{i}\omega t}
+  \label{eq:22-22}
+\end{equation}
+
+\margintitle{Konstanta}
+Konstanta yang tersisa $C_4$ dan $\alpha_2$ pada~(22.22) dipilih sedemikian rupa sehingga solusi $\phi = X\,Y\,Z$ memenuhi syarat-syarat batas lainnya dari persoalan tersebut.
+
+Syarat batas dasar laut mensyaratkan bahwa kecepatan normal bernilai nol di dasar laut.
+\begin{equation}
+  \frac{\partial \phi}{\partial z} = 0
+  \qquad \text{untuk } z = -h
+  \label{eq:22-23}
+\end{equation}
+
+Memasukkan solusi parsial~(22.22) menghasilkan:
+\begin{equation}
+  \frac{\partial}{\partial z}\left[C_4 \cosh(k z + \alpha_2)\,\mathrm{e}^{\mathrm{i} k x}\mathrm{e}^{-\mathrm{i}\omega t}\right] = 0
+  \qquad \text{untuk } z = -h
+  \label{eq:22-24}
+\end{equation}
+
+Karena hanya kosinus hiperbolik yang merupakan fungsi dari $z$ dan $C_4 \mathrm{e}^{\mathrm{i} k x}\mathrm{e}^{-\mathrm{i}\omega t} \ne 0$, persamaan ini menyederhana menjadi
+\begin{equation}
+  \frac{\partial}{\partial z}\bigl[\cosh(k z + \alpha_2)\bigr] = 0
+  \qquad \text{untuk } z = -h
+  \label{eq:22-25}
+\end{equation}
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\columnwidth]{\subfix{figure/fig22-2-sinh-cosh}}
+  \caption{Fungsi sinus dan kosinus hiperbolik}
+  \label{fig:22-2}
+\end{figure}
+
+Pendiferensialan menghasilkan
+\begin{equation}
+  k \sinh(k z + \alpha_2) = 0
+  \qquad \text{untuk } z = -h
+  \label{eq:22-26}
+\end{equation}
+
+Sinus hiperbolik hanya bernilai nol apabila argumennya nol (lihat Gambar~22.2). Dengan menyubstitusikan nilai negatif kedalaman air untuk $z$, kita memperoleh
+\begin{equation}
+  k(-h) + \alpha_2 = 0
+  \label{eq:22-27}
+\end{equation}
+
+Oleh karena itu, konstanta $\alpha_2$ sama dengan
+\begin{equation}
+  \alpha_2 = k h
+  \label{eq:22-28}
+\end{equation}
+
+Hal ini menyisakan konstanta $C_4$ untuk ditentukan. Kecuali syarat batas medan jauh, kita telah menggunakan secara eksplisit seluruh syarat batas yang tercantum dalam persoalan nilai batas terlinierisasi~(22.1) hingga~(22.4). Syarat medan jauh tidak dapat digunakan untuk menentukan $C_4$. Perlu diingat bahwa syarat permukaan bebas umum~(22.2) sesungguhnya terdiri atas dua syarat batas, yaitu syarat permukaan bebas kinematik dan dinamik. Syarat permukaan bebas dinamik terlinierisasi~(21.34) mensyaratkan agar tekanan pada permukaan bebas tetap konstan.
+\begin{equation}
+  \frac{\partial \phi}{\partial t} + g \zeta = 0
+  \qquad \text{di } S_F \text{ dengan } z = 0
+  \tag{21.34}
+\end{equation}
+
+Menyelesaikan~(21.34) untuk elevasi gelombang $\zeta$ yang tidak diketahui serta menyubstitusikan solusi parsial bagi potensial~(22.22) dan konstanta $\alpha_2$ yang baru ditemukan dari Persamaan~(22.28) menghasilkan:
+\begin{align}
+  \zeta(x, t) = -\frac{1}{g}\left.\frac{\partial \phi}{\partial t}\right|_{z=0} &= -\frac{1}{g} C_4 \cosh(k \cdot 0 + k h)\,\mathrm{e}^{\mathrm{i} k x}(-\mathrm{i}\omega)\mathrm{e}^{-\mathrm{i}\omega t} \nonumber \\
+  &= \frac{\mathrm{i}\,\omega}{g} C_4 \cosh(k h)\,\mathrm{e}^{\mathrm{i}(k x - \omega t)}
+  \label{eq:22-29}
+\end{align}
+
+\margintitle{Amplitudo gelombang}
+Fungsi eksponensial menyatakan osilasi harmonik umum dengan amplitudo satuan.
+\[
+  \mathrm{e}^{\mathrm{i}(k x - \omega t)} = \cos(k x - \omega t) + \mathrm{i}\sin(k x - \omega t)
+\]
+
+Akibatnya, faktor yang mendahului fungsi harmonik tersebut dapat ditafsirkan sebagai suatu amplitudo $\zeta_a$, yang harus bernilai riil karena elevasi permukaan bersifat riil.
+\begin{equation}
+  \zeta_a = \frac{\mathrm{i}\,\omega}{g} C_4 \cosh(k h)
+  \label{eq:22-30}
+\end{equation}
+
+Dengan demikian, konstanta $C_4$ harus bernilai kompleks dan diberikan oleh
+\begin{equation}
+  C_4 = -\frac{\mathrm{i}\,g}{\omega \cosh(k h)} \zeta_a
+  \label{eq:22-31}
+\end{equation}
+
+\margintitle{Solusi untuk elevasi gelombang}
+Hal ini melengkapi penyelesaian persoalan nilai batas terlinierisasi. Kita menemukan bahwa elevasi gelombang orde pertama merupakan fungsi kosinus dengan amplitudo $\zeta_a$. Dalam notasi kompleks, profil gelombangnya adalah
+\begin{equation}
+  \bar{\zeta}(x, t) = \zeta_a \mathrm{e}^{\mathrm{i}(k x - \omega t)}
+  \label{eq:22-32}
+\end{equation}
+
+Namun, hanya bagian riilnya $\Re(\bar{\zeta})$ yang menjadi perhatian kita:
+\begin{equation}
+  \zeta(x, t) = \Re\bigl(\bar{\zeta}(x, t)\bigr) = \zeta_a \cos(k x - \omega t)
+  \label{eq:22-33}
+\end{equation}
+
+\margintitle{Solusi untuk potensial kecepatan}
+Bagian kedua dari solusi adalah potensial kecepatan orde pertama untuk gelombang berpuncak panjang dalam dua dimensi. Persamaan~(22.22) dengan hasil konstanta $\alpha_2$~(22.28) dan $C_4$~(22.31) menjadi
+\begin{equation}
+  \bar{\phi}(x, z, t) = -\zeta_a \frac{\mathrm{i}\,g}{\omega}\frac{\cosh(k z + k h)}{\cosh(k h)}\,\mathrm{e}^{\mathrm{i} k x}\mathrm{e}^{-\mathrm{i}\omega t}
+  \label{eq:22-34}
+\end{equation}
+
+Untuk menghitung medan kecepatan, kita memerlukan potensial bernilai riil $\phi$.
+\begin{align*}
+  \phi(x, z, t) &= \Re\bigl(\bar{\phi}(x, z, t)\bigr) \\
+  &= -\frac{\zeta_a g}{\omega}\frac{\cosh(k z + k h)}{\cosh(k h)}\Re\bigl(\mathrm{i}\,\mathrm{e}^{\mathrm{i} k x}\mathrm{e}^{-\mathrm{i}\omega t}\bigr) \\
+  &= -\frac{\zeta_a g}{\omega}\frac{\cosh(k z + k h)}{\cosh(k h)}\Re\bigl(\mathrm{i}\cos(k x - \omega t) + \mathrm{i}^2 \sin(k x - \omega t)\bigr)
+\end{align*}
+yang menghasilkan
+\begin{equation}
+  \phi(x, z, t) = \frac{\zeta_a g}{\omega}\frac{\cosh(k z + k h)}{\cosh(k h)}\sin(k x - \omega t)
+  \label{eq:22-35}
+\end{equation}
+
+Perhatikan bahwa potensial kecepatan~(22.35) berlaku untuk semua kedalaman air $h$ sepanjang asumsi-asumsi umum teori gelombang linier terpenuhi.
+
+\margintitle{Parameter gelombang}
+Suatu gelombang pada kedalaman air konstan $h$ didefinisikan oleh dua parameter:
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item frekuensi gelombang $\omega$, dan
+  \item amplitudo gelombang $\zeta_a$
+\end{itemize}
+
+Frekuensi gelombang dan bilangan gelombang dihubungkan melalui hubungan dispersi (lihat di bawah). Oleh karena itu, bilangan gelombang $k$ dapat digunakan sebagai pengganti frekuensi gelombang $\omega$ untuk mendefinisikan gelombang tersebut.
+
+\section{Peninjauan Kembali Syarat Medan Jauh}
+\margintitle{Arah perambatan}
+Dalam penyelesaian persoalan nilai batas, kita telah menyinggung bahwa pemilihan $\mathrm{e}^{-\mathrm{i}\omega t}$ (lihat halaman~262) sebagai basis bagi bagian potensial yang bergantung waktu dilakukan secara sengaja untuk memenuhi syarat medan jauh.
+\begin{equation}
+  c = \text{konst.} \ge 0
+  \qquad \text{di } S_\infty \text{ untuk } |x| \to \infty
+  \tag{22.4}
+\end{equation}
+
+Syarat medan jauh memaksakan agar gelombang bergerak dengan kecepatan konstan ke arah-$x$ positif.
+
+\margintitle{Fase konstan}
+Kecepatan suatu gelombang ditentukan oleh seberapa cepat kontur puncak--lembah--puncak bergerak. Seorang pengamat yang bergerak secepat puncak gelombang akan merasakan medan gelombang yang stasioner sebagaimana telah kita amati pada sistem gelombang kapal kita. Bergerak bersama suatu titik tertentu pada kontur gelombang, misalnya sebuah puncak, memerlukan fase yang konstan $\theta = k x - \omega t = \text{konst.}$ Oleh karena itu, kecepatan perambatan gelombang disebut kecepatan fase (\textit{phase velocity}). Jika fase harus konstan di medan jauh, maka fase tersebut tidak dapat berubah terhadap waktu dan turunannya harus bernilai nol.
+\begin{equation}
+  \frac{\mathrm{d}\theta}{\mathrm{d}t} = \frac{\mathrm{d}}{\mathrm{d}t}(k x - \omega t) = 0
+  \label{eq:22-36}
+\end{equation}
+
+\margintitle{Kecepatan fase}
+Frekuensi gelombang $\omega$ dan bilangan gelombang $k$ merupakan konstanta bagi gelombang tersebut. Oleh sebab itu, kecepatan fase suatu gelombang reguler adalah
+\begin{equation}
+  c = \frac{\mathrm{d}x}{\mathrm{d}t} = \frac{\omega}{k} = \frac{L_w}{T} \ge 0
+  \label{eq:22-37}
+\end{equation}
+
+Karena baik panjang gelombang $L_w$ maupun periode gelombang $T$ bernilai positif dan konstan, kecepatan fase $c$ juga bernilai positif dan konstan. Syarat medan jauh pun terpenuhi.
+
+Seandainya kita memilih $\mathrm{e}^{+\mathrm{i}\omega t}$ alih-alih $\mathrm{e}^{-\mathrm{i}\omega t}$ sebagai fungsi waktu dasar (lihat Persamaan~(22.20)), syarat fase konstan~(22.36) akan menghasilkan $c = -L_w / T$ dan gelombang akan bergerak ke arah-$x$ negatif.
+
+\section{Hubungan Dispersi}
+\margintitle{Kaitan antara frekuensi dan bilangan gelombang}
+Kembali pada halaman~234, kita menyatakan bahwa bilangan gelombang dan frekuensi gelombang saling terkait. Syarat permukaan bebas kinematik terlinierisasi~(21.31) menyediakan kaitan tersebut.
+\begin{equation}
+  -\frac{\partial \zeta}{\partial t} + \frac{\partial \phi}{\partial z} = 0
+  \qquad \text{pada } S_F \text{ dengan } z = 0
+  \tag{21.31}
+\end{equation}
+
+Berdasarkan solusi linier kita untuk elevasi gelombang~(22.33) dan potensial~(22.35), kita membentuk turunan-turunannya:
+\begin{align*}
+  \frac{\partial \zeta}{\partial t} &= \omega \zeta_a \sin(k x - \omega t) \\
+  \frac{\partial \phi}{\partial z} &= k \frac{\zeta_a g}{\omega}\frac{\sinh(k z + k h)}{\cosh(k h)}\sin(k x - \omega t)
+\end{align*}
+
+Kedua turunan tersebut dievaluasi pada $z = 0$ dan disubstitusikan ke dalam syarat permukaan bebas kinematik di atas.
+\[
+  -\omega \zeta_a \sin(k x - \omega t) + k \frac{\zeta_a g}{\omega}\frac{\sinh(k h)}{\cosh(k h)}\sin(k x - \omega t) = 0
+\]
+
+Perbandingan antara sinus dan kosinus hiperbolik sama dengan tangen hiperbolik.
+\begin{equation}
+  \zeta_a \sin(k x - \omega t)\left[-\omega + k \frac{g}{\omega}\tanh(k h)\right] = 0
+  \label{eq:22-38}
+\end{equation}
+
+Persamaan terakhir ini terpenuhi ketika sinus bernilai nol untuk $\theta = n\pi$ dengan $n = 0, 1, 2, \dots$, atau secara jauh lebih umum, jika suku di dalam kurung siku lenyap.
+\begin{equation}
+  \left[-\omega + k \frac{g}{\omega}\tanh(k h)\right] = 0
+  \label{eq:22-39}
+\end{equation}
+
+\margintitle{Hubungan dispersi}
+Persamaan ini dapat diubah menjadi
+\begin{equation}
+  \omega^2 = k\,g \tanh(k h)
+  \label{eq:22-40}
+\end{equation}
+yang dikenal sebagai hubungan dispersi (\textit{dispersion relation}). Karena frekuensi gelombang dianggap bernilai positif, dapat pula dituliskan
+\begin{equation}
+  \omega = \sqrt{k\,g \tanh(k h)}
+  \label{eq:22-41}
+\end{equation}
+
+Hubungan antara frekuensi gelombang dan bilangan gelombang merupakan persamaan transendental tak linier. Hubungan ini dipengaruhi oleh percepatan gravitasi $g$ dan kedalaman air $h$. Dengan demikian, gelombang akan berperilaku berbeda bergantung pada kedalaman airnya. Jika seseorang mempertimbangkan percobaan gelombang di Bulan, dengan seperenam gravitasi Bumi, perilaku gelombang yang sangat berbeda dapat diperkirakan terjadi. Jelas bahwa frekuensi gelombang dapat ditentukan dengan mudah untuk setiap kombinasi kedalaman air dan bilangan gelombang. Pada bab berikutnya, Anda akan mempelajari cara menghitung bilangan gelombang $k$ untuk kedalaman air dan frekuensi gelombang tertentu menggunakan hubungan dispersi.
+
+\margintitle{Kecepatan fase}
+Sebagaimana dinyatakan di atas, elevasi permukaan bergerak dengan kecepatan fase $c = \omega / k = L_w / T$. Mengganti frekuensi gelombang $\omega$ dengan hubungan dispersi~(22.41) menghasilkan kecepatan fase sebagai fungsi panjang gelombang. Kedalaman air $h$ berfungsi sebagai parameter.
+\begin{equation}
+  c = \frac{\omega}{k} = \frac{\sqrt{k\,g \tanh(k h)}}{k} = \sqrt{\frac{g \tanh(k h)}{k}}
+  \label{eq:22-42}
+\end{equation}
+
+Gambar~22.3 memvisualisasikan hubungan ini. Sumbu horizontal utama adalah bilangan gelombang $k$. Sumbu bawah menunjukkan panjang gelombang $L_w$ yang bersesuaian. Kedua sumbu menggunakan skala logaritmik. Bilangan gelombang meningkat dari kiri ke kanan. Panjang gelombang yang merupakan kebalikannya bertambah dari kanan ke kiri, dan sumbu vertikal menyatakan kecepatan fase $c$. Perhatikan bahwa sumbu vertikal berskala logaritmik pada bagian kiri Gambar~22.3, tetapi berskala linier pada subgambar kanan yang menampilkan nilai-nilai yang sesuai untuk skala model.
+
+\margintitle{Dispersi}
+Beberapa pengamatan penting dapat dibuat:
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item Kecepatan fase gelombang berubah sesuai dengan panjang gelombang (atau frekuensi gelombang). Sebagaimana telah disebutkan, efek ini disebut dispersi. Oleh karena itu, gelombang air sangat berbeda dari gelombang bunyi dan gelombang elektromagnetik yang memiliki kecepatan fase konstan serta tidak bergantung pada panjang gelombang (kecepatan bunyi, kecepatan cahaya).
+  \item Gelombang menjadi lebih cepat seiring bertambahnya panjang gelombang (menurunnya bilangan gelombang). Gelombang panjang merambat dengan sangat cepat. Gelombang sepanjang 1000~m mencapai kecepatan hampir 40~m/s. Gelombang sepanjang 10000~m merambat di perairan dalam secepat pesawat komersial.
+\end{itemize}
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig22-3-phase-velocity}}
+  \caption{Kecepatan fase gelombang sebagai fungsi bilangan gelombang dan kedalaman air berdasarkan teori gelombang linier}
+  \label{fig:22-3}
+\end{figure}
+
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item Bergantung pada kedalaman air $h$, gelombang mencapai suatu kecepatan fase batas. Semakin dangkal kedalaman air, semakin rendah kecepatan fase maksimum yang dapat dicapai. Di perairan yang sangat dangkal, dispersi menghilang dan gelombang dengan panjang gelombang berbeda memiliki kecepatan fase yang sama.
+\end{itemize}
+
+\section{Pendekatan Perairan Dalam}
+Kondisi uji coba pelayaran (\textit{trial}) kapal biasanya mencakup persyaratan `perairan dalam' (\textit{deep water}). Dalam konteks ini, perairan dikatakan dalam apabila tidak memengaruhi gerakan gelombang pada permukaan bebas maupun bagian lain dari aliran di sekitar lambung kapal. Kita masih perlu memperjelas kedalaman air mana yang dianggap cukup dalam.
+
+Gambar~22.4 menunjukkan fungsi tangen hiperbolik sebagaimana muncul dalam hubungan dispersi. Untuk argumen yang besar $k h \longrightarrow \infty$, tangen hiperbolik mendekati nilai satu secara asimtotik.
+
+\setcounter{figure}{3}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig22-4-tanh}}
+  \caption{Lengan positif dari fungsi tangen hiperbolik}
+  \label{fig:22-4}
+\end{figure}
+
+Untuk nilai $k h = \pi$, penyimpangannya hanya sebesar 0.373\% dari batas asimtotik 1. Untuk $k h = 5$, selisihnya kurang dari 0.01\% dan untuk $k h = 10$, nilai tangen hiperbolik lebih kecil dari satu dengan selisih kurang dari $1.0 \cdot 10^{-8}$.
+
+\margintitle{Syarat perairan dalam}
+Untuk tujuan praktis, perairan dianggap dalam apabila:
+\[
+  k h \ge \pi
+\]
+
+Dengan premis ini, kita memperoleh hubungan berikut antara panjang gelombang dan kedalaman air:
+\[
+  k h = \frac{2\pi}{L_w} h \ge \pi
+\]
+yang ekuivalen dengan
+\begin{equation}
+  h \ge \frac{L_w}{2} \qquad \text{atau} \qquad L_w \le 2\,h
+  \label{eq:22-43}
+\end{equation}
+
+Dengan demikian, jika kedalaman air lebih besar dari setengah panjang gelombang, pengaruh dasar laut terhadap gelombang dapat diabaikan.
+
+\margintitle{Bilangan gelombang perairan dalam}
+Apabila $k h$ cukup besar, tangen hiperbolik akan mendekati satu ($\tanh(k h) \approx 1$) dan hubungan dispersi~(22.41) menjadi
+\begin{equation}
+  \omega = \sqrt{k_0 g} \qquad \text{atau} \qquad k_0 = \frac{\omega^2}{g}
+  \label{eq:22-44}
+\end{equation}
+dengan $k_0$ adalah bilangan gelombang perairan dalam.
+
+\margintitle{Kecepatan fase perairan dalam}
+Dengan bilangan gelombang perairan dalam, kecepatan fase~(22.42) menyederhana menjadi
+\begin{equation}
+  c_0 = \sqrt{\frac{g}{k_0}}
+  \label{eq:22-45}
+\end{equation}
+
+Oleh karena itu, hubungan antara panjang gelombang dan kecepatan fase adalah
+\begin{equation}
+  c_0 = \sqrt{\frac{g\,L_w}{2\pi}} \qquad \text{atau} \qquad L_w = \frac{2\pi}{g} c_0^2 \qquad \text{di perairan dalam } (k h \ge \pi)
+  \label{eq:22-46}
+\end{equation}
+
+\margintitle{Potensial kecepatan perairan dalam}
+Asumsi perairan dalam juga menyederhanakan potensial kecepatan. Satu-satunya suku dalam potensial kecepatan~(22.35) (atau~(22.34) untuk bentuk kompleksnya) yang bergantung pada kedalaman air adalah perbandingan kosinus hiperbolik.
+\[
+  \frac{\cosh\bigl(k(z + h)\bigr)}{\cosh(k h)}
+\]
+
+Fungsi hiperbolik dapat digantikan dengan suatu kombinasi khusus dari fungsi eksponensial (Abramowitz dan Stegun, 1972, hlm.~83).
+\begin{align}
+  \sinh(x) &= \frac{1}{2}\bigl(\mathrm{e}^x - \mathrm{e}^{-x}\bigr) \label{eq:22-47} \\
+  \cosh(x) &= \frac{1}{2}\bigl(\mathrm{e}^x + \mathrm{e}^{-x}\bigr) \label{eq:22-48}
+\end{align}
+
+Penggunaan persamaan terakhir untuk perbandingan kosinus hiperbolik kita menghasilkan:
+\begin{equation}
+  \frac{\cosh\bigl(k(z + h)\bigr)}{\cosh(k h)} = \frac{\mathrm{e}^{k z + k h} + \mathrm{e}^{-(k z + k h)}}{\mathrm{e}^{k h} + \mathrm{e}^{-k h}} = \frac{\mathrm{e}^{k z}\mathrm{e}^{k h} + \mathrm{e}^{-k z}\mathrm{e}^{-k h}}{\mathrm{e}^{k h} + \mathrm{e}^{-k h}}
+  \label{eq:22-49}
+\end{equation}
+
+Apabila hasil kali bilangan gelombang dan kedalaman air menjadi sangat besar, yaitu $k h \to \infty$, maka eksponensial dari $(-k h)$ akan lenyap $\mathrm{e}^{-k h} \to 0$. Oleh karena itu, limit perbandingan kosinus hiperbolik untuk perairan dalam sama dengan fungsi eksponensial dengan argumen $k z$.
+\begin{equation}
+  \lim_{k h \to \infty} \frac{\cosh\bigl(k(z + h)\bigr)}{\cosh(k h)}
+  = \lim_{k h \to \infty} \frac{\mathrm{e}^{k z}\mathrm{e}^{k h} + \mathrm{e}^{-k z}\underbrace{\mathrm{e}^{-k h}}_{\to 0}}{\mathrm{e}^{k h} + \underbrace{\mathrm{e}^{-k h}}_{\to 0}}
+  = \lim_{k h \to \infty} \frac{\mathrm{e}^{k z}\mathrm{e}^{k h}}{\mathrm{e}^{k h}}
+  = \mathrm{e}^{k_0 z}
+  \label{eq:22-50}
+\end{equation}
+
+Akhirnya, potensial kecepatan linier untuk gelombang di perairan dalam menjadi
+\begin{align}
+  \bar{\phi}(x, z, t) &= -\zeta_a \frac{\mathrm{i}\,g}{\omega}\,\mathrm{e}^{k_0 z}\,\mathrm{e}^{\mathrm{i} k_0 x}\mathrm{e}^{-\mathrm{i}\omega t} \qquad \text{(kompleks)} \label{eq:22-51} \\
+  \phi(x, z, t) &= \frac{\zeta_a g}{\omega}\,\mathrm{e}^{k_0 z}\sin(k_0 x - \omega t) \qquad \text{(riil)} \label{eq:22-52}
+\end{align}
+
+Penyederhanaan ini sangat penting pada era sebelum adanya komputer. Dengan komputer meja modern, lebih baik bekerja menggunakan solusi eksak bagi potensial kecepatan~(22.35), yang berlaku untuk semua kedalaman air.
+
+\subsection*{Daftar Pustaka}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Abramowitz, M. and Stegun, I., editors (1972). \textit{Handbook of mathematical functions with formulas, graphs, and mathematical tables}. Number~55 in Applied Mathematics Series. National Bureau of Standards, Washington, DC. Tenth printing, with corrections.\par}
+
+\section*{Soal Belajar Mandiri}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Ringkaslah asumsi-asumsi yang telah dibuat dalam menurunkan persoalan nilai batas terlinierisasi~(22.1) hingga~(22.4).
+  \item Tunjukkan bahwa potensial kecepatan orde pertama untuk gelombang harmonik
+  \[
+    \phi(x, z, t) = \frac{\zeta_a g}{\omega}\frac{\cosh(k z + k h)}{\cosh(k h)}\sin(k x - \omega t)
+  \]
+  memenuhi persamaan Laplace~(22.1) dan syarat-syarat batas~(22.2), (22.3), dan~(22.4).
+  \item Pada kedalaman air $h$ berapakah suatu gelombang dengan panjang $L_w = 80\text{ m}$ dianggap sebagai gelombang perairan dalam?
+  \item Hitunglah bilangan gelombang dan frekuensi gelombang untuk gelombang dengan panjang $L_w = 80\text{ m}$ di perairan dalam.
+  \item Anda memiliki dua gelombang dengan panjang gelombang yang berbeda: $L_{w1} = 100\text{ m}$ dan $L_{w2} = 120\text{ m}$. Gelombang manakah yang memiliki kecepatan fase lebih besar (asumsikan perairan dalam)? Apakah hal ini masih berlaku untuk kedalaman air 20~m? Gunakan Gambar~22.3 untuk membenarkan jawaban Anda.
+  \item Sebuah kapal menghasilkan gelombang transversal dengan panjang gelombang $L_w = 120\text{ m}$. Dengan mengasumsikan perairan dalam, berapakah kecepatan kapal tersebut? Gunakan Gambar~22.3 untuk memeriksa apakah jawaban Anda masuk akal.
+\end{enumerate}
+
+\end{document}

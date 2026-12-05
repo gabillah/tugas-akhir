@@ -1,0 +1,380 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{30}
+\babSetup
+
+\setcounter{chapter}{29}
+\chapter{Prediksi Tahanan Skala Penuh}
+\hdrBab{30}
+
+Bab ini melanjutkan pembahasan mengenai uji tahanan. Kita menunjukkan bagaimana nilai tahanan yang diperoleh dari uji model digunakan untuk memprediksi tahanan kapal skala penuh. Uraian ini mengikuti prosedur rekomendasi ITTC 7.5-02-02-01 untuk uji tahanan dan prosedur 7.5-02-03-01.4 untuk metode prediksi performa ITTC 1978 (ITTC, 2017a,b). Penambahan dan koreksi terhadap koefisien tahanan dari uji model dijelaskan dan dibahas. Sebuah contoh perhitungan menutup bab ini.
+
+\section*{Tujuan Pembelajaran}
+Pada akhir bab ini mahasiswa diharapkan mampu:
+\begin{itemize}
+  \item memahami permasalahan yang berkaitan dengan penskalaan hasil uji model ke skala penuh
+  \item membuat prediksi tahanan skala penuh berdasarkan hasil uji model
+  \item memahami dan menerapkan koreksi-koreksi yang diperlukan
+\end{itemize}
+
+\section{Hasil Uji Model}
+\margintitle{Tahanan gelombang dan faktor bentuk}
+Data dari uji tahanan menghasilkan faktor bentuk $k$ dan sekumpulan koefisien tahanan gelombang $C_W$ sebagai fungsi dari bilangan Froude $Fr$. Apabila faktor bentuk tidak ditentukan, sekumpulan koefisien tahanan sisa $C_R$ menggantikan koefisien tahanan gelombang.
+
+Koefisien tahanan gelombang (atau koefisien tahanan sisa) dan faktor bentuk digunakan untuk kapal skala penuh tanpa koreksi. Hal ini didasarkan pada asumsi bahwa model dan kapal sebangun secara geometris dan bahwa $C_W$ hanya memperhitungkan gaya-gaya yang serupa secara dinamis.
+
+\margintitle{Kecepatan kapal}
+Uji tahanan dilakukan di bawah keserupaan Froude, yaitu kecepatan kapal skala penuh yang setara dengan kecepatan model diberikan oleh
+\begin{equation}
+  v_S = Fr \sqrt{g L_{WL_S}} = v_M \frac{\sqrt{g L_{WL_M}}}{\sqrt{g L_{WL_S}}} = v_M \sqrt{\lambda}
+\end{equation}
+Suku terakhir menggunakan skala model $\lambda$ dan mengasumsikan percepatan gravitasi yang sama untuk model dan kapal skala penuh.
+
+\margintitle{Koefisien tahanan total model}
+Tahanan total untuk model telah diukur dan digunakan untuk menurunkan koefisien tahanan total $C_{TM}$. Selama uji model, hanya keserupaan dinamis parsial yang dimungkinkan. Oleh karena itu, koefisien tahanan total tak berdimensi dari model tidak dapat langsung diterapkan pada kapal skala penuh. Tahanan total model dipisahkan menjadi tahanan viskos dan tahanan gelombang $C_{TM} = (1 + k) C_{FM} + C_W$ untuk mengatasi masalah keserupaan dinamis parsial. Meskipun koefisien tahanan gelombang $C_W$ berlaku baik untuk model maupun kapal skala penuh, sekadar mengganti koefisien tahanan gesek model $C_{FM}$ dengan koefisien skala penuh yang setara $C_{FS}$ dalam rumus tersebut belum cukup memadai. Diperlukan koreksi tambahan, yang dijelaskan pada subbab berikutnya.
+
+\section{Koreksi dan Komponen Tahanan Tambahan}
+\margintitle{Kelonggaran kekasaran}
+Sebagaimana dinyatakan dalam pembahasan kita mengenai tahanan gesek, permukaan akhir model bersifat halus secara hidraulis. Namun, lambung kapal skala penuh tidak demikian. Akibat bilangan Reynolds yang tinggi dan sublapisan viskos yang tipis yang ditimbulkannya, sambungan las yang halus sekalipun serta ketidaksempurnaan permukaan yang selalu ada menuntut adanya koreksi kenaikan tahanan dibandingkan dengan model yang halus. Oleh karena itu, kelonggaran kekasaran (roughness allowance) $\Delta C_F$ diterapkan untuk memperhitungkan peningkatan relatif tahanan gesek dari model ke kapal skala penuh. ITTC (2017a) merekomendasikan koreksi berikut untuk kekasaran permukaan.
+\begin{equation}
+  \Delta C_F = 0.044 \left[ \left( \frac{k_s}{L_{WL_S}} \right)^{\frac{1}{3}} - 10 \left( Re_S \right)^{-\frac{1}{3}} \right] + 0.000125
+\end{equation}
+Dalam rumus ini, $k_s$ adalah kekasaran pasir ekuivalen dari lambung dan \textit{bukan} faktor bentuk! Nilai standarnya adalah $k_s = 150 \cdot 10^{-6}\text{ m}$. Untuk pelapis lambung mutakhir yang tersedia saat ini, nilai yang lebih rendah mungkin lebih tepat.
+
+\margintitle{Bilangan Reynolds skala penuh}
+$Re_S$ adalah bilangan Reynolds untuk kapal skala penuh.
+\begin{equation}
+  Re_S = \frac{v_S L_{OS_S}}{\nu_S}
+\end{equation}
+Secara konvensi, viskositas kinematis sebesar $\nu_S = 1.1892\;10^{-6}\text{ m}^2/\text{s}$ untuk air laut pada temperatur $15\,^{\circ}\text{C}$ digunakan untuk prediksi skala penuh.
+
+\margintitle{Kelonggaran korelasi}
+Kelonggaran korelasi (correlation allowance) memperhitungkan sisa perbedaan antara model dan kapal skala penuh yang dapat disebabkan oleh keserupaan dinamis parsial dari uji model. Kolam uji model biasanya mengembangkan rumusnya sendiri dengan membandingkan prediksi mereka terhadap data yang dikumpulkan selama uji coba pelayaran (trial) kapal, namun ITTC (2017a) menyarankan penggunaan persamaan berikut bersama dengan kelonggaran kekasaran (30.2) di atas.
+\begin{equation}
+  C_A = \left[ 5.68 - 0.6 \log_{10}(Re_S) \right] \cdot 10^{-3}
+\end{equation}
+
+\margintitle{Koreksi permukaan, lunas bilga}
+Jumlah dari tahanan gesek 3D $(1 + k) C_{FS}$, kelonggaran kekasaran $\Delta C_F$, dan kelonggaran korelasi $C_A$ merepresentasikan tahanan viskos skala penuh. Besaran ini terutama merupakan fungsi dari bilangan Reynolds $Re_S$. Karena tahanan viskos sebanding dengan luas permukaan basah $S$, suatu faktor koreksi tambahan $\frac{S_S + S_{BK_S}}{S_S}$ diterapkan untuk memperhitungkan permukaan lambung tambahan yang tidak direplikasi pada skala model. Di sini, $S_{BK_S}$ adalah luas permukaan basah dari lunas bilga (bilge keel).
+
+\margintitle{Tahanan udara}
+Model kapal biasanya dibuat tanpa bangunan atas (deck house) maupun suprastruktur lainnya seperti misalnya peti kemas muatan. Oleh karena itu, prediksi tahanan skala penuh mencakup tambahan untuk tahanan kapal yang bergerak menembus udara.
+\begin{equation}
+  C_{AAS} = C_{DA} \frac{\rho_A A_{VS}}{\rho_S S_S}
+\end{equation}
+Untuk beberapa kapal, data uji terowongan angin mungkin tersedia, namun secara umum, $C_{DA} = 0.8$ merupakan nilai bawaan yang disarankan untuk koefisien hambat udara. $\rho_A = 1.225\text{ kg/m}^3$ adalah massa jenis standar udara kering pada temperatur $15\,^{\circ}\text{C}$. $A_{VS}$ adalah luas proyeksi di atas garis air yang tegak lurus terhadap arah gerak. Perlu ditekankan bahwa Persamaan (30.5) hanya menangkap tahanan kapal yang bergerak melalui udara diam (kondisi uji coba pelayaran (trial)). Gaya yang jauh lebih besar akibat angin tetap dan embusan angin dapat terjadi pada kondisi operasional.
+
+\margintitle{Koreksi tambahan}
+Komponen tahanan tambahan mungkin perlu dipertimbangkan sesuai kebutuhan. Contohnya meliputi tahanan viskos tambahan akibat anggota badan kapal/apendiks (penyangga poros/strut, bossing untuk sistem propulsi ganda, foil, dan sebagainya). Komponen-komponen ini dihimpun dalam suatu koefisien tahanan apendiks $C_{APP_S}$. Estimasi tahanan apendiks disediakan oleh Holtrop dan Mennen (1982). Koreksi tambahan mungkin diperlukan untuk tahanan semprotan air (spray), tahanan kemudi, atau fenomena aliran lain yang belum tercakup di tempat lain.
+
+\section{Tahanan Total dan Daya Efektif}
+\margintitle{Tahanan gesek}
+Dari kecepatan kapal diperoleh bilangan Reynolds skala penuh $Re_S$ (30.3) dan koefisien garis korelasi model--kapal ITTC 1957 yang bersesuaian $C_{FS}$ untuk kapal.
+\[
+  C_{FS} = \frac{0.075}{\left[ \log_{10}(Re_S) - 2 \right]^2} \tag{2.18}
+\]
+
+\margintitle{Koefisien tahanan total skala penuh}
+Koefisien tahanan skala penuh $C_{TS}$ dibangun dari $C_{FS}$ dan $C_W$ termasuk koreksi tambahan yang dibahas di atas.
+\begin{equation}
+  C_{TS} = \frac{S_S + S_{BK_S}}{S_S} \left[ (1 + k) C_{FS} + \Delta C_F + C_A \right] + C_W + C_{AAS} + C_{APP_S}
+\end{equation}
+
+\margintitle{Tahanan total}
+Tahanan total aktual kapal tanpa propulsor di air tenang diperoleh dengan mengalikan koefisien tahanan total $C_{TS}$ dengan tekanan dinamis $q = \rho v_S^2 / 2$ dan luas permukaan basah $S_S$.
+\begin{equation}
+  R_{TS} = \frac{1}{2} \rho v_S^2 S_S C_{TS}
+\end{equation}
+
+\margintitle{Daya efektif}
+Pada kondisi tunak, usaha sama dengan gaya dikalikan jarak. Daya efektif yang dibutuhkan untuk menarik kapal didefinisikan sebagai usaha yang dilakukan per satuan waktu yang setara dengan gaya dikalikan kecepatan.
+\begin{equation}
+  P_{ES} = R_{TS} v_S
+\end{equation}
+Pastikan Anda menggunakan satuan yang konsisten! Secara khusus, jangan menggunakan kecepatan kapal yang dinyatakan dalam knot pada persamaan-persamaan ini. Keseluruhan prosedur ini paling baik diimplementasikan sebagai lembar sebar (spreadsheet) atau program.
+
+\section{Contoh Prediksi Tahanan}
+\begin{table}[H]
+  \centering
+  \caption{Ukuran utama kapal skala penuh dan model yang digunakan dalam contoh prediksi}
+  \label{tab:30-1}
+  \small
+  \begin{tabular}{r c c r r}
+    \hline
+    \textbf{Ukuran utama} & & \textbf{Satuan} & \textbf{Kapal} & \textbf{Model} \\
+    \hline
+    nomor model & & -- & [--] & 0001 \\
+    skala model & $\lambda$ & -- & [--] & 25 \\
+    panjang garis air & $L_{WL}$ & [m] & 172.440 & 6.8976 \\
+    panjang permukaan basah & $L_{OS}$ & [m] & 178.040 & 7.1216 \\
+    lebar & $B$ & [m] & 26.529 & 1.0612 \\
+    sarat & $T$ & [m] & 10.204 & 0.4081 \\
+    luas penampang maksimum & $A_X$ & [m$^2$] & 264.466 & 0.4231 \\
+    luas melintang di atas WL & $A_{VS}$ & [m$^2$] & 464.000 & -- \\
+    luas permukaan basah & $S$ & [m$^2$] & 5\,540.508 & 8.8648 \\
+    luas permukaan lunas bilga & $S_{BK}$ & [m$^2$] & 85.000 & -- \\
+    displasemen (volume) & $V$ & [m$^3$] & 27\,285.788 & 1.7463 \\
+    displasemen (massa) & $\Delta$ & [t] & 27\,995.791 & 1.7444 \\
+    jarak tengah kapal--sensor sinkage buritan & $L_1$ & [m] & -- & 2.400 \\
+    jarak tengah kapal--sensor sinkage haluan & $L_2$ & [m] & [--] & 2.700 \\
+    kekasaran pasir standar & $k_S$ & [$\mu$m] & 150.0 & -- \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\margintitle{Ringkasan data kapal}
+Suatu uji tahanan telah dilakukan untuk model kapal peti kemas baling-baling tunggal pada skala $\lambda = 25$. Tabel~30.1 menunjukkan kutipan ukuran geometris untuk kapal dan model. Setiap model harus memiliki pengenal unik di dalam lembaga yang melaksanakan pengujian (di sini nomor fiktif 0001). Umumnya, laporan uji tahanan akan mencakup sekumpulan lengkap data hidrostatik dan kemungkinan rencana garis (lines plan). ITTC (2017b) mencantumkan himpunan data minimum yang harus disertakan. Model yang dibahas di sini dilengkapi pita pasir sebagai pembangkit turbulensi dan ditarik pada titik potong antara $LCB$ dan garis sumbu poros propeler.
+
+\margintitle{Displasemen}
+Perhatikan bahwa massa displasemen $\Delta_M$ model tidak diturunkan dengan menskalakan massa skala penuh. Hanya displasemen volumetrik $V$ yang diskalakan. Kemudian, massa pada skala model mengikuti Persamaan (26.4).
+
+\margintitle{Lingkungan pengujian}
+Hal yang penting bagi evaluasi setiap uji model adalah lingkungan pengujian. Temperatur air tangki $t_W$ menentukan massa jenis dan viskositas kinematis air. Kedalaman air $h$ dan luas penampang tangki $A$ memengaruhi koreksi blokade (blockage). Prediksi tahanan skala penuh biasanya dilakukan untuk air laut standar pada temperatur $15\,^{\circ}\text{C}$. Data lingkungan yang relevan untuk contoh ini disajikan pada Tabel~30.2. Nilai-nilai diambil dari prosedur rekomendasi ITTC mengenai sifat-sifat air tawar dan air laut (ITTC, 2011).
+
+\begin{table}[H]
+  \centering
+  \caption{Lingkungan pengujian dan skala penuh untuk prediksi tahanan}
+  \label{tab:30-2}
+  \small
+  \begin{tabular}{r c c}
+    \hline
+    percepatan gravitasi di lokasi uji & $g$ & $9.793167\text{ m/s}^2$ \\
+    kedalaman air di tangki tarik & $h$ & $4.450\text{ m}$ \\
+    luas penampang melintang tangki tarik & $A$ & $35.600\text{ m}^2$ \\
+    faktor blokade & $m$ & $0.01189$ \\
+    temperatur air tangki & $t_W$ & $16.300\,^{\circ}\text{C}$ \\
+    massa jenis air tangki & $\rho_M$ & $998.8968\text{ kg/m}^3$ \\
+    viskositas kinematis air tangki & $\nu_M$ & $1.1007\;10^{-6}\text{ m}^2/\text{s}$ \\
+    \hline
+    temperatur air laut & $t_{WS}$ & $15.000\,^{\circ}\text{C}$ \\
+    massa jenis air laut & $\rho_S$ & $1026.021\text{ kg/m}^3$ \\
+    viskositas kinematis air laut & $\nu_S$ & $1.1892\;10^{-6}\text{ m}^2/\text{s}$ \\
+    massa jenis udara standar & $\rho_A$ & $1.225\text{ kg/m}^3$ \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Tahanan total dan sinkage model terukur; koreksi blokade (Schuster, 1956), sinkage dinamis, dan trim}
+  \label{tab:30-3}
+  \scriptsize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{rrrr | rrrrrrr}
+    \hline
+    \multicolumn{4}{c|}{\textbf{Data terukur}} & \multicolumn{7}{c}{\textbf{Koreksi blokade, sinkage dinamis, dan trim}} \\
+    \hline
+    \multicolumn{1}{c}{$v_C$} & \multicolumn{1}{c}{$R_{TM}$} & \multicolumn{1}{c}{$z_1$} & \multicolumn{1}{c|}{$z_2$} & \multicolumn{1}{c}{$Fr_h$} & \multicolumn{1}{c}{$\Delta v / v$} & \multicolumn{1}{c}{$v_M$} & \multicolumn{1}{c}{$Fr$} & \multicolumn{1}{c}{$Re_M$} & \multicolumn{1}{c}{$z_{VM}$} & \multicolumn{1}{c}{$t_V$} \\
+    \multicolumn{1}{c}{[m/s]} & \multicolumn{1}{c}{[N]} & \multicolumn{1}{c}{[cm]} & \multicolumn{1}{c|}{[cm]} & \multicolumn{1}{c}{[--]} & \multicolumn{1}{c}{[\%]} & \multicolumn{1}{c}{[m/s]} & \multicolumn{1}{c}{[--]} & \multicolumn{1}{c}{[--]} & \multicolumn{1}{c}{[cm]} & \multicolumn{1}{c}{[deg]} \\
+    \hline
+    1.296 & 28.41 & $-1.080$ & $-0.644$ & 0.1988 & 1.2530 & 1.3125 & 0.1597 & 8\,491\,701.0 & $-0.875$ & $-0.049$ \\
+    1.347 & 30.61 & $-1.214$ & $-0.600$ & 0.2065 & 1.2572 & 1.3635 & 0.1659 & 8\,822\,152.6 & $-0.925$ & $-0.069$ \\
+    1.396 & 32.72 & $-1.286$ & $-0.628$ & 0.2141 & 1.2615 & 1.4136 & 0.1720 & 9\,146\,167.8 & $-0.976$ & $-0.074$ \\
+    1.446 & 35.16 & $-1.343$ & $-0.675$ & 0.2219 & 1.2660 & 1.4647 & 0.1782 & 9\,476\,709.5 & $-1.028$ & $-0.075$ \\
+    1.496 & 37.92 & $-1.421$ & $-0.718$ & 0.2295 & 1.2707 & 1.5148 & 0.1843 & 9\,800\,817.5 & $-1.091$ & $-0.079$ \\
+    1.546 & 40.73 & $-1.547$ & $-0.780$ & 0.2372 & 1.2756 & 1.5659 & 0.1905 & 10\,131\,458.6 & $-1.195$ & $-0.084$ \\
+    1.596 & 43.63 & $-1.669$ & $-0.886$ & 0.2448 & 1.2807 & 1.6160 & 0.1966 & 10\,455\,668.9 & $-1.301$ & $-0.088$ \\
+    1.645 & 46.71 & $-1.780$ & $-0.907$ & 0.2524 & 1.2859 & 1.6661 & 0.2027 & 10\,779\,933.8 & $-1.369$ & $-0.098$ \\
+    1.694 & 49.99 & $-1.895$ & $-0.960$ & 0.2600 & 1.2914 & 1.7163 & 0.2088 & 11\,104\,255.9 & $-1.455$ & $-0.105$ \\
+    1.745 & 53.59 & $-1.965$ & $-1.004$ & 0.2677 & 1.2972 & 1.7674 & 0.2150 & 11\,435\,126.3 & $-1.513$ & $-0.108$ \\
+    1.794 & 57.62 & $-2.073$ & $-1.085$ & 0.2753 & 1.3031 & 1.8175 & 0.2211 & 11\,759\,572.9 & $-1.608$ & $-0.111$ \\
+    1.846 & 62.07 & $-2.192$ & $-1.141$ & 0.2832 & 1.3096 & 1.8697 & 0.2275 & 12\,097\,067.9 & $-1.698$ & $-0.118$ \\
+    1.895 & 66.46 & $-2.378$ & $-1.301$ & 0.2908 & 1.3160 & 1.9199 & 0.2336 & 12\,421\,653.8 & $-1.871$ & $-0.121$ \\
+    1.943 & 71.59 & $-2.519$ & $-1.389$ & 0.2983 & 1.3226 & 1.9690 & 0.2396 & 12\,739\,819.5 & $-1.987$ & $-0.127$ \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\margintitle{Data yang terekam}
+Kecepatan kereta tarik $v_C$, tahanan total $R_{TM}$, dan pengukuran sinkage dinamis $z_1$ (buritan) dan $z_2$ (haluan) yang direkam selama pengujian dirangkum dalam Tabel~30.3. Perhatikan bahwa tahanan total kurang dari $0.5\%$ gaya berat model bahkan pada kecepatan tertinggi. Oleh karena itu, kecepatan kereta tarik harus dijaga sekonstan mungkin karena fluktuasi kecepatan yang kecil sekalipun dapat menimbulkan percepatan yang cukup besar untuk menghasilkan gaya inersia dengan magnitudo yang memadai untuk mendistorsi pengukuran.
+
+\margintitle{Koreksi blokade, sinkage, dan trim}
+Sebagai langkah pertama, suatu koreksi blokade dipilih dan diterapkan untuk menentukan kecepatan aktual model terhadap air (lihat Subbab 29.2). Di sini, koreksi blokade oleh Schuster (1956) diterapkan menggunakan Persamaan (29.4) hingga (29.9), serta Persamaan (29.2) dan (29.1). Koreksi kecepatan $\Delta v/v$ berkisar antara $1.25\%$ hingga $1.32\%$ di atas kecepatan kereta tarik $v_C$ dalam kasus ini. Dengan diketahuinya kecepatan model $v_M$, bilangan Froude dan bilangan Reynolds dihitung dengan Persamaan (29.16). Sinkage rata-rata $z_V$ dan trim jalan (running trim) $t_V$ diperoleh menggunakan Persamaan (29.13) dan (29.12). Nilai negatif untuk $z_V$ dan $t_V$ pada Tabel~30.3 menunjukkan bahwa model mengalami penurunan sarat dan trim ke buritan. Kedua besaran tersebut meningkat seiring bertambahnya kecepatan (lihat Gambar~30.2).
+
+\margintitle{Faktor bentuk, metode Prohaska}
+Berdasarkan tujuh pengujian dengan bilangan Froude pada rentang $0.1 \le Fr \le 0.2$, metode Prohaska dari Subbab 29.3 diterapkan untuk memperoleh faktor bentuk dengan hasil $k = 0.1566$. Titik-titik data dan garis regresi ditunjukkan pada Gambar~30.1.
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig30-1-prohaska-form-factor}}
+  \caption{Penentuan faktor bentuk dengan metode Prohaska; hanya titik data dengan $0.1 \le Fr \le 0.2$ yang digunakan}
+  \label{fig:30-1}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{\subfix{figure/fig30-2-sinkage-trim}}
+    \captionof{figure}{Sinkage rata-rata dan sudut trim jalan terukur pada model}
+    \label{fig:30-2}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{\subfix{figure/fig30-3-model-resistance}}
+    \captionof{figure}{Tahanan total terukur model sebagai fungsi kecepatan model}
+    \label{fig:30-3}
+  \end{minipage}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \caption{Koefisien tahanan untuk model ($k = 0.1566$)}
+  \label{tab:30-4}
+  \small
+  \begin{tabular}{ccccccc}
+    \hline
+    $v_M$ & $Fr$ & $Re_M$ & $R_{TM}$ & $C_{TM}$ & $C_{FM}$ & $C_W$ \\
+    {[m/s]} & {[--]} & {[--]} & {[N]} & {[$10^{-3}$]} & {[$10^{-3}$]} & {[$10^{-3}$]} \\
+    \hline
+    1.3125 & 0.1597 & 8\,491\,701.0 & 28.41 & 3.7257 & 3.0871 & 0.1552 \\
+    1.3635 & 0.1659 & 8\,822\,152.6 & 30.61 & 3.7182 & 3.0664 & 0.1715 \\
+    1.4136 & 0.1720 & 9\,146\,167.8 & 32.72 & 3.6987 & 3.0471 & 0.1743 \\
+    1.4647 & 0.1782 & 9\,476\,709.5 & 35.16 & 3.7021 & 3.0282 & 0.1996 \\
+    1.5148 & 0.1843 & 9\,800\,817.5 & 37.92 & 3.7324 & 3.0105 & 0.2503 \\
+    1.5659 & 0.1905 & 10\,131\,458.6 & 40.73 & 3.7514 & 2.9932 & 0.2894 \\
+    1.6160 & 0.1966 & 10\,455\,668.9 & 43.63 & 3.7736 & 2.9769 & 0.3304 \\
+    1.6661 & 0.2027 & 10\,779\,933.8 & 46.71 & 3.8004 & 2.9612 & 0.3754 \\
+    1.7163 & 0.2088 & 11\,104\,255.9 & 49.99 & 3.8334 & 2.9461 & 0.4258 \\
+    1.7674 & 0.2150 & 11\,435\,126.3 & 53.59 & 3.8749 & 2.9313 & 0.4844 \\
+    1.8175 & 0.2211 & 11\,759\,572.9 & 57.62 & 3.9394 & 2.9173 & 0.5652 \\
+    1.8697 & 0.2275 & 12\,097\,067.9 & 62.07 & 4.0102 & 2.9032 & 0.6522 \\
+    1.9199 & 0.2336 & 12\,421\,653.8 & 66.46 & 4.0727 & 2.8901 & 0.7299 \\
+    1.9690 & 0.2396 & 12\,739\,819.5 & 71.59 & 4.1706 & 2.8777 & 0.8422 \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\margintitle{Koefisien tahanan model}
+Kecepatan model $v_M$ terhadap air, tahanan total $R_{TM}$, dan faktor bentuk $k$ merupakan masukan untuk perhitungan koefisien tahanan gelombang. Mengikuti prosedur yang diuraikan pada Subbab 29.4, Persamaan (29.15) menghasilkan koefisien tahanan gelombang dengan mengurangkan tahanan viskos model $C_{VM} = (1 + k) C_{FM}$ dari koefisien tahanan total $C_{TM}$. Hasilnya ditunjukkan pada Tabel~30.4 dan Gambar~30.4. Perhatikan bahwa koefisien tahanan gelombang $C_W$ model juga berlaku untuk kapal skala penuh, karena didasarkan pada gaya yang serupa secara dinamis.
+
+\margintitle{Koefisien tahanan skala penuh}
+Koefisien tahanan untuk kapal skala penuh diturunkan dari Persamaan (30.1) hingga (30.6). Sekali lagi, prediksi tahanan skala penuh dilakukan untuk air laut pada temperatur $15\,^{\circ}\text{C}$. Sifat-sifat air laut standar tercantum dalam Tabel~30.2. Pertama, kecepatan kapal $v_S$ dihitung untuk bilangan-bilangan Froude dari uji tahanan. Dari $v_S$ diperoleh bilangan Reynolds dan koefisien garis korelasi model--kapal ITTC 1957 $C_{FS}$ (2.18) untuk kapal skala penuh. Digabungkan dengan faktor bentuk $k$ yang tidak berubah dan kelonggaran kekasaran $\Delta C_F$, koefisien tahanan viskos $C_{VS}$ dari kapal skala penuh disusun:
+\begin{equation}
+  C_{VS} = (1 + k) C_{FS} + \Delta C_{FS}
+\end{equation}
+Tahanan viskos kapal skala penuh diperbesar oleh kelonggaran korelasi $C_A$ dan oleh pertambahan luas permukaan basah akibat area-area yang tidak disertakan dalam uji model. Di sini, permukaan tambahan dari lunas bilga menghasilkan faktor koreksi berikut:
+\[
+  \frac{S_S + S_{BK_S}}{S_S} = \frac{5540.508\text{ m}^2 + 85.0003\text{ m}^2}{5540.508\text{ m}^2} = 1.0153
+\]
+Koefisien tahanan total $C_{TS}$ (30.6) untuk kapal skala penuh diperoleh dengan menambahkan koefisien tahanan gelombang $C_W$ dan koefisien tahanan udara $C_{AAS}$ ke koefisien tahanan viskos yang telah diperbesar tersebut. Kapal contoh tidak memiliki apendiks tambahan. Oleh karena itu, kita menetapkan $C_{APP_S}$ sama dengan nol. Seluruh koefisien tahanan skala penuh disajikan pada Tabel~30.5 dan Gambar~30.5. Akhirnya, dengan menggunakan Persamaan (30.7) dan (30.8), tahanan total berdimensi $R_{TS}$ dan daya efektif $P_{ES}$ dapat diprediksi untuk kapal skala penuh berdasarkan koefisien tahanan total $C_{TS}$. Hasilnya ditunjukkan pada Tabel~30.6 serta Gambar~30.6 dan 30.7.
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{\subfix{figure/fig30-4-model-coefficients}}
+    \captionof{figure}{Koefisien tahanan model}
+    \label{fig:30-4}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{\subfix{figure/fig30-5-full-scale-coefficients}}
+    \captionof{figure}{Koefisien tahanan kapal skala penuh}
+    \label{fig:30-5}
+  \end{minipage}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \caption{Prediksi koefisien tahanan untuk kapal skala penuh}
+  \label{tab:30-5}
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{ccrcccccc}
+    \hline
+    $Fr$ & $v_S$ & \multicolumn{1}{c}{$Re_S$} & $C_{FS}$ & $(1+k)C_{FS}$ & $\Delta C_F$ & $C_A$ & $C_W$ & $C_{TS}$ \\
+    {[--]} & {[m/s]} & \multicolumn{1}{c}{[--]} & {[$10^{-3}$]} & {[$10^{-3}$]} & {[$10^{-3}$]} & {[$10^{-3}$]} & {[$10^{-3}$]} & {[$10^{-3}$]} \\
+    \hline
+    0.1597 & 6.562 & 982\,468\,812.4 & 1.5340 & 1.7742 & 0.1024 & 0.2846 & 0.1552 & 2.4296 \\
+    0.1659 & 6.818 & 1\,020\,701\,245.3 & 1.5267 & 1.7659 & 0.1080 & 0.2747 & 0.1715 & 2.4330 \\
+    0.1720 & 7.068 & 1\,058\,189\,005.1 & 1.5199 & 1.7580 & 0.1132 & 0.2653 & 0.1743 & 2.4236 \\
+    0.1782 & 7.324 & 1\,096\,431\,860.8 & 1.5133 & 1.7503 & 0.1183 & 0.2560 & 0.1996 & 2.4368 \\
+    0.1843 & 7.574 & 1\,133\,930\,354.9 & 1.5070 & 1.7431 & 0.1231 & 0.2472 & 0.2503 & 2.4761 \\
+    0.1905 & 7.829 & 1\,172\,184\,711.5 & 1.5009 & 1.7360 & 0.1277 & 0.2386 & 0.2894 & 2.5039 \\
+    0.1966 & 8.080 & 1\,209\,695\,047.8 & 1.4951 & 1.7293 & 0.1321 & 0.2304 & 0.3304 & 2.5342 \\
+    0.2027 & 8.331 & 1\,247\,211\,689.6 & 1.4895 & 1.7228 & 0.1363 & 0.2224 & 0.3754 & 2.5688 \\
+    0.2088 & 8.581 & 1\,284\,734\,951.6 & 1.4841 & 1.7166 & 0.1403 & 0.2147 & 0.4258 & 2.6092 \\
+    0.2150 & 8.837 & 1\,323\,015\,844.6 & 1.4788 & 1.7104 & 0.1442 & 0.2071 & 0.4844 & 2.6577 \\
+    0.2211 & 9.088 & 1\,360\,553\,510.5 & 1.4738 & 1.7046 & 0.1479 & 0.1998 & 0.5652 & 2.7290 \\
+    0.2275 & 9.348 & 1\,399\,600\,847.2 & 1.4687 & 1.6987 & 0.1517 & 0.1924 & 0.6522 & 2.8064 \\
+    0.2336 & 9.599 & 1\,437\,154\,639.4 & 1.4640 & 1.6933 & 0.1551 & 0.1855 & 0.7299 & 2.8750 \\
+    0.2396 & 9.845 & 1\,473\,965\,621.8 & 1.4595 & 1.6881 & 0.1584 & 0.1789 & 0.8422 & 2.9787 \\
+    \hline
+    \multicolumn{9}{c}{untuk semua kecepatan: faktor $(S_S + S_{BK_S})/S_S = 1.0153$; koefisien tahanan udara adalah $10^3 C_{AAS} = 0.08$} \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Tahanan skala penuh $R_{TS}$ dan daya efektif $P_{ES}$}
+  \label{tab:30-6}
+  \small
+  \begin{tabular}{cccccc}
+    \hline
+    $Fr$ & $v_S$ & $v_S$ & $C_{TS}$ & $R_{TS}$ & $P_{ES}$ \\
+    {[--]} & {[m/s]} & {[kn]} & {[$10^{-3}$]} & {[kN]} & {[kW]} \\
+    \hline
+    0.1597 & 6.562 & 12.76 & 2.4296 & 297.38 & 1951.53 \\
+    0.1659 & 6.818 & 13.25 & 2.4330 & 321.43 & 2191.42 \\
+    0.1720 & 7.068 & 13.74 & 2.4236 & 344.14 & 2432.43 \\
+    0.1782 & 7.324 & 14.24 & 2.4368 & 371.48 & 2720.54 \\
+    0.1843 & 7.574 & 14.72 & 2.4761 & 403.74 & 3057.89 \\
+    0.1905 & 7.829 & 15.22 & 2.5039 & 436.27 & 3415.79 \\
+    0.1966 & 8.080 & 15.71 & 2.5342 & 470.27 & 3799.84 \\
+    0.2027 & 8.331 & 16.19 & 2.5688 & 506.71 & 4221.24 \\
+    0.2088 & 8.581 & 16.68 & 2.6092 & 546.11 & 4686.30 \\
+    0.2150 & 8.837 & 17.18 & 2.6577 & 589.92 & 5213.09 \\
+    0.2211 & 9.088 & 17.67 & 2.7290 & 640.60 & 5821.53 \\
+    0.2275 & 9.348 & 18.17 & 2.8064 & 697.12 & 6517.00 \\
+    0.2336 & 9.599 & 18.66 & 2.8750 & 753.00 & 7228.31 \\
+    0.2396 & 9.845 & 19.14 & 2.9787 & 820.64 & 8079.37 \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{\subfix{figure/fig30-6-full-scale-resistance}}
+    \captionof{figure}{Prediksi tahanan total skala penuh (air tenang)}
+    \label{fig:30-6}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{\subfix{figure/fig30-7-full-scale-power}}
+    \captionof{figure}{Daya efektif skala penuh}
+    \label{fig:30-7}
+  \end{minipage}
+\end{figure}
+
+\subsection*{Daftar Pustaka}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Holtrop, J. and Mennen, G. (1982). An approximate power prediction method. \textit{International Shipbuilding Progress}, 29(335):166--170.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+ITTC (2011). \textit{Fresh water and seawater properties}. International Towing Tank Conference, Recommended Procedures and Guidelines 7.5-02-01-03. Revision 2.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+ITTC (2017a). \textit{1978 ITTC performance prediction method}. International Towing Tank Conference, Recommended Procedures and Guidelines 7.5-02-03-01.4. Revision 4.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+ITTC (2017b). \textit{Resistance test}. International Towing Tank Conference, Recommended Procedures and Guidelines 7.5-02-02-01. Revision 4.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent\sloppy
+Schuster, S. (1956). Beitrag zur Frage der Kanalkorrektur bei Modellversuchen. \textit{Schiffstechnik\slash Ship Technology Research}, 3:93--96.\par}
+
+\section*{Soal Belajar Mandiri}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Mengapa kelonggaran kekasaran diterapkan pada kapal skala penuh tetapi tidak pada model?
+  \item Jelaskan tujuan dari kelonggaran korelasi.
+  \item Buatlah program atau lembar sebar (spreadsheet) untuk melakukan evaluasi uji tahanan menggunakan versi terbaru dari prosedur rekomendasi ITTC. Gunakan data geometris kapal, kecepatan kereta tarik $v_C$, dan tahanan total model terukur $R_{TM}$ sebagai masukan. Terapkan koreksi blokade Schuster.
+  \item Tambahkan opsi koreksi blokade Tamura ke dalam program/lembar sebar Anda. Seberapa besar perubahan prediksi tahanan untuk kecepatan terendah dan tertinggi pada contoh di Subbab 30.4?
+\end{enumerate}
+
+\end{document}

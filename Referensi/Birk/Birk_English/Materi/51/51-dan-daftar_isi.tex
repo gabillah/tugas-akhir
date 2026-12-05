@@ -1,0 +1,28 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+% ============================================================================
+%  51-dan-daftar_isi.tex
+%  "main mini" Bab 51 (Hollenbach's Method): Daftar Isi + seluruh bab 51.
+%  Berkas  : 51-hollenbach.tex  (di folder yang sama dengan berkas ini)
+%
+%  Kompilasi (buka berkas ini di TeXworks, mesin XeLaTeX):
+%     XeLaTeX -> XeLaTeX   (daftar pustaka bab ini diketik manual, BibTeX tidak perlu)
+% ============================================================================
+\documentclass[12pt,a4paper,oneside,openright,onecolumn]{book}
+\usepackage{subfiles}
+\input{../../preamble}
+
+\begin{document}
+\hdrBab{51}   % header halaman Daftar Isi = HOLLENBACH'S METHOD
+\frontmatter
+\clearpage
+\tableofcontents
+\clearpage
+
+\gridMulai
+
+\mainmatter
+
+\subfile{51-hollenbach}
+
+\end{document}

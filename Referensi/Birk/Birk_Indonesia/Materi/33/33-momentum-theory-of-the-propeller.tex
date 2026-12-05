@@ -1,0 +1,316 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{33}
+\babSetup
+
+\setcounter{chapter}{32}
+\chapter{Teori Momentum Propeler}
+\hdrBab{33}
+
+Propeler merupakan jenis propulsor yang digerakkan secara mekanis dan paling banyak digunakan sejauh ini. Sebelum kita menelaah geometri dan kinerja hidrodinamisnya secara lebih mendalam, kita terlebih dahulu menerapkan prinsip dasar kekekalan massa dan momentum pada model ideal sistem propulsi.
+
+Ketika seorang perenang bertolak dari balok start, ia menghasilkan momentum ke arah depan dengan menekan balok tersebut ke belakang. Balok tersebut tidak bergerak dan memberikan gaya reaksi yang besarnya sama dengan gaya yang dikerjakan oleh kaki perenang. Suatu propulsor menekan air untuk menghasilkan momentum maju yang dibutuhkan oleh kapal. Akan tetapi, berbeda dengan balok start bagi perenang, air tidak tetap diam di tempat. Oleh karena itu, sebagian energi yang digunakan untuk menghasilkan momentum maju hilang karena mempercepat air ke arah yang berlawanan. Prinsip fisika ini dapat dijelaskan dalam teori momentum untuk propeler (Glauert, 1947). Model matematis dasar propulsor ini mengabaikan geometri aktual dan rincian aliran, namun tetap memberikan pemahaman yang berharga mengenai cara kerja propeler serta syarat yang diperlukan untuk menghasilkan gaya dorong (thrust) dengan efisiensi tinggi.
+
+\section*{Tujuan Pembelajaran}
+Pada akhir bab ini mahasiswa diharapkan mampu:
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item menerapkan prinsip kekekalan massa dan momentum
+  \item memahami cara kerja dasar suatu propulsor
+  \item mengaitkan pembebanan gaya dorong dan efisiensi propulsor
+\end{itemize}
+
+\section{Gaya Dorong, Momentum Aksial, dan Laju Aliran Massa}
+\margintitle{Cakram aktuator}
+Dalam model ini, suatu propulsor direpresentasikan sebagai sebuah cakram tipis dengan luas $A_0$ (lihat Gambar~33.1). Cakram tersebut berorientasi tegak lurus terhadap aliran dan berada pada posisi \textcircled{2} di antara sisi masuk \textcircled{1} dan sisi keluar \textcircled{3}. Sistem koordinat dipasang tetap pada cakram. Sumbu-$x$ positifnya mengarah sesuai arah gerak maju kapal. Fluida mengalir melalui cakram tanpa hambatan. Namun, cakram tersebut secara `ajaib' menciptakan beda tekanan $\Delta p$ antara sisi aliran masuk dan sisi aliran keluarnya.
+\begin{equation}
+  \Delta p = p'_2 - p_2
+\end{equation}
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig33-1-actuator-disk}}
+  \caption{Volume atur tetap di sekitar propeler ideal (cakram aktuator)}
+  \label{fig:33-1}
+\end{figure}
+
+Untuk sementara waktu, kita mengabaikan bagaimana hal ini sebenarnya dicapai. Tekanan $p'_2$ pada sisi aliran keluar akan lebih tinggi daripada tekanan $p_2$ pada sisi aliran masuk. Akibatnya, suatu gaya dorong $T$ bekerja pada cakram, yang juga dikenal sebagai cakram aktuator (actuator disk).
+
+\margintitle{Gaya dorong propulsor}
+Jika kita mengasumsikan bahwa lonjakan tekanan bernilai konstan di seluruh luas cakram, maka gaya dorong diberikan sebagai hasil kali antara luas dan beda tekanan.
+\begin{equation}
+  T = A_0 \, \Delta p
+\end{equation}
+
+Selanjutnya, prinsip kekekalan momentum dan kekekalan massa diterapkan pada volume atur, yang akan mengungkap hubungan antara sifat-sifat aliran dan gaya dorong.
+
+\margintitle{Masukan dan asumsi}
+Luas cakram propeler $A_0$ dan kecepatan aliran masuk rata-rata pada \textcircled{1} $v_1 = v_A$ diberikan sebagai masukan bagi persoalan ini. Suatu tekanan $p_1$ yang diketahui bekerja di sekeliling volume atur. Untuk melangkah lebih lanjut, kita membuat asumsi tambahan berikut:
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=3pt]
+  \item Fluida bersifat tak viskos (ideal), tak termampatkan, dan tunak, yakni tidak bergantung pada waktu.
+  \item Batas pancaran (race boundary) merupakan suatu permukaan arus, yakni tidak ada fluida yang masuk atau keluar dari volume atur $V$ melalui batas pancaran tersebut.
+  \item Kecepatan aliran tegak lurus terhadap cakram aktuator dan diperlakukan konstan di seluruh luas $A_0$.
+  \item Aliran sepenuhnya aksial dalam arah-$x$ di seluruh volume atur.
+\end{enumerate}
+
+\margintitle{Propeler berbeban ringan}
+Asumsi (ii) dan (iii) di atas menimbulkan sedikit pertentangan. Sebagaimana telah disebutkan pada bagian pendahuluan, suatu propulsor -- yang direpresentasikan oleh cakram aktuator -- mendorong fluida ke arah-$x$ negatif. Akibatnya, dapat diperkirakan bahwa kecepatan aliran akan lebih tinggi pada sisi keluar \textcircled{3} dibandingkan pada sisi masuk \textcircled{1}. Pada Gambar~33.1 hal ini ditunjukkan dengan menyatakan pertambahan kecepatan melalui suatu faktor pecahan $b$ yang belum diketahui.
+\begin{equation}
+  v_3 = v_A (1 + b)
+\end{equation}
+
+Jika batas pancaran merupakan suatu permukaan arus, kekekalan massa mensyaratkan bahwa pancaran tersebut menyempit sebagaimana ditunjukkan pada Gambar~33.1. Penampang melintang $A_3$ pada sisi keluar lebih kecil daripada luas penampang melintang $A_1$ pada sisi masuk. Akibat penyempitan ini, kecepatan pada bagian tepi luar cakram aktuator akan membentuk sudut terhadap sumbu-$x$, alih-alih tegak lurus terhadap cakram aktuator. Namun, jika penyempitannya kecil, aliran akan mendekati tegak lurus terhadap cakram aktuator.
+
+Penyempitan akan kecil apabila rasio luas penampang melintang hanya sedikit lebih kecil dari satu ($A_3 / A_1 \approx 1$) atau, secara ekuivalen, pertambahan kecepatannya kecil ($b \ll 1$). Selain itu, nilai $b$ yang kecil sangat penting untuk mencapai efisiensi propulsor yang tinggi, sebagaimana akan ditunjukkan kemudian. Namun demikian, nilai $b$ yang lebih kecil juga berarti gaya dorong yang lebih kecil jika semua parameter lainnya tetap sama. Suatu propeler yang menghasilkan gaya dorong rendah dibandingkan dengan ukuran cakramnya disebut berbeban ringan (lightly loaded). Untuk saat ini, kita akan mengasumsikan bahwa propulsor kita memenuhi kondisi tersebut.
+
+\margintitle{Penerapan kekekalan momentum}
+Dari Persamaan~(9.1) mengenai kekekalan momentum diperoleh bahwa laju perubahan momentum sama dengan gaya-gaya yang bekerja pada volume atur $V$.
+\begin{equation}
+  \frac{\partial \underline{M}}{\partial t} = \sum_{\text{eksternal}} \underline{F}
+\end{equation}
+
+Satu-satunya gaya eksternal yang bekerja pada fluida di dalam $V$ adalah reaksi $T_f$ terhadap gaya dorong propulsor $T$.
+\begin{equation}
+  \sum_{\text{eksternal}} \underline{F} = T_f \underline{i} = -T \underline{i}
+\end{equation}
+Vektor $\underline{i} = (1, 0, 0)^T$ adalah vektor satuan dalam arah-$x$ positif.
+
+Laju perubahan momentum di dalam $V$ diberikan oleh
+\begin{equation}
+  \frac{\partial \underline{M}}{\partial t} = \iiint_V \frac{\partial (\rho \underline{v})}{\partial t}\,\mathrm{d}V + \iint_S \rho \underline{v} \left(\underline{v}^T \underline{n}\right) \mathrm{d}S
+\end{equation}
+
+Turunan waktu lokal dari massa jenis bernilai nol karena alirannya tunak. Akibatnya, integral volume menjadi lenyap. Momentum di dalam volume atur hanya berubah melalui transpor momentum yang melintasi batas-batasnya. Transpor momentum hanya terjadi pada cakram masuk dan cakram keluar secara berturut-turut, sehingga kita dapat membatasi pengintegralan pada penampang melintang $A_1$ dan $A_3$.
+\begin{equation}
+  \frac{\partial \underline{M}}{\partial t} = \iint_{A_1} \rho \underline{v}_1 \left(\underline{v}_1^T \underline{n}_1\right) \mathrm{d}S + \iint_{A_3} \rho \underline{v}_3 \left(\underline{v}_3^T \underline{n}_3\right) \mathrm{d}S
+\end{equation}
+
+Dengan menggunakan vektor normal dan vektor kecepatan yang digambarkan pada Gambar~33.1 serta mempertimbangkan bahwa kecepatan diasumsikan konstan di seluruh penampang melintang, kita memperoleh:
+\begin{align}
+  \frac{\partial \underline{M}}{\partial t} &= -\rho v_A \underline{v}_1 \iint_{A_1} \mathrm{d}S + \rho v_A (1 + b) \underline{v}_3 \iint_{A_3} \mathrm{d}S \nonumber \\
+  &= -\rho v_A A_1 \underline{v}_1 + \rho v_A (1 + b) A_3 \underline{v}_3
+\end{align}
+
+\margintitle{Penerapan kekekalan massa}
+Besaran $Q_1 = \rho v_A A_1$ menyatakan laju aliran massa dalam [kg/s] melalui sisi masuk dan $Q_3 = \rho v_A (1 + b) A_3$ menyatakan laju aliran massa melalui sisi keluar.
+\begin{equation}
+  \frac{\partial \underline{M}}{\partial t} = -Q_1 \underline{v}_1 + Q_3 \underline{v}_3
+\end{equation}
+
+Persamaan kontinuitas mensyaratkan bahwa
+\begin{equation}
+  \iiint_V \frac{\partial \rho}{\partial t}\,\mathrm{d}V = -\iint_S \rho \, \underline{v}^T \underline{n}\,\mathrm{d}S \tag{5.18}
+\end{equation}
+
+Sekali lagi, integral volume lenyap untuk aliran tunak. Karena kita mengasumsikan tidak ada aliran yang menembus batas pancaran, integral permukaan tereduksi menjadi fakta bahwa aliran masuk dan aliran keluar harus sama. Tidak ada fluida yang dapat hilang di antaranya.
+\begin{equation}
+  Q_1 = Q_3 \quad \longrightarrow \quad \rho v_A A_1 = \rho v_A (1 + b) A_3
+\end{equation}
+
+Laju aliran massa pada sisi masuk maupun sisi keluar juga berlaku pada cakram aktuator:
+\begin{equation}
+  Q_2 = \rho v_A (1 + a) A_0 = Q_1 = Q_3
+\end{equation}
+Dalam ungkapan ini hanya faktor $a$ yang belum diketahui.
+
+\margintitle{Menggabungkan kekekalan massa dan momentum}
+Selanjutnya, hasil untuk laju aliran massa Persamaan~(33.11) disubstitusikan ke dalam Persamaan~(33.9) laju perubahan momentum.
+\begin{equation}
+  \frac{\partial \underline{M}}{\partial t} = -Q_2 \begin{pmatrix} -v_A \\ 0 \\ 0 \end{pmatrix} + Q_2 \begin{pmatrix} -v_A (1 + b) \\ 0 \\ 0 \end{pmatrix} = -b \, Q_2 \begin{pmatrix} v_A \\ 0 \\ 0 \end{pmatrix}
+\end{equation}
+
+Bersama dengan hasil untuk gaya eksternal (33.5), kita memperoleh:
+\begin{gather}
+  \frac{\partial \underline{M}}{\partial t} = -T \underline{i} \nonumber \\
+  -b \, Q_2 \begin{pmatrix} v_A \\ 0 \\ 0 \end{pmatrix} = -T \begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix} \quad \longrightarrow \quad T = b \, Q_2 \, v_A
+\end{gather}
+
+Dari ungkapan ini menjadi jelas bahwa suatu propulsor menghasilkan gaya dorong maju ($T > 0$) hanya apabila faktor $b$ bernilai positif. Dengan kata lain, gaya dorong hanya dihasilkan jika fluida dipercepat ke arah buritan.
+
+\margintitle{Menerapkan persamaan Bernoulli}
+Persamaan Bernoulli memberikan hubungan antara kecepatan $v_2$ dan $v_3$. Untuk itu, kita menerapkan persamaan Bernoulli antara stasiun \textcircled{1} dan \textcircled{2} tepat di depan cakram aktuator serta dari tepat di belakang cakram \textcircled{2'} ke sisi keluar \textcircled{3}.
+\begin{subequations}
+\begin{align}
+  \text{\textcircled{1}} \longrightarrow \text{\textcircled{2}} &: & \frac{1}{2} \rho \, v_A^2 + p_1 &= \frac{1}{2} \rho \left(v_A (1 + a)\right)^2 + p_2 \\
+  \text{\textcircled{2'}} \longrightarrow \text{\textcircled{3}} &: & \frac{1}{2} \rho \left(v_A (1 + a)\right)^2 + p'_2 &= \frac{1}{2} \rho \left(v_A (1 + b)\right)^2 + p_1
+\end{align}
+\end{subequations}
+
+Perhatikan bahwa kecepatan yang melalui cakram aktuator harus kontinu, yakni $v_2 = v'_2$, agar memenuhi prinsip kekekalan massa.
+
+Dengan menjumlahkan Persamaan~(33.14a) dan (33.14b), suku $1/2\,\rho\,(1 + a)^2 v_A^2 + p_1$ pada kedua ruas akan saling meniadakan:
+\begin{equation}
+  \frac{1}{2} \rho \, v_A^2 + p'_2 = \frac{1}{2} \rho \left(v_A (1 + b)\right)^2 + p_2
+\end{equation}
+
+Dengan menjabarkan dan menyusun ulang suku-sukunya, kita memperoleh:
+\begin{equation}
+  \Delta p = p'_2 - p_2 = \rho \, b \, v_A^2 \left(1 + \frac{b}{2}\right)
+\end{equation}
+
+Dari Persamaan~(33.2) bersama Persamaan~(33.13) dan (33.11) diperoleh hubungan antara lonjakan tekanan dan pertambahan kecepatan pada arus slip (slipstream).
+\begin{equation}
+  \Delta p = \frac{T}{A_0} = \frac{b \, Q_2 \, v_A}{A_0} = \frac{b \left[\rho \, v_A (1 + a) A_0\right] v_A}{A_0} = b \, \rho (1 + a) v_A^2
+\end{equation}
+
+Akhirnya, dengan membandingkan ruas kanan Persamaan~(33.17) dan (33.16) diperoleh
+\begin{equation}
+  (1 + a) = \left(1 + \frac{b}{2}\right) \qquad \text{atau} \qquad a = \frac{b}{2}
+\end{equation}
+
+\margintitle{Kecepatan terinduksi aksial}
+Sebagian penulis lebih menyukai menggunakan kecepatan terinduksi aksial $u_A$ alih-alih faktor $a$ dan $b$. Kecepatan pada propeler dan sisi keluar kemudian dinyatakan sebagai
+\begin{equation}
+\begin{aligned}
+  v_2 &= \left(1 + \frac{b}{2}\right) v_A = v_A + u_A \\
+  v_3 &= (1 + b) v_A = v_A + 2 u_A
+\end{aligned}
+\end{equation}
+Oleh karena itu $2 u_A = b v_A$. Dalam beberapa pustaka Anda mungkin juga menjumpai bahwa kecepatan terinduksi aksial didefinisikan sebagai keseluruhan kecepatan terinduksi aksial $u_A = b v_A$.
+
+\margintitle{Distribusi tekanan}
+Propulsor mempercepat fluida ke arah buritan. Setengah dari percepatan tersebut sudah terjadi di depan cakram aktuator (Gambar~33.2). Seiring meningkatnya kecepatan aliran di depan cakram aktuator, tekanan menurun hingga mencapai tekanan $p_2$:
+\begin{equation}
+  p_2 = p_1 - \frac{1}{2} \rho \, v_A^2 \left(b + \frac{b^2}{4}\right)
+\end{equation}
+
+Menariknya, percepatan terus berlanjut di belakang cakram karena semakin banyak energi potensial (tekanan tinggi) yang diubah menjadi energi kinetik hingga tekanan kembali ke tingkat tekanan $p_1$ dari aliran tak terganggu. Propulsor menaikkan tekanan sebesar $\Delta p$. Hal ini meniadakan penurunan tekanan di depan cakram dan menambahkan
+\begin{equation}
+  p'_2 - p_1 = \frac{1}{2} \rho \, v_A^2 \left(b + \frac{3 b^2}{4}\right)
+\end{equation}
+pada tingkat tekanan tersebut. Perhatikan bahwa selisih tekanan $p_1 - p_2$ di depan cakram aktuator lebih kecil daripada selisih tekanan $p'_2 - p_1$ di belakang cakram. Dengan demikian, kurva tekanan yang ditunjukkan pada Gambar~33.2 tidak memiliki simetri titik terhadap tingkat tekanan $p_1$ pada posisi \textcircled{2}.
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig33-2-velocity-pressure-distribution}}
+  \caption{Distribusi kecepatan dan tekanan menurut teori momentum}
+  \label{fig:33-2}
+\end{figure}
+
+\margintitle{Laju aliran massa dan gaya dorong}
+Laju aliran massa $Q_2$ dan gaya dorong $T$ kini dapat dituliskan sebagai fungsi dari kecepatan maju $v_A$ dan faktor $b$ yang menyatakan fraksi pertambahan kecepatan pada arus slip (slipstream).
+\begin{align}
+  \text{laju aliran massa} \qquad Q_2 &= \rho \, v_A \left(1 + \frac{b}{2}\right) A_0 \\
+  \text{gaya dorong} \qquad T &= \frac{1}{2} \rho \, v_A^2 \left(2b + b^2\right) A_0
+\end{align}
+
+Persamaan~(33.23) menunjukkan bahwa terdapat dua cara untuk meningkatkan gaya dorong $T$ pada kecepatan maju $v_A$ yang konstan.
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=3pt]
+  \item meningkatkan kecepatan aliran fluida pada sisi keluar, yakni memperbesar faktor $b$, atau
+  \item memperbesar luas cakram propeler $A_0$ dengan memilih diameter propeler yang lebih besar.
+\end{enumerate}
+
+Timbul pertanyaan: manakah di antara kedua metode tersebut yang menghasilkan efisiensi lebih tinggi?
+
+\section{Efisiensi Ideal dan Koefisien Beban Gaya Dorong}
+Untuk menjawab pertanyaan di atas, diperlukan telaah lebih saksama terhadap kesetimbangan energi dalam model teori momentum. Sebagaimana lazimnya, efisiensi didefinisikan sebagai rasio antara daya berguna dan daya total yang dikeluarkan. Karena kita mengabaikan rugi-rugi viskos, efisiensi ini disebut efisiensi ideal $\eta_{\text{id}}$. Dalam nomenklatur ITTC, efisiensi ini juga dikenal sebagai efisiensi jet $\eta_{\text{TJ}}$.
+
+\margintitle{Daya berguna}
+Kerja berguna per satuan waktu yang diperoleh dari aktuator adalah daya dorong (thrust power) $P_T$ (lihat Subbab~32.3).
+\begin{equation}
+  P_T = T \, v_A \tag{32.5}
+\end{equation}
+
+Bagi seorang pengamat luar, fluida berada dalam keadaan diam di luar arus slip propeler dan cakram bergerak dengan kecepatan maju $v_A$ relatif terhadap pengamat. Karena sistem koordinat kita dipasang tetap pada cakram yang bergerak, air mengalir mendekatinya.
+
+\margintitle{Daya total yang dikeluarkan}
+Cakram aktuator menambahkan energi kinetik ke dalam aliran. Untuk benda tegar, energi kinetik sama dengan setengah dikalikan massa dikalikan kuadrat kecepatan. Dalam kasus kontinuum, diperlukan pengintegralan di seluruh volume atur. Namun, karena alirannya tak termampatkan, laju aliran massa sama pada setiap penampang melintang. Dalam selang waktu $\Delta t$, massa sebesar $m = Q_2 \, \Delta t$ mengalir melalui setiap penampang melintang tertentu. Karena kecepatan diasumsikan konstan di setiap penampang melintang, kita memperoleh bahwa energi kinetik sebesar
+\begin{equation}
+  E_{\text{kin}_1} = \frac{1}{2} Q_2 \, \Delta t \, v_1^2
+\end{equation}
+mengalir masuk ke dalam volume atur. Pada sisi keluar, energi kinetik $E_{\text{kin}_3}$ meninggalkan $V$:
+\begin{equation}
+  E_{\text{kin}_3} = \frac{1}{2} Q_2 \, \Delta t \, v_3^2
+\end{equation}
+
+Akibatnya, pertambahan total energi kinetik antara sisi masuk dan sisi keluar per selang waktu $\Delta t$ adalah
+\begin{align*}
+  \frac{E_{\text{total}}}{\Delta t} = \frac{\Delta E_{\text{kin}}}{\Delta t} &= \frac{E_{\text{kin}_3} - E_{\text{kin}_1}}{\Delta t} \\
+  &= \frac{1}{2} Q_2 \left[ v_3^2 - v_1^2 \right]
+\end{align*}
+
+Dengan mensubstitusikan definisi kecepatan $v_1$ dan $v_3$
+\[
+  \frac{E_{\text{total}}}{\Delta t} = \frac{1}{2} Q_2 \left[ v_A^2 (1 + b)^2 - v_A^2 \right]
+\]
+dan mengganti laju aliran massa $Q_2$ dengan ruas kanan Persamaan~(33.22), diperoleh:
+\[
+  \frac{E_{\text{total}}}{\Delta t} = \frac{1}{2} \rho \, v_A \left(1 + \frac{b}{2}\right) A_0 \, v_A^2 \left(2b + b^2\right)
+\]
+
+Akhirnya, kita memanfaatkan Persamaan~(33.23) dan menghimpun beberapa faktor menjadi gaya dorong $T$.
+\begin{equation}
+  \frac{E_{\text{total}}}{\Delta t} = T \, v_A \left(1 + \frac{b}{2}\right)
+\end{equation}
+
+\margintitle{Efisiensi ideal}
+Efisiensi ideal suatu cakram aktuator sama dengan rasio antara daya dorong dan energi total yang ditransfer ke dalam aliran.
+\begin{align}
+  \eta_{TJ} &= \frac{\text{energi berguna per satuan waktu}}{\text{energi total yang dikeluarkan per satuan waktu}} \nonumber \\
+  &= \frac{P_T}{\dfrac{E_{\text{total}}}{\Delta t}} \nonumber \\
+  &= \frac{T \, v_A}{T \, v_A \left(1 + \dfrac{b}{2}\right)} \nonumber \\
+  &= \frac{1}{1 + \dfrac{b}{2}} = \frac{2}{2 + b}
+\end{align}
+
+Persamaan~(33.27) memberikan jawaban atas pertanyaan awal tadi. Jelas bahwa penyebut pecahan pada Persamaan~(33.27) lebih besar daripada pembilangnya untuk semua $b > 0$. Oleh karena itu, efisiensi ideal mencapai nilai maksimumnya pada $b = 0$. Sayangnya, hal itu akan menghasilkan propulsor yang tidak berguna karena gaya dorongnya juga akan lenyap (periksa Persamaan~(33.23)). Untuk suatu gaya dorong tertentu, efisiensi terbaik diperoleh apabila fluida sebanyak mungkin ($Q_2$ tinggi) dipercepat ke arah buritan sekecil mungkin ($b$ rendah). Dengan demikian, memperbesar luas cakram propeler $A_0$ menghasilkan efisiensi yang lebih baik daripada memperbesar $b$.
+
+Dari sini diperoleh aturan umum perancangan propeler: untuk suatu gaya dorong tertentu, propeler yang lebih besar menghasilkan efisiensi yang lebih baik. Namun dalam praktiknya, diameter propeler dibatasi oleh rugi-rugi viskos yang selalu ada, yang kita abaikan dalam model propulsor sederhana ini. Jika diameter propeler diperbesar melampaui nilai optimumnya, peningkatan efisiensi yang diharapkan akan tergerus oleh meningkatnya rugi-rugi gesek.
+
+\margintitle{Rugi-rugi aksial dan radial}
+Propeler menghasilkan gaya dorong dengan mentransfer energi ke dalam fluida yang selanjutnya hilang dari sistem. Energi tersebut keluar melalui arus slip. Selain menambahkan energi kinetik dalam arah aksial, propeler juga menimbulkan gerak rotasi pada fluida, yang menyebabkan penurunan efisiensi tambahan.
+
+\margintitle{Koefisien beban gaya dorong}
+Bilangan penting lainnya yang berkaitan dengan efisiensi propeler adalah koefisien beban gaya dorong (thrust loading coefficient).
+\begin{equation}
+  C_{Th} = \frac{T}{\frac{1}{2} \rho \, v_A^2 A_0}
+\end{equation}
+Koefisien ini menyatakan seberapa besar gaya dorong yang dihasilkan per satuan tekanan dan luas cakram propeler. Sebagian besar propeler kapal berbeban ringan hingga sedang dengan koefisien beban gaya dorong pada orde besaran satu. Dalam cuaca buruk atau kondisi uji tarik tambat (bollard pull), ketika gaya dorong tinggi dihasilkan pada kecepatan maju $v_A$ yang rendah, propeler berbeban tinggi dengan nilai $C_{Th}$ yang besar.
+
+\margintitle{Pengaruh beban gaya dorong terhadap efisiensi}
+Selanjutnya, kita menelaah pengaruh beban gaya dorong terhadap efisiensi ideal. Sebagai langkah pertama, kita membangun hubungan antara beban gaya dorong dan pertambahan kecepatan $b$. Dengan mensubstitusikan hasil gaya dorong (33.23) ke dalam definisi koefisien beban gaya dorong (33.28), diperoleh:
+\begin{equation}
+  C_{Th} = \frac{T}{\frac{1}{2} \rho \, v_A^2 A_0} = \frac{\frac{1}{2} \rho \, v_A^2 \left(2b + b^2\right) A_0}{\frac{1}{2} \rho \, v_A^2 A_0} = 2b + b^2
+\end{equation}
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\columnwidth]{\subfix{figure/fig33-3-ideal-efficiency-thrust-loading}}
+  \caption{Efisiensi ideal (efisiensi jet) dari teori momentum propulsor sebagai fungsi koefisien beban gaya dorong}
+  \label{fig:33-3}
+\end{figure}
+
+Persamaan~(33.29) dapat ditulis ulang sebagai persamaan kuadrat untuk menyatakan faktor $b$ sebagai fungsi dari koefisien beban gaya dorong.
+\begin{equation}
+  0 = b^2 + 2b - C_{Th}
+\end{equation}
+Persamaan ini memiliki penyelesaian
+\begin{equation}
+  b_{1,2} = -1 \pm \sqrt{1 + C_{Th}}
+\end{equation}
+Penyelesaian negatif tidak menghasilkan gaya dorong positif. Oleh karena itu, kita hanya mempertahankan kasus 1.
+\begin{equation}
+  b = -1 + \sqrt{1 + C_{Th}}
+\end{equation}
+Dengan mensubstitusikan hubungan ini ke dalam persamaan efisiensi ideal (33.27), diperoleh
+\begin{align}
+  \eta_{TJ} &= \frac{2}{2 + b} \nonumber \\
+  &= \frac{2}{1 + \sqrt{1 + C_{Th}}}
+\end{align}
+
+Gambar~33.3 memperlihatkan hubungan antara koefisien beban gaya dorong dan efisiensi ideal. Kurva tersebut dapat dipandang sebagai batas teoretis efisiensi yang dapat dicapai oleh suatu propulsor. Nilai-nilai di atas garis tersebut tidak dapat terwujud secara fisis. Mengingat adanya rugi-rugi radial dan gesek yang diabaikan, efisiensi aktual yang dapat dicapai akan berada di bawah efisiensi ideal. Oleh karena itu, setiap sistem propulsi harus dicermati secara skeptis apabila menjanjikan efisiensi yang mendekati atau bahkan melampaui efisiensi ideal.
+
+\subsection*{Daftar Pustaka}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Glauert, H. (1947). \textit{The elements of airofoil and airscrew theory}. Cambridge University Press, Cambridge, United Kingdom, second edition.\par}
+
+\section*{Soal Belajar Mandiri}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Hitunglah rasio selisih tekanan $p'_2 - p_1$ (33.21) di belakang cakram aktuator terhadap selisih tekanan $p_1 - p_2$ (33.20) di depan cakram aktuator sebagai fungsi dari faktor $b$ yang menyatakan pertambahan kecepatan fluida jauh di belakang propulsor.
+  \item Hitunglah rasio penyempitan arus slip $A_3 / A_1$ sebagai fungsi dari luas cakram propeler $A_0$ dan efisiensi ideal $\eta_{\text{TJ}}$.
+\end{enumerate}
+
+\end{document}

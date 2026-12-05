@@ -1,0 +1,1040 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+% ============================================================================
+%  BAB 51 -- METODE HOLLENBACH  (satu file untuk seluruh bab)
+%  Seluruh PDF sumber (hlm. 1--23) sudah disalin: pengantar, 51.1--51.4, Gambar 51.1--51.2,
+%  Tabel 51.1--51.17, Daftar Pustaka, Soal Belajar Mandiri.
+%  Dapat dikompilasi sendiri (XeLaTeX) atau lewat ../../main.tex
+% ============================================================================
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{51}   % aktif hanya jika file ini dikompilasi sendiri
+\hollSetup
+
+% =========================================================================
+%  BAB 51 -- METODE HOLLENBACH  (disalin dari 51-659-681.pdf)
+% =========================================================================
+% Nomor bab disamakan dengan PDF sumber (Chapter 51), sehingga \chapter menghasilkan "BAB 51".
+\setcounter{chapter}{50}
+\chapter{Metode Hollenbach}
+% Header halaman bab ini (makro global, lihat preamble.tex)
+\hdrBab{51}
+
+Metode Hollenbach untuk estimasi tahanan dan daya penggerak kapal berpropeler tunggal maupun ganda dikembangkan pada tahun 1990-an berdasarkan data pengujian dari Schiffbau Versuchsanstalt di Wina, Austria. Metode ini memiliki rentang penerapan yang lebih sempit dibandingkan metode Holtrop dan Mennen, namun tampaknya memberikan hasil yang lebih andal, terutama untuk kapal berpropeler ganda. Selain persamaan untuk prediksi tahanan, terdapat pula rumus-rumus yang memberikan estimasi batas atas dan batas bawah tahanan. Contoh perhitungan serta perbandingan hasil dengan Subbab 31.3 dan 50.3 menutup pembahasan mengenai tahanan dan propulsi.
+
+\section*{Tujuan Pembelajaran}
+
+Setelah menyelesaikan bab ini, mahasiswa diharapkan mampu:
+\begin{itemize}
+  \item memahami penerapan serta batasan dari estimasi tahanan dan daya penggerak metode Hollenbach
+  \item mengimplementasikan metode ini sebagai program komputer atau lembar kerja (spreadsheet)
+  \item menerapkan metode ini dalam proyek perancangan kapal
+\end{itemize}
+
+% =========================================================================
+%  51.1  Tinjauan Umum Metode
+% =========================================================================
+\section{Tinjauan Umum Metode}
+
+\margintitle{Asal usul}
+Pada tahun 1990-an, U. Hollenbach mengevaluasi data pengujian dari Vienna Model Basin (www.sva.at) dan mengembangkan rumus regresi untuk estimasi tahanan dan propulsi kapal berpropeler tunggal serta ganda. Rumus-rumus tersebut diuji terhadap data uji model dari Hamburg Ship Model Basin (www.hsva.de) dan secara umum menunjukkan simpangan baku yang lebih kecil dibandingkan metode lain. Hal ini merupakan indikasi bahwa metode Hollenbach lebih andal daripada metode-metode sebelumnya (Hollenbach, 1996). Peningkatan keandalan ini terlihat sangat jelas khususnya pada kapal berpropeler ganda.
+
+\margintitle{Data dasar}
+Rumus-rumus tersebut didasarkan pada eksperimen terhadap 433 kapal tipe displasemen. Karena beberapa kapal memiliki varian dan diuji pada sarat yang berbeda, total 793 uji tahanan dan 1103 uji propulsi menjadi dasar bagi metode Hollenbach. Rumus-rumus yang dikembangkan telah dipublikasikan dalam Hollenbach (1997a) serta serangkaian makalah yang memuat pembaruan metode tersebut (Hollenbach, 1996, 1997b, 1998a,b, 1999). Selain tahanan rata-rata pada kondisi uji coba pelayaran (trial), metode ini menyediakan estimasi untuk tahanan minimum (skenario terbaik) dan tahanan maksimum (skenario terburuk). Rumus untuk tahanan pada kondisi balas juga disajikan. Estimasi propulsi yang lengkap dimungkinkan berdasarkan estimasi efisiensi lambung, fraksi pengurangan gaya dorong (thrust deduction), dan efisiensi rotatif relatif, apabila karakteristik propeler di air terbuka (open water) diketahui.
+
+\begin{table}[H]
+  \centering
+  \caption{Batas yang direkomendasikan untuk ukuran utama dan parameter bentuk kapal berpropeler tunggal pada sarat desain}
+  \label{tab:limits}
+  \small
+  \begin{tabular}{@{}l c c c@{}}
+    \hline
+    \multicolumn{4}{c}{\textbf{Rentang ukuran utama yang diizinkan}}\\
+    \hline
+    \textbf{Parameter} & \textbf{Simbol} & \textbf{Satuan} & \textbf{Rentang}\\
+    \hline
+    kecepatan kapal & $v_S$ & [m/s] & kapal tipe displasemen\\
+    panjang antara garis tegak & $L_{PP}$ & [m] & 42.0 \dots\ 205.0\\
+    rasio panjang--lebar & $L_{PP}/B$ & [--] & 4.71 \dots\ 7.11\\
+    rasio lebar--sarat & $B/T$ & [--] & 1.99 \dots\ 4.00\\
+    rasio diameter propeler--sarat & $D/T_A$ & [--] & 0.43 \dots\ 0.84\\
+    koefisien blok (berdasarkan $L_{PP}$) & $C_B$ & [--] & 0.60$^{(*)}$ \dots\ 0.83\\
+    rasio panjang--displasemen & $L_{PP}/\sqrt[3]{V}$ & [--] & 4.49 \dots\ 6.01\\
+    \hline
+  \end{tabular}\\[3pt]
+  {\footnotesize $^{(*)}$ Estimasi tahanan untuk kapal pada sarat desain kemudian diperluas ke nilai koefisien blok yang lebih kecil (lihat Persamaan~(\ref{eq:b11}))}
+\end{table}
+
+\subsection{Penerapan}
+
+\margintitle{Rentang penerapan}
+Berdasarkan dimensi kapal-kapal yang digunakan dalam analisis regresi, Hollenbach merekomendasikan agar tetap berada dalam batas-batas ukuran utama yang tercantum pada Tabel~\ref{tab:limits} untuk kapal berpropeler tunggal. Nilai batas serupa untuk kapal berpropeler tunggal pada kondisi balas dan kapal berpropeler ganda disajikan dalam Hollenbach (1999).
+
+$V = C_B L_{PP} B T$ adalah volume displasemen. Semua parameter lainnya dijelaskan di bawah ini pada Subbab 51.1.2. Hasil yang diperoleh diperkirakan menjadi kurang andal bagi kapal-kapal yang berada di luar rentang tersebut. Selain pembatasan geometri, metode ini memberikan estimasi rentang bilangan Froude di mana prediksi dianggap valid.
+
+\subsection{Input yang diperlukan}
+
+\margintitle{Data input}
+Salah satu keunggulan metode Hollenbach adalah hanya memerlukan beberapa parameter dasar bentuk lambung. Parameter-parameter tersebut tercantum pada Tabel~\ref{tab:input}.
+
+Jika panjang garis air tidak diketahui, nilainya dapat ditetapkan sebesar 1.035\,$L_{PP}$.
+
+\margintitle{Panjang perhitungan}
+Panjang perhitungan $L_c$ digunakan dalam beberapa rumus. Nilai ini ditentukan berdasarkan panjang antara garis tegak $L_{PP}$ dan panjang sepanjang permukaan basah $L_{OS}$.
+\begin{equation}\label{eq:Lc}
+  L_c \;=\;
+  \begin{cases}
+    L_{OS} & \text{jika } L_{OS} < L_{PP}\\[2pt]
+    L_{PP} + \tfrac{2}{3}\bigl(L_{OS} - L_{PP}\bigr) & \text{jika } L_{PP} < L_{OS} < 1.1\,L_{PP}\\[2pt]
+    1.0667\,L_{PP} & \text{jika } L_{OS} > 1.1\,L_{PP}
+  \end{cases}
+\end{equation}
+
+\begin{table}[H]
+  \centering
+  \caption{Parameter input wajib dan opsional untuk metode Hollenbach}
+  \label{tab:input}
+  \small
+  \begin{tabularx}{\textwidth}{@{}l c X@{}}
+    \hline
+    \textbf{Parameter} & \textbf{Simbol} & \textbf{Keterangan}\\
+    \hline
+    \multicolumn{3}{c}{parameter wajib}\\
+    \hline
+    panjang antara garis tegak & $L_{PP}$ & \\
+    panjang garis air & $L_{WL}$ & periksa definisi untuk kondisi balas\\
+    panjang sepanjang permukaan basah & $L_{OS}$ & periksa definisi untuk kondisi balas\\
+    lebar tercetak (molded) & $B$ & \\
+    sarat tercetak di garis tegak buritan & $T_A$ & \\
+    sarat tercetak di garis tegak haluan & $T_F$ & \\
+    diameter propeler & $D$ & \\
+    koefisien blok (berdasarkan $L_{PP}$) & $C_B$ & \\
+    luas penampang melintang vertikal di atas garis air & $A_V$ & untuk tahanan udara\\
+    jumlah daun kemudi & $N_{\mathrm{rudders}}$ & 1 atau 2 (untuk kapal berpropeler ganda)\\
+    jumlah penyangga poros & $N_{\mathrm{brackets}}$ & 0, 1 atau 2 (untuk kapal berpropeler ganda)\\
+    jumlah bos poros & $N_{\mathrm{bossings}}$ & 0, 1 atau 2 (untuk kapal berpropeler ganda)\\
+    jumlah pendorong samping & $N_{\mathrm{thrusters}}$ & antara 0 dan 4\\
+    \hline
+    \multicolumn{3}{c}{parameter opsional}\\
+    \hline
+    luas permukaan basah (lambung) & $S$ & \\
+    luas permukaan basah apendiks & $S_{APP_i}$ & lunas bilga, sirip stabilisator, dll.\\
+    diameter terowongan pendorong melintang & $d_{TH}$ & untuk tahanan apendiks sirip, dll.\\
+    \hline
+  \end{tabularx}
+\end{table}
+
+Sarat $T$ pada bagian tengah kapal diambil sebagai nilai rata-rata dari sarat di garis tegak haluan dan buritan.
+\begin{equation}\label{eq:51-T}
+  T \;=\; \frac{T_A + T_F}{2}
+\end{equation}
+
+\margintitle{Luas permukaan basah}
+Pada tahap perancangan awal, luas permukaan basah $S$ sering kali belum diketahui. Hollenbach (1997a) mengestimasi $S$ dalam dua langkah: Pertama, suatu faktor bentuk (shape factor) $k$ dihitung menurut rumus:
+\begin{align}
+  k \;&=\; s_0 + s_1\Bigl(\frac{L_{OS}}{L_{WL}}\Bigr) + s_2\Bigl(\frac{L_{WL}}{L_{PP}}\Bigr) + s_3\,C_B + s_4\Bigl(\frac{L_{PP}}{B}\Bigr) \notag\\
+  &\quad + s_5\Bigl(\frac{B}{T}\Bigr) + s_6\Bigl(\frac{L_{PP}}{T}\Bigr) + s_7\Bigl(\frac{T_A - T_F}{L_{PP}}\Bigr) + s_8\Bigl(\frac{D}{T}\Bigr) \label{eq:k}\\
+  &\quad + k_{\mathrm{rudders}}N_{\mathrm{rudders}} + k_{\mathrm{brackets}}N_{\mathrm{brackets}} + k_{\mathrm{bossings}}N_{\mathrm{bossings}} \notag
+\end{align}
+Kemudian, luas permukaan basah lambung aktual didekati dengan
+\begin{equation}\label{eq:S}
+  S \;=\; k\,L_{PP}\bigl(B + 2T\bigr)
+\end{equation}
+Faktor bentuk $k$ ini tidak boleh disamakan dengan faktor bentuk (form factor) yang digunakan dalam metode prediksi kinerja ITTC. Jelas bahwa faktor $k_{\mathrm{rudders}}$, $k_{\mathrm{brackets}}$, dan $k_{\mathrm{bossings}}$ hanya digunakan untuk kapal berpropeler ganda. Nilai yang mungkin untuk jumlah kemudi $N_{\mathrm{rudders}}$, penyangga poros $N_{\mathrm{brackets}}$, dan bos poros $N_{\mathrm{bossings}}$ tercantum pada Tabel~\ref{tab:input}. Estimasi luas permukaan basah sudah mencakup kemudi dan skeg untuk kapal berpropeler tunggal.
+
+\begin{table}[H]
+  \centering
+  \caption{Koefisien untuk estimasi luas permukaan basah}
+  \label{tab:wetted}
+  \small
+  \setlength{\tabcolsep}{6pt}
+  \begin{tabular}{@{}l r r r r@{}}
+    \hline
+    & \multicolumn{2}{c}{\textbf{kapal berpropeler tunggal}} & \multicolumn{2}{c}{\textbf{kapal berpropeler ganda}}\\
+    \cline{2-3}\cline{4-5}
+    & \multicolumn{1}{c}{sarat desain} & \multicolumn{1}{c}{\begin{tabular}[b]{@{}c@{}}kondisi\\balas\end{tabular}} & \multicolumn{1}{c}{\begin{tabular}[b]{@{}c@{}}sarat desain\\dengan bulb\end{tabular}} & \multicolumn{1}{c}{\begin{tabular}[b]{@{}c@{}}sarat desain\\tanpa bulb\end{tabular}}\\
+    \hline
+    $s_0$ & $-0.6837$ & 0.8037 & $-0.4319$ & $-0.0887$\\
+    $s_1$ & 0.2771 & 0.2726 & 0.1685 & 0.0000\\
+    $s_2$ & 0.6542 & 0.7133 & 0.5637 & 0.5192\\
+    $s_3$ & 0.6422 & 0.6699 & 0.5891 & 0.5839\\
+    $s_4$ & 0.0075 & 0.0243 & 0.0033 & $-0.0130$\\
+    $s_5$ & 0.0275 & 0.0265 & 0.0134 & 0.0050\\
+    $s_6$ & $-0.0045$ & $-0.0061$ & $-0.0005$ & $-0.0007$\\
+    $s_7$ & $-0.4798$ & 0.2349 & $-2.7932$ & $-0.9486$\\
+    $s_8$ & 0.0376 & 0.0131 & 0.0072 & 0.0506\\
+    $k_{\mathrm{rudders}}$ & --- & --- & 0.0131 & 0.0076\\
+    $k_{\mathrm{brackets}}$ & --- & --- & $-0.0030$ & 0.0036\\
+    $k_{\mathrm{bossings}}$ & --- & --- & 0.0061 & 0.0049\\
+    \hline
+  \end{tabular}
+\end{table}
+
+\margintitle{Luas permukaan basah apendiks}
+Apabila rumus lain digunakan untuk luas permukaan basah lambung, luas permukaan basah apendiks $S_{APP}$ untuk kapal berpropeler ganda dapat didekati berdasarkan rumus berikut (Hollenbach, 1997a):
+\begin{equation}\label{eq:SAPP}
+  S_{APP} \;=\; S\Bigl(p_1 + p_2\exp\Bigl[-\frac{L_{PP}\,T}{1000\,\mathrm{m}^2}\Bigr]\Bigr)
+\end{equation}
+dengan besaran dan konstanta berikut
+\[
+  S = \text{luas permukaan basah lambung tanpa apendiks}
+\]
+\[
+  p_1 = \begin{cases} 0.0325 & \text{sebagai batas atas}\\ 0.0280 & \text{sebagai batas bawah}\end{cases}
+  \qquad
+  p_2 = \begin{cases} 0.045 & \text{sebagai batas atas}\\ 0.010 & \text{sebagai batas bawah}\end{cases}
+\]
+
+% =========================================================================
+%  51.2  Estimasi Tahanan
+% =========================================================================
+\section{Estimasi Tahanan}
+
+Metode Hollenbach membagi tahanan menjadi lima komponen.
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item tahanan gesek $R_F$ tanpa faktor bentuk,
+  \item tahanan sisa $R_R$,
+  \item tunjangan korelasi (correlation allowance) $R_A$,
+  \item tahanan apendiks (appendage) $R_{APP}$, dan
+  \item tahanan lingkungan $R_{\mathrm{env}}$.
+\end{enumerate}
+Koefisien tak berdimensi dihitung untuk setiap komponen.
+
+\subsection{Koefisien tahanan gesek}
+
+\margintitle{Tahanan gesek tanpa faktor bentuk}
+Garis korelasi model--kapal ITTC 1957 digunakan untuk koefisien tahanan gesek.
+\begin{equation}\label{eq:CF}
+  C_F \;=\; \frac{0.075}{\bigl[\log_{10}(Re) - 2\bigr]^2} \tag{2.18}
+\end{equation}
+Bilangan Reynolds $Re$ dihitung berdasarkan panjang perhitungan $L_c$ (51.1) dan viskositas kinematik air laut $\nu = 1.1892\cdot 10^{-6}$ m/s$^2$ pada suhu 15\,$^{\circ}$C.
+\begin{equation}\label{eq:Re}
+  Re \;=\; \frac{v_S\,L_c}{\nu}
+\end{equation}
+
+\subsection{Koefisien tahanan sisa rata-rata}
+
+\margintitle{Tahanan sisa rata-rata}
+Bagian utama dari hampir setiap estimasi tahanan adalah penentuan tahanan sisa atau tahanan gelombang. Karena metode Hollenbach tidak menggunakan faktor bentuk, tahanan sisa mencakup tahanan gelombang serta sebagian besar tahanan tekanan viskos.
+
+Dalam analisis regresinya, Hollenbach (1997a) menemukan bahwa korelasi yang lebih baik antara rumus dan data diperoleh apabila koefisien tahanan sisa didasarkan pada hasil kali lebar dan sarat ($B\,T$), bukan pada luas permukaan basah $S$ seperti lazimnya. Oleh karena itu, koefisien tahanan sisa Hollenbach didefinisikan sebagai
+\begin{equation}\label{eq:CRBT}
+  \CRBT \;=\; \frac{10\,R_R}{\tfrac{1}{2}\,\rho\,v_S^2\,B\,T}
+\end{equation}
+Faktor pengali tambahan 10 menyesuaikan angka desimal sehingga nilai $\CRBT$ umumnya berkisar antara 0.05 hingga 0.3.
+
+Rumus-rumus untuk $\CRBT$ disediakan untuk beberapa kasus:
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item tahanan sisa minimum dan rata-rata untuk kapal berpropeler tunggal pada sarat desain
+  \item tahanan sisa rata-rata untuk kapal berpropeler tunggal pada sarat balas
+  \item tahanan sisa minimum dan rata-rata untuk kapal berpropeler ganda pada sarat desain
+\end{enumerate}
+Perhitungan $\CRBT$ dilakukan dalam dua tahap. Pertama, nilai standar $\CRstd$ ditentukan dan kemudian dikalikan dengan beberapa faktor koreksi.
+
+\margintitle{$C_R$ untuk bentuk lambung standar}
+Nilai standar dihitung menggunakan polinomial parabolik.
+\begin{align}
+  \CRstd \;&=\; b_{11} + b_{12}F_N + b_{13}F_N^2 \notag\\
+  &\quad + \bigl(b_{21} + b_{22}F_N + b_{23}F_N^2\bigr)C_B \label{eq:CRstd}\\
+  &\quad + \bigl(b_{31} + b_{32}F_N + b_{33}F_N^2\bigr)C_B^2 \notag
+\end{align}
+
+\begin{table}[H]
+  \centering
+  \caption{Koefisien untuk perhitungan koefisien tahanan sisa standar dalam metode Hollenbach}
+  \label{tab:cr-b}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}l r r r r r@{}}
+    \hline
+    & \multicolumn{3}{c}{\textbf{tahanan sisa rata-rata}} & \multicolumn{2}{c}{\textbf{tahanan sisa minimum}}\\
+    \cline{2-4}\cline{5-6}
+    & \multicolumn{2}{c}{propeler tunggal} & \multicolumn{1}{c}{propeler ganda} & \multicolumn{1}{c}{propeler tunggal} & \multicolumn{1}{c}{propeler ganda}\\
+    \cline{2-3}\cline{4-4}\cline{5-5}\cline{6-6}
+    & \multicolumn{1}{c}{sarat desain} & \multicolumn{1}{c}{sarat balas} & \multicolumn{1}{c}{sarat desain} & \multicolumn{1}{c}{sarat desain} & \multicolumn{1}{c}{sarat desain}\\
+    \hline
+    $b_{11}$ & $-0.57424$ & $-1.50162$ & $-5.3475$ & $-0.91424$ & 3.27279\\
+    $b_{12}$ & 13.3893 & 12.9678 & 55.6532 & 13.3893 & $-44.1138$\\
+    $b_{13}$ & 90.596 & $-36.7985$ & $-114.905$ & 90.596 & 171.692\\
+    $b_{21}$ & 4.6614 & 5.55536 & 19.2714 & 4.6614 & $-11.5012$\\
+    $b_{22}$ & $-39.721$ & $-45.8815$ & $-192.388$ & $-39.721$ & 166.559\\
+    $b_{23}$ & $-351.483$ & 121.82 & 388.333 & $-351.483$ & $-644.456$\\
+    $b_{31}$ & $-1.14215$ & $-4.33571$ & $-14.3571$ & $-1.14215$ & 12.4626\\
+    $b_{32}$ & $-12.3296$ & 36.0782 & 142.738 & $-12.3296$ & $-179.505$\\
+    $b_{33}$ & 459.254 & $-85.3741$ & $-254.762$ & 459.254 & 680.921\\
+    \hline
+  \end{tabular}
+\end{table}
+
+Polinomial tersebut menggunakan koefisien blok $C_B$ sebagai parameter dan merupakan fungsi dari bilangan Froude khusus
+\begin{equation}\label{eq:FN}
+  F_N \;=\; \frac{v_S}{\sqrt{g\,L_c}}
+\end{equation}
+Perlu dicatat bahwa panjang garis air yang direkomendasikan oleh ITTC telah digantikan oleh panjang perhitungan $L_c$ dari Persamaan~(\ref{eq:Lc}).
+
+Koefisien-koefisien yang diperlukan $b_{ij}$ pada Persamaan~(\ref{eq:CRstd}) tercantum dalam Tabel~\ref{tab:cr-b} untuk semua kasus. Untuk kapal berpropeler tunggal pada sarat desain, koefisien $b_{11}$ bagi tahanan sisa rata-rata dikoreksi untuk kapal dengan koefisien blok lebih kecil dari 0.6 (Hollenbach, 1998a).
+\begin{equation}\label{eq:b11}
+  b_{11} \;=\;
+  \begin{cases}
+    -0.87674 & \text{jika } C_B < 0.49\\[2pt]
+    -0.57424 - 25\bigl(0.6 - C_B\bigr)^2 & \text{jika } 0.49 \le C_B < 0.6\\[2pt]
+    -0.57424 & \text{lihat Tabel~\ref{tab:cr-b}}
+  \end{cases}
+\end{equation}
+Perlu dicatat bahwa koreksi ini hanya berlaku untuk tahanan sisa rata-rata kapal berpropeler tunggal pada sarat desain. Pada semua kasus lainnya, nilai $b_{11}$ dari Tabel~\ref{tab:cr-b} tetap berlaku.
+
+\margintitle{Faktor koreksi}
+Nilai standar tersebut kemudian dikalikan dengan delapan faktor yang merepresentasikan pengaruh tambahan terhadap tahanan sisa.
+\begin{align}
+  \CRBT \;&=\; \CRstd\cdot k_{\Fr}\cdot k_L\cdot k_{BT}\cdot k_{LB}\cdot k_{LL}\cdot k_{AO}\cdot k_{Tr}\cdot k_{Pr} \notag\\
+  &\quad\cdot N_{\mathrm{rudders}}^{a_7}\cdot N_{\mathrm{brackets}}^{a_8}\cdot N_{\mathrm{bossings}}^{a_9}\cdot N_{\mathrm{thrusters}}^{a_{10}} \label{eq:CRBTprod}
+\end{align}
+Faktor-faktor koreksi tersebut adalah:
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Faktor bilangan Froude tinggi $k_{\Fr}$
+
+  Untuk kecepatan kapal yang melebihi bilangan Froude kritis $\Fr_{\mathrm{crit}}$, tahanan gelombang meningkat lebih cepat daripada yang diprediksi oleh Persamaan~(\ref{eq:CRstd}). Dengan estimasi bilangan Froude kritis
+  \begin{equation}\label{eq:Frcrit}
+    \Fr_{\mathrm{crit}} \;=\; d_1 + d_2 C_B + d_3 C_B^2
+  \end{equation}
+  faktor bilangan Froude tinggi didefinisikan sebagai
+  \begin{equation}\label{eq:kFr}
+    k_{\Fr} \;=\;
+    \begin{cases}
+      1 & \text{jika } F_N < \Fr_{\mathrm{crit}}\\[2pt]
+      \Bigl(\dfrac{F_N}{\Fr_{\mathrm{crit}}}\Bigr)^{c_1} & \text{jika } F_N \ge \Fr_{\mathrm{crit}}
+    \end{cases}
+  \end{equation}
+
+  \item Faktor panjang $k_L$
+
+  Tahanan sisa tetap bergantung pada panjang kapal
+  \begin{equation}\label{eq:kL}
+    k_L \;=\; e_1\Bigl(\frac{L_{PP}}{[\mathrm{m}]}\Bigr)^{e_2}
+  \end{equation}
+  $k_L$ jelas harus tak berdimensi. Oleh karena itu, persamaan ini hanya berlaku jika panjang antara garis tegak dimasukkan dalam satuan meter.
+
+  \item Faktor rasio lebar--sarat $k_{BT}$
+  \begin{equation}\label{eq:kBT}
+    k_{BT} \;=\;
+    \begin{cases}
+      (1.99)^{a_1} & \text{jika } \dfrac{B}{T} < 1.99\\[6pt]
+      \Bigl(\dfrac{B}{T}\Bigr)^{a_1} & \text{jika } \dfrac{B}{T} \ge 1.99
+    \end{cases}
+  \end{equation}
+
+  \item Faktor rasio panjang--lebar $k_{LB}$
+  \begin{equation}\label{eq:kLB}
+    k_{LB} \;=\;
+    \begin{cases}
+      \Bigl(\dfrac{L_{PP}}{B}\Bigr)^{a_2} & \text{jika } \dfrac{L_{PP}}{B} \le 7.11\\[6pt]
+      (7.11)^{a_2} & \text{jika } \dfrac{L_{PP}}{B} > 7.11
+    \end{cases}
+  \end{equation}
+
+  \item Faktor rasio panjang basah $k_{LL}$
+  \begin{equation}\label{eq:kLL}
+    k_{LL} \;=\;
+    \begin{cases}
+      \Bigl(\dfrac{L_{OS}}{L_{WL}}\Bigr)^{a_3} & \text{jika } \dfrac{L_{OS}}{L_{WL}} \le 1.05\\[6pt]
+      (1.05)^{a_3} & \text{jika } \dfrac{L_{OS}}{L_{WL}} > 1.05
+    \end{cases}
+  \end{equation}
+
+  \item Faktor panjang gantung buritan (aft overhang) $k_{AO}$
+  \begin{equation}\label{eq:kAO}
+    k_{AO} \;=\;
+    \begin{cases}
+      \Bigl(\dfrac{L_{WL}}{L_{PP}}\Bigr)^{a_4} & \text{jika } \dfrac{L_{WL}}{L_{PP}} \le 1.06\\[6pt]
+      (1.06)^{a_4} & \text{jika } \dfrac{L_{WL}}{L_{PP}} > 1.06
+    \end{cases}
+  \end{equation}
+
+  \item Faktor koreksi trim $k_{Tr}$
+  \begin{equation}\label{eq:kTr}
+    k_{Tr} \;=\; \Bigl[1 + \frac{T_A - T_F}{L_{PP}}\Bigr]^{a_5}
+  \end{equation}
+
+  \item Faktor propeler $k_{Pr}$
+  \begin{equation}\label{eq:kPr}
+    k_{Pr} \;=\;
+    \begin{cases}
+      (0.43)^{a_6} & \text{jika } \dfrac{D}{T_A} < 0.43\\[6pt]
+      \Bigl(\dfrac{D}{T_A}\Bigr)^{a_6} & \text{jika } 0.43 \le \dfrac{D}{T_A} \le 0.84\\[6pt]
+      (0.84)^{a_6} & \text{jika } \dfrac{D}{T_A} > 0.84
+    \end{cases}
+  \end{equation}
+\end{enumerate}
+Konstanta tambahan $a_1$ hingga $e_2$ tercantum pada Tabel~\ref{tab:cr-a}. Perlu dicatat bahwa koefisien $a_1$ dan $a_2$ memiliki tanda yang berbeda dibandingkan makalah Hollenbach karena rasio terkait pada Persamaan~(\ref{eq:kBT}) dan (\ref{eq:kLB}) telah dibalik untuk menyederhanakan notasi.
+
+\margintitle{Rentang bilangan Froude}
+Rumus-rumus tahanan sisa berlaku pada rentang bilangan Froude tertentu $\Fr_{\min} \le F_N \le \Fr_{\max}$ (Hollenbach, 1999).
+\begin{align}
+  \text{batas bawah}\quad \Fr_{\min} \;&=\; \min\bigl(f_1,\; f_1 + f_2(f_3 - C_B)\bigr) \label{eq:Frmin}\\
+  \text{batas atas}\quad \Fr_{\max} \;&=\; g_1 + g_2 C_B + g_3 C_B^2 \label{eq:Frmax}
+\end{align}
+Prediksi untuk bilangan Froude di luar rentang yang ditunjukkan harus ditafsirkan dengan sangat hati-hati dan dikonfirmasi menggunakan metode lain.
+
+\begin{table}[H]
+  \centering
+  \caption{Koefisien untuk faktor koreksi koefisien tahanan sisa standar dalam metode Hollenbach}
+  \label{tab:cr-a}
+  \small
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{@{}l c c c c c@{}}
+    \hline
+    & \multicolumn{3}{c}{\textbf{tahanan sisa rata-rata}} & \multicolumn{2}{c}{\textbf{tahanan sisa minimum}}\\
+    \cline{2-4}\cline{5-6}
+    & \multicolumn{2}{c}{propeler tunggal} & propeler ganda & propeler tunggal & propeler ganda\\
+    \cline{2-3}\cline{4-4}\cline{5-5}\cline{6-6}
+    & sarat desain & sarat balas & sarat desain & sarat desain & sarat desain\\
+    \hline
+    $a_1$ & 0.3382 & 0.7139 & 0.2748 & 0.3382 & 0.2748\\
+    $a_2$ & $-0.8086$ & $-0.2558$ & $-0.5747$ & $-0.8086$ & $-0.5747$\\
+    $a_3$ & $-6.0258$ & $-1.1606$ & $-6.761$ & $-6.0258$ & $-6.761$\\
+    $a_4$ & $-3.5632$ & 0.4534 & $-4.3834$ & $-3.5632$ & $-4.3834$\\
+    $a_5$ & 9.4405 & 11.222 & 8.8158 & 0.0 & 0.0\\
+    $a_6$ & 0.0146 & 0.4524 & $-0.1418$ & 0.0 & 0.0\\
+    $a_7$ & 0.0 & 0.0 & $-0.1258$ & 0.0 & 0.0\\
+    $a_8$ & 0.0 & 0.0 & 0.0481 & 0.0 & 0.0\\
+    $a_9$ & 0.0 & 0.0 & 0.1699 & 0.0 & 0.0\\
+    $a_{10}$ & 0.0 & 0.0 & 0.0728 & 0.0 & 0.0\\
+    \hline
+    $c_1$ & $\Bigl(\dfrac{F_N}{\Fr_{\mathrm{crit}}}\Bigr)$ & $10\,C_B\Bigl(\dfrac{F_N}{\Fr_{\mathrm{crit}}} - 1\Bigr)$ & $\Bigl(\dfrac{F_N}{\Fr_{\mathrm{crit}}}\Bigr)$ & 0.0 & 0.0\\[6pt]
+    \hline
+    $d_1$ & 0.854 & 0.032 & 0.897 & 0.0 & 0.0\\
+    $d_2$ & $-1.228$ & 0.803 & $-1.457$ & 0.0 & 0.0\\
+    $d_3$ & 0.497 & 0.739 & 0.767 & 0.0 & 0.0\\
+    $e_1$ & 2.1701 & 1.9994 & 1.8319 & 1.0 & 1.0\\
+    $e_2$ & $-0.1602$ & $-0.1446$ & $-0.1237$ & 0.0 & 0.0\\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Faktor untuk rumus batas bawah dan batas atas rentang bilangan Froude di mana rumus $C_R$ berlaku}
+  \label{tab:cr-f}
+  \small
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{@{}l c c c c c@{}}
+    \hline
+    & \multicolumn{3}{c}{\textbf{tahanan sisa rata-rata}} & \multicolumn{2}{c}{\textbf{tahanan sisa minimum}}\\
+    \cline{2-4}\cline{5-6}
+    & \multicolumn{2}{c}{propeler tunggal} & propeler ganda & propeler tunggal & propeler ganda\\
+    \cline{2-3}\cline{4-4}\cline{5-5}\cline{6-6}
+    & sarat desain & sarat balas & sarat desain & sarat desain & sarat desain\\
+    \hline
+    $f_1$ & 0.17 & 0.15 & 0.16 & 0.17 & 0.15\\
+    $f_2$ & 0.20 & 0.10 & 0.24 & 0.20 & 0.0\\
+    $f_3$ & 0.60 & 0.50 & 0.60 & 0.60 & 0.0\\
+    $g_1$ & 0.642 & 0.42 & 0.83 & 0.614 & 0.952\\
+    $g_2$ & $-0.635$ & $-0.20$ & $-0.66$ & $-0.717$ & $-1.406$\\
+    $g_3$ & 0.150 & 0.0 & 0.0 & 0.261 & 0.643\\
+    \hline
+  \end{tabular}
+\end{table}
+
+\subsection{Koefisien tahanan sisa minimum}
+
+\margintitle{Tahanan sisa minimum}
+Pada dasarnya, estimasi tahanan skenario terbaik menggunakan rumus yang sama yaitu Persamaan~(\ref{eq:CRstd}) dan (\ref{eq:CRBTprod}) untuk $\CRstd$ dan $\CRBT$. Namun, modifikasi berikut dilakukan terhadap koefisien-koefisiennya:
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Koefisien $b_{ij}$ berubah; lihat Tabel~\ref{tab:cr-b}. Untuk kapal berpropeler tunggal, hanya $b_{11}$ yang berubah. Seluruh koefisien $b_{ij}$ berubah untuk tahanan sisa minimum kapal berpropeler ganda.
+  \item Koefisien $a_5$ dan $a_6$ bernilai nol, yakni tidak ada koreksi untuk trim maupun propeler.
+  \item Tidak dilakukan koreksi untuk bilangan Froude yang lebih tinggi; faktor $k_{\Fr}$ sama dengan satu: $k_{\Fr} = 1$.
+  \item Faktor panjang juga ditetapkan menjadi $k_L = 1$ (masing-masing $e_1 = 1$ dan $e_2 = 0$).
+\end{enumerate}
+Batas bawah dan batas atas untuk bilangan Froude dihitung dengan rumus yang sama tetapi dengan koefisien yang berubah (lihat Tabel~\ref{tab:cr-f}). Untuk bilangan Froude $F_N < \Fr_{\min}$, batas bawah $\Fr_{\min}$ harus digunakan dalam rumus untuk $\CRstd$.
+
+\subsection{Koefisien tahanan sisa}
+
+\margintitle{Koefisien tahanan sisa}
+Sebagaimana disebutkan sebelumnya, koefisien tahanan sisa Hollenbach didasarkan pada luas acuan yang tidak lazim yaitu $B\,T/10$. Oleh karena itu, koefisien $\CRBT$ untuk tahanan sisa rata-rata dan minimum harus diskalakan ulang berdasarkan luas permukaan basah $S$ sebelum dapat dijumlahkan dengan koefisien tahanan lainnya:
+\begin{equation}\label{eq:CR}
+  C_R \;=\; \frac{R_R}{\tfrac{1}{2}\,\rho\,v_S^2\,S} \;=\; \CRBT\,\frac{B\,T}{10\,S}
+\end{equation}
+
+\subsection{Tunjangan korelasi}
+
+\margintitle{Tunjangan korelasi}
+Rumus yang dikembangkan di Schiffbautechnische Versuchsanstalt Wien (Vienna Model Basin) digunakan untuk tunjangan korelasi.
+\begin{equation}\label{eq:CA}
+  C_A \;=\;
+  \begin{cases}
+    \bigl(0.35 - 0.002\,L_{PP}\bigr)10^{-3} & \text{jika } L_{PP} < 175\ \text{m},\ L_{PP}\ \text{dalam meter}\\[2pt]
+    0 & \text{jika } L_{PP} \ge 175\ \text{m}
+  \end{cases}
+\end{equation}
+Rumus ini menghasilkan nilai negatif untuk kapal dengan panjang antara garis tegak lebih dari 175 m. Untuk kasus-kasus tersebut, nilai tunjangan korelasi ditetapkan sama dengan nol.
+
+\subsection{Tahanan apendiks}
+
+Metode Hollenbach mempertimbangkan dua kategori tahanan apendiks yang berbeda:
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item tahanan gesek dan tahanan bentuk dari lunas bilga, sirip stabilisator, serta poros terbuka, penyangga poros, dan bos poros khususnya untuk kapal berpropeler ganda, dan
+  \item tahanan terowongan pendorong melintang apabila ada.
+\end{enumerate}
+Rumus untuk kedua komponen tahanan tersebut diambil dari Holtrop dan Mennen (1982).
+
+\margintitle{Tahanan viskos apendiks}
+Tahanan viskos apendiks diestimasi sebesar
+\begin{equation}\label{eq:RAPP}
+  R_{APP} \;=\; \tfrac{1}{2}\,\rho\,v_S^2\,S_{APP}\,(1 + k_2)_{eq}\,C_F
+\end{equation}
+Faktor ekuivalen $(1 + k_2)_{eq}$ diturunkan dari jumlah berbobot kontribusi masing-masing apendiks dan luas permukaan basah total $S_{APP} = \sum_i S_{APP_i}$ dari seluruh apendiks:
+\begin{equation}\label{eq:k2eq}
+  \bigl(1 + k_2\bigr)_{eq} \;=\; \frac{\sum_i (1 + k_{2i})\,S_{APP_i}}{\sum_i S_{APP_i}}
+\end{equation}
+Faktor bentuk $k_{2i}$ yang sesuai untuk apendiks yang ramping dan mengikuti arah aliran juga tersedia pada Holtrop (1988) dan disajikan kembali pada Tabel 50.2 sebagai pelengkap. Sekali lagi, kemudi dan skeg sudah termasuk dalam estimasi luas permukaan lambung pada metode Hollenbach. Oleh karena itu, keduanya tidak dianggap sebagai bagian dari tahanan apendiks. Persamaan~(\ref{eq:RAPP}) menggunakan koefisien korelasi model--kapal ITTC 1957 $C_F$ (2.18) yang sama dengan tahanan gesek lambung.
+
+\margintitle{Tahanan akibat terowongan pendorong}
+Tahanan akibat pendorong melintang dapat didekati dengan metode Holtrop (Holtrop dan Mennen, 1982):
+\begin{equation}\label{eq:RTH}
+  R_{TH} \;=\; \rho\,v_S^2\,\pi\,d_{TH}^2\,C_{D_{TH}} \tag{50.17}
+\end{equation}
+Koefisien tahanan untuk bukaan pendorong haluan $C_{D_{TH}}$ berada dalam rentang 0.003 hingga 0.012. Hollenbach menyarankan estimasi berikut:
+\begin{equation}\label{eq:CDTH}
+  C_{D_{TH}} \;=\; 0.003 + 0.003\Bigl(\frac{10\,d_{TH}}{T} - 1\Bigr)
+\end{equation}
+Akhirnya, koefisien tahanan apendiks diperoleh dari rumus:
+\begin{equation}\label{eq:CAPP}
+  C_{APP} \;=\; \frac{R_{APP} + R_{TH}}{\tfrac{1}{2}\rho\,v_S^2\,S}
+\end{equation}
+
+\subsection{Tahanan lingkungan}
+
+\margintitle{Tahanan udara}
+Untuk kondisi uji coba pelayaran (trial), tahanan kapal yang bergerak menembus udara diam diestimasi menurut prosedur yang direkomendasikan ITTC (ITTC, 2017).
+\begin{equation}\label{eq:CAAS}
+  C_{AAS} \;=\; C_{DA}\,\frac{\rho_{\mathrm{air}}\,A_{VS}}{\rho\,S}
+\end{equation}
+Nilai standar $C_{DA} = 0.8$ dapat digunakan untuk koefisien hambatan udara apabila data uji terowongan angin tidak tersedia.
+
+Kontribusi tahanan tambahan akibat angin dan gelombang dapat pula dimasukkan di sini untuk mengestimasi tahanan dalam kondisi operasi (service).
+\begin{equation}\label{eq:Cenv}
+  C_{\mathrm{env}} \;=\; C_{AAS}\Bigl[\,+\,C_{\mathrm{wind}} + C_{\mathrm{wave}}\Bigr]
+\end{equation}
+
+\subsection{Tahanan total}
+
+\margintitle{Tahanan rata-rata, minimum, dan maksimum}
+Koefisien tahanan total untuk kapal skala penuh dinyatakan sebagai penjumlahan dari kelima koefisien komponen:
+\begin{align}
+  C_{T_{\mathrm{mean}}} \;&=\; C_F + C_{R_{\mathrm{mean}}} + C_A + C_{APP} + C_{\mathrm{env}} \notag\\
+  C_{T_{\min}} \;&=\; C_F + C_{R_{\min}} + C_A + C_{APP} + C_{\mathrm{env}} \label{eq:CT}\\
+  C_{T_{\max}} \;&=\; h_1\,C_{T_{\mathrm{mean}}} \notag
+\end{align}
+Pastikan koefisien tahanan sisa telah dikonversi ke bentuk standarnya berdasarkan luas permukaan basah $S$. Tentu saja, koefisien tahanan sisa rata-rata digunakan untuk membentuk tahanan total rata-rata dan koefisien tahanan sisa minimum digunakan untuk tahanan total minimum. Estimasi koefisien tahanan total maksimum diperoleh dengan mengalikan koefisien tahanan total rata-rata dengan faktor $h_1 = 1.204$ untuk kapal berpropeler tunggal pada sarat desain, $h_1 = 1.194$ untuk kapal berpropeler tunggal pada sarat balas, dan $h_1 = 1.206$ untuk kapal berpropeler ganda.
+
+\begin{table}[H]
+  \centering
+  \caption{Nilai yang disarankan untuk efisiensi rotatif relatif $\eta_R$, apabila estimasi propulsi didasarkan pada data propeler Seri-B Wageningen (Hollenbach, 1999)}
+  \label{tab:etaR}
+  \small
+  \begin{tabular}{@{}l l c@{}}
+    \hline
+    \textbf{Tipe kapal} & \textbf{Sarat} & \textbf{Rata-rata $\eta_R$}\\
+    \hline
+    propeler tunggal & desain & 1.009\\
+    propeler tunggal & balas & 1.000\\
+    propeler ganda & desain & 0.981\\
+    \hline
+  \end{tabular}
+\end{table}
+
+Tahanan air tenang total dihitung dengan cara yang lazim menggunakan masing-masing koefisien tahanan total.
+\begin{equation}\label{eq:RT}
+  R_T \;=\; \tfrac{1}{2}\,\rho\,v_S^2\,S\,C_T
+\end{equation}
+Nilai batas tahanan minimum dan maksimum tidak akan terlampaui dengan probabilitas sebesar 95\%.
+
+% =========================================================================
+%  51.3  Parameter Interaksi Lambung--Propeler
+% =========================================================================
+\section{Parameter Interaksi Lambung--Propeler}
+
+Perlu diingat bahwa tahanan yang diestimasi adalah untuk kondisi uji coba pelayaran (trial) dan untuk kapal tanpa propulsor. Untuk menggabungkan hasil estimasi tahanan dengan data dari uji air terbuka (propeler tanpa kapal), kita harus menentukan perubahan sifat lambung dan propeler ketika propeler bekerja di belakang lambung. Parameter yang digunakan untuk menggambarkan interaksi lambung--propeler ini adalah:
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item efisiensi rotatif relatif $\eta_R$,
+  \item fraksi pengurangan gaya dorong (thrust deduction) $t$, dan
+  \item fraksi arus ikut (wake) $w$.
+\end{enumerate}
+Hollenbach menemukan bahwa efisiensi rotatif relatif $\eta_R$ dan fraksi pengurangan gaya dorong $t$ menunjukkan korelasi yang sangat kecil terhadap ukuran utama kapal. Keduanya bergantung pada detail bentuk buritan kapal.
+
+\subsection{Efisiensi rotatif relatif}
+
+\margintitle{Efisiensi rotatif relatif}
+Karena kurangnya korelasi antara efisiensi rotatif relatif dan ukuran utama kapal, Hollenbach mengusulkan nilai konstan untuk efisiensi $\eta_R$ berdasarkan tipe kapal dan saratnya. Hollenbach (1997a) mencatat bahwa efisiensi propeler stok yang digunakan dalam uji propulsi memengaruhi hasil tersebut. Jika propeler stok memiliki efisiensi yang lebih rendah dibandingkan propeler Seri-B Wageningen yang sebanding, efisiensi rotatif relatif akan menjadi lebih besar dan sebaliknya.
+
+Apabila estimasi propulsi didasarkan pada propeler Seri-B Wageningen, nilai-nilai pada Tabel~\ref{tab:etaR} dapat digunakan untuk efisiensi rotatif relatif.
+
+% =========================================================================
+%  TAHAP 2 -- halaman 13--23 PDF sumber
+% =========================================================================
+\subsection{Fraksi pengurangan gaya dorong (thrust deduction)}
+
+\begin{table}[H]
+  \centering
+  \caption{Nilai yang disarankan untuk fraksi pengurangan gaya dorong $t$ (Hollenbach, 1999)}
+  \label{tab:t}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}l l l c r@{}}
+    \hline
+    \textbf{Tipe kapal} & \textbf{Kondisi} & \textbf{Susunan apendiks} & $\boldsymbol{t}$ & \textbf{Simpangan baku}\\
+    \hline
+    propeler tunggal & desain & --- & 0.190 & 20.4\%\\
+    propeler tunggal & balas & --- & 0.195 & 26.1\%\\
+    propeler ganda & desain & kemudi ganda, penyangga poros & 0.150 & 29.1\%\\
+    propeler ganda & desain & kemudi ganda, skeg ganda & 0.186 & 22.4\%\\
+    propeler ganda & desain & kemudi tunggal, penyangga poros & 0.130 & 36.0\%\\
+    propeler ganda & desain & kemudi tunggal, bos poros & 0.113 & 34.5\%\\
+    \hline
+  \end{tabular}
+\end{table}
+
+\margintitle{Fraksi pengurangan gaya dorong}
+Karena tidak ditemukan korelasi antara ukuran utama dan fraksi pengurangan gaya dorong dari hasil uji model, Hollenbach (1999) menyarankan penggunaan nilai konstan untuk $t$ pada tahap perancangan awal sesuai Tabel~\ref{tab:t}.
+
+Karena fraksi pengurangan gaya dorong tampaknya tidak menunjukkan efek viskos yang signifikan, nilai $t$ diterapkan pada kapal skala penuh tanpa koreksi. Simpangan baku yang tercantum untuk fraksi pengurangan gaya dorong menunjukkan bahwa terdapat ketidakpastian yang cukup besar pada nilai-nilai tersebut. Namun, hal ini sama sekali tidak berarti bahwa rumus yang lebih kompleks -- seperti yang disajikan oleh Holtrop (1984) -- lebih akurat.
+
+\subsection{Fraksi arus ikut (wake)}
+
+\margintitle{Efisiensi lambung model}
+Hollenbach tidak menyertakan rumus eksplisit untuk fraksi arus ikut $w$. Sebagai gantinya, ia mengembangkan rumus untuk efisiensi lambung $\eta_{HM}$ pada skala model. Efisiensi lambung menggabungkan pengaruh fraksi arus ikut $w_{TM}$ dan fraksi pengurangan gaya dorong $t$.
+\begin{equation}\label{eq:etaHM}
+  \eta_{HM} \;=\; \frac{1 - t}{1 - w_{TM}}
+\end{equation}
+Menurut metode Hollenbach, efisiensi lambung model untuk kapal berpropeler tunggal pada sarat desain diberikan oleh
+\begin{equation}\label{eq:etaHMdesign}
+  \eta_{HM} \;=\; 0.948\,C_B^{0.3977}\Bigl(\frac{R_{T\mathrm{mean}}}{R_T}\Bigr)^{-0.58}\Bigl(\frac{B}{T}\Bigr)^{0.1727}\Bigl(\frac{D^2}{B\,T}\Bigr)^{-0.1334} \qquad\text{(desain)}
+\end{equation}
+dan pada kondisi balas oleh:
+\begin{equation}\label{eq:etaHMballast}
+  \eta_{HM} \;=\; 1.055\,C_B^{1.0099}\Bigl(\frac{L_{PP}}{B}\Bigr)^{0.2991}\Bigl(\frac{L_{WL}}{L_{PP}}\Bigr)^{-3.2806}\Bigl(\frac{D}{T}\Bigr)^{-0.2317} \qquad\text{(balas)}
+\end{equation}
+Untuk kapal berpropeler ganda pada kondisi desain, rumus berikut harus digunakan.
+\begin{equation}\label{eq:etaHMtwin}
+  \eta_{HM} \;=\; C\,C_B^{0.1202}\Bigl(\frac{D}{T}\Bigr)^{-0.0285} \qquad\text{(propeler ganda)}
+\end{equation}
+Pada rumus-rumus di atas, $B$ adalah lebar tercetak kapal, $D$ adalah diameter propeler, $L_{PP}$ adalah panjang antara garis tegak, $L_{WL}$ adalah panjang garis air, dan $T$ adalah sarat tercetak rata-rata.
+
+\begin{table}[H]
+  \centering
+  \caption{Nilai yang disarankan untuk konstanta $C$ bagi efisiensi lambung model kapal berpropeler ganda (Hollenbach, 1999)}
+  \label{tab:C}
+  \small
+  \begin{tabular}{@{}l l l c@{}}
+    \hline
+    \textbf{Tipe kapal} & \textbf{Kondisi} & \textbf{Susunan apendiks} & \textbf{Nilai $C$}\\
+    \hline
+    propeler ganda & desain & kemudi ganda, penyangga poros & 1.125\\
+    propeler ganda & desain & kemudi ganda, skeg ganda & 1.224\\
+    propeler ganda & desain & kemudi tunggal, penyangga poros & 1.086\\
+    propeler ganda & desain & kemudi tunggal, bos poros & 1.096\\
+    \hline
+  \end{tabular}
+\end{table}
+
+Faktor $R_{T\mathrm{mean}}/R_T$ dalam estimasi efisiensi lambung untuk kapal berpropeler tunggal dimaksudkan untuk menyesuaikan prediksi propulsi terhadap tingkat keyakinan yang bervariasi dalam estimasi tahanan. Jika terdapat indikasi (dari perbandingan dengan kapal serupa atau metode lain) bahwa tahanan aktual lebih dekat ke $R_{T\mathrm{minimum}}$ daripada estimasi $R_{T\mathrm{mean}}$, faktor tersebut menjadi $R_{T\mathrm{mean}}/R_{T\mathrm{minimum}} > 1$. Jika Anda menilai $R_{T\mathrm{mean}}$ terlalu optimistis, faktor tersebut dapat berupa $R_{T\mathrm{mean}}/R_{T\mathrm{maximum}} < 1$ atau nilai di antaranya. Apabila tidak ada data tambahan yang tersedia, gunakan $R_{T\mathrm{mean}}/R_T = 1$.
+
+Faktor $C$ dalam rumus $\eta_{HM}$ untuk kapal berpropeler ganda harus diambil dari Tabel~\ref{tab:C}.
+
+\margintitle{Fraksi arus ikut model}
+Setelah efisiensi lambung model ditentukan, kita menghitung fraksi arus ikut $w_{TM}$ dari model. Menyelesaikan Persamaan~(\ref{eq:etaHM}) untuk fraksi arus ikut menghasilkan
+\begin{equation}\label{eq:wTM}
+  w_{TM} \;=\; 1 - \frac{1 - t}{\eta_{HM}}
+\end{equation}
+Subskrip tambahan $T$ pada fraksi arus ikut merujuk pada identitas gaya dorong (thrust identity) yang lazim diasumsikan dalam evaluasi uji gerak sendiri (self-propulsion test).
+
+\margintitle{Fraksi arus ikut kapal skala penuh}
+Berbeda dengan fraksi pengurangan gaya dorong, fraksi arus ikut dipengaruhi oleh lapisan batas viskos lambung kapal. Oleh karena itu, nilai model harus disesuaikan untuk kapal skala penuh. Mengikuti rumus yang diberikan oleh Metode Prediksi Kinerja ITTC 1978, fraksi arus ikut skala penuh $w_{TS}$ dinyatakan sebagai
+\begin{equation}\label{eq:wTS}
+  w_{TS} \;=\; (t + 0.04) + \Bigl(w_{TM} - (t + 0.04)\Bigr)\Bigl[\frac{C_{FS} + C_A}{C_{FM}}\Bigr]
+\end{equation}
+Fraksi pengurangan gaya dorong digunakan untuk merepresentasikan fraksi arus ikut potensial $w_p$. Suku penambah 0.04 memperhitungkan pengaruh daun kemudi terhadap arus ikut (nilai yang disarankan ITTC). Selisih $\bigl(w_{TM} - (t + 0.04)\bigr)$ merupakan pendekatan dari arus ikut gesek $w_f$ yang diskalakan oleh rasio gaya gesek $\dfrac{C_{FS} + C_A}{C_{FM}}$ antara kapal skala penuh dan model.
+
+\margintitle{Garis korelasi model--kapal ITTC 1957}
+Jelas bahwa kita memerlukan bilangan Reynolds $Re_M$ untuk model guna menghitung koefisien korelasi model--kapal ITTC 1957 $C_{FM}$ bagi model tersebut. Menurut Hollenbach, bilangan Reynolds didasarkan pada panjang garis air dan viskositas kinematik air tawar pada suhu 15\,$^{\circ}$C.
+\begin{equation}\label{eq:CFM}
+  C_{FM} \;=\; \frac{0.075}{\bigl(\log_{10}(Re_M) - 2\bigr)^2} \qquad\text{dengan}\quad Re_M \;=\; \frac{v_M\,L_{WL_M}}{\nu_M}
+\end{equation}
+Hollenbach (1999) menyatakan bahwa Persamaan~(\ref{eq:etaHMdesign}), (\ref{eq:etaHMballast}), dan (\ref{eq:etaHMtwin}) berlaku untuk model dengan panjang $L_{PP_M} = 6.5$ m.
+
+Dengan menggunakan panjang antara garis tegak $L_{PP}$ yang aktual dari proyek kapal kita, kita menurunkan skala model virtual kita
+\begin{equation}\label{eq:lambda}
+  \lambda_{\mathrm{virtual}} \;=\; \frac{L_{PP}}{L_{PP_M}} \;=\; \frac{L_{PP}}{6.5\ \mathrm{m}}
+\end{equation}
+Berdasarkan skala virtual tersebut, kita memperoleh panjang garis air dan kecepatan model virtual.
+\begin{align}
+  L_{WL_M} \;&=\; L_{WL}/\lambda_{\mathrm{virtual}} \label{eq:LWLM}\\
+  v_M \;&=\; v_S\big/\sqrt{\lambda_{\mathrm{virtual}}} \label{eq:vM}
+\end{align}
+Dengan mengasumsikan air tawar pada suhu 15\,$^{\circ}$C, kita mengambil viskositas kinematik dari tabel sifat air ITTC dan menghitung $Re_M$, $C_{FM}$, serta fraksi arus ikut skala penuh $w_{TS}$ (\ref{eq:wTS}).
+
+\margintitle{Efisiensi lambung kapal skala penuh}
+Dari fraksi arus ikut skala penuh, diperoleh efisiensi lambung skala penuh.
+\begin{equation}\label{eq:etaHS}
+  \eta_{HS} \;=\; \frac{1 - t}{1 - w_{TS}}
+\end{equation}
+
+% =========================================================================
+%  51.4  Contoh Estimasi Tahanan dan Propulsi
+% =========================================================================
+\section{Contoh Estimasi Tahanan dan Propulsi}
+
+Akhirnya, kita mengulangi estimasi tahanan dan propulsi untuk kapal peti kemas 1000 TEU dari Subbab 31.3 dan 50.3 menggunakan rumus-rumus yang disajikan dalam bab ini.
+
+\subsection{Pelengkapan parameter input}
+
+\margintitle{Panjang kapal}
+Ukuran utama untuk contoh ini tercantum pada Tabel 31.5 dan 50.6. Sebagaimana dinyatakan pada Persamaan~(50.44) di bab sebelumnya, panjang garis air adalah $L_{WL} = 147.7$ m. Panjang sepanjang permukaan basah adalah $L_{OS} = 151.0$ m. Panjang perhitungan $L_c$ (\ref{eq:Lc}) adalah $L_c = 149.0$ m dan digunakan untuk menghitung bilangan Froude $F_N$ (\ref{eq:FN}).
+
+\margintitle{Parameter tak berdimensi}
+Koefisien blok kapal berdasarkan panjang antara garis tegak $L_{PP}$ adalah
+\begin{equation}\label{eq:CBex}
+  C_B \;=\; \frac{V}{L_{PP}\,B\,T} \;=\; 0.6613
+\end{equation}
+Rasio tak berdimensi berikut berlaku:
+\begin{equation}\label{eq:ratios}
+  \begin{aligned}
+    \frac{L_{PP}}{B} &= 6.0417 & \qquad \frac{B}{T} &= 2.9268\\[4pt]
+    \frac{D}{T_A} &= 0.5972 & \qquad \frac{L_{PP}}{\sqrt[3]{V}} &= 5.5668
+  \end{aligned}
+\end{equation}
+Pada kondisi desainnya, kapal mengapung dengan lunas rata (even keel); oleh karena itu, $T_A = T$. Rasio-rasio yang dihasilkan berada dalam batas yang ditetapkan pada Tabel~\ref{tab:limits}.
+
+\begin{table}[H]
+  \centering
+  \caption{Koefisien tahanan sisa untuk kasus tahanan minimum dan rata-rata}
+  \label{tab:cr-ex}
+  \small
+  \setlength{\tabcolsep}{3pt}
+  \textbf{Faktor konstan}\\[3pt]
+  \begin{tabular}{@{}l c c c c c c c@{}}
+    \hline
+    & $k_L$ & $k_{BT}$ & $k_{BL}$ & $k_{LL}$ & $k_{AO}$ & $k_{Pr}$ & $k_{Tr}$\\
+    \hline
+    Faktor $C_{R_{BT}}$ minimum: & 1.0000 & 1.4379 & 0.2335 & 0.8753 & 0.9364 & 1.0000 & 1.0000\\
+    Faktor $C_{R_{BT}}$ rata-rata: & 0.9778 & 1.4379 & 0.2335 & 0.8753 & 0.9364 & 0.9925 & 1.0000\\
+    \hline
+  \end{tabular}\\[8pt]
+  \textbf{Hasil bergantung kecepatan}\\[3pt]
+  \begin{tabular}{@{}c c | c c c c | c c c c@{}}
+    \hline
+    & & \multicolumn{4}{c|}{tahanan sisa minimum} & \multicolumn{4}{c}{tahanan sisa rata-rata}\\
+    $v_S$ & $F_N$ & $C_{R_{\mathrm{std}}}$ & $k_{Fr}$ & $C_{R_{BT}}$ & $C_{R_{\min}}$ & $C_{R_{\mathrm{std}}}$ & $k_{Fr}$ & $C_{R_{BT}}$ & $C_R$\\
+    {[kn]} & {[$-$]} & {[$-$]} & {[$-$]} & {[$-$]} & {[$10^{-3}$]} & {[$-$]} & {[$-$]} & {[$-$]} & {[$10^{-3}$]}\\
+    \hline
+    15.0 & 0.2019 & 0.3851 & 1.0000 & 0.1060 & 0.4741 & 0.7251 & 1.0000 & 0.1937 & 0.8663\\
+    15.5 & 0.2086 & 0.4251 & 1.0000 & 0.1170 & 0.5234 & 0.7651 & 1.0000 & 0.2044 & 0.9141\\
+    16.0 & 0.2153 & 0.4705 & 1.0000 & 0.1295 & 0.5792 & 0.8105 & 1.0000 & 0.2165 & 0.9683\\
+    16.5 & 0.2221 & 0.5212 & 1.0000 & 0.1435 & 0.6417 & 0.8612 & 1.0000 & 0.2300 & 1.0289\\
+    17.0 & 0.2288 & 0.5773 & 1.0000 & 0.1589 & 0.7107 & 0.9173 & 1.0000 & 0.2450 & 1.0959\\
+    17.5 & 0.2355 & 0.6387 & 1.0000 & 0.1758 & 0.7863 & 0.9787 & 1.0000 & 0.2614 & 1.1692\\
+    18.0 & 0.2422 & 0.7055 & 1.0000 & 0.1942 & 0.8685 & 1.0455 & 1.0000 & 0.2792 & 1.2490\\
+    18.5 & 0.2490 & 0.7775 & 1.0000 & 0.2140 & 0.9572 & 1.1175 & 1.0000 & 0.2985 & 1.3351\\
+    19.0 & 0.2557 & 0.8550 & 1.0000 & 0.2353 & 1.0526 & 1.1950 & 1.0000 & 0.3192 & 1.4276\\
+    \hline
+  \end{tabular}
+\end{table}
+
+\margintitle{Luas permukaan}
+Untuk perhitungan, kita menggunakan luas permukaan basah yang diberikan sebesar $S = 4400.0$ m$^2$. Estimasi luas permukaan basah menurut Persamaan~(\ref{eq:k}) dan (\ref{eq:S}) menghasilkan:
+\begin{equation}\label{eq:Sex}
+  k = 0.75938 \qquad S = 4448.453\ \mathrm{m}^2 \quad\text{(estimasi)}
+\end{equation}
+Nilai estimasi tersebut hanya menyimpang sebesar 1.1\% dari nilai aktual. Untuk luas penampang melintang di atas garis air, kita kembali menggunakan $A_V = 383.76$ m$^2$.
+
+\subsection{Estimasi daya penggerak}
+
+\margintitle{Tahanan sisa}
+Estimasi tahanan dimulai dengan perhitungan koefisien tahanan sisa. Tidak seperti prosedur lain, metode Hollenbach memberikan nilai untuk koefisien tahanan sisa minimum (skenario terbaik) dan rata-rata. Rumus dan koefisien yang diperlukan dinyatakan pada Subbab 51.2.2, 51.2.3, dan 51.2.4. Bilangan Froude $F_N$ tetap berada dalam batas yang diberikan oleh Persamaan~(\ref{eq:Frmin}) dan (\ref{eq:Frmax}) untuk estimasi tahanan sisa rata-rata: $0.1577 < F_N < 0.2877$. Pada skenario terbaik (minimum) $C_R$, bilangan Froude tertinggi melampaui batas atas masing-masing kurang dari 1\%. Hal ini dapat diabaikan karena hanya berlaku untuk nilai di atas kecepatan desain. Tabel~\ref{tab:cr-ex} mencantumkan faktor konstan, faktor yang bergantung pada kecepatan, serta nilai akhir koefisien tahanan sisa untuk kapal contoh.
+
+\margintitle{Tunjangan korelasi dan tahanan lingkungan}
+Persamaan~(\ref{eq:CA}) dan (\ref{eq:CAAS}) digunakan untuk mengestimasi tunjangan korelasi dan tahanan udara.
+\begin{equation}\label{eq:CAex}
+  C_A = 0.06\cdot 10^{-3} \qquad C_{\mathrm{env}} = C_{AAS} = 0.0833\cdot 10^{-3}
+\end{equation}
+
+\begin{table}[H]
+  \centering
+  \caption{Koefisien tahanan untuk kapal contoh dengan metode Hollenbach}
+  \label{tab:CT-ex}
+  \small
+  \setlength{\tabcolsep}{3pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{c c c c c c c | c c c}
+    \hline
+    $v_S$ & $v_S$ & $Fr$ & $C_{R_{\min}}$ & $C_R$ & $C_F$ & $C_{APP}$ & $C_{T_{\min}}$ & $C_T$ & $C_{T_{\max}}$\\
+    {[kn]} & {[m/s]} & {[$-$]} & {[$10^{-3}$]} & {[$10^{-3}$]} & {[$10^{-3}$]} & {[$10^{-3}$]} & {[$10^{-3}$]} & {[$10^{-3}$]} & {[$10^{-3}$]}\\
+    \hline
+    15.0 & 7.717 & 0.2019 & 0.4741 & 0.8663 & 1.5370 & 0.0254 & 2.1799 & 2.5720 & 3.0967\\
+    15.5 & 7.974 & 0.2086 & 0.5234 & 0.9141 & 1.5308 & 0.0253 & 2.2228 & 2.6135 & 3.1467\\
+    16.0 & 8.231 & 0.2153 & 0.5792 & 0.9683 & 1.5248 & 0.0252 & 2.2725 & 2.6616 & 3.2046\\
+    16.5 & 8.488 & 0.2221 & 0.6417 & 1.0289 & 1.5190 & 0.0251 & 2.3291 & 2.7163 & 3.2704\\
+    17.0 & 8.746 & 0.2288 & 0.7107 & 1.0959 & 1.5134 & 0.0250 & 2.3924 & 2.7776 & 3.3442\\
+    17.5 & 9.003 & 0.2355 & 0.7863 & 1.1692 & 1.5080 & 0.0250 & 2.4625 & 2.8455 & 3.4260\\
+    18.0 & 9.260 & 0.2422 & 0.8685 & 1.2490 & 1.5028 & 0.0249 & 2.5394 & 2.9199 & 3.5156\\
+    18.5 & 9.517 & 0.2490 & 0.9572 & 1.3351 & 1.4977 & 0.0248 & 2.6230 & 3.0009 & 3.6131\\
+    19.0 & 9.774 & 0.2557 & 1.0526 & 1.4276 & 1.4928 & 0.0247 & 2.7134 & 3.0885 & 3.7185\\
+    \hline
+  \end{tabular}}\\[3pt]
+  {\footnotesize Koefisien tahanan total mencakup nilai konstan $C_{\mathrm{env}} = 0.0833\cdot 10^{-3}$.}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Perbandingan estimasi tahanan air tenang total}
+  \label{tab:RT-cmp}
+  \small
+  \setlength{\tabcolsep}{3pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{c c c c c c | c c | c c}
+    \hline
+    & \multicolumn{5}{c|}{Hollenbach} & \multicolumn{2}{c|}{\begin{tabular}[b]{@{}c@{}}Guldhammer\\dan Harvald\\Tabel 31.13\end{tabular}} & \multicolumn{2}{c}{\begin{tabular}[b]{@{}c@{}}Holtrop\\dan Mennen\\Tabel 50.9\end{tabular}}\\
+    $v_S$ & $Fr$ & $Re$ & $R_{T_{\min}}$ & $R_T$ & $R_{T_{\max}}$ & $Fr$ & $R_T$ & $Fr$ & $R_T$\\
+    {[kn]} & {[$-$]} & {[$-$]} & {[kN]} & {[kN]} & {[kN]} & {[$-$]} & {[kN]} & {[$-$]} & {[kN]}\\
+    \hline
+    15.0 & 0.2019 & 966854468.0 & 293.00 & 345.71 & 416.24 & 0.2005 & 335.62 & 0.2028 & 386.98\\
+    15.5 & 0.2086 & 999082950.3 & 319.02 & 375.10 & 451.62 & 0.2072 & 362.25 & 0.2095 & 419.21\\
+    16.0 & 0.2153 & 1031311432.5 & 347.54 & 407.04 & 490.08 & 0.2139 & 391.03 & 0.2163 & 454.37\\
+    16.5 & 0.2221 & 1063539914.8 & 378.80 & 441.78 & 531.90 & 0.2205 & 422.36 & 0.2230 & 492.70\\
+    17.0 & 0.2288 & 1095768397.1 & 413.04 & 479.54 & 577.37 & 0.2272 & 456.82 & 0.2298 & 534.07\\
+    17.5 & 0.2355 & 1127996879.3 & 450.52 & 520.58 & 626.78 & 0.2339 & 495.13 & 0.2366 & 578.14\\
+    18.0 & 0.2422 & 1160225361.6 & 491.51 & 565.16 & 680.45 & 0.2406 & 538.28 & 0.2433 & 625.06\\
+    18.5 & 0.2490 & 1192453843.9 & 536.29 & 613.56 & 738.72 & 0.2473 & 592.72 & 0.2501 & 675.88\\
+    19.0 & 0.2557 & 1224682326.1 & 585.16 & 666.05 & 801.92 & 0.2540 & 662.39 & 0.2568 & 732.51\\
+    \hline
+  \end{tabular}}
+\end{table}
+
+Keduanya diasumsikan tidak bergantung pada kecepatan kapal. Komponen tahanan apendiks telah ditambahkan untuk lunas bilga. Untuk rumus (50.18) yang diberikan oleh Holtrop dan Mennen (1982), digunakan luas $S_{APP} = 52.0$ m$^2$ dan faktor bentuk $k_2 = 0.4$. Selanjutnya, tahanan apendiks berdimensi dikonversi menjadi koefisien tak berdimensi dengan Persamaan~(\ref{eq:CAPP}).
+
+\margintitle{Koefisien tahanan}
+Koefisien tahanan yang diestimasi tercantum pada Tabel~\ref{tab:CT-ex}. Koefisien tahanan total maksimum diperoleh dengan mengalikan koefisien tahanan total rata-rata dengan faktor $h_1 = 1.204$ (lihat Subbab 51.2.8).
+
+\margintitle{Perbandingan estimasi tahanan}
+Tabel~\ref{tab:RT-cmp} dan Gambar~\ref{fig:RT} membandingkan estimasi tahanan total yang diperoleh dengan ketiga metode yang disajikan dalam buku ini: Hollenbach, Guldhammer dan Harvald (Bab 31), serta Holtrop dan Mennen (Bab 50). Bilangan Froude sedikit berbeda karena masing-masing metode menggunakan panjang acuan yang berbeda. Semua estimasi berada dalam rentang yang dibatasi oleh tahanan minimum dan maksimum yang diprediksi oleh metode Hollenbach. Estimasi Holtrop dan Mennen lebih tinggi daripada tahanan total rata-rata oleh Hollenbach. Estimasi Guldhammer dan Harvald mendekati hasil Hollenbach tetapi menunjukkan kenaikan yang lebih curam di bagian akhir rentang bilangan Froude. Pada kecepatan desain 17.5 kn, estimasi Guldhammer dan Harvald sebenarnya 4.9\% lebih rendah daripada Hollenbach. Namun, karena panjang acuan yang lebih besar dan akibatnya bilangan Froude yang sedikit lebih kecil, kurva tahanan Guldhammer dan Harvald tampak berada di atas kurva tahanan rata-rata Hollenbach. Estimasi tahanan Holtrop dan Mennen berada sekitar 11\% di atas hasil Hollenbach pada kecepatan desain. Penyimpangan semacam ini cukup lazim terjadi antarberbagai metode.
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig51-1-resistance-comparison}}
+  \caption{Perbandingan estimasi tahanan total untuk metode Hollenbach, Guldhammer dan Harvald, serta Holtrop dan Mennen}
+  \label{fig:RT}
+\end{figure}
+
+\margintitle{Fraksi pengurangan gaya dorong, efisiensi rotatif relatif}
+Metode Hollenbach menetapkan nilai konstan untuk fraksi pengurangan gaya dorong $t$ dan efisiensi rotatif relatif $\eta_R$. Dari Tabel~\ref{tab:etaR} dan \ref{tab:t} kita peroleh
+\[
+  \eta_R = 1.009 \qquad\text{dan}\qquad t = 0.19
+\]
+Estimasi daya penggerak dengan metode Holtrop dan Mennen menghasilkan efisiensi rotatif relatif $\eta_R = 0.9940$ dan fraksi pengurangan gaya dorong $t = 0.1983$ (Subbab 50.3.3). Andersen dan Guldhammer (1986) menggunakan efisiensi rotatif relatif $\eta_R = 1.0$ dan dari Persamaan~(34.15) diperoleh fraksi pengurangan gaya dorong $t = 0.2019$. Meskipun nilai pengurangan gaya dorong cukup bervariasi di antara ketiga metode tersebut, faktor $1/(1 - t)$ yang dihasilkan untuk gaya dorong yang dibutuhkan hanya bervariasi sekitar 1.5\%.
+
+\margintitle{Fraksi arus ikut skala penuh}
+Panjang garis air dari suatu model virtual diperlukan untuk mengestimasi fraksi arus ikut skala penuh. Menurut Persamaan~(\ref{eq:lambda}), skala model virtual $\lambda_{\mathrm{virtual}} = 22.3077$ diperoleh untuk panjang antara garis tegak $L_{PP} = 145$ m. Dengan demikian, panjang garis air model virtual adalah $L_{WL_M} = 6.6210$ m. Kecepatan model $v_M$ yang bersesuaian dengan kecepatan skala penuh yang diteliti diperoleh dari Persamaan~(\ref{eq:vM}). Berdasarkan $L_{WL_M}$ dan $v_M$, bilangan Reynolds untuk model $Re_M$ dihitung, diikuti oleh koefisien gesek $C_{FM}$ untuk model (\ref{eq:CFM}). Setelah $C_{FM}$ diketahui, fraksi arus ikut model dikoreksi ke kapal skala penuh melalui Persamaan~(\ref{eq:wTS}).
+
+Efisiensi lambung model diperlakukan sebagai konstanta yang tidak bergantung pada kecepatan selama faktor $R_{T\mathrm{mean}}/R_T$ konstan. Karena tidak ada panduan lain, kita menggunakan $R_{T\mathrm{mean}}/R_T = 1$. Efisiensi lambung dan fraksi arus ikut yang diestimasi pada skala model adalah:
+\[
+  \eta_{HM} = 1.28179 \qquad\qquad w_{TM} = 0.36807
+\]
+
+\begin{table}[H]
+  \centering
+  \caption{Prediksi fraksi arus ikut model dan skala penuh}
+  \label{tab:wake}
+  \small
+  \setlength{\tabcolsep}{3pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{c c c c c c c | c}
+    \hline
+    & \multicolumn{6}{c|}{Hollenbach} & \begin{tabular}[b]{@{}c@{}}H dan M\\Tabel\\50.10\end{tabular}\\
+    $v_S$ & $v_S$ & $v_M$ & $Re_M$ & $C_F + C_A$ & $C_{FM}$ & $w_{TS}$ & $w_{TS}$\\
+    {[kn]} & {[m/s]} & {[m/s]} & {[$-$]} & {[$10^{-3}$]} & {[$10^{-3}$]} & {[$-$]} & {[$-$]}\\
+    \hline
+    15.0 & 7.717 & 1.634 & 9500732.4 & 1.59703 & 3.02687 & 0.30285 & 0.26959\\
+    15.5 & 7.974 & 1.688 & 9817423.5 & 1.59079 & 3.00963 & 0.30298 & 0.26942\\
+    16.0 & 8.231 & 1.743 & 10134114.6 & 1.58477 & 2.99307 & 0.30311 & 0.26926\\
+    16.5 & 8.488 & 1.797 & 10450805.7 & 1.57898 & 2.97715 & 0.30323 & 0.26911\\
+    17.0 & 8.746 & 1.852 & 10767496.8 & 1.57339 & 2.96183 & 0.30335 & 0.26896\\
+    17.5 & 9.003 & 1.906 & 11084187.9 & 1.56799 & 2.94707 & 0.30346 & 0.26882\\
+    18.0 & 9.260 & 1.961 & 11400878.9 & 1.56277 & 2.93282 & 0.30357 & 0.26868\\
+    18.5 & 9.517 & 2.015 & 11717570.0 & 1.55772 & 2.91907 & 0.30368 & 0.26854\\
+    19.0 & 9.774 & 2.069 & 12034261.1 & 1.55283 & 2.90578 & 0.30378 & 0.26841\\
+    \hline
+  \end{tabular}}
+\end{table}
+
+Tabel~\ref{tab:wake} merangkum nilai-nilai lainnya untuk prediksi fraksi arus ikut skala penuh berdasarkan Persamaan~(\ref{eq:wTS}). Sebagai perbandingan, kolom terakhir pada Tabel~\ref{tab:wake} menampilkan kembali hasil dari Tabel 50.10 yang diperoleh dengan metode Holtrop dan Mennen. Persamaan~(34.8) oleh Andersen dan Guldhammer (1986) menghasilkan fraksi arus ikut skala penuh yang jauh lebih kecil yaitu $w_S = 0.21661$ apabila nilai model dikonversi dengan faktor yang disarankan sebesar 0.7 yang berlaku untuk kondisi uji coba pelayaran (trial).
+
+\margintitle{Titik gerak sendiri}
+Dalam metode Hollenbach, analisis propulsi daya skala penuh dari Subbab 44.2 diulang sebanyak tiga kali karena gaya dorong yang dibutuhkan akan berbeda untuk kasus tahanan minimum, rata-rata, dan maksimum. Hasil terperinci hanya disajikan untuk kasus tahanan rata-rata. Tabel~\ref{tab:selfprop} merangkum data untuk analisis titik gerak sendiri (self-propulsion point) berdasarkan estimasi tahanan total rata-rata. Karakteristik propeler Seri-B Wageningen diasumsikan berlaku, dan ukuran utamanya tercantum pada Tabel 50.6. Titik gerak sendiri berubah apabila analisis didasarkan pada kurva tahanan total minimum atau maksimum.
+
+\margintitle{Daya tersalur (delivered power)}
+Setelah titik-titik gerak sendiri diketahui, Persamaan~(44.6) hingga (44.10) menghasilkan laju putaran, torsi, daya tersalur (delivered power), dan efisiensi. Tabel~\ref{tab:power} memperlihatkan nilai torsi, laju putaran, dan daya tersalur untuk titik-titik gerak sendiri dari Tabel~\ref{tab:selfprop}. Tabel~\ref{tab:eff} memperlihatkan efisiensi sistem yang bersesuaian. Efisiensi kuasi-propulsif sebesar 63.86\% tercapai pada kecepatan desain 17.5 kn. Nilai ini berpotensi ditingkatkan dengan merancang propeler yang disesuaikan terhadap arus ikut (wake-adapted propeller) menggunakan teori garis angkat (lifting line theory) dan metode lainnya.
+
+\begin{table}[H]
+  \centering
+  \caption{Titik gerak sendiri berdasarkan kurva tahanan rata-rata}
+  \label{tab:selfprop}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{c c c c c c c c c}
+    \hline
+    $v_S$ & $v_S$ & $Fr$ & $w_{TS}$ & $v_A$ & $C_S$ & $J_{TS}$ & $K_{TS}$ & $10K_{QTS}$\\
+    {[kn]} & {[m/s]} & {[$-$]} & {[$-$]} & {[m/s]} & {[$-$]} & {[$-$]} & {[$-$]} & {[$-$]}\\
+    \hline
+    15.0 & 7.717 & 0.2019 & 0.3028 & 5.380 & 0.59864 & 0.6163 & 0.2274 & 0.3754\\
+    15.5 & 7.974 & 0.2086 & 0.3030 & 5.558 & 0.60852 & 0.6133 & 0.2289 & 0.3774\\
+    16.0 & 8.231 & 0.2153 & 0.3031 & 5.736 & 0.61995 & 0.6099 & 0.2306 & 0.3796\\
+    16.5 & 8.488 & 0.2221 & 0.3032 & 5.914 & 0.63291 & 0.6061 & 0.2325 & 0.3821\\
+    17.0 & 8.746 & 0.2288 & 0.3033 & 6.093 & 0.64741 & 0.6019 & 0.2345 & 0.3848\\
+    17.5 & 9.003 & 0.2355 & 0.3035 & 6.271 & 0.66345 & 0.5973 & 0.2367 & 0.3878\\
+    18.0 & 9.260 & 0.2422 & 0.3036 & 6.449 & 0.68103 & 0.5925 & 0.2391 & 0.3909\\
+    18.5 & 9.517 & 0.2490 & 0.3037 & 6.627 & 0.70014 & 0.5874 & 0.2416 & 0.3942\\
+    19.0 & 9.774 & 0.2557 & 0.3038 & 6.805 & 0.72078 & 0.5820 & 0.2442 & 0.3976\\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Prediksi laju putaran dan daya tersalur untuk kondisi uji coba pelayaran berdasarkan kurva tahanan rata-rata}
+  \label{tab:power}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{c c c c c c c c}
+    \hline
+    $v_S$ & $v_S$ & $Fr$ & $T$ & $Q$ & $n$ & $n$ & $P_D$\\
+    {[kn]} & {[m/s]} & {[$-$]} & {[kN]} & {[kNm]} & {[1/s]} & {[rpm]} & {[kW]}\\
+    \hline
+    15.0 & 7.717 & 0.2019 & 426.80 & 342.15 & 1.781 & 106.877 & 3829.36\\
+    15.5 & 7.974 & 0.2086 & 463.08 & 370.76 & 1.849 & 110.964 & 4308.25\\
+    16.0 & 8.231 & 0.2153 & 502.52 & 401.76 & 1.919 & 115.169 & 4845.40\\
+    16.5 & 8.488 & 0.2221 & 545.40 & 435.36 & 1.992 & 119.497 & 5447.98\\
+    17.0 & 8.746 & 0.2288 & 592.02 & 471.78 & 2.066 & 123.955 & 6123.89\\
+    17.5 & 9.003 & 0.2355 & 642.69 & 511.23 & 2.142 & 128.546 & 6881.85\\
+    18.0 & 9.260 & 0.2422 & 697.73 & 553.96 & 2.221 & 133.276 & 7731.49\\
+    18.5 & 9.517 & 0.2490 & 757.48 & 600.22 & 2.302 & 138.149 & 8683.37\\
+    19.0 & 9.774 & 0.2557 & 822.28 & 650.25 & 2.386 & 143.170 & 9749.06\\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Efisiensi yang diprediksi berdasarkan kurva tahanan rata-rata}
+  \label{tab:eff}
+  \small
+  \begin{tabular}{c c c c c c c}
+    \hline
+    $v$ & $v$ & $Fr$ & $\eta_O$ & $\eta_B$ & $\eta_H$ & $\eta_D$\\
+    {[kn]} & {[m/s]} & {[$-$]} & {[$-$]} & {[$-$]} & {[$-$]} & {[$-$]}\\
+    \hline
+    15.0 & 7.717 & 0.2019 & 0.5942 & 0.5996 & 1.1619 & 0.6967\\
+    15.5 & 7.974 & 0.2086 & 0.5921 & 0.5974 & 1.1621 & 0.6942\\
+    16.0 & 8.231 & 0.2153 & 0.5896 & 0.5949 & 1.1623 & 0.6915\\
+    16.5 & 8.488 & 0.2221 & 0.5868 & 0.5921 & 1.1625 & 0.6883\\
+    17.0 & 8.746 & 0.2288 & 0.5837 & 0.5890 & 1.1627 & 0.6848\\
+    17.5 & 9.003 & 0.2355 & 0.5804 & 0.5856 & 1.1629 & 0.6810\\
+    18.0 & 9.260 & 0.2422 & 0.5768 & 0.5820 & 1.1631 & 0.6769\\
+    18.5 & 9.517 & 0.2490 & 0.5729 & 0.5781 & 1.1633 & 0.6725\\
+    19.0 & 9.774 & 0.2557 & 0.5689 & 0.5740 & 1.1634 & 0.6678\\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Perbandingan prediksi laju putaran dan daya tersalur}
+  \label{tab:n-PD}
+  \small
+  \setlength{\tabcolsep}{3pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{c c c c c c c | c c | c c}
+    \hline
+    & \multicolumn{6}{c|}{Hollenbach} & \multicolumn{2}{c|}{\begin{tabular}[b]{@{}c@{}}Guldhammer\\dan\\Harvald\end{tabular}} & \multicolumn{2}{c}{\begin{tabular}[b]{@{}c@{}}Holtrop\\dan Mennen\\Tabel 50.11\end{tabular}}\\
+    $v_S$ & $n_{\min}$ & $P_{D_{\min}}$ & $n_{\mathrm{mean}}$ & $P_{D_{\mathrm{mean}}}$ & $n_{\max}$ & $P_{D_{\max}}$ & $n$ & $P_D$ & $n$ & $P_D$\\
+    {[kn]} & {[rpm]} & {[kW]} & {[rpm]} & {[kW]} & {[rpm]} & {[kW]} & {[rpm]} & {[kW]} & {[rpm]} & {[kW]}\\
+    \hline
+    15.0 & 101.84 & 3134.85 & 106.88 & 3829.36 & 113.18 & 4816.33 & 111.81 & 4067.26 & 112.99 & 4637.23\\
+    15.5 & 105.81 & 3540.31 & 110.96 & 4308.25 & 117.54 & 5420.96 & 115.88 & 4545.39 & 117.28 & 5208.37\\
+    16.0 & 109.91 & 3998.65 & 115.17 & 4845.40 & 122.03 & 6099.78 & 120.05 & 5077.00 & 121.70 & 5850.65\\
+    16.5 & 114.14 & 4516.78 & 119.50 & 5447.98 & 126.66 & 6861.99 & 124.34 & 5671.91 & 126.27 & 6573.49\\
+    17.0 & 118.52 & 5102.39 & 123.96 & 6123.89 & 131.44 & 7717.78 & 128.79 & 6343.20 & 130.95 & 7378.31\\
+    17.5 & 123.04 & 5764.01 & 128.55 & 6881.85 & 136.36 & 8678.38 & 133.42 & 7108.52 & 135.70 & 8263.98\\
+    18.0 & 127.71 & 6511.05 & 133.28 & 7731.49 & 141.44 & 9756.18 & 138.31 & 7992.05 & 140.54 & 9239.76\\
+    18.5 & 132.53 & 7353.89 & 138.15 & 8683.37 & 146.68 & 10964.81 & 143.86 & 9121.81 & 145.52 & 10328.13\\
+    19.0 & 137.52 & 8303.96 & 143.17 & 9749.06 & 152.08 & 12319.22 & 150.28 & 10598.40 & 150.75 & 11573.40\\
+    \hline
+  \end{tabular}}
+\end{table}
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig51-2-power-comparison}}
+  \caption{Perbandingan prediksi laju putaran dan daya tersalur untuk metode Hollenbach, Guldhammer dan Harvald, serta Holtrop dan Mennen}
+  \label{fig:PD}
+\end{figure}
+
+\margintitle{Perbandingan}
+Tabel~\ref{tab:n-PD} dan Gambar~\ref{fig:PD} menyajikan perbandingan estimasi laju putaran dan daya tersalur untuk metode-metode prediksi yang dibahas dalam buku ini. Meskipun kurva-kurvanya saling berdekatan, terdapat perbedaan, khususnya pada prediksi laju putaran untuk setiap kecepatan. Lingkaran menandai nilai-nilai yang diprediksi untuk kecepatan desain. Metode Holtrop dan Mennen memprediksi daya tersalur tertinggi sebesar $P_D = 9414.4$ kW pada laju putaran $n = 170.53$ rpm. Estimasi Hollenbach merupakan yang paling optimistis dengan daya tersalur 7747.2 kW pada 161.51 rpm.
+
+\margintitle{Pemilihan mesin}
+Mesin dapat dipilih berdasarkan prediksi daya penggerak tersebut. Daya tersalur dikonversi menjadi daya rem mesin $P_B$ melalui Persamaan~(32.16) dan (32.15). Margin laut (sea margin) dan margin mesin (engine margin) yang sesuai harus ditambahkan pada daya rem yang diprediksi untuk kondisi uji coba pelayaran (trial). Kombinasi akhir antara laju putaran dan daya rem dicocokkan dengan diagram tata letak mesin (engine layout diagram). Hal ini lebih merupakan persoalan teknik permesinan kapal daripada hidrodinamika. Pembaca dapat menemukan rinciannya dalam panduan pemilihan mesin yang diterbitkan oleh produsen mesin.
+
+\margintitle{Kesimpulan}
+Sebaran nilai prediksi daya merupakan indikasi dari ketidakpastian intrinsik pada estimasi tahanan dan propulsi yang digunakan dalam tahap perancangan awal. Hasil yang lebih baik sulit diharapkan karena hanya sedikit parameter bentuk yang digunakan untuk menggambarkan bentuk lambung. Pola aliran sangat bergantung pada detail geometri lambung, yang baru diketahui setelah rencana garis (lines plan) selesai dibuat. Setelah garis-garis lambung dirapikan (faired), sebuah model dapat dibuat dan diuji. Geometri lambung juga dapat menjadi titik awal untuk analisis CFD apabila sumber daya komputasi dan keahlian tersedia.
+
+\subsection*{Daftar Pustaka}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Andersen, P. and Guldhammer, H. (1986). A computer-oriented power prediction procedure. In \textit{Proc.\ of Int.\ Conf.\ on Computer Aided Design, Manufacture, and Operation in the Marine and Offshore Industries (CADMO ’86)}, Washington, DC, USA.\par\medskip
+Hollenbach, K. (1996). Verfahren zur Abschätzung von Widerstand und Propulsion von Ein- und Zweischraubenschiffen im Vorentwurf. In \textit{Jahrbuch der Schiffbautechnischen Gesellschaft}, volume 90, pages 119--133. Schiffbautechnische Gesellschaft (STG).\par\medskip
+Hollenbach, K. (1997a). \textit{Beitrag zur Abschätzung von Widerstand und Propulsion von Ein- und Zweischraubenschiffen im Vorentwurf}. PhD thesis, Institut für Schiffbau, Universität Hamburg, Hamburg, Germany.\par\medskip
+Hollenbach, K. (1997b). Beitrag zur Abschätzung von Widerstand und Propulsion von Ein- und Zweischraubenschiffen im Vorentwurf. IfS Report 588, Institut für Schiffbau, Universität Hamburg, Hamburg, Germany.\par\medskip
+Hollenbach, K. (1998a). Estimating resistance and propulsion for single-screw and twin-screw ships. \textit{Schiffstechnik/Ship Technology Research}, 45(2):72--76.\par\medskip
+Hollenbach, K. (1998b). Weiterentwicklung eines verfahrens zur Abschätzung von Widerstand und Propulsion von Ein- und Zweischraubenschiffen im Vorentwurf. In \textit{Jahrbuch der Schiffbautechnischen Gesellschaft}, volume 92, pages 91--104. Berlin.\par\medskip
+Hollenbach, K. (1999). Estimating resistance and propulsion for single-screw and twin-screw ships in the preliminary design. In \textit{Proc.\ of 10$^{th}$ Int.\ Conference on Computer Applications in Shipbuilding (ICCAS ’99)}.\par\medskip
+Holtrop, J. (1984). A statistical re-analysis of resistance and propulsion data. \textit{International Shipbuilding Progress}, 31(363):272--276.\par\medskip
+Holtrop, J. (1988). A statistical resistance prediction method with a speed dependent form factor. In \textit{Scientific and Methodological Seminar on Ship Hydrodynamics (SMSSH ’88)}, Varna, Bulgaria.\par\medskip
+Holtrop, J. and Mennen, G. (1982). An approximate power prediction method. \textit{International Shipbuilding Progress}, 29(335):166--170.\par\medskip
+ITTC (2017). \textit{1978 ITTC performance prediction method}. International Towing Tank Conference, Recommended Procedures and Guidelines 7.5-02-03-01.4. Revision 4.\par}
+
+% =========================================================================
+%  Soal Belajar Mandiri
+% =========================================================================
+\section*{Soal Belajar Mandiri}
+
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Diskusikan perbedaan dan persamaan utama antara estimasi tahanan berdasarkan metode Guldhammer dan Harvald, metode Holtrop dan Mennen, serta metode Hollenbach.
+  \item Untuk suatu proyek perancangan kapal, diberikan data berikut.
+\end{enumerate}
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\hline
+\multicolumn{2}{c}{\textbf{Data kapal}}\\
+\hline
+panjang antara garis tegak & $L_{PP} = 145.00$ m\\
+panjang garis air & $L_{WL} = 149.80$ m\\
+lebar tercetak & $B = 22.30$ m\\
+sarat tercetak & $T = 8.26$ m\\
+koefisien blok (berdasarkan $L_{PP}$) & $C_B = 0.66$\\
+koefisien prismatik (berdasarkan $L_{PP}$) & $C_P = 0.68$\\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{enumerate}[label={},leftmargin=1.8em]
+  \item Hitung nilai input untuk koefisien blok $C_B$ dan koefisien prismatik $C_P$ bagi metode Hollenbach. Bandingkan hasilnya dengan nilai dari soal serupa pada akhir Bab 50.
+\end{enumerate}
+
+\begin{enumerate}[label=\arabic*., start=3, leftmargin=1.8em, itemsep=3pt]
+  \item Implementasikan estimasi tahanan dan propulsi Hollenbach sebagai program dalam Python, Matlab, atau sejenisnya, dan ujilah dengan data yang disajikan pada subbab terakhir.
+\end{enumerate}
+
+\end{document}

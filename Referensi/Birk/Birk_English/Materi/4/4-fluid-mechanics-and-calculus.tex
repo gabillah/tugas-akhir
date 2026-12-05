@@ -1,0 +1,360 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+% ============================================================================
+%  BAB 4 -- FLUID MECHANICS AND CALCULUS  (satu file untuk seluruh bab)
+%  Isi: judul bab + pengantar + Learning Objectives, Section 4.1 (Substantial
+%       Derivative), 4.2 (Nabla Operator and Its Applications: Gradient,
+%       Divergence, Rotation, Laplace operator) + References,
+%       Self Study Problems.
+%  Dapat dikompilasi sendiri (XeLaTeX) atau lewat ../../main.tex
+% ============================================================================
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{4}
+\babSetup
+
+\setcounter{chapter}{3}
+\chapter{Fluid Mechanics and Calculus}
+\hdrBab{4}
+
+Many of the fundamental pieces of calculus are related to fluid mechanics: total derivative, gradient, divergence, and rotation, among others. We will explore this connection and the application of differential operators in fluid mechanics in this chapter.
+
+\section*{Learning Objectives}
+
+At the end of this chapter students will be able to:
+\begin{itemize}
+  \item recapture selected concepts from calculus
+  \item understand the connection of differential operators with fluid mechanics
+\end{itemize}
+
+\section{Substantial Derivative}
+
+Before we derive the important continuity and Navier-Stokes equations, we consider a mathematical tool necessary in the Eulerian description of fluid flows. In the preceding chapter, we noted that in fluid mechanics we are interested in the spatial distribution of velocity and pressure over time. In ship hydrodynamics we assume that the density $\rho$ of the fluid is constant. Such a fluid is called incompressible. For the limited space around a ship, water temperature $T$ and dynamic viscosity $\mu$ are typically constant as well. Thus, the remaining unknowns are the velocity field $\underline{v}$ and the pressure distribution $p$.
+
+Let us consider an infinitesimally small fluid element moving with the flow and track the development of the pressure $p$ (Figure~\ref{fig:4-1}). At $t = t_1$ the fluid element is at position $\underline{x}_1$ and will be subject to the pressure $p = p_1(\underline{x}_1, t_1)$ at its center. Some time later, at $t = t_2$, the fluid element will be at position $\underline{x}_2$ with pressure $p = p_2(\underline{x}_2, t_2)$. We use a Taylor series\footnote{Named after English mathematician Brook Taylor, *1685\,--\,$\dagger$1731.} expansion to compute the value of $p_2$ assuming we know $p_1$ and its derivatives.
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig4-1-fluid-particle}}
+  \caption{Following a fluid particle and the flow properties it encounters along the way}
+  \label{fig:4-1}
+\end{figure}
+
+\margintitle{Taylor series}
+A short reminder for those who have long forgotten their calculus lessons: Taylor series allow us to express an initially unknown value of a function $f(x_2)$ at $x_2$ by the known value and derivatives of the function $f$ at a nearby location $x_1$:
+\begin{equation}
+\begin{aligned}
+  f(x_2) &= \sum_{n=0}^{\infty} \frac{f^{(n)}(x_1)}{n!}(x_2 - x_1)^n \\
+         &= f^{(0)}(x_1) + f'(x_1)(x_2 - x_1) + \frac{f''(x_1)}{2}(x_2 - x_1)^2 \\
+         &\qquad + \frac{f'''(x_1)}{6}(x_2 - x_1)^3 + \mathcal{O}(4)
+\end{aligned}
+\label{eq:4-1}
+\end{equation}
+Of course, we have to make sure that the function is continuous and the derivatives actually exist. Landau's symbol $\mathcal{O}$ is used to represent terms of higher order. In the equation above, $\mathcal{O}(4)$ stands for the terms with derivatives of order $n \ge 4$.
+
+If there is more than one free variable, things become a bit more complicated. With two variables $(x, y)$, for instance, the Taylor series expansion of $f$ is
+\begin{equation}
+\begin{aligned}
+  f(x_2, y_2) &= f^{(0)}(x_1, y_1) + \frac{\partial f(x_1, y_1)}{\partial x}(x_2 - x_1) + \frac{\partial f(x_1, y_1)}{\partial y}(y_2 - y_1) \\
+              &\quad + \frac{1}{2}\frac{\partial^2 f(x_1, y_1)}{\partial x^2}(x_2 - x_1)^2 + \frac{1}{2}\frac{\partial^2 f(x_1, y_1)}{\partial y^2}(y_2 - y_1)^2 \\
+              &\quad + \frac{\partial^2 f(x_1, y_1)}{\partial x \partial y}(x_2 - x_1)(y_2 - y_1) + \mathcal{O}(3)
+\end{aligned}
+\label{eq:4-2}
+\end{equation}
+Note that there are two first order derivatives and three second order derivatives.
+
+\margintitle{Taylor series example}
+The pressure distribution $p = p(x, y, z, t)$ has four variables. Writing only the zero and first order terms explicitly yields:
+\begin{equation}
+\begin{aligned}
+  p_2 &= p_1 + \left(\frac{\partial p}{\partial x}\right)_1 (x_2 - x_1) + \left(\frac{\partial p}{\partial y}\right)_1 (y_2 - y_1) + \left(\frac{\partial p}{\partial z}\right)_1 (z_2 - z_1) \\
+      &\qquad + \left(\frac{\partial p}{\partial t}\right)_1 (t_2 - t_1) + \mathcal{O}(2)
+\end{aligned}
+\label{eq:4-3}
+\end{equation}
+
+\margintitle{Linear approximation}
+We subtract $p_1$ on both sides and divide the equation by the time difference $(t_2 - t_1)$. Resorting zero and first order terms and omitting the higher order terms $\mathcal{O}(2)$ yields the linear approximation of the pressure:
+\begin{equation}
+  \frac{(p_2 - p_1)}{(t_2 - t_1)} = \left(\frac{\partial p}{\partial t}\right)_1 + \left(\frac{\partial p}{\partial x}\right)_1 \frac{(x_2 - x_1)}{(t_2 - t_1)} + \left(\frac{\partial p}{\partial y}\right)_1 \frac{(y_2 - y_1)}{(t_2 - t_1)} + \left(\frac{\partial p}{\partial z}\right)_1 \frac{(z_2 - z_1)}{(t_2 - t_1)}
+\label{eq:4-4}
+\end{equation}
+Of course, by omitting terms of second and higher order, the left and right sides of the equation are no longer truly identical. The equal sign is justified, however, if we assume that changes in position and time are small.
+
+The left-hand side of Equation~\eqref{eq:4-4} can be interpreted as the mean rate of change of pressure during the time interval $t \in [t_1, t_2]$. We write:
+\begin{equation}
+  \frac{(p_2 - p_1)}{(t_2 - t_1)} = \frac{\Delta p}{\Delta t}
+\label{eq:4-5}
+\end{equation}
+On the right-hand side of Equation~\eqref{eq:4-4}, we obtain similar expressions for the change in position for each of the three coordinate axes.
+\begin{equation}
+  \frac{(x_2 - x_1)}{(t_2 - t_1)} = \frac{\Delta x}{\Delta t} \qquad
+  \frac{(y_2 - y_1)}{(t_2 - t_1)} = \frac{\Delta y}{\Delta t} \qquad
+  \frac{(z_2 - z_1)}{(t_2 - t_1)} = \frac{\Delta z}{\Delta t}
+\label{eq:4-6}
+\end{equation}
+Replacing the terms in Equation~\eqref{eq:4-4} with the abbreviations from Equations~\eqref{eq:4-5} and \eqref{eq:4-6} yields:
+\begin{equation}
+  \frac{\Delta p}{\Delta t} = \left(\frac{\partial p}{\partial t}\right)_1 + \frac{\Delta x}{\Delta t}\left(\frac{\partial p}{\partial x}\right)_1 + \frac{\Delta y}{\Delta t}\left(\frac{\partial p}{\partial y}\right)_1 + \frac{\Delta z}{\Delta t}\left(\frac{\partial p}{\partial z}\right)_1
+\label{eq:4-7}
+\end{equation}
+
+Shrinking the length of the time interval $\Delta t$ to zero results in the total change of pressure per unit time:
+\begin{equation}
+  \lim_{\Delta t \to 0} \frac{\Delta p}{\Delta t} \equiv \frac{\mathrm{D}p}{\mathrm{D}t}
+\label{eq:4-8}
+\end{equation}
+On the right-hand side, the fractions become the local components $u$, $v$, $w$ of the velocity for $\Delta t \to 0$:
+\begin{equation}
+  \lim_{\Delta t \to 0} \frac{\Delta x}{\Delta t} = u \qquad
+  \lim_{\Delta t \to 0} \frac{\Delta y}{\Delta t} = v \qquad
+  \lim_{\Delta t \to 0} \frac{\Delta z}{\Delta t} = w
+\label{eq:4-9}
+\end{equation}
+
+\margintitle{Substantial derivative}
+Performing the transition $\Delta t \to 0$ in Equations~\eqref{eq:4-8} and \eqref{eq:4-9} and substituting the results into Equation~\eqref{eq:4-7} yields:
+\begin{equation}
+  \frac{\mathrm{D}p}{\mathrm{D}t} = \left(\frac{\partial p}{\partial t}\right) + u\left(\frac{\partial p}{\partial x}\right) + v\left(\frac{\partial p}{\partial y}\right) + w\left(\frac{\partial p}{\partial z}\right)
+\label{eq:4-10}
+\end{equation}
+The term $\mathrm{D}p/\mathrm{D}t$ is known as the substantial derivative (or material derivative) of the pressure.
+
+The substantial derivative consists of two parts:
+\margintitle{Local derivative}
+\begin{itemize}
+  \item the local derivative $\dfrac{\partial p}{\partial t}$
+\margintitle{Convective derivative}
+  \item and the convective derivative $u\left(\dfrac{\partial p}{\partial x}\right) + v\left(\dfrac{\partial p}{\partial y}\right) + w\left(\dfrac{\partial p}{\partial z}\right)$
+\end{itemize}
+
+In the Eulerian formulation, the total rate of change of fluid properties is composed of a change over time at a selected location and a change caused by the movement of the fluid element from one place to another. The former we call local derivative, and the latter we call convective derivative.
+
+For instance, if you start the air conditioning in a house, the temperature inside will drop over a period of time -- a local derivative. If you step outside, you might experience a higher temperature, although the temperatures inside and outside have not changed during the time span you needed to leave the house -- a convective derivative.
+
+\margintitle{Substantial derivative operator}
+The substantial differential $\mathrm{D}p$ is equivalent to the total differential $\mathrm{d}p$ from calculus. The capital $\mathrm{D}$ is retained in many references to indicate the physical meaning of the substantial derivative as the total rate of change. We introduce the substantial derivative operator
+\begin{equation}
+  \frac{\mathrm{D}}{\mathrm{D}t} = \left(\frac{\partial}{\partial t}\right) + u\left(\frac{\partial}{\partial x}\right) + v\left(\frac{\partial}{\partial y}\right) + w\left(\frac{\partial}{\partial z}\right) = \left(\frac{\partial}{\partial t}\right) + \underline{v}^T \underline{\nabla}
+\label{eq:4-11}
+\end{equation}
+It may be applied to all flow properties of interest. $\underline{\nabla}$ is the Nabla operator, which is explained in the next section.
+
+\section{Nabla Operator and Its Applications}
+
+\margintitle{Nabla operator $\underline{\nabla}$}
+The Nabla operator is a differential operator. It is also known as the del-operator. In three-dimensional Cartesian space it is a vector composed of the three partial spatial derivative operators
+\begin{equation}
+  \underline{\nabla} =
+  \begin{pmatrix}
+    \dfrac{\partial}{\partial x} \\[10pt]
+    \dfrac{\partial}{\partial y} \\[10pt]
+    \dfrac{\partial}{\partial z}
+  \end{pmatrix}
+\label{eq:4-12}
+\end{equation}
+The Nabla operator is very useful in fluid mechanics because it significantly simplifies notation and makes the meaning of individual terms more transparent; however, by itself it has no physical meaning.
+
+Throughout this book the Nabla operator will be used on numerous occasions. Hence, it will be advantageous if you make yourself familiar with the following applications of $\underline{\nabla}$.
+
+\subsection{Gradient}
+
+\margintitle{Gradient}
+First, we apply the Nabla operator to a scalar physical property like the pressure $p$. In this case, we get a vector with the spatial changes of pressure. This vector is known as the pressure gradient. If $s$ represents a scalar property, the following expressions are equivalent:
+\begin{equation}
+  \underline{\nabla} s = \operatorname{grad} s =
+  \begin{pmatrix}
+    \dfrac{\partial s}{\partial x} \\[10pt]
+    \dfrac{\partial s}{\partial y} \\[10pt]
+    \dfrac{\partial s}{\partial z}
+  \end{pmatrix}
+\label{eq:4-13}
+\end{equation}
+The gradient of a scalar quantity $s$ has some important qualities:
+\begin{itemize}
+  \item The gradient points into the direction of steepest ascent, i.e.\ if you always follow this direction, you take the shortest path to the `summit' or largest value.
+  \item A direction normal to the gradient is part of an isoline, i.e.\ $s$ does not change.
+  \item If the gradient vanishes, i.e.\ $\operatorname{grad} s = \underline{0}$, you have a possible extreme value of the quantity $s$. It is a necessary but not a sufficient condition for a minimum or maximum. The point could just be a saddle point.
+\end{itemize}
+
+\subsection{Divergence}
+\label{sec:4-2-2}
+
+Nabla may also operate on vectorial quantities $\underline{v}$. Since the Nabla operator itself is a vector, three specific operations exist:
+\begin{itemize}
+  \item a dot product $\underline{\nabla}^T \underline{v}$ (see Section~\ref{sec:4-2-2}) which results in a scalar,
+  \item a cross product $\underline{\nabla} \times \underline{v}$ (see Section~\ref{sec:4-2-3}) which results in a vector, or
+  \item a dyad $\underline{\nabla}\,\underline{v}^T$ resulting in a matrix.
+\end{itemize}
+The dot and cross products with the Nabla operator are frequently used in fluid mechanics and warrant a closer look.
+
+\margintitle{Moving control volume}
+The divergence of the velocity vector $\underline{v}$ has a special meaning as the rate of change of volume of a fluid. For illustration, imagine a balloon filled with helium rising into the air (Figure~\ref{fig:4-2}). If the balloon is properly sealed, the mass contained in the volume is constant as the balloon will always contain the same fluid particles. However, the balloon may change its shape.
+
+The divergence of a vector is defined as a dot product between the Nabla operator and the vector $\underline{v}$:
+\begin{equation}
+\begin{aligned}
+  \operatorname{div}\underline{v} = \underline{\nabla}^T \underline{v}
+    &= \left(\frac{\partial}{\partial x},\, \frac{\partial}{\partial y},\, \frac{\partial}{\partial z}\right)
+       \begin{pmatrix} u \\ v \\ w \end{pmatrix} \\
+    &= \frac{\partial}{\partial x} u + \frac{\partial}{\partial y} v + \frac{\partial}{\partial z} w \\
+    &= \frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} + \frac{\partial w}{\partial z}
+\end{aligned}
+\label{eq:4-14}
+\end{equation}
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig4-2-control-volume}}
+  \caption{A moving, finite control volume $V$ which changes over time}
+  \label{fig:4-2}
+\end{figure}
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig4-3-surface-element}}
+  \caption{The distance $s_n$ traveled by a surface element in normal direction}
+  \label{fig:4-3}
+\end{figure}
+
+\margintitle{Differential change in volume}
+We observe a small area $\mathrm{d}S$ on the balloon's surface. Points on the surface $S$ of the control volume move with the flow velocity $\underline{v}$. A surface element travels a distance $\Delta\underline{s} = \underline{v}\,\Delta t$ during a small time interval $\Delta t$. In the direction of the surface normal $\underline{n}$, the surface element will travel the distance $s_n$ (see Figure~\ref{fig:4-3}).
+\begin{equation}
+  s_n = \left(\underline{v}\,\Delta t\right)^T \underline{n}
+\label{eq:4-15}
+\end{equation}
+The movement of the surface element $\mathrm{d}S$ causes a small change in the volume $V$. The volume of a prism is equal to the product of base surface $\mathrm{d}S$ and height $s_n$ normal to the base surface.
+\begin{equation}
+  \mathrm{d}V = s_n\,\mathrm{d}S = \left(\underline{v}\,\Delta t\right)^T \underline{n}\,\mathrm{d}S
+\label{eq:4-16}
+\end{equation}
+Of course, if the integrity of the control volume is to be maintained, surface elements cannot move independently. Over the time interval $\Delta t$, the control volume will change by the integral of all differential volume changes $\mathrm{d}V$.
+\begin{equation}
+  \Delta V = \iint_S \left(\underline{v}\,\Delta t\right)^T \underline{n}\,\mathrm{d}S
+\label{eq:4-17}
+\end{equation}
+The time interval is independent of the integration variable $\mathrm{d}S$ which allows us to extract it from the integral and to divide the equation by $\Delta t$.
+\begin{equation}
+  \frac{\Delta V}{\Delta t} = \iint_S \underline{v}^T \underline{n}\,\mathrm{d}S
+\label{eq:4-18}
+\end{equation}
+In the limit case $\Delta t \longrightarrow 0$, we obtain the substantial derivative of the control volume $V$.
+\begin{equation}
+  \frac{\mathrm{D}V}{\mathrm{D}t} = \iint_S \underline{v}^T \underline{n}\,\mathrm{d}S
+\label{eq:4-19}
+\end{equation}
+
+\margintitle{Divergence theorem}
+The divergence theorem from calculus states that for any continuous vector field $\underline{v}$ the following relationship exists:
+\begin{equation}
+  \iint_S \underline{v}^T \underline{n}\,\mathrm{d}S = \iiint_V \left(\underline{\nabla}^T \underline{v}\right)\mathrm{d}V
+\label{eq:4-20}
+\end{equation}
+Combining Equations~\eqref{eq:4-19} and \eqref{eq:4-20}, we can express the total derivative of the volume $V$ as:
+\begin{equation}
+  \frac{\mathrm{D}V}{\mathrm{D}t} = \iiint_V \left(\underline{\nabla}^T \underline{v}\right)\mathrm{d}V
+\label{eq:4-21}
+\end{equation}
+In a fluid we may subdivide a control volume until we end up with a small volume $\delta V$. In fact, we make $\delta V$ so small that the integrand $\left(\underline{\nabla}^T \underline{v}\right)$, in good approximation, is constant across $\delta V$. Then, the volume integral on the right-hand side reduces to a product of the divergence of the velocity with the volume.
+\begin{equation}
+  \frac{\mathrm{D}(\delta V)}{\mathrm{D}t} = \iiint_{(\delta V)} \left(\underline{\nabla}^T \underline{v}\right)\mathrm{d}V \approx \left(\underline{\nabla}^T \underline{v}\right)\delta V
+\label{eq:4-22}
+\end{equation}
+
+\margintitle{Divergence of velocity}
+Dividing this equation by $\delta V$ yields an expression for the divergence of the velocity which bears a physical meaning.
+\begin{equation}
+  \underline{\nabla}^T \underline{v} = \frac{\left(\dfrac{\mathrm{D}(\delta V)}{\mathrm{D}t}\right)}{\delta V} = \frac{\text{rate of change of volume}}{\text{volume}}
+\label{eq:4-23}
+\end{equation}
+The divergence of a velocity field is a measure for the rate of change in volume per unit volume.
+
+\subsection{Rotation}
+\label{sec:4-2-3}
+
+\margintitle{Rotation = curl}
+The rotation or curl is defined as the cross product between the Nabla operator and a vector. It is therefore only properly defined in three dimensions.\footnote{You can also define it for two dimensions; however, the result needs special interpretation as it is not part of the plane of the two original vectors.} For instance, the rotation of the velocity vector is $\operatorname{rot}\underline{v}$ with:
+\begin{equation}
+\begin{aligned}
+  \operatorname{rot}\underline{v} = \underline{\nabla} \times \underline{v}
+    &= \begin{pmatrix}
+         \dfrac{\partial}{\partial x} \\[10pt]
+         \dfrac{\partial}{\partial y} \\[10pt]
+         \dfrac{\partial}{\partial z}
+       \end{pmatrix}
+       \times
+       \begin{pmatrix} u \\ v \\ w \end{pmatrix}
+     = \begin{vmatrix}
+         \underline{i} & \underline{j} & \underline{k} \\[6pt]
+         \dfrac{\partial}{\partial x} & \dfrac{\partial}{\partial y} & \dfrac{\partial}{\partial z} \\[10pt]
+         u & v & w
+       \end{vmatrix} \\[6pt]
+    &= \left(\frac{\partial w}{\partial y} - \frac{\partial v}{\partial z}\right)\underline{i}
+     + \left(\frac{\partial u}{\partial z} - \frac{\partial w}{\partial x}\right)\underline{j}
+     + \left(\frac{\partial v}{\partial x} - \frac{\partial u}{\partial y}\right)\underline{k} \\[6pt]
+    &= \begin{pmatrix}
+         \dfrac{\partial w}{\partial y} - \dfrac{\partial v}{\partial z} \\[10pt]
+         \dfrac{\partial u}{\partial z} - \dfrac{\partial w}{\partial x} \\[10pt]
+         \dfrac{\partial v}{\partial x} - \dfrac{\partial u}{\partial y}
+       \end{pmatrix}
+\end{aligned}
+\label{eq:4-24}
+\end{equation}
+The rotation of the velocity vector plays an important role in the definition of potential flows and finds application in lifting flows.
+
+\subsection{Laplace operator}
+
+Since the Nabla operator is a vector, we can form a dot product of the Nabla operator with itself. In Cartesian coordinates we get:
+\begin{equation}
+  \underline{\nabla}^T \underline{\nabla}
+  = \left(\frac{\partial}{\partial x},\, \frac{\partial}{\partial y},\, \frac{\partial}{\partial z}\right)
+    \begin{pmatrix}
+      \dfrac{\partial}{\partial x} \\[10pt]
+      \dfrac{\partial}{\partial y} \\[10pt]
+      \dfrac{\partial}{\partial z}
+    \end{pmatrix}
+  = \frac{\partial^2}{\partial x^2} + \frac{\partial^2}{\partial y^2} + \frac{\partial^2}{\partial z^2}
+\label{eq:4-25}
+\end{equation}
+As expected, the result of a dot product is a scalar. This scalar differential operator computes the sum of the second order spatial derivatives. As we will see later, it occurs quite frequently in the mathematical treatment of fluid mechanics and is known as the Laplace operator $\mathbf{\Delta}$, so named after the man who defined it, the French mathematician Pierre-Simon Laplace (*1749\,--\,$\dagger$1827).
+\begin{equation}
+  \mathbf{\Delta} = \underline{\nabla}^T \underline{\nabla} = \frac{\partial^2}{\partial x^2} + \frac{\partial^2}{\partial y^2} + \frac{\partial^2}{\partial z^2}
+\label{eq:4-26}
+\end{equation}
+The Laplace operator applied to a scalar quantity $\phi$ yields:
+\begin{equation}
+  \mathbf{\Delta}\phi = \left(\underline{\nabla}^T \underline{\nabla}\right)\phi = \frac{\partial^2 \phi}{\partial x^2} + \frac{\partial^2 \phi}{\partial y^2} + \frac{\partial^2 \phi}{\partial z^2}
+\label{eq:4-27}
+\end{equation}
+The condition that the sum of second order spatial derivatives of $\phi$ vanishes is known as the Laplace equation.
+\begin{equation}
+  \mathbf{\Delta}\phi = 0 \qquad \text{Laplace equation}
+\label{eq:4-28}
+\end{equation}
+This linear, homogeneous, second order partial differential equation forms the foundation of potential theory. The Laplace equation expresses conservation of mass for potential flow, a specific class of inviscid flows. See Chapter~15 for an introduction and Kellogg (1929) for details. Besides fluid mechanics, potential theory is also used in the field of magneto-electrodynamics.
+
+\subsection*{References}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Kellogg, O. (1929). \textit{Foundations of potential theory}. Springer, Berlin, Germany.\par}
+
+\section*{Self Study Problems}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Compute the gradient $\underline{\nabla}\phi$ for the function
+  \[
+    \phi(\underline{x}) = \frac{-1}{4\pi r}
+  \]
+  with the distance $r = \sqrt{(x - \xi)^2 + (y - \eta)^2 + (z - \zeta)^2}$ between the field point $\underline{x} = (x, y, z)^T$ and the fixed point $\underline{\xi} = (\xi, \eta, \zeta)^T$ (source point). You may assume that $\underline{x} \neq \underline{\xi}$.
+
+  \item Show that $\mathbf{\Delta}\phi = 0$ for the function
+  \[
+    \phi(\underline{x}) = \frac{-1}{4\pi r}
+  \]
+  with the distance $r = \sqrt{(x - \xi)^2 + (y - \eta)^2 + (z - \zeta)^2}$ between the field point $\underline{x} = (x, y, z)^T$ and the fixed point $\underline{\xi} = (\xi, \eta, \zeta)^T$ (source point). You may assume that $\underline{x} \neq \underline{\xi}$.
+
+  \item Explain the physical meaning of the divergence of the velocity.
+\end{enumerate}
+
+\end{document}

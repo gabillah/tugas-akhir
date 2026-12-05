@@ -1,0 +1,365 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{23}
+\babSetup
+
+\setcounter{chapter}{22}
+\chapter{Sifat-Sifat Gelombang}
+\hdrBab{23}
+
+Berdasarkan penyelesaian teori gelombang linier, kinematika dan dinamika dasar gelombang air dikaji dalam bab ini dan bab berikutnya. Pertama, sebuah metode diperkenalkan untuk menyelesaikan hubungan dispersi nonlinier. Dengan bilangan gelombang yang telah diketahui, kecepatan partikel gelombang, percepatan, gerak, serta tekanan tak tunak dibahas. Analisis yang lebih komprehensif mengenai sifat-sifat gelombang air dapat ditemukan dalam buku teknik lepas pantai karya Dean dan Dalrymple (1991) serta Clauss dkk. (1992).
+
+\section*{Tujuan Pembelajaran}
+Pada akhir bab ini mahasiswa diharapkan mampu:
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item memahami kinematika dan dinamika gelombang
+  \item menyelesaikan hubungan dispersi
+  \item menerapkan hasil teori aliran potensial
+  \item menghitung sifat-sifat gelombang
+\end{itemize}
+
+\section{Hasil Teori Gelombang Linier}
+Subbab ini merangkum secara singkat hasil-hasil terpenting dari Bab 22 bagi pembaca yang melewati rincian teori gelombang linier. Hasil-hasil tersebut menjadi dasar bagi pembahasan sifat-sifat gelombang.
+
+\margintitle{Gelombang reguler}
+Penyelesaian yang memenuhi persamaan Laplace dan syarat batas terlinierisasi untuk gelombang menjalar berpuncak panjang memprediksi elevasi gelombang sinusoidal dengan amplitudo $\zeta_a$. Gelombang dengan profil sinusoidal umumnya disebut sebagai gelombang reguler dengan frekuensi gelombang $\omega$.
+\begin{equation}
+\begin{aligned}
+  \bar{\zeta}(x, t) &= \zeta_a\,\mathrm{e}^{\mathrm{i}(kx - \omega t)} && \text{(kompleks)} \\
+  \zeta(x, t) &= \zeta_a\cos(kx - \omega t) && \text{(riil)}
+\end{aligned}
+\tag{22.33}
+\end{equation}
+Meskipun pembahasan di sini hampir seluruhnya menggunakan persamaan bernilai riil, perlu dicatat bahwa notasi kompleks memiliki banyak keunggulan dalam perangkat komputasi. Sebagai contoh, superposisi gelombang reguler dengan frekuensi, amplitudo, dan fase yang berbeda menjadi pola gelombang yang tampak lebih realistis jauh lebih mudah dilakukan dalam domain kompleks dibandingkan domain riil.
+
+\margintitle{Potensial kecepatan}
+Dasar dari seluruh analisis kinematika dan kinetika gelombang reguler adalah potensial kecepatan:
+\begin{equation}
+\begin{aligned}
+  \bar{\phi}(x, z, t) &= -\mathrm{i}\,\frac{\zeta_a\,g}{\omega}\,\frac{\cosh(kz + kh)}{\cosh(kh)}\,\mathrm{e}^{\mathrm{i}kx}\mathrm{e}^{-\mathrm{i}\omega t} && \text{(kompleks)} \\
+  \phi(x, z, t) &= \frac{\zeta_a\,g}{\omega}\,\frac{\cosh(kz + kh)}{\cosh(kh)}\sin(kx - \omega t) && \text{(riil)}
+\end{aligned}
+\tag{22.35}
+\end{equation}
+Persamaan~(22.35) merepresentasikan penyelesaian eksak dari masalah nilai batas terlinierisasi dan berlaku untuk semua kedalaman air $h$.
+
+\margintitle{Hubungan dispersi}
+Dari syarat batas kinematik diperoleh hubungan dispersi, yang menyatakan hubungan antara frekuensi gelombang $\omega$, bilangan gelombang $k$, dan kedalaman air $h$.
+\begin{equation}
+  \omega = \sqrt{k\,g\tanh(kh)}
+  \tag{22.41}
+\end{equation}
+
+\margintitle{Pendekatan air dalam}
+Pengaruh dasar laut terhadap gerak gelombang menjadi sangat kecil hingga dapat diabaikan untuk kedalaman air yang lebih besar daripada setengah panjang gelombang, yaitu $h > L_w/2$. Sebagaimana ditunjukkan pada Subbab~22.4, potensial kecepatan menyederhana menjadi ungkapan berikut dengan asumsi bahwa $kh > \pi$.
+\begin{equation}
+\begin{aligned}
+  \bar{\phi}(x, z, t) &= -\zeta_a\,\frac{\mathrm{i}\,g}{\omega}\,\mathrm{e}^{k_0 z}\mathrm{e}^{\mathrm{i}k_0 x}\mathrm{e}^{-\mathrm{i}\omega t} && \text{(kompleks)} \\
+  \phi(x, z, t) &= \frac{\zeta_a\,g}{\omega}\,\mathrm{e}^{k_0 z}\sin(k_0 x - \omega t) && \text{(riil)}
+\end{aligned}
+\tag{22.52}
+\end{equation}
+Hubungan dispersi air dalam yang bersesuaian menyatakan
+\begin{equation}
+  \omega^2 = k_0\,g
+  \label{eq:23-1}
+\end{equation}
+
+Berdasarkan asumsi-asumsi yang dibuat selama proses penyelesaian, persamaan-persamaan di atas berlaku bagi fluida dengan viskositas yang dapat diabaikan dan massa jenis konstan selama kecuraman gelombang $H/L_w \ll 1$ bernilai kecil.
+
+\section{Bilangan Gelombang}
+Gelombang sering kali ditentukan dengan memberikan nilai periode gelombang $T$ dan amplitudo gelombang $\zeta_a$. Dari periode gelombang diperoleh frekuensi gelombang $\omega = 2\pi/T$. Untuk air dalam ($kh > \pi$), bilangan gelombang $k_0$ langsung diperoleh dari Persamaan~(\ref{eq:23-1}).
+\begin{equation}
+  k_0 = \frac{\omega^2}{g}
+  \label{eq:23-2}
+\end{equation}
+Gelombang dengan periode $T = 8\text{ s}$ memiliki frekuensi sebesar
+\[
+  \omega = \frac{2\pi}{T} \approx \frac{6.2832}{8\text{ s}} = 0.7854\text{ s}^{-1}
+\]
+Oleh karena itu, bilangan gelombang air dalamnya adalah
+\[
+  k_0 = \frac{\omega^2}{g} \approx \frac{0.7854^2\text{ s}^{-2}}{9.81\text{ m s}^{-2}} = 0.06288\text{ m}^{-1}
+\]
+Panjang gelombang yang bersesuaian adalah $L_w = 2\pi/k_0 = 99.923\text{ m}$.
+
+Pada kasus kedalaman air terbatas $h$, hubungan dispersi nonlinier (22.41) harus diselesaikan. Sebelum era kalkulator terprogram dan komputer meja, hal ini merupakan pekerjaan yang merepotkan, tetapi dengan dukungan komputer masa kini hal tersebut tidak lagi menjadi hambatan.
+
+\margintitle{Metode Newton-Raphson}
+Metode pilihan untuk menyelesaikan Persamaan~(22.41) guna memperoleh bilangan gelombang adalah metode Newton-Raphson (lihat misalnya Akai, 1994). Seperti halnya semua metode untuk masalah nonlinier, metode ini bersifat iteratif, yakni dimulai dengan penyelesaian hampiran awal dan memperbaiki penyelesaian tersebut hingga mencapai ketelitian yang diinginkan. Metode Newton-Raphson berasal dari ekspansi deret Taylor di sekitar penyelesaian yang diketahui $k_i$. Deret tersebut dipotong setelah suku linier dan suku-suku berorde lebih tinggi diabaikan.
+\begin{equation}
+  f(k_{i+1}) = f(k_i) + \left(k_{i+1} - k_i\right)\left.\frac{\mathrm{d}f}{\mathrm{d}k}\right|_{k=k_i}
+  \label{eq:23-3}
+\end{equation}
+
+Fungsi $f$ pada Persamaan~(\ref{eq:23-3}) merepresentasikan persamaan nonlinier yang hendak diselesaikan yang ditulis dalam bentuk homogen. Kita mengkuadratkan Persamaan~(22.41) dan memindahkan seluruh suku ke sisi kiri.
+\[
+  0 = \frac{\omega^2}{g} - k\tanh(kh)
+\]
+Dengan demikian, fungsi $f(k)$ dan turunannya adalah
+\begin{align}
+  f(k) &= \frac{\omega^2}{g} - k\tanh(kh) \label{eq:23-4} \\
+  \frac{\mathrm{d}f}{\mathrm{d}k} &= -k\frac{h}{\cosh^2(kh)} - \tanh(kh) \label{eq:23-5}
+\end{align}
+
+Penyelesaian $k$ yang kita cari memenuhi syarat $f(k) = 0$. Akibatnya, ruas kiri ekspansi deret Taylor yang dipotong tersebut menjadi nol jika kita mengasumsikan bahwa $k = k_{i+1}$ adalah penyelesaian yang diinginkan.
+\begin{equation}
+  f(k_{i+1}) = 0 = f(k_i) + \left(k_{i+1} - k_i\right)\left.\frac{\mathrm{d}f}{\mathrm{d}k}\right|_{k=k_i}
+  \label{eq:23-6}
+\end{equation}
+
+\margintitle{Prosedur iteratif}
+Sisa dari Persamaan~(\ref{eq:23-6}) diselesaikan untuk $k_{i+1}$.
+\begin{equation}
+  k_{i+1} = k_i - \frac{f(k_i)}{\left.\frac{\mathrm{d}f}{\mathrm{d}k}\right|_{k=k_i}}
+  \label{eq:23-7}
+\end{equation}
+
+Persamaan~(\ref{eq:23-7}) merepresentasikan suatu prosedur iteratif. Penerapan berulang akan konvergen menuju penyelesaian sesungguhnya dalam beberapa langkah selama turunan pada penyebut tidak bernilai nol, yaitu $\mathrm{d}f/\mathrm{d}k \neq 0$. Bilangan gelombang air dalam $k_0$ langsung tersedia sebagai nilai awal. Iterasi dihentikan ketika selisih antara dua hampiran berturutan lebih kecil daripada suatu nilai ambang batas kecil $\varepsilon$.
+\begin{equation}
+  \left|k_{i+1} - k_i\right| \leq \varepsilon
+  \label{eq:23-8}
+\end{equation}
+
+\margintitle{Contoh penerapan}
+Contoh berikut dapat berfungsi sebagai ilustrasi prosedur tersebut. Kita ingin mengetahui bilangan gelombang $k$ dan panjang gelombang $L_w$ dari suatu gelombang berperiode $T = 8\text{ s}$ ketika menjalar pada air dengan kedalaman $h = 20\text{ m}$. Dengan demikian, frekuensi gelombangnya adalah $\omega = 0.7854\text{ s}^{-1}$ dan bilangan gelombang air dalamnya adalah $k_0 = 0.0628797\text{ m}^{-1}$. Dengan $k_0$ sebagai nilai awal, kita menghitung $f(k_0) = 0.0094068\text{ m}^{-1}$ dan turunannya di $k_0$ sebesar $\mathrm{d}f/\mathrm{d}k = -1.1985276$. Nilai-nilai ini disubstitusikan ke dalam Persamaan~(\ref{eq:23-7}) untuk memperoleh $k_1 = 0.0707284\text{ m}^{-1}$. Untuk iterasi berikutnya $i = 1$, nilai $f(k_1)$ dan turunannya dihitung. Penerapan Persamaan~(\ref{eq:23-7}) menghasilkan $k_2$ dan seterusnya. Setelah $i = 2$, tidak terlihat perubahan pada tujuh digit pertama, dan $k = 0.0707624\text{ m}^{-1}$ dianggap sebagai hasil bilangan gelombang dengan ketelitian yang memadai untuk semua keperluan praktis. Nilai-nilai yang digunakan dalam iterasi dirangkum dalam tabel berikut:
+
+\begin{center}
+\begin{tabular}{c c r r}
+\toprule
+$i$ & $k_i$ & \multicolumn{1}{c}{$f(k_i)$} & \multicolumn{1}{c}{$\mathrm{d}f/\mathrm{d}k|_{k_i}$} \\
+$[-]$ & $[\text{m}^{-1}]$ & \multicolumn{1}{c}{$[\text{m}^{-1}]$} & \multicolumn{1}{c}{$[-]$} \\
+\midrule
+0 & 0.0628797 & $0.0094068$ & $-1.1985276$ \\
+1 & 0.0707284 & $0.0000404$ & $-1.1864226$ \\
+2 & 0.0707624 & $0.0000000$ & $-1.1863489$ \\
+3 & 0.0707624 & $-0.0000000$ & $-1.1863489$ \\
+4 & 0.0707624 & $0.0000000$ & $-1.1863489$ \\
+$\dots$ & $\dots$ & \multicolumn{1}{c}{$\dots$} & \multicolumn{1}{c}{$\dots$} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Sebagaimana terlihat, iterasi konvergen dengan sangat cepat. Biasanya kurang dari segelintir iterasi sudah menghasilkan bilangan gelombang dengan akurasi tinggi. Panjang gelombang $L_w$ yang diperoleh dari bilangan gelombang baru adalah $L_w = 2\pi/k = 88.793\text{ m}$ yang jauh lebih pendek dibandingkan panjang gelombang di air dalam ($L_w = 99.923\text{ m}$). Perhatikan bahwa panjang gelombang berkurang seiring berkurangnya kedalaman air untuk periode gelombang yang konstan.
+
+Penyelesaian persamaan nonlinier harus diperiksa secara saksama.
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=3pt]
+  \item Apakah penyelesaian tersebut memenuhi persamaan? Dalam kasus kita, penyelesaian tersebut jelas memenuhi $f(k) = f(0.0707624) = 0$ dalam batas ketelitian numerik.
+  \item Anda juga dapat melakukan pemeriksaan grafis dengan memplot fungsi $f(k)$ di sekitar penyelesaian. Gambar~\ref{fig:23-1} menunjukkan fungsi $f(k)$ menggunakan data masukan yang diberikan dalam contoh. Perpotongan $f(k)$ dengan sumbu-$k$ tepat jatuh pada nilai $k = 0.0707624\text{ m}^{-1}$ sesuai harapan.
+\end{enumerate}
+
+Oleh karena itu, penyelesaian $k = 0.0707624\text{ m}^{-1}$ masuk akal.
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig23-1-dispersion-verification}}
+  \caption{Verifikasi grafis suatu penyelesaian hubungan dispersi nonlinier}
+  \label{fig:23-1}
+\end{figure}
+
+\section{Kecepatan dan Percepatan Partikel Air}
+Dengan bekal
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item kedalaman air $h$,
+  \item frekuensi gelombang $\omega$,
+  \item bilangan gelombang $k$,
+  \item dan amplitudo gelombang $\zeta_a$
+\end{itemize}
+potensial kecepatan bernilai riil $\phi$ dari Persamaan~(22.35) menyediakan sarana untuk mengkaji kinematika gelombang air.
+
+\margintitle{Kecepatan partikel air}
+Sebagaimana telah kita telusuri dalam pembahasan mengenai aliran potensial dan khususnya aliran di sekitar silinder, kecepatan aliran diperoleh dari turunan spasial potensial kecepatan. Vektor kecepatan $\underline{v} = (u, w)^T$ pada masalah aliran gelombang dua dimensi memiliki komponen-komponen pada arah-$x$ dan arah-$z$.
+\begin{align}
+  u &= \frac{\partial\phi}{\partial x} \qquad\qquad \text{kecepatan partikel horizontal} \nonumber \\
+    &= \frac{\partial}{\partial x}\left[\frac{\zeta_a\,g}{\omega}\,\frac{\cosh(kz + kh)}{\cosh(kh)}\sin(kx - \omega t)\right] \nonumber \\
+    &= k\,\frac{\zeta_a\,g}{\omega}\,\frac{\cosh(kz + kh)}{\cosh(kh)}\cos(kx - \omega t)
+  \label{eq:23-9}
+\end{align}
+\begin{align}
+  w &= \frac{\partial\phi}{\partial z} \qquad\qquad \text{kecepatan partikel vertikal} \nonumber \\
+    &= \frac{\partial}{\partial z}\left[\frac{\zeta_a\,g}{\omega}\,\frac{\cosh(kz + kh)}{\cosh(kh)}\sin(kx - \omega t)\right] \nonumber \\
+    &= k\,\frac{\zeta_a\,g}{\omega}\,\frac{\sinh(kz + kh)}{\cosh(kh)}\sin(kx - \omega t)
+  \label{eq:23-10}
+\end{align}
+
+Jika hubungan dispersi (22.41) diubah ke dalam bentuk (\ref{eq:23-11})
+\begin{equation}
+  k\,g = \frac{\omega^2}{\tanh(kh)}
+  \label{eq:23-11}
+\end{equation}
+dan disubstitusikan ke dalam persamaan kecepatan horizontal $u$, diperoleh:
+\begin{align*}
+  u &= \frac{\omega^2}{\tanh(kh)}\,\frac{\zeta_a}{\omega}\,\frac{\cosh(kz + kh)}{\cosh(kh)}\cos(kx - \omega t) \\
+    &= \zeta_a\omega\,\frac{\cosh(kz + kh)}{\tanh(kh)\cosh(kh)}\cos(kx - \omega t)
+\end{align*}
+Dengan memanfaatkan bahwa $\tanh(kh) = \sinh(kh)/\cosh(kh)$ menghasilkan:
+\begin{equation}
+  u = \zeta_a\omega\,\frac{\cosh(kz + kh)}{\sinh(kh)}\cos(kx - \omega t)
+  \label{eq:23-12}
+\end{equation}
+
+Hasil yang analog untuk kecepatan partikel vertikal $w$ adalah
+\begin{equation}
+  w = \zeta_a\omega\,\frac{\sinh(kz + kh)}{\sinh(kh)}\sin(kx - \omega t)
+  \label{eq:23-13}
+\end{equation}
+Kedua komponen kecepatan $u$ dan $w$ merupakan fungsi harmonik terhadap waktu dan koordinat-$x$. Faktor di depan fungsi sinus dan kosinus dapat ditafsirkan sebagai amplitudo kecepatan $u_a$ dan $w_a$ yang merupakan fungsi dari kedalaman rendaman $z$.
+
+\margintitle{Percepatan partikel air}
+Percepatan partikel air sangat penting dalam perhitungan gaya-gaya gelombang dan gerak kapal. Persamaan untuk percepatan horizontal dan vertikal diperoleh dengan mengambil turunan terhadap waktu dari Persamaan~(\ref{eq:23-12}) dan (\ref{eq:23-13}). Perhatikan bahwa turunan waktu dari $\theta = kx - \omega t$ memunculkan faktor tambahan $-\omega$.
+\begin{align}
+  \dot{u} &= \frac{\partial u}{\partial t} = \zeta_a\omega^2\,\frac{\cosh(kz + kh)}{\sinh(kh)}\sin(kx - \omega t) \label{eq:23-14} \\
+  \dot{w} &= \frac{\partial w}{\partial t} = -\zeta_a\omega^2\,\frac{\sinh(kz + kh)}{\sinh(kh)}\cos(kx - \omega t) \label{eq:23-15}
+\end{align}
+
+\margintitle{Hubungan fase}
+Gambar~\ref{fig:23-2} memperlihatkan cuplikan sesaat dari beberapa sifat gelombang pada waktu ($t = 0$). Dari atas ke bawah, kita melihat elevasi gelombang $\zeta$, kecepatan partikel $u$ dan $w$, serta percepatan partikel $\dot{u}$ dan $\dot{w}$. Grafik di bagian bawah Gambar~\ref{fig:23-2} menunjukkan tekanan dinamis, yang akan kita bahas pada subbab berikutnya. Setiap kurva merepresentasikan distribusi spasial sifat masing-masing sepanjang 1.5 panjang gelombang, yang dihitung pada muka air tenang ($z = 0$).
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig23-2-wave-properties-distribution}}
+  \caption{Distribusi sifat-sifat gelombang sepanjang 1.5 panjang gelombang pada muka air tenang ($z = 0$) untuk gelombang dengan periode gelombang $T = 10\text{ s}$}
+  \label{fig:23-2}
+\end{figure}
+
+\margintitle{Amplitudo kecepatan}
+Elevasi gelombang $\zeta$ dan kecepatan partikel horizontal $u$ berada dalam fase yang sama, yaitu elevasi gelombang mencapai maksimum positif pada saat yang sama dengan kecepatan partikel horizontal. Di bawah puncak gelombang, partikel bergerak dengan kecepatan maksimum searah perambatan gelombang, sedangkan di bawah lembah gelombang, partikel bergerak dengan kecepatan maksimum berlawanan dengan arah perambatan gelombang. Amplitudo elevasi gelombang tentu saja sama dengan $\zeta_a$. Pada $z = 0$ kita memperoleh amplitudo kecepatan $u_a$ sebesar
+\begin{align*}
+  u_a &= \zeta_a\omega\left.\frac{\cosh(kz + kh)}{\sinh(kh)}\right|_{z=0} \\
+      &= \frac{\zeta_a\omega}{\tanh(kh)} \qquad \text{untuk } z = 0
+\end{align*}
+Untuk gelombang air dalam, pembilangnya menjadi sama dengan satu dan kecepatan partikel horizontal maksimumnya adalah $u_a = \zeta_a\omega$.
+
+Kecepatan partikel vertikal $w$ mengalami pergeseran fase sebesar seperempat siklus ($\Delta\theta = -\pi/2$). Nilainya nol ketika elevasi gelombang berada pada titik maksimum atau minimumnya (Gambar~\ref{fig:23-2}). Nilai maksimum $w_a$ pada $z = 0$ sama dengan
+\begin{equation}
+  w_a = \zeta_a\omega = \frac{2\pi\zeta_a}{T} \qquad \text{untuk } z = 0
+  \label{eq:23-16}
+\end{equation}
+Tidak terdapat perbedaan pada amplitudo kecepatan vertikal $w_a$ baik gelombang berada di air dalam maupun di kedalaman air terbatas. Penjabaran amplitudo gelombang dikalikan dengan frekuensi gelombang pada ruas kanan menunjukkan bahwa kecepatan partikel vertikal maksimum sama dengan perbandingan antara keliling lingkaran berjari-jari $\zeta_a$ dan periode gelombang $T$.
+
+\margintitle{Amplitudo percepatan}
+Percepatan partikel horizontal $\dot{u}$ mengalami pergeseran fase sebesar $\Delta\theta = -\pi/2$ seperti halnya kecepatan partikel vertikal (Gambar~\ref{fig:23-2}, grafik keempat). Nilai maksimumnya untuk $z = 0$ adalah:
+\begin{equation}
+  \dot{u}_a = \frac{\zeta_a\omega^2}{\tanh(kh)} \qquad \text{untuk } z = 0
+  \label{eq:23-17}
+\end{equation}
+Untuk amplitudo percepatan partikel vertikal pada muka air tenang ($z = 0$), kita memperoleh:
+\begin{equation}
+  \dot{w}_a = \zeta_a\omega^2 \qquad \text{untuk } z = 0
+  \label{eq:23-18}
+\end{equation}
+$\dot{w}$ berlawanan fase terhadap elevasi gelombang. Partikel mengalami percepatan terbesar ke arah bawah di bawah puncak gelombang dan ke arah atas di bawah lembah gelombang.
+
+\margintitle{Distribusi vertikal kecepatan}
+Gambar~\ref{fig:23-3} menekankan perubahan kecepatan partikel seiring bertambahnya kedalaman rendaman. Kita telah mengetahui dari Gambar~\ref{fig:23-2} bahwa kecepatan partikel horizontal mencapai maksimum positif (searah perambatan gelombang) tepat di bawah puncak gelombang. Kecepatan partikel vertikal mencapai maksimum positif (ke atas) di tempat elevasi gelombang bernilai nol di depan puncak gelombang yang mendekat.
+
+Kecepatan horizontal bernilai nol di tempat kecepatan vertikal memiliki nilai ekstrem, demikian pula sebaliknya. Kecepatan bernilai paling besar pada muka air tenang dan menurun dengan cepat seiring bertambahnya kedalaman. Penurunan tersebut diatur oleh ungkapan
+\[
+  \frac{\cosh(kz + kh)}{\sinh(kh)} \qquad\qquad \text{dan} \qquad\qquad \frac{\sinh(kz + kh)}{\sinh(kh)}
+\]
+masing-masing untuk kecepatan partikel horizontal dan vertikal. Di air dalam kedua kecepatan menurun sesuai $\mathrm{e}^{kz}$.
+
+Kecepatan partikel vertikal bernilai nol di dasar laut ($z = -h$) sebagaimana disyaratkan oleh syarat batas dasar laut (22.3). Namun, pada kedalaman air terbatas kecepatan partikel horizontal tidak bernilai nol di dasar laut. Setiap gelombang yang lewat menggerakkan air bolak-balik sejajar dengan dasar laut. Perhatikan saja butiran pasir yang bergulir bolak-balik di dasar laut saat Anda mengunjungi pantai lain kali.
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig23-3-velocity-field-snapshot}}
+  \caption{Cuplikan sesaat ($t = 0$) medan kecepatan untuk gelombang pada kedalaman air terbatas}
+  \label{fig:23-3}
+\end{figure}
+
+\margintitle{Perhatikan sumbu vertikal}
+Perhatikan bahwa titik asal sumbu-$z$ diletakkan pada muka air tenang. Karena sumbu-$z$ bernilai positif ke atas, nilai $z$ adalah negatif untuk semua titik di dalam air. Pembaca yang cermat akan memperhatikan bahwa distribusi kecepatan $u(z)$ dan $w(z)$ pada Gambar~\ref{fig:23-3} digambarkan hingga muka air tenang tanpa memandang apakah posisinya berada di bawah puncak gelombang atau lembah gelombang. Hal ini menjadi pengingat bahwa dalam teori gelombang linier, amplitudo gelombang diasumsikan sangat kecil dibandingkan panjang gelombang.
+
+\section{Tekanan Dinamis}
+Distribusi tekanan di dalam gelombang diperoleh dari persamaan Bernoulli (lihat Subbab~15.4). Karena kita melinierisasi masalah nilai batas, sangat tepat untuk menggunakan bentuk terlinierisasi dari persamaan Bernoulli.
+\begin{equation}
+  p - p_\infty = -\rho\,\frac{\partial\phi}{\partial t} - \rho\,g\,z
+  \tag{15.45}
+\end{equation}
+Tekanan dinamis dalam medan gelombang sama dengan bagian tekanan yang tak tunak:
+\begin{align}
+  p_{\mathrm{dyn}} &= -\rho\,\frac{\partial\phi}{\partial t} \nonumber \\
+    &= -\rho\,\frac{\partial}{\partial t}\left[\frac{\zeta_a\,g}{\omega}\,\frac{\cosh(kz + kh)}{\cosh(kh)}\sin(kx - \omega t)\right] \nonumber \\
+    &= \rho\,\omega\,\frac{\zeta_a\,g}{\omega}\,\frac{\cosh(kz + kh)}{\cosh(kh)}\cos(kx - \omega t) \nonumber \\
+    &= \rho\,g\,\zeta_a\,\frac{\cosh(kz + kh)}{\cosh(kh)}\cos(kx - \omega t)
+  \label{eq:23-19}
+\end{align}
+
+\setcounter{figure}{3}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.7\columnwidth]{\subfix{figure/fig23-4-dynamic-pressure-depth}}
+  \caption{Amplitudo tekanan dinamis terhadap kedalaman $z$}
+  \label{fig:23-4}
+\end{figure}
+
+Sebagaimana ditunjukkan oleh grafik terbawah pada Gambar~\ref{fig:23-2}, tekanan dinamis sefase dengan elevasi gelombang. Nilai maksimumnya setara dengan tekanan hidrostatis di bawah kolom air setinggi $\zeta_a$. Maksimum positif ditemukan pada muka air tenang ($z = 0$) di bawah puncak gelombang ($\theta = n\pi$, dengan $n = 0, 2, 4, \dots$).
+\begin{equation}
+  p_{\mathrm{dyn}_a} = \rho\,g\,\zeta_a \qquad \text{untuk } z = 0
+  \label{eq:23-20}
+\end{equation}
+Tekanan dinamis $p_{\mathrm{dyn}}$ di dasar laut $z = -h$ berfluktuasi antara nilai-nilai
+\[
+  -\frac{\rho\,g\,\zeta_a}{\cosh(kh)} < p_{\mathrm{dyn}} < +\frac{\rho\,g\,\zeta_a}{\cosh(kh)} \qquad \text{untuk } z = -h.
+\]
+Seperti halnya kecepatan dan percepatan partikel gelombang, amplitudo tekanan dinamis menurun dengan cepat terhadap kedalaman $z$ (lihat Gambar~\ref{fig:23-4}). Tekanan dinamis bernilai positif di bawah puncak gelombang dan negatif di bawah lembah gelombang.
+
+\section{Gerak Partikel Air}
+\margintitle{Lintasan partikel}
+Pengintegralan kecepatan partikel gelombang pada Persamaan~(\ref{eq:23-12}) dan (\ref{eq:23-13}) (atau padanannya di air dalam) terhadap waktu $t$ menghasilkan lintasan suatu partikel air dengan posisi awal $(x, z)$. Foto pada Gambar~\ref{fig:23-5} memperlihatkan gerak tak tunak dari partikel-partikel kecil berdaya apung netral di bawah sebuah gelombang. Foto ini diambil di saluran gelombang kecil di Technical University of Berlin. Dinding-dindingnya terbuat dari akrilik. Waktu pencahayaan foto dipilih sama dengan satu periode gelombang. Kecuraman gelombang $H/L_w$ bernilai kecil dan, sebagaimana diprediksi teori gelombang linier, lintasan partikel bersifat tertutup. Oleh karena itu, partikel-partikel air tidak terbawa bersama elevasi gelombang. Secara rata-rata, mereka tetap berada pada lokasi awalnya $(x, z)$. Sumbu vertikal dari lintasan elips menurun secara nyata seiring bertambahnya kedalaman. Perluasan horizontalnya hanya berkurang sangat sedikit karena panjang gelombangnya sekitar 8 kali kedalaman air. Akibatnya, efek air dangkal sangat kuat.
+
+\setcounter{figure}{4}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig23-5-particle-trajectories-photo}}
+  \caption{Foto lintasan partikel air. Foto atas perkenan Dr. Walter L. Kuehnlein, sea2ice Ltd. \& Co. KG, www.sea2ice.com}
+  \label{fig:23-5}
+\end{figure}
+
+Pada gelombang curam dengan rasio $H/L_w$ yang tinggi, lintasan partikel tidak lagi tertutup. Lintasannya menyerupai spiral dan selama setiap siklus gelombang partikel berpindah sedikit lebih jauh ke arah perambatan gelombang. Transpor massa ini memberikan kontribusi besar terhadap gelombang pasang badai pantai pada badai hebat seperti hurikan.
+
+\margintitle{Lintasan di air dalam}
+Gambar~\ref{fig:23-6} menggambarkan lintasan partikel air untuk air dalam (sisi kiri) dan kedalaman air terbatas (di sebelah kanan). Tanda $\times$ menandai posisi partikel air saat berada dalam keadaan diam. Untuk air dalam lintasannya berbentuk lingkaran. Diameternya paling besar pada muka air tenang dan sama dengan dua kali amplitudo gelombang. Seiring bertambahnya kedalaman rendaman, diameter lintasan menurun dengan cepat dan hampir menghilang sepenuhnya pada kedalaman setengah panjang gelombang.
+
+\margintitle{Lintasan pada kedalaman air terbatas}
+Di sisi kanan Gambar~\ref{fig:23-6}, lintasan diplot untuk periode dan amplitudo gelombang yang sama, tetapi mempertimbangkan kedalaman air berhingga sebesar $h = 50\text{ m}$. Akibat pengaruh dasar samudra, panjang gelombang menyusut sebesar 9\%. Perbandingan antara kedalaman air dan panjang gelombang sekitar $h/L_w \approx 0.2$. Lintasannya berubah menjadi elips. Eksentrisitasnya masih kecil di dekat permukaan air, tetapi meningkat seiring bertambahnya kedalaman rendaman. Di dasar samudra, sumbu vertikal seluruh lintasan menghilang dan partikel hanya bergerak bolak-balik sejajar dengan dasar laut (lihat juga Gambar~\ref{fig:23-5}). Hal ini tentu saja merupakan konsekuensi dari syarat batas dasar laut yang melarang adanya aliran menembus dasar samudra.
+
+\setcounter{figure}{5}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig23-6-particle-trajectories}}
+  \caption{Lintasan partikel air selama satu periode gelombang $T$ untuk air dalam (kiri) dan air terbatas (kanan)}
+  \label{fig:23-6}
+\end{figure}
+
+\subsection*{Daftar Pustaka}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Akai, T. (1994). \textit{Applied numerical methods for engineers}. John Wiley \& Sons, Inc., New York, NY.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Clauss, G., Lehmann, E., and \"Ostergaard, C. (1992). \textit{Offshore structures, volume 1: Conceptual design and hydrodynamics}. Springer Verlag, London.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Dean, R. and Dalrymple, R. (1991). \textit{Water wave mechanics for engineers and scientists}, volume 2 of \textit{Advanced Series on Ocean Engineering}. World Scientific, Hackensack, NJ.\par}
+
+\section*{Soal Belajar Mandiri}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Hitunglah bilangan gelombang $k$ dan panjang gelombang $L_w$ untuk gelombang dengan periode $T = 6\text{ s}$ pada kedalaman air $h = 12\text{ m}$.
+  \item Apakah panjang gelombang akan menjadi lebih pendek atau lebih panjang ketika gelombang merambat dari air dalam menuju air dangkal?
+  \item Hitunglah panjang gelombang untuk gelombang dengan frekuensi $\omega = 0.95\text{ s}^{-1}$ pada air dengan kedalaman $h = 25\text{ m}$.
+  \item Tentukan panjang gelombang $L_w$ dari gelombang berfrekuensi $\omega = 0.95\text{ s}^{-1}$ di air dalam.
+  \item Gunakan potensial air dalam bernilai riil
+  \begin{equation}
+    \phi(x, z, t) = \frac{\zeta_a\,g}{\omega}\,\mathrm{e}^{k_0 z}\sin(k_0 x - \omega t)
+    \tag{22.52}
+  \end{equation}
+  untuk menurunkan persamaan-persamaan kecepatan partikel air, percepatan, dan tekanan dinamis bagi kasus $kh > \pi$.
+  \item Gunakan persamaan-persamaan dari Soal~5 untuk memplot nilai maksimum kecepatan $u_a(z)$, $w_a(z)$, percepatan $\dot{u}_a(z)$, $\dot{w}_a(z)$, dan tekanan dinamis $p_{\mathrm{dyn}}(z)$ dari $z = -L_w/2$ hingga $z = 0$ untuk gelombang dengan periode $T = 5\text{ s}$ dan amplitudo $\zeta_a = 1\text{ m}$.
+  \item Turunkan persamaan-persamaan untuk kecepatan dan percepatan partikel air kompleks dari potensial kecepatan teori gelombang linier kompleks (22.35).
+\end{enumerate}
+
+\end{document}

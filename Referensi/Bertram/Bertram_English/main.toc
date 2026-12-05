@@ -1,0 +1,55 @@
+\contentsline {chapter}{DAFTAR ISI}{i}{section*.1}%
+\contentsline {chapter}{\numberline {1}Main dimensions and main ratios}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1.}The ship's length}{2}{section.1.1}%
+\contentsline {section}{\numberline {1.2.}Ship's width and stability}{6}{section.1.2}%
+\contentsline {section}{\numberline {1.3.}Depth, draught and freeboard}{14}{section.1.3}%
+\contentsline {section}{\numberline {1.4.}Block coefficient and prismatic coefficient}{28}{section.1.4}%
+\contentsline {section}{\numberline {1.5.}Midship section area coefficient and midship section design}{30}{section.1.5}%
+\contentsline {section}{\numberline {1.6.}Waterplane area coefficient}{35}{section.1.6}%
+\contentsline {section}{\numberline {1.7.}The design equation}{37}{section.1.7}%
+\contentsline {section}{\numberline {1.8.}References}{38}{section.1.8}%
+\contentsline {chapter}{\numberline {2}Hull form}{39}{chapter.2}%
+\contentsline {section}{\numberline {2.1.}Statement of the problem}{39}{section.2.1}%
+\contentsline {section}{\numberline {2.2.}Shape of sectional area curve}{40}{section.2.2}%
+\contentsline {section}{\numberline {2.3.}Bow and forward section forms}{43}{section.2.3}%
+\contentsline {section}{\numberline {2.4.}Bulbous bow}{50}{section.2.4}%
+\contentsline {section}{\numberline {2.5.}Stern forms}{62}{section.2.5}%
+\contentsline {section}{\numberline {2.6.}Conventional propeller arrangement}{72}{section.2.6}%
+\contentsline {section}{\numberline {2.7.}Problems of design in broad, shallow-draught ships}{73}{section.2.7}%
+\contentsline {section}{\numberline {2.8.}Propeller clearances}{74}{section.2.8}%
+\contentsline {section}{\numberline {2.9.}The conventional method of lines design}{78}{section.2.9}%
+\contentsline {section}{\numberline {2.10.}Lines design using distortion of existing forms}{81}{section.2.10}%
+\contentsline {section}{\numberline {2.11.}Computational fluid dynamics for hull design}{93}{section.2.11}%
+\contentsline {section}{\numberline {2.12.}References}{98}{section.2.12}%
+\contentsline {chapter}{\numberline {3}Optimization in design}{100}{chapter.3}%
+\contentsline {section}{\numberline {3.1.}Introduction to methodology of optimization}{100}{section.3.1}%
+\contentsline {section}{\numberline {3.2.}Scope of application in ship design}{104}{section.3.2}%
+\contentsline {section}{\numberline {3.3.}Economic basics for optimization}{107}{section.3.3}%
+\contentsline {section}{\numberline {3.4.}Discussion of some important parameters}{114}{section.3.4}%
+\contentsline {section}{\numberline {3.5.}Special cases of optimization}{120}{section.3.5}%
+\contentsline {section}{\numberline {3.6.}Developments of the 1980s and 1990s}{123}{section.3.6}%
+\contentsline {section}{\numberline {3.7.}References}{128}{section.3.7}%
+\contentsline {chapter}{\numberline {4}Some unconventional propulsion arrangements}{131}{chapter.4}%
+\contentsline {section}{\numberline {4.1.}Rudder propeller}{131}{section.4.1}%
+\contentsline {section}{\numberline {4.2.}Overlapping propellers}{131}{section.4.2}%
+\contentsline {section}{\numberline {4.3.}Contra-rotating propellers}{133}{section.4.3}%
+\contentsline {section}{\numberline {4.4.}Controllable-pitch propellers}{134}{section.4.4}%
+\contentsline {section}{\numberline {4.5.}Kort nozzles}{135}{section.4.5}%
+\contentsline {section}{\numberline {4.6.}Further devices to improve propulsion}{153}{section.4.6}%
+\contentsline {section}{\numberline {4.7.}References}{169}{section.4.7}%
+\contentsline {chapter}{\numberline {5}Computation of weights and centres of mass}{172}{chapter.5}%
+\contentsline {section}{\numberline {5.1.}Steel weight}{173}{section.5.1}%
+\contentsline {section}{\numberline {5.2.}Weight of `equipment and outfit' (E\&O)}{191}{section.5.2}%
+\contentsline {section}{\numberline {5.3.}Weight of engine plant}{200}{section.5.3}%
+\contentsline {section}{\numberline {5.4.}Weight margin}{205}{section.5.4}%
+\contentsline {section}{\numberline {5.5.}References}{206}{section.5.5}%
+\contentsline {chapter}{\numberline {6}Ship propulsion}{208}{chapter.6}%
+\contentsline {section}{\numberline {6.1.}Interaction between ship and propeller}{208}{section.6.1}%
+\contentsline {section}{\numberline {6.2.}Power prognosis using the admiralty formula}{213}{section.6.2}%
+\contentsline {section}{\numberline {6.3.}Ship resistance under trial conditions}{213}{section.6.3}%
+\contentsline {section}{\numberline {6.4.}Additional resistance under service conditions}{230}{section.6.4}%
+\contentsline {section}{\numberline {6.5.}References}{235}{section.6.5}%
+\contentsline {chapter}{Appendix}{238}{chapter*.144}%
+\contentsline {section}{\numberline {A.1}Stability regulations}{238}{section.6.1}%
+\contentsline {chapter}{Nomenclature}{247}{chapter*.154}%
+\contentsline {chapter}{Index}{252}{chapter*.155}%

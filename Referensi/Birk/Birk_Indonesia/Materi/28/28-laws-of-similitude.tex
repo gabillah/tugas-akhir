@@ -1,0 +1,514 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{28}
+\babSetup
+
+\setcounter{chapter}{27}
+\chapter{Hukum Kesebangunan}
+\hdrBab{28}
+
+\margintitle{Kebutuhan pengujian model}
+Bahkan dengan perangkat lunak CFD termutakhir sekalipun, perancang kapal belum dapat menghitung tahanan kapal secara andal untuk keperluan perancangan sehari-hari. Meskipun akurasi dan keandalan hasil CFD terus meningkat, pengujian model akan tetap digunakan untuk mengonfirmasi hasil tersebut di masa mendatang. Karena sebagian besar kapal merupakan rancangan yang dibuat khusus satu kali (one-of-a-kind), prototipe tidak dapat digunakan untuk menyempurnakan rancangan sehingga hal ini semakin meningkatkan pentingnya pengujian model.
+
+Namun, pengujian model hanya bermanfaat apabila disertai dengan metode untuk mentransfer besaran fisis yang diukur pada skala model ke rancangan skala penuh. Bab ini menjelaskan konsep-konsep dasar kesebangunan dan memaparkan kesulitan-kesulitan yang muncul apabila hanya kesebangunan dinamis parsial yang dapat dicapai.
+
+\section*{Tujuan Pembelajaran}
+Pada akhir bab ini mahasiswa diharapkan mampu:
+\begin{itemize}[leftmargin=1.8em, itemsep=3pt]
+  \item memahami konsep kesebangunan geometris, kinematis, dan dinamis
+  \item menafsirkan bilangan Froude, bilangan Reynolds, dan bilangan Euler dalam konteks kesebangunan dinamis
+  \item mengidentifikasi keterbatasan kesebangunan dalam pengujian model kapal
+  \item membahas hipotesis Froude dan metode faktor bentuk ITTC
+\end{itemize}
+
+\section{Kesebangunan}
+
+\margintitle{Kesebangunan yang diperlukan}
+Tiga kondisi dasar mengatur konversi hasil pengujian model menjadi hasil skala penuh:
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item kesebangunan geometris,
+  \item kesebangunan kinematis, dan
+  \item kesebangunan dinamis.
+\end{enumerate}
+
+Masing-masing kesebangunan tersebut akan dibahas di bawah ini. Sayangnya, sering kali kita tidak dapat mempertahankan ketiga kesebangunan tersebut secara bersamaan. Pendekatan yang andal harus diterapkan untuk memberikan koreksi terhadap kondisi kesebangunan parsial dalam pengujian model.
+
+\subsection{Kesebangunan geometris}
+
+\margintitle{Kesebangunan geometris}
+Keharusan akan kesebangunan geometris merupakan hal yang paling jelas. Jika Anda ingin mengetahui tahanan sebuah bola, kemungkinan besar Anda tidak akan memperoleh hasil yang dapat digunakan dengan menguji sebuah kotak. Kita mensyaratkan bahwa kapal kita diubah menjadi model dengan menerapkan faktor skala tetap $\lambda$ pada seluruh dimensi linear. \margintitle{Skala panjang, luas, dan volume}Setiap panjang $L_S$ pada kapal akan bernilai $\lambda$ kali panjang yang bersesuaian pada model $L_M$, atau
+\begin{equation}
+  \lambda = \frac{L_S}{L_M} \qquad \text{penskalaan panjang}
+  \label{eq:28-1}
+\end{equation}
+
+Luas memiliki dimensi $(\text{satuan panjang}) \times (\text{satuan panjang})$ dan volume memiliki dimensi $(\text{satuan panjang})^3$. Akibatnya, luas dan volume akan diskalakan menurut
+\begin{align}
+  \lambda^2 &= \frac{S_S}{S_M} \qquad \text{penskalaan luas} \label{eq:28-2} \\
+  \lambda^3 &= \frac{V_S}{V_M} \qquad \text{penskalaan volume} \label{eq:28-3}
+\end{align}
+
+Sebagai akibat dari skala panjang yang konstan, sudut-sudut bernilai sama antara kapal skala penuh dan model.
+
+Prosedur ITTC yang direkomendasikan untuk model kapal (ITTC, 2011) menyatakan bahwa model harus memiliki ketelitian dalam batas $\pm 1\text{ mm}$ pada dimensi linear untuk seluruh permukaan yang bersentuhan dengan air. Permukaan tersebut harus diampelas halus menggunakan kertas ampelas grit 300 hingga 400. Bagian tambahan lambung (appendage) yang kecil, seperti penyangga poros (strut) atau lunas bilga (bilge keel), sering kali tidak dapat dibuat ulang karena elemen-elemen tersebut menjadi terlalu tipis pada skala model. Detail permukaan seperti kampuh las atau paku keling juga tidak dibuat ulang pada skala model.
+
+\margintitle{Dimensi tangki}
+Dalam konteks kesebangunan geometris, sering kali terlupakan bahwa kita juga seharusnya menskalakan lingkungan lautnya. Namun, karena keterbatasan ruang, kedalaman dan terutama lebar laut model kita terbatas. Penilaian yang cermat harus dilakukan untuk menentukan apakah kedalaman perairan dan lebar tangki yang terbatas memengaruhi hasil pengujian model atau tidak. Jika Anda sangat teliti terhadap detail, partikel air pun seharusnya ikut diskalakan, namun mari kita masukkan hal ini ke dalam kategori yang mustahil.
+
+\subsection{Kesebangunan kinematis}
+
+\margintitle{Skala waktu}
+Kesebangunan kinematis dalam mekanika fluida sering disebut sebagai kesebangunan pola garis arus (streamline). Partikel fluida tidak hanya harus menempuh lintasan yang sebangun secara geometris, tetapi juga harus mempertahankan skala waktu yang konstan $\tau$ pada skala penuh dan skala model.
+\begin{equation}
+  \tau = \frac{\Delta T_S}{\Delta T_M}
+  \label{eq:28-4}
+\end{equation}
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig28-1-propeller-blade-flow}}
+  \caption{Pola aliran yang disederhanakan pada penampang daun propeler. Kesebangunan kinematis mensyaratkan agar sudut serang tetap sama untuk penampang daun propeler skala penuh dan model}
+  \label{fig:28-1}
+\end{figure}
+
+Sebagai konsekuensinya, rasio kecepatan bernilai konstan antara skala penuh dan skala model.
+
+\margintitle{Kesebangunan kecepatan}
+Penampang daun propeler yang berputar dapat menjadi contoh (Gambar~\ref{fig:28-1}). Untuk memperoleh pola aliran yang sama, sudut serang $\alpha$ antara penampang daun dan aliran masuk harus sama pada skala penuh dan skala model. Hal ini tercapai apabila rasio antara kecepatan aliran aksial (kecepatan maju $v_A$) dan kecepatan tangensial (kecepatan melintang akibat putaran propeler, $1/2\,\pi\, n\, D$ pada ujung daun) bernilai konstan. Untuk kemudahan, kita mengabaikan faktor $\pi$.
+\begin{equation}
+  \left( \frac{v_{AM}}{n_M\, D_M} \right) = \left( \frac{v_{AS}}{n_S\, D_S} \right) = J
+  \label{eq:28-5}
+\end{equation}
+
+Pecahan $v_A / (n\, D)$ disebut koefisien maju (advance coefficient) $J$. Jelas bahwa kesebangunan kinematis tidak dapat dicapai tanpa kesebangunan geometris.
+
+\margintitle{Skala kecepatan dan percepatan}
+Secara bersama-sama, skala geometri $\lambda$ dan skala waktu $\tau$ menentukan skala kecepatan dan skala percepatan.
+\begin{align}
+  \text{skala kecepatan} \qquad \frac{v_S}{v_M} &= \frac{\dfrac{L_S}{\Delta T_S}}{\dfrac{L_M}{\Delta T_M}} = \frac{\dfrac{L_S}{L_M}}{\dfrac{\Delta T_S}{\Delta T_M}} = \frac{\lambda}{\tau} \label{eq:28-6} \\[6pt]
+  \text{skala percepatan} \qquad \frac{a_S}{a_M} &= \frac{\dfrac{L_S}{\Delta T_S^2}}{\dfrac{L_M}{\Delta T_M^2}} = \frac{\dfrac{L_S}{L_M}}{\dfrac{\Delta T_S^2}{\Delta T_M^2}} = \frac{\lambda}{\tau^2} \label{eq:28-7}
+\end{align}
+
+\subsection{Kesebangunan dinamis}
+
+\margintitle{Jenis-jenis gaya}
+Kesebangunan dinamis mensyaratkan bahwa gaya-gaya pada skala penuh dan skala model memiliki arah yang sama dan rasio $\kappa$ antara besarnya pada skala penuh terhadap skala model bernilai konstan. Menurut persamaan Navier--Stokes untuk aliran tak termampatkan, terdapat empat kelas gaya yang bekerja pada kapal kita:
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item gaya inersia
+  \item gaya gravitasi (gaya volume)
+  \item gaya gesek (gaya permukaan, tegangan geser)
+  \item gaya tekanan (gaya permukaan, tegangan normal)
+\end{enumerate}
+
+Di bawah ini kita menentukan rasio gaya dan syarat-syarat untuk kesebangunan dinamis.
+
+\subsubsection*{Gaya inersia}
+
+\margintitle{Gaya inersia}
+Gaya inersia dapat dinyatakan sebagai massa dikalikan percepatan: $F_i = m\, a$. Massa biasanya digantikan oleh volume dan massa jenis $m = \rho\, V$. Sebagai bagian pertama dari kesebangunan dinamis, rasio gaya inersia harus bernilai konstan.
+\begin{equation}
+  \kappa_i = \frac{F_{iS}}{F_{iM}} = \frac{\rho_S\, V_S\, a_S}{\rho_M\, V_M\, a_M} = \frac{\rho_S}{\rho_M}\,\lambda^3\,\frac{\lambda}{\tau^2} = \frac{\rho_S}{\rho_M}\,\frac{\lambda^4}{\tau^2}
+  \label{eq:28-8}
+\end{equation}
+
+Apa pun skala geometris dan skala waktu yang dipilih, jika hanya gaya inersia yang bekerja pada suatu sistem, gaya-gaya tersebut akan diskalakan sebesar rasio massa jenis fluida dikalikan $\lambda^4 / \tau^2$. Tentu saja, setiap kali terdapat gaya inersia, setidaknya satu kelas gaya lain juga akan bekerja. Jika tidak, tidak ada percepatan yang dapat terjadi menurut hukum kedua Newton.
+
+\subsubsection*{Gaya inersia dan gravitasi}
+
+\margintitle{Gaya gravitasi}
+Rasio gaya gravitasi $F_g = m\, g$ adalah
+\begin{equation}
+  \kappa_g = \frac{F_{gS}}{F_{gM}} = \frac{\rho_S\, V_S\, g_S}{\rho_M\, V_M\, g_M} = \frac{\rho_S}{\rho_M}\,\frac{g_S}{g_M}\,\lambda^3
+  \label{eq:28-9}
+\end{equation}
+
+Dalam sebagian besar kasus praktis, percepatan gravitasi pada skala penuh dan skala model adalah sama: $g = g_S = g_M$. Namun, jika suatu hari Anda melakukan eksperimen di bulan \dots
+
+\margintitle{Gaya inersia dan gravitasi}
+Jika gaya inersia \emph{dan} gaya gravitasi bekerja secara bersamaan, kesebangunan dinamis mensyaratkan bahwa rasio gaya $\kappa_i$ dan $\kappa_g$ harus sama. Hanya boleh ada satu rasio gaya. Jika $\kappa_i = \kappa_g$ maka
+\[
+  \frac{\rho_S}{\rho_M}\,\frac{\lambda^4}{\tau^2} = \frac{\rho_S}{\rho_M}\,\frac{g_S}{g_M}\,\lambda^3
+\]
+atau
+\begin{equation}
+  \tau^2 = \frac{g_M}{g_S}\,\lambda.
+  \label{eq:28-10}
+\end{equation}
+
+Jika $g = g_S = g_M$, skala waktu harus sama dengan akar kuadrat dari skala geometris
+\begin{equation}
+  \tau = \sqrt{\lambda}
+  \label{eq:28-11}
+\end{equation}
+
+Penetapan kesebangunan dinamis untuk gaya inersia dan gaya gravitasi sekaligus menjadikan skala waktu bergantung pada skala geometris.
+
+Skala kecepatan~(\ref{eq:28-6}) berubah menjadi
+\begin{equation}
+  \frac{v_S}{v_M} = \frac{\lambda}{\tau} = \frac{\lambda}{\sqrt{\lambda}} = \sqrt{\lambda} = \sqrt{\frac{L_S}{L_M}}
+  \label{eq:28-12}
+\end{equation}
+
+Dengan meninjau suku pertama dan suku terakhir pada Persamaan~(\ref{eq:28-12}), kita memperoleh hubungan \emph{kecepatan yang bersesuaian (corresponding velocities)}
+\begin{equation}
+  \frac{v_S}{\sqrt{L_S}} = \frac{v_M}{\sqrt{L_M}}
+  \label{eq:28-13}
+\end{equation}
+
+\margintitle{Bilangan Froude}
+Hubungan ini dipublikasikan oleh insinyur perkapalan Prancis Ferdinand Reech. Namun, Froude (1868) adalah orang pertama yang menerapkannya secara praktis dalam pengujian model kapal. Jika kita menyertakan rasio percepatan gravitasi ke dalam Persamaan~(\ref{eq:28-10}), kita memperoleh
+\begin{equation}
+  \frac{v_S}{v_M} = \frac{\lambda}{\tau} = \frac{\lambda}{\sqrt{\dfrac{g_M}{g_S}\,\lambda}} = \sqrt{\frac{g_S\, L_S}{g_M\, L_M}}
+  \label{eq:28-14}
+\end{equation}
+atau sekali lagi dengan menggabungkan suku pertama dan suku terakhir
+\begin{equation}
+  \frac{v_S}{\sqrt{g_S\, L_S}} = \frac{v_M}{\sqrt{g_M\, L_M}}
+  \label{eq:28-15}
+\end{equation}
+
+Ini jelas merupakan definisi bilangan Froude $Fr$. Akibatnya, pelaksanaan pengujian model di mana bilangan Froude bernilai sama untuk kapal skala penuh dan model menjamin kesebangunan dinamis bagi gaya inersia dan gaya gravitasi (kesebangunan Froude).
+
+Dalam kasus kesebangunan Froude, kecepatan pada skala model diperoleh dengan membagi kecepatan skala penuh dengan akar kuadrat dari skala geometris (dengan mengasumsikan $g = g_S = g_M$ yang sama).
+\begin{equation}
+  v_M = \frac{v_S}{\sqrt{\lambda}} \qquad \text{dan} \qquad v_S = v_M\sqrt{\lambda}
+  \label{eq:28-16}
+\end{equation}
+
+Rasio kecepatan ini sangat praktis. Sebagai contoh, dengan skala geometris tipikal $\lambda = 25$, kecepatan kapal skala penuh sebesar $10\text{ m/s}$ (hampir $20\text{ kn}$) diterjemahkan menjadi kecepatan model sebesar $2\text{ m/s}$. \emph{Dalam kasus di mana hanya gaya inersia dan gaya gravitasi yang relevan}, gaya skala penuh $F_S$ diperoleh dari gaya skala model $F_M$ melalui konversi sederhana berikut:
+\begin{equation}
+  F_S = \frac{\rho_S}{\rho_M}\,\frac{g_S}{g_M}\,\lambda^3\, F_M \qquad \text{khusus untuk gaya inersia dan gravitasi}
+  \label{eq:28-17}
+\end{equation}
+
+\subsubsection*{Gaya inersia dan gesek}
+
+\margintitle{Gaya gesek}
+Dalam fluida nyata terdapat gaya gesek yang cukup terasa. Gaya gesek dapat dimodelkan sebagai tegangan geser dikalikan luas permukaan basah: $F_\nu = \mu\,\frac{\partial u}{\partial y}\, S$. Di sini, $\mu$ adalah viskositas dinamis fluida dan $\frac{\partial u}{\partial y}$ adalah perubahan kecepatan dalam arah tegak lurus terhadap arah aliran. Dengan demikian, gaya gesek untuk kapal dan model membentuk rasio
+\begin{equation}
+  \kappa_\nu = \frac{F_{\nu S}}{F_{\nu M}} = \frac{\mu_S\,\dfrac{\partial u_S}{\partial y_S}\, S_S}{\mu_M\,\dfrac{\partial u_M}{\partial y_M}\, S_M} = \frac{\mu_S}{\mu_M}\,\frac{\dfrac{\lambda}{\tau}}{\lambda}\,\lambda^2 = \frac{\mu_S}{\mu_M}\,\frac{\lambda^2}{\tau}
+  \label{eq:28-18}
+\end{equation}
+
+\margintitle{Gaya inersia dan gesek}
+Dengan mengasumsikan gaya inersia dan gaya gesek hadir, rasio gaya masing-masing harus sama untuk mempertahankan kesebangunan dinamis. Untuk $\kappa_i = \kappa_\nu$ kita memperoleh
+\begin{equation}
+  \frac{\rho_S}{\rho_M}\,\frac{\lambda^4}{\tau^2} = \frac{\mu_S}{\mu_M}\,\frac{\lambda^2}{\tau}
+  \label{eq:28-19}
+\end{equation}
+atau dengan memperkenalkan viskositas kinematis $\nu = \mu / \rho$
+\[
+  \frac{\lambda^2}{\tau} = \frac{\mu_S}{\rho_S}\,\frac{\rho_M}{\mu_M} = \frac{\dfrac{\mu_S}{\rho_S}}{\dfrac{\mu_M}{\rho_M}} = \frac{\nu_S}{\nu_M}
+\]
+
+Dengan demikian skala waktu yang diperlukan sama dengan
+\begin{equation}
+  \tau = \frac{\nu_M}{\nu_S}\,\lambda^2
+  \label{eq:28-20}
+\end{equation}
+
+Berbeda dengan kesebangunan gabungan gaya inersia dan gravitasi, skala waktu kini sebanding dengan kuadrat skala geometris.
+\begin{equation}
+  \frac{v_S}{v_M} = \frac{\lambda}{\tau} = \frac{\lambda}{\dfrac{\nu_M}{\nu_S}\,\lambda^2} = \frac{\nu_S}{\nu_M}\,\frac{1}{\lambda} = \frac{\nu_S}{\nu_M}\,\frac{L_M}{L_S}
+  \label{eq:28-21}
+\end{equation}
+
+Hal ini menghasilkan
+\begin{equation}
+  \frac{v_M\, L_M}{\nu_M} = \frac{v_S\, L_S}{\nu_S}
+  \label{eq:28-22}
+\end{equation}
+
+Bilangan Reynolds $Re = v L / \nu$ mengatur kesebangunan dinamis antara gaya inersia dan gaya gesek. Kesamaan bilangan Reynolds menghasilkan rasio kecepatan yang sangat tidak praktis. Apabila pengujian model dilakukan pada fluida yang sama, yakni $\nu_S = \nu_M$, kecepatan model sama dengan kecepatan skala penuh dikalikan skala geometris
+\begin{equation}
+  v_M = \lambda\, v_S
+  \label{eq:28-23}
+\end{equation}
+
+Untuk skala geometris $\lambda = 25$ dan kecepatan kapal $10\text{ m/s}$, diperlukan kecepatan model sebesar $v_M = 250\text{ m/s}$ guna mempertahankan kesebangunan dinamis antara gaya inersia dan gaya gesek. Kecepatan ini berada pada kisaran kecepatan jelajah pesawat penumpang komersial dan sangat mustahil diwujudkan di dalam tangki tarik!
+
+\subsubsection*{Gaya inersia, gravitasi, dan gesek}
+
+\margintitle{Gaya inersia, gravitasi, dan gesek}
+Permasalahan tahanan kapal kita mencakup gaya inersia, gravitasi, \emph{dan} gesek. Untuk mempertahankan kesebangunan dinamis, skala ketiga kelas gaya tersebut harus sama:
+\begin{equation}
+  \kappa_i = \kappa_g = \kappa_\nu
+  \label{eq:28-24}
+\end{equation}
+
+Bagian kedua dengan $\kappa_g = \kappa_\nu$ menghasilkan
+\begin{align}
+  \frac{\rho_S}{\rho_M}\,\frac{g_S}{g_M}\,\lambda^3 &= \frac{\mu_S}{\mu_M}\,\frac{\lambda^2}{\tau} \nonumber \\
+  \frac{g_S}{g_M}\,\lambda &= \frac{\nu_S}{\nu_M}\,\frac{1}{\tau} \label{eq:28-25}
+\end{align}
+
+Kita memaksakan kesebangunan gaya inersia dan gravitasi dengan memilih skala waktu yang sebanding dengan akar kuadrat dari skala geometris -- lihat Persamaan~(\ref{eq:28-10}). Hal ini juga menghasilkan kecepatan model yang lebih praktis. Menyubstitusikan $\tau = \sqrt{\lambda\, g_M / g_S}$ ke dalam Persamaan~(\ref{eq:28-25}) menghasilkan kondisi
+\begin{equation}
+  \lambda\sqrt{\lambda} = \frac{\nu_S}{\nu_M}\,\frac{g_S}{g_M}
+  \label{eq:28-26}
+\end{equation}
+
+Dengan $g_S = g_M$, viskositas kinematis fluida model harus memenuhi
+\begin{equation}
+  \nu_M = \frac{\nu_S}{\lambda^{3/2}}
+  \label{eq:28-27}
+\end{equation}
+untuk mempertahankan kesebangunan gaya inersia, gravitasi, dan gesek. Untuk skala model $\lambda = 25$, viskositas kinematis $\nu_M$ pada pengujian model harus sekecil $0.008\,\nu_S$, yaitu delapan perseribu dari viskositas kinematis air laut.
+
+Fluida dengan viskositas kinematis yang jauh lebih kecil daripada air adalah air raksa (merkuri). Bukan berarti ada yang benar-benar berniat mengisi tangki tarik dengan zat yang sangat berbahaya ini, namun mari kita bermain dengan beberapa angka. Rasio viskositas kinematis antara air $\text{H}_2\text{O}$ dan air raksa $\text{Hg}$ adalah $\dfrac{\nu_S}{\nu_M} = \dfrac{\nu_{\text{H}_2\text{O}}}{\nu_{\text{Hg}}} \approx 8$. Skala model yang dihasilkan menjadi sekecil $\sqrt{\lambda^3} = 8$ atau $\lambda = 4$. Sayangnya, model dengan skala tersebut masih jauh terlalu besar untuk ukuran kapal pada umumnya maupun fasilitas pengujian yang tersedia.
+
+\margintitle{Kesebangunan dinamis parsial}
+Sebagai ringkasan, kita tidak akan mampu melaksanakan pengujian model tahanan kapal dengan kesebangunan dinamis yang sempurna. Kita hanya akan memiliki \emph{kesebangunan dinamis parsial} untuk gaya inersia dan gaya gravitasi. Seluruh komponen gaya gesek yang terukur dalam pengujian model harus dikoreksi secara cermat terhadap efek skala sebelum dapat diterapkan pada kapal skala penuh. Untuk itu kita menggunakan garis korelasi model--kapal ITTC 1957, yang memungkinkan kita untuk \emph{menghitung} bagian gesek dari tahanan kapal.
+\begin{equation}
+  C_F = \frac{0.075}{\big[\log_{10}(Re) - 2\big]^2}
+  \tag{2.18}
+  \label{eq:2-18-b28}
+\end{equation}
+
+Kita menerapkan persamaan ini baik pada model maupun pada kapal. Tentu saja, bilangan Reynolds keduanya akan sangat berbeda.
+
+\subsubsection*{Gaya inersia dan tekanan}
+
+\margintitle{Gaya tekanan}
+Yang tersisa adalah gaya tekanan yang dapat dimodelkan sebagai tekanan dikalikan luas $F_p = p\, S$. Rasio gaya tekanan adalah
+\begin{equation}
+  \kappa_p = \frac{p_S\, S_S}{p_M\, S_M} = \frac{p_S}{p_M}\,\lambda^2
+  \label{eq:28-28}
+\end{equation}
+
+\margintitle{Gaya inersia dan tekanan}
+Penetapan kesebangunan dinamis untuk gaya inersia dan gaya tekanan mensyaratkan $\kappa_i = \kappa_p$. Maka
+\begin{align}
+  \frac{\rho_S}{\rho_M}\,\frac{\lambda^4}{\tau^2} &= \frac{p_S}{p_M}\,\lambda^2 \nonumber \\
+  \frac{p_S}{p_M} &= \frac{\rho_S}{\rho_M}\left(\frac{\lambda}{\tau}\right)^2 \label{eq:28-29}
+\end{align}
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig28-2-total-static-pressures}}
+  \caption{Hubungan tekanan statis total untuk model dan kapal skala penuh}
+  \label{fig:28-2}
+\end{figure}
+
+Rasio $\lambda / \tau$ adalah skala kecepatan, yakni
+\begin{align}
+  \frac{p_S}{p_M} &= \frac{\rho_S}{\rho_M}\,\frac{v_S^2}{v_M^2} \label{eq:28-30} \\[6pt]
+  \frac{p_S}{\frac{1}{2}\rho_S\, v_S^2} &= \frac{p_M}{\frac{1}{2}\rho_M\, v_M^2} \label{eq:28-31}
+\end{align}
+
+Bilangan Euler atau koefisien tekanan tak berdimensi $\overline{C}_P = 2p/(\rho v^2)$ dapat digunakan untuk mencirikan kesebangunan dinamis bagi sistem yang dipengaruhi oleh gaya inersia dan gaya tekanan.
+
+\margintitle{Gaya inersia, gravitasi, dan tekanan}
+Kita telah menyimpulkan bahwa kita tidak dapat secara bersamaan mencapai kesebangunan dinamis untuk gaya inersia, gravitasi, dan gesek. Bagaimana dengan kombinasi gaya inersia, gravitasi, dan tekanan? Sekali lagi kita memilih skala waktu menurut hukum kesebangunan Froude, yaitu $\tau = \sqrt{\lambda\, g_M / g_S}$. Rasio tekanan yang diperlukan menjadi
+\begin{equation}
+  \frac{p_S}{p_M} = \frac{\rho_S}{\rho_M}\,\lambda
+  \label{eq:28-32}
+\end{equation}
+
+Apakah hal ini mungkin dilakukan? Gambar~\ref{fig:28-2} membandingkan tekanan statis total pada kedalaman $z_M$ yang berkaitan dengan model dan kedalaman yang bersesuaian $z_S$ pada kapal skala penuh. Tentu saja $z_S / z_M = \lambda$. Dalam kasus ini rasio tekanan statis total menghasilkan
+\begin{equation}
+  \frac{p_S}{p_M} = \frac{p_A - \rho_S\, g\, z_S}{p_A - \rho_M\, g\, z_M} \neq \frac{\rho_S}{\rho_M}\,\lambda
+  \label{eq:28-33}
+\end{equation}
+
+Karena tekanan atmosfer bernilai sama untuk kapal skala penuh dan model, kita \emph{tidak} memiliki kesebangunan dinamis yang disyaratkan untuk tekanan total.
+
+Namun, gaya tekanan merupakan hasil dari perbedaan tekanan. Tekanan atmosfer bekerja secara merata pada seluruh bagian permukaan kapal di atas maupun di bawah garis air. Oleh karena itu, gaya resultannya saling meniadakan. Membandingkan tekanan hidrostatis saja untuk model dan skala penuh menunjukkan bahwa kesebangunan yang diperlukan bagi perbedaan tekanan terpenuhi.
+\begin{equation}
+  \frac{\Delta p_S}{\Delta p_M} = \frac{-\rho_S\, g\, z_S}{-\rho_M\, g\, z_M} = \frac{\rho_S}{\rho_M}\,\lambda
+  \label{eq:28-34}
+\end{equation}
+
+Sebagai konsekuensinya, kita mampu mempertahankan kesebangunan dinamis secara bersamaan untuk gaya inersia, gravitasi, dan tekanan.
+
+\margintitle{Kavitasi}
+Untuk beberapa permasalahan aliran, kesebangunan tekanan absolut diperlukan. \emph{Kavitasi} merupakan salah satu fenomena aliran tersebut. Kavitasi terjadi ketika tekanan di dalam fluida mencapai tingkat tekanan uapnya. Air berubah dari fase cair menjadi fase gas sehingga membentuk gelembung-gelembung berisi gas bertekanan rendah di dalam aliran. Gelembung-gelembung tersebut terbawa oleh aliran dan pecah (kolaps) ketika mencapai daerah bertekanan lebih tinggi. Proses ini dapat merusak propeler, daun kemudi, atau permukaan material lain di sekitarnya.
+
+Kemunculan awal kavitasi bergantung pada tingkat tekanan absolut. Nilainya biasanya lebih tinggi pada model dibandingkan pada kapal skala penuh, karena kita umumnya tidak menurunkan skala tekanan atmosfer (bernilai sama untuk keduanya). Oleh karena itu, model tampak bebas kavitasi sedangkan kapal skala penuh akan menunjukkan kavitasi yang dapat memberikan pengaruh signifikan terhadap kinerja. Untuk menyelidiki fenomena ini, digunakan tangki tarik khusus atau terowongan air sirkulasi yang memungkinkan tekanan atmosfer di atas permukaan air diubah.
+
+\subsection{Ringkasan}
+
+\margintitle{Ringkasan}
+Pembahasan mengenai syarat-syarat kesebangunan dinamis menyingkap salah satu kesulitan terbesar dalam pengujian model kelautan: \emph{Kita tidak mampu melaksanakan pengujian model di bawah kesebangunan dinamis yang sempurna.} Dengan kondisi yang tersedia, kita tidak dapat mempertahankan kesebangunan gaya gesek. Berbagai prosedur yang rumit telah dikembangkan selama 140 tahun terakhir untuk mengatasi kekurangan ini. Meskipun solusi praktis telah ditemukan, Anda harus selalu menyadari keterbatasannya. Gaya inersia, gravitasi, dan tekanan dimodelkan secara tepat -- dalam batasan terkait kesebangunan geometris dan kinematis -- apabila skala waktu dipilih berdasarkan kesamaan bilangan Froude untuk kapal skala penuh dan model $Fr_M = Fr_S$.
+
+\section{Kesebangunan Dinamis Parsial}
+
+Sebagaimana telah kita pelajari pada subbab sebelumnya, kesebangunan dinamis penuh \emph{tidak} dapat dicapai dalam pengujian model kapal secara praktis. Kita tidak mampu memenuhi syarat kesamaan bilangan Froude dan kesamaan bilangan Reynolds pada saat yang bersamaan. Ketiadaan kesebangunan dinamis penuh ini menimbulkan konsekuensi serius pada prosedur pengujian model kita. Untuk menegaskan permasalahan tersebut, pertama-tama kita meninjau kasus \emph{hipotetis} kesebangunan dinamis penuh.
+
+\subsection{Kasus hipotetis: kesebangunan dinamis penuh}
+
+\margintitle{Kesebangunan dinamis penuh hipotetis}
+Dengan mengasumsikan bahwa syarat kesebangunan geometris dan kesebangunan kinematis terpenuhi, kesebangunan dinamis penuh yang bersifat hipotetis tercapai ketika seluruh skala gaya bernilai sama:
+\begin{equation}
+  \kappa_i = \kappa_g = \kappa_f = \kappa_p
+  \label{eq:28-35}
+\end{equation}
+
+Jika Persamaan~(\ref{eq:28-35}) diungkapkan dengan kata-kata, rasio gaya skala penuh terhadap skala model harus sama untuk semua jenis gaya yang penting bagi permasalahan yang dihadapi.
+\begin{equation}
+  \frac{F_{iS}}{F_{iM}} = \frac{F_{gS}}{F_{gM}} = \frac{F_{fS}}{F_{fM}} = \frac{F_{pS}}{F_{pM}}
+  \label{eq:28-36}
+\end{equation}
+
+Di sini, skala harus sama untuk gaya inersia, gaya gravitasi (mewakili gaya badan), gaya gesek (mewakili gaya permukaan akibat tegangan viskos), dan gaya tekanan (mewakili gaya permukaan akibat tekanan normal).
+
+\margintitle{Prediksi skala penuh hipotetis}
+Membuat prediksi skala penuh dari hasil uji model akan sangat mudah, \emph{seandainya} kita dapat memperoleh kesebangunan dinamis penuh. Karena seluruh gaya akan diskalakan dengan cara yang sama, skala gaya sebenarnya dapat diturunkan dari satuan fisis gaya.
+\begin{equation}
+  \text{N} = \text{kg}\frac{\text{m}}{\text{s}^2} \qquad \longrightarrow \qquad \kappa = \frac{\rho_S}{\rho_M}\,\lambda^3\,\frac{\lambda}{\tau^2}
+  \label{eq:28-37}
+\end{equation}
+
+Penerapan -- atas alasan praktis -- skala waktu yang mengikuti kesebangunan gaya inersia dan gravitasi $\tau = \sqrt{\lambda}$ (berdasarkan $Fr_S = Fr_M$) menghasilkan:
+\begin{equation}
+  \kappa = \frac{\rho_S}{\rho_M}\,\lambda^3
+  \label{eq:28-38}
+\end{equation}
+
+Oleh karena itu, seluruh gaya skala model akan diskalakan ke skala penuh seperti halnya volume ($\lambda^3$) dikalikan dengan skala massa jenis.
+\begin{equation}
+  \kappa_i = \kappa_g = \kappa_f = \kappa_p = \frac{\rho_S}{\rho_M}\,\lambda^3 \qquad \text{hipotetis}
+  \label{eq:28-39}
+\end{equation}
+
+\margintitle{Contoh kesebangunan dinamis penuh hipotetis}
+Misalkan kita menguji sebuah model dengan skala geometris $\lambda = 40$ di dalam air tawar bermassa jenis $\rho_M = 1000.0\text{ kg/m}^3$ pada kondisi $Fr_M = Fr_S$. Dalam kasus hipotetis kesebangunan dinamis penuh, gaya hambat sebesar $F_{DM} = 25.21\text{ N}$ yang terukur pada skala model akan setara dengan gaya hambat skala penuh sebesar
+\begin{align*}
+  \frac{F_{DS}}{F_{DM}} &= \frac{\rho_S}{\rho_M}\,\lambda^3 \\
+  F_{DS} &= \frac{\rho_S}{\rho_M}\,\lambda^3 \cdot F_{DM} \\
+  F_{DS} &= \frac{1026.0}{1000.0}\,40^3 \cdot 25.21\text{ N} \\
+  &= 1\,655\,389.44\text{ N} = 1655.4\text{ kN}
+\end{align*}
+di dalam air laut bermassa jenis $\rho_S = 1026.0\text{ kg/m}^3$.
+
+\margintitle{Koefisien tak berdimensi}
+Merupakan praktik umum untuk menjadikan hasil eksperimen tak berdimensi. Pemilihan gaya penormalisasi yang sesuai diserahkan kepada pengguna. Dalam hidrodinamika kapal, gaya umumnya dinormalisasi oleh tekanan dinamis $1/2\rho v^2$ dikalikan dengan luas permukaan basah pada kondisi diam $S$. Hasilnya adalah koefisien hambat tak berdimensi:
+\begin{equation}
+  C_D = \frac{F_{DM}}{\frac{1}{2}\rho_M\, v_M^2\, S_M}
+  \label{eq:28-40}
+\end{equation}
+
+Koefisien tersebut akan bernilai sama untuk model dan kapal skala penuh karena dengan
+\begin{equation}
+  F_{DM} = C_D\,\frac{1}{2}\rho_M\, v_M^2\, S_M \qquad \text{dan} \qquad F_{DS} = C_D\,\frac{1}{2}\rho_S\, v_S^2\, S_S
+  \label{eq:28-41}
+\end{equation}
+kita memperoleh
+\begin{align}
+  \frac{F_{DS}}{F_{DM}} &= \frac{C_D\,\frac{1}{2}\rho_S\, v_S^2\, S_S}{C_D\,\frac{1}{2}\rho_M\, v_M^2\, S_M} \nonumber \\[4pt]
+  &= \frac{\rho_S}{\rho_M}\,\frac{v_S^2}{v_M^2}\,\frac{S_S}{S_M} \nonumber \\[4pt]
+  &= \frac{\rho_S}{\rho_M}\,\frac{\lambda^4}{\tau^2} \label{eq:28-42}
+\end{align}
+
+Sekali lagi, dengan mengasumsikan kita melakukan uji model di bawah syarat kesamaan bilangan Froude, skala waktu ditetapkan menjadi $\tau = \sqrt{\lambda}$. Menyubstitusikan skala waktu $\tau$ ke dalam Persamaan~(\ref{eq:28-42}) menghasilkan
+\begin{equation}
+  \frac{F_{DS}}{F_{DM}} = \frac{\rho_S}{\rho_M}\,\lambda^3
+  \label{eq:28-43}
+\end{equation}
+yang merupakan faktor skala gaya~(\ref{eq:28-39}) yang telah kita turunkan di atas.
+
+Akibatnya, koefisien tak berdimensi akan berlaku baik untuk model maupun skala penuh, apabila besaran-besaran (gaya-gaya) tersebut dapat memenuhi kondisi kesebangunan dinamis penuh.
+
+\subsection{Dunia nyata: kesebangunan dinamis parsial}
+
+Sebagaimana telah kita kemukakan pada subbab sebelumnya, kita tidak dapat mencapai kesebangunan dinamis penuh. Pelaksanaan eksperimen dengan syarat kesamaan bilangan Froude menghasilkan kesebangunan dinamis untuk gaya inersia, gravitasi, dan tekanan, tetapi tidak untuk gaya gesek.
+\begin{align}
+  \kappa &= \kappa_i = \kappa_g = \kappa_p \label{eq:28-44} \\
+  \kappa &\neq \kappa_f \label{eq:28-45}
+\end{align}
+
+Hal ini sangat memperumit pengujian model kapal. Koefisien tahanan total air tenang tak berdimensi
+\begin{equation}
+  C_{TM} = \frac{R_{TM}}{\frac{1}{2}\rho_M\, v_M^2\, S_M}
+  \label{eq:28-46}
+\end{equation}
+tidak dapat langsung diterapkan pada kapal skala penuh tanpa koreksi lebih lanjut.
+\begin{equation}
+  C_{TS} \neq C_{TM}
+  \label{eq:28-47}
+\end{equation}
+
+\subsection{Meninjau kembali hipotesis Froude}
+
+\margintitle{Hipotesis Froude}
+William Froude adalah orang pertama yang mengajukan solusi praktis terhadap permasalahan penskalaan (Froude, 1872). Ia mempostulatkan bahwa tahanan harus dibagi menjadi dua bagian:
+\begin{equation}
+  R_T = R_R + R_F
+  \label{eq:28-48}
+\end{equation}
+atau dalam bentuk tak berdimensi
+\begin{equation}
+  C_T = C_R + C_F
+  \label{eq:28-49}
+\end{equation}
+
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=6pt]
+  \item \margintitle{Tahanan sisa}Bagian pertama memuat gaya-gaya dengan kesebangunan dinamis penuh apabila pengujian dilakukan pada kecepatan yang bersesuaian, yang setara dengan kesamaan bilangan Froude dengan $g_S = g_M$.
+  \begin{equation}
+    \frac{v_S}{\sqrt{L_S}} = \frac{v_M}{\sqrt{L_M}}
+    \label{eq:28-50}
+  \end{equation}
+  Bagian tahanan ini dikenal sebagai tahanan sisa (residuary resistance) $R_R$. Koefisien tak berdimensinya berlaku baik untuk model maupun kapal skala penuh:
+  \begin{equation}
+    C_R = \frac{R_{RM}}{\frac{1}{2}\rho_M\, v_M^2\, S_M} = C_{RM} = C_{RS}
+    \label{eq:28-51}
+  \end{equation}
+
+  \item \margintitle{Tahanan gesek}Bagian kedua adalah tahanan gesek $R_F$ yang merupakan fungsi dari bilangan Reynolds. Karena bilangan Reynolds untuk kapal dan model berbeda $Re_S \neq Re_M$, gaya-gaya viskos tidak sebangun secara dinamis. Koefisien tahanan gesek akan berbeda antara model dan kapal skala penuh. Oleh karena itu, diperlukan suatu metode untuk menskalakan hasil pengujian model.
+\end{enumerate}
+
+Pada skala model, tahanan total $R_{TM}$ diukur dan digunakan untuk menentukan koefisien tahanan sisa $C_R$ yang berlaku bagi model maupun kapal skala penuh:
+\begin{equation}
+  C_R = C_{TM} - C_{FM}
+  \label{eq:28-52}
+\end{equation}
+
+Koefisien tahanan skala penuh diturunkan dengan menjumlahkan tahanan sisa, tahanan gesek (skala penuh), serta beberapa koreksi yang kurang lebih bersifat empiris:
+\begin{equation}
+  C_{TS} = C_R + C_{FS} + \text{koreksi}
+  \label{eq:28-53}
+\end{equation}
+
+Agar prosedur ini dapat bekerja, kita memerlukan suatu metode untuk memperoleh koefisien tahanan gesek $C_F$ bagi model dan kapal skala penuh. Koefisien tersebut tidak dapat diukur secara langsung menggunakan model kapal. Froude menentukan kurva untuk $C_F$ secara eksperimental dengan menguji pelat datar berbagai ukuran dan kekasaran. Saat ini kita menggunakan garis korelasi model--kapal ITTC 1957~(\ref{eq:2-18-b28}).
+
+\margintitle{Meningkatkan kesebangunan dinamis}
+Froude mengetahui bahwa hipotesisnya memiliki kelemahan karena tahanan sisa masih mengandung tahanan tekanan viskos $R_{VP}$. Karena $R_{VP}$ dipengaruhi oleh viskositas fluida, tahanan tersebut sedikit banyak bergantung pada bilangan Reynolds. Oleh karena itu, koefisien tahanan sisa $C_R$ tidak mencerminkan kesebangunan dinamis penuh.
+
+ITTC memperkenalkan faktor bentuk $k$ untuk menghilangkan sebagian besar efek viskos dari gaya yang ditentukan di bawah kesebangunan Froude. Gaya yang sebangun secara dinamis adalah tahanan gelombang.
+\begin{equation}
+  C_W = C_{TM} - (1 + k)C_{FM}
+  \label{eq:28-54}
+\end{equation}
+
+Hal ini lebih baik secara teori namun masih sulit diterapkan dalam praktik, karena penentuan faktor bentuk secara akurat merupakan hal yang sulit. Kita akan mempelajari prosedur-prosedur yang direkomendasikan oleh ITTC pada bab berikutnya.
+
+\subsection*{Daftar Pustaka}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Froude, W. (1868). Observations and suggestions on the subject of determining by experiment the resistance of ships. Korespondensi dengan Angkatan Laut Inggris (British Admiralty). Diterbitkan dalam \emph{The Papers of William Froude}, A.D. Duckworth, The Institution of Naval Architects, London, Inggris, hlm.~120--128, 1955.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Froude, W. (1872). Experiments on surface-friction experienced by a plane moving through water. Dipresentasikan pada British Association for the Advancement of Science di Brighton. Diterbitkan dalam \emph{The Papers of William Froude}, A.D. Duckworth, The Institution of Naval Architects, London, Inggris, hlm.~138--147, 1955.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+ITTC (2011). \emph{Ship models}. International Towing Tank Conference, Recommended Procedures and Guidelines 7.5-01-01-01. Revisi~3.\par}
+
+\section*{Soal Belajar Mandiri}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Berikan definisi bilangan Froude dan bilangan Reynolds (menurut ITTC).
+  \item Apa kesulitan terbesar dalam pengujian model kelautan?
+  \item Dengan asumsi kesamaan bilangan Froude untuk model dan kapal skala penuh, bagaimana penskalaan besaran-besaran berikut apabila skala model adalah $\lambda = L_S / L_M = 50$?
+  \begin{enumerate}[label=(\alph*), leftmargin=1.8em, itemsep=2pt]
+    \item kecepatan $v_S / v_M = ?$
+    \item percepatan $a_S / a_M = ?$
+    \item gaya $F_S / F_M = ?$
+    \item torsi $Q_S / Q_M = ?$
+    \item periode gelombang $T_S / T_M = ?$
+    \item frekuensi gelombang $\omega_S / \omega_M = ?$
+  \end{enumerate}
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,542 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+% ============================================================================
+%  BAB 15 -- ALIRAN POTENSIAL  (satu file untuk seluruh bab)
+%  Isi: judul bab + pengantar + Tujuan Pembelajaran, Subbab 15.1 (Potensial
+%       Kecepatan), 15.2 (Sirkulasi dan Potensial Kecepatan), 15.3 (Persamaan
+%       Laplace), 15.4 (Persamaan Bernoulli untuk Aliran Potensial) + Daftar
+%       Pustaka, Soal Belajar Mandiri.
+%  Dapat dikompilasi sendiri (XeLaTeX) atau lewat ../../main.tex
+% ============================================================================
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{15}
+\babSetup
+
+\setcounter{chapter}{14}
+\chapter{Aliran Potensial}
+\hdrBab{15}
+
+Pada bab ini kita membahas aliran potensial. Meskipun efek viskos diabaikan, aliran potensial memiliki banyak penerapan praktis. Aliran potensial digunakan untuk menentukan sifat-sifat dasar hidrofoil dan sayap penghasil gaya angkat. Hal tersebut mencakup lunas, kemudi, dan propeler. Aliran potensial juga diterapkan dalam prediksi inisiasi kavitasi dan olah gerak kapal (\textit{seakeeping}). Kita mengawali bab ini dengan memperkenalkan konsep potensial kecepatan. Potensial kecepatan tersebut kemudian digunakan untuk menurunkan persamaan Laplace dan persamaan Bernoulli yang penting dari prinsip kekekalan massa dan momentum.
+
+\section*{Tujuan Pembelajaran}
+
+Pada akhir bab ini mahasiswa diharapkan mampu:
+\begin{itemize}
+  \item menjelaskan konsep potensial kecepatan
+  \item menerapkan prinsip kekekalan massa dan kekekalan momentum pada aliran potensial
+  \item memprediksi kecepatan dan tekanan untuk aliran potensial
+  \item mengidentifikasi keterbatasan aliran potensial
+\end{itemize}
+
+\section{Potensial Kecepatan}
+
+\margintitle{Sirkulasi}
+Pada Bab~14, kita telah memperkenalkan sirkulasi sebagai integral vektor kecepatan sepanjang lintasan tertutup di dalam medan aliran.
+\begin{equation}\tag{14.41}
+  \Gamma \;=\; \oint_{C} \underline{v}^{T}\underline{s}\,\mathrm{d}s
+\end{equation}
+Perkalian titik antara vektor kecepatan dan elemen lintasan $\underline{v}^{T}\underline{s}\,\mathrm{d}s$ tampak mirip dengan perkalian titik vektor gaya dan elemen lintasan ketika usaha dihitung.
+
+\margintitle{Usaha}
+Usaha untuk memindahkan sebuah benda dari titik A ke titik B ditentukan melalui integrasi gaya eksternal $\underline{F}$ yang bekerja pada benda sepanjang lintasan dari A ke B.
+\begin{equation}\label{eq:15-1}
+  W \;=\; \int_{\mathrm{A}}^{\mathrm{B}} \underline{F}^{T}\underline{s}\,\mathrm{d}s
+\end{equation}
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.65\columnwidth]{\subfix{figure/fig15-1-work-path-a-to-b}}
+  \caption{Usaha yang dikeluarkan untuk memindahkan sebuah benda dari titik A ke titik B}
+  \label{fig:15-1}
+\end{figure}
+
+Sekali lagi, vektor $\underline{s}$ merepresentasikan vektor singgung satuan terhadap lintasan. Perbedaan utama dengan definisi sirkulasi adalah bahwa lintasan untuk usaha tidak harus tertutup. Sebagaimana ditunjukkan oleh perkalian titik antara gaya $\underline{F}$ dan vektor singgung, hanya komponen vektor gaya yang mengarah pada arah singgung yang berkontribusi terhadap usaha. Tidak ada usaha yang dilakukan apabila gaya tegak lurus terhadap lintasan.
+
+\margintitle{Medan gaya konservatif}
+Biasanya, kita lebih memilih memindahkan benda sepanjang lintasan terpendek dari A ke B untuk menghemat energi. Terkadang lintasan yang lebih panjang digunakan karena gaya yang diperlukan mungkin terlalu besar jika ditempuh langsung. Jalan pegunungan memiliki kelokan-kelokan tajam karena mesin mobil Anda tidak akan cukup kuat untuk mendorong mobil langsung menanjak bukit. Apakah hal itu berarti Anda menghabiskan lebih banyak energi ketika mengikuti kelokan tersebut? Tidak juga, karena mobil bekerja di dalam sebuah \textit{medan gaya konservatif}. Di dalam medan gaya konservatif, seperti gravitasi Bumi, usaha yang dilakukan untuk memindahkan benda dari A ke B tidak bergantung pada lintasan. Dengan mengasumsikan medan gaya $\underline{F}$ yang digambarkan pada Gambar~\ref{fig:15-1} bersifat konservatif, integral usaha untuk lintasan $A$, $B$, dan $C$ akan bernilai sama.
+\begin{equation}\label{eq:15-2}
+  W \;=\; \int_{\mathrm{A}}^{\mathrm{B}} \underline{F}^{T}\underline{s}\,\mathrm{d}s \;=\; W_{A} \;=\; W_{B} \;=\; W_{C}
+\end{equation}
+Akibatnya, usaha $W$ hanya merupakan fungsi dari lokasi titik ujung A dan B. Agar adil, dalam analogi jalan pegunungan kita mungkin menghabiskan sedikit lebih banyak energi pada jalan berkelok akibat paparan yang lebih lama terhadap tahanan gelinding dan tahanan angin. Namun, usaha yang berkaitan dengan sekadar mengangkat mobil adalah sama baik pada tanjakan bukit yang curam maupun pada jalan berkelok.
+
+\margintitle{Potensial}
+Kemampuan suatu medan gaya konservatif untuk melakukan usaha dinyatakan oleh potensialnya. Seperti usaha, potensial merupakan fungsi skalar. Usaha sama dengan selisih potensial antara titik B dan titik A.
+\begin{equation}\label{eq:15-3}
+  W \;=\; E_{\mathrm{B}} - E_{\mathrm{A}}
+\end{equation}
+Dalam medan gravitasi Bumi, potensial untuk sebuah benda bermassa $m$ adalah
+\begin{equation}\label{eq:15-4}
+  E \;=\; -g\,z\,m
+\end{equation}
+Tanda minus berasal dari pemilihan arah $z$ positif (positif ke atas). Usaha yang berkaitan dengan pengangkatan mobil adalah
+\begin{equation}\label{eq:15-5}
+  W \;=\; E_{\mathrm{B}} - E_{\mathrm{A}} \;=\; -g\,z_{\mathrm{B}}\,m - (-g\,z_{\mathrm{A}}\,m) \;=\; -g\,m\bigl(z_{\mathrm{B}} - z_{\mathrm{A}}\bigr)
+\end{equation}
+Nilainya negatif jika $z_{\mathrm{B}} > z_{\mathrm{A}}$ karena kita harus bekerja melawan medan gaya untuk mengangkat mobil lebih tinggi. Jika mobil bergerak menuruni bukit, usaha dilakukan oleh medan gaya dan bernilai positif. Perhatikan bahwa besarnya usaha berasal dari perubahan energi potensial antara A dan B. Nilai absolut dari potensial tidak relevan; tidak ada perbedaan usaha apakah Anda mengangkat mobil dari 2\,m ke 4\,m atau dari 1002\,m ke 1004\,m.
+
+Laju perubahan potensial sama dengan medan vektor. Jika kita mengambil gradien dari potensial~(\ref{eq:15-4}), kita memperoleh gaya gravitasi yang bekerja pada massa $m$.
+\begin{equation}\label{eq:15-6}
+  \underline{\nabla}\,E \;=\;
+  \begin{pmatrix}
+    \dfrac{\partial E}{\partial x} \\[8pt]
+    \dfrac{\partial E}{\partial y} \\[8pt]
+    \dfrac{\partial E}{\partial z}
+  \end{pmatrix}
+  \;=\;
+  \begin{pmatrix}
+    \dfrac{\partial(-g\,m\,z)}{\partial x} \\[8pt]
+    \dfrac{\partial(-g\,m\,z)}{\partial y} \\[8pt]
+    \dfrac{\partial(-g\,m\,z)}{\partial z}
+  \end{pmatrix}
+  \;=\;
+  \begin{pmatrix}
+    0 \\
+    0 \\
+    -g\,m
+  \end{pmatrix}
+\end{equation}
+Kita akan kembali ke hubungan penting antara medan vektor dan potensialnya ini.
+
+\margintitle{Syarat cukup}
+Tidak semua medan gaya bersifat konservatif. Jadi Anda mungkin bertanya, kapan suatu medan gaya $\underline{F}$ bersifat konservatif dan kapan potensialnya ada? Secara matematis, suatu medan gaya bersifat konservatif dan potensialnya ada apabila rotasi\footnote{Lihat Subbab~4.2.3 untuk pengantar mengenai rotasi, yang juga disebut \textit{curl}} dari medan vektor tersebut lenyap pada suatu daerah terhubung sederhana (Kellogg, 1929).
+\begin{equation}\label{eq:15-7}
+  \operatorname{rot}\,(\underline{F}) \;=\; \underline{\nabla} \times \underline{F} \;=\; \underline{0}
+\end{equation}
+Medan vektor semacam ini disebut irotasional. Persamaan~(\ref{eq:15-7}) merupakan syarat cukup, yakni jika persamaan ini terpenuhi, medan vektor $\underline{F}$ bersifat konservatif. Jika $\underline{\nabla} \times \underline{F} \neq \underline{0}$, kita tidak dapat menarik kesimpulan. Pemeriksaan tambahan diperlukan untuk menentukan apakah potensialnya ada atau tidak.
+
+\margintitle{Daerah terhubung sederhana dan terhubung ganda}
+Daerah terhubung sederhana adalah ruang di mana semua kurva tertutup dapat diciutkan menjadi satu titik tanpa keluar dari daerah tersebut. Perhatikan Gambar~\ref{fig:15-2}: Di dalam daerah terhubung sederhana, sebuah tali lingkar dapat ditarik kencang menuju titik mana pun di dalam daerah tersebut tanpa ada bagian tali yang keluar dari area berarsir abu-abu. Pada Gambar~\ref{fig:15-2}(a) tidak ada bagian simpul yang meninggalkan area berarsir abu-abu selama pengetatan tali lingkar. Jika daerah tersebut memuat sebuah benda seperti foil, setiap tali lingkar yang melingkupi benda tersebut tidak lagi dapat direduksi menjadi satu titik. Situasi ini digambarkan pada Gambar~\ref{fig:15-2}(b). Posisi terdekat yang dapat dicapai adalah garis bertitik-titik. Daerah semacam itu disebut terhubung ganda. Daerah mana pun yang tidak memuat benda tersebut tetap merupakan daerah terhubung sederhana.
+
+Mari kita kembali ke mekanika fluida. Kita mengawali subbab ini dengan menunjukkan bahwa definisi sirkulasi~(14.41) tampak mirip dengan integral usaha~(\ref{eq:15-1}). Namun, lintasan $C$ selalu tertutup dan medan gaya $\underline{F}$ digantikan dengan medan kecepatan $\underline{v}$.
+
+\margintitle{Potensial kecepatan}
+Kita menerapkan konsep potensial pada medan kecepatan. Suatu medan aliran disebut irotasional jika memenuhi Persamaan~(\ref{eq:15-8}) di semua daerah terhubung sederhana.
+\begin{equation}\label{eq:15-8}
+  \operatorname{rot}\,(\underline{v}) \;=\; \underline{\nabla} \times \underline{v} \;=\; \underline{0}
+\end{equation}
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig15-2-simply-multiply-connected}}
+  \caption{Definisi daerah terhubung sederhana dan terhubung ganda}
+  \label{fig:15-2}
+\end{figure}
+
+Sebuah potensial kecepatan $\phi$ akan ada di bawah syarat ini.
+
+\margintitle{Aliran potensial}
+Medan aliran yang direpresentasikan oleh sebuah potensial kecepatan merupakan aliran potensial. Satu-satunya syarat formal adalah bahwa aliran tersebut bersifat irotasional. Dalam praktiknya, hal ini biasanya menyiratkan bahwa fluida juga bersifat tak viskos. Tegangan geser di dalam fluida akan menimbulkan rotasi.
+
+Sejalan dengan hubungan~(\ref{eq:15-6}) antara gaya berat dan potensial medan gravitasi, vektor kecepatan sama dengan gradien dari potensial kecepatan
+\begin{equation}\label{eq:15-9}
+  \underline{v} \;=\; \underline{\nabla}\,\phi
+\end{equation}
+Hubungan ini sangat berguna. Untuk aliran potensial, kita dapat menggantikan vektor kecepatan yang memiliki tiga komponen tak diketahui dengan potensial skalar yang belum diketahui, sehingga mengurangi jumlah persamaan dan besaran tak diketahui yang harus diselesaikan.
+
+Dua contoh dasar berikut dapat mengilustrasikan pengurangan ini.
+
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=4pt]
+  \item \margintitle{Aliran sejajar}
+  Tinjau potensial kecepatan berikut:
+  \begin{equation}\label{eq:15-10}
+    \phi(x, y, z) \;=\; -U\,x
+  \end{equation}
+  Potensial kecepatan memiliki satuan fisis m$^{2}$/s. Mengambil gradiennya menghasilkan vektor kecepatan.
+  \begin{equation}\label{eq:15-11}
+    \underline{v}(\underline{x}) \;=\; \underline{v}(x, y, z) \;=\; \underline{\nabla}\,\phi \;=\;
+    \begin{pmatrix}
+      \dfrac{\partial}{\partial x}\bigl(-U\,x\bigr) \\[8pt]
+      \dfrac{\partial}{\partial y}\bigl(-U\,x\bigr) \\[8pt]
+      \dfrac{\partial}{\partial z}\bigl(-U\,x\bigr)
+    \end{pmatrix}
+    \;=\;
+    \begin{pmatrix}
+      -U \\
+      0 \\
+      0
+    \end{pmatrix}
+  \end{equation}
+  Di setiap titik $\underline{x} = (x, y, z)^{T}$ dalam medan aliran, kecepatan pada arah-$x$ sama dengan $-U$ dan nol pada semua arah lainnya. Hal ini merepresentasikan aliran sejajar dalam arah-$x$ negatif. Gambar~\ref{fig:15-3}(a) menunjukkan medan kecepatan serta garis-garis isolin potensial terpilih ($\phi = \text{konst.}$).
+
+  \setcounter{figure}{2}
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=\columnwidth]{\subfix{figure/fig15-3-basic-potential-flows}}
+    \caption{Contoh aliran potensial dasar}
+    \label{fig:15-3}
+  \end{figure}
+
+  \item \margintitle{Aliran vorteks}
+  Contoh berikutnya sedikit lebih kompleks.
+  \begin{equation}\label{eq:15-12}
+    \phi(x, y, z) \;=\; \frac{\gamma}{2\pi}\arctan\!\left(\frac{y}{x}\right)
+  \end{equation}
+  Medan aliran yang dideskripsikan oleh potensial ini memiliki distribusi kecepatan sebagai berikut:
+  \begin{align}\label{eq:15-13}
+    \underline{v}(x, y, z) &\;=\; \underline{\nabla}\,\phi \nonumber\\
+    &\;=\; \frac{\gamma}{2\pi}
+    \begin{pmatrix}
+      \dfrac{\partial}{\partial x}\!\left[\arctan\!\left(\dfrac{y}{x}\right)\right] \\[12pt]
+      \dfrac{\partial}{\partial y}\!\left[\arctan\!\left(\dfrac{y}{x}\right)\right] \\[12pt]
+      \dfrac{\partial}{\partial z}\!\left[\arctan\!\left(\dfrac{y}{x}\right)\right]
+    \end{pmatrix}
+    \;=\; \frac{\gamma}{2\pi}
+    \begin{pmatrix}
+      \dfrac{-y}{x^{2} + y^{2}} \\[12pt]
+      \dfrac{x}{x^{2} + y^{2}} \\[10pt]
+      0
+    \end{pmatrix}
+  \end{align}
+  Kekuatan vorteks $\gamma$ dinyatakan dalam satuan m$^{2}$/s.
+
+  Pada titik-titik $\underline{x}_{1} = (1, 0, 0)\,\text{m}$, $\underline{x}_{2} = (0, 1, 0)\,\text{m}$, dan $\underline{x}_{3} = (1, 1, 0)\,\text{m}$, vektor kecepatannya adalah
+  \[
+    \underline{v}_{1}(\underline{x}_{1}) = \frac{\gamma}{2\pi}
+    \begin{pmatrix}
+      0\,\dfrac{1}{\text{m}} \\[6pt]
+      1\,\dfrac{1}{\text{m}} \\[6pt]
+      0\,\dfrac{1}{\text{m}}
+    \end{pmatrix}
+    \qquad\qquad
+    \underline{v}_{2}(\underline{x}_{2}) = \frac{\gamma}{2\pi}
+    \begin{pmatrix}
+      -1\,\dfrac{1}{\text{m}} \\[6pt]
+      0\,\dfrac{1}{\text{m}} \\[6pt]
+      0\,\dfrac{1}{\text{m}}
+    \end{pmatrix}
+  \]
+  \[
+    \underline{v}_{3}(\underline{x}_{3}) = \frac{\gamma}{2\pi}
+    \begin{pmatrix}
+      -\dfrac{1}{2}\,\dfrac{1}{\text{m}} \\[8pt]
+      \dfrac{1}{2}\,\dfrac{1}{\text{m}} \\[8pt]
+      0\,\dfrac{1}{\text{m}}
+    \end{pmatrix}
+  \]
+  Ketika kita mengevaluasi vektor kecepatan di banyak titik, terlihat bahwa fluida bergerak dalam lingkaran-lingkaran konsentris mengelilingi sumbu-$z$ (Gambar~\ref{fig:15-3}(b)). Besar kecepatan menurun dengan cepat seiring bertambahnya jarak dari titik asal.
+
+  Pada titik asal $(x, y)^{T} = (0, 0)\,\text{m}$, kita tidak dapat mengevaluasi kecepatannya. Turunan $\partial\phi/\partial x$ dan $\partial\phi/\partial y$ dari potensial tersebut tidak ada, dan komponen-komponen kecepatannya menjadi tak hingga:
+  \[
+    u, v \longrightarrow (-\infty, \infty) \qquad \text{untuk } (x, y)^{T} \longrightarrow (0, 0)
+  \]
+  Titik di mana suatu fungsi mendekati tak hingga disebut titik singular atau, secara ringkas, singularitas. Oleh karena itu, kita menyebut potensial vorteks sebagai suatu singularitas. Kita akan membahas lebih banyak potensial kecepatan khusus semacam ini pada bab berikutnya.
+\end{enumerate}
+
+\margintitle{Kecepatan tegak lurus terhadap isolin potensial}
+Gradien suatu fungsi selalu mengarah ke arah kenaikan tercuramnya dan selalu tegak lurus terhadap garis-garis isolin fungsi tersebut. Oleh karena itu, kecepatan -- yakni gradien dari suatu potensial -- selalu tegak lurus terhadap garis-garis potensial konstan (lihat Gambar~\ref{fig:15-3}).
+
+\section{Sirkulasi dan Potensial Kecepatan}
+
+Sebelum mempelajari persamaan-persamaan yang memungkinkan kita menghitung suatu potensial secara nyata, kita menelaah kaitan yang agak membingungkan antara sirkulasi $\Gamma$ dan potensial kecepatan $\phi$.
+
+\margintitle{Tanpa sirkulasi -- tanpa gaya angkat}
+Kita mengawali bab ini dengan mengulas kembali definisi sirkulasi $\Gamma$:
+\begin{equation}\tag{14.41}
+  \Gamma \;=\; \oint_{C} \underline{v}^{T}\underline{s}\,\mathrm{d}s \;=\; \oint_{C} \mathrm{d}\Gamma
+\end{equation}
+Kita juga telah menyebutkan sebelumnya bahwa gaya angkat $L$ yang dibangkitkan oleh hidrofoil, layar, dan sebagainya berbanding lurus dengan sirkulasi $\Gamma$. Hal ini dikenal sebagai teorema gaya angkat Kutta-Joukowsky (Moran, 1984).
+\begin{equation}\label{eq:15-14}
+  L \;=\; \rho\,U\,\Gamma \qquad (\text{2D, gaya per satuan panjang})
+\end{equation}
+Dengan demikian, sirkulasi yang lenyap $\Gamma = 0$ berarti tidak ada gaya angkat $L$ pula.
+
+Dengan teorema integral Stokes (lihat Persamaan~(14.41) pada halaman~175), kita juga menemukan hubungan antara sirkulasi dan rotasi (\textit{curl}) vektor kecepatan.
+\begin{equation}\tag{14.41}
+  \Gamma \;=\; \oint_{C} \underline{v}^{T}\underline{s}\,\mathrm{d}s \;=\; \iint_{S} (\underline{\nabla} \times \underline{v})^{T}\underline{n}\,\mathrm{d}S \;=\; \iint_{S} (\operatorname{rot}\underline{v})^{T}\underline{n}\,\mathrm{d}S
+\end{equation}
+Integral terakhir pada Persamaan~(14.41) di atas akan lenyap dalam medan aliran potensial karena $\operatorname{rot}\underline{v} = \underline{0}$ pada daerah terhubung sederhana. Oleh karena itu, sirkulasi bernilai nol untuk semua lintasan $C$ yang melingkupi daerah terhubung sederhana $S$.
+\begin{equation}\label{eq:15-15}
+  \Gamma \;=\; \oint_{C} \mathrm{d}\Gamma \;=\; 0 \qquad \text{untuk aliran potensial (terhubung sederhana)}
+\end{equation}
+Jadi, bagaimana kita dapat menggunakan aliran potensial untuk mendeskripsikan aliran penghasil gaya angkat di sekitar hidrofoil?
+
+Jawaban atas pertanyaan tersebut terletak pada perbedaan antara daerah terhubung sederhana dan terhubung ganda. Tinjau elemen garis diferensial dalam integral lintasan pada Persamaan~(14.41):
+\begin{equation}\label{eq:15-16}
+  \underline{s}\,\mathrm{d}s \;=\; (\mathrm{d}x, \mathrm{d}y, \mathrm{d}z)^{T}
+\end{equation}
+Perbandingan integran pada (14.41) di atas memungkinkan kita menyatakan diferensial total $\mathrm{d}\Gamma$ dari sirkulasi:
+\begin{equation}\label{eq:15-17}
+  \mathrm{d}\Gamma \;=\; \underline{v}^{T}\underline{s}\,\mathrm{d}s \;=\; u\mathrm{d}x + v\mathrm{d}y + w\mathrm{d}z
+\end{equation}
+
+\margintitle{Diferensial total $\mathrm{d}\Gamma$ dan $\mathrm{d}\phi$}
+Untuk aliran potensial, komponen $u$, $v$, dan $w$ dari vektor kecepatan dapat digantikan dengan turunan spasial dari potensial kecepatan.
+\begin{equation}\label{eq:15-18}
+  \mathrm{d}\Gamma \;=\; \frac{\partial\phi}{\partial x}\mathrm{d}x + \frac{\partial\phi}{\partial y}\mathrm{d}y + \frac{\partial\phi}{\partial z}\mathrm{d}z
+\end{equation}
+Suku di ruas kanan juga merepresentasikan definisi diferensial total untuk potensial $\phi$.
+\begin{equation}\label{eq:15-19}
+  \mathrm{d}\phi \;=\; \frac{\partial\phi}{\partial x}\mathrm{d}x + \frac{\partial\phi}{\partial y}\mathrm{d}y + \frac{\partial\phi}{\partial z}\mathrm{d}z \;=\; \mathrm{d}\Gamma \quad (\text{aliran potensial})
+\end{equation}
+Dengan demikian, diferensial total sirkulasi dan potensial identik untuk aliran potensial: $\mathrm{d}\phi = \mathrm{d}\Gamma$.
+
+Menggabungkan temuan dari Persamaan~(\ref{eq:15-19}) dan (\ref{eq:15-15}) dengan definisi sirkulasi~(14.41) menghasilkan:
+\begin{equation}\label{eq:15-20}
+  \Gamma \;=\; \oint_{C} \mathrm{d}\Gamma \;=\; \oint_{C} \mathrm{d}\phi \;=\; 0 \qquad \text{untuk aliran potensial (terhubung sederhana)}
+\end{equation}
+Integral tentu sama dengan selisih nilai antiturunan pada batas-batasnya.
+\begin{equation}\label{eq:15-21}
+  \int_{\mathrm{A}}^{\mathrm{B}} \mathrm{d}\phi \;=\; \phi_{\mathrm{B}} - \phi_{\mathrm{A}}
+\end{equation}
+Titik awal dan titik akhir akan sama untuk lintasan tertutup A=B. Menerapkan hal ini pada Persamaan~(\ref{eq:15-20}) menghasilkan
+\begin{equation}\label{eq:15-22}
+  \Gamma \;=\; \oint_{\mathrm{A}}^{\mathrm{B}=\mathrm{A}} \mathrm{d}\phi \;=\; \phi_{\mathrm{B}=\mathrm{A}} - \phi_{\mathrm{A}} \;=\; 0
+\end{equation}
+Oleh karena itu, potensial harus bernilai tunggal di dalam daerah terhubung sederhana:
+\begin{equation}\label{eq:15-23}
+  \phi_{\mathrm{A}} \;=\; \phi_{\mathrm{B}=\mathrm{A}} \qquad \text{untuk daerah terhubung sederhana}
+\end{equation}
+
+\setcounter{figure}{3}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig15-4-lifting-foil-paths}}
+  \caption{Medan aliran di sekitar sebuah foil simetris pada sudut serang $\alpha$}
+  \label{fig:15-4}
+\end{figure}
+
+\margintitle{Foil penghasil gaya angkat}
+Mari kita terapkan hal ini pada aliran penghasil gaya angkat di sekitar sebuah foil. Gambar~\ref{fig:15-4}(a) menunjukkan suatu lintasan $C$ yang melingkupi sebuah foil. Foil simetris tersebut bekerja pada sudut serang $\alpha$ yang kecil. Kita mengetahui dari pengalaman dan pengamatan bahwa foil akan membangkitkan gaya angkat $L$ yang tegak lurus terhadap aliran datang. Keberadaan gaya angkat $L \neq 0$ mensyaratkan bahwa $\Gamma \neq 0$. Akibatnya, potensial di titik A=B tidak dapat bernilai tunggal.
+\begin{equation}\label{eq:15-24}
+  \Gamma \;=\; \phi_{\mathrm{B}} - \phi_{\mathrm{A}} \neq 0 \qquad \text{untuk daerah terhubung ganda}
+\end{equation}
+Hal ini bukanlah kontradiksi terhadap teori aliran potensial karena daerah yang dilingkupi oleh lintasan $C$ merupakan daerah terhubung ganda dengan adanya foil di dalamnya.
+
+Suatu daerah terhubung sederhana dibentuk dengan memperpanjang lintasan untuk mengeluarkan foil dari dalamnya (Gambar~\ref{fig:15-4}(b)). Lintasan yang diperpanjang $C'$ mengikuti garis arus ikut (\textit{wake streamline}) dari titik B menuju tepi belakang foil, lalu melingkari foil dan kembali sepanjang garis arus ikut menuju titik A. Karena fluida tidak melintasi garis arus ikut, penghalang buatan ini tidak akan mengganggu aliran. Berbeda dengan gambar, tidak terdapat jarak antara elemen-elemen lintasan di atas dan di bawah penghalang arus ikut tersebut. Integrasi $\mathrm{d}\Gamma$ sepanjang lintasan $C'$ akan menghasilkan $\Gamma' = 0$ karena daerah yang dilingkupi oleh $C'$ merupakan daerah terhubung sederhana.
+
+\section{Persamaan Laplace}
+
+\margintitle{Aliran viskos, tak termampatkan}
+Potensial kecepatan adalah alat yang sangat ampuh untuk mendeskripsikan kelas aliran yang luas, yang disebut aliran potensial. Penerapan prinsip kekekalan massa dan kekekalan momentum untuk fluida Newtonian mengantarkan kita pada persamaan kontinuitas dan persamaan Navier-Stokes (lihat Bab~5 dan 6). Kita membatasi diri pada fluida dengan massa jenis konstan $\rho = \text{konst.}$, yang kita sebut tak termampatkan. Bentuk konservatif diferensial dari persamaan kontinuitas dan persamaan Navier-Stokes adalah (lihat Bab~7).
+\begin{align}
+  \underline{\nabla}^{T}\underline{v} &\;=\; 0 \qquad \text{persamaan kontinuitas, } \rho = \text{konst.} \tag{5.12} \\
+  \frac{\partial\underline{v}}{\partial t} + \bigl(\underline{v}^{T}\underline{\nabla}\bigr)\underline{v} &\;=\; \underline{f} - \frac{1}{\rho}\underline{\nabla}\,p + \nu\mathbf{\Delta}\underline{v} \qquad \text{NSE, } \rho = \text{konst.} \tag{7.12}
+\end{align}
+
+\margintitle{Aliran tak viskos, tak termampatkan}
+Di luar lapisan batas, efek viskos bernilai kecil dan sering kali dapat diabaikan. Penyederhanaan ini menghasilkan persamaan Euler (lihat Bab~14). Persamaan kontinuitas tentu saja tidak berubah.
+\begin{align}
+  \underline{\nabla}^{T}\underline{v} &\;=\; 0 \qquad \text{persamaan kontinuitas, } \rho = \text{konst.} \tag{5.12} \\
+  \frac{\partial\underline{v}}{\partial t} + \bigl(\underline{v}^{T}\underline{\nabla}\bigr)\underline{v} &\;=\; \underline{f} - \frac{1}{\rho}\underline{\nabla}\,p \qquad \text{Pers.\ Euler, } \nu = 0,\; \rho = \text{konst.} \tag{14.2}
+\end{align}
+
+\margintitle{Aliran tak viskos, tak termampatkan, irotasional}
+Untuk aliran potensial, kita menambahkan pembatasan bahwa aliran harus bersifat irotasional pada daerah terhubung sederhana: $\operatorname{rot}\underline{v} = \underline{0}$. Dalam hal tersebut, vektor kecepatan dapat digantikan oleh gradien dari potensial kecepatan. Kita mensubstitusikan $\underline{v} = \underline{\nabla}\,\phi$ ke dalam persamaan kontinuitas~(5.12).
+\begin{align}
+  \underline{\nabla}^{T}\underline{v} &\;=\; 0 \nonumber \\
+  \underline{\nabla}^{T}\underline{\nabla}\,\phi &\;=\; 0 \nonumber \\
+  \mathbf{\Delta}\phi &\;=\; 0 \label{eq:15-25}
+\end{align}
+Perkalian titik operator Nabla dengan dirinya sendiri menghasilkan operator Laplace, yang telah diperkenalkan pada Subbab~4.2.4. Menuliskan ulang persamaan terakhir dalam koordinat Kartesian menghasilkan persamaan Laplace yang penting.
+\begin{equation}\label{eq:15-26}
+  \frac{\partial^{2}\phi}{\partial x^{2}} + \frac{\partial^{2}\phi}{\partial y^{2}} + \frac{\partial^{2}\phi}{\partial z^{2}} \;=\; 0 \qquad \text{Persamaan Laplace}
+\end{equation}
+
+\margintitle{Persamaan Laplace}
+Persamaan Laplace membentuk dasar bagi teori potensial. Selain dalam mekanika fluida, teori potensial digunakan dalam bidang fisika lainnya, seperti gravitasi, elektrodinamika, dan magnetisme. Dalam matematika, teori potensial dan persamaan Laplace berkaitan erat dengan fungsi harmonik. Kita akan kembali membahas hal ini ketika mengulas teori gelombang.
+
+\margintitle{Sifat-sifat persamaan Laplace}
+Sifat-sifatnya yang menguntungkan menjadikan persamaan Laplace begitu penting. Persamaan Laplace merupakan
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=2pt]
+  \item persamaan diferensial parsial (PDP)
+  \item berorde dua (turunan orde kedua),
+  \item homogen (karena ruas kanannya bernilai nol), dan
+  \item linier.
+\end{enumerate}
+
+Kelinieran~(iv) dari persamaan Laplace merupakan sifatnya yang paling menentukan. Jangan terkecoh oleh `pangkat' 2. Angka tersebut menandakan turunan orde kedua dan bukan bahwa suku-sukunya dikalikan dengan dirinya sendiri. Perhatikan bahwa
+\[
+  \frac{\partial^{2}\phi}{\partial x^{2}} \;\neq\; \left(\frac{\partial\phi}{\partial x}\right)^{2}
+\]
+
+\margintitle{Persamaan Laplace bersifat linier}
+Setiap kombinasi linier dari dua atau lebih solusi suatu persamaan linier merupakan solusi dari persamaan tersebut pula. Secara khusus, jika $\phi_{1}$ dan $\phi_{2}$ adalah solusi dari persamaan Laplace~(\ref{eq:15-26}), yaitu
+\[
+  \mathbf{\Delta}\phi_{1} \;=\; 0 \qquad \text{dan} \qquad \mathbf{\Delta}\phi_{2} \;=\; 0
+\]
+maka fungsi $\phi$ yang dibentuk oleh kombinasi linier dari $\phi_{1}$ dan $\phi_{2}$
+\[
+  \phi \;=\; a_{1}\phi_{1} + a_{2}\phi_{2}
+\]
+juga akan memenuhi persamaan Laplace. Konstanta bernilai berhingga $a_{1}$ dan $a_{2}$ harus tidak bergantung pada koordinat spasial $x$, $y$, dan $z$.
+\begin{equation}\label{eq:15-27}
+  \mathbf{\Delta}\phi \;=\; \mathbf{\Delta}\bigl(a_{1}\phi_{1} + a_{2}\phi_{2}\bigr) \;=\; a_{1}\mathbf{\Delta}\phi_{1} + a_{2}\mathbf{\Delta}\phi_{2} \;=\; 0
+\end{equation}
+
+\margintitle{Persamaan Laplace bersifat homogen}
+Persamaan Laplace juga bersifat homogen~(iii). Suatu persamaan homogen memiliki jumlah solusi yang tak terhingga banyaknya. Untuk menemukan potensial kecepatan bagi masalah aliran tertentu, kita memerlukan syarat batas di samping persamaan Laplace. Contoh-contohnya akan disajikan pada Bab~17 dan 20.
+
+\margintitle{Koordinat polar}
+Dalam banyak penerapan praktis, persamaan Laplace dinyatakan dalam koordinat polar, silinder, atau bola. Aliran planar memanfaatkan koordinat polar dengan transformasi
+\begin{equation}\label{eq:15-28}
+  (x, y) \longrightarrow (r, \varphi) \quad \text{dengan} \quad x = r\cos(\varphi),\; y = r\sin(\varphi) \text{ dan } \sqrt{x^{2} + y^{2}} = r
+\end{equation}
+
+\margintitle{Persamaan Laplace dalam koordinat polar}
+Variabel $r$ mengukur jarak dari titik asal, dan $\varphi$ mengukur sudut antara vektor $(x, y)^{T}$ dan sumbu-$x$ positif. Melakukan substitusi variabel pada persamaan Laplace menghasilkan
+\begin{equation}\label{eq:15-29}
+  \frac{\partial^{2}\phi}{\partial r^{2}} + \frac{1}{r}\frac{\partial\phi}{\partial r} + \frac{1}{r^{2}}\frac{\partial^{2}\phi}{\partial \varphi^{2}} \;=\; 0
+\end{equation}
+Vektor kecepatan dalam koordinat polar diturunkan dari gradien dalam koordinat polar.
+\begin{equation}\label{eq:15-30}
+  \underline{v}(r, \varphi) \;=\;
+  \begin{pmatrix}
+    \dfrac{\partial\phi}{\partial r} \\[10pt]
+    \dfrac{1}{r}\dfrac{\partial\phi}{\partial \varphi}
+  \end{pmatrix}
+\end{equation}
+Perhatikan bahwa komponen-komponen $\underline{v}(r, \varphi)$ tidak mengarah pada arah-$x$ dan arah-$y$. Komponen pertama mengarah secara radial menjauhi titik asal, dan komponen kedua tegak lurus terhadap arah radial.
+
+Untuk aliran tiga dimensi yang simetris secara aksial, atau aliran yang berotasi mengelilingi sumbu bersama, koordinat silinder dapat sangat membantu. Transformasi koordinat Kartesian menjadi koordinat silinder dilakukan dengan menambahkan sumbu-$z$ memanjang pada koordinat polar planar:
+\begin{equation}\label{eq:15-31}
+  \begin{aligned}
+    &(x, y, z) \longrightarrow (r, \varphi, z) \\
+    &\text{dengan} \quad x = r\cos(\varphi),\; y = r\sin(\varphi) \quad \text{dan} \quad z = z
+  \end{aligned}
+\end{equation}
+
+\margintitle{Persamaan Laplace dalam koordinat silinder}
+Persamaan Laplace menjadi
+\begin{equation}\label{eq:15-32}
+  \frac{\partial^{2}\phi}{\partial r^{2}} + \frac{1}{r}\frac{\partial\phi}{\partial r} + \frac{1}{r^{2}}\frac{\partial^{2}\phi}{\partial \varphi^{2}} + \frac{\partial^{2}\phi}{\partial z^{2}} \;=\; 0
+\end{equation}
+Vektor kecepatan yang bersesuaian dalam koordinat silinder adalah
+\begin{equation}\label{eq:15-33}
+  \underline{v}(r, \varphi, z) \;=\;
+  \begin{pmatrix}
+    \dfrac{\partial\phi}{\partial r} \\[10pt]
+    \dfrac{1}{r}\dfrac{\partial\phi}{\partial \varphi} \\[10pt]
+    \dfrac{\partial\phi}{\partial z}
+  \end{pmatrix}
+\end{equation}
+
+Untuk aliran spasial yang simetris terhadap titik, koordinat bola dapat digunakan.
+\begin{equation}\label{eq:15-34}
+  \begin{aligned}
+    &(x, y, z) \longrightarrow (r, \varphi, \theta) \\
+    &\qquad \text{dengan} \quad x = r\sin(\theta)\cos(\varphi),\; y = r\sin(\theta)\cos(\varphi) \quad \text{dan} \quad z = r\cos(\theta)
+  \end{aligned}
+\end{equation}
+Sudut pertama $\varphi$ (azimut) mendeskripsikan garis bujur dengan $\varphi \in [0, 2\pi]$ dan diukur terhadap sumbu-$x$ positif. Sudut kedua mendefinisikan garis lintang dan diukur dari sumbu-$z$ positif: $\theta \in [0, \pi]$ dengan $\theta = 0$ di kutub utara, $\theta = \pi/2$ di ekuator, dan $\theta = \pi$ di kutub selatan bola.
+
+\margintitle{Persamaan Laplace dalam koordinat bola}
+Persamaan Laplace sekarang berbunyi
+\begin{equation}\label{eq:15-35}
+  \frac{\partial^{2}\phi}{\partial r^{2}} + \frac{2}{r}\frac{\partial\phi}{\partial r} + \frac{1}{r^{2}\sin^{2}(\theta)}\frac{\partial^{2}\phi}{\partial \varphi^{2}} + \frac{1}{r^{2}}\frac{\partial^{2}\phi}{\partial \theta^{2}} + \frac{1}{r^{2}}\frac{\cos(\theta)}{\sin(\theta)}\frac{\partial\phi}{\partial \theta} \;=\; 0
+\end{equation}
+Vektor kecepatan yang bersesuaian dalam koordinat bola adalah
+\begin{equation}\label{eq:15-36}
+  \underline{v}(r, \varphi, \theta) \;=\;
+  \begin{pmatrix}
+    \dfrac{\partial\phi}{\partial r} \\[10pt]
+    \dfrac{1}{r\sin(\theta)}\dfrac{\partial\phi}{\partial \varphi} \\[10pt]
+    \dfrac{1}{r}\dfrac{\partial\phi}{\partial \theta}
+  \end{pmatrix}
+\end{equation}
+
+\margintitle{Pers.\ Laplace merepresentasikan kekekalan massa}
+Persamaan Laplace diturunkan dari persamaan kontinuitas untuk fluida tak termampatkan. Untuk aliran irotasional, vektor kecepatan digantikan oleh gradien potensial kecepatan. Kesimpulannya, persamaan Laplace merepresentasikan prinsip kekekalan massa untuk aliran tak termampatkan, tak viskos, dan irotasional. Kita memang tidak secara khusus menggunakan asumsi fluida tak viskos ($\nu = 0$) dalam penurunannya. Namun, fluida viskos biasanya tidak pernah benar-benar bersifat irotasional.
+
+Jika persamaan Laplace menggantikan persamaan kontinuitas, apa yang terjadi pada persamaan kekekalan momentum? Kita akan membahasnya selanjutnya.
+
+\section{Persamaan Bernoulli untuk Aliran Potensial}
+
+Pada Subbab~14.2, kita telah mengintegrasikan persamaan Euler sepanjang sebuah garis arus dan memperoleh persamaan Bernoulli yang penting~(14.22).
+
+Kita meninjau kembali bentuk alternatif dari persamaan Euler untuk aliran tak termampatkan.
+\begin{equation}\tag{14.4}
+  \frac{\partial\underline{v}}{\partial t} + \frac{1}{2}\underline{\nabla}\,\bigl(\underline{v}^{T}\underline{v}\bigr) - \underline{v} \times (\underline{\nabla} \times \underline{v}) \;=\; \underline{f} - \frac{1}{\rho}\underline{\nabla}\,p
+\end{equation}
+Untuk aliran potensial, suku terakhir di ruas kiri Persamaan~(14.4) akan lenyap:
+\[
+  \text{dengan} \quad \operatorname{rot}\underline{v} = \underline{\nabla} \times \underline{v} = \underline{0} \qquad \text{diperoleh} \qquad \underline{v} \times (\underline{\nabla} \times \underline{v}) = \underline{0}
+\]
+
+\margintitle{Hanya medan gaya konservatif yang diperbolehkan}
+Selain itu, kita hanya memperbolehkan gaya volume yang bersifat konservatif. Satu-satunya gaya volume yang biasanya kita tinjau adalah gaya gravitasi. Kita telah menyatakan bahwa gaya berat bersifat konservatif dan potensialnya diberikan pada halaman~15.4: $E = -g\,z\,m$. Persamaan Euler dinyatakan sebagai gaya per satuan massa. Oleh karena itu, vektor gaya berat per satuan massa $\underline{f}$ dapat digantikan dengan gradien potensialnya per satuan massa.
+\begin{equation}\label{eq:15-37}
+  \underline{f} \;=\; \underline{\nabla}\,(-gz)
+\end{equation}
+Kita mensubstitusikan ungkapan baru untuk gaya benda $\underline{f}$ tersebut dan menggantikan vektor kecepatan dengan gradien potensial kecepatan.
+\begin{equation}\label{eq:15-38}
+  \frac{\partial\underline{\nabla}\,\phi}{\partial t} + \frac{1}{2}\underline{\nabla}\,\Bigl[\bigl(\underline{\nabla}\,\phi\bigr)^{T}\underline{\nabla}\,\phi\Bigr] \;=\; \underline{\nabla}\,(-gz) - \frac{1}{\rho}\underline{\nabla}\,p
+\end{equation}
+Dengan mengasumsikan bahwa potensial kecepatan memiliki turunan orde kedua yang kontinu, kita dapat menukar urutan turunan waktu dengan operator Nabla (pengambilan turunan spasial). Hal ini juga dikenal sebagai teorema Schwartz atau teorema Clairaut (Rogawski, 2008).
+\begin{equation}\label{eq:15-39}
+  \underline{\nabla}\,\frac{\partial\phi}{\partial t} + \frac{1}{2}\underline{\nabla}\,\Bigl[\bigl(\underline{\nabla}\,\phi\bigr)^{T}\underline{\nabla}\,\phi\Bigr] \;=\; \underline{\nabla}\,(-gz) - \frac{1}{\rho}\underline{\nabla}\,p
+\end{equation}
+Kita memperhatikan bahwa setiap suku dalam Persamaan~(\ref{eq:15-39}) melibatkan suatu gradien. Karena jumlah dari turunan sama dengan turunan dari jumlah, kita memindahkan semua suku ke ruas kiri dan mengeluarkan operator Nabla.
+\begin{equation}\label{eq:15-40}
+  \underline{\nabla}\,\left[\frac{\partial\phi}{\partial t} + \frac{1}{2}\bigl(\underline{\nabla}\,\phi\bigr)^{T}\underline{\nabla}\,\phi + gz + \frac{p}{\rho}\right] \;=\; \underline{0}
+\end{equation}
+
+\margintitle{Persamaan Bernoulli untuk aliran potensial}
+Suku di dalam tanda kurung siku harus konstan dan tidak bergantung pada $x$, $y$, dan $z$ agar turunan spasialnya bernilai nol di mana-mana. Namun, konstanta tersebut dapat berupa fungsi waktu. Akhirnya, kita menemukan persamaan Bernoulli untuk aliran potensial (fluida tak termampatkan, tak viskos, dan irotasional).
+\begin{equation}\label{eq:15-41}
+  \frac{\partial\phi}{\partial t} + \frac{1}{2}\bigl(\underline{\nabla}\,\phi\bigr)^{T}\underline{\nabla}\,\phi + gz + \frac{p}{\rho} \;=\; C(t)
+\end{equation}
+Perbedaan utama dengan persamaan Bernoulli untuk aliran tak termampatkan dan tak viskos secara umum~(14.23) adalah bahwa konstanta $C$ kini berlaku untuk seluruh domain dan bukan hanya untuk satu garis arus saja. Hal ini memberi kita keleluasaan besar untuk menyesuaikan konstanta tersebut sesuai pertimbangan praktis.
+
+Penerapan utama persamaan Bernoulli adalah untuk menghitung tekanan setelah potensial kecepatan, dan karenanya vektor kecepatan fluida, diketahui. Jika kita memilih suatu titik referensi yang jauh dari benda di mana potensialnya tunak $\partial\phi_{\infty}/\partial t = 0$, kecepatannya sama dengan $\underline{v}_{\infty}$, ketinggiannya adalah $z_{\infty}$, dan tekanannya adalah $p_{\infty}$, maka konstantanya menjadi
+\[
+  C \;=\; \frac{1}{2}\underline{v}_{\infty}^{T}\underline{v}_{\infty} + gz_{\infty} + \frac{p_{\infty}}{\rho}
+\]
+Ingatlah bahwa perkalian titik sebuah vektor dengan dirinya sendiri menghasilkan kuadrat panjang (besar) vektor tersebut. Mensubstitusikan $C$ ke dalam persamaan Bernoulli~(\ref{eq:15-41}) menghasilkan
+\begin{equation}\label{eq:15-42}
+  \frac{\partial\phi}{\partial t} + \frac{1}{2}|\underline{\nabla}\,\phi|^{2} + gz + \frac{p}{\rho} \;=\; \frac{1}{2}|\underline{v}_{\infty}|^{2} + gz_{\infty} + \frac{p_{\infty}}{\rho}
+\end{equation}
+
+\margintitle{Tekanan dalam aliran potensial}
+Kita dapat menyelesaikan persamaan ini untuk memperoleh perubahan tekanan
+\begin{equation}\label{eq:15-43}
+  p - p_{\infty} \;=\; -\rho\frac{\partial\phi}{\partial t} + \frac{1}{2}\rho\Bigl[|\underline{v}_{\infty}|^{2} - |\underline{\nabla}\,\phi|^{2}\Bigr] + \rho\,g(z_{\infty} - z)
+\end{equation}
+Gaya tekanan diperoleh melalui integrasi beda tekanan~(\ref{eq:15-43}) pada permukaan benda.
+
+\margintitle{Tekanan dalam aliran potensial tunak}
+Dalam aliran tunak semua turunan waktu lokal lenyap dan Persamaan~(\ref{eq:15-43}) tereduksi menjadi
+\begin{equation}\label{eq:15-44}
+  p - p_{\infty} \;=\; \frac{1}{2}\rho\Bigl[|\underline{v}_{\infty}|^{2} - |\underline{\nabla}\,\phi|^{2}\Bigr] + \rho\,g(z_{\infty} - z)
+\end{equation}
+
+\margintitle{Persamaan Bernoulli terlinierisasi untuk aliran tak tunak}
+Dalam teori gelombang dan olah gerak kapal (\textit{seakeeping}), kita sering mengasumsikan bahwa kecepatan lokal $\underline{\nabla}\,\Phi$ tidak menyimpang jauh dari kecepatan medan jauh $\underline{v}_{\infty}$. Hal ini memungkinkan kita mengabaikan suku tak linier $\frac{1}{2}\rho\Bigl[|\underline{v}_{\infty}|^{2} - |\underline{\nabla}\,\phi|^{2}\Bigr]$ dalam Persamaan~(\ref{eq:15-43}). Demi kemudahan, jika ketinggian referensi diletakkan pada permukaan air tenang $z_{\infty} = 0$, kita memperoleh persamaan Bernoulli terlinierisasi:
+\begin{equation}\label{eq:15-45}
+  p - p_{\infty} \;=\; -\rho\frac{\partial\phi}{\partial t} - \rho\,g\,z
+\end{equation}
+Sumbu-$z$ mengarah ke atas dan semua titik di dalam fluida memiliki nilai $z$ negatif.
+
+\margintitle{Kekekalan massa dan momentum}
+Sebagai ringkasan dari bab mengenai aliran potensial ini, kita melihat bahwa prinsip fisis kekekalan massa dan momentum dituangkan ke dalam persamaan Laplace dan persamaan Bernoulli untuk aliran potensial.
+\begin{align}
+  \mathbf{\Delta}\phi &\;=\; 0 && \text{Pers.\ Laplace} \label{eq:15-46} \\
+  \rho\frac{\partial\phi}{\partial t} + \frac{1}{2}\rho|\underline{\nabla}\,\phi|^{2} + \rho\,g\,z + p &\;=\; C(t) && \text{Pers.\ Bernoulli} \label{eq:15-47}
+\end{align}
+Konstanta $C(t)$ berlaku untuk seluruh domain fluida.
+
+\subsection*{Daftar Pustaka}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Kellogg, O. (1929). \textit{Foundations of potential theory}. Springer, Berlin, Germany.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Moran, J. (1984). \textit{An introduction to theoretical and computational aerodynamics}. John Wiley \& Sons, New York, NY.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Rogawski, J. (2008). \textit{Multivariable calculus -- early transcendentals}. W.H. Freeman and Company, New York, NY.\par}
+
+\section*{Soal Belajar Mandiri}
+
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Prinsip mekanika fluida manakah yang dinyatakan oleh persamaan Laplace, dan apa saja asumsi yang diperlukan untuk menerapkan persamaan Laplace?
+  \item Sebutkan asumsi-asumsi umum yang diperlukan untuk menerapkan teori potensial.
+  \item Bagaimana cara menentukan vektor kecepatan setelah sebuah potensial kecepatan skalar diketahui?
+  \item Apa saja keunggulan teori aliran potensial dibandingkan dengan menyelesaikan persamaan Euler secara langsung?
+  \item Jelaskan asumsi-asumsi yang dibuat untuk beralih dari persamaan Navier-Stokes menuju persamaan Bernoulli untuk aliran potensial.
+  \item Apa perbedaan utama antara dua bentuk persamaan Bernoulli yang dinyatakan pada Persamaan~(14.23) dan (\ref{eq:15-41})?
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,252 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+% ============================================================================
+%  BAB 1 -- HIDRODINAMIKA KAPAL  (satu file untuk seluruh bab)
+%  Isi: judul bab + pengantar + Tujuan Pembelajaran, Subbab 1.1 (Hidrodinamika
+%       Air Tenang), 1.2 (Hidrodinamika Kapal dan Desain Kapal), 1.3
+%       (Perangkat yang Tersedia), Soal Belajar Mandiri.
+%  Dapat dikompilasi sendiri (XeLaTeX) atau lewat ../../main.tex
+% ============================================================================
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{1}
+\babSetup
+
+\setcounter{chapter}{0}
+\chapter{Hidrodinamika Kapal}
+\hdrBab{1}
+
+Bidang hidrodinamika kapal mempelajari interaksi antara kapal dan fluida di sekitarnya. Sebagaimana tersirat dari awalan `hidro', perhatian utama kita tertuju pada air; namun demikian, aliran udara di sekitar bangunan atas (superstructure) kapal juga harus diperhitungkan. Dalam bab ini, kita mempersempit cakupan bidang yang luas tersebut dan menetapkan hidrodinamika air tenang sebagai konteks utama buku ini. Kita juga akan membahas peran dan tanggung jawab perancang kapal (naval architect) dalam analisis hidrodinamika kapal serta -- secara garis besar -- perangkat apa saja yang tersedia untuk menyelesaikan persoalan hidrodinamika dalam desain kapal.
+
+\section*{Tujuan Pembelajaran}
+
+Pada akhir bab ini, mahasiswa diharapkan mampu
+\begin{itemize}
+  \item meninjau kompleksitas persoalan propulsi kapal
+  \item menjelaskan konsep kondisi air tenang, uji coba pelayaran (trial), operasi (service), dan perairan terbuka (open water)
+  \item memahami peran tahanan dan propulsi kapal dalam desain kapal
+  \item membedakan perangkat dasar untuk memprediksi dan menyelidiki performa hidrodinamika
+\end{itemize}
+
+% =========================================================================
+%  [1.1 Hidrodinamika Air Tenang]
+% =========================================================================
+\section{Hidrodinamika Air Tenang}
+
+\margintitle{Dunia nyata}
+Perahu dan kapal yang melintasi perairan mana pun harus menghadapi lingkungan yang dibentuk oleh angin, gelombang, arus, serta batas-batas wilayah perairannya. Gambar~\ref{fig:1-1} menunjukkan interaksi utama antara kapal dan lingkungannya.
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig1-1-ship-natural-habitat}}
+  \caption{Kapal berlayar di lingkungan alaminya}
+  \label{fig:1-1}
+\end{figure}
+
+\begin{itemize}
+  \item Angin yang bertiup di atas permukaan air membentuk pola gelombang yang tampak kacau sebagai lintasan yang harus dilalui kapal. Angin dan gelombang dapat datang dari berbagai arah terhadap jalur kapal. Keberadaan kapal akan mengubah bentuk gelombang di sekitarnya; fenomena ini disebut difraksi gelombang (wave diffraction). Angin dan gelombang memberikan gaya pada kapal yang berubah terhadap waktu.
+  \item Gaya angin dan gelombang menyebabkan kapal bergerak. Gerakan ini menghasilkan gelombang tambahan, serupa dengan riak gelombang yang terbentuk ketika batu dijatuhkan ke kolam; fenomena ini dikenal sebagai radiasi gelombang (wave radiation).
+  \item Arus laut dapat menyebabkan arah aliran umum membentuk sudut miring terhadap lintasan kapal.
+  \item Bahkan ketika bergerak di perairan yang tenang tak terganggu, sebuah kapal membentuk pola gelombang yang teratur. Pola ini tampak dalam wilayah berbentuk segitiga di belakang kapal dan terdiri atas gelombang divergen dan gelombang transversal.
+  \item Sebagian gelombang yang ditimbulkan kapal akan pecah. Campuran air dan udara membentuk pita buih di sepanjang lintasan kapal.
+  \item Pusaran (eddy) berukuran kecil dan besar muncul di samping dan di belakang kapal akibat gesekan antara lambung kapal dan air. Suatu lapisan batas terbentuk di sepanjang permukaan lambung yang tercelup air, lalu menyatu menjadi wilayah aliran terganggu di belakang kapal yang umumnya dikenal sebagai arus ikut (wake).
+  \item Propeler yang berputar akan menghasilkan arus ikut terpuntirnya sendiri, sehingga semakin memperumit pola aliran.
+\end{itemize}
+
+\margintitle{Aliran tak tunak}
+Kapal yang bergerak terus-menerus memindahkan molekul air dan udara dari posisi awalnya. Sebagaimana dinyatakan dalam hukum gerak Newton,\footnote{Sir Isaac Newton (*1642 -- \textdagger 1726), matematikawan, astronom, dan fisikawan terkenal asal Inggris. Tanda * menunjukkan tahun kelahiran dan tanda \textdagger\ menunjukkan tahun kematian.} gaya (bahasa Latin: actio) harus bekerja pada molekul-molekul tersebut untuk mengubah besar atau arah kecepatannya. Sebagai balasannya, gaya reaksi (bahasa Latin: reactio) diberikan oleh air dan udara pada kapal. Kapal umumnya berpenggerak sendiri (self-propelled), yakni memiliki suatu sistem propulsi. Penggerak (propulsor) yang paling umum saat ini adalah propeler kapal. Layar, dayung, roda kincir (paddle wheel), dan jet air (water jet) dapat digunakan bergantung pada tujuan, ukuran, dan kecepatan kapal. Propulsor menghasilkan gaya yang diperlukan untuk mengatasi gaya reaksi dari air dan udara. Meskipun pengaturan daya mesin yang memutar propeler dijaga konstan, kecepatan kapal tetap akan berubah-ubah karena gelombang dan angin mengubah besarnya gaya reaksi. Singkatnya, aliran di sekitar lambung kapal bergantung pada waktu, sehingga aliran tersebut bersifat tak tunak (unsteady).
+
+\margintitle{Kondisi air tenang}
+Untuk mengurangi jumlah variabel yang memengaruhi aliran, sering kali bermanfaat untuk mempelajari berbagai fenomena secara terpisah. Dalam buku ini, kita akan meniadakan komponen aliran yang berubah terhadap waktu dan untuk sebagian besar pembahasan mengabaikan pengaruh angin, gelombang, dan arus.
+\begin{itemize}
+  \item Kita hanya meninjau gaya yang diperlukan untuk menggerakkan kapal menembus udara dan air yang mula-mula diam.
+  \item Hanya gelombang yang dibangkitkan oleh kapal itu sendiri yang diperhitungkan.
+\end{itemize}
+Keadaan ini dikenal sebagai kondisi air tenang (Gambar~\ref{fig:1-2}).
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig1-2-self-propelled-calm-water}}
+  \caption{Kapal berpenggerak sendiri berlayar di air tenang dengan kecepatan konstan}
+  \label{fig:1-2}
+\end{figure}
+
+\margintitle{Kondisi uji coba (trial)}
+Uji coba pelayaran kapal (ship trial) dilaksanakan sebelum serah terima akhir sebuah kapal baru. Performa kapal diukur dan dibandingkan dengan persyaratan dalam kontrak. Uji coba ini dilakukan di perairan dalam dan terbuka karena kedekatan dengan dasar laut atau garis pantai berdampak negatif terhadap performa kapal. Pada saat uji coba, lambung kapal baru saja dicat dan bebas dari pertumbuhan organisme laut (marine growth). Keadaan ini bersama dengan kondisi air tenang disebut sebagai kondisi uji coba pelayaran (trial).
+
+\margintitle{Kondisi operasi (service)}
+Kontrak antara pemilik kapal dan galangan biasanya menetapkan kombinasi daya mesin dan kecepatan kapal yang harus dicapai pada saat uji coba pelayaran. Namun demikian, perancang kapal harus mengoptimalkan kapal untuk kondisi operasi yang direncanakan. Selama pelayarannya, kapal akan menghadapi arus, angin, dan gelombang. Penempelan organisme laut (marine fouling) seiring waktu juga akan meningkatkan kekasaran permukaan lambung kapal. Keadaan-keadaan inilah yang merupakan kondisi operasi (service) sesungguhnya. Akibatnya, tahanan kapal saat beroperasi akan lebih tinggi dibandingkan saat uji coba pelayaran. Tahanan tambahan ini harus diperhitungkan saat memilih mesin dan propeler; jika tidak, kapal tidak akan mampu bekerja sesuai rencana.
+
+Penerapan kondisi air tenang atau kondisi uji coba pelayaran (trial) menghasilkan skenario yang jauh lebih sederhana sebagaimana digambarkan pada Gambar~\ref{fig:1-2}. Kecepatan kapal diasumsikan konstan dalam arah dan besarnya, $\underline{v}_s = \text{const.}$\footnote{Besaran yang digarisbawahi, seperti kecepatan $\underline{v}$, menyatakan vektor. Lihat awal Bab 3 untuk rinciannya.} Maka seluruh gaya yang bekerja pada kapal harus berada dalam kesetimbangan menurut hukum pertama Newton. Propulsor menyediakan gaya $\underline{F}_P$ yang tepat sama untuk mengimbangi gaya $\underline{F}_R$ yang diberikan oleh air dan udara pada kapal.
+\begin{equation}\label{eq:1-1}
+  \underline{F}_P + \underline{F}_R = \underline{0}
+\end{equation}
+Dalam kajian tahanan dan propulsi kapal, kita menaruh perhatian pada gerak maju yang tunak. Oleh karena itu, pembahasan dalam banyak kasus dapat dibatasi hanya pada komponen-komponen gaya yang mengarah ke sumbu memanjang (longitudinal).
+
+\margintitle{Pemisahan lambung dan propeler}
+Simulasi aliran di sekitar sistem kapal--propulsor merupakan tantangan bahkan bagi komputer multiprosesor masa kini. Pengukuran dalam sistem tertutup semacam ini juga cukup sulit dilakukan karena, menurut Persamaan~(\ref{eq:1-1}), tidak ada resultan gaya eksternal. Persoalan serupa dijumpai dalam analisis struktur. Untuk menampakkan gaya geser dan momen lentur pada sebuah balok, salah satu sisi balok `dipotong' agar gaya-gaya dalamnya terlihat. Sejalan dengan itu, sistem kapal--propulsor dipisahkan menjadi dua bagian yang ditinjau secara terpisah:
+
+\margintitle{Tahanan total}
+\begin{itemize}
+  \item Lambung polos (bare hull): lambung kapal tanpa propulsor dan biasanya tanpa perlengkapan tambahan (appendage) seperti daun kemudi (rudder), penyangga poros (strut), dan lunas bilga (bilge keel) (Gambar~\ref{fig:1-3}). Dengan melepaskan propulsor, lambung polos harus ditarik untuk mencapai kecepatan yang diinginkan. Gaya tarik yang diperlukan sama dengan tahanan total lambung kapal $R_T$.
+\end{itemize}
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig1-3-towed-bare-hull}}
+  \caption{Lambung polos yang ditarik (tanpa propeler maupun perlengkapan tambahan) bergerak di air tenang}
+  \label{fig:1-3}
+\end{figure}
+
+\margintitle{Kondisi perairan terbuka}
+\begin{itemize}
+  \item Propulsor: propulsor dilepaskan dari kapal dan karakteristiknya diselidiki dalam aliran sejajar yang tak terganggu, alih-alih medan aliran terganggu yang ditimbulkan oleh lambung kapal (Gambar~\ref{fig:1-4}). Keadaan ini dikenal sebagai kondisi perairan terbuka (open water condition).
+\end{itemize}
+
+\margintitle{Keunggulan}
+Pemisahan sistem lambung--propulsor ke dalam subsistem-subsistemnya memberikan sejumlah keunggulan yang dimanfaatkan dalam kajian eksperimental hidrodinamika kapal:
+\begin{itemize}
+  \item gaya air dan udara pada lambung serta gaya yang dibangkitkan oleh propulsor dapat diketahui secara terpisah,
+  \item lambung kapal dapat diteliti tanpa terikat pada suatu propulsor tertentu, dan
+  \item performa propulsor dapat ditentukan tanpa pengaruh arus ikut (wake) kapal.
+\end{itemize}
+
+\setcounter{figure}{3}
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{\subfix{figure/fig1-4a-behind-condition}}
+    \caption{Propeler bekerja dalam medan aliran tak seragam di belakang lambung (kondisi di belakang lambung / behind condition)}
+    \label{fig:1-4a}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{\subfix{figure/fig1-4b-open-water-condition}}
+    \caption{Propeler bekerja dalam aliran seragam (kondisi perairan terbuka / open water condition)}
+    \label{fig:1-4b}
+  \end{subfigure}
+  \caption{Perbandingan kondisi aliran masuk bagi propeler yang beroperasi dalam kondisi di belakang lambung dan kondisi perairan terbuka}
+  \label{fig:1-4}
+\end{figure}
+
+\margintitle{Kelemahan}
+Namun demikian, pemisahan lambung dan propulsor mengubah sistem hidrodinamika secara signifikan. Akibatnya, kita perlu menerapkan koreksi terhadap hasil uji model maupun simulasi yang dilakukan untuk lambung atau propulsor secara terpisah.
+\begin{itemize}
+  \item Aliran di sekitar lambung kapal akan berbeda antara lambung yang dipasangi propulsor dan lambung tanpa propulsor. Hal ini terutama berlaku untuk propeler kapal. Propeler yang berputar sudah mempercepat fluida sejak di bagian hulu (upstream) propeler. Dengan demikian, propeler memiliki pengaruh langsung terhadap aliran di sekitar buritan kapal.
+  \item Propeler, jet air, atau roda kincir tidak beroperasi tanpa kapal yang menyertainya. Lambung kapal membentuk medan aliran tak seragam yang disebut arus ikut (wake), tempat propulsor bekerja sebagaimana ditunjukkan pada Gambar~\ref{fig:1-4a}. Oleh karena itu, kondisi perairan terbuka dengan aliran masuk seragam ke propulsor yang ditunjukkan pada Gambar~\ref{fig:1-4b} merupakan kasus hipotetis yang tidak realistis.
+  \item Ketika performa ditentukan secara terpisah untuk lambung dan propulsor, muncul pertanyaan bagaimana cara memadukan kedua hasil tersebut untuk memprediksi performa sistem lambung--propeler secara utuh.
+\end{itemize}
+
+\margintitle{Interaksi lambung--propulsor}
+Meskipun dapat dikatakan lebih baik untuk hanya menyelidiki sistem lambung--propulsor secara lengkap, praktik saat ini tetap melakukan uji model maupun perhitungan untuk komponen-komponen yang terpisah. Pengaruh bagian yang ditiadakan terhadap performa bagian lainnya dikuantifikasi melalui karakteristik hidrodinamika tambahan. Hal tersebut akan dibahas dalam Bab 34 mengenai interaksi lambung--propeler. Praktik yang telah mapan ini berakar dari puluhan tahun lalu, dan perancang kapal perlu selalu mengingat bahwa penafsiran yang cermat terhadap karakteristik-karakteristik tersebut sangat diperlukan karena besaran-besaran yang digambarkannya sesungguhnya tidak ada dalam sistem kapal--propulsor gabungan yang asli.
+
+\margintitle{Topik buku}
+Aliran air di sekitar kapal di air tenang merupakan topik buku ini. Pertama-tama, kita akan membahas persoalan tahanan kapal, yakni aliran di sekitar lambung kapal tanpa propulsor beserta gaya-gaya yang menyertai aliran tersebut. Persoalan tahanan kapal juga menjadi konteks untuk meninjau kembali konsep-konsep dasar mekanika fluida. Pada paruh kedua, kita akan mempelajari persoalan propulsi. Kita menelaah propeler kapal sebagai propulsor yang paling luas digunakan, dan akhirnya mempelajari cara memadukan hasil analisis lambung dan propeler untuk menyelesaikan persoalan propulsi yang berkaitan dengan desain kapal.
+
+% =========================================================================
+%  [1.2 Hidrodinamika Kapal dan Desain Kapal]
+% =========================================================================
+\section{Hidrodinamika Kapal dan Desain Kapal}
+
+\margintitle{Tugas Anda kelak}
+Penentuan bentuk lambung yang efektif merupakan tanggung jawab seorang perancang kapal. Geometri lambung sangat memengaruhi performa kapal dan harus dikaji sejak tahap desain paling awal hingga desain selesai.
+
+Secara ringkas, tanggung jawab seorang perancang kapal yang menangani desain dan evaluasi hidrodinamika lambung meliputi:
+\begin{itemize}
+  \item mengembangkan bentuk lambung dengan kebutuhan daya penggerak seminimal mungkin
+  \item memilih dan merancang propulsor yang tepat dengan efisiensi tinggi
+  \item memberikan informasi mengenai daya mesin yang dibutuhkan dan spesifikasi propulsor bagi desain kapal secara keseluruhan
+  \item memastikan kapal berperilaku baik di tengah gelombang
+  \item memastikan kapal memiliki stabilitas haluan (course stability) dan/atau kemampuan olah gerak (maneuverability) yang memadai sesuai misinya.
+\end{itemize}
+
+Dalam buku ini, kita membahas tiga butir pertama yang berkaitan dengan tahanan dan propulsi di air tenang.
+
+\margintitle{Tujuan}
+Tujuan utama dalam unsur desain kapal ini adalah pengembangan kombinasi kapal--propulsor yang menghasilkan sistem paling ekonomis dan ramah lingkungan untuk memenuhi misi kapal. Ukuran keseluruhan kapal biasanya ditentukan oleh tujuan penggunaan dan rute targetnya. Pelabuhan singgah, alur pelayaran, dan terusan dapat memaksakan batasan lebih lanjut. Oleh karena itu, perubahan terhadap displasemen dan ukuran utama kapal karena alasan hidrodinamika umumnya kecil. Hal yang sama biasanya juga berlaku bagi kecepatan dinas kapal niaga. Sebuah kapal menjadi bagian dari rantai transportasi yang menopang arus barang yang kurang lebih sudah terdefinisi. Jika kapal lebih lambat dari yang direncanakan, ia menjadi penghambat dalam rantai transportasi. Sebaliknya, jika terlalu cepat, kapal akan menganggur menunggu muatan barang berikutnya.
+
+\margintitle{Masalah optimasi}
+Dalam batasan-batasan desain yang ada, seorang perancang kapal menyusun bentuk lambung dengan tahanan seminimal mungkin dan merancang propulsor yang optimal untuk lambung tersebut. Akan lebih baik lagi apabila dilakukan optimasi formal terhadap sistem lambung--propulsor guna mencapai efisiensi keseluruhan yang tinggi di seluruh profil operasinya. Sayangnya, optimasi formal sering kali dilewatkan untuk kapal niaga karena memerlukan simulasi aliran numerik yang canggih serta uji model pendukung. Kapasitas komputasi yang terus meningkat dan makin terjangkau serta metode simulasi yang lebih andal pada akhirnya akan mengintegrasikan optimasi formal ke dalam desain kapal sehari-hari.
+
+\margintitle{Prediksi performa}
+Untuk desain kapal yang berhasil, sangat penting untuk memprediksi secara akurat daya yang diperlukan guna mencapai kecepatan jelajah atau kecepatan maksimum yang diinginkan. Permesinan untuk propulsor utama biasanya merupakan komponen peralatan nonmiliter yang paling mahal. Mesin yang terlalu besar memboroskan ruang di dalam kapal yang seharusnya dapat dimanfaatkan untuk muatan berbayar lebih banyak atau ukuran kapal yang lebih kecil (lebih murah). Biaya operasi pun cenderung meningkat seiring ukuran mesin. Jika perkiraan daya mesin yang Anda hitung lebih besar daripada yang sebenarnya dibutuhkan, desain Anda akan menjadi lebih mahal dan pelanggan Anda mungkin memilih memesan desain pesaing. Sebaliknya, kapal mungkin tidak mencapai kecepatan desainnya apabila perancang kapal salah memperkirakan kebutuhan daya terlalu rendah. Dalam banyak kasus tidak ada perbaikan yang mudah, dan kontrak pembangunan kapal mewajibkan galangan atau biro desain membayar denda yang besar apabila kecepatan dalam kontrak tidak tercapai. Dalam skenario terburuk, pelanggan dapat menolak serah terima kapal, sehingga galangan menanggung tagihan yang belum terbayar dan aset yang tidak laku.
+
+\margintitle{Tantangan}
+Tantangan utama dalam hidrodinamika kapal adalah merancangnya dengan benar pada kesempatan pertama. Sebagian besar kapal merupakan desain tunggal yang dibuat khusus dengan biaya investasi sedemikian tinggi sehingga purwarupa tidak dapat dibangun dan diuji sebelum kapal sesungguhnya dikonstruksi. Produksi seri kecil memang ada untuk kapal perang serta kapal berukuran lebih kecil seperti kapal pesiar dan kapal kerja. Seri kapal niaga jarang melampaui produksi ulang satu digit. Jumlah produksi yang lazim pada model pesawat atau mobil tidak pernah tercapai dalam industri perkapalan. Ini bukan berarti rekayasa mobil dan pesawat lebih mudah; hal ini semata-mata berarti bahwa risiko ekonomi dari kegagalan rekayasa per unit jauh lebih besar pada kapal. Dalam seri kecil, hasil dari kapal pertama dimanfaatkan dalam pembangunan desain ulangannya. Sekali lagi, hanya perubahan kecil yang akan dilakukan. Jika kapal pertama tidak berperforma sesuai harapan, pembangunan kapal ulangannya kecil kemungkinannya untuk dilanjutkan.
+
+Kesulitan persoalan dinamika fluida kita semakin bertambah oleh kenyataan bahwa informasi yang andal mengenai bentuk lambung, tahanan, dan propulsi sudah dibutuhkan sejak awal desain. Kecuali detail-detail kecil, bentuk lambung harus ditetapkan sesegera mungkin karena memengaruhi bukan hanya tahanan dan propulsi, melainkan juga stabilitas, struktur, dan fungsionalitas kapal. Hal ini menyisakan waktu yang sangat singkat untuk analisis komputasi yang ekstensif maupun uji model bagi kapal niaga, yang waktu desain awalnya diukur dalam hitungan minggu alih-alih bulan. Kapal perang cenderung memiliki waktu tunggu (lead time) lebih panjang, tetapi dalam kasusnya batasan misi tambahan yang kerap berubah justru memperumit persoalan desain.
+
+% =========================================================================
+%  [1.3 Perangkat yang Tersedia]
+% =========================================================================
+\section{Perangkat yang Tersedia}
+
+\margintitle{Tugas}
+Kapal yang bergerak menciptakan medan aliran yang kompleks di sekitarnya. Sebagai perancang kapal, kita berkepentingan terhadap sifat-sifat fisis medan aliran seperti kecepatan partikel fluida, distribusi tekanan, dan pengaruh akhirnya terhadap performa kapal. Memperoleh deskripsi kuantitatif mengenai proses aliran di sekitar lambung kapal merupakan persoalan aliran luar (exterior flow) yang kompleks, yang dicirikan oleh:
+\begin{itemize}
+  \item geometri tiga dimensi yang rumit,
+  \item dua jenis fluida (udara dan air), serta
+  \item batas-batas yang bergerak.
+\end{itemize}
+
+\margintitle{Batas bergerak}
+Meskipun bentuk lambung dan propeler sudah diketahui pada tahap desain lanjut, posisinya di dalam air serta batas antara udara dan air akan berubah ketika kapal melaju. Perubahan tekanan air di sepanjang lambung menyebabkan kapal bergeser dari posisinya saat diam. Dalam dinamika fluida komputasi (computational fluid dynamics), batas antara udara dan air sering disebut permukaan bebas (free surface). Bentuknya yang bergelombang harus ditemukan sebagai bagian dari penyelesaian masalah.
+
+Penelitian selama sekitar 250 tahun dan kemajuan dalam ilmu teknik telah menghasilkan seperangkat metode yang dapat digunakan oleh perancang kapal untuk membuat prediksi akurat atas sifat-sifat tahanan dan propulsi. Namun demikian, hidrodinamika kapal masih merupakan bidang penelitian yang aktif, dan penyempurnaan metode yang ada maupun perangkat baru untuk persoalan desain lama dan baru akan terus dikembangkan hingga masa mendatang.
+
+\margintitle{Perangkat}
+Untuk memperoleh data yang diinginkan bagi desain kapal kita, kita dapat melakukan:
+
+\margintitle{Uji model}
+\begin{itemize}
+  \item uji model (model test), karena kita tidak memiliki purwarupa untuk diuji pada skala penuh:
+  \begin{itemize}
+    \item Uji model telah mapan dan dapat dikatakan sebagai metode prediksi performa yang paling andal. Kecepatan uji coba pelayaran (trial) pada keluaran daya mesin tertentu harus diprediksi dalam batas $\pm 0.2$\,kn. Uji model dilakukan pada tahap desain yang lebih lanjut.
+    \item Kita tidak dapat memenuhi seluruh hukum kesebangunan fisis yang dipersyaratkan secara bersamaan. Oleh karena itu, data uji model harus diekstrapolasi ke skala penuh. Hal ini dapat menimbulkan galat yang signifikan apabila tidak dilakukan dengan benar. Pengujian model akan dibahas lebih lanjut dalam buku ini (Bab 26--30 dan 41--44).
+    \item Uji model dianggap mahal. Akan tetapi, biayanya tergolong murah dibandingkan biaya total sebuah kapal. Uji model biasanya hanya dilakukan untuk desain akhir guna mengonfirmasi prediksi sebelumnya. Modifikasi dapat diuji apabila muncul masalah yang menggugurkan perkiraan awal, sehingga kecepatan uji coba pelayaran (trial) dalam kontrak berisiko tidak tercapai.
+  \end{itemize}
+\end{itemize}
+
+\margintitle{Perkiraan empiris}
+\begin{itemize}
+  \item metode perkiraan (estimates):
+  \begin{itemize}
+    \item Metode perkiraan hanya dapat diterima untuk tahap desain awal.
+    \item Metode yang tersedia merupakan hasil analisis regresi dari data uji model dan data uji coba pelayaran (trial) kapal. Metode ini cukup sederhana, tetapi tidak selalu akurat (sekitar $\pm 10\%$).
+    \item Meskipun akurasinya terbatas, metode perkiraan tetap menjadi pilihan utama pada tahap desain awal. Kita akan membahas metode-metode terkini dalam Bab 31, 50, dan 51.
+  \end{itemize}
+\end{itemize}
+
+\margintitle{Analisis numerik}
+\begin{itemize}
+  \item simulasi CFD (computational fluid dynamics):
+  \begin{itemize}
+    \item Simulasi CFD memakan banyak waktu, terutama pada pembuatan grid (mesh), dan komputasi aktualnya dapat memerlukan waktu beberapa jam atau bahkan berhari-hari untuk selesai.
+    \item CFD belum sepenuhnya andal dan diperlukan banyak pengalaman untuk menghasilkan grid yang valid serta memilih syarat batas dan parameter proses yang tepat. Pengguna yang ahli dapat menghasilkan hasil yang sebaik uji model, tetapi pengguna sesekali harus memanfaatkan hasil CFD dengan sangat hati-hati.
+    \item Hasil yang andal dapat diperoleh untuk persoalan parsial, misalnya perhitungan tahanan gelombang dan optimasi bentuk bagian haluan (forebody) yang terkait.
+    \item Hasil CFD berguna untuk membandingkan dan memeringkat alternatif desain.
+    \item Seiring peningkatan kecepatan komputasi yang berkelanjutan dan penyempurnaan pemodelan aliran, CFD akan memainkan peran yang semakin penting dalam prediksi tahanan dan propulsi kapal.
+  \end{itemize}
+\end{itemize}
+
+Kita akan membahas pengujian model kapal dan metode perkiraan praktis secara panjang lebar. CFD, meskipun akurasi dan perannya terus meningkat, tidak disajikan di sini karena memerlukan latar belakang tambahan dalam metode numerik yang tidak sesuai dengan format buku ini.
+
+% =========================================================================
+%  [Soal Belajar Mandiri]
+% =========================================================================
+\section*{Soal Belajar Mandiri}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Definisikan kondisi air tenang.
+  \item Diskusikan kelebihan dan kekurangan penyelidikan lambung dan propulsor secara terpisah.
+  \item Jelaskan dengan kata-kata Anda sendiri apa yang dimaksud dengan tahanan total dalam hidrodinamika kapal.
+  \item Jelaskan apa yang dimaksud dengan kondisi perairan terbuka (open water condition) dan di mana kondisi ini digunakan.
+  \item Sebutkan keunggulan dan kelemahan analisis terpisah untuk lambung dan propeler.
+  \item Perangkat apa saja yang tersedia bagi perancang kapal untuk memperkirakan tahanan kapal? Diskusikan keunggulan dan kelemahannya masing-masing.
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,355 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{25}
+\babSetup
+
+\setcounter{chapter}{24}
+\chapter{Tahanan Gelombang Kapal}
+\hdrBab{25}
+
+Setiap benda yang bergerak pada atau dekat dengan antarmuka fluida bebas akan membentuk pola gelombang: kapal yang berlayar melintasi samudra, ikan koi di dekat permukaan air, atau pesawat amfibi yang hendak mendarat. Dalam bab ini kita menerapkan pengetahuan kita tentang gelombang pada permasalahan tahanan gelombang. Perhitungan tahanan gelombang secara aktual berada di luar cakupan buku ini, namun kita akan membahas konsep-konsep dasar serta memperkenalkan integral Michell dan metode panel, yang dapat digunakan untuk mengevaluasi tahanan pola gelombang.
+
+\section*{Tujuan Pembelajaran}
+Pada akhir bab ini mahasiswa diharapkan mampu:
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item memahami asal mula dan mekanisme tahanan gelombang
+  \item membahas superposisi gelombang yang menguntungkan dan yang merugikan
+  \item mengetahui metode-metode untuk perhitungan tahanan gelombang
+\end{itemize}
+
+\section{Fisika Tahanan Gelombang}
+\margintitle{Pengaruh permukaan bebas}
+Suatu benda yang terendam dalam di dalam fluida tanpa gesekan tidak akan mengalami gaya hambat. D'Alembert menyelidiki kasus hipotetis ini dan menemukan bahwa gaya tekan resultan bernilai nol untuk benda yang terendam dalam di dalam fluida tak kental (\textit{inviscid}) terlepas dari bentuk bendanya. Hasil ini dikenal sebagai paradoks d'Alembert (lihat Subbab~17.4). Namun, kapal yang bergerak pada atau dekat dengan permukaan bebas menghasilkan pola gelombang kapal yang khas dan mengalami komponen tahanan tambahan yang kita sebut tahanan gelombang $R_W$. Tahanan ini tetap ada bahkan di dalam fluida tak kental yang bersifat hipotetis. Dengan demikian, tahanan gelombang berkaitan erat dengan keberadaan permukaan bebas. Koefisien tahanan gelombang tak berdimensi didefinisikan dengan cara yang lazim sebagai
+\begin{equation}
+  C_W = \frac{2 R_W}{\rho\,v^2\,S}
+  \label{eq:25-1}
+\end{equation}
+
+Dua model dapat digunakan untuk menjelaskan bagaimana pembangkitan sistem gelombang menghasilkan tahanan gelombang. Kita dapat berargumen bahwa:
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=2pt]
+  \item membangkitkan gelombang secara terus-menerus menyerap energi kinetik dari kapal, atau bahwa
+  \item gelombang yang dibangkitkan mengubah distribusi tekanan di sekitar lambung, yang menghasilkan gaya tekan tambahan.
+\end{enumerate}
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig25-1-wigley-hull-pressure-waves}}
+  \caption{Lambung Wigley pada bilangan Froude $Fr = 0.26$ yang menunjukkan hubungan antara tekanan fluida serta permukaan lambung dan elevasi gelombang yang dihasilkan. Warna terang menunjukkan tekanan tinggi dan elevasi gelombang tinggi. Warna gelap menunjukkan tekanan rendah dan nilai elevasi gelombang yang rendah}
+  \label{fig:25-1}
+\end{figure}
+
+Tentu saja keduanya benar, dan menjelaskan fenomena yang sama. Mari kita bahas kedua model tersebut secara lebih rinci.
+
+\margintitle{Kehilangan energi}
+Pada bab sebelumnya kita telah mempelajari bahwa gelombang mengandung dan mengangkut energi. Akibatnya, membentuk dan mempertahankan pola gelombang memerlukan energi. Semakin tinggi gelombangnya, semakin banyak energi yang digunakan. Dalam fluida yang semula diam, hanya kapal yang bergeraklah yang dapat menyediakan energi yang dibutuhkan tersebut. Tampaknya, sebagian energi kinetik kapal secara terus-menerus diubah menjadi energi gelombang. Energi kinetik yang terserap tersebut harus digantikan oleh kerja yang dilakukan oleh sistem propulsi, jika tidak, kapal akan melambat. Kerja yang dilakukan per satuan waktu setara dengan tahanan gelombang dikalikan kecepatan kapal (dalam kondisi tunak).
+
+\margintitle{Gaya tekan}
+Angin membentuk gelombang dengan mengubah tekanan secara lokal di atas permukaan air. Cukup tiup cangkir kopi Anda dan Anda akan menghasilkan riak-riak kecil.\footnote{Jika Anda bertanya-tanya mengapa gelombang di dalam cangkir Anda cepat menghilang setelah Anda berhenti meniup, sedangkan gelombang kapal dan gelombang laut bertahan cukup lama, berikut penjelasannya: Gelombang pendek di dalam cangkir Anda sangat dipengaruhi oleh tegangan permukaan fluida. Pada gelombang laut dengan panjang gelombang yang jauh lebih besar, pengaruh tegangan permukaan dapat diabaikan.} Benda yang bergerak pada atau tepat di bawah permukaan bebas juga mengubah distribusi tekanan. Gambar~\ref{fig:25-1} menunjukkan distribusi tekanan pada lambung Wigley beserta elevasi permukaan air yang menyertainya. Tekanan rendah (abu-abu gelap hingga hitam) pada lambung menarik permukaan air ke bawah dan membentuk lembah gelombang. Tekanan tinggi (abu-abu terang hingga putih) mendorong permukaan air ke atas dan membangkitkan puncak gelombang. Setiap deformasi permukaan bebas, pada gilirannya, mengubah distribusi tekanan pada lambung. Tahanan gelombang adalah komponen arah-$x$ dari gaya tekan neto yang dihasilkan oleh perubahan tekanan tersebut.
+
+\margintitle{Tahanan pola gelombang dan pecah gelombang}
+Tahanan gelombang $R_W$ umumnya dibagi menjadi dua bagian:
+\begin{equation}
+  R_W = R_{WP} + R_{WB}
+  \label{eq:25-2}
+\end{equation}
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item tahanan pola gelombang $R_{WP}$, yang berkaitan dengan kerja yang dilakukan untuk membangkitkan sistem gelombang kapal, dan
+  \item tahanan pecah gelombang $R_{WB}$, yang berkaitan dengan disipasi energi yang terjadi ketika gelombang pecah. Kapal dengan koefisien blok $C_B$ tinggi berlayar dengan lambat. Tinggi gelombang umumnya kecil dan tahanan pola gelombang hanya menyumbang sebagian kecil dari tahanan keseluruhan. Namun, haluan kapal yang tumpul menghasilkan gelombang haluan yang curam yang langsung pecah. Gerakan berpusar akibat pecahnya gelombang mendisipasikan energi. Sekali lagi, energi kinetik hilang dari kapal, yang menghasilkan komponen tahanan tambahan.
+\end{itemize}
+
+Kita tidak dapat mengukur tahanan gelombang secara langsung. Namun, tahanan ini dapat dihitung dari profil gelombang yang terukur atau diturunkan dari tahanan total dengan mengurangkan estimasi atau prediksi komponen tahanan lainnya. Tahanan gelombang biasanya merupakan porsi terbesar dari tahanan sisa.
+
+\section{Superposisi Gelombang}
+\margintitle{Tonjolan dan cekungan}
+Menurut teori gelombang linier, energi yang terkandung dalam suatu gelombang sebanding dengan setengah kuadrat amplitudonya, $\bar{E} \sim \zeta_a^2/2$. Jadi, tahanan gelombang bernilai tinggi apabila gelombang dalam pola gelombang kapal tinggi, yang berarti banyak energi dihabiskan untuk membentuk dan mempertahankan gelombang tersebut. Gelombang kapal cenderung menjadi lebih tinggi seiring meningkatnya kecepatan kapal. Namun, amplitudo gelombang tidak tumbuh secara monoton terhadap kecepatan. Pada kecepatan tertentu, gelombang dalam pola gelombang lebih rendah dibandingkan pada kecepatan lainnya. Akibatnya, kurva tahanan gelombang menunjukkan tonjolan (\textit{hump}) dan cekungan (\textit{hollow}) yang khas. Gambar~\ref{fig:25-2} memperlihatkan koefisien tahanan gelombang $C_W$ dari bentuk lambung Wigley sebagai fungsi bilangan Froude $Fr$. Pada tonjolan, tahanan gelombang tinggi dibandingkan dengan nilai pada kecepatan di sekitarnya. Sebaliknya, cekungan pada kurva $C_W$ menunjukkan kondisi yang menguntungkan dengan tahanan gelombang yang berkurang.
+
+\margintitle{Superposisi gelombang}
+Tonjolan dan cekungan merupakan efek dari superposisi gelombang yang menguntungkan dan yang merugikan. Gelombang dapat saling bersuperposisi tanpa menimbulkan pengaruh yang berarti satu sama lain. Coba saja lemparkan dua batu ke dalam kolam pada jarak tertentu! Gelombang-gelombang melingkar tersebut akan berpotongan tetapi tetap melanjutkan lintasan masing-masing hampir tanpa terganggu. Perubahan signifikan hanya akan terjadi jika gelombang yang bersuperposisi menjadi terlalu curam lalu pecah.
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig25-2-humps-hollows-wigley}}
+  \caption{Tonjolan dan cekungan yang jelas pada kurva tahanan gelombang. Data dari uji model dengan lambung Wigley (Bai and McCarthy, 1979)}
+  \label{fig:25-2}
+\end{figure}
+
+\margintitle{Tahanan gelombang bola terendam}
+Secara umum, solusi analitik dari permasalahan tahanan gelombang belum diketahui untuk benda berbentuk kapal. Oleh karena itu, kita mempelajari fenomena superposisi gelombang beserta pengaruhnya terhadap tahanan gelombang melalui sistem gelombang yang dibentuk oleh bola-bola terendam. Teori gelombang linier berhasil digunakan oleh Havelock (1919) untuk menghitung tahanan gelombang $R_W$ dari sebuah bola yang bergerak pada kecepatan konstan $v$ dengan pusatnya terendam pada kedalaman $s$ di bawah permukaan air tenang. Dengan menggunakan bilangan Froude kedalaman
+\begin{equation}
+  Fr_s = \frac{v}{\sqrt{g\,s}} \qquad \text{dan faktor} \quad \alpha = \frac{1}{Fr_s^2}
+  \label{eq:25-3}
+\end{equation}
+tahanan gelombang sebuah bola terendam berdiameter $D$ diberikan oleh
+\begin{equation}
+  R_{W_{\text{sphere}}} = \frac{\pi\rho\,g^4}{64}\,\frac{D^6}{v^6}\,\mathrm{e}^{-\alpha}\left[K_0(\alpha) + \left(1 + \frac{1}{2\alpha}\right) K_1(\alpha)\right]
+  \label{eq:25-4}
+\end{equation}
+$K_0$ dan $K_1$ adalah fungsi Bessel termodifikasi jenis kedua (Abramowitz and Stegun, 1972).
+
+Gambar~\ref{fig:25-3} menunjukkan koefisien tahanan gelombang resultan sebagai fungsi bilangan Froude berdasarkan panjang referensi $L = 10D$. $S_{\text{sphere}} = \pi D^2$ adalah luas permukaan basah bola. Kurva koefisien tahanan gelombang ditampilkan untuk tiga rasio kedalaman perendaman--diameter $s/D = 1.0$, $1.25$, dan $1.5$. Nilai absolut dari koefisien tahanan gelombang tidak diperlukan lebih jauh bagi kita. Namun, kurva-kurva tersebut memberikan tiga kesimpulan umum mengenai tahanan gelombang:
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig25-3-cw-single-sphere}}
+  \caption{Koefisien tahanan gelombang sebuah bola terendam tunggal; lihat Persamaan~\eqref{eq:25-4} dan \eqref{eq:25-1}}
+  \label{fig:25-3}
+\end{figure}
+
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item Tahanan gelombang dapat diabaikan untuk bilangan Froude kecil di bawah $Fr < 0.1$.
+  \item Kedalaman perendaman memiliki pengaruh yang signifikan. Menggeser bola hanya sejauh satu jari-jari lebih jauh dari permukaan bebas mengurangi tahanan gelombang maksimum bola sebesar 80\%. Hal ini sejalan dengan pengalaman kita bahwa kapal ramping dengan sarat dalam cenderung memiliki tahanan gelombang yang lebih kecil dibandingkan kapal lebar dengan sarat dangkal yang lebih banyak menempatkan volume benamannya dekat dengan permukaan air.
+  \item Kurva koefisien tahanan gelombang tidak bersifat monoton. Pada kasus bola, kurva ini memiliki nilai maksimum yang jelas. Kecepatan dan nilainya sangat bergantung pada kedalaman perendaman. Koefisien yang menurun berarti bahwa gaya tahanan gelombang akan tumbuh semakin lambat seiring meningkatnya kecepatan setelah titik maksimum terlampaui.
+\end{itemize}
+
+Selain solusi analitik, Gambar~\ref{fig:25-3} juga menampilkan beberapa hasil numerik untuk rasio kedalaman perendaman--diameter $s/D = 1$. Hasil tersebut diperoleh dengan metode panel (lihat pembahasan selanjutnya). Meskipun metode ini melebihprediksi nilai maksimum sekitar 2\%, secara umum hasilnya sesuai dengan sangat baik terhadap hasil teori potensial eksak dari Persamaan~\eqref{eq:25-4}.
+
+\margintitle{Pola gelombang bola terendam}
+Gambar~\ref{fig:25-4} menunjukkan pola gelombang yang dibentuk oleh sebuah bola berdiameter $D/L = 0.1$ yang diposisikan di depan (haluan) pada $x/L = +0.5$. Pusat bola terletak satu diameter di bawah permukaan air tenang, yaitu kedalaman perendamannya $s = D$. Kerangka acuan bergerak ikut melaju bersama bola pada bilangan Froude konstan $Fr = v/\sqrt{g\,L} = 0.252$. Bayangkan bahwa posisi $x/L = +0.5$ menandai haluan jika panjang referensi $L$ ditafsirkan sebagai panjang kapal. Plot garis di bagian bawah Gambar~\ref{fig:25-4} menggambarkan profil gelombang melalui bidang tengah bola $y/L = 0$. Plot yang lebih besar di atasnya menampilkan separuh sisi kiri (\textit{port side}) dari pola gelombang simetrisnya. Tampilan 3D dari bola dan pola gelombang disajikan dalam sisipan kecil di pojok kanan atas.
+
+\setcounter{figure}{3}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig25-4-wave-pattern-sphere-forward}}
+  \caption{Pola gelombang dan profil gelombang yang dibentuk oleh sebuah bola terendam tunggal pada posisi $x/L = +0.5$ (depan). Kecepatan tak berdimensi bola adalah bilangan Froude $Fr = 0.252$, yang didasarkan pada $L = 10D$}
+  \label{fig:25-4}
+\end{figure}
+
+Menurut Persamaan~(19.8), panjang gelombang dari gelombang melintang pada perairan dalam sama dengan
+\begin{equation}
+  L_w = 2\pi\,Fr^2\,L \qquad \text{untuk } k\,h > \pi
+  \label{eq:25-5}
+\end{equation}
+Maka rasio panjang gelombang terhadap panjang referensi menjadi
+\begin{equation}
+  \frac{L_w}{L} = 2\pi\,Fr^2
+  \label{eq:25-6}
+\end{equation}
+Dengan bilangan Froude $Fr = 0.252$ pada Gambar~\ref{fig:25-4}, kita peroleh untuk bola tersebut:
+\begin{equation}
+  \frac{L_w}{L} = 0.4 \qquad \text{atau} \qquad \frac{L}{L_w} = 2.5
+  \label{eq:25-7}
+\end{equation}
+
+\margintitle{Pola gelombang bola terendam kedua}
+Setelah persiapan tersebut, kita mempelajari pola gelombang dari bola kedua. Bola ini memiliki kecepatan yang sama $Fr = 0.252$, diameter $D/L = 0.1$, dan kedalaman perendaman yang sama, tetapi ditempatkan di belakang (buritan) pada $x/L = -0.5$ (Gambar~\ref{fig:25-5}). Dengan membandingkan profil gelombang bola depan (Gambar~\ref{fig:25-4}) dan bola belakang (Gambar~\ref{fig:25-5}), kita melihat bahwa keduanya menghasilkan panjang gelombang yang sama $L_w = 0.4L$. Hal ini tentu sudah diperkirakan untuk bilangan Froude yang identik. Gelombang yang mengikuti tepat di belakang bola buritan juga memiliki tinggi yang sama dengan gelombang yang mengikuti bola haluan.
+
+\setcounter{figure}{4}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig25-5-wave-pattern-sphere-aft}}
+  \caption{Pola gelombang dan profil gelombang yang dibentuk oleh sebuah bola terendam tunggal pada posisi $x/L = -0.5$ (belakang). Kecepatan tak berdimensi bola adalah bilangan Froude $Fr = 0.252$}
+  \label{fig:25-5}
+\end{figure}
+
+\margintitle{Superposisi pola gelombang}
+Gambar~\ref{fig:25-6} menampilkan pola gelombang yang dibentuk oleh kedua bola secara bersamaan. Gelombang gabungan di belakang bola buritan kini jauh lebih rendah. Gelombang melintang dalam pola tersebut hampir lenyap.
+
+\margintitle{Superposisi gelombang yang menguntungkan}
+Gambar~\ref{fig:25-7} menjelaskan efek ini. Profil gelombang bola depan dan bola belakang berada tepat berlawanan fase, yaitu bola haluan menghasilkan puncak gelombang di tempat bola buritan membentuk lembah gelombang. Akibatnya, gelombang yang dibangkitkan oleh bola buritan hampir saling meniadakan dengan gelombang dari bola haluan. Tinggi gelombang yang rendah dalam pola gelombang merupakan indikasi tahanan gelombang yang kecil dan adanya cekungan pada kurva tahanan gelombang.
+
+\margintitle{Superposisi gelombang yang merugikan}
+Selanjutnya, kita mempelajari superposisi gelombang untuk pasangan bola yang sama pada bilangan Froude yang sedikit lebih tinggi, $Fr = 0.282$. Rasio panjang gelombang terhadap panjang referensi menurut Persamaan~\eqref{eq:25-6} adalah
+\begin{equation}
+  \frac{L_w}{L} = 0.5 \qquad \text{atau} \qquad \frac{L}{L_w} = 2.0
+  \label{eq:25-8}
+\end{equation}
+Pola gelombang yang dihasilkan ditunjukkan pada Gambar~\ref{fig:25-8}. Tampak jelas bahwa gelombang melintang jauh lebih tinggi dibandingkan dengan gelombang pada bilangan Froude yang lebih kecil pada Gambar~\ref{fig:25-6}.
+
+\setcounter{figure}{5}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig25-6-two-spheres-fr0252}}
+  \caption{Pola gelombang gabungan dan profil dua bola terendam. Bilangan Froude $Fr = 0.252$; superposisi gelombang yang menguntungkan menghasilkan tinggi gelombang yang rendah}
+  \label{fig:25-6}
+\end{figure}
+
+\setcounter{figure}{6}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig25-7-wave-profiles-fr0252}}
+  \caption{Perbandingan profil gelombang yang dibentuk oleh bola-bola terendam pada posisi $x/L = \pm 0.5$. Kecepatan tak berdimensi bola adalah bilangan Froude $Fr = 0.252$}
+  \label{fig:25-7}
+\end{figure}
+
+Berbeda dengan profil gelombang pada $Fr = 0.252$, gelombang bola haluan dan bola buritan kini bersuperposisi puncak di atas puncak (sefase, lihat Gambar~\ref{fig:25-9}). Hal ini menghasilkan penguatan gelombang alih-alih peniadaan. Superposisi gelombang yang merugikan ini akan menghasilkan tahanan gelombang yang tinggi dan sebuah tonjolan pada kurva tahanan gelombang.
+
+\setcounter{figure}{7}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig25-8-two-spheres-fr0282}}
+  \caption{Pola gelombang dan profil gelombang dua bola terendam. Bilangan Froude $Fr = 0.282$; superposisi gelombang yang merugikan menghasilkan tinggi gelombang yang tinggi}
+  \label{fig:25-8}
+\end{figure}
+
+\setcounter{figure}{8}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig25-9-wave-profiles-fr0282}}
+  \caption{Perbandingan profil gelombang yang dibentuk oleh bola-bola terendam pada posisi $x/L = \pm 0.5$. Kecepatan tak berdimensi bola adalah bilangan Froude $Fr = 0.282$}
+  \label{fig:25-9}
+\end{figure}
+
+\margintitle{Pengaruh terhadap tahanan gelombang}
+Dalam kasus studi kita, bola haluan dan bola buritan terpisah sejauh sepuluh diameter bola, $L = 10D$. Aliran di sekitar bola haluan seharusnya hanya memberikan pengaruh minimal terhadap aliran di sekitar bola buritan. Seseorang mungkin pada awalnya menduga bahwa tahanan gelombang sistem dua bola kira-kira dua kali tahanan gelombang satu bola. Namun, superposisi gelombang yang menguntungkan dan merugikan menciptakan gambaran yang jauh lebih rumit.
+
+\setcounter{figure}{9}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig25-10-comparison-wave-patterns}}
+  \caption{Perbandingan pola gelombang dan profil gelombang yang dibentuk oleh dua bola terendam untuk bilangan Froude $Fr = 0.252$ (bagian atas, superposisi menguntungkan) dan $Fr = 0.282$ (bagian bawah, superposisi merugikan)}
+  \label{fig:25-10}
+\end{figure}
+
+Gambar~\ref{fig:25-10} membandingkan pola dan profil gelombang yang dibentuk oleh bola-bola tersebut saat bergerak dengan kecepatan yang berbeda. Jelas bahwa gelombang yang dibangkitkan oleh bola yang bergerak jauh lebih tinggi untuk bilangan Froude dengan superposisi gelombang yang merugikan, dan akibatnya menghasilkan tahanan gelombang yang jauh lebih tinggi. $Fr = 0.282$ bukan satu-satunya kasus superposisi gelombang yang merugikan. Gambar~\ref{fig:25-11} membandingkan kurva tahanan gelombang bola tunggal dengan kurva untuk sistem dua bola. Kurva sistem dua bola menunjukkan fluktuasi besar di sekitar tahanan gelombang bola tunggal. Pada kasus $Fr = 0.252$, koefisien tahanan gelombang dua bola jauh lebih kecil daripada nilai $C_W$ satu bola. Sebagaimana diperkirakan, untuk $Fr = 0.282$ kita melihat koefisien tahanan gelombang yang jauh lebih tinggi.
+
+\setcounter{figure}{10}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig25-11-cw-two-spheres}}
+  \caption{Koefisien tahanan gelombang untuk sistem dua bola terendam; jarak antar pusat adalah $L = 10D$, kedalaman perendaman adalah $s = D$}
+  \label{fig:25-11}
+\end{figure}
+
+\margintitle{Kembali ke kapal}
+Kapal merepresentasikan gangguan tekanan yang kontinu. Oleh karena itu, kontribusi terhadap sistem gelombang kapal berasal dari setiap bagian lambung dan bukan hanya dari haluan dan buritan. Tonjolan dan cekungan pada kurva tahanan gelombang kapal jauh kurang menonjol dibandingkan pada sistem dua bola. Bahkan, terkadang hampir tidak terlihat. Rincian distribusi tekanan di sepanjang kapal bergantung pada bentuk lambung dan kecepatan. Hanya evaluasi rinci melalui uji model atau analisis numerik yang akan memberikan gambaran jelas tentang pembangkitan gelombang untuk suatu lambung tertentu.
+
+Contoh dua bola tersebut memperjelas bahwa tahanan gelombang tidak dapat diminimalkan secara efektif untuk semua kecepatan sekaligus. Jika lambung dioptimalkan untuk menghasilkan tahanan gelombang minimum pada kecepatan tertentu, hal itu justru dapat meningkatkan tahanan gelombang pada kecepatan lainnya. Oleh karena itu, optimasi harus diterapkan dengan hati-hati agar menghindari langkah ekstrem yang menurunkan kinerja kapal secara keseluruhan.
+
+\margintitle{Haluan berumbi (\textit{bulbous bow})}
+Salah satu langkah desain yang paling umum untuk menurunkan tahanan gelombang adalah haluan berumbi (\textit{bulbous bow}). Bagian ini memanjangkan dan memperhalus gangguan tekanan yang ditimbulkan oleh haluan. Sistem gelombang haluan menjadi lebih rendah, sehingga menurunkan tahanan pola gelombang. Bahkan untuk kapal lambat yang tahanan pola gelombangnya sudah kecil, haluan berumbi dapat menurunkan tahanan pecah gelombang dengan mengurangi tinggi gelombang haluan.
+
+\section{Integral Michell}
+\margintitle{John Henry Michell}
+Upaya pertama yang cukup berhasil untuk menghitung tahanan gelombang sebuah kapal dikaitkan dengan matematikawan Australia John H. Michell (*1863--\textdagger 1940). Michell (1898) menurunkan sebuah persamaan untuk tahanan gelombang yang menghasilkan integral lipat tiga. Penurunan persamaan tersebut tidak diperuntukkan bagi mereka yang gentar terhadap matematika dan berada di luar cakupan buku ini. Dalam penurunannya, Michell membuat asumsi-asumsi dasar berikut:
+
+\margintitle{Asumsi-asumsi}
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=2pt]
+  \item aliran potensial, yaitu aliran tak kental (\textit{inviscid}), tak termampatkan, dan tak berotasi (\textit{irrotational})
+  \item kondisi batas permukaan bebas yang dilinierkan, yaitu amplitudo gelombang kecil dibandingkan dengan panjang gelombangnya
+  \item kondisi batas benda dilinierkan dan dipenuhi pada bidang tengah, yaitu lebar kapal kecil dibandingkan dengan panjang kapal, serta sudut elemen permukaan lambung terhadap bidang tengah bernilai kecil.
+\end{enumerate}
+
+Keterbatasan asumsi ketiga dan kedua menjadikan nilai tahanan gelombang dari teori Michell hampir tidak berguna untuk bentuk lambung dan kecepatan kapal niaga modern. Penerapan praktisnya terbatas pada lambung yang sangat sempit seperti yang digunakan pada katamaran dan kapal lambung ganda/jamak lainnya serta pada bilangan Froude tinggi. Meski demikian, harus diakui bahwa solusi Michell terhadap masalah ini secara matematis sangat kokoh dan terbukti menjadi langkah besar ke depan dalam pemahaman kita mengenai gelombang kapal beserta tahanan yang ditimbulkannya. Solusi Michell menghasilkan integral multidimensi yang hanya dapat diselesaikan secara numerik untuk bentuk lambung yang realistis. Michell (1898) menyertakan solusi numerik dari integral tahanan gelombangnya untuk sebuah kapal dan dilaporkan telah menyelesaikannya untuk banyak kasus lainnya. Pada masa ketika mistar hitung pun masih langka dan komputer bahkan belum ada dalam fiksi ilmiah, hal tersebut merupakan pencapaian luar biasa tersendiri. Bahkan dengan daya komputer masa kini, algoritme khusus tetap diperlukan untuk menyelesaikan integral tahanan gelombang Michell secara akurat. Pembaca dianjurkan untuk membaca ringkasan mengenai pencapaian Michell oleh Tuck (1989).
+
+\margintitle{Integral Michell}
+Pembahasan berikut tentang integral Michell menggunakan notasi oleh Tuck (1987) dan Tuck et al.\ (1999). Sistem koordinat dipasang tetap pada haluan dan sumbu-$x$ mengarah ke buritan. Sumbu-$z$ vertikal bernilai positif ke atas dan dimulai pada garis air. Dalam integral Michell, tahanan gelombang diperoleh dari analisis energi gelombang yang terkandung di dalam pola gelombang kapal.
+\begin{equation}
+  R_w = \frac{\pi}{2}\,\rho\,v^2 \int\limits_{-\pi/2}^{+\pi/2} |A(\theta)|^2 \cos^3(\theta)\,\mathrm{d}\theta
+  \label{eq:25-9}
+\end{equation}
+Fungsi kompleks $A(\theta)$ dikenal sebagai spektrum gelombang bebas atau fungsi Kochin, dan merupakan ukuran energi gelombang kapal yang merambat pada arah $\theta$ (Tuck et al., 1999). $\theta$ mengukur sudut antara lintasan kapal dan arah perambatan gelombang. Untuk $\theta = 0$, gelombang mengikuti kapal (gelombang melintang) dan untuk $\theta = \pm \pi/2$ gelombang memiliki puncak yang sejajar dengan lintasan kapal.
+
+\margintitle{Spektrum gelombang bebas}
+Spektrum gelombang bebas merupakan fungsi dari geometri kapal dan sudut perambatan $\theta$.
+\begin{equation}
+  A(\theta) = \frac{2\mathrm{i}}{\pi}\,\frac{k_0^2}{\cos^4(\theta)}\left[P(\theta) + \mathrm{i}Q(\theta)\right]
+  \label{eq:25-10}
+\end{equation}
+Bilangan gelombang fundamental (melintang) $k_0$ di perairan dalam sama dengan
+\begin{equation}
+  k_0 = \frac{g}{v^2} = \frac{1}{Fr^2\,L}
+  \label{eq:25-11}
+\end{equation}
+Fungsi $P(\theta)$ dan $Q(\theta)$ memasukkan geometri lambung. Keduanya dihitung sebagai integral sepanjang panjang kapal dari haluan ke buritan.
+\begin{align}
+  P(\theta) &= \int\limits_{0}^{L} F(x,\theta) \cos\!\left(\frac{k_0 x}{\cos(\theta)}\right)\mathrm{d}x \label{eq:25-12} \\
+  Q(\theta) &= \int\limits_{0}^{L} F(x,\theta) \sin\!\left(\frac{k_0 x}{\cos(\theta)}\right)\mathrm{d}x \label{eq:25-13}
+\end{align}
+
+\margintitle{Integral-$z$}
+Fungsi $F(x,\theta)$ adalah integral pada bidang tengah lambung yang terendam dari $z = -T$ hingga garis air pada $z = 0$.
+\begin{equation}
+  F(x,\theta) = \int\limits_{-T}^{0} Y(x,z)\,\mathrm{e}^{\left(\frac{k_0 z}{\cos^2(\theta)}\right)}\,\mathrm{d}z
+  \label{eq:25-14}
+\end{equation}
+Integral asli Michell menggunakan turunan memanjang dari \textit{offset} lambung $\partial Y(x,z)/\partial x$ sedangkan solusi Tuck bekerja langsung dengan setengah lebar $Y(x,z)$ (Tuck, 1987). Persamaan-persamaan di atas mengasumsikan bahwa \textit{offset} lambung di haluan dan buritan bernilai nol, yaitu $Y(0,z) = Y(L,z) = 0$. Algoritme praktis untuk integrasi numerik dari integral-integral pada Persamaan~\eqref{eq:25-14}, \eqref{eq:25-12}, \eqref{eq:25-13}, dan \eqref{eq:25-9} dijelaskan dalam Tuck (1987) dan Tuck et al.\ (1999). Read (2009) juga memuat penjelasan serta memberikan beberapa rincian mengenai penanganan buritan rata (\textit{transom}) di mana $Y(L,z) \neq 0$.
+
+\margintitle{Lambung Wigley}
+Gambar~\ref{fig:25-12} menunjukkan koefisien tahanan gelombang untuk lambung Wigley standar dengan \textit{offset}
+\begin{equation}
+  Y(x,z) = \frac{B}{2}\left[1 - \left(\frac{2x - L}{L}\right)^2\right]\left[1 - \left(\frac{z}{T}\right)^2\right]
+  \label{eq:25-15}
+\end{equation}
+dengan $x \in [0,L]$ dan $z = [-T,0]$. $L$, $B$, dan $T$ masing-masing adalah panjang, lebar, dan sarat kapal.
+
+Seperti pada kasus dua bola, kurva tahanan gelombang teoretis untuk lambung Wigley yang dihitung dengan integral Michell~\eqref{eq:25-9} menampilkan banyak tonjolan dan cekungan. Dengan menurunnya bilangan Froude, fluktuasi antara tonjolan dan cekungan menjadi lebih sering tetapi amplitudonya juga menurun. Gambar~\ref{fig:25-12} juga memuat rentang hasil eksperimen untuk tahanan gelombang yang telah ditampilkan pada Gambar~\ref{fig:25-2} (Bai and McCarthy, 1979). Terlihat sangat jelas bahwa selisih antara hasil eksperimen dan numerik cukup signifikan pada rentang bilangan Froude yang relevan untuk kapal niaga, $Fr \in [0.15, 0.35]$. Bahkan posisi tonjolan dan cekungannya pun tidak sepenuhnya selaras. Namun, perlu diingat bahwa tahanan gelombang tidak dapat diukur secara langsung. Penurunannya dari hasil eksperimen mencakup estimasi komponen tahanan lain yang memiliki keterbatasannya sendiri.
+
+\setcounter{figure}{11}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig25-12-cw-wigley-michell}}
+  \caption{Koefisien tahanan gelombang untuk lambung Wigley dengan rasio panjang--lebar $L/B = 10$ dan rasio lebar--sarat $B/T = 1.6$}
+  \label{fig:25-12}
+\end{figure}
+
+Integral Michell memprediksi tahanan gelombang dengan cukup akurat untuk bilangan Froude tinggi $Fr > 0.4$ dan untuk kapal yang sangat ramping dengan rasio $L/B$ besar serta $B/T$ kecil. Namun, teori gelombang linier memiliki kegunaan yang terbatas dalam memprediksi tahanan gelombang untuk bentuk lambung kapal niaga dan kapal perang pada umumnya pada bilangan Froude rendah dan sedang tempat kapal-kapal tersebut biasanya berlayar. Prediksi tahanan gelombang yang andal memerlukan penyelesaian masalah tak linier menggunakan perangkat numerik tingkat lanjut yang berada di luar cakupan buku ini. Pengantar singkat dan rujukan lebih lanjut diberikan pada subbab berikut.
+
+\section{Metode Panel}
+\margintitle{Metode panel}
+Saat ini, metode panel merupakan cara yang paling andal untuk menghitung tahanan gelombang kapal. Metode numerik ini memperoleh namanya dari elemen-elemen kecil yang digunakan untuk mendiskretisasi persamaan matematika yang mendasarinya. Gambar~\ref{fig:25-13} memperlihatkan haluan sebuah kapal peti kemas yang didiskretisasi menjadi panel-panel segiempat dan segitiga berukuran kecil. Panel segiempat biasanya lebih disukai karena mengurangi jumlah total panel. Namun, segiempat mungkin tidak datar. Jika panel segiempat menjadi terlalu terpuntir, seperti pada pertemuan antara haluan berumbi dan linggi haluan pada Gambar~\ref{fig:25-13}, lebih baik memecah segiempat tersebut menjadi segitiga.
+
+Metode panel termasuk dalam kelas yang lebih luas yaitu metode elemen batas (\textit{boundary element method}, BEM), yang juga digunakan dalam analisis struktur. Metode elemen batas menyelesaikan masalah tiga dimensi dengan mereduksinya menjadi persamaan-persamaan yang harus dipenuhi pada batas domain.\footnote{Dari sinilah nama metode elemen batas berasal.} Hal ini secara efektif mereduksi masalah 3D menjadi masalah dua dimensi. Alih-alih membagi domain menjadi beberapa ratus ribu atau jutaan volume hingga kecil, batas-batas domain dibagi menjadi beberapa ratus atau ribu panel $S_0, S_1, \ldots, S_N$ sehingga secara substansial mengurangi beban komputasi.
+
+\setcounter{figure}{12}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig25-13-bow-panel-discretization}}
+  \caption{Diskretisasi haluan kapal menjadi panel-panel kecil untuk perhitungan tahanan gelombang}
+  \label{fig:25-13}
+\end{figure}
+
+Metode panel 3D pertama kali berhasil digunakan dalam perancangan sayap dan badan pesawat terbang (Hess and Smith, 1967). Penurunan umum dari teori dan persamaan yang mendasarinya dapat ditemukan dalam Katz and Plotkin (2001). Terdapat dua metode utama yang digunakan:
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=2pt]
+  \item Metode langsung: teorema integral Green digunakan untuk menurunkan persamaan integral Fredholm jenis kedua bagi potensial kecepatan. Metode ini memanfaatkan persamaan Laplace dan kondisi batas masalah untuk memperkecil bagian batas yang memengaruhi solusi. Umumnya, hanya lambung kapal itu sendiri yang perlu didiskretisasi. Jika kondisi batas permukaan bebas tak linier digunakan, permukaan bebas harus didiskretisasi juga (Newman, 1977).
+  \item Metode tak langsung: potensial diasumsikan sebagai jumlah dari distribusi singularitas pada seluruh panel. Berbagai jenis singularitas atau kombinasi singularitas digunakan. Distribusi sumber (\textit{source}) adalah yang paling umum. Biasanya, kekuatan sumber $\sigma_j$ diasumsikan konstan untuk setiap panel. Kondisi batas benda dan, jika perlu, kondisi batas permukaan bebas digunakan untuk menentukan nilai kekuatan sumber. Kondisi batas hanya akan dipenuhi secara tepat pada pusat-pusat panel, yang disebut sebagai titik kolokasi.
+\end{enumerate}
+
+Perkembangan penting dan metode panel modern untuk perhitungan tahanan gelombang kapal dijelaskan oleh Jensen (1988), Nakos (1990), Raven (1996), dan Janson (1997).
+
+Meskipun efek viskos diabaikan dalam metode panel, metode ini sangat sesuai untuk perhitungan tahanan gelombang serta optimasi bentuk haluan berumbi dan bagian masuk (\textit{entrance}) lambung kapal. Metode ini juga dapat berfungsi sebagai prapemroses (\textit{preprocessor}) untuk perhitungan lapisan batas 3D dan aliran viskos umum yang lebih kompleks, terutama jika perhitungan tersebut melibatkan permukaan bebas.
+
+\subsection*{Daftar Pustaka}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Abramowitz, M. and Stegun, I., editors (1972). \textit{Handbook of mathematical functions with formulas, graphs, and mathematical tables}. Number 55 in Applied Mathematics Series. National Bureau of Standards, Washington, DC. Tenth printing, with corrections.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Bai, K. and McCarthy, J. (1979). Proceedings of the workshop on ship wave resistance computations. Technical report, David W. Taylor Ship Research and Development Center, Bethesda, Maryland 20084.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Havelock, T. (1919). Wave resistance: some cases of three-dimensional fluid motion. \textit{Proceedings of the Royal Society of London. Series A, Containing Papers of a Mathematical and Physical Character}, 95(670):354--365.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Hess, J. and Smith, A. (1967). Calculation of potential flow about arbitrary bodies. \textit{Progress in Aeronautical Sciences}, 8:1--138.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Janson, C.-E. (1997). \textit{Potential flow panel methods for the calculation of free surface flows with lift}. PhD thesis, Department of Naval Architecture and Ocean Engineering, Chalmers University of Technology, Gothenburg, Sweden.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Jensen, G. (1988). Berechung der stationären Potentialströmung um ein Schiff unter Berücksichtigung der nichtlinearen Randbedingung an der Wasseroberfläche. Technical Report 484, Technische Universität Hamburg-Harburg.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Katz, J. and Plotkin, A. (2001). \textit{Low-speed aerodynamics}. Cambridge Aerospace Series. Cambridge University Press, New York, NY, second edition.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Michell, J. (1898). The wave resistance of a ship. \textit{Philosophical Magazine Series 5}, 45(272):106--123.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Nakos, D. (1990). \textit{Ship wave patterns and motions by a three-dimensional Rankine panel method}. PhD thesis, Massachusetts Institute of Technology, Cambridge, MA, USA.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Newman, J. (1977). \textit{Marine hydrodynamics}. The MIT Press, Cambridge, MA.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Raven, H. (1996). \textit{A solution method for the nonlinear ship wave resistance problem}. PhD thesis, Technical University Delft, Delft, The Netherlands.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Read, D. (2009). \textit{A drag estimate for concept-stage ship design optimization}. PhD thesis, The Graduate School, The University of Maine, Orono, ME.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Tuck, E. (1987). Wave resistance of thin ships and catamarans. Technical Report T8701, Applied Mathematics Department, The University of Adelaide, Australia. Unaltered October 1997 reprint of internal report T8701.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Tuck, E. (1989). The wave resistance formula of J.H. Michell (1898) and its significance to recent research in ship hydrodynamics. \textit{Journal of Australian Math. Soc. Series B}, 30(4):365--377.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Tuck, E., Lazauskas, L., and Scullen, D. (1999). Sea wave pattern evaluation -- Part 1 report: Primary code and test results (surface vessels). Technical report, Applied Mathematics Department, The University of Adelaide, Australia.\par}
+
+\section*{Soal Belajar Mandiri}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Sebuah kapal dengan panjang $L_{WL} = 172\text{ m}$ menghasilkan sistem gelombang haluan dan buritan yang jelas. Serupa dengan sistem dua bola, Anda dapat mengasumsikan bahwa bagian lain dari pembangkitan gelombang dapat diabaikan untuk latihan ini. Hitunglah panjang gelombang dari gelombang melintang dan berilah alasan apakah kecepatan desain $Fr = 0.23$ merupakan pilihan yang baik atau tidak terkait tahanan gelombang yang rendah.
+  \item Jika Anda ingin menurunkan tahanan gelombang suatu kapal, manakah yang lebih baik: membuatnya lebih lebar dan lebih dangkal atau lebih sempit (lebar lebih kecil) dan lebih dalam (sarat lebih besar)? Berikan alasannya.
+  \item Bacalah makalah oleh Tuck (1989) mengenai teori tahanan gelombang Michell.
+\end{enumerate}
+
+\end{document}

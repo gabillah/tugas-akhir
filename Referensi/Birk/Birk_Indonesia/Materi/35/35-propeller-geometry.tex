@@ -1,0 +1,339 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{35}
+\babSetup
+
+\setcounter{chapter}{34}
+\chapter{Geometri Propeler}
+\hdrBab{35}
+
+Sebelum membahas karakteristik hidrodinamika sebuah propeler, perlu didefinisikan dan dijelaskan karakteristik geometri utamanya: jumlah daun, diameter, rasio pitch--diameter, dan rasio luas terbentang (expanded area ratio), serta kemiringan memanjang (rake), lengkung mundur (skew-back), dan sifat-sifat lainnya. Dampak umum dari karakteristik utama propeler terhadap kinerja juga dibahas.
+
+\section*{Tujuan Pembelajaran}
+Pada akhir bab ini mahasiswa diharapkan mampu:
+\begin{itemize}[leftmargin=1.8em, itemsep=3pt]
+  \item mengidentifikasi dan mendeskripsikan bagian-bagian propeler
+  \item mendefinisikan karakteristik geometri utama propeler
+  \item memahami dampak karakteristik geometri terhadap kinerja propeler
+\end{itemize}
+
+\section{Bagian-Bagian Propeler}
+\margintitle{Pitch tetap versus pitch terkendali}
+Sebuah propeler terdiri atas sebuah hub (naf) dan dua atau lebih daun propeler. Gambar~\ref{fig:35-1} menunjukkan dua pandangan dari sebuah propeler pitch tetap (fixed pitch propeller) dengan empat daun. Istilah `pitch' akan dijelaskan sebentar lagi. Kata sifat `tetap' merujuk pada fakta bahwa daun-daun propeler dicor menyatu dengan hub sebagai satu bagian tunggal. Posisi daun-daun tersebut tidak dapat diubah. Propeler pitch terkendali (controllable pitch propeller) memiliki daun yang dapat diputar mengelilingi sumbu radialnya. Sekitar sepertiga dari propeler yang terpasang pada kapal niaga dengan daya lebih dari 2000 tenaga kuda merupakan propeler pitch terkendali (Carlton, 2007). Propeler jenis ini umumnya digunakan pada kapal yang membutuhkan kemampuan olah gerak tinggi seperti feri, kapal tunda, atau kapal suplai. Propeler pitch tetap lebih murah dan karena ukuran hub yang lebih kecil sering kali mencapai efisiensi yang lebih tinggi pada titik desainnya.
+
+\margintitle{Hub}
+Hub berfungsi sebagai penghubung ke poros propeler. Propeler pada perahu rekreasi mungkin menggunakan pasak (key). Pada kapal yang lebih besar, hub memiliki lubang tirus (conical bore) yang ditekan ke ujung tirus poros propeler dan dikencangkan dengan baut. Diameter hub biasanya sekitar seperlima dari diameter total propeler. Propeler pitch terkendali memiliki diameter hub sekitar 25\% dari diameter propeler.
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig35-1-propeller-parts}}
+  \caption{Bagian-bagian propeler. Yang ditampilkan adalah propeler pitch tetap putar kanan dengan empat daun}
+  \label{fig:35-1}
+\end{figure}
+
+\margintitle{Daun propeler}
+Seperti sayap pesawat terbang, daun propeler menghasilkan gaya `angkat' (lift). Sebagian dari gaya angkat tersebut mengarah searah dengan poros propeler dan berkontribusi terhadap gaya dorong (thrust) propeler. Sambungan antara daun propeler dan hub disebut akar daun atau blade root (Gambar~\ref{fig:35-1}). Secara struktural, daun propeler merupakan balok kantilever. Konsentrasi tegangan pada akar daun dihindari dengan pengecoran fillet. Ujung luar daun yang bebas disebut ujung daun (blade tip). Jika melihat ke arah depan kapal, kita melihat muka daun atau blade face (Gambar~\ref{fig:35-1}(a)). Sisi ini adalah sisi bertekanan tinggi pada daun, setara dengan sisi bawah sayap pesawat. Jika melihat ke arah belakang kapal, kita melihat punggung daun atau blade back (Gambar~\ref{fig:35-1}(b)), yang merupakan sisi bertekanan rendah (sisi isap) pada daun, setara dengan sisi atas sayap pesawat. Perhatikan bahwa muka daun menghadap ke buritan relatif terhadap kapal, sedangkan punggung daun menghadap ke haluan.
+
+\margintitle{Tepi depan dan tepi belakang}
+Tepi daun yang mengarah ke arah putaran disebut tepi depan (leading edge). Menurut konvensi, kapal berbaling-baling tunggal beroperasi dengan propeler putar kanan (right-handed), yaitu bila dilihat ke arah depan sepanjang poros, propeler berputar searah jarum jam saat menghasilkan gaya dorong maju. Oleh karena itu, tepi depan terletak di sisi kanan daun (Gambar~\ref{fig:35-1}(a)). Tepi hilir dari daun disebut tepi belakang (trailing edge).
+
+\margintitle{Putar kiri dan putar kanan}
+Propeler tunggal selalu berjenis putar kanan, yaitu berputar searah jarum jam bila dilihat ke arah depan. Akibat putaran searah jarum jam dari propeler, kapal berbaling-baling tunggal cenderung berbelok ke kiri (port) jika tidak dikendalikan. Hal ini dikenal sebagai efek roda (wheel effect). Bayangkan propeler sebagai roda yang menggelinding yang menggeser buritan ke kanan (starboard); maka haluan kapal akan mengarah ke kiri (port). Kapal berbaling-baling ganda menggunakan satu propeler putar kanan (di sisi kanan) dan satu propeler putar kiri (di sisi kiri) untuk mengompensasi efek roda tersebut.
+
+\margintitle{Keseimbangan dinamis}
+Daun-daun propeler selalu disusun dalam pola yang teratur karena propeler harus seimbang secara dinamis. Setiap ketidakseimbangan akibat kerusakan karena kandas, tubrukan, atau gelombang tinggi akan menyebabkan kerusakan lanjutan pada poros, bantalan, dan kemungkinan besar mesin utama.
+
+\section{Karakteristik Utama Propeler}
+\margintitle{Karakteristik utama}
+Prediksi daya kapal pada tahap desain awal minimal memerlukan pemilihan empat karakteristik geometri dan satu karakteristik operasional dasar dari propeler:
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item jumlah daun $Z$,
+  \item diameter $D$,
+  \item rasio pitch--diameter $P/D$,
+  \item rasio luas terbentang $A_E/A_0$, dan
+  \item laju putaran $n$
+\end{itemize}
+Tujuan keseluruhan dari pencocokan propeler dan kapal adalah memaksimalkan efisiensi propulsif kapal.
+
+Keempat parameter geometri tersebut dijelaskan di bawah ini. Laju putaran $n$ sudah cukup jelas dengan sendirinya. Kita akan kembali membahasnya saat membicarakan pemilihan propeler. Sebagai langkah awal dalam proses desain, parameter utama dipilih berdasarkan data seri propeler yang telah dipublikasikan, kemudian dikonfirmasi dan disempurnakan dengan perhitungan garis angkat (lifting line) dan permukaan angkat (lifting surface). Kita akan membahas pemilihan karakteristik propeler berdasarkan data seri pada bab-bab selanjutnya. Untuk pembahasan mengenai metode garis angkat dan permukaan angkat, pembaca dapat merujuk pada Kerwin dan Hadler (2010) serta Breslin dan Andersen (1994).
+
+\margintitle{Jumlah daun $Z$}
+Jumlah daun propeler berkisar antara dua hingga tujuh. Biaya pembuatan propeler meningkat seiring dengan bertambahnya jumlah daun. Oleh karena itu, jumlah daun yang lebih sedikit lebih disukai. Penggerak bantu untuk kapal layar pesiar mungkin hanya memiliki dua daun. Perahu motor dan kapal kecil biasanya menggunakan propeler berdaun tiga. Sebagian besar propeler untuk kapal niaga besar memiliki empat atau lima daun. Lebih dari lima daun hanya digunakan apabila diperlukan untuk menghindari kavitasi atau untuk mengurangi getaran dan tanda kebisingan (noise signature). Faktor penting dalam pemilihan jumlah daun $Z$ adalah menghindari resonansi dengan mesin utama. Propeler membangkitkan gaya siklik dengan frekuensi yang merupakan kelipatan dari $Z\,n$. Frekuensi ini tidak boleh berimpit dengan frekuensi alami mesin utama. Sebagai contoh, propeler berdaun empat sebaiknya tidak digunakan bersama mesin yang memiliki jumlah silinder genap.
+
+\margintitle{Diameter $D$}
+Diameter $D$ sebuah propeler didefinisikan oleh lingkaran terluar yang melingkupi ujung-ujung daun propeler (Gambar~\ref{fig:35-2}). Luas yang dilingkupinya adalah luas cakram propeler $A_0$.
+\begin{equation}
+  A_0 = \frac{\pi\,D^2}{4}
+\end{equation}
+Jarak antara pusat poros dan ujung daun adalah jari-jari daun $R$. Nilainya sama dengan setengah diameter dan setara dengan bentang (span) sayap pesawat. Dalam banyak gambar propeler dan metode perhitungan, digunakan koordinat radial tak berdimensi $x$ dengan
+\begin{equation}
+  x = \frac{r}{R} \qquad \text{dengan } x \in [0, 1]
+\end{equation}
+Untuk hub yang berbentuk kerucut atau ramping (streamlined), jari-jari hub $r_h$ biasanya diukur pada titik perpotongan garis referensi daun dengan hub. Titik ini juga mendefinisikan posisi memanjang dari bidang propeler (lihat juga Gambar~\ref{fig:35-12}).
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig35-2-diameter-radius-disk-area}}
+  \caption{Definisi diameter propeler $D$, jari-jari daun $R$, jari-jari hub $r_h$, dan luas cakram $A_0$}
+  \label{fig:35-2}
+\end{figure}
+
+Diameter memiliki dampak besar terhadap kinerja propeler. Sebagaimana telah dipelajari dalam teori momentum aksial propeler, diameter yang lebih besar biasanya lebih efisien. Namun, kerugian viskos dan medan arus ikut (wake field) lambung kapal biasanya menentukan nilai optimum untuk diameter yang harus dicari selama proses desain.
+
+\margintitle{Pitch $P$}
+Bentuk daun propeler yang terpuntir secara rumit disebabkan oleh pitch $P$. Setiap titik pada propeler bergerak sepanjang kurva heliks yang dikendalikan oleh laju putaran $n$ dan gerakan maju propeler. Pitch geometris $P$ adalah jarak yang ditempuh oleh suatu titik pada propeler dalam arah sumbu poros selama satu kali putaran penuh. Hal ini memerlukan penjelasan lebih lanjut.
+
+\margintitle{Penampang daun}
+Pertama, mari kita tinjau penampang foil (foil section) yang membentuk daun propeler. Pada sayap pesawat atau daun kemudi kapal, penampang foil umumnya diperoleh dengan memotong lurus sayap atau kemudi tegak lurus terhadap bentangnya. Menemukan penampang foil dari daun propeler sedikit lebih rumit. Perhatikan Gambar~\ref{fig:35-3}. Gambar tersebut menunjukkan propeler berdaun empat yang daun atasnya dipotong oleh sebuah silinder (permukaan berbayang) berjari-jari $x = r/R = 0.7$. Sumbu silinder berimpit dengan sumbu poros propeler. Perpotongan antara daun dan silinder menghasilkan penampang foil daun (warna abu-abu gelap) pada jari-jari yang dipilih.
+
+Jika proses pemotongan tersebut diulang untuk silinder dengan jari-jari yang berbeda dan foil yang dihasilkan dibentangkan ke permukaan datar, kita akan melihat bentuk foil sebagaimana ditunjukkan pada Gambar~\ref{fig:35-4} untuk jari-jari $x = 0.2$, $0.7$, dan $0.975$. Perhatikan bahwa sudut pitch $\phi$ paling besar di dekat hub ($x = 0.2$) dan mengecil ke arah luar menuju ujung daun. Perubahan sudut pitch inilah yang memberikan bentuk terpuntir khas pada daun propeler.
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.72\columnwidth]{\subfix{figure/fig35-3-hydrofoil-section}}
+  \caption{Penampang hidrofoil di dalam daun propeler}
+  \label{fig:35-3}
+\end{figure}
+
+\setcounter{figure}{3}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\columnwidth]{\subfix{figure/fig35-4-pitch-angle-variation}}
+  \caption{Variasi sudut pitch untuk propeler dengan pitch konstan $P$}
+  \label{fig:35-4}
+\end{figure}
+
+\margintitle{Pitch konstan}
+Perlu diingat bahwa setiap titik pada propeler bergerak mengikuti lintasan heliks. Jika kita melihat lintasan heliks tersebut dari atas, lintasannya tampak seperti kurva sinus -- dengan asumsi kita mulai dari posisi daun vertikal (Gambar~\ref{fig:35-5}). Karena panjang busur pada jari-jari bagian dalam jauh lebih pendek daripada panjang busur heliks menuju ujung daun, jari-jari bagian dalam harus memiliki sudut pitch yang lebih besar agar dapat menempuh jarak pitch $P$ yang sama dengan jari-jari bagian luar dalam satu putaran. Jika pitch tidak bergantung pada jari-jari, yaitu
+\begin{equation}
+  P(r) = P = \text{konst.}
+\end{equation}
+maka kita memiliki propeler dengan pitch konstan.
+
+\setcounter{figure}{4}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.82\columnwidth]{\subfix{figure/fig35-5-helical-paths-constant-pitch}}
+  \caption{Lintasan heliks untuk propeler dengan pitch konstan $P$}
+  \label{fig:35-5}
+\end{figure}
+
+\margintitle{Rasio pitch--diameter $P/D$}
+Pitch $P$ merupakan besaran panjang dan diukur dalam satuan meter. Untuk keperluan desain, rasio pitch--diameter tak berdimensi $P/D$ digunakan untuk menyatakan pitch propeler. Rasio pitch--diameter berkisar antara 0.5 hingga 1.4 dan terkadang lebih tinggi untuk perahu balap. Kecepatan kapal yang tinggi biasanya dipadukan dengan rasio pitch--diameter yang tinggi, yang memberikan efisiensi lebih baik dibandingkan dengan menaikkan laju putaran. Namun, propeler dengan nilai $P/D$ tinggi membutuhkan mesin yang mampu menghasilkan torsi besar pada laju putaran rendah.
+
+\margintitle{Dampak desain dari $P/D$}
+Selain diameter, rasio pitch--diameter juga merupakan parameter penting dalam pemilihan dan desain propeler. Nilai $P/D$ disetel secara cermat untuk menghasilkan efisiensi setinggi mungkin bagi kecepatan kapal dan medan arus ikut tertentu. Kesalahan dalam menentukan rasio pitch--diameter yang optimal akan mengakibatkan kinerja kapal yang buruk.
+
+\margintitle{Sudut pitch}
+Hubungan antara sudut pitch $\phi$ dan pitch $P$ diperoleh dengan membentangkan heliks pada permukaan datar (Gambar~\ref{fig:35-6}). Pitch $P$ dan keliling lingkaran $2\pi\,r$ membentuk sebuah segitiga siku-siku.
+
+\setcounter{figure}{5}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.72\columnwidth]{\subfix{figure/fig35-6-pitch-and-pitch-angle}}
+  \caption{Hubungan antara pitch $P$ dan sudut pitch $\phi$}
+  \label{fig:35-6}
+\end{figure}
+
+Sisi miringnya sama dengan panjang busur heliks.
+\begin{equation}
+  \tan\phi(r) = \frac{P}{2\pi\,r} \qquad \text{atau} \qquad \phi(r) = \tan^{-1}\!\left(\frac{P}{2\pi\,r}\right)
+\end{equation}
+
+\margintitle{Contoh sudut pitch}
+Contoh perhitungan dapat membantu membiasakan diri dengan hubungan-hubungan geometri ini. Tinjau sebuah propeler berdiameter $D = 3.2\text{ m}$ dan distribusi pitch konstan dengan rasio pitch--diameter $P/D = 0.8$. Oleh karena itu, pitch-nya adalah
+\[
+  P = D\,\frac{P}{D} = 3.2\text{ m} \cdot 0.8 = 2.56\text{ m}
+\]
+Dengan menggunakan Persamaan~(35.4), diperoleh distribusi sudut pitch berikut:
+
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$x$ & $r$ & $\tan\phi$ & $\phi$ & $\phi$ \\
+{[--]} & [m] & [--] & [rad] & [deg] \\
+\midrule
+0.20 & 0.32 & 1.2732 & 0.9050 & 51.854 \\
+0.30 & 0.48 & 0.8488 & 0.7038 & 40.326 \\
+0.40 & 0.64 & 0.6366 & 0.5669 & 32.482 \\
+0.50 & 0.80 & 0.5093 & 0.4711 & 26.990 \\
+0.60 & 0.96 & 0.4244 & 0.4014 & 22.997 \\
+0.70 & 1.12 & 0.3638 & 0.3489 & 19.991 \\
+0.80 & 1.28 & 0.3183 & 0.3082 & 17.657 \\
+0.90 & 1.44 & 0.2829 & 0.2757 & 15.798 \\
+1.00 & 1.60 & 0.2546 & 0.2493 & 14.287 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Perhatikan bahwa distribusi sudut pitch bersifat nonlinier dan bahwa sudut pitch di ujung daun hanya dapat bernilai nol jika pitch-nya nol (kasus yang hampir tidak mungkin terjadi).
+
+\margintitle{Pitch variabel}
+Pitch variabel (variable pitch) berarti bahwa pitch merupakan fungsi dari jari-jari $r$. Heliks pada berbagai jari-jari tidak lagi berakhir pada titik yang sama (Gambar~\ref{fig:35-7}). Hal ini memang terdengar membingungkan, namun propeler tentu saja tidak terlepas atau hancur. Baut baja dan ulir pasangannya pada pelat baja dengan pitch variabel tidak akan masuk akal karena baut tersebut tidak akan bisa berputar. Sekali lagi, kita harus mengingat bahwa propeler bergerak melalui fluida yang dapat mengalir dan memberi ruang. Oleh karena itu, penampang-penampang daun propeler dengan pitch variabel dapat menempuh jarak yang berbeda relatif terhadap air, tetapi pengamat dari luar tetap melihat propeler bergerak maju bersama kapal dengan kecepatan kapal.
+
+\setcounter{figure}{6}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\columnwidth]{\subfix{figure/fig35-7-helical-paths-variable-pitch}}
+  \caption{Lintasan heliks untuk propeler dengan pitch variabel $P$}
+  \label{fig:35-7}
+\end{figure}
+
+Pengurangan pitch pada jari-jari bagian dalam dan bagian luar merupakan praktik yang umum dilakukan untuk menyesuaikan sudut serang (angle of attack) terhadap medan arus ikut dan untuk menurunkan risiko kavitasi. Pengurangan pitch akan memperkecil sudut serang, yang pada gilirannya menurunkan besarnya gaya angkat yang dihasilkan oleh penampang foil yang sudut pitch-nya dikurangi. Gaya angkat yang lebih rendah memerlukan penurunan tekanan yang lebih kecil, sehingga mengurangi risiko kavitasi.
+
+Pitch variabel $P(r)$ tidak boleh disamakan dengan pitch terkendali (controllable pitch), di mana keseluruhan daun propeler dapat diputar. Baik propeler pitch tetap maupun propeler pitch terkendali dapat memiliki distribusi pitch variabel. Nilai pitch $P_{0.7}$ pada jari-jari $x = 0.7$ sering dinyatakan sebagai nilai pitch representatif bagi propeler dengan pitch variabel.
+
+\margintitle{Slip propeler}
+Jarak maju aktual yang ditempuh propeler di dalam air lebih kecil daripada pitch geometris $P$. Selisih tersebut dikenal sebagai slip propeler.
+
+\margintitle{Rasio luas terbentang $A_E/A_0$}
+Terakhir, kita jelaskan rasio luas terbentang (expanded area ratio) $A_E/A_0$, yang dapat dikatakan sebagai parameter propeler yang paling abstrak.
+\begin{equation}
+  \frac{A_E}{A_0} = \frac{Z\,R \displaystyle\int_{x_h}^{1} c(x)\,\mathrm{d}x}{\dfrac{\pi\,D^2}{4}}
+\end{equation}
+
+\setcounter{figure}{7}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig35-8-lifting-hydrofoil-geometry}}
+  \caption{Sifat-sifat geometri dasar hidrofoil penghasil gaya angkat}
+  \label{fig:35-8}
+\end{figure}
+
+\margintitle{Penampang foil}
+Mari kita lihat kembali penampang foil yang diperoleh dari perpotongan daun dengan silinder (Gambar~\ref{fig:35-3}). Gambar~\ref{fig:35-8} menunjukkan sebuah penampang foil yang dibentangkan rata dan diputar ke sudut pitch nol. Jarak dari tepi depan ke tepi belakang penampang foil disebut panjang tali busur (chord length) $c$. Sebagian besar foil yang digunakan pada propeler memiliki kelengkungan (camber) $f_0$, yaitu garis tengahnya sedikit melengkung ke arah sisi punggung foil. Kelengkungan ini biasanya hanya beberapa persen (satuan digit rendah) dari panjang tali busur. Semakin besar kelengkungan, semakin besar gaya angkat yang dihasilkan foil pada sudut serang nol. Persyaratan kekuatan menentukan ketebalan penampang foil $t$. Peraturan klasifikasi menetapkan persyaratan minimumnya. Ketebalan paling besar berada di akar daun dan menurun ke arah ujung daun, tempat tegangan lentur pada daun menghilang.
+
+\margintitle{Daun terbentang}
+Jika seluruh penampang foil diambil, dibentangkan rata, dan diputar ke sudut pitch nol, diperoleh bentuk daun terbentang (expanded blade) sebagaimana ditunjukkan pada Gambar~\ref{fig:35-9}. Dalam tampilan ini penampang foil biasanya hanya tampak sebagai garis tipis, tetapi penampang-penampang tersebut telah diputar tegak agar terlihat jelas. Daun terbentang memperlihatkan distribusi panjang tali busur sejati $c(x)$ sebagai fungsi dari jari-jari daun tak berdimensi $x = r/R$. Garis referensi daun menandai posisi tengah tali busur (mid chord). Untuk keperluan manufaktur, titik-titik pada permukaan daun ditentukan terhadap garis generator (generator line). Garis generator membagi dua sama panjang tali busur pada jari-jari terkecil yang digunakan untuk mendefinisikan bentuk daun. Pada Gambar~\ref{fig:35-9}, panjang tali busur yang bersesuaian pada $x = 0.15$ dibagi dua oleh garis generator. Tampilan terbentang ini juga menampilkan kurva yang menandai lokasi ketebalan maksimum penampang foil. Baik garis referensi maupun lokasi ketebalan maksimum merupakan kurva yang halus (fair curves).
+
+Luas terbentang dari satu daun tunggal diperoleh dengan mengintegrasikan distribusi panjang tali busur dari jari-jari hub hingga ujung daun.
+\begin{equation}
+  \frac{A_E}{Z} = R \int_{x_h}^{1} c(x)\,\mathrm{d}x \qquad \text{luas terbentang daun propeler}
+\end{equation}
+Hasilnya sama dengan luas area berbayang abu-abu pada Gambar~\ref{fig:35-10}. Mengalikan Persamaan~(35.6) dengan jumlah daun $Z$ menghasilkan luas terbentang propeler:
+\begin{equation}
+  A_E = Z\,R \int_{x_h}^{1} c(x)\,\mathrm{d}x \qquad \text{luas terbentang propeler}
+\end{equation}
+Pembagian terhadap luas cakram propeler $A_0$ menghasilkan rasio luas terbentang tak berdimensi $A_E/A_0$.
+
+\setcounter{figure}{8}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\columnwidth]{\subfix{figure/fig35-9-expanded-blade-wageningen}}
+  \caption{Daun terbentang untuk propeler Seri B Wageningen dengan empat daun dan $A_E/A_0 = 0.85$. Gambar dibuat berdasarkan data dari Oosterveld dan van Oossanen (1975)}
+  \label{fig:35-9}
+\end{figure}
+
+\margintitle{Dampak desain dari $A_E/A_0$}
+Rasio luas terbentang memegang peranan kunci dalam pencegahan kavitasi. Rasio luas terbentang yang lebih tinggi berarti pembangkitan gaya dorong tersebar pada luas permukaan daun yang lebih besar. Hal ini selanjutnya membutuhkan selisih tekanan yang lebih kecil pada daun dibandingkan dengan propeler yang memiliki rasio luas daun terbentang lebih rendah. Selisih tekanan yang lebih kecil menurunkan bahaya kavitasi (lihat Bab~45 tentang kavitasi). Di sisi lain, luas daun yang lebih besar meningkatkan kerugian gesekan dan menurunkan efisiensi propeler. Oleh karena itu, sebagai aturan umum, rasio luas terbentang $A_E/A_0$ dipilih serendah mungkin demi efisiensi tinggi, namun setinggi yang diperlukan untuk mencegah kavitasi. Kavitasi yang berlebihan akan menyebabkan penurunan efisiensi yang jauh lebih besar dan pada akhirnya dapat merusak propeler.
+
+Biasanya, rasio luas terbentang untuk propeler pitch tetap berkisar antara 0.5 hingga 1.1. Semakin rendah koefisien pembebanan gaya dorong (thrust loading coefficient), semakin kecil rasio luas terbentang yang diperlukan. Kapal niaga berkecepatan tinggi seperti kapal kontainer memiliki rasio luas terbentang antara 0.8 dan 1.0. Rasio luas terbentang untuk kapal tanker dan kapal muatan curah berkisar antara 0.5 dan 0.7. Propeler pitch terkendali tersedia hingga sekitar $A_E/A_0 = 0.75$. Untuk rasio luas terbentang yang lebih tinggi, kemampuan membalikkan gaya dorong dengan memutar daun ke sudut pitch negatif akan hilang karena daun-daun akan saling bersentuhan saat diputar. Gambar~\ref{fig:35-11} mengilustrasikan dua rasio luas terbentang yang umum bagi propeler berdaun empat.
+
+\setcounter{figure}{9}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.72\columnwidth]{\subfix{figure/fig35-10-expanded-area-definition}}
+  \caption{Definisi luas terbentang $A_E/Z$ dari sebuah daun propeler}
+  \label{fig:35-10}
+\end{figure}
+
+\setcounter{figure}{10}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig35-11-expanded-area-ratios}}
+  \caption{Dua contoh rasio luas terbentang. $A_E/A_0 = 0.55$ di sebelah kiri dan $A_E/A_0 = 0.85$ di sebelah kanan}
+  \label{fig:35-11}
+\end{figure}
+
+\setcounter{figure}{11}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.65\columnwidth]{\subfix{figure/fig35-12-propeller-rake}}
+  \caption{Tampak samping daun propeler serta definisi rake propeler $i_G(x)$ dan sudut rake $\theta$}
+  \label{fig:35-12}
+\end{figure}
+
+\section{Karakteristik Geometri Propeler Lainnya}
+\margintitle{Rake dan sudut rake}
+Garis generator digambarkan mengarah ke atas pada tampilan terbentang dan digunakan untuk mendefinisikan daun pada posisi jam 12. Untuk sebagian besar propeler, garis generator miring ke belakang beberapa derajat apabila dilihat pada tampak samping (Gambar~\ref{fig:35-12}). Sudut rake $\theta$ dari garis generator diukur dalam derajat terhadap garis normal terhadap poros propeler. Desain propeler yang lebih lama, seperti Seri B Wageningen, memiliki sudut rake $\theta$ hingga 15 derajat. Rake digunakan untuk memperbesar jarak bebas (clearance) antara propeler dan lambung kapal. Pengaruhnya terhadap kinerja tergolong kecil.
+
+Desain yang lebih mutakhir cenderung memiliki sudut rake yang lebih kecil. Dalam beberapa kasus, sudut garis generator terhadap sumbu vertikal dikurangi ke arah ujung daun. Garis generator tidak lagi berupa garis lurus. Akibat sudut rake tersebut, penampang-penampang daun bergeser ke belakang sejajar dengan arah poros propeler. Jarak pergeseran ini dikenal sebagai rake $i_G$ dan diukur dalam satuan meter. Subskrip $G$ menyatakan pengaruh garis generator. Rake dianggap positif apabila penampang daun bergeser ke arah belakang (buritan). Hal ini merupakan kondisi yang lazim.
+
+\margintitle{Skew-back}
+Rake tambahan pada penampang daun ditimbulkan oleh skew propeler, atau lebih tepatnya disebut skew-back. Gambar~\ref{fig:35-13} mengilustrasikan definisinya. Sebuah daun dikatakan memiliki skew jika proyeksi garis referensi daun ke bidang propeler menyimpang dari garis generator. Skew-back positif menggeser penampang daun ke belakang sepanjang heliks pitch-nya, yaitu berlawanan dengan arah putaran untuk gaya dorong maju. Besar skew-back sama dengan panjang busur pergeseran ke belakang yang diukur sepanjang heliks antara titik \textcircled{\footnotesize 1} dan \textcircled{\footnotesize 2} pada Gambar~\ref{fig:35-13}. Pergeseran ke belakang sepanjang heliks menimbulkan rake tambahan akibat skew $i_S$, yang sama dengan komponen skew-back yang sejajar dengan garis poros. Skew-back merupakan fungsi dari jari-jari $r$.
+
+\margintitle{Sudut skew}
+Skew-back umumnya diukur dalam derajat sebagai sudut antara perpotongan garis generator \textcircled{\footnotesize 1} dan perpotongan garis referensi daun \textcircled{\footnotesize 2} dengan silinder pada jari-jari $r$. Sudut skew terkadang disebut juga sebagai warp. Penggunaan definisi alternatif \textcircled{\footnotesize a} tidak dianjurkan. Definisi alternatif ini menggantikan titik \textcircled{\footnotesize 1} dengan perpotongan antara silinder dan sebuah garis radial yang menyinggung garis referensi daun.
+
+\setcounter{figure}{12}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig35-13-skew-back-and-skew-angle}}
+  \caption{Definisi skew-back propeler dan sudut skew $\theta_s$}
+  \label{fig:35-13}
+\end{figure}
+
+Sudut skew $\theta_s$ pada ujung daun digunakan untuk menyatakan besarnya skew sebuah propeler. Namun demikian, setiap penampang daun memiliki sudut skew-nya sendiri sebagaimana ditunjukkan untuk jari-jari $x = 0.7$ pada Gambar~\ref{fig:35-13}. Sudut skew dapat bernilai negatif untuk jari-jari di dekat hub, sebelum garis referensi melengkung ke belakang membentuk sudut skew propeler positif menuju ujung daun. Pada pandangan proyeksi (melihat ke arah depan sepanjang poros propeler), hanya busur $r\,\theta_s(r)$ yang terlihat. Nilai skew-back yang sebenarnya sama dengan panjang $\sqrt{(r\,\theta_s(r))^2 + i_S^2(r)}$.
+
+\margintitle{Propeler skew tinggi}
+Propeler dengan sudut skew lebih dari 25 derajat di ujung daun digolongkan sebagai propeler skew tinggi (high skew propeller). Daun yang digambarkan pada Gambar~\ref{fig:35-13} termasuk dalam kategori ini.
+
+\margintitle{Dampak skew-back}
+Daun dengan skew-back tinggi jauh lebih mahal. Penilaian kekuatan propeler pada daun dengan skew tinggi memerlukan analisis yang terperinci. Skew-back diterapkan untuk meminimalkan tanda kebisingan propeler. Lewatnya daun-daun propeler di bawah buritan kapal menimbulkan fluktuasi tekanan dengan puncak yang tajam pada pelat lambung yang paling dekat dengan ujung daun. Fluktuasi tekanan tersebut membangkitkan getaran pada struktur lambung yang bisa cukup kuat hingga terasa dan pasti dapat terdengar oleh mikrofon bawah air yang sensitif. Pemberian skew-back pada daun akan melandaikan puncak tekanan tersebut dan membantu meredam getaran. Skew-back juga dapat digunakan untuk memengaruhi pola kavitasi pada daun propeler. Dampak skew-back terhadap efisiensi tergolong cukup kecil untuk gerak maju. Namun, propeler skew tinggi dapat menjadi sangat tidak efisien untuk operasi dengan arah putaran terbalik.
+
+\setcounter{figure}{13}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.82\columnwidth]{\subfix{figure/fig35-14-cupping-propeller-blade}}
+  \caption{Cupping pada daun propeler}
+  \label{fig:35-14}
+\end{figure}
+
+\margintitle{Cupping}
+Salah satu fitur yang tampak populer di kalangan penggemar perahu motor cepat adalah melakukan cupping pada daun propeler. Penampang daun dilengkungkan ke arah sisi tekanan (muka daun) di dekat tepi belakang (Gambar~\ref{fig:35-14}). Serupa dengan sirip penambah daya angkat (flaps) di tepi belakang sayap pesawat, cupping meningkatkan kelengkungan foil, sehingga menghasilkan koefisien gaya angkat yang lebih tinggi pada sudut serang yang sama. Cupping juga dapat diartikan sebagai koreksi terhadap pitch efektif propeler. Peningkatan sudut pitch efektif membuat propeler menghasilkan gaya dorong yang lebih besar, tetapi juga membutuhkan torsi yang lebih besar. Dalam banyak kasus, efisiensi sistem propulsi tidak meningkat. Sebaliknya, jika pitch efektif dinaikkan terlalu besar, torsi mesin mungkin tidak mencukupi untuk membawa propeler mencapai laju putaran desainnya, yang berdampak buruk pada kinerja kapal. Hal ini terutama berlaku saat kapal beroperasi dengan komponen tahanan tambahan akibat kondisi cuaca. Propeler yang dirancang dengan baik tidak akan memerlukan cupping.
+
+\subsection*{Daftar Pustaka}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Breslin, J. and Andersen, P. (1994). \textit{Hydrodynamics of ship propellers}. Cambridge University Press, Cambridge, United Kingdom.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent\sloppy
+Carlton, J. (2007). \textit{Marine propellers and propulsion}. Butterworth-Heinemann, Oxford, United Kingdom.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Kerwin, J. and Hadler, J. (2010). \textit{Propulsion}. The Principles of Naval Architecture Series. Society of Naval Architects and Marine Engineers (SNAME), Jersey City, NJ.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Oosterveld, M. and van Oossanen, P. (1975). Further computer-analyzed data of the Wageningen B-screw series. \textit{International Shipbuilding Progress}, 22:251--261.\par}
+
+\section*{Soal Belajar Mandiri}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Sebutkan empat karakteristik geometri propeler yang paling penting.
+  \item Tinjau contoh mengenai sudut pitch pada halaman 426. Asumsikan data tersebut menggambarkan sebuah propeler pitch terkendali. Hitung distribusi pitch radial $P(x)$ apabila daun propeler diputar sebesar 12 derajat.
+  \item Tinjau sebuah propeler dengan distribusi pitch radial berikut:
+  \begin{center}
+  \begin{tabular}{ccc}
+  \toprule
+  $x$ & $r$ & $P(x)$ \\
+  {[--]} & [m] & [m] \\
+  \midrule
+  0.20 & 0.40 & 2.4000 \\
+  0.30 & 0.60 & 2.7200 \\
+  0.40 & 0.80 & 2.9500 \\
+  0.50 & 1.00 & 3.0000 \\
+  0.60 & 1.20 & 3.0000 \\
+  0.70 & 1.40 & 3.0000 \\
+  0.80 & 1.60 & 3.0000 \\
+  0.90 & 1.80 & 2.9700 \\
+  1.00 & 2.00 & 2.8000 \\
+  \bottomrule
+  \end{tabular}
+  \end{center}
+  Plot distribusi pitch tersebut sebagai fungsi dari $x$. Jadikan $x$ sebagai sumbu vertikal pada grafik. Nyatakan rasio pitch--diameter dan diameter propeler tersebut. Hitung distribusi sudut pitch $\phi(x)$.
+  \item Kipas angin langit-langit standar menggunakan papan datar yang dimiringkan sebagai daunnya. Apakah kipas ini merupakan propeler pitch variabel atau pitch konstan?
+  \item Mengapa pitch daun propeler terkadang dikurangi ke arah hub dan ujung daun?
+  \item Kriteria apa yang digunakan untuk memilih rasio luas terbentang propeler?
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,330 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{21}
+\babSetup
+
+\setcounter{chapter}{20}
+\chapter{Linearization of Free Surface Boundary Conditions}
+\hdrBab{21}
+
+In this chapter, we formally derive the linearized versions of the kinematic and dynamic free surface conditions used in wave theory. The procedure is known as a perturbation approach and is applicable to the linearization of nonlinear equations in general. As results of the linearization process we obtain the kinematic and dynamic free surface boundary conditions which are employed in linear wave theory.
+
+\section*{Learning Objectives}
+At the end of this chapter students will be able to:
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item apply the perturbation approach
+  \item perform linearizations of nonlinear equations
+  \item understand the origin of linearized free surface conditions
+  \item know the limitations of linear wave theory
+\end{itemize}
+
+\section{Perturbation Approach}
+\margintitle{Nonlinear, implicit free surface conditions}
+For our potential wave flow problem, we derived two free surface boundary conditions. Two boundary conditions are required because we have two unknown functions: the velocity potential $\phi(x, y, z, t)$ and the actual position $\zeta(x, y, t)$ of the free surface relative to the calm water level $z = 0$. Unfortunately these boundary conditions are:
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item \textit{nonlinear} because they contain products of the unknown functions $\phi$ and $\zeta$ or their derivatives. As a consequence the equations cannot be resolved to eliminate one unknown function from either of the two equations,
+  \item \textit{implicit} because all terms have to be evaluated at the unknown free surface $S_F$ with $z = \zeta(x, y, t)$.
+\end{itemize}
+
+A general analytical solution of the nonlinear problem does not exist. Therefore, we will linearize the free surface boundary conditions based on a perturbation approach. Of course, this comes at a price: the solution of the linearized problem will be valid only within certain limits, which we will discuss.
+
+\margintitle{Series expansion}
+The perturbation approach follows the general concept of mathematical series like the Taylor series or the Fourier series. The idea is that an approximate, basic solution for the unknown function is improved with additional terms that become smaller and smaller. The basic solution is also called the `zero order' solution and is assumed to be known. The additional terms are of first order, second order, third order, and so on.
+
+The unknown functions, in our case the velocity potential $\phi$ and the wave elevation $\zeta$, are expressed as a power series expansion with respect to a small parameter $\varepsilon$. The perturbation series for our two unknowns are:
+\begin{align}
+  \phi &= \phi^{(0)} + \varepsilon\phi^{(1)} + \varepsilon^2\phi^{(2)} + \varepsilon^3\phi^{(3)} + \dots \label{eq:21-1} \\
+  \zeta &= \zeta^{(0)} + \varepsilon\zeta^{(1)} + \varepsilon^2\zeta^{(2)} + \varepsilon^3\zeta^{(3)} + \dots \label{eq:21-2}
+\end{align}
+
+The superscripts $(0)$, $(1)$, $(2)$, etc. express the order. $\phi^{(\ell)}$ denotes a velocity potential of $\ell^{th}$-order and $\zeta^{(\ell)}$ an $\ell^{th}$-order wave elevation. The perturbation series may more concisely be written as the sums:
+\begin{equation}
+\begin{aligned}
+  \phi(x, y, z, t, \varepsilon) &= \sum_{\ell=0}^{\infty} \varepsilon^{\ell} \phi^{(\ell)}(x, y, z, t), \\
+  \zeta(x, y, t, \varepsilon) &= \sum_{\ell=0}^{\infty} \varepsilon^{\ell} \zeta^{(\ell)}(x, y, t)
+\end{aligned}
+\label{eq:21-3}
+\end{equation}
+
+The small parameter $\varepsilon \ll 1$ (also called the perturbation parameter) can be interpreted as a dimensionless wave steepness $\varepsilon = k\zeta_a = \frac{2\pi}{L_W}\frac{H}{2} \sim \frac{H}{L_W}$. If this is too mathematical for you, just think of replacing the exact solutions by a sum of potentials or wave elevations that have fast decreasing contributions
+\begin{equation}
+\begin{aligned}
+  \phi(x, y, z, t) &= \phi^{(0)} + \phi^{(1)} + \phi^{(2)} + \dots \quad \text{with } \phi^{(0)} > \phi^{(1)} > \phi^{(2)} > \dots \\
+  \zeta(x, y, t) &= \zeta^{(0)} + \zeta^{(1)} + \zeta^{(2)} + \dots \quad \text{with } \zeta^{(0)} > \zeta^{(1)} > \zeta^{(2)} > \dots
+\end{aligned}
+\label{eq:21-4}
+\end{equation}
+
+Different levels of approximation (of the exact solution) are derived by truncating the series expansion after a selected order. Series expansions with respect to $\varepsilon$ lead to solutions known as Stokes' wave theories. Stokes' wave theories up to fifth order are used in offshore hydrodynamics.
+
+\margintitle{Linearization}
+In order to linearize the free surface boundary conditions we truncate the perturbation series after the linear term
+\begin{align}
+  \phi &= \phi^{(0)} + \varepsilon\phi^{(1)} + \mathcal{O}(2) \label{eq:21-5} \\
+  \zeta &= \zeta^{(0)} + \varepsilon\zeta^{(1)} + \mathcal{O}(2) \label{eq:21-6}
+\end{align}
+
+Furthermore, we assume the terms of second and higher order represented by $\mathcal{O}(2)$ are negligibly small, and we will omit them from here on.
+
+\section{Kinematic Free Surface Condition}
+\margintitle{Kinematic free surface boundary condition}
+Let us apply the perturbation approach to the kinematic free surface boundary condition (20.12), which expresses the requirement that no particle leave the free surface.
+\begin{equation}
+  -\frac{\partial\zeta}{\partial t} - \frac{\partial\zeta}{\partial x}\frac{\partial\phi}{\partial x} - \frac{\partial\zeta}{\partial y}\frac{\partial\phi}{\partial y} + \frac{\partial\phi}{\partial z} = 0 \quad \text{on } S_F \text{ with } z = \zeta(x, y, t) \tag{20.12}
+\end{equation}
+
+Another interpretation is that the velocity of a particle normal to the surface has to be equal to the velocity of the surface in that direction.
+
+\margintitle{Simplify notation}
+Before we proceed, we rewrite the boundary condition using subscripts to indicate partial differentiation.
+\begin{equation}
+  -\zeta_t - \zeta_x\phi_x - \zeta_y\phi_y + \phi_z = 0 \quad \text{on } S_F \text{ with } z = \zeta(x, y, t) \label{eq:21-7}
+\end{equation}
+
+\margintitle{Substitute perturbations into boundary condition}
+Now we replace the unknown functions $\phi$ and $\zeta$ with their linear perturbation approximations.
+\begin{align}
+  -\left(\zeta^{(0)} + \varepsilon\zeta^{(1)}\right)_t &- \left(\zeta^{(0)} + \varepsilon\zeta^{(1)}\right)_x \left(\phi^{(0)} + \varepsilon\phi^{(1)}\right)_x \nonumber \\
+  &- \left(\zeta^{(0)} + \varepsilon\zeta^{(1)}\right)_y \left(\phi^{(0)} + \varepsilon\phi^{(1)}\right)_y + \left(\phi^{(0)} + \varepsilon\phi^{(1)}\right)_z = 0 \nonumber \\
+  &\qquad\qquad\qquad\qquad\qquad\qquad \text{on } S_F \text{ with } z = \zeta^{(0)} + \varepsilon\zeta^{(1)} \label{eq:21-8}
+\end{align}
+
+Note that we apply the perturbation also to the position where we satisfy the boundary condition.
+
+The differential operators are applicable to the individual terms, for instance:
+\[
+  \left(\zeta^{(0)} + \varepsilon\zeta^{(1)}\right)_t = \zeta_t^{(0)} + \varepsilon\zeta_t^{(1)}
+\]
+
+Likewise for the other derivatives. The perturbation parameter $\varepsilon$ is treated as a constant factor. We first perform the differentiations within the parentheses and then expand the products. Equation (\ref{eq:21-8}) transforms into
+\begin{align}
+  -\zeta_t^{(0)} - \varepsilon\zeta_t^{(1)} &- \zeta_x^{(0)}\phi_x^{(0)} - \zeta_x^{(0)}\varepsilon\phi_x^{(1)} - \varepsilon\zeta_x^{(1)}\phi_x^{(0)} - \cancelto{\approx 0}{\varepsilon^2\zeta_x^{(1)}\phi_x^{(1)}} \nonumber \\
+  &- \zeta_y^{(0)}\phi_y^{(0)} - \zeta_y^{(0)}\varepsilon\phi_y^{(1)} - \varepsilon\zeta_y^{(1)}\phi_y^{(0)} - \cancelto{\approx 0}{\varepsilon^2\zeta_y^{(1)}\phi_y^{(1)}} \nonumber \\
+  &\qquad\qquad + \phi_z^{(0)} + \varepsilon\phi_z^{(1)} = 0 \nonumber \\
+  &\qquad\qquad\qquad\qquad\qquad\qquad \text{on } S_F \text{ with } z = \zeta^{(0)} + \varepsilon\zeta^{(1)} \label{eq:21-9}
+\end{align}
+
+\margintitle{Neglect higher order contributions}
+The products of derivatives of the first order potential $\phi^{(1)}$ and the first order wave elevation $\zeta^{(1)}$ result in second order terms as indicated by the factor $\varepsilon^2$. Since we neglected second order contribution already in our perturbation approximation, it is only logical to neglect the newly created second order terms as well.
+
+Equation (\ref{eq:21-9}) is now linear if we consider the zero order functions and their derivatives known. There are no longer products of the unknown first order functions $\phi^{(1)}$ and $\zeta^{(1)}$ or their derivatives with each other. This is also reflected in the fact that there are only terms left that have a factor $\varepsilon$ of one.
+
+\margintitle{Not done yet}
+We are not done yet, however. The boundary condition still has to be satisfied at the unknown position $z = \zeta^{(0)} + \varepsilon\zeta^{(1)}$. This affects the derivatives of both zero and first order potentials. In order to remedy this problem, the potentials are developed in a Taylor series with respect to the zero order wave elevation. The $x$-derivative of the zero order potential may serve as an example.
+\begin{align}
+  \phi_x^{(0)}(x, y, z, t) &= \left.\frac{\partial\phi^{(0)}}{\partial x}\right|_{z=\zeta^{(0)}} + \frac{1}{1!}\left(z - \zeta^{(0)}\right)\left.\frac{\partial^2\phi^{(0)}}{\partial x\partial z}\right|_{z=\zeta^{(0)}} \nonumber \\
+  &\qquad\qquad\qquad + \frac{1}{2!}\left(z - \zeta^{(0)}\right)^2\left.\frac{\partial^3\phi^{(0)}}{\partial x\partial z^2}\right|_{z=\zeta^{(0)}} + \mathcal{O}(3) \label{eq:21-10}
+\end{align}
+
+Of course, all terms of order two and higher will be neglected.
+\begin{equation}
+  \phi_x^{(0)}(x, y, z, t) = \left.\frac{\partial\phi^{(0)}}{\partial x}\right|_{z=\zeta^{(0)}} + \left(z - \zeta^{(0)}\right)\left.\frac{\partial^2\phi^{(0)}}{\partial x\partial z}\right|_{z=\zeta^{(0)}} \label{eq:21-11}
+\end{equation}
+
+At the free surface $S_F$ we have $z = \zeta$. Together with the linear perturbation we obtain
+\begin{equation}
+  z = \zeta = \zeta^{(0)} + \varepsilon\zeta^{(1)} \qquad \text{or} \qquad \left(z - \zeta^{(0)}\right) = \varepsilon\zeta^{(1)} \label{eq:21-12}
+\end{equation}
+
+\margintitle{Taylor series approximation}
+Applying this result to the Taylor series expansion of the zero order potential yields
+\begin{equation}
+  \phi_x^{(0)}(x, y, \zeta, t) = \left.\frac{\partial\phi^{(0)}}{\partial x}\right|_{z=\zeta^{(0)}} + \varepsilon\zeta^{(1)}\left.\frac{\partial^2\phi^{(0)}}{\partial x\partial z}\right|_{z=\zeta^{(0)}} \label{eq:21-13}
+\end{equation}
+
+The same Taylor series expansion is applied to all other potentials and derivatives in Equation (\ref{eq:21-9}):
+\begin{align}
+  \phi_y^{(0)}(x, y, \zeta, t) &= \left.\frac{\partial\phi^{(0)}}{\partial y}\right|_{z=\zeta^{(0)}} + \varepsilon\zeta^{(1)}\left.\frac{\partial^2\phi^{(0)}}{\partial y\partial z}\right|_{z=\zeta^{(0)}} \label{eq:21-14} \\
+  \phi_z^{(0)}(x, y, \zeta, t) &= \left.\frac{\partial\phi^{(0)}}{\partial z}\right|_{z=\zeta^{(0)}} + \varepsilon\zeta^{(1)}\left.\frac{\partial^2\phi^{(0)}}{\partial z^2}\right|_{z=\zeta^{(0)}} \label{eq:21-15} \\
+  \phi_x^{(1)}(x, y, \zeta, t) &= \left.\frac{\partial\phi^{(1)}}{\partial x}\right|_{z=\zeta^{(0)}} + \varepsilon\zeta^{(1)}\left.\frac{\partial^2\phi^{(1)}}{\partial x\partial z}\right|_{z=\zeta^{(0)}} \label{eq:21-16} \\
+  \phi_y^{(1)}(x, y, \zeta, t) &= \left.\frac{\partial\phi^{(1)}}{\partial y}\right|_{z=\zeta^{(0)}} + \varepsilon\zeta^{(1)}\left.\frac{\partial^2\phi^{(1)}}{\partial y\partial z}\right|_{z=\zeta^{(0)}} \label{eq:21-17} \\
+  \phi_z^{(1)}(x, y, \zeta, t) &= \left.\frac{\partial\phi^{(1)}}{\partial z}\right|_{z=\zeta^{(0)}} + \varepsilon\zeta^{(1)}\left.\frac{\partial^2\phi^{(1)}}{\partial z^2}\right|_{z=\zeta^{(0)}} \label{eq:21-18}
+\end{align}
+
+The first and second order derivatives of the potentials on the right-hand side are now evaluated at the known zero order wave elevation $\zeta^{(0)}$.
+
+The right-hand sides of Equations (\ref{eq:21-13}) through (\ref{eq:21-18}) replace the corresponding terms in Equation (\ref{eq:21-9}). We again revert to subscripts for derivatives and omit the function arguments, but note that all potential derivatives are evaluated at $z = \zeta^{(0)}$ from here on.
+\begin{align}
+  -\zeta_t^{(0)} - \varepsilon\zeta_t^{(1)} &- \zeta_x^{(0)}\left(\phi_x^{(0)} + \varepsilon\zeta^{(1)}\phi_{xz}^{(0)}\right) \nonumber \\
+  &- \zeta_x^{(0)}\varepsilon\left(\phi_x^{(1)} + \varepsilon\zeta^{(1)}\phi_{xz}^{(1)}\right) - \varepsilon\zeta_x^{(1)}\left(\phi_x^{(0)} + \varepsilon\zeta^{(1)}\phi_{xz}^{(0)}\right) \nonumber \\
+  &- \zeta_y^{(0)}\left(\phi_y^{(0)} + \varepsilon\zeta^{(1)}\phi_{yz}^{(0)}\right) - \zeta_y^{(0)}\varepsilon\left(\phi_y^{(1)} + \varepsilon\zeta^{(1)}\phi_{yz}^{(1)}\right) \nonumber \\
+  &- \varepsilon\zeta_y^{(1)}\left(\phi_y^{(0)} + \varepsilon\zeta^{(1)}\phi_{yz}^{(0)}\right) + \left(\phi_z^{(0)} + \varepsilon\zeta^{(1)}\phi_{zz}^{(0)}\right) \nonumber \\
+  &+ \varepsilon\left(\phi_z^{(1)} + \varepsilon\zeta^{(1)}\phi_{zz}^{(1)}\right) = 0 \qquad \text{on } S_F \text{ with } z = \zeta^{(0)} \label{eq:21-19}
+\end{align}
+
+As a result, the kinematic boundary condition is now enforced at the known zero order wave elevation instead of the unknown exact wave elevation.
+
+\margintitle{Linearized kinematic free surface boundary condition}
+Expanding the products results in five additional second order terms which we consequently neglect. Finally, we have morphed the nonlinear kinematic boundary condition into its linearized form.
+\begin{align}
+  -\zeta_t^{(0)} - \varepsilon\zeta_t^{(1)} &- \zeta_x^{(0)}\phi_x^{(0)} + \zeta_x^{(0)}\varepsilon\zeta^{(1)}\phi_{xz}^{(0)} - \zeta_x^{(0)}\varepsilon\phi_x^{(1)} - \varepsilon\zeta_x^{(1)}\phi_x^{(0)} \nonumber \\
+  &- \zeta_y^{(0)}\phi_y^{(0)} + \zeta_y^{(0)}\varepsilon\zeta^{(1)}\phi_{yz}^{(0)} - \zeta_y^{(0)}\varepsilon\phi_y^{(1)} - \varepsilon\zeta_y^{(1)}\phi_y^{(0)} \nonumber \\
+  &+ \phi_z^{(0)} + \varepsilon\zeta^{(1)}\phi_{zz}^{(0)} + \varepsilon\phi_z^{(1)} = 0 \qquad \text{on } S_F \text{ with } z = \zeta^{(0)} \label{eq:21-20}
+\end{align}
+
+Only the first order wave elevation $\zeta^{(1)}$ and the first order velocity potential $\phi^{(1)}$ are unknown in Equation (\ref{eq:21-20}). The equation is linear because it no longer contains products or powers of the unknown functions or their derivatives. At most a first order function is multiplied with known zero order functions.
+
+\margintitle{Zero order solution}
+What is left is the selection of an appropriate zero order solution! However, before we do so, the same linearization process is applied to the dynamic free surface boundary condition. The zero order solution is introduced in Section 21.4.
+
+\section{Dynamic Free Surface Condition}
+The dynamic free surface condition followed from the unsteady Bernoulli equation and expresses the requirement that the pressure is to be constant over the free surface $S_F$.
+\begin{equation}
+  \frac{\partial\phi}{\partial t} + \frac{1}{2}|\underline{\nabla}\phi|^2 + gz = 0 \qquad \text{at } S_F \text{ with } z = \zeta(x, y, t) \tag{20.18}
+\end{equation}
+
+The same equation reads as follows if again subscripts are used to represent partial differentiation.
+\begin{equation}
+  \phi_t + \frac{1}{2}\left[\phi_x^2 + \phi_y^2 + \phi_z^2\right] + gz = 0 \qquad \text{at } S_F \text{ with } z = \zeta(x, y, t) \label{eq:21-21}
+\end{equation}
+
+Subsequently, the same process is followed as was used for the kinematic free surface boundary condition. Only major way points are provided here and the step by step execution is left as a self study problem (see page 258).
+
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=4pt]
+  \item {\bfseries\small Linear perturbation}\\
+  Introduce the linear perturbations
+  \begin{align}
+    \phi &= \phi^{(0)} + \varepsilon\phi^{(1)} \label{eq:21-22} \\
+    \zeta &= \zeta^{(0)} + \varepsilon\zeta^{(1)} \label{eq:21-23}
+  \end{align}
+  into Equation (\ref{eq:21-21}).
+
+  \item Take derivatives and expand all products.
+
+  \item {\bfseries\small Neglect higher order terms}\\
+  Delete all terms proportional to $\varepsilon^2$ (second order, negligibly small)! As a result, we obtain for the dynamic free surface condition the following expression:
+  \begin{align}
+    \phi_t^{(0)} + \varepsilon\phi_t^{(1)} &+ \frac{1}{2}\left[\left(\phi_x^{(0)}\right)^2 + \left(\phi_y^{(0)}\right)^2 + \left(\phi_z^{(0)}\right)^2\right] \nonumber \\
+    &+ \varepsilon\phi_x^{(0)}\phi_x^{(1)} + \varepsilon\phi_y^{(0)}\phi_y^{(1)} + \varepsilon\phi_z^{(0)}\phi_z^{(1)} + g\zeta^{(0)} + g\varepsilon\zeta^{(1)} = 0 \nonumber \\
+    &\qquad\qquad\qquad\qquad\qquad\qquad \text{at } S_F \text{ with } z = \zeta^{(0)} + \varepsilon\zeta^{(1)} \label{eq:21-24}
+  \end{align}
+
+  \item {\bfseries\small Taylor series expansion}\\
+  The derivatives of the potential still have to be computed at the unknown free surface location $z = \zeta^{(0)} + \varepsilon\zeta^{(1)}$. The derivatives are, once again, approximated by the truncated Taylor series approximations (\ref{eq:21-13}) through (\ref{eq:21-18}) and corresponding Taylor series for the time derivatives $\phi_t^{(0)}$ and $\phi_t^{(1)}$ of the zero and first order potential respectively. The dynamic free surface condition is now satisfied at the zero order wave elevation $z = \zeta^{(0)}$.
+
+  \item {\bfseries\small Linearized dynamic free surface condition}\\
+  After renewed expansion of products and the omission of second order terms we have as linearized dynamic free surface boundary condition:
+  \begin{align}
+    \phi_t^{(0)} + \varepsilon\zeta^{(1)}\phi_{tz}^{(0)} &+ \varepsilon\phi_t^{(1)} + \frac{1}{2}\left[\left(\phi_x^{(0)}\right)^2 + \left(\phi_y^{(0)}\right)^2 + \left(\phi_z^{(0)}\right)^2\right] \nonumber \\
+    &+ \phi_x^{(0)}\varepsilon\zeta^{(1)}\phi_{xz}^{(0)} + \phi_y^{(0)}\varepsilon\zeta^{(1)}\phi_{yz}^{(0)} + \phi_z^{(0)}\varepsilon\zeta^{(1)}\phi_{zz}^{(0)} \nonumber \\
+    &+ \varepsilon\phi_x^{(0)}\phi_x^{(1)} + \varepsilon\phi_x^{(0)}\phi_y^{(1)} + \varepsilon\phi_x^{(0)}\phi_x^{(1)} + g\zeta^{(0)} + g\varepsilon\zeta^{(1)} = 0 \nonumber \\
+    &\qquad\qquad\qquad\qquad\qquad\qquad\qquad \text{at } S_F \text{ with } z = \zeta^{(0)} \label{eq:21-25}
+  \end{align}
+\end{enumerate}
+
+Admittedly, the linearized three-dimensional kinematic and dynamic boundary conditions for the free surface, (\ref{eq:21-20}) and (\ref{eq:21-25}) respectively, look even more complicated than their nonlinear equivalents. However, the linearized forms have two distinct advantages:
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item The unknown first order wave elevation and potential are multiplied with known constants or zero order functions only.
+  \item The conditions are applied at the known location of the zero order wave elevation instead of the exact position $\zeta(x, y, t)$.
+\end{itemize}
+
+Finally, a suitable pair of zero order wave elevation and velocity has to be selected to formulate the linearized boundary value problem already introduced in Section 20.3.
+
+\section{Linearized Free Surface Conditions for Waves}
+\margintitle{Zero order solution must be physical}
+The zero order potential $\phi^{(0)}$ and zero order wave elevation $\zeta^{(0)}$ were introduced as basic solutions to the problem which we assume to know. In fact, we will select a basic solution. A valid basic solution has to be physical, i.e. it does not violate the underlying conditions of the problem.
+
+\margintitle{Simplest zero order solution}
+It was mentioned earlier that linear wave theory is only valid for waves with small steepness
+\begin{equation}
+  \frac{\text{wave height}}{\text{wave length}} = \frac{H}{L_w} \ll 1 \label{eq:21-26}
+\end{equation}
+
+For diminishing wave steepness the disturbance of the free surface eventually becomes invisible. If the surface is not moving, the fluid underneath will not move either (we ignore currents). Thus, a suitable set of zero order solutions is the trivial case of no wave elevation and no fluid velocity, or in other words calm water. We select for the zero order potential:
+\begin{equation}
+  \phi^{(0)}(x, y, z, t) \equiv 0 \label{eq:21-27}
+\end{equation}
+and for the zero order wave elevation:
+\begin{equation}
+  \zeta^{(0)}(x, y, t) \equiv 0 \label{eq:21-28}
+\end{equation}
+
+Obviously, derivatives of the zero order solutions vanish as well.
+
+\margintitle{Simplifying the kinematic boundary condition}
+First, the zero order solutions are substituted into the linearized kinematic free surface condition.
+\begin{align}
+  -\cancelto{=0}{\zeta_t^{(0)}} - \varepsilon\zeta_t^{(1)} &- \cancelto{=0}{\zeta_x^{(0)}\phi_x^{(0)}} + \cancelto{=0}{\zeta_x^{(0)}\varepsilon\zeta^{(1)}\phi_{xz}^{(0)}} - \cancelto{=0}{\zeta_x^{(0)}\varepsilon\phi_x^{(1)}} - \cancelto{=0}{\varepsilon\zeta_x^{(1)}\phi_x^{(0)}} \nonumber \\
+  &- \cancelto{=0}{\zeta_y^{(0)}\phi_y^{(0)}} + \cancelto{=0}{\zeta_y^{(0)}\varepsilon\zeta^{(1)}\phi_{yz}^{(0)}} - \cancelto{=0}{\zeta_y^{(0)}\varepsilon\phi_y^{(1)}} - \cancelto{=0}{\varepsilon\zeta_y^{(1)}\phi_y^{(0)}} \nonumber \\
+  &+ \cancelto{=0}{\phi_z^{(0)}} + \cancelto{=0}{\varepsilon\zeta^{(1)}\phi_{zz}^{(0)}} + \varepsilon\phi_z^{(1)} = 0 \qquad \text{on } S_F \text{ with } z = \zeta^{(0)} \label{eq:21-29}
+\end{align}
+
+Astonishingly, only two terms remain:
+\begin{equation}
+  -\varepsilon\zeta_t^{(1)} + \varepsilon\phi_z^{(1)} = 0 \qquad \text{on } S_F \text{ with } z = \zeta^{(0)} = 0 \label{eq:21-30}
+\end{equation}
+
+\margintitle{Kinematic free surface condition for linear wave theory}
+At this point we may drop the perturbation parameter and omit the superscript for the first order classification. The first order wave elevation and the first order velocity potential are the only nonvanishing components of the solution left.
+\begin{equation}
+  -\frac{\partial\zeta}{\partial t} + \frac{\partial\phi}{\partial z} = 0 \qquad \text{on } S_F \text{ with } z = 0 \label{eq:21-31}
+\end{equation}
+
+\margintitle{Physical interpretation}
+Let us take a step back after this long and tedious mathematical derivation. The derivative of the potential with respect to $z$ is the vertical component $w$ of the fluid velocity $\underline{v}$. The time derivative of the wave elevation $\partial\zeta/\partial t$ is the velocity of the free surface in $z$-direction. As originally claimed, the kinematic free surface condition enforces that the relative velocity between free surface and fluid particles vanishes. In the case of the linear kinematic free surface condition, the slope of the free surface is ignored. In fact, it is treated as if it is flat. Therefore, the linear kinematic condition is valid only for waves with small steepness $H/L_w$.
+
+\margintitle{Simplifying the dynamic boundary condition}
+Applying the selected zero order solution and its derivatives to the dynamic free surface condition (\ref{eq:21-25}) yields:
+\begin{align}
+  \cancelto{=0}{\phi_t^{(0)}} + \varepsilon\zeta^{(1)}\cancelto{=0}{\phi_{tz}^{(0)}} &+ \varepsilon\phi_t^{(1)} + \frac{1}{2}\left[\cancelto{=0}{\left(\phi_x^{(0)}\right)^2} + \cancelto{=0}{\left(\phi_y^{(0)}\right)^2} + \cancelto{=0}{\left(\phi_z^{(0)}\right)^2}\right] \nonumber \\
+  &+ \cancelto{=0}{\phi_x^{(0)}\varepsilon\zeta^{(1)}\phi_{xz}^{(0)}} + \cancelto{=0}{\phi_y^{(0)}\varepsilon\zeta^{(1)}\phi_{yz}^{(0)}} + \cancelto{=0}{\phi_z^{(0)}\varepsilon\zeta^{(1)}\phi_{zz}^{(0)}} \nonumber \\
+  &+ \cancelto{=0}{\varepsilon\phi_x^{(0)}\phi_x^{(1)}} + \cancelto{=0}{\varepsilon\phi_x^{(0)}\phi_y^{(1)}} + \cancelto{=0}{\varepsilon\phi_x^{(0)}\phi_x^{(1)}} + g\varepsilon\zeta^{(1)} = 0 \nonumber \\
+  &\qquad\qquad\qquad\qquad\qquad\qquad \text{at } S_F \text{ with } z = \zeta^{(0)} = 0 \label{eq:21-32}
+\end{align}
+
+What remains is
+\begin{equation}
+  \varepsilon\phi_t^{(1)} + g\varepsilon\zeta^{(1)} = 0 \qquad \text{at } S_F \text{ with } z = 0 \label{eq:21-33}
+\end{equation}
+
+\margintitle{Dynamic free surface condition for linear wave theory}
+As for the linear kinematic free surface condition, the perturbation parameter and the superscript for first order may be dropped knowing that the first order wave elevation and potential are the only substantial parts of the solution.
+\begin{equation}
+  \frac{\partial\phi}{\partial t} + g\zeta = 0 \qquad \text{at } S_F \text{ with } z = 0 \label{eq:21-34}
+\end{equation}
+
+Note that in linear wave theory the free surface conditions are satisfied at the calm water level $z = 0$.
+
+\margintitle{Physical interpretation}
+In Section (15.4), we introduced the linearized Bernoulli equation (15.45)
+\begin{equation}
+  p - p_{\infty} = -\rho\frac{\partial\phi}{\partial t} - \rho g z \tag{15.45}
+\end{equation}
+
+The dynamic boundary condition requires that the pressure is equal everywhere at the free surface with $z = \zeta$. Therefore, the pressure difference must vanish $p - p_{\infty} = 0$ for $z = \zeta$.
+\begin{equation}
+  0 = -\rho\frac{\partial\phi}{\partial t} - \rho g \zeta \label{eq:21-35}
+\end{equation}
+
+Dividing the linear Bernoulli equation applied to the free surface by the negative fluid density $-\rho$ results in the linear dynamic free surface condition (\ref{eq:21-34}). Here we neglect the influence of the nonlinear dynamic pressure term $1/2\rho|\underline{v}|^2$, which we assume is small.
+
+\margintitle{First order wave elevation}
+The first order wave elevation is derived from the dynamic free surface boundary condition (\ref{eq:21-34}).
+\begin{equation}
+  \zeta(x, y, t) = -g\left.\frac{\partial\phi}{\partial t}\right|_{z=0} \label{eq:21-36}
+\end{equation}
+
+In long-crested waves, the wave elevation is only a function of $x$ and time $t$.
+
+\section*{Self Study Problems}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Linearize the following differential equation, assuming the zero order basis solution is linear $f^{(0)} = a \cdot z$. with $a$ being a constant factor.
+  \[
+    \frac{\partial f}{\partial x}\frac{\partial f}{\partial z} + \frac{\partial^2 f}{\partial z^2}\phi = 0
+  \]
+  Hint: in this case the Taylor series expansion around a specific $z$ value is not needed.
+
+  \item Linearize the dynamic free surface condition by executing in full detail the steps 1 through 5 on page 254.
+
+  \item Assume steady flow (all time derivatives vanish) and simplify the linearized kinematic and dynamic free surface boundary conditions (\ref{eq:21-20}) and (\ref{eq:21-25}) with respect to the following zero order solutions (Neumann-Kelvin linearization):
+  \[
+  \begin{aligned}
+    \phi^{(0)} &= -U\,x && \qquad \text{parallel flow in negative } x\text{-direction} \\
+    \zeta^{(0)} &= 0 && \qquad \text{calm water}
+  \end{aligned}
+  \]
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,357 @@
+\contentsline {chapter}{DAFTAR ISI}{i}{section*.1}%
+\contentsline {chapter}{\numberline {1}Hidrodinamika Kapal}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1.}Hidrodinamika Air Tenang}{1}{section.1.1}%
+\contentsline {section}{\numberline {1.2.}Hidrodinamika Kapal dan Desain Kapal}{8}{section.1.2}%
+\contentsline {section}{\numberline {1.3.}Perangkat yang Tersedia}{10}{section.1.3}%
+\contentsline {chapter}{\numberline {2}Tahanan Kapal}{13}{chapter.2}%
+\contentsline {section}{\numberline {2.1.}Tahanan Total}{13}{section.2.1}%
+\contentsline {section}{\numberline {2.2.}Pembagian Fenomenologis}{14}{section.2.2}%
+\contentsline {section}{\numberline {2.3.}Pembagian Praktis}{16}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1.}Hipotesis Froude}{17}{subsection.2.3.1}%
+\contentsline {subsection}{\numberline {2.3.2.}Metode ITTC}{20}{subsection.2.3.2}%
+\contentsline {section}{\numberline {2.4.}Pembagian Fisik}{22}{section.2.4}%
+\contentsline {subsection}{\numberline {2.4.1.}Gaya badan}{22}{subsection.2.4.1}%
+\contentsline {subsection}{\numberline {2.4.2.}Gaya permukaan}{23}{subsection.2.4.2}%
+\contentsline {section}{\numberline {2.5.}Komponen Utama Tahanan}{26}{section.2.5}%
+\contentsline {chapter}{\numberline {3}Sifat-Sifat Fluida dan Aliran}{34}{chapter.3}%
+\contentsline {section}{\numberline {3.1.}Catatan mengenai Notasi}{34}{section.3.1}%
+\contentsline {section}{\numberline {3.2.}Sifat-Sifat Fluida}{37}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1.}Sifat-sifat air}{38}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2.}Sifat-sifat udara}{42}{subsection.3.2.2}%
+\contentsline {subsection}{\numberline {3.2.3.}Percepatan jatuh bebas}{43}{subsection.3.2.3}%
+\contentsline {section}{\numberline {3.3.}Pemodelan dan Visualisasi Aliran}{44}{section.3.3}%
+\contentsline {section}{\numberline {3.4.}Tekanan}{47}{section.3.4}%
+\contentsline {chapter}{\numberline {4}Mekanika Fluida dan Kalkulus}{55}{chapter.4}%
+\contentsline {section}{\numberline {4.1.}Turunan Substansial}{55}{section.4.1}%
+\contentsline {section}{\numberline {4.2.}Operator Nabla dan Penerapannya}{59}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1.}Gradien}{59}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2.}Divergensi}{60}{subsection.4.2.2}%
+\contentsline {subsection}{\numberline {4.2.3.}Rotasi}{63}{subsection.4.2.3}%
+\contentsline {subsection}{\numberline {4.2.4.}Operator Laplace}{64}{subsection.4.2.4}%
+\contentsline {chapter}{\numberline {5}Persamaan Kontinuitas}{66}{chapter.5}%
+\contentsline {section}{\numberline {5.1.}Model Matematis Aliran}{66}{section.5.1}%
+\contentsline {section}{\numberline {5.2.}Elemen Fluida Infinitesimal Tetap dalam Ruang}{67}{section.5.2}%
+\contentsline {section}{\numberline {5.3.}Volume Atur Berhingga Tetap dalam Ruang}{70}{section.5.3}%
+\contentsline {section}{\numberline {5.4.}Elemen Infinitesimal Bergerak Bersama Fluida}{72}{section.5.4}%
+\contentsline {section}{\numberline {5.5.}Volume Atur Berhingga Bergerak Bersama Fluida}{72}{section.5.5}%
+\contentsline {section}{\numberline {5.6.}Ringkasan}{73}{section.5.6}%
+\contentsline {chapter}{\numberline {6}Persamaan Navier-Stokes}{76}{chapter.6}%
+\contentsline {section}{\numberline {6.1.}Momentum}{76}{section.6.1}%
+\contentsline {section}{\numberline {6.2.}Kekekalan Momentum}{77}{section.6.2}%
+\contentsline {subsection}{\numberline {6.2.1.}Laju perubahan momentum terhadap waktu}{77}{subsection.6.2.1}%
+\contentsline {subsection}{\numberline {6.2.2.}Fluks momentum melintasi batas}{78}{subsection.6.2.2}%
+\contentsline {subsection}{\numberline {6.2.3.}Gaya-gaya eksternal}{81}{subsection.6.2.3}%
+\contentsline {subsection}{\numberline {6.2.4.}Persamaan kekekalan momentum}{82}{subsection.6.2.4}%
+\contentsline {section}{\numberline {6.3.}Hipotesis Stokes}{83}{section.6.3}%
+\contentsline {section}{\numberline {6.4.}Persamaan Navier-Stokes untuk Fluida Newtonian}{85}{section.6.4}%
+\contentsline {chapter}{\numberline {7}Kasus Khusus Persamaan Navier-Stokes}{89}{chapter.7}%
+\contentsline {section}{\numberline {7.1.}Fluida Tak Termampatkan dengan Temperatur Konstan}{89}{section.7.1}%
+\contentsline {section}{\numberline {7.2.}Persamaan Navier-Stokes Tak Berdimensi}{94}{section.7.2}%
+\contentsline {chapter}{\numberline {8}Persamaan Navier-Stokes Terata-rata Reynolds (RANSE)}{102}{chapter.8}%
+\contentsline {section}{\numberline {8.1.}Kecepatan Rata-rata dan Kecepatan Turbulen}{102}{section.8.1}%
+\contentsline {section}{\numberline {8.2.}Persamaan Kontinuitas Terata-rata Waktu}{104}{section.8.2}%
+\contentsline {section}{\numberline {8.3.}Persamaan Navier-Stokes Terata-rata Waktu}{107}{section.8.3}%
+\contentsline {section}{\numberline {8.4.}Tegangan Reynolds dan Pemodelan Turbulensi}{110}{section.8.4}%
+\contentsline {chapter}{\numberline {9}Penerapan Prinsip-Prinsip Kekekalan}{116}{chapter.9}%
+\contentsline {section}{\numberline {9.1.}Benda di Dalam Terowongan Angin}{116}{section.9.1}%
+\contentsline {section}{\numberline {9.2.}Wahana Tercelup di Dalam Fluida Tak Terbatas}{122}{section.9.2}%
+\contentsline {subsection}{\numberline {9.2.1.}Kekekalan massa}{124}{subsection.9.2.1}%
+\contentsline {subsection}{\numberline {9.2.2.}Kekekalan momentum}{126}{subsection.9.2.2}%
+\contentsline {chapter}{\numberline {10}Teori Lapisan Batas}{131}{chapter.10}%
+\contentsline {section}{\numberline {10.1.}Lapisan Batas}{131}{section.10.1}%
+\contentsline {subsection}{\numberline {10.1.1.}Ketebalan lapisan batas}{132}{subsection.10.1.1}%
+\contentsline {subsection}{\numberline {10.1.2.}Aliran laminar dan turbulen}{133}{subsection.10.1.2}%
+\contentsline {subsection}{\numberline {10.1.3.}Separasi aliran}{136}{subsection.10.1.3}%
+\contentsline {section}{\numberline {10.2.}Asumsi Penyederhanaan}{137}{section.10.2}%
+\contentsline {section}{\numberline {10.3.}Persamaan Lapisan Batas}{142}{section.10.3}%
+\contentsline {chapter}{\numberline {11}Tegangan Geser Dinding dalam Lapisan Batas}{146}{chapter.11}%
+\contentsline {section}{\numberline {11.1.}Pemilihan Volume Atur}{146}{section.11.1}%
+\contentsline {section}{\numberline {11.2.}Kekekalan Massa dalam Lapisan Batas}{147}{section.11.2}%
+\contentsline {section}{\numberline {11.3.}Kekekalan Momentum dalam Lapisan Batas}{149}{section.11.3}%
+\contentsline {subsection}{\numberline {11.3.1.}Fluks momentum melintasi batas volume atur}{150}{subsection.11.3.1}%
+\contentsline {subsection}{\numberline {11.3.2.}Gaya permukaan yang bekerja pada volume atur}{153}{subsection.11.3.2}%
+\contentsline {subsection}{\numberline {11.3.3.}Ketebalan perpindahan}{160}{subsection.11.3.3}%
+\contentsline {subsection}{\numberline {11.3.4.}Ketebalan momentum}{161}{subsection.11.3.4}%
+\contentsline {section}{\numberline {11.4.}Tegangan Geser Dinding}{161}{section.11.4}%
+\contentsline {chapter}{\numberline {12}Lapisan Batas pada Pelat Datar}{163}{chapter.12}%
+\contentsline {section}{\numberline {12.1.}Persamaan Lapisan Batas untuk Pelat Datar}{163}{section.12.1}%
+\contentsline {section}{\numberline {12.2.}Profil Kecepatan Tak Berdimensi}{165}{section.12.2}%
+\contentsline {section}{\numberline {12.3.}Ketebalan Lapisan Batas}{167}{section.12.3}%
+\contentsline {section}{\numberline {12.4.}Tegangan Geser Dinding}{172}{section.12.4}%
+\contentsline {section}{\numberline {12.5.}Ketebalan Perpindahan}{174}{section.12.5}%
+\contentsline {section}{\numberline {12.6.}Ketebalan Momentum}{175}{section.12.6}%
+\contentsline {section}{\numberline {12.7.}Gaya dan Koefisien Gesek}{176}{section.12.7}%
+\contentsline {chapter}{\numberline {13}Tahanan Gesek}{179}{chapter.13}%
+\contentsline {section}{\numberline {13.1.}Lapisan Batas Turbulen}{179}{section.13.1}%
+\contentsline {section}{\numberline {13.2.}Tegangan Geser dalam Aliran Turbulen}{187}{section.13.2}%
+\contentsline {section}{\numberline {13.3.}Koefisien Gesek untuk Aliran Turbulen}{188}{section.13.3}%
+\contentsline {section}{\numberline {13.4.}Garis Korelasi Model--Kapal}{190}{section.13.4}%
+\contentsline {section}{\numberline {13.5.}Pengaruh Kekasaran Permukaan}{193}{section.13.5}%
+\contentsline {section}{\numberline {13.6.}Pengaruh Bentuk}{197}{section.13.6}%
+\contentsline {section}{\numberline {13.7.}Mengestimasi Tahanan Gesek}{197}{section.13.7}%
+\contentsline {chapter}{\numberline {14}Aliran Tak Viskos}{203}{chapter.14}%
+\contentsline {section}{\numberline {14.1.}Persamaan Euler untuk Aliran Tak Termampatkan}{203}{section.14.1}%
+\contentsline {section}{\numberline {14.2.}Persamaan Bernoulli}{204}{section.14.2}%
+\contentsline {section}{\numberline {14.3.}Rotasi, Vortisitas, dan Sirkulasi}{211}{section.14.3}%
+\contentsline {chapter}{\numberline {15}Aliran Potensial}{218}{chapter.15}%
+\contentsline {section}{\numberline {15.1.}Potensial Kecepatan}{218}{section.15.1}%
+\contentsline {section}{\numberline {15.2.}Sirkulasi dan Potensial Kecepatan}{225}{section.15.2}%
+\contentsline {section}{\numberline {15.3.}Persamaan Laplace}{227}{section.15.3}%
+\contentsline {section}{\numberline {15.4.}Persamaan Bernoulli untuk Aliran Potensial}{231}{section.15.4}%
+\contentsline {chapter}{\numberline {16}Solusi Dasar Persamaan Laplace}{235}{chapter.16}%
+\contentsline {section}{\numberline {16.1.}Aliran Paralel Seragam}{235}{section.16.1}%
+\contentsline {section}{\numberline {16.2.}Sumber dan Benaman}{236}{section.16.2}%
+\contentsline {section}{\numberline {16.3.}Vorteks}{241}{section.16.3}%
+\contentsline {section}{\numberline {16.4.}Kombinasi Singularitas}{244}{section.16.4}%
+\contentsline {subsection}{\numberline {16.4.1.}Oval Rankine}{244}{subsection.16.4.1}%
+\contentsline {subsection}{\numberline {16.4.2.}Dipol}{248}{subsection.16.4.2}%
+\contentsline {section}{\numberline {16.5.}Distribusi Singularitas}{251}{section.16.5}%
+\contentsline {chapter}{\numberline {17}Aliran Ideal di Sekitar Silinder Panjang}{254}{chapter.17}%
+\contentsline {section}{\numberline {17.1.}Masalah Nilai Batas}{254}{section.17.1}%
+\contentsline {subsection}{\numberline {17.1.1.}Silinder bergerak dalam fluida diam}{256}{subsection.17.1.1}%
+\contentsline {subsection}{\numberline {17.1.2.}Silinder diam dalam aliran paralel}{257}{subsection.17.1.2}%
+\contentsline {section}{\numberline {17.2.}Solusi dan Potensial Kecepatan}{259}{section.17.2}%
+\contentsline {section}{\numberline {17.3.}Medan Kecepatan dan Tekanan}{263}{section.17.3}%
+\contentsline {subsection}{\numberline {17.3.1.}Medan kecepatan}{264}{subsection.17.3.1}%
+\contentsline {subsection}{\numberline {17.3.2.}Medan tekanan}{265}{subsection.17.3.2}%
+\contentsline {section}{\numberline {17.4.}Paradoks D'Alembert}{268}{section.17.4}%
+\contentsline {section}{\numberline {17.5.}Massa Tambah (Added Mass)}{270}{section.17.5}%
+\contentsline {chapter}{\numberline {18}Tahanan Tekanan Viskos}{274}{chapter.18}%
+\contentsline {section}{\numberline {18.1.}Efek Perpindahan Lapisan Batas}{274}{section.18.1}%
+\contentsline {section}{\numberline {18.2.}Separasi Aliran}{278}{section.18.2}%
+\contentsline {chapter}{\numberline {19}Gelombang dan Pola Gelombang Kapal}{283}{chapter.19}%
+\contentsline {section}{\numberline {19.1.}Panjang, Periode, dan Tinggi Gelombang}{283}{section.19.1}%
+\contentsline {section}{\numberline {19.2.}Pengamatan Fundamental}{287}{section.19.2}%
+\contentsline {section}{\numberline {19.3.}Pola Gelombang Kelvin}{289}{section.19.3}%
+\contentsline {chapter}{\numberline {20}Teori Gelombang}{295}{chapter.20}%
+\contentsline {section}{\numberline {20.1.}Tinjauan Umum}{295}{section.20.1}%
+\contentsline {section}{\numberline {20.2.}Model Matematis untuk Gelombang Berpuncak Panjang}{297}{section.20.2}%
+\contentsline {subsection}{\numberline {20.2.1.}Kondisi batas dasar laut}{298}{subsection.20.2.1}%
+\contentsline {subsection}{\numberline {20.2.2.}Kondisi batas permukaan bebas}{299}{subsection.20.2.2}%
+\contentsline {subsection}{\numberline {20.2.3.}Kondisi medan jauh}{304}{subsection.20.2.3}%
+\contentsline {subsection}{\numberline {20.2.4.}Masalah nilai batas taklinear}{305}{subsection.20.2.4}%
+\contentsline {section}{\numberline {20.3.}Masalah Nilai Batas Terlinearkan}{306}{section.20.3}%
+\contentsline {chapter}{\numberline {21}Linearisasi Kondisi Batas Permukaan Bebas}{309}{chapter.21}%
+\contentsline {section}{\numberline {21.1.}Pendekatan Perturbasi}{309}{section.21.1}%
+\contentsline {section}{\numberline {21.2.}Kondisi Permukaan Bebas Kinematik}{311}{section.21.2}%
+\contentsline {section}{\numberline {21.3.}Kondisi Permukaan Bebas Dinamik}{314}{section.21.3}%
+\contentsline {section}{\numberline {21.4.}Kondisi Permukaan Bebas Terlinearisasi untuk Gelombang}{316}{section.21.4}%
+\contentsline {chapter}{\numberline {22}Teori Gelombang Linier}{320}{chapter.22}%
+\contentsline {section}{\numberline {22.1.}Solusi Persoalan Nilai Batas Linier}{320}{section.22.1}%
+\contentsline {section}{\numberline {22.2.}Peninjauan Kembali Syarat Medan Jauh}{327}{section.22.2}%
+\contentsline {section}{\numberline {22.3.}Hubungan Dispersi}{328}{section.22.3}%
+\contentsline {section}{\numberline {22.4.}Pendekatan Perairan Dalam}{331}{section.22.4}%
+\contentsline {chapter}{\numberline {23}Sifat-Sifat Gelombang}{336}{chapter.23}%
+\contentsline {section}{\numberline {23.1.}Hasil Teori Gelombang Linier}{336}{section.23.1}%
+\contentsline {section}{\numberline {23.2.}Bilangan Gelombang}{337}{section.23.2}%
+\contentsline {section}{\numberline {23.3.}Kecepatan dan Percepatan Partikel Air}{340}{section.23.3}%
+\contentsline {section}{\numberline {23.4.}Tekanan Dinamis}{346}{section.23.4}%
+\contentsline {section}{\numberline {23.5.}Gerak Partikel Air}{348}{section.23.5}%
+\contentsline {chapter}{\numberline {24}Energi Gelombang dan Perambatan Gelombang}{352}{chapter.24}%
+\contentsline {section}{\numberline {24.1.}Perambatan Gelombang}{352}{section.24.1}%
+\contentsline {section}{\numberline {24.2.}Energi Gelombang}{355}{section.24.2}%
+\contentsline {subsection}{\numberline {24.2.1.}Energi kinetik gelombang}{356}{subsection.24.2.1}%
+\contentsline {subsection}{\numberline {24.2.2.}Energi potensial gelombang}{359}{subsection.24.2.2}%
+\contentsline {subsection}{\numberline {24.2.3.}Kerapatan energi gelombang total}{361}{subsection.24.2.3}%
+\contentsline {section}{\numberline {24.3.}Transpor Energi dan Kecepatan Grup}{362}{section.24.3}%
+\contentsline {chapter}{\numberline {25}Tahanan Gelombang Kapal}{368}{chapter.25}%
+\contentsline {section}{\numberline {25.1.}Fisika Tahanan Gelombang}{368}{section.25.1}%
+\contentsline {section}{\numberline {25.2.}Superposisi Gelombang}{371}{section.25.2}%
+\contentsline {section}{\numberline {25.3.}Integral Michell}{382}{section.25.3}%
+\contentsline {section}{\numberline {25.4.}Metode Panel}{385}{section.25.4}%
+\contentsline {chapter}{\numberline {26}Pengujian Model Kapal}{389}{chapter.26}%
+\contentsline {section}{\numberline {26.1.}Fasilitas Pengujian}{389}{section.26.1}%
+\contentsline {subsection}{\numberline {26.1.1.}Tangki tarik}{390}{subsection.26.1.1}%
+\contentsline {subsection}{\numberline {26.1.2.}Terowongan kavitasi}{393}{subsection.26.1.2}%
+\contentsline {section}{\numberline {26.2.}Model Kapal dan Propeler}{395}{section.26.2}%
+\contentsline {subsection}{\numberline {26.2.1.}Pembangkitan turbulensi}{397}{subsection.26.2.1}%
+\contentsline {subsection}{\numberline {26.2.2.}Kondisi muatan}{397}{subsection.26.2.2}%
+\contentsline {subsection}{\numberline {26.2.3.}Model propeler}{399}{subsection.26.2.3}%
+\contentsline {section}{\numberline {26.3.}Kolam Uji Model}{399}{section.26.3}%
+\contentsline {chapter}{\numberline {27}Analisis Dimensi}{402}{chapter.27}%
+\contentsline {section}{\numberline {27.1.}Tujuan Analisis Dimensi}{402}{section.27.1}%
+\contentsline {section}{\numberline {27.2.}Teorema $\pi $-Buckingham}{403}{section.27.2}%
+\contentsline {section}{\numberline {27.3.}Analisis Dimensi Tahanan Kapal}{403}{section.27.3}%
+\contentsline {chapter}{\numberline {28}Hukum Kesebangunan}{408}{chapter.28}%
+\contentsline {section}{\numberline {28.1.}Kesebangunan}{408}{section.28.1}%
+\contentsline {subsection}{\numberline {28.1.1.}Kesebangunan geometris}{409}{subsection.28.1.1}%
+\contentsline {subsection}{\numberline {28.1.2.}Kesebangunan kinematis}{410}{subsection.28.1.2}%
+\contentsline {subsection}{\numberline {28.1.3.}Kesebangunan dinamis}{411}{subsection.28.1.3}%
+\contentsline {subsection}{\numberline {28.1.4.}Ringkasan}{418}{subsection.28.1.4}%
+\contentsline {section}{\numberline {28.2.}Kesebangunan Dinamis Parsial}{419}{section.28.2}%
+\contentsline {subsection}{\numberline {28.2.1.}Kasus hipotetis: kesebangunan dinamis penuh}{419}{subsection.28.2.1}%
+\contentsline {subsection}{\numberline {28.2.2.}Dunia nyata: kesebangunan dinamis parsial}{421}{subsection.28.2.2}%
+\contentsline {subsection}{\numberline {28.2.3.}Meninjau kembali hipotesis Froude}{421}{subsection.28.2.3}%
+\contentsline {chapter}{\numberline {29}Uji Tahanan}{425}{chapter.29}%
+\contentsline {section}{\numberline {29.1.}Prosedur Pengujian}{425}{section.29.1}%
+\contentsline {section}{\numberline {29.2.}Reduksi Data Uji Tahanan}{428}{section.29.2}%
+\contentsline {section}{\numberline {29.3.}Faktor Bentuk $k$}{432}{section.29.3}%
+\contentsline {section}{\numberline {29.4.}Koefisien Tahanan Gelombang $C_W$}{436}{section.29.4}%
+\contentsline {section}{\numberline {29.5.}Gaya Koreksi Gesekan Kulit $F_D$}{436}{section.29.5}%
+\contentsline {chapter}{\numberline {30}Prediksi Tahanan Skala Penuh}{439}{chapter.30}%
+\contentsline {section}{\numberline {30.1.}Hasil Uji Model}{439}{section.30.1}%
+\contentsline {section}{\numberline {30.2.}Koreksi dan Komponen Tahanan Tambahan}{440}{section.30.2}%
+\contentsline {section}{\numberline {30.3.}Tahanan Total dan Daya Efektif}{441}{section.30.3}%
+\contentsline {section}{\numberline {30.4.}Contoh Prediksi Tahanan}{443}{section.30.4}%
+\contentsline {chapter}{\numberline {31}Estimasi Tahanan -- Metode Guldhammer dan Harvald}{451}{chapter.31}%
+\contentsline {section}{\numberline {31.1.}Perkembangan Sejarah}{451}{section.31.1}%
+\contentsline {section}{\numberline {31.2.}Metode Guldhammer dan Harvald}{453}{section.31.2}%
+\contentsline {subsection}{\numberline {31.2.1.}Batasan Penerapan}{454}{subsection.31.2.1}%
+\contentsline {subsection}{\numberline {31.2.2.}Masukan yang diperlukan}{454}{subsection.31.2.2}%
+\contentsline {subsection}{\numberline {31.2.3.}Estimasi tahanan}{458}{subsection.31.2.3}%
+\contentsline {section}{\numberline {31.3.}Contoh Estimasi Tahanan Terperinci}{466}{section.31.3}%
+\contentsline {subsection}{\numberline {31.3.1.}Melengkapi parameter masukan}{466}{subsection.31.3.1}%
+\contentsline {subsection}{\numberline {31.3.2.}Rentang kecepatan}{468}{subsection.31.3.2}%
+\contentsline {subsection}{\numberline {31.3.3.}Koefisien tahanan sisa}{468}{subsection.31.3.3}%
+\contentsline {subsection}{\numberline {31.3.4.}Koefisien tahanan gesek}{473}{subsection.31.3.4}%
+\contentsline {subsection}{\numberline {31.3.5.}Koefisien tahanan tambahan}{473}{subsection.31.3.5}%
+\contentsline {subsection}{\numberline {31.3.6.}Koefisien tahanan total}{474}{subsection.31.3.6}%
+\contentsline {subsection}{\numberline {31.3.7.}Tahanan total dan daya efektif}{474}{subsection.31.3.7}%
+\contentsline {chapter}{\numberline {32}Pengantar Propulsi Kapal}{480}{chapter.32}%
+\contentsline {section}{\numberline {32.1.}Tugas Propulsi}{480}{section.32.1}%
+\contentsline {section}{\numberline {32.2.}Sistem Propulsi}{482}{section.32.2}%
+\contentsline {subsection}{\numberline {32.2.1.}Propeler laut}{482}{subsection.32.2.1}%
+\contentsline {subsection}{\numberline {32.2.2.}Propulsi pancaran air (\textit {water jet})}{485}{subsection.32.2.2}%
+\contentsline {subsection}{\numberline {32.2.3.}Propeler Voith Schneider (VSP)}{485}{subsection.32.2.3}%
+\contentsline {section}{\numberline {32.3.}Efisiensi dalam Propulsi Kapal}{486}{section.32.3}%
+\contentsline {chapter}{\numberline {33}Teori Momentum Propeler}{492}{chapter.33}%
+\contentsline {section}{\numberline {33.1.}Gaya Dorong, Momentum Aksial, dan Laju Aliran Massa}{492}{section.33.1}%
+\contentsline {section}{\numberline {33.2.}Efisiensi Ideal dan Koefisien Beban Gaya Dorong}{498}{section.33.2}%
+\contentsline {chapter}{\numberline {34}Interaksi Lambung--Propeler}{503}{chapter.34}%
+\contentsline {section}{\numberline {34.1.}Fraksi Arus Ikut (Wake Fraction)}{503}{section.34.1}%
+\contentsline {section}{\numberline {34.2.}Fraksi Pengurangan Gaya Dorong (Thrust Deduction Fraction)}{510}{section.34.2}%
+\contentsline {section}{\numberline {34.3.}Efisiensi Rotatif Relatif (Relative Rotative Efficiency)}{513}{section.34.3}%
+\contentsline {chapter}{\numberline {35}Geometri Propeler}{518}{chapter.35}%
+\contentsline {section}{\numberline {35.1.}Bagian-Bagian Propeler}{518}{section.35.1}%
+\contentsline {section}{\numberline {35.2.}Karakteristik Utama Propeler}{520}{section.35.2}%
+\contentsline {section}{\numberline {35.3.}Karakteristik Geometri Propeler Lainnya}{532}{section.35.3}%
+\contentsline {chapter}{\numberline {36}Foil Pengangkat}{537}{chapter.36}%
+\contentsline {section}{\numberline {36.1.}Geometri Foil dan Pola Aliran}{537}{section.36.1}%
+\contentsline {section}{\numberline {36.2.}Gaya Angkat dan Gaya Hambat}{541}{section.36.2}%
+\contentsline {section}{\numberline {36.3.}Teori Foil Tipis}{544}{section.36.3}%
+\contentsline {subsection}{\numberline {36.3.1.}Masalah nilai batas foil tipis}{545}{subsection.36.3.1}%
+\contentsline {subsection}{\numberline {36.3.2.}Kondisi batas benda foil tipis}{546}{subsection.36.3.2}%
+\contentsline {subsection}{\numberline {36.3.3.}Dekomposisi potensial gangguan}{549}{subsection.36.3.3}%
+\contentsline {chapter}{\numberline {37}Teori Foil Tipis -- Aliran Perpindahan}{553}{chapter.37}%
+\contentsline {section}{\numberline {37.1.}Masalah Nilai Batas}{553}{section.37.1}%
+\contentsline {section}{\numberline {37.2.}Distribusi Tekanan}{559}{section.37.2}%
+\contentsline {section}{\numberline {37.3.}Distribusi Ketebalan Eliptik}{561}{section.37.3}%
+\contentsline {chapter}{\numberline {38}Teori Foil Tipis -- Aliran Gaya Angkat}{566}{chapter.38}%
+\contentsline {section}{\numberline {38.1.}Masalah Foil Pengangkat}{566}{section.38.1}%
+\contentsline {section}{\numberline {38.2.}Penyelesaian Klasik Glauert}{571}{section.38.2}%
+\contentsline {section}{Daftar Pustaka}{576}{equation.38.38}%
+\contentsline {chapter}{\numberline {39}Teori Foil Tipis -- Sifat-Sifat Aliran Angkat}{578}{chapter.39}%
+\contentsline {section}{\numberline {39.1.}Gaya Angkat dan Koefisien Gaya Angkat}{578}{section.39.1}%
+\contentsline {section}{\numberline {39.2.}Momen dan Titik Tangkap Gaya}{584}{section.39.2}%
+\contentsline {section}{\numberline {39.3.}Sudut Serang Ideal}{590}{section.39.3}%
+\contentsline {section}{\numberline {39.4.}Garis Rata-Rata Parabolik}{591}{section.39.4}%
+\contentsline {chapter}{\numberline {40}Sayap Penghasil Gaya Angkat}{597}{chapter.40}%
+\contentsline {section}{\numberline {40.1.}Pengaruh Bentang Sayap Terbatas}{597}{section.40.1}%
+\contentsline {section}{\numberline {40.2.}Vortisitas Bebas dan Vortisitas Terikat}{602}{section.40.2}%
+\contentsline {section}{\numberline {40.3.}Hukum Biot--Savart}{609}{section.40.3}%
+\contentsline {section}{\numberline {40.4.}Teori Garis Angkat}{614}{section.40.4}%
+\contentsline {chapter}{\numberline {41}Uji Air Terbuka}{618}{chapter.41}%
+\contentsline {section}{\numberline {41.1.}Kondisi Pengujian}{618}{section.41.1}%
+\contentsline {section}{\numberline {41.2.}Model Propeler}{622}{section.41.2}%
+\contentsline {section}{\numberline {41.3.}Prosedur Pengujian}{623}{section.41.3}%
+\contentsline {section}{\numberline {41.4.}Reduksi Data}{625}{section.41.4}%
+\contentsline {chapter}{\numberline {42}Performa Propeler Skala Penuh}{629}{chapter.42}%
+\contentsline {section}{\numberline {42.1.}Perbandingan Gaya Propeler Skala Model dan Skala Penuh}{629}{section.42.1}%
+\contentsline {section}{\numberline {42.2.}Prosedur Koreksi Skala Penuh ITTC}{632}{section.42.2}%
+\contentsline {section}{Daftar Pustaka}{636}{figure.caption.296}%
+\contentsline {section}{Soal Belajar Mandiri}{637}{figure.caption.296}%
+\contentsline {chapter}{\numberline {43}Uji Propulsi}{638}{chapter.43}%
+\contentsline {section}{\numberline {43.1.}Prosedur Pengujian}{638}{section.43.1}%
+\contentsline {section}{\numberline {43.2.}Reduksi Data}{642}{section.43.2}%
+\contentsline {section}{\numberline {43.3.}Parameter Interaksi Lambung--Propeler}{643}{section.43.3}%
+\contentsline {subsection}{\numberline {43.3.1.}Fraksi arus ikut model}{645}{subsection.43.3.1}%
+\contentsline {subsection}{\numberline {43.3.2.}Fraksi pengurangan gaya dorong}{646}{subsection.43.3.2}%
+\contentsline {subsection}{\numberline {43.3.3.}Efisiensi rotasi relatif}{646}{subsection.43.3.3}%
+\contentsline {subsection}{\numberline {43.3.4.}Parameter interaksi lambung--propeler skala penuh}{647}{subsection.43.3.4}%
+\contentsline {section}{\numberline {43.4.}Uji Variasi Beban}{650}{section.43.4}%
+\contentsline {chapter}{\numberline {44}Metode Prediksi Kinerja ITTC 1978}{656}{chapter.44}%
+\contentsline {section}{\numberline {44.1.}Ringkasan Uji Model}{656}{section.44.1}%
+\contentsline {section}{\numberline {44.2.}Prediksi Daya Skala Penuh}{656}{section.44.2}%
+\contentsline {section}{\numberline {44.3.}Ringkasan}{660}{section.44.3}%
+\contentsline {section}{\numberline {44.4.}Menyelesaikan Masalah Perpotongan}{662}{section.44.4}%
+\contentsline {section}{\numberline {44.5.}Contoh}{665}{section.44.5}%
+\contentsline {chapter}{\numberline {45}Kavitasi}{669}{chapter.45}%
+\contentsline {section}{\numberline {45.1.}Fenomena Kavitasi}{669}{section.45.1}%
+\contentsline {section}{\numberline {45.2.}Inisiasi Kavitasi}{671}{section.45.2}%
+\contentsline {section}{\numberline {45.3.}Lokasi dan Jenis Kavitasi}{675}{section.45.3}%
+\contentsline {section}{\numberline {45.4.}Dampak Buruk Kavitasi}{678}{section.45.4}%
+\contentsline {chapter}{\numberline {46}Pencegahan Kavitasi}{682}{chapter.46}%
+\contentsline {section}{\numberline {46.1.}Langkah-Langkah Perancangan}{682}{section.46.1}%
+\contentsline {section}{\numberline {46.2.}Rumus Keller}{683}{section.46.2}%
+\contentsline {section}{\numberline {46.3.}Diagram Kavitasi Burrill}{684}{section.46.3}%
+\contentsline {section}{\numberline {46.4.}Langkah-Langkah Perancangan Lainnya}{688}{section.46.4}%
+\contentsline {chapter}{\numberline {47}Data Seri Propeler}{691}{chapter.47}%
+\contentsline {section}{\numberline {47.1.}Seri Wageningen B}{691}{section.47.1}%
+\contentsline {section}{\numberline {47.2.}Polinomial Seri Wageningen B}{692}{section.47.2}%
+\contentsline {section}{\numberline {47.3.}Seri Propeler Lainnya}{697}{section.47.3}%
+\contentsline {section}{Daftar Pustaka}{699}{section.47.3}%
+\contentsline {section}{Soal Belajar Mandiri}{700}{section.47.3}%
+\contentsline {chapter}{\numberline {48}Proses Perancangan Propeler}{702}{chapter.48}%
+\contentsline {section}{\numberline {48.1.}Tugas Perancangan dan Penyiapan Masukan}{702}{section.48.1}%
+\contentsline {section}{\numberline {48.2.}Pemilihan Diameter Optimum}{705}{section.48.2}%
+\contentsline {subsection}{\numberline {48.2.1.}Tugas perancangan propeler 1}{705}{subsection.48.2.1}%
+\contentsline {subsection}{\numberline {48.2.2.}Tugas perancangan propeler 2}{712}{subsection.48.2.2}%
+\contentsline {section}{\numberline {48.3.}Pemilihan Laju Putaran Optimum}{714}{section.48.3}%
+\contentsline {subsection}{\numberline {48.3.1.}Tugas perancangan propeler 3}{714}{subsection.48.3.1}%
+\contentsline {subsection}{\numberline {48.3.2.}Tugas perancangan propeler 4}{716}{subsection.48.3.2}%
+\contentsline {section}{\numberline {48.4.}Diagram Desain}{717}{section.48.4}%
+\contentsline {section}{\numberline {48.5.}Perangkat Komputasi}{721}{section.48.5}%
+\contentsline {section}{Daftar Pustaka}{722}{equation.48.19}%
+\contentsline {section}{Soal Belajar Mandiri}{723}{equation.48.19}%
+\contentsline {chapter}{\numberline {49}Contoh Pencocokan Lambung--Propeler}{724}{chapter.49}%
+\contentsline {section}{\numberline {49.1.}Masalah Laju Putaran Optimum}{724}{section.49.1}%
+\contentsline {subsection}{\numberline {49.1.1.}Konstanta perancangan}{725}{subsection.49.1.1}%
+\contentsline {subsection}{\numberline {49.1.2.}Rasio luas terbentang awal}{727}{subsection.49.1.2}%
+\contentsline {subsection}{\numberline {49.1.3.}Iterasi pertama}{727}{subsection.49.1.3}%
+\contentsline {subsection}{\numberline {49.1.4.}Pemeriksaan kavitasi untuk iterasi pertama}{731}{subsection.49.1.4}%
+\contentsline {subsection}{\numberline {49.1.5.}Iterasi kedua}{733}{subsection.49.1.5}%
+\contentsline {subsection}{\numberline {49.1.6.}Pemilihan akhir melalui interpolasi}{735}{subsection.49.1.6}%
+\contentsline {section}{\numberline {49.2.}Masalah Diameter Optimum}{738}{section.49.2}%
+\contentsline {subsection}{\numberline {49.2.1.}Konstanta perancangan}{738}{subsection.49.2.1}%
+\contentsline {subsection}{\numberline {49.2.2.}Rasio luas terbentang awal}{739}{subsection.49.2.2}%
+\contentsline {subsection}{\numberline {49.2.3.}Iterasi pertama}{741}{subsection.49.2.3}%
+\contentsline {subsection}{\numberline {49.2.4.}Pemeriksaan kavitasi untuk iterasi pertama}{744}{subsection.49.2.4}%
+\contentsline {subsection}{\numberline {49.2.5.}Iterasi kedua}{746}{subsection.49.2.5}%
+\contentsline {subsection}{\numberline {49.2.6.}Pemilihan akhir melalui interpolasi}{748}{subsection.49.2.6}%
+\contentsline {subsection}{\numberline {49.2.7.}Pemeriksaan kecepatan yang dapat dicapai}{749}{subsection.49.2.7}%
+\contentsline {section}{Daftar Pustaka}{751}{figure.caption.362}%
+\contentsline {chapter}{\numberline {50}Metode Holtrop dan Mennen}{753}{chapter.50}%
+\contentsline {section}{Tujuan Pembelajaran}{753}{section*.363}%
+\contentsline {section}{\numberline {50.1.}Tinjauan Umum Metode}{753}{section.50.1}%
+\contentsline {subsection}{\numberline {50.1.1.}Batasan Penerapan}{753}{subsection.50.1.1}%
+\contentsline {subsection}{\numberline {50.1.2.}Masukan yang diperlukan}{754}{subsection.50.1.2}%
+\contentsline {section}{\numberline {50.2.}Prosedur}{757}{section.50.2}%
+\contentsline {subsection}{\numberline {50.2.1.}Komponen tahanan}{758}{subsection.50.2.1}%
+\contentsline {subsection}{\numberline {50.2.2.}Tahanan total}{764}{subsection.50.2.2}%
+\contentsline {subsection}{\numberline {50.2.3.}Parameter interaksi lambung–propeler}{764}{subsection.50.2.3}%
+\contentsline {section}{\numberline {50.3.}Contoh}{766}{section.50.3}%
+\contentsline {subsection}{\numberline {50.3.1.}Pelengkapan parameter masukan}{766}{subsection.50.3.1}%
+\contentsline {subsection}{\numberline {50.3.2.}Estimasi tahanan}{767}{subsection.50.3.2}%
+\contentsline {subsection}{\numberline {50.3.3.}Estimasi kebutuhan daya}{768}{subsection.50.3.3}%
+\contentsline {section}{Daftar Pustaka}{769}{table.caption.431}%
+\contentsline {section}{Soal Belajar Mandiri}{770}{table.caption.431}%
+\contentsline {chapter}{\numberline {51}Metode Hollenbach}{772}{chapter.51}%
+\contentsline {section}{\numberline {51.1.}Tinjauan Umum Metode}{772}{section.51.1}%
+\contentsline {subsection}{\numberline {51.1.1.}Penerapan}{773}{subsection.51.1.1}%
+\contentsline {subsection}{\numberline {51.1.2.}Input yang diperlukan}{773}{subsection.51.1.2}%
+\contentsline {section}{\numberline {51.2.}Estimasi Tahanan}{776}{section.51.2}%
+\contentsline {subsection}{\numberline {51.2.1.}Koefisien tahanan gesek}{776}{subsection.51.2.1}%
+\contentsline {subsection}{\numberline {51.2.2.}Koefisien tahanan sisa rata-rata}{776}{subsection.51.2.2}%
+\contentsline {subsection}{\numberline {51.2.3.}Koefisien tahanan sisa minimum}{781}{subsection.51.2.3}%
+\contentsline {subsection}{\numberline {51.2.4.}Koefisien tahanan sisa}{781}{subsection.51.2.4}%
+\contentsline {subsection}{\numberline {51.2.5.}Tunjangan korelasi}{782}{subsection.51.2.5}%
+\contentsline {subsection}{\numberline {51.2.6.}Tahanan apendiks}{782}{subsection.51.2.6}%
+\contentsline {subsection}{\numberline {51.2.7.}Tahanan lingkungan}{783}{subsection.51.2.7}%
+\contentsline {subsection}{\numberline {51.2.8.}Tahanan total}{783}{subsection.51.2.8}%
+\contentsline {section}{\numberline {51.3.}Parameter Interaksi Lambung--Propeler}{784}{section.51.3}%
+\contentsline {subsection}{\numberline {51.3.1.}Efisiensi rotatif relatif}{784}{subsection.51.3.1}%
+\contentsline {subsection}{\numberline {51.3.2.}Fraksi pengurangan gaya dorong (thrust deduction)}{785}{subsection.51.3.2}%
+\contentsline {subsection}{\numberline {51.3.3.}Fraksi arus ikut (wake)}{785}{subsection.51.3.3}%
+\contentsline {section}{\numberline {51.4.}Contoh Estimasi Tahanan dan Propulsi}{788}{section.51.4}%
+\contentsline {subsection}{\numberline {51.4.1.}Pelengkapan parameter input}{788}{subsection.51.4.1}%
+\contentsline {subsection}{\numberline {51.4.2.}Estimasi daya penggerak}{789}{subsection.51.4.2}%

@@ -1,0 +1,365 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{23}
+\babSetup
+
+\setcounter{chapter}{22}
+\chapter{Wave Properties}
+\hdrBab{23}
+
+Based on the linear wave theory solution, basic kinematics and dynamics of water waves are investigated in this and the following chapter. First, a method is introduced to solve the nonlinear dispersion relation. With the wave number known, wave particle velocities, accelerations, motions, and unsteady pressure are discussed. A more comprehensive analysis of water wave properties may be found in offshore engineering books by Dean and Dalrymple (1991) and by Clauss et al. (1992).
+
+\section*{Learning Objectives}
+At the end of this chapter students will be able to:
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item understand wave kinematics and dynamics
+  \item solve the dispersion relation
+  \item apply potential flow theory results
+  \item compute wave properties
+\end{itemize}
+
+\section{Linear Wave Theory Results}
+This section briefly summarizes the most important results of Chapter 22 for the reader who skipped the finer details of linear wave theory. The results form a basis for the discussion of wave properties.
+
+\margintitle{Regular waves}
+The solution, which satisfies the Laplace equation and the linearized boundary conditions for long-crested progressing waves, predicts a sinusoidal wave elevation with amplitude $\zeta_a$. Waves with a sinusoidal profile are commonly referred to as regular waves of wave frequency $\omega$.
+\begin{equation}
+\begin{aligned}
+  \bar{\zeta}(x, t) &= \zeta_a\,\mathrm{e}^{\mathrm{i}(kx - \omega t)} && \text{(complex)} \\
+  \zeta(x, t) &= \zeta_a\cos(kx - \omega t) && \text{(real)}
+\end{aligned}
+\tag{22.33}
+\end{equation}
+Although the discussion here uses almost exclusively the real valued equations, it should be pointed out that the complex notation has many advantages in computational tools. For example, the superposition of regular waves of different frequencies, amplitudes, and phases into more realistic looking wave patterns is much easier in the complex than the real domain.
+
+\margintitle{Velocity potential}
+The basis for all analysis of kinematics and kinetics of regular waves is the velocity potential:
+\begin{equation}
+\begin{aligned}
+  \bar{\phi}(x, z, t) &= -\mathrm{i}\,\frac{\zeta_a\,g}{\omega}\,\frac{\cosh(kz + kh)}{\cosh(kh)}\,\mathrm{e}^{\mathrm{i}kx}\mathrm{e}^{-\mathrm{i}\omega t} && \text{(complex)} \\
+  \phi(x, z, t) &= \frac{\zeta_a\,g}{\omega}\,\frac{\cosh(kz + kh)}{\cosh(kh)}\sin(kx - \omega t) && \text{(real)}
+\end{aligned}
+\tag{22.35}
+\end{equation}
+Equation~(22.35) represents the exact solution of the linearized boundary value problem and is valid for all water depths $h$.
+
+\margintitle{Dispersion relation}
+From the kinematic boundary condition follows the dispersion relation, which expresses the relationship between wave frequency $\omega$, wave number $k$, and water depth $h$.
+\begin{equation}
+  \omega = \sqrt{k\,g\tanh(kh)}
+  \tag{22.41}
+\end{equation}
+
+\margintitle{Deep water approximation}
+Influence of the sea bottom on the wave motion becomes negligibly small for water depths larger than half the wave length, i.e. $h > L_w/2$. As shown in Section~22.4, the velocity potential simplifies to the following expression under the assumption that $kh > \pi$.
+\begin{equation}
+\begin{aligned}
+  \bar{\phi}(x, z, t) &= -\zeta_a\,\frac{\mathrm{i}\,g}{\omega}\,\mathrm{e}^{k_0 z}\mathrm{e}^{\mathrm{i}k_0 x}\mathrm{e}^{-\mathrm{i}\omega t} && \text{(complex)} \\
+  \phi(x, z, t) &= \frac{\zeta_a\,g}{\omega}\,\mathrm{e}^{k_0 z}\sin(k_0 x - \omega t) && \text{(real)}
+\end{aligned}
+\tag{22.52}
+\end{equation}
+The corresponding deep water dispersion relation states
+\begin{equation}
+  \omega^2 = k_0\,g
+  \label{eq:23-1}
+\end{equation}
+
+Based on the assumptions made during the solution process, the equations above are valid for fluids with negligible viscosity and constant density as long as the wave steepness $H/L_w \ll 1$ is small.
+
+\section{Wave Number}
+Waves are often specified by providing values for wave period $T$ and wave amplitude $\zeta_a$. From the wave period follows the wave frequency $\omega = 2\pi/T$. For deep water ($kh > \pi$), the wave number $k_0$ follows immediately from Equation~(\ref{eq:23-1}).
+\begin{equation}
+  k_0 = \frac{\omega^2}{g}
+  \label{eq:23-2}
+\end{equation}
+A wave of period $T = 8\text{ s}$ has a frequency of
+\[
+  \omega = \frac{2\pi}{T} \approx \frac{6.2832}{8\text{ s}} = 0.7854\text{ s}^{-1}
+\]
+Therefore, its deep water wave number is
+\[
+  k_0 = \frac{\omega^2}{g} \approx \frac{0.7854^2\text{ s}^{-2}}{9.81\text{ m s}^{-2}} = 0.06288\text{ m}^{-1}
+\]
+Its associated wave length is $L_w = 2\pi/k_0 = 99.923\text{ m}$.
+
+In the case of restricted water depth $h$, the nonlinear dispersion relation (22.41) must be solved. Prior to the age of programmable calculators and desktop computers this was a cumbersome task, but with today's computer support it is no longer a hurdle.
+
+\margintitle{Newton-Raphson method}
+The method of choice to solve Equation~(22.41) for the wave number is the Newton-Raphson method (see for example Akai, 1994). Like all methods for nonlinear problems, it is iterative, i.e. it starts with an initial, approximate solution and improves the solution up to the desired accuracy. The Newton-Raphson method follows from a Taylor series expansion around a known solution $k_i$. The series is truncated after the linear term and higher order terms are ignored.
+\begin{equation}
+  f(k_{i+1}) = f(k_i) + \left(k_{i+1} - k_i\right)\left.\frac{\mathrm{d}f}{\mathrm{d}k}\right|_{k=k_i}
+  \label{eq:23-3}
+\end{equation}
+
+The function $f$ in Equation~(\ref{eq:23-3}) represents the nonlinear equation to be solved written in an homogeneous form. We square Equation~(22.41) and shift all terms to the left side.
+\[
+  0 = \frac{\omega^2}{g} - k\tanh(kh)
+\]
+Thus, the function $f(k)$ and its derivative are
+\begin{align}
+  f(k) &= \frac{\omega^2}{g} - k\tanh(kh) \label{eq:23-4} \\
+  \frac{\mathrm{d}f}{\mathrm{d}k} &= -k\frac{h}{\cosh^2(kh)} - \tanh(kh) \label{eq:23-5}
+\end{align}
+
+The solution $k$ we seek satisfies the condition $f(k) = 0$. Consequently, the left-hand side of the truncated Taylor series expansion vanishes if we assume that $k = k_{i+1}$ is the desired solution.
+\begin{equation}
+  f(k_{i+1}) = 0 = f(k_i) + \left(k_{i+1} - k_i\right)\left.\frac{\mathrm{d}f}{\mathrm{d}k}\right|_{k=k_i}
+  \label{eq:23-6}
+\end{equation}
+
+\margintitle{Iterative procedure}
+The remainder of Equation~(\ref{eq:23-6}) is solved for $k_{i+1}$.
+\begin{equation}
+  k_{i+1} = k_i - \frac{f(k_i)}{\left.\frac{\mathrm{d}f}{\mathrm{d}k}\right|_{k=k_i}}
+  \label{eq:23-7}
+\end{equation}
+
+Equation~(\ref{eq:23-7}) represents an iterative procedure. Repeated application will converge toward the real solution in a few steps as long as the derivative in the denominator does not vanish, i.e. $\mathrm{d}f/\mathrm{d}k \neq 0$. The deep water wave number $k_0$ is readily available as a starting value. The iterations are stopped when the difference between two subsequent approximations is smaller than a tiny threshold value $\varepsilon$.
+\begin{equation}
+  \left|k_{i+1} - k_i\right| \leq \varepsilon
+  \label{eq:23-8}
+\end{equation}
+
+\margintitle{Application example}
+The following example may serve as an illustration of the procedure. We want to know the wave number $k$ and wave length $L_w$ of a wave with period $T = 8\text{ s}$ when it travels in water of depth $h = 20\text{ m}$. Consequently, the wave frequency is $\omega = 0.7854\text{ s}^{-1}$ and the deep water wave number is $k_0 = 0.0628797\text{ m}^{-1}$. Equipped with $k_0$ as the starting value, we compute $f(k_0) = 0.0094068\text{ m}^{-1}$ and the derivative at $k_0$ as $\mathrm{d}f/\mathrm{d}k = -1.1985276$. These values are substituted into Equation~(\ref{eq:23-7}) to derive $k_1 = 0.0707284\text{ m}^{-1}$. For the next iteration $i = 1$, the values of $f(k_1)$ and its derivative are computed. Application of Equation~(\ref{eq:23-7}) results in $k_2$ and so on. After $i = 2$ no changes in the first seven digits can be seen, and $k = 0.0707624\text{ m}^{-1}$ is considered the result for the wave number with sufficient precision for all practical purposes. Values used in the iteration are summarized in the table below:
+
+\begin{center}
+\begin{tabular}{c c r r}
+\toprule
+$i$ & $k_i$ & \multicolumn{1}{c}{$f(k_i)$} & \multicolumn{1}{c}{$\mathrm{d}f/\mathrm{d}k|_{k_i}$} \\
+$[-]$ & $[\text{m}^{-1}]$ & \multicolumn{1}{c}{$[\text{m}^{-1}]$} & \multicolumn{1}{c}{$[-]$} \\
+\midrule
+0 & 0.0628797 & $0.0094068$ & $-1.1985276$ \\
+1 & 0.0707284 & $0.0000404$ & $-1.1864226$ \\
+2 & 0.0707624 & $0.0000000$ & $-1.1863489$ \\
+3 & 0.0707624 & $-0.0000000$ & $-1.1863489$ \\
+4 & 0.0707624 & $0.0000000$ & $-1.1863489$ \\
+$\dots$ & $\dots$ & \multicolumn{1}{c}{$\dots$} & \multicolumn{1}{c}{$\dots$} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+As one can see, the iteration converges very fast. Usually less than a handful of iterations will yield a wave number with high accuracy. The wave length $L_w$ derived from the new wave number is $L_w = 2\pi/k = 88.793\text{ m}$ which is considerably less than the wave length on deep water ($L_w = 99.923\text{ m}$). Note that the length of a wave decreases with decreasing water depth for constant wave period.
+
+Solutions of nonlinear equations should be thoroughly checked.
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=3pt]
+  \item Does the solution satisfy the equation? In our case the solution clearly satisfies $f(k) = f(0.0707624) = 0$ within numerical precision.
+  \item You may also perform a graphical check by plotting the function $f(k)$ in the vicinity of a solution. Figure~\ref{fig:23-1} shows the function $f(k)$ using the input data provided in the example. The intersection of $f(k)$ with the $k$-axis falls on the value $k = 0.0707624\text{ m}^{-1}$ as expected.
+\end{enumerate}
+
+Therefore, the solution $k = 0.0707624\text{ m}^{-1}$ makes sense.
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig23-1-dispersion-verification}}
+  \caption{Graphical verification of a solution of the nonlinear dispersion relation}
+  \label{fig:23-1}
+\end{figure}
+
+\section{Water Particle Velocity and Acceleration}
+Equipped with
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item water depth $h$,
+  \item wave frequency $\omega$,
+  \item wave number $k$,
+  \item and wave amplitude $\zeta_a$
+\end{itemize}
+the real-valued velocity potential $\phi$ from Equation~(22.35) provides the tool to investigate water wave kinematics.
+
+\margintitle{Water particle velocity}
+As we explored in our discussion of potential flow and specifically the flow around a cylinder, flow velocities follow from the spatial derivatives of the velocity potential. The velocity vector $\underline{v} = (u, w)^T$ in the two-dimensional wave flow problem has components in $x$- and $z$-directions.
+\begin{align}
+  u &= \frac{\partial\phi}{\partial x} \qquad\qquad \text{horizontal particle velocity} \nonumber \\
+    &= \frac{\partial}{\partial x}\left[\frac{\zeta_a\,g}{\omega}\,\frac{\cosh(kz + kh)}{\cosh(kh)}\sin(kx - \omega t)\right] \nonumber \\
+    &= k\,\frac{\zeta_a\,g}{\omega}\,\frac{\cosh(kz + kh)}{\cosh(kh)}\cos(kx - \omega t)
+  \label{eq:23-9}
+\end{align}
+\begin{align}
+  w &= \frac{\partial\phi}{\partial z} \qquad\qquad \text{vertical particle velocity} \nonumber \\
+    &= \frac{\partial}{\partial z}\left[\frac{\zeta_a\,g}{\omega}\,\frac{\cosh(kz + kh)}{\cosh(kh)}\sin(kx - \omega t)\right] \nonumber \\
+    &= k\,\frac{\zeta_a\,g}{\omega}\,\frac{\sinh(kz + kh)}{\cosh(kh)}\sin(kx - \omega t)
+  \label{eq:23-10}
+\end{align}
+
+If the dispersion relation (22.41) is brought into the form (\ref{eq:23-11})
+\begin{equation}
+  k\,g = \frac{\omega^2}{\tanh(kh)}
+  \label{eq:23-11}
+\end{equation}
+and substituted into the equation for the horizontal velocity $u$, one gets:
+\begin{align*}
+  u &= \frac{\omega^2}{\tanh(kh)}\,\frac{\zeta_a}{\omega}\,\frac{\cosh(kz + kh)}{\cosh(kh)}\cos(kx - \omega t) \\
+    &= \zeta_a\omega\,\frac{\cosh(kz + kh)}{\tanh(kh)\cosh(kh)}\cos(kx - \omega t)
+\end{align*}
+Exploiting that $\tanh(kh) = \sinh(kh)/\cosh(kh)$ yields:
+\begin{equation}
+  u = \zeta_a\omega\,\frac{\cosh(kz + kh)}{\sinh(kh)}\cos(kx - \omega t)
+  \label{eq:23-12}
+\end{equation}
+
+The analog result for the vertical particle velocity $w$ is
+\begin{equation}
+  w = \zeta_a\omega\,\frac{\sinh(kz + kh)}{\sinh(kh)}\sin(kx - \omega t)
+  \label{eq:23-13}
+\end{equation}
+Both velocity components $u$ and $w$ are harmonic functions of time and $x$-coordinate. The factor preceding the sine and cosine functions may be interpreted as velocity amplitudes $u_a$ and $w_a$ which are a function of submergence $z$.
+
+\margintitle{Water particle acceleration}
+The water particle acceleration is of great importance in the computation of wave forces and vessel motions. Equations for the horizontal and vertical accelerations are obtained by taking the time derivatives of Equations~(\ref{eq:23-12}) and (\ref{eq:23-13}). Observe that the time derivative of $\theta = kx - \omega t$ introduces an additional factor $-\omega$.
+\begin{align}
+  \dot{u} &= \frac{\partial u}{\partial t} = \zeta_a\omega^2\,\frac{\cosh(kz + kh)}{\sinh(kh)}\sin(kx - \omega t) \label{eq:23-14} \\
+  \dot{w} &= \frac{\partial w}{\partial t} = -\zeta_a\omega^2\,\frac{\sinh(kz + kh)}{\sinh(kh)}\cos(kx - \omega t) \label{eq:23-15}
+\end{align}
+
+\margintitle{Phase relationships}
+Figure~\ref{fig:23-2} shows a snapshot of several wave properties at time ($t = 0$). From top to bottom, we see wave elevation $\zeta$, particle velocities $u$ and $w$, and particle accelerations $\dot{u}$ and $\dot{w}$. The graph at the bottom of Figure~\ref{fig:23-2} shows the dynamic pressure, which we will discuss in the next section. Each curve represents the spatial distribution of the respective property over 1.5 wave lengths, calculated at the calm water level ($z = 0$).
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig23-2-wave-properties-distribution}}
+  \caption{Distribution of wave properties over 1.5 wavelength at the calm water level ($z = 0$) for a wave with wave period $T = 10\text{ s}$}
+  \label{fig:23-2}
+\end{figure}
+
+\margintitle{Velocity amplitudes}
+Wave elevation $\zeta$ and horizontal particle velocity $u$ are in phase, i.e. wave elevation has its positive maximum at the same time as the horizontal particle velocity. Under a wave crest, particles move with maximum velocity in direction of wave propagation, whereas under a wave trough, the particles move with maximum velocity against the direction of wave propagation. The amplitude of the wave elevation is obviously equal to $\zeta_a$. At $z = 0$ we obtain an amplitude $u_a$ of the velocity of
+\begin{align*}
+  u_a &= \zeta_a\omega\left.\frac{\cosh(kz + kh)}{\sinh(kh)}\right|_{z=0} \\
+      &= \frac{\zeta_a\omega}{\tanh(kh)} \qquad \text{for } z = 0
+\end{align*}
+For a deep water wave, the numerator becomes equal to one and the maximum horizontal particle velocity is $u_a = \zeta_a\omega$.
+
+The vertical particle velocity $w$ is phase shifted by a quarter cycle ($\Delta\theta = -\pi/2$). It is zero when the wave elevation is at its maximum or minimum (Figure~\ref{fig:23-2}). The maximum value $w_a$ at $z = 0$ is equal to
+\begin{equation}
+  w_a = \zeta_a\omega = \frac{2\pi\zeta_a}{T} \qquad \text{for } z = 0
+  \label{eq:23-16}
+\end{equation}
+There is no difference in vertical velocity amplitude $w_a$ whether the wave is in deep water or restricted water depths. An expansion of wave amplitude multiplied by wave frequency on the right-hand side reveals that the maximum vertical particle velocity is equal to the ratio of the circumference of a circle with radius $\zeta_a$ and the wave period $T$.
+
+\margintitle{Acceleration amplitudes}
+The horizontal particle acceleration $\dot{u}$ is phase shifted by $\Delta\theta = -\pi/2$ like the vertical particle velocity (Figure~\ref{fig:23-2}, fourth graph). Its maximum value is for $z = 0$:
+\begin{equation}
+  \dot{u}_a = \frac{\zeta_a\omega^2}{\tanh(kh)} \qquad \text{for } z = 0
+  \label{eq:23-17}
+\end{equation}
+For the amplitude of the vertical particle acceleration we get at the calm water level ($z = 0$):
+\begin{equation}
+  \dot{w}_a = \zeta_a\omega^2 \qquad \text{for } z = 0
+  \label{eq:23-18}
+\end{equation}
+$\dot{w}$ is in opposite phase to the wave elevation. Particles experience the largest accelerations downward under a crest and upward under a wave trough.
+
+\margintitle{Vertical distribution of velocities}
+Figure~\ref{fig:23-3} emphasizes the change of particle velocities with increasing submergence. We learned from Figure~\ref{fig:23-2} that the horizontal particle velocity has its positive maximum (in the direction of wave propagation) underneath the wave crest. The vertical particle velocity has its positive (upward) maximum where the wave elevation vanishes in front of the approaching wave crest.
+
+The horizontal velocity vanishes where the vertical velocity has an extreme value and vice versa. Velocities are largest at the calm water level and rapidly decline with increasing depth. The decline is governed by the expressions
+\[
+  \frac{\cosh(kz + kh)}{\sinh(kh)} \qquad\qquad \text{and} \qquad\qquad \frac{\sinh(kz + kh)}{\sinh(kh)}
+\]
+for horizontal and vertical particle velocities respectively. On deep water both velocities decline with $\mathrm{e}^{kz}$.
+
+The vertical particle velocity vanishes at the sea bottom ($z = -h$) as requested by the bottom boundary condition (22.3). However, in restricted water depth the horizontal particle velocity does not vanish at the sea bottom. Every passing wave moves water back and forth parallel to the bottom. Just watch the sand rolling back and forth on the sea bottom next time you visit a beach.
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig23-3-velocity-field-snapshot}}
+  \caption{Snapshot ($t = 0$) of the velocity field for a wave in restricted water depth}
+  \label{fig:23-3}
+\end{figure}
+
+\margintitle{Mind the vertical axis}
+Observe that the origin of the $z$-axis has been laid into the calm water level. Since the $z$-axis is positive upward, values of $z$ are negative for all points in the water. The attentive reader will notice that the velocity distributions $u(z)$ and $w(z)$ in Figure~\ref{fig:23-3} have been drawn up to the calm water level irrespective of whether the position is under a wave crest or a wave trough. It shall serve as a reminder that in linear wave theory wave amplitudes are assumed to be very small compared with the wave length.
+
+\section{Dynamic Pressure}
+The pressure distribution in a wave is obtained from the Bernoulli equation (see Sections~15.4). Since we linearized the boundary value problem, it is opportune to use the linearized form of the Bernoulli equation.
+\begin{equation}
+  p - p_\infty = -\rho\,\frac{\partial\phi}{\partial t} - \rho\,g\,z
+  \tag{15.45}
+\end{equation}
+The dynamic pressure in the wave field is equal to the unsteady portion of the pressure:
+\begin{align}
+  p_{\mathrm{dyn}} &= -\rho\,\frac{\partial\phi}{\partial t} \nonumber \\
+    &= -\rho\,\frac{\partial}{\partial t}\left[\frac{\zeta_a\,g}{\omega}\,\frac{\cosh(kz + kh)}{\cosh(kh)}\sin(kx - \omega t)\right] \nonumber \\
+    &= \rho\,\omega\,\frac{\zeta_a\,g}{\omega}\,\frac{\cosh(kz + kh)}{\cosh(kh)}\cos(kx - \omega t) \nonumber \\
+    &= \rho\,g\,\zeta_a\,\frac{\cosh(kz + kh)}{\cosh(kh)}\cos(kx - \omega t)
+  \label{eq:23-19}
+\end{align}
+
+\setcounter{figure}{3}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.7\columnwidth]{\subfix{figure/fig23-4-dynamic-pressure-depth}}
+  \caption{Amplitude of dynamic pressure over depth $z$}
+  \label{fig:23-4}
+\end{figure}
+
+As the bottom graph in Figure~\ref{fig:23-2} shows, dynamic pressure is in phase with the wave elevation. The maximum value is equivalent to the hydrostatic pressure underneath a water column of height $\zeta_a$. The positive maximum is found at the calm water level ($z = 0$) under wave crests ($\theta = n\pi$, with $n = 0, 2, 4, \dots$).
+\begin{equation}
+  p_{\mathrm{dyn}_a} = \rho\,g\,\zeta_a \qquad \text{for } z = 0
+  \label{eq:23-20}
+\end{equation}
+The dynamic pressure $p_{\mathrm{dyn}}$ at the sea bottom $z = -h$ fluctuates between the values
+\[
+  -\frac{\rho\,g\,\zeta_a}{\cosh(kh)} < p_{\mathrm{dyn}} < +\frac{\rho\,g\,\zeta_a}{\cosh(kh)} \qquad \text{for } z = -h.
+\]
+Like wave particle velocities and accelerations, dynamic pressure amplitude declines rapidly with depth $z$ (see Figure~\ref{fig:23-4}). Dynamic pressure is positive underneath wave crests and negative underneath wave troughs.
+
+\section{Water Particle Motions}
+\margintitle{Particle paths}
+Integration of the wave particle velocities Equations~(\ref{eq:23-12}) and (\ref{eq:23-13}) (or their deep water equivalents) over time $t$ results in the paths of a water particle with initial position $(x, z)$. The photo in Figure~\ref{fig:23-5} shows the unsteady movement of small, neutrally buoyant particles underneath a wave. The picture was taken in a small wave flume at the Technical University of Berlin. Its walls are made out of acrylic. The photo's exposure time was chosen to be equal to one wave period. Wave steepness $H/L_w$ is small and, as linear wave theory predicts, paths of particles are closed. Therefore, water particles are not transported along with the wave elevation. On average, they stay at their original location $(x, z)$. The vertical axis of the elliptical paths declines visibly with depths. The horizontal extensions decline very little because the wave length is about 8 times the water depth. As a consequence, shallow water effects are strong.
+
+\setcounter{figure}{4}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig23-5-particle-trajectories-photo}}
+  \caption{Photo of water particle trajectories. Photo courtesy of Dr. Walter L. Kuehnlein, sea2ice Ltd. \& Co. KG, www.sea2ice.com}
+  \label{fig:23-5}
+\end{figure}
+
+In steep waves with high $H/L_w$ ratio, particle paths are no longer closed. They look like a spiral and during each wave cycle particles are moved a small distance further in the direction of wave propagation. This mass transport contributes considerably to coastal storm surge in heavy storms like hurricanes.
+
+\margintitle{Deep water trajectories}
+Figure~\ref{fig:23-6} depicts water particle trajectories for deep water (left side) and restricted water depth (on the right). The $\times$ mark the position of water particles when they are at rest. For deep water the trajectories are circles. The diameter is largest at the calm water level and equal to twice the wave amplitude. With increasing submergence the diameters of trajectories decline rapidly and vanish almost completely at a depth of half the wave length.
+
+\margintitle{Trajectories on restricted water depth}
+On the right side of Figure~\ref{fig:23-6}, trajectories are plotted for the same wave period and amplitude but consider a finite water depth of $h = 50\text{ m}$. Due to the influence of the ocean floor, wave length has shrunk by 9\%. The ratio of water depth to wave length is about $h/L_w \approx 0.2$. The trajectories have become ellipses. The eccentricity is still small close to the water surface but increases with increasing submergence. At the ocean floor, the vertical axis of all trajectories vanishes and particles simply move back and forth parallel to the bottom (see also Figure~\ref{fig:23-5}). This is of course a consequence of the bottom boundary condition which prohibits flow through the ocean floor.
+
+\setcounter{figure}{5}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig23-6-particle-trajectories}}
+  \caption{Water particle trajectories over one wave period $T$ for deep water (left) and restricted water (right)}
+  \label{fig:23-6}
+\end{figure}
+
+\subsection*{References}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Akai, T. (1994). \textit{Applied numerical methods for engineers}. John Wiley \& Sons, Inc., New York, NY.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Clauss, G., Lehmann, E., and \"Ostergaard, C. (1992). \textit{Offshore structures, volume 1: Conceptual design and hydrodynamics}. Springer Verlag, London.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Dean, R. and Dalrymple, R. (1991). \textit{Water wave mechanics for engineers and scientists}, volume 2 of \textit{Advanced Series on Ocean Engineering}. World Scientific, Hackensack, NJ.\par}
+
+\section*{Self Study Problems}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Compute the wave number $k$ and wave length $L_w$ for a wave with period $T = 6\text{ s}$ in $h = 12\text{ m}$ water depth.
+  \item Will the wave length become shorter or longer when the wave propagates from deep into shallow water?
+  \item Compute the wave length for the wave with frequency $\omega = 0.95\text{ s}^{-1}$ in water of depth $h = 25\text{ m}$.
+  \item Find the wave length $L_w$ of a wave of frequency $\omega = 0.95\text{ s}^{-1}$ in deep water.
+  \item Use the real-valued deep water potential
+  \begin{equation}
+    \phi(x, z, t) = \frac{\zeta_a\,g}{\omega}\,\mathrm{e}^{k_0 z}\sin(k_0 x - \omega t)
+    \tag{22.52}
+  \end{equation}
+  to derive equations for the water particle velocities, accelerations, and dynamic pressure for the case $kh > \pi$.
+  \item Use the equations from Problem~5 to plot maxima of velocities $u_a(z)$, $w_a(z)$, accelerations $\dot{u}_a(z)$, $\dot{w}_a(z)$, and dynamic pressure $p_{\mathrm{dyn}}(z)$ from $z = -L_w/2$ to $z = 0$ for a wave with period $T = 5\text{ s}$ and amplitude $\zeta_a = 1\text{ m}$.
+  \item Derive the equations for the complex water particle velocities and accelerations from the complex linear wave theory velocity potential (22.35).
+\end{enumerate}
+
+\end{document}

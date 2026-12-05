@@ -1,0 +1,343 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{44}
+\babSetup
+
+\setcounter{chapter}{43}
+\chapter{Metode Prediksi Kinerja ITTC 1978}
+\hdrBab{44}
+
+Metode prediksi kinerja ITTC 1978 adalah suatu prosedur untuk memprediksi daya kirim (delivered power) yang dibutuhkan sebuah kapal pada kondisi uji coba pelayaran (trial). Metode ini merupakan bagian dari rangkaian lengkap prosedur pengujian model yang direkomendasikan oleh International Towing Tank Conference (ITTC, www.ittc.info). Prediksi daya didasarkan pada hasil uji tahanan, uji perairan terbuka (open water test), dan uji propulsi. Pengujian-pengujian tersebut telah dibahas secara rinci pada Bab 29, 30, 41, 42, dan 43. Meskipun hanya sedikit arsitek perkapalan yang melakukan pengujian model sendiri, pemahaman mengenai proses ini beserta keterbatasannya sangat penting untuk menafsirkan dan menggunakan hasilnya dalam perancangan kapal.
+
+\section*{Tujuan Pembelajaran}
+
+Pada akhir bab ini mahasiswa diharapkan mampu:
+\begin{itemize}
+  \item membahas prediksi daya kirim berdasarkan hasil uji model
+  \item menentukan daya kirim untuk kondisi uji coba pelayaran (trial) berdasarkan hasil uji model
+\end{itemize}
+
+\section{Ringkasan Uji Model}
+
+Hasil dari tiga jenis uji model yang berbeda berkontribusi terhadap prediksi kinerja kapal skala penuh dalam metode prediksi kinerja ITTC 1978 (ITTC, 2017a):
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=2pt]
+  \item Uji tahanan: lambung kapal tanpa propeler ditarik melalui air. Tahanan total $R_{TM}$ diukur sebagai fungsi kecepatan model (bilangan Froude). Dari hasil uji model diperoleh faktor bentuk $k$ dan tahanan total $R_{TS}$ kapal skala penuh.
+  \item Uji perairan terbuka (open water test): karakteristik kinerja propeler diamati saat beroperasi dalam aliran sejajar yang tidak terganggu. Gaya dorong (thrust) $T_M$, torsi $Q_M$, dan laju putaran $n_M$ diukur sebagai fungsi rasio maju (advance ratio) $J$. Karakteristik propeler skala penuh diturunkan dari hasil uji model tersebut.
+  \item Uji propulsi: sistem hidrodinamika lengkap antara lambung dan propeler bergerak dengan tenaganya sendiri melalui air. Gaya dorong $T_M$, torsi $Q_M$, dan laju putaran $n_M$ diukur sebagai fungsi kecepatan model.
+\end{enumerate}
+
+\section{Prediksi Daya Skala Penuh}
+
+Dengan fraksi pengurangan gaya dorong (thrust deduction fraction) dan fraksi arus ikut (wake fraction) skala penuh sebagai bagian pelengkap terakhir, kita dapat memprediksi daya kirim untuk kapal. Selama uji gerak sendiri (self propulsion test), gaya dorong dan laju putaran diukur pada model. Hal ini memungkinkan kita menentukan titik gerak sendiri (self propulsion point) dari propeler model: pertama rasio maju dengan asumsi kesamaan gaya dorong (atau torsi), kemudian kecepatan maju (speed of advance) dari rasio maju dan laju putaran. Tentu saja, belum tersedia pengukuran skala penuh yang setara sebelum kapal dibangun.
+
+\margintitle{Gaya dorong yang dibutuhkan}
+Dari tahanan total dan fraksi pengurangan gaya dorong, kita menghitung gaya dorong yang dibutuhkan kapal untuk setiap kecepatan yang diuji:
+\begin{equation}
+  T_S \;=\; \frac{R_{TS}}{(1 - t)}
+\end{equation}
+Fraksi arus ikut (wake fraction) memungkinkan kita memperkirakan kecepatan maju tempat propeler beroperasi.
+\begin{equation}
+  v_{AS} \;=\; (1 - w_{TS})v_S
+\end{equation}
+Baik gaya dorong yang dibutuhkan maupun kecepatan maju akan berubah terhadap kecepatan kapal $v_S$. Selanjutnya, kebutuhan gaya dorong kapal harus dicocokkan dengan kemampuan gaya dorong propeler skala penuh untuk menemukan titik gerak sendiri kapal.
+
+\margintitle{Kemampuan propeler}
+Kemampuan propeler tercatat dalam diagram perairan terbukanya (open water diagram). Secara khusus, kurva koefisien gaya dorong $K_{TSO}$ merepresentasikan kemampuan gaya dorong propeler pada kondisi perairan terbuka (Gambar~\ref{fig:44-1}).
+
+\margintitle{Koefisien pembebanan gaya dorong ringkas}
+Mencari laju putaran $n_S$ ketika diameter propeler $D_S$, kecepatan maju $v_{AS}$, dan gaya dorong $T_S$ diketahui merupakan tugas ke-4 dari persoalan perancangan propeler (Bab 48). Pada tugas ke-4, titik gerak sendiri ditemukan dengan memotongkan parabola $C_S J^2$ dengan kurva koefisien gaya dorong $K_{T_O}$ dari propeler. Koefisien pembebanan gaya dorong ringkas (shortened thrust loading coefficient) $C_S$ diturunkan dari definisi koefisien gaya dorong $K_T$. Laju putaran $n$ yang tidak diketahui dieliminasi dengan membagi Persamaan (41.12) dengan $J^2$:
+\begin{equation}
+  C_S \;=\; \frac{K_{TS}}{J^2} \;=\; \frac{T_S}{\rho_S\, D_S^2\, v_{AS}^2}
+\end{equation}
+Semua besaran di ruas kanan telah diketahui. Penerapan Persamaan (44.1) dan (44.2) menghasilkan
+\begin{equation}
+  C_S \;=\; \frac{R_{TS}}{\rho_S\, D_S^2 (1 - t)(1 - w_{TS})^2\, v_S^2}
+\end{equation}
+Akhirnya, kita mengganti tahanan dengan koefisien tahanan total tak berdimensi $C_{TS}$.
+\begin{equation}
+  C_S \;=\; \frac{S_S}{2\, D_S^2} \frac{C_{TS}}{(1 - t)(1 - w_{TS})^2}
+\end{equation}
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig44-1-matching-thrust}}
+  \caption{Pencocokan gaya dorong propeler $K_{TSO}$ dengan kebutuhan gaya dorong kapal menggunakan asumsi kesamaan gaya dorong}
+  \label{fig:44-1}
+\end{figure}
+
+Koefisien pembebanan gaya dorong ringkas akan bervariasi terhadap kecepatan kapal karena tahanannya berubah.
+
+\margintitle{Titik gerak sendiri kapal}
+Kecocokan antara kebutuhan gaya dorong dan kemampuan gaya dorong diperoleh dengan memplot parabola $C_S J^2$ ke dalam diagram perairan terbuka propeler (lihat Gambar~\ref{fig:44-1}). Untuk itu, kita mengalikan $C_S$ dengan nilai kuadrat $J$ yang semakin meningkat dan menandai titik-titiknya pada diagram perairan terbuka. Parabola $K_{TS} = C_S J^2$ merepresentasikan kebutuhan gaya dorong untuk suatu kecepatan kapal tertentu. Perpotongan parabola tersebut dengan kurva $K_{TSO}$ propeler menandai titik gerak sendiri. Perhatikan bahwa kita kembali menggunakan konsep kesamaan gaya dorong (thrust identity) dengan mengasumsikan bahwa propeler menghasilkan gaya dorong yang sama pada laju putaran dan kecepatan maju yang sama baik di kondisi perairan terbuka maupun kondisi di belakang lambung (behind condition).
+
+\margintitle{Rasio maju pada kesamaan gaya dorong}
+Koefisien maju $J_{TS}$ diperoleh melalui garis vertikal yang ditarik pada Gambar~\ref{fig:44-1}. Di titik perpotongan garis vertikal tersebut dengan kurva torsi perairan terbuka $10K_{Q_{S_O}}$ dan kurva efisiensi perairan terbuka $\eta_{O_S}$, kita membaca nilai torsi perairan terbuka $10K_{QTS}$ dan efisiensi propeler $\eta_{O_{TS}}$ untuk kecepatan $v_S$ tertentu. Subbab 44.4 menjelaskan cara mencari perpotongan secara numerik apabila diagram perairan terbuka diberikan sebagai sekumpulan titik data diskret.
+
+$J_{TS}$, $K_{QTS}$, dan $\eta_{O_{TS}}$ memiliki subskrip tambahan $T$ karena diperoleh berdasarkan asumsi kesamaan gaya dorong. Perhitungan $C_S$ serta pencocokan kebutuhan gaya dorong kapal dengan gaya dorong propeler harus diulangi untuk setiap kecepatan.
+
+\margintitle{Laju putaran}
+Dari koefisien maju $J_{TS}$, kita memperoleh laju putaran yang diperlukan $n_S$.
+\begin{equation}
+  n_S \;=\; \frac{v_{AS}}{J_{TS}\, D_S}
+\end{equation}
+
+\margintitle{Koefisien torsi dan efisiensi belakang}
+Dengan efisiensi rotatif relatif, torsi yang dibutuhkan $K_{QS}$ untuk propeler pada kondisi di belakang lambung dan efisiensi belakang $\eta_B$ dapat ditentukan.
+\begin{align}
+  K_{QS} &\;=\; \frac{K_{QTS}}{\eta_R} \\
+  \eta_B &\;=\; \eta_{O_{TS}}\eta_R
+\end{align}
+
+\margintitle{Daya kirim dan efisiensi kuasi-propulsif}
+Akhirnya, torsi yang dibutuhkan $Q_S$ dan daya kirim $P_{DS}$ dapat ditentukan.
+\begin{align}
+  Q_S &\;=\; \rho\, n_S^2\, D_S^5\, K_{QS} & &\text{torsi} \nonumber \\
+  P_{DS} &\;=\; 2\pi\, n_S\, Q_S \;=\; 2\pi\, \rho\, n_S^3\, D_S^5\, K_{QS} & &\text{daya kirim}
+\end{align}
+Efisiensi kuasi-propulsif $\eta_{DS}$ kapal menjadi:
+\begin{align}
+  \eta_{DS} &\;=\; \frac{P_{ES}}{P_{DS}} \nonumber \\
+  &\;=\; \eta_{HS}\, \eta_{O_{TS}}\, \eta_R \qquad \text{efisiensi kuasi-propulsif}
+\end{align}
+
+\margintitle{Koreksi uji coba pelayaran}
+Nilai prediksi untuk laju putaran $n_S$ (44.6) dan daya kirim $P_{DS}$ (44.9) biasanya disesuaikan untuk uji coba pelayaran kapal (ship trial). Tiga metode berbeda dijelaskan dalam prosedur rekomendasi ITTC (ITTC, 2017a):
+\begin{itemize}
+  \item faktor koreksi
+  \item titik gerak sendiri alternatif berdasarkan estimasi perubahan gesekan $\Delta C_F$ dan perubahan fraksi arus ikut $\Delta w_c$
+  \item menggunakan kesamaan torsi (torque identity)
+\end{itemize}
+Metode pertama dan yang paling sederhana adalah faktor koreksi. Daya dan laju putaran pada saat uji coba pelayaran adalah
+\begin{align}
+  P_{DT} &\;=\; P_{DS}\, C_P \\
+  n_T &\;=\; n_S\, C_N
+\end{align}
+Edisi terbaru dari metode prediksi kinerja ITTC 1978 (ITTC, 2017a) tidak mencantumkan nilai untuk faktor koreksi $C_P$ dan $C_N$. Penentuannya diserahkan kepada kolam uji model (model basin) untuk memilih nilai yang sesuai berdasarkan pengalamannya sendiri. Pada edisi yang lebih lama, nilainya dinyatakan sebesar $C_P = 1.01$ dan $C_N = 1.02$.
+
+\margintitle{Daya rem}
+Daya rem (brake power) $P_B$ dari mesin sedikit lebih tinggi daripada daya kirim akibat rugi-rugi pada bantalan poros dan kotak roda gigi jika ada. Daya rem dinyatakan dengan efisiensi mekanis poros $\eta_S$ sebagai
+\begin{equation}
+  P_B \;=\; \frac{P_D}{\eta_S}
+\end{equation}
+Perlu dicatat bahwa daya kirim dan daya rem tersebut dihitung untuk kondisi uji coba pelayaran (trial), yaitu perairan dalam, laut tenang (calm seas), serta tanpa angin atau arus. Namun, pemilihan propeler dan mesin harus memperhitungkan kondisi cuaca dan keadaan laut di wilayah operasi yang direncanakan bagi kapal. Pembahasan mengenai margin daya disediakan dalam ITTC (2017b).
+
+\section{Ringkasan}
+
+Hal ini melengkapi pembahasan kita mengenai prediksi daya dari uji model. Pengembangan metode ini dimulai sejak William Froude dan masih terus berlanjut hingga kini. Setiap tiga tahun para peneliti bertemu dalam International Towing Tank Conference untuk merangkum dan membahas perkembangan terbaru serta mengusulkan dan memperbarui prosedur yang direkomendasikan. Prosedur saat ini merupakan sari pati dari pengalaman puluhan tahun dalam prediksi daya dan pada sebagian besar kasus menghasilkan data perancangan yang akurat dan andal. Meskipun demikian, metode ini tetap memiliki beberapa kekurangan yang dibahas secara singkat di bawah ini.
+
+Kelemahan mendasar dari prediksi daya berdasarkan uji tahanan, uji perairan terbuka, dan uji propulsi adalah pemisahan sistem lambung-propeler menjadi bagian-bagian tersendiri. Uji tahanan dan uji perairan terbuka menyelidiki lambung dan propeler dalam kondisi hipotetis. Lambung tidak dapat bergerak tanpa propeler, dan propeler tidak dapat digerakkan tanpa lambung yang menampung penggerak utamanya. Solusi yang mungkin adalah hanya mengandalkan uji variasi beban (load variation test, lihat Subbab 43.4) yang setidaknya merupakan satu sistem hidrodinamika yang utuh. Hal ini masih menyisakan persoalan kesamaan dinamis parsial. Kecuali ditemukan fluida yang viskositas kinematiknya jauh lebih rendah daripada fluida yang dikenal saat ini, bilangan Reynolds pada skala model akan jauh lebih rendah daripada skala penuh. Oleh karena itu, data yang diperoleh dari uji variasi beban pada model tetap harus diskalakan ke kapal skala penuh. Berbagai kemungkinan solusi telah diusulkan pada masa lalu, tetapi sejauh ini komunitas internasional belum mampu menggantikan prosedur prediksi kinerja saat ini dengan metode yang berlandaskan fisika secara lebih kokoh. Beberapa contoh alternatif dapat ditemukan dalam Grigson (1990), Holtrop (2001), dan terutama dalam Schmiechen (1991, 2009). Profesor M. Schmiechen menyediakan pembaruan dan pembahasan mendalam mengenai teori propulsi rasionalnya di laman webnya pada \url{http://www.m-schmiechen.homepage.t-online.de}.
+
+Permasalahan yang tidak terlalu mendasar, namun tetap penting, juga terdapat di dalam metode saat ini.
+\begin{itemize}
+  \item Seperti yang telah disebutkan sebelumnya, garis korelasi model--kapal ITTC 1957 bukanlah koefisien gesekan pelat datar yang sesungguhnya, melainkan kompromi untuk mempermudah penskalaan hasil uji model ke kapal skala penuh. Hal ini merupakan bidang penelitian yang masih terus berlangsung. Usulan oleh Grigson (1993, 2000) tampak paling menjanjikan untuk pada akhirnya menggantikan garis ITTC 1957 dengan koefisien gesekan bidang datar yang didasarkan pada model fisik terbaik yang tersedia.
+  \item Uji tahanan dan uji propulsi dievaluasi dengan asumsi model telah mencapai keadaan tunak (steady state). Namun, hal tersebut jarang sekali terjadi, dan fluktuasi kecil pada kecepatan tetap muncul. Nilai terukur untuk tahanan, gaya dorong, torsi, dan laju putaran dirata-ratakan terhadap waktu untuk menghilangkan fluktuasi tersebut. Memang, perubahan kecepatannya sangat kecil, tetapi perubahan itu disertai percepatan kecil. Percepatan tersebut harus kurang dari 1\% dari percepatan gravitasi $g$ dalam pengujian yang dilakukan dengan cermat. Namun, mengingat betapa kecilnya nilai tahanan dibandingkan massa kapal yang besar (ditambah massa tambah), gaya inersia (massa dikalikan percepatan) mungkin tidak dapat diabaikan dalam kesetimbangan gaya. Hal ini dibahas oleh Schmiechen (1991, 2009) tetapi belum diperhitungkan dalam metode prediksi kinerja yang berlaku saat ini.
+\end{itemize}
+
+Karena buku ini terutama ditujukan sebagai buku ajar bagi calon arsitek perkapalan dan insinyur kelautan, pembahasan singkat di atas hendaknya tidak ditafsirkan sebagai penolakan terhadap praktik pengujian model saat ini. Sebaliknya, kekurangan prosedur prediksi kinerja tersebut sepatutnya dipahami sebagai pendorong untuk mempelajari permasalahan ini dan pada akhirnya berkontribusi pada penyelesaiannya.
+
+\begin{table}[H]
+  \centering
+  \caption{Karakteristik perairan terbuka propeler sebagai sekumpulan titik data diskret}
+  \label{tab:44-1}
+  \begin{tabular}{ccccc}
+    \toprule
+    $i$ & $J_i$ & $K_{T_i}$ & $10K_{Q_i}$ & $\eta_{O_i}$ \\
+        & [--]  & [--]      & [--]        & [--] \\
+    \midrule
+    0 & 0.0000 & 0.45626 & 0.65882 & 0.0000 \\
+    1 & 0.0242 & 0.45021 & 0.65116 & 0.0267 \\
+    2 & 0.0485 & 0.44385 & 0.64318 & 0.0533 \\
+    3 & 0.0727 & 0.43720 & 0.63487 & 0.0797 \\
+    4 & 0.0970 & 0.43026 & 0.62625 & 0.1060 \\
+    5 & 0.1212 & 0.42304 & 0.61730 & 0.1322 \\
+    $\vdots$ & $\vdots$ & $\vdots$ & $\vdots$ & $\vdots$ \\
+    $N-2$ & 1.0424 & 0.00299 & 0.06021 & 0.0823 \\
+    $N-1$ & 1.0545 & $-$0.00361 & 0.05032 & $-$0.1204 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Menyelesaikan Masalah Perpotongan}
+
+Berbagai metode numerik dapat digunakan untuk mencari titik gerak sendiri tempat parabola kebutuhan gaya dorong kapal $C_S J^2$ berpotongan dengan koefisien gaya dorong perairan terbuka propeler. Untuk saat ini, kita mengasumsikan bahwa kurva-kurva pada diagram perairan terbuka propeler skala penuh diberikan dalam bentuk titik-titik diskret (Tabel~\ref{tab:44-1}).
+
+Titik-titik data tersebut dapat diperoleh dari uji perairan terbuka, rumus regresi seri propeler yang sesuai, atau hasil kode garis angkat (lifting line) maupun metode panel. Angka-angka dalam Tabel~\ref{tab:44-1} dihitung menggunakan rumus regresi Wageningen B-Series dengan mengabaikan koreksi bilangan Reynolds tambahan (Oosterveld dan van Oossanen, 1975).
+
+Untuk menghindari penulisan yang terlalu rumit, kita menghilangkan subskrip untuk perairan terbuka dan kapal skala penuh. Penting untuk memeriksa apakah data yang tersimpan merupakan koefisien torsi perairan terbuka itu sendiri atau sepuluh kali koefisien torsi.
+
+\margintitle{Interpolasi linear}
+Perhitungan titik gerak sendiri yang paling sederhana menghampiri kurva perairan terbuka sebagai garis patah (polyline). Titik-titik data dihubungkan dengan segmen garis lurus. Titik perpotongan kemudian dicari menggunakan interpolasi linear. Cara ini akan cukup akurat jika jarak antar titik data saling berdekatan. Interpolasi kuadratik melalui tiga titik data mungkin lebih sesuai apabila jumlah titik data terbatas. Di sini kita mengasumsikan bahwa jumlah titik data yang tersedia sudah mencukupi.
+
+Kita melakukan pencarian berurutan melalui data dimulai dari $i = 0$ dan berhenti segera setelah hasil kali konstanta rancangan dengan kuadrat koefisien maju $C_S J_i^2$ menjadi lebih besar daripada $K_{T_i}$. Titik perpotongan terletak di antara $J_{i-1}$ dan $J_i$, yaitu $J_{i-1} \leq J_{TS} \leq J_i$.
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\columnwidth]{\subfix{figure/fig44-2-intersection-setup}}
+  \caption{Skema penyelesaian masalah perpotongan menggunakan data perairan terbuka diskret}
+  \label{fig:44-2}
+\end{figure}
+
+Kita menggambarkan kurva $K_T$ antara $K_{T_{i-1}}$ dan $K_{T_i}$ sebagai fungsi linear:
+\begin{equation}
+  K_T \;=\; K_{T_{i-1}} + \frac{K_{T_i} - K_{T_{i-1}}}{J_i - J_{i-1}}\bigl(J - J_{i-1}\bigr) \qquad \text{untuk } J \in [J_{i-1}, J_i]
+\end{equation}
+Fungsi linear yang bersesuaian dibuat untuk kebutuhan gaya dorong kapal:
+\begin{equation}
+  C_S\, J^2 \;=\; C_S\, J_{i-1}^2 + \frac{C_S\, J_i^2 - C_S\, J_{i-1}^2}{J_i - J_{i-1}}\bigl(J - J_{i-1}\bigr) \qquad \text{untuk } J \in [J_{i-1}, J_i]
+\end{equation}
+Untuk mencari $J_{TS}$, kita mulai dengan mengurangkan Persamaan (44.15) dari Persamaan (44.14):
+\begin{align}
+  K_T - C_S\, J^2 &\;=\; K_{T_{i-1}} - C_S\, J_{i-1}^2 + \frac{K_{T_i} - K_{T_{i-1}}}{J_i - J_{i-1}}\bigl(J - J_{i-1}\bigr) \nonumber \\
+  &\quad - \frac{C_S\, J_i^2 - C_S\, J_{i-1}^2}{J_i - J_{i-1}}\bigl(J - J_{i-1}\bigr) \qquad \text{untuk } J \in [J_{i-1}, J_i]
+\end{align}
+Kita menyederhanakan persamaan yang dihasilkan dan memanfaatkan fakta bahwa untuk $J = J_{TS}$ kita memperoleh titik perpotongan $K_{TS} = C_S J_{TS}^2$, yaitu ruas kiri Persamaan (44.16) menjadi nol.
+\begin{align}
+  0 &\;=\; K_{T_{i-1}} - C_S\, J_{i-1}^2 \\
+  &\quad + \left[\frac{K_{T_i} - K_{T_{i-1}}}{J_i - J_{i-1}} - \frac{C_S\, J_i^2 - C_S\, J_{i-1}^2}{J_i - J_{i-1}}\right]\bigl(J_{TS} - J_{i-1}\bigr) \nonumber
+\end{align}
+Mengalikan dengan $(J_i - J_{i-1})$ menghilangkan bentuk pecahan.
+\begin{align}
+  0 &\;=\; \bigl[K_{T_{i-1}} - C_S\, J_{i-1}^2\bigr]\bigl(J_i - J_{i-1}\bigr) \\
+  &\quad + \bigl[K_{T_i} - K_{T_{i-1}} - C_S\, J_i^2 + C_S\, J_{i-1}^2\bigr]\bigl(J_{TS} - J_{i-1}\bigr) \nonumber \\
+  &\qquad \text{untuk } J_{TS} \in [J_{i-1}, J_i] \nonumber
+\end{align}
+Akhirnya, kita menyelesaikan persamaan tersebut untuk rasio maju yang diinginkan $J_{TS}$ saat propeler menghasilkan gaya dorong yang dibutuhkan.
+\begin{equation}
+  J_{TS} \;=\; J_{i-1} - \frac{\bigl[K_{T_{i-1}} - C_S\, J_{i-1}^2\bigr]\bigl(J_i - J_{i-1}\bigr)}{\bigl[K_{T_i} - K_{T_{i-1}} - C_S\, J_i^2 + C_S\, J_{i-1}^2\bigr]}
+\end{equation}
+Mensubstitusikan nilai $J_{TS}$ ke dalam Persamaan (44.14) menghasilkan koefisien gaya dorong untuk propeler skala penuh.
+\begin{equation}
+  K_{TS} \;=\; K_{T_{i-1}} + \frac{K_{T_i} - K_{T_{i-1}}}{J_i - J_{i-1}}\bigl(J_{TS} - J_{i-1}\bigr)
+\end{equation}
+Mensubstitusikan $J_{TS}$ ke dalam selang yang bersesuaian pada polinomial untuk koefisien torsi dan efisiensi perairan terbuka memungkinkan kita menghitung torsi dan efisiensi propeler skala penuh dalam kondisi perairan terbuka.
+\begin{align}
+  K_{QTS} &\;=\; K_{Q_{i-1}} + \frac{K_{Q_i} - K_{Q_{i-1}}}{J_i - J_{i-1}}\bigl(J_{TS} - J_{i-1}\bigr) \\
+  \eta_{O_{TS}} &\;=\; \eta_{O_{i-1}} + \frac{\eta_{O_i} - \eta_{O_{i-1}}}{J_i - J_{i-1}}\bigl(J_{TS} - J_{i-1}\bigr)
+\end{align}
+Sekali lagi, jika karakteristik perairan terbuka hanya didefinisikan oleh sedikit titik data, metode interpolasi berorde lebih tinggi perlu digunakan.
+
+\section{Contoh}
+
+Mari kita pelajari proses ini menggunakan sebuah contoh. Sebagai masukan, kita memerlukan data yang tercantum pada Tabel~\ref{tab:44-2} yang dapat diturunkan dari hasil uji model atau dari estimasi tahanan dan propulsi sebagaimana yang telah kita bahas.
+
+Dengan data masukan yang diberikan, pertama-tama kita menghitung gaya dorong yang dibutuhkan:
+\[
+  T_{\text{required}} \;=\; \frac{R_T}{(1 - t)} \;=\; \frac{1450250\text{ N}}{1 - 0.1924} \;=\; 1795.71\text{ kN}
+\]
+Kecepatan maju untuk $v = 11.472\text{ m/s}$ diperoleh dari Persamaan (44.2).
+\[
+  v_A \;=\; (1 - w)\, v \;=\; (1 - 0.2309)\, 11.472\text{ m/s} \;=\; 8.823\text{ m/s}
+\]
+
+\begin{table}[H]
+  \centering
+  \caption{Contoh data masukan untuk perhitungan titik gerak sendiri pada satu kecepatan kapal}
+  \label{tab:44-2}
+  {\small\setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{@{}llr@{\quad}cccc@{}}
+    \toprule
+    \multicolumn{3}{c}{\textbf{Data tahanan dan propulsi}} & \multicolumn{4}{c}{\textbf{Data perairan terbuka propeler}} \\
+    \cmidrule(r){1-3} \cmidrule(l){4-7}
+    & & & $i$ & $J_i$ & $K_{T_i}$ & $10K_{Q_i}$ \\
+    \midrule
+    kecepatan kapal & $v$ & 11.472 m/s & \multicolumn{4}{c}{$\cdots$} \\
+    tahanan total & $R_T$ & 1450.250 kN & 28 & 0.6182 & 0.22329 & 0.36665 \\
+    fraksi pengurangan gaya dorong & $t$ & 0.1924 & 29 & 0.6303 & 0.21744 & 0.35901 \\
+    fraksi arus ikut & $w$ & 0.2309 & 30 & 0.6424 & 0.21155 & 0.35131 \\
+    efisiensi rotatif relatif & $\eta_R$ & 0.9939 & 31 & 0.6545 & 0.20563 & 0.34354 \\
+    diameter propeler & $D$ & 7.200 m & 32 & 0.6667 & 0.19968 & 0.33570 \\
+    massa jenis air laut & $\rho$ & 1026.021 kg/m$^3$ & 33 & 0.6788 & 0.19369 & 0.32779 \\
+    & & & 34 & 0.6909 & 0.18767 & 0.31981 \\
+    & & & 35 & 0.7030 & 0.18162 & 0.31177 \\
+    & & & 36 & 0.7152 & 0.17554 & 0.30366 \\
+    & & & \multicolumn{4}{c}{$\cdots$} \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Data parabola kebutuhan gaya dorong pada $v = 11.472\text{ m/s}$ dan $C_S = 0.43372$ serta koefisien gaya dorong perairan terbuka propeler}
+  \label{tab:44-3}
+  \begin{tabular}{ccccc}
+    \toprule
+    \multicolumn{5}{c}{\textbf{Koefisien gaya dorong yang dibutuhkan dan yang disediakan}} \\
+    \midrule
+    $i$ & $J_i$ & $J_i^2$ & $C_S J_i^2$ & $K_{T_i}$ \\
+    \midrule
+    \multicolumn{5}{c}{$\cdots$} \\
+    28 & 0.6182 & 0.38217 & 0.16577 & 0.22329 \\
+    29 & 0.6303 & 0.39728 & 0.17232 & 0.21744 \\
+    30 & 0.6424 & 0.41268 & 0.17900 & 0.21155 \\
+    31 & 0.6545 & 0.42837 & 0.18579 & 0.20563 \\
+    32 & 0.6667 & 0.44449 & 0.19280 & 0.19968 \\
+    33 & 0.6788 & 0.46077 & 0.19986 & 0.19369 \\
+    34 & 0.6909 & 0.47734 & 0.20705 & 0.18767 \\
+    35 & 0.7030 & 0.49421 & 0.21437 & 0.18162 \\
+    \multicolumn{5}{c}{$\cdots$} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Dengan hasil ini kita menghitung koefisien pembebanan gaya dorong ringkas $C_S$ (44.3).
+\[
+  C_S \;=\; \frac{T_{\text{required}}}{\rho D^2 v_A^2} \;=\; \frac{1795710\text{ N}}{1026.021\text{ kg/m}^3\; 7.2^2\text{ m}^2\; 8.823^2\text{ (m/s)}^2} \;=\; 0.43372
+\]
+Selanjutnya, kita menghitung nilai parabola kebutuhan gaya dorong $C_S J^2$ untuk kapal dengan menggunakan nilai $J_i$ dari data perairan terbuka pada Tabel~\ref{tab:44-2}. Tabel~\ref{tab:44-3} merangkum data parabola dan menampilkan kembali koefisien gaya dorong perairan terbuka $K_{T_i}$. Dengan membandingkan $C_S J_i^2$ dan $K_{T_i}$, kita menemukan bahwa untuk $i = 33$ koefisien gaya dorong yang dibutuhkan melampaui koefisien gaya dorong yang disediakan untuk pertama kalinya, yaitu $C_S J_{33}^2 > K_{T_{33}}$. Untuk $i - 1 = 32$ masih berlaku $C_S J_{32}^2 < K_{T_{32}}$. Akibatnya, titik gerak sendiri $J_T$ berada di antara $J_{32} = 0.6667$ dan $J_{33} = 0.6788$. Dengan bantuan rumus interpolasi (44.19) dan data untuk $i = 33$, kita peroleh
+\[
+  J_T \;=\; 0.6731
+\]
+Setelah memperoleh rasio maju $J_T$, Persamaan (44.20), (44.21), dan (44.22) menghasilkan koefisien gaya dorong, koefisien torsi, dan efisiensi perairan terbuka untuk titik gerak sendiri.
+\begin{align*}
+  J_T &\;=\; 0.6731 \\
+  K_T &\;=\; 0.1965 \\
+  K_{QT} &\;=\; 0.03315 \\
+  \eta_{OT} &\;=\; 0.6350
+\end{align*}
+Dengan data propeler pada titik gerak sendiri tersebut, prediksi daya untuk kecepatan yang diberikan dapat diselesaikan dengan mudah. Kita menggunakan Persamaan (44.6) hingga (44.10) dan menghitung
+\begin{align*}
+  &\text{laju putaran} & n &\;=\; \frac{v_A}{J_T D} \;=\; 1.8205\text{ s}^{-1} \;=\; 109.231\text{ rpm} \\
+  &\text{torsi pada kondisi belakang} & K_Q &\;=\; \frac{K_{QT}}{\eta_R} \;=\; 0.033353 \\
+  &\text{efisiensi belakang propeler} & \eta_B &\;=\; \eta_{OT}\eta_R \;=\; 0.6311 \\
+  &\text{torsi propeler} & Q &\;=\; \rho\, n^2\, D^5\, K_Q \;=\; 2194.54\text{ kNm} \\
+  &\text{daya kirim} & P_D &\;=\; 2\pi\, n\, Q \;=\; 25102.56\text{ kW} \\
+  &\text{efisiensi kuasi-propulsif} & \eta_D &\;=\; \eta_H\, \eta_{OT}\, \eta_R \;=\; 0.6627
+\end{align*}
+
+Proses yang dijelaskan dalam contoh ini diulangi untuk setiap kecepatan kapal yang ditinjau. Berdasarkan daya kirim yang diprediksi, daya rem mesin yang dibutuhkan dapat diturunkan bergantung pada efisiensi poros dan sistem roda gigi serta margin mesin dan margin laut (sea margin) yang sesuai.
+
+\subsection*{Daftar Pustaka}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Grigson, C. (1990). Screws working in behind and prediction of the performance of full ships. \textit{Journal of Ship Research}, 34(4):262--282.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Grigson, C. (1993). An accurate smooth friction line for use in performance prediction. In \textit{Transactions of The Royal Institution of Naval Architects (RINA)}, volume 135, pages 149--162. The Royal Institution of Naval Architects.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Grigson, C. (2000). A planar friction algorithm and its use in analysing hull resistance. In \textit{Transactions of The Royal Institution of Naval Architects (RINA)}, volume 142, pages 76--115. The Royal Institution of Naval Architects.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Holtrop, J. (2001). Extrapolation of propulsion tests for ships with appendages and complex propulsors. \textit{Marine Technology}, 38(3):145--157.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+ITTC (2017a). \textit{1978 ITTC performance prediction method}. International Towing Tank Conference, Recommended Procedures and Guidelines 7.5-02-03-01.4. Revision 4.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+ITTC (2017b). \textit{Predicting powering margins}. International Towing Tank Conference, Recommended Procedures and Guidelines 7.5-02-03-01.5. Revision 2.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Oosterveld, M. and van Oossanen, P. (1975). Further computer-analyzed data of the Wageningen B-screw series. \textit{International Shipbuilding Progress}, 22:251--261.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Schmiechen, M. (1991). The method of quasisteady propulsion and its trial on board the Meteor. Technical Report Report No. 1184/91, Versuchsanstalt f\"ur Wasserbau und Schiffbau, Berlin, Germany.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Schmiechen, M. (2009). 50 Years rational theory of propulsion -- Recent results and perspectives. In \textit{International Symposium on Marine Propulsion smp'09}, Trondheim, Norway.\par}
+
+\section*{Soal Belajar Mandiri}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Hitunglah data titik gerak sendiri untuk data pada Tabel~\ref{tab:44-2} dengan menerapkan kombinasi kecepatan kapal dan tahanan total berikut:
+  \begin{align*}
+    v &= 20\text{kn} & R_T &= 1072.76\text{ kn} \\
+    v &= 24\text{kn} & R_T &= 1818.65\text{ kn}
+  \end{align*}
+  \item Apa saja keunggulan uji variasi beban (load variation test) dibandingkan dengan uji propulsi tradisional (metode kontinental)?
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,367 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{10}
+\babSetup
+
+\setcounter{chapter}{9}
+\chapter{Boundary Layer Theory}
+\hdrBab{10}
+
+This chapter introduces the basic equations of boundary layer theory, which was originally proposed by Ludwig Prandtl in 1904 (see Prandtl et al., 1989). Together with the following three chapters, this is necessarily a fairly short treatise on this complex subject, which is still the topic of ongoing research. The most comprehensive text on boundary layer theory is the book by Schlichting and Gersten (2003). Hermann Schlichting (*1907 -- $\dagger$1982) was a student of Ludwig Prandtl. Another good reference is the book by Young (1989).
+
+We will first discuss some phenomena associated with the boundary layer and then return to the Navier-Stokes equations. By making certain assumptions on flow conditions in the boundary layer, we will derive the actual boundary layer equations.
+
+\section*{Learning Objectives}
+At the end of this chapter students will be able to:
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item discuss the concept of boundary layers
+  \item describe the differences between laminar and turbulent boundary layer flow
+  \item explain flow separation
+  \item work with dimensionless equations
+  \item derive the boundary layer equations
+\end{itemize}
+
+\section{Boundary Layer}
+\margintitle{Conundrum of viscous forces}
+In Section~7.2, we derived the dimensionless factors in the NSE~(7.27) and computed them for a 120~m long ship. The factor for the viscous forces equals the reciprocal value $1/\mathit{Re}$ of the Reynolds number. In the example, this viscous force factor is about $10^{-10}$ times smaller than the factors associated with other forces, which supports the notion that viscous forces possibly could be ignored in ship hydrodynamics. However, simply omitting the viscous forces leads to obviously erroneous resistance predictions.
+
+\margintitle{Boundary layer}
+Ludwig Prandtl solved this apparent dilemma by splitting the flow into two regions:
+\begin{itemize}[leftmargin=1.8em, itemsep=4pt]
+  \item A region close to the body which we call the boundary layer. Boundary layers cover solid surfaces and boundaries between fluids that do not completely mix (like air and water). Within this thin sheet of flow, viscous forces cannot be neglected, that is, $(1/\mathit{Re})\,\mathbf{\Delta}^*\underline{v}^*$ represents a noticeable force despite its small leading factor.
+  \item An exterior flow outside of the boundary layer where viscous forces can be neglected in most practical cases.
+\end{itemize}
+
+Basic properties of the boundary layer are discussed below.
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\columnwidth]{\subfix{figure/fig10-1-velocity-distribution}}
+  \caption{Basic properties of the velocity distribution in the boundary layer}
+  \label{fig:10-1}
+\end{figure}
+
+\subsection{Boundary layer thickness}
+\margintitle{Definition of boundary layer thickness}
+Figure~\ref{fig:10-1} shows the velocity distribution near a body surface. For convenience, we assume that the curvature of the surface is small and that the $x$-axis is parallel to the wall. With increasing distance $y$ from the wall, velocity grows continuously from zero to the exterior flow velocity $u_e$. Because there is no obvious break or knuckle in the velocity distribution, it is hard to determine where the boundary layer ends and the exterior flow begins. In experiments, we usually mark the outer edge of the boundary layer at a distance from the wall where the velocity $u$ reaches 99\% of the exterior flow velocity (Figure~\ref{fig:10-1}). The distance from the surface to the outer edge is called boundary layer thickness $\delta$.
+
+\margintitle{No slip condition}
+At the body surface, fluid molecules stick to the body. We call this the no slip condition of boundary layer theory. This assumption has been verified in experiments by observation and measurements.
+
+\subsection{Laminar and turbulent flow}
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.65\columnwidth]{\subfix{figure/fig10-2-candle-transition}}
+  \caption{Transition from laminar to turbulent flow of the air rising from a burning candle. Reproduced with kind permission by Dr.~Gary S.~Settles, Floviz, Inc.}
+  \label{fig:10-2}
+\end{figure}
+
+\margintitle{Laminar and turbulent flow}
+You have probably watched the rising smoke of a cigarette or from a candle which just got extinguished. The smoke forms a smooth band for some distance above the tip but soon starts meandering and then seems to break up in chaotic swirls and eddies. Figure~\ref{fig:10-2} visualizes the air flow above a burning candle. We clearly see the straight flow right above the flame. Apparently, the flow is stable and does not seem to be time dependent. We call this flow laminar, derived from the Latin word `lamina', which means `thin sheet.' After a short distance the flow starts swerving left and right before it becomes fully turbulent. In turbulent flow, fluid particles deviate from the general flow direction in seemingly random moves, sometimes even moving against the general flow for a short while. Therefore, turbulent flow is constantly changing over time. However, more often than not, we treat turbulent flow as steady by splitting the time dependent velocity $\underline{v}(t)$ into a mean velocity $\underline{\overline{v}}$ and a turbulent fluctuation $\underline{v}'(t)$: $\underline{v}(t) = \underline{\overline{v}} + \underline{v}'(t)$. For details see Chapter~8.
+
+\margintitle{Laminar flow}
+Boundary layer flows are laminar only for small local Reynolds numbers $\mathit{Re}_x < 500\,000$ (Fox and McDonald, 1998). The local Reynolds number $\mathit{Re}_x$ is based on the current position $x$ rather than on a fixed reference length $L$.
+\begin{equation}
+  \mathit{Re}_x = \frac{u_e\,x}{\nu} \qquad \text{local Reynolds number}
+  \label{eq:10-1}
+\end{equation}
+$\mathit{Re}_x$ changes along the body surface!
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig10-3-laminar-turbulent-flow}}
+  \caption{Flow characteristics of laminar and turbulent boundary layers}
+  \label{fig:10-3}
+\end{figure}
+
+In laminar boundary layers, the flow appears to be neatly stacked in tiers (see Figure~\ref{fig:10-3}(a)). There is neither momentum exchange with the exterior flow nor between the tiers.
+
+\margintitle{Laminar-turbulent transition}
+Under ideal conditions, a boundary layer can stay laminar beyond $\mathit{Re}_x > 500\,000$. However, every flow experiences a varying level of small disturbances, called preturbulence. Preturbulence, surface roughness, or obstacles on the surface may trigger the boundary layer to transition from laminar to turbulent flow at lower Reynolds numbers. With increasing local Reynolds number, the flow transitions from laminar to turbulent somewhere in the range $200\,000 < \mathit{Re}_x < 1\,000\,000$. The exact position depends on the amount of preturbulence, surface roughness, and other factors.
+
+\margintitle{Turbulent flow}
+For Reynolds numbers $\mathit{Re}_x > 500\,000$ the boundary layer is usually treated as turbulent (see Figure~\ref{fig:10-3}(b)). With turbulence, fluctuations in the transverse velocity $v$ -- though small overall -- become large enough to cause momentum exchange within the boundary layer and with the exterior flow. Transverse velocity must diminish close to the wall. Therefore, turbulent boundary layers usually have a laminar sublayer. In modern literature it is called viscous sublayer because it is governed by the viscosity of the fluid.
+
+\margintitle{Boundary layer thickness}
+Figure~\ref{fig:10-4} illustrates the development of a boundary layer over a flat plate. Its thickness is zero at the beginning of a plate and continuously grows toward the end of the plate. Note that we exaggerate the thickness in essentially all schematic drawings of the boundary layer in order to show what is happening in it. The boundary layer thickness at the stern of a ship is in the order of 1\% of the vessel's length.
+
+\setcounter{figure}{3}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig10-4-flat-plate-boundary-layer}}
+  \caption{Development of the boundary layer along a flat surface. Note that the outer limit of the boundary layer is not a streamline}
+  \label{fig:10-4}
+\end{figure}
+
+\margintitle{Laminar versus turbulent}
+Initially, the flow is laminar in the boundary layer. The formula given in Figure~\ref{fig:10-4} for the laminar boundary layer thickness $\delta_L$ reflects Blasius' solution of the boundary layer equations (Blasius, 1907). $\delta_L$ is a function of distance from the leading edge $x$ and the local Reynolds number $\mathit{Re}_x$. However, with increasing local Reynolds number $\mathit{Re}_x$, the boundary layer becomes unstable and transitions into a turbulent flow. The boundary layer thickens more quickly in a turbulent boundary layer. The equation stated in Figure~\ref{fig:10-4} for the turbulent boundary layer thickness $\delta_T$ is an approximate solution for moderate Reynolds numbers ($\approx 10^7$). It ignores the initial laminar part of the boundary layer.
+
+The exact line of transition is hard to predict because it depends not only on the local Reynolds number but also on preturbulence, surface roughness, and even the shape of the leading edge of the plate. Low preturbulence, smooth surface, and round leading edges tend to delay the transition.
+
+The distinction between laminar and turbulent boundary layers is essential in ship model testing. Boundary layers of full scale ships are turbulent due to the high Reynolds numbers ($\mathit{Re} > 10^8$) for ship flows. Naval architects must ensure that the boundary layer on a ship model is also turbulent. Otherwise, flow patterns observed on a model may not be comparable to those of the full scale vessel, rendering the model test results pretty much useless.
+
+\subsection{Flow separation}
+\margintitle{Separation}
+On curved surfaces we may encounter an additional flow feature called separation. It commonly occurs with blunt bodies like spheres. A well-designed ship hull should not suffer measurably from flow separation, especially with a working propeller at the stern.
+
+Water sticks to the hull surface. Therefore, the velocity tangential to the wall vanishes there: $u(y = 0) = 0$. Due to the viscosity, fluid sticking to the wall slows down fluid particles close to the wall. Those, in turn, will slow down neighboring particles. With increasing position $x$, the zone of slowed down particles stretches farther out into the flow. Consequently, the boundary layer thickens. The initially positive transverse derivative $\partial u/\partial y$ diminishes (Figure~\ref{fig:10-5}). Especially in regions where the exterior flow slows down ($\partial u_e/\partial x < 0$), the flow near but not quite at the wall stops as well. Eventually, the flow reaches a separation point with $\partial u/\partial y = 0$. Further downstream a region of separated flow develops in which the direction of flow is reversed.
+
+\setcounter{figure}{4}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig10-5-flow-separation}}
+  \caption{Development of velocity profile in the boundary layer along a curved surface with flow separation}
+  \label{fig:10-5}
+\end{figure}
+
+\margintitle{Effect on resistance}
+Shear stress in laminar boundary layers is smaller than shear stress in turbulent boundary layers. As a consequence, frictional resistance is lower for laminar boundary layers. However, the latter are more prone to flow separation. Within a region of separated flow, pressure is not rebuilt to the levels at the bow of a vessel, which causes a significant increase in viscous pressure resistance. Turbulent boundary layers withstand separation better because the momentum exchange with the exterior flow replenishes energy lost to friction. With delayed separation, pressure is rebuilt over a larger portion of the hull surface. As a consequence, the total viscous resistance for turbulent boundary layers with less or no separation in many cases is smaller than the total viscous resistance of laminar boundary layers.
+
+\section{Simplifying Assumptions}
+\margintitle{Two-dimensional flow}
+Exterior flow and boundary layer flow must satisfy the principles of conservation of mass and momentum. Therefore, continuity and Navier-Stokes equations apply to both boundary layer and exterior flow. For our discussion of the boundary layer, we restrict ourselves to two-dimensional, incompressible flow in the $x$-$y$--plane. Two dimensional flow simply means that the same flow field is observed in any plane with constant $z$ coordinate. Consequently, derivatives in $z$-direction vanish and the velocity vector becomes $\underline{v} = (u, v)^T$.
+
+\margintitle{Incompressible, steady 2D-flow}
+We assume here that the fluid is incompressible and hence the density $\rho$ is constant. Consequently, the continuity equation~(5.12) reduces to the requirement that the divergence of the velocity vanishes:
+\begin{equation}
+  \underline{\nabla}^T \underline{v} = 0
+  \tag{7.1}
+\end{equation}
+The Navier-Stokes equations for incompressible flow of a Newtonian fluid read as
+\begin{equation}
+  \frac{\partial \underline{v}}{\partial t} + \left(\underline{v}^T \underline{\nabla}\right)\underline{v} = \underline{f} - \frac{1}{\rho}\underline{\nabla}p + \nu\mathbf{\Delta}\underline{v}
+  \tag{7.12}
+\end{equation}
+We further assume that the flow is steady, which eliminates the first term in Equation~(7.12):
+\begin{equation}
+  \frac{\partial \underline{v}}{\partial t} = 0 \qquad \text{for steady flow}
+  \label{eq:10-2}
+\end{equation}
+
+Restating continuity and Navier-Stokes equations in components for two-dimensional, incompressible, steady flow yields:
+\begin{equation}
+  \begin{aligned}
+    \frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} &= 0 && \text{2D continuity equation} \\
+    u\frac{\partial u}{\partial x} + v\frac{\partial u}{\partial y} &= f_x - \frac{1}{\rho}\frac{\partial p}{\partial x} + \nu\mathbf{\Delta}u && x\text{-component of 2D NSE} \\
+    u\frac{\partial v}{\partial x} + v\frac{\partial v}{\partial y} &= f_y - \frac{1}{\rho}\frac{\partial p}{\partial y} + \nu\mathbf{\Delta}v && y\text{-component of 2D NSE}
+  \end{aligned}
+  \label{eq:10-3}
+\end{equation}
+Unfortunately, this system of nonlinear, partial differential equations is very difficult to solve.
+
+\margintitle{2D conservation of mass and momentum equations}
+Following Prandtl's ideas, we will eliminate some terms in Equations~\eqref{eq:10-3}. For details see Schlichting and Gersten (2003, Chapter~7). In order to decide which terms are of lesser importance, we have to determine their relative magnitude. This is best done by studying the dimensionless equivalent of Equations~\eqref{eq:10-3}. External flow speed $u_e$, length of body $L$, gravitational acceleration $g$, and twice the dynamic pressure $\rho u_e^2$ serve as reference quantities. Following the process illustrated in Section~7.2, we get the two-dimensional conservation of mass and momentum equations of steady, incompressible flow in dimensionless form:
+\begin{equation}
+  \begin{aligned}
+    \frac{\partial u^*}{\partial x^*} + \frac{\partial v^*}{\partial y^*} &= 0 \\
+    u^*\frac{\partial u^*}{\partial x^*} + v^*\frac{\partial u^*}{\partial y^*} &= \frac{1}{\mathit{Fr}^2} f_x^* - \mathit{Eu}\frac{\partial p^*}{\partial x^*} + \frac{1}{\mathit{Re}}\left(\frac{\partial^2 u^*}{\partial x^{*2}} + \frac{\partial^2 u^*}{\partial y^{*2}}\right) \\
+    u^*\frac{\partial v^*}{\partial x^*} + v^*\frac{\partial v^*}{\partial y^*} &= \frac{1}{\mathit{Fr}^2} f_y^* - \mathit{Eu}\frac{\partial p^*}{\partial y^*} + \frac{1}{\mathit{Re}}\left(\frac{\partial^2 v^*}{\partial x^{*2}} + \frac{\partial^2 v^*}{\partial y^{*2}}\right)
+  \end{aligned}
+  \label{eq:10-4}
+\end{equation}
+
+\margintitle{Geometric relationships}
+The longitudinal coordinate $x^* = x/L$ is pointing along the body contour, whereas the transverse coordinate $y^* = y/L$ is pointing in normal direction to the body surface. Although we use Cartesian coordinates in the equation, $x^*$ and $y^*$ may also be read as more general curvilinear coordinates. The longitudinal coordinate $x$ takes values between zero and the reference length $L$. Consequently, the dimensionless coordinate $x^*$ ranges from zero to one. We say the magnitude of a dimensionless coordinate $x^*$ is of order one.
+\begin{equation}
+  x^* \sim 1
+  \label{eq:10-5}
+\end{equation}
+The transverse coordinate $y^* = y/L$ grows from zero up to the boundary layer thickness $\delta^* = \delta/L$. We conclude that $y^*$ is of the same order of magnitude as the boundary layer thickness $\delta^*$.
+\begin{equation}
+  y^* \sim \delta^*
+  \label{eq:10-6}
+\end{equation}
+
+\margintitle{Longitudinal velocity and derivatives}
+The longitudinal velocity $u$ reaches the value $u_e$ at the outer edge of the boundary layer. Consequently, the dimensionless longitudinal velocity $u^* = u/u_e$ is also of order one.
+\begin{equation}
+  u^* \sim 1
+  \label{eq:10-7}
+\end{equation}
+We further assume that the magnitude of $u^*$ remains of the same order along the body. This implies that the derivative $\partial u^*/\partial x^*$ must be of order one as well:
+\begin{align}
+  u^* &\approx x^*\,\frac{\partial u^*}{\partial x^*} \label{eq:10-8} \\
+  \text{order of magnitude} \quad \sim 1 &\approx \sim 1 \cdot 1 \notag
+\end{align}
+Otherwise the velocity would grow beyond magnitude one. In practice this means that the body surface changes only gradually and has no sharp corners. With both $\partial u^*/\partial x^*$ and $x^*$ of magnitude one, the second order derivative $\partial^2 u^*/\partial x^{*2}$ will be of magnitude one as well.
+
+The transverse derivative of the horizontal velocity $\partial u^*/\partial y^*$ must be of magnitude $1/\delta^*$ in order for the velocity $u$ to grow from zero at the wall (no-slip condition) to its full value at the outer edge of the boundary layer:
+\begin{align}
+  u^* &\approx y^*\,\frac{\partial u^*}{\partial y^*} \label{eq:10-9} \\
+  \text{order of magnitude} \quad \sim 1 &\approx \sim \delta^*\,\frac{1}{\delta^*} = 1 \notag
+\end{align}
+Then, since the transverse distance $y^*$ is of magnitude $\delta^*$, the second order transverse derivative $\partial^2 u^*/\partial y^{*2}$ must be of magnitude $1/\delta^{*2}$:
+\begin{align}
+  \frac{\partial u^*}{\partial y^*} &\approx y^*\,\frac{\partial^2 u^*}{\partial y^{*2}} \label{eq:10-10} \\
+  \text{order of magnitude} \quad \sim \frac{1}{\delta^*} &\approx \sim \delta^*\,\frac{1}{\delta^{*2}} = \frac{1}{\delta^*} \notag
+\end{align}
+
+\margintitle{Transverse velocity and derivatives}
+The transverse velocity $v^*$ vanishes at the wall (no flow through wall). From the dimensionless continuity equation follows that $\partial u^*/\partial x^*$ and $\partial v^*/\partial y^*$ must be of the same order of magnitude (one).
+\begin{align}
+  \frac{\partial u^*}{\partial x^*} + \frac{\partial v^*}{\partial y^*} &= 0 \label{eq:10-11} \\
+  \sim 1 - \sim 1 &= 0 \notag
+\end{align}
+With the derivative in $y^*$-direction being of order one, the transverse velocity $v^*$ will be of the same order as dimensionless boundary layer thickness $\delta^* = \delta/L$.
+\begin{align}
+  v^* &\approx y^*\,\frac{\partial v^*}{\partial y^*} \label{eq:10-12} \\
+  \text{order of magnitude} \quad \sim \delta^* &\approx \sim \delta^*\,1 = \delta^* \notag
+\end{align}
+With $v^*$ of magnitude $\delta^*$ and $x^*$ of magnitude one, its derivative $\partial v^*/\partial x^*$ will be of magnitude $\delta^*$.
+\begin{align}
+  v^* &\approx x^*\,\frac{\partial v^*}{\partial x^*} \label{eq:10-13} \\
+  \text{order of magnitude} \quad \sim \delta^* &\approx \sim 1\;\delta^* = \delta^* \notag
+\end{align}
+Its second order derivative $\partial^2 v^*/\partial x^{*2}$ will also be of magnitude $\delta^*$:
+\begin{align}
+  \frac{\partial v^*}{\partial x^*} &\approx x^*\,\frac{\partial^2 v^*}{\partial x^{*2}} \label{eq:10-14} \\
+  \text{order of magnitude} \quad \sim \delta^* &\approx \sim 1\;\delta^* = \delta^* \notag
+\end{align}
+
+\margintitle{Relative magnitude of terms}
+Now that you are thoroughly confused, let's rewrite first the longitudinal conservation of momentum Equation~\eqref{eq:10-4} and note underneath each term the order of magnitude we found in the paragraphs above.
+\begin{align}
+  u^*\frac{\partial u^*}{\partial x^*} + v^*\frac{\partial u^*}{\partial y^*} &= \frac{1}{\mathit{Fr}^2}\,f_x^* - \mathit{Eu}\,\frac{\partial p^*}{\partial x^*} + \frac{1}{\mathit{Re}}\left(\frac{\partial^2 u^*}{\partial x^{*2}} + \frac{\partial^2 u^*}{\partial y^{*2}}\right) \label{eq:10-15} \\
+  \sim 1 \cdot 1 + \delta^*\,\frac{1}{\delta^*} &\approx \sim 0 \phantom{\,f_x^*} - 1 \phantom{\,\frac{\partial p^*}{\partial x^*}} + \delta^{*2}\left(1 + \frac{1}{\delta^{*2}}\right) \notag
+\end{align}
+Obviously, the left-hand side representing the $x$-component of the inertia force is of magnitude one. The right-hand side of Equation~\eqref{eq:10-15} is equivalent to the sum of external forces in $x$-direction.
+
+We know from observation that the boundary layer thickness is small compared with the length of a body, i.e.\ $\delta \ll L$ or $\delta^* \ll 1$. Accordingly, the second term dominates the first term in the parentheses on the right-hand side:
+\[
+  \frac{1}{\delta^{*2}} \gg 1
+\]
+However, the components of an external force may not be larger than one in magnitude. Otherwise, the equality cannot be maintained in Equation~\eqref{eq:10-15}. As a consequence, the inverse of the Reynolds number must be of small magnitude to reduce the viscous forces to magnitude one.
+\begin{equation}
+  \frac{1}{\mathit{Re}} \sim \delta^{*2} \qquad \text{or} \qquad \delta^* \sim \frac{1}{\sqrt{\mathit{Re}}}
+  \label{eq:10-16}
+\end{equation}
+In turn, the dimensionless boundary layer thickness is proportional to the square root of the inverse Reynolds number. We will come back to this important conclusion. Note that for the limit case $\mathit{Re} \to \infty$, the boundary layer vanishes as $\lim_{\mathit{Re}\to\infty} \delta = 0$. This applies to a hypothetical, inviscid fluid.
+
+Before we simplify this equation, we repeat the process for the $y$-component of the conservation of momentum equation, assuming the same relationship between Reynolds number and boundary layer thickness.
+\begin{align}
+  u^*\frac{\partial v^*}{\partial x^*} + v^*\frac{\partial v^*}{\partial y^*} &= \frac{1}{\mathit{Fr}^2}\,f_y^* - \mathit{Eu}\,\frac{\partial p^*}{\partial y^*} + \frac{1}{\mathit{Re}}\left(\frac{\partial^2 v^*}{\partial x^{*2}} + \frac{\partial^2 v^*}{\partial y^{*2}}\right) \label{eq:10-17} \\
+  \sim 1\;\delta^* + \delta^*\;1 &\approx \sim 0 \phantom{\,f_y^*} - 1 \phantom{\,\frac{\partial p^*}{\partial y^*}} + \delta^{*2}\left(\delta^* + \frac{1}{\delta^*}\right) \notag
+\end{align}
+Again, inertia force and viscous force are of the same magnitude. However, the $y$-components are of magnitude $\delta^* \ll 1$, which renders them considerably smaller than their $x$-direction counterparts.
+
+\margintitle{Assumptions of boundary layer theory}
+Based on these observations, Prandtl formulated his basic assumptions of boundary layer theory:
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=4pt]
+  \item \margintitle{Boundary layer must be thin}
+  The boundary layer is thin, i.e.
+  \begin{equation}
+    \delta \ll x \le L
+    \label{eq:10-18}
+  \end{equation}
+
+  \item \margintitle{No-slip condition}
+  Fluid sticks to the wall, i.e.
+  \begin{equation}
+    u = 0 \qquad \text{for } y = 0, \text{ no-slip condition}
+    \label{eq:10-19}
+  \end{equation}
+
+  \item Flow speed changes rapidly across the boundary layer from 0 at the wall (no-slip condition~\eqref{eq:10-19}) to the exterior flow speed at the boundary layer thickness $\delta$. This means the derivative of the flow speed in direction normal to the wall is large.
+  \begin{equation}
+    \frac{\partial u}{\partial y} \sim \frac{u_e}{\delta} \qquad \text{is large}
+    \label{eq:10-20}
+  \end{equation}
+
+  \item \margintitle{Slope and curvature of body are small}
+  Flow speed changes slowly along $x$ so that
+  \begin{equation}
+    \frac{\partial u}{\partial x} \sim \frac{u_e}{L} \qquad \text{is moderate}
+    \label{eq:10-21}
+  \end{equation}
+
+  \item The second order derivative of $u$ with respect to $x$ is negligible compared with its second order derivative with respect to $y$:
+  \begin{equation}
+    \frac{\partial^2 u}{\partial x^2} \ll \frac{\partial^2 u}{\partial y^2}
+    \label{eq:10-22}
+  \end{equation}
+
+  \item Transverse velocity $v$ and its $x$-derivatives are small within the boundary layer
+  \begin{equation}
+    v \sim u_e\frac{\delta}{L} \qquad\quad \frac{\partial v}{\partial x} \sim u_e\frac{\delta}{L^2} \qquad\quad \frac{\partial^2 v}{\partial x^2} \sim u_e\frac{\delta}{L^3}
+    \label{eq:10-23}
+  \end{equation}
+
+  \item The $y$-derivatives of the transverse velocity are moderate to large:
+  \begin{equation}
+    \frac{\partial v}{\partial y} \sim \frac{u_e}{L} \qquad \text{and} \qquad \frac{\partial^2 v}{\partial y^2} \sim \frac{u_e}{L\delta}
+    \label{eq:10-24}
+  \end{equation}
+
+  \item \margintitle{Body forces will be ignored}
+  In addition, we will ignore the effect of gravity on the boundary layer flow. In a control volume completely filled with incompressible fluid, gravity forces and hydrostatic forces are in equilibrium. When we omit the gravity forces in Equation~\eqref{eq:10-3}, the pressure $p$ is understood to be the dynamic pressure only.
+\end{enumerate}
+
+In the next section, the assumptions of boundary layer theory are employed to derive the simplified boundary layer equations.
+
+\section{Boundary Layer Equations}
+\margintitle{Two-dimensional flow}
+We start again with the two-dimensional continuity equation and Navier-Stokes equations for steady, incompressible flow~\eqref{eq:10-3}. The body forces $f_x$ and $f_y$ are omitted based on the facts that the gravity force is the only body force of interest and that it may be neglected according to assumption No.~8. Some terms are annotated to indicate whether they are small or very small based on the assumptions of boundary layer theory above.
+\begin{equation}
+  \begin{aligned}
+    \frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} &= 0 \qquad \text{2D continuity equation} \\[6pt]
+    u\frac{\partial u}{\partial x} + v\frac{\partial u}{\partial y} &= -\frac{1}{\rho}\frac{\partial p}{\partial x} + \nu\,\tikz[baseline=(X.base)]{\node[inner sep=1pt](X){$\displaystyle\frac{\partial^2 u}{\partial x^2}$};\draw[->](X.south west)--(X.north east) node[above right, inner sep=1pt, font=\scriptsize]{very small};} + \nu\frac{\partial^2 u}{\partial y^2} \\[8pt]
+    \tikz[baseline=(X.base)]{\node[inner sep=1pt](X){$\displaystyle u\frac{\partial v}{\partial x}$};\draw[->](X.south west)--(X.north east) node[above right, inner sep=1pt, font=\scriptsize]{small};} + \tikz[baseline=(X.base)]{\node[inner sep=1pt](X){$\displaystyle v\frac{\partial v}{\partial y}$};\draw[->](X.south west)--(X.north east) node[above right, inner sep=1pt, font=\scriptsize]{small};} &= -\frac{1}{\rho}\frac{\partial p}{\partial y} + \nu\,\tikz[baseline=(X.base)]{\node[inner sep=1pt](X){$\displaystyle\frac{\partial^2 v}{\partial x^2}$};\draw[->](X.south west)--(X.north east) node[above right, inner sep=1pt, font=\scriptsize]{very small};} + \nu\,\tikz[baseline=(X.base)]{\node[inner sep=1pt](X){$\displaystyle\frac{\partial^2 v}{\partial y^2}$};\draw[->](X.south west)--(X.north east) node[above right, inner sep=1pt, font=\scriptsize]{small};}
+  \end{aligned}
+  \label{eq:10-25}
+\end{equation}
+
+\margintitle{2D boundary layer equations}
+Finally, omitting all terms that are labeled `small' or `very small,' we obtain the two-dimensional boundary layer equations
+\begin{align}
+  \frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} &= 0 \qquad \text{2D continuity equation} \label{eq:10-26} \\
+  u\frac{\partial u}{\partial x} + v\frac{\partial u}{\partial y} &= -\frac{1}{\rho}\frac{\partial p}{\partial x} + \nu\frac{\partial^2 u}{\partial y^2} \label{eq:10-27} \\
+  0 &= -\frac{1}{\rho}\frac{\partial p}{\partial y} \label{eq:10-28}
+\end{align}
+This set of coupled partial differential equations is much less complex than the original Navier-Stokes equations~\eqref{eq:10-3}. However, the set is still nonlinear due to the convection terms on the left-hand side of the conservation of momentum equation~\eqref{eq:10-27}. An analytic solution is not known for general cases, but this set of equations can be integrated numerically. Schlichting and Gersten (2003, Chapter~23) provides an overview and further details may be found in Krause (1967).
+
+Blasius (1907) solved the equations by transformation and series expansion for the case of a flat plate. An English version of his text can be found in Blasius (1950). We will study the case of a flat plate in Chapter~12.
+
+\margintitle{Pressure is constant across thin boundary layers}
+However, without actually solving Equations~\eqref{eq:10-26} through~\eqref{eq:10-28}, we may already draw an important conclusion. Take a closer look at the $y$-component of the conservation of momentum equation~\eqref{eq:10-28}! It states that the derivative of pressure vanishes across the boundary layer:
+\begin{equation}
+  0 = \frac{\partial p}{\partial y} \qquad \text{or} \qquad p(y) = \text{const.} \quad \text{across boundary layer}
+  \label{eq:10-29}
+\end{equation}
+In other words, the pressure does not change across the boundary layer. As a consequence, the pressure of the exterior flow will also act on the body surface.
+
+This conclusion is important because it allows us to derive pressure forces from exterior flow solutions, which we may compute by neglecting viscous effects. This is still far from trivial and we will discuss some basics later on. Of course, you have to remember that this will yield useful results only as long as the boundary layer is thin.
+
+Next, we will apply the mass and momentum conservation principles to a piece of the boundary layer to study the relationship between flow velocities governed by Equations~\eqref{eq:10-26}--\eqref{eq:10-28} and the shear stress acting on the wall. Knowing the shear stress will enable us to compute the frictional resistance.
+
+\subsection*{References}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Blasius, H. (1907). \textit{Grenzschichten in Fl\"ussigkeiten mit kleiner Reibung}. PhD thesis, Universit\"at G\"ottingen.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Blasius, H. (1950). The boundary layers in fluids with little friction. Technical Report TM-1256, National Advisory Committee for Aeronautics (NACA). Translation of Blasius (1908). Grenzschichten in Fl\"ussigkeiten mit kleiner Reibung. \textit{Zeitschrift f\"ur Mathematik und Physik}, 56(2):1--37.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Fox, R. and McDonald, A. (1998). \textit{Introduction to Fluid Mechanics}. John Wiley \& Sons, New York, NY.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Krause, E. (1967). Numerical solution of the boundary-layer equations. \textit{AIAA Journal}, 5(7):1231--1237. doi: 10.2514/3.4176.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Prandtl, L., Oswatitsch, K., and Wieghardt, K. (1989). \textit{F\"uhrer durch die Str\"omungslehre}. Friedrich Vieweg \& Sohn, Braunschweig/Wiesbaden, ninth edition. Verbesserte und erweiterte Auflage.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Schlichting, H. and Gersten, K. (2003). \textit{Boundary-layer theory}. Springer-Verlag, Berlin, Heidelberg, New York, eigth edition. Corrected printing.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Young, A. (1989). \textit{Boundary layers}. AIAA Education Series. American Institute of Aeronautics and Astronautics (AIAA), Washington, DC.\par}
+
+\section*{Self Study Problems}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item How is the outer limit of the boundary layer determined in experiments?
+  \item Discuss the differences of laminar and turbulent boundary layers and their effect on resistance.
+  \item What characterizes the separation point?
+  \item Summarize the assumptions of boundary layer theory.
+  \item Explain under which conditions and why we may assume that the pressure is constant across the boundary layer.
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,501 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{39}
+\babSetup
+
+\setcounter{chapter}{38}
+\chapter{Teori Foil Tipis -- Sifat-Sifat Aliran Angkat}
+\hdrBab{39}
+
+Dengan diketahuinya koefisien $A_n$ ($n = 0, 1, 2, \dots$), kekuatan vorteks dapat dihitung dengan Persamaan~(38.17) pada semua titik di sepanjang tali busur (chord) sebuah foil. Hal tersebut selanjutnya menentukan potensial gangguan $\phi_{23}$ untuk aliran angkat. Kita sangat berkepentingan terhadap gaya angkat yang bekerja pada foil. Bab ini memanfaatkan penyelesaian masalah nilai batas foil tipis untuk mendefinisikan dan mengkuantifikasi sifat-sifat penting foil pengangkat.
+
+\section*{Tujuan Pembelajaran}
+Setelah mempelajari bab ini, mahasiswa diharapkan mampu:
+\begin{itemize}
+  \item memahami distribusi tekanan dan kondisi aliran masuk bebas kejut (shock-free entry)
+  \item menghitung koefisien gaya angkat
+  \item menghitung sudut serang ideal
+\end{itemize}
+
+\section{Gaya Angkat dan Koefisien Gaya Angkat}
+\margintitle{Persamaan Bernoulli terlinearisasi}
+Dalam pembahasan kita mengenai aliran di atas foil tipis simetris (lihat Subbab~37.2), kita telah menurunkan selisih tekanan antara tekanan lokal $p$ dan tekanan acuan $p_0$ dari persamaan Bernoulli terlinearisasi.
+\begin{equation}
+  p - p_0 = \rho\, v_0 \frac{\partial \phi_1}{\partial x} \qquad \text{aliran perpindahan}
+  \tag{37.20}
+\end{equation}
+Dengan mengikuti argumen yang sama yang menghasilkan Persamaan~(37.20), dapat disimpulkan bahwa pada masalah aliran angkat, selisih tekanan merupakan fungsi dari kecepatan gangguan horizontal $\partial \phi_{23}/\partial x$.
+\begin{equation}
+  p - p_0 = \rho\, v_0 \frac{\partial \phi_{23}}{\partial x} \qquad \text{aliran angkat}
+  \label{eq:39-1}
+\end{equation}
+
+\margintitle{Tekanan pada kontur foil}
+Dalam batas-batas teori foil tipis, kecepatan horizontal $u_{23}$ yang terinduksi pada foil sama dengan setengah kekuatan vorteks.
+\begin{equation}
+  u_{23}^{\pm}(x, y = \pm 0) = \frac{\partial \phi_{23}}{\partial x} = \mp \frac{\gamma(x)}{2} \qquad \text{untuk } x \in [-c/2, c/2]
+  \tag{38.11}
+\end{equation}
+Berdasarkan hasil ini, tekanan pada permukaan atas dan bawah foil diturunkan dari Persamaan~(\ref{eq:39-1})
+\begin{align}
+  p^+ - p_0 &= -\rho\, v_0 \frac{\gamma}{2} && \text{untuk } y = +0 \label{eq:39-2} \\
+  p^- - p_0 &= +\rho\, v_0 \frac{\gamma}{2} && \text{untuk } y = -0 \label{eq:39-3}
+\end{align}
+Selisih tekanan antara sisi bawah dan sisi atas menjadi
+\begin{equation}
+  \Delta p = p^- - p^+ = +\rho\, v_0\, \gamma \qquad \text{untuk } y = 0
+  \label{eq:39-4}
+\end{equation}
+
+\margintitle{Koefisien tekanan}
+Pembagian persamaan-persamaan di atas dengan tekanan dinamis menghasilkan koefisien tekanan untuk sisi atas dan sisi bawah foil serta selisih tekanannya.
+\begin{align}
+  C_p^+ &= \frac{p^+ - p_0}{\dfrac{1}{2}\rho\, v_0^2} = -\frac{\gamma}{v_0} && \text{untuk } y = +0 \label{eq:39-5} \\
+  C_p^- &= \frac{p^- - p_0}{\dfrac{1}{2}\rho\, v_0^2} = +\frac{\gamma}{v_0} && \text{untuk } y = -0 \label{eq:39-6} \\
+  \Delta C_p &= C_p^- - C_p^+ = +2\frac{\gamma}{v_0} && \text{untuk } y = 0 \label{eq:39-7}
+\end{align}
+
+\margintitle{Gaya angkat dari tekanan}
+Mengintegralkan selisih tekanan sepanjang foil menghasilkan gaya angkat.
+\begin{equation}
+  \underline{F}_p = \int_{-c/2}^{c/2} \Delta p\, \underline{n}\, \mathrm{d}\xi
+  \label{eq:39-8}
+\end{equation}
+Vektor normal $\underline{n}$ diturunkan dari kemiringan garis lengkung (camber) (lihat Gambar~36.8).
+\begin{equation}
+  \underline{n} = \frac{1}{\sqrt{1 + \left(\dfrac{\mathrm{d}f_m}{\mathrm{d}x}\right)^2}} \begin{pmatrix} -\dfrac{\mathrm{d}f_m}{\mathrm{d}x} \\[8pt] 1 \end{pmatrix}
+  \label{eq:39-9}
+\end{equation}
+
+\margintitle{Gaya pada pelat datar}
+Tinjau kasus sebuah pelat datar. Lengkungan (camber)-nya bernilai nol dan vektor normalnya menyederhana menjadi $\underline{n} = (0, 1)^T$. Komponen-$x$ dari gaya tekanan lenyap, dan komponen-$y$ tegak lurus terhadap pelat.
+\begin{equation}
+  F_y = \int_{-c/2}^{c/2} \Delta p\, \mathrm{d}\xi
+  \label{eq:39-10}
+\end{equation}
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig39-1-leading-edge-suction}}
+  \caption{Efek isapan tepi depan (leading edge suction) untuk pelat tipis pada sudut serang $\alpha$}
+  \label{fig:39-1}
+\end{figure}
+
+Memasukkan Persamaan~(\ref{eq:39-4}) menghasilkan
+\begin{equation}
+  F_y = \rho\, v_0 \int_{-c/2}^{c/2} \gamma(\xi)\, \mathrm{d}\xi
+  \label{eq:39-11}
+\end{equation}
+Jika pelat beroperasi pada sudut serang $\alpha$, kita memperoleh gaya angkat $\mathrm{d}\tilde{L}$ yang tegak lurus terhadap aliran datang dan gaya hambat $\mathrm{d}\tilde{D}$ yang sejajar dengan aliran datang $v_0$.
+\begin{align}
+  \tilde{D} &= F_y \sin(\alpha) \label{eq:39-12} \\
+  \tilde{L} &= F_y \cos(\alpha) \label{eq:39-13}
+\end{align}
+
+\margintitle{Isapan tepi depan}
+Hal ini tampak bertentangan dengan teorema gaya angkat Kutta-Joukowsky. Untuk aliran tak-viskos (inviscid), kita mengharapkan gaya hambat lenyap, dan gaya angkat seharusnya tegak lurus terhadap aliran datang. Namun, kita menurunkan gaya tekanan~(\ref{eq:39-11}) yang bekerja tegak lurus terhadap pelat. Jelas ada sesuatu yang kurang tepat. Entah teorema gaya angkat Kutta-Joukowsky tidak berlaku, atau integrasi tekanan kita kehilangan suatu komponen gaya. Sepintas, Anda dapat berargumen bahwa tidak mungkin ada gaya tekanan di sepanjang tepi pelat yang tipis tak terhingga karena tidak ada luasan dengan vektor normal sepanjang tepi tersebut tempat tekanan bekerja. Namun, argumen ini keliru. Pelajari grafik kiri atas pada Gambar~38.2! Kekuatan vorteks $\gamma$ menjadi tak terhingga di tepi depan ($\varphi = 0$) apabila koefisien deret $A_0$ tidak bernilai nol. Kekuatan vorteks yang tak terhingga menghasilkan selisih tekanan yang tak terhingga $\Delta p \longrightarrow \infty$ di tepi depan (Gambar~\ref{fig:39-1}). Luasan yang kecil tak terhingga dikalikan dengan tekanan yang besar tak terhingga dapat menciptakan suatu gaya berhingga $F_{\text{l.e.s}}$, yang bekerja sepanjang pelat dan sepenuhnya mengompensasi gaya hambat semu $\tilde{D}$. Efek ini dikenal sebagai isapan tepi depan (leading edge suction). Gaya isapan tepi depan yang sebenarnya $F_{\text{l.e.s}}$ dapat dihitung dengan pemetaan konformal. Hal ini berada di luar cakupan buku ini, tetapi pembaca yang berminat dapat menemukannya dalam buku teks aerodinamika standar seperti Katz dan Plotkin (2001).
+
+\margintitle{Gaya angkat}
+Dengan memperhitungkan gaya koreksi isapan tepi depan, gaya angkat (tegak lurus terhadap aliran datang) sama dengan gaya tekanan transversal $F_y$.
+\begin{equation}
+  L = \rho\, v_0 \int_{-c/2}^{c/2} \gamma(\xi)\, \mathrm{d}\xi
+  \label{eq:39-14}
+\end{equation}
+Hal ini pada gilirannya harus bersesuaian dengan teorema gaya angkat Kutta-Joukowsky~(15.14).
+\begin{equation}
+  L = \rho\, v_0\, \Gamma
+  \label{eq:39-15}
+\end{equation}
+
+\margintitle{Sirkulasi}
+Perbandingan antara Persamaan~(\ref{eq:39-14}) dan~(\ref{eq:39-15}) menghasilkan hubungan antara sirkulasi $\Gamma$ dan kekuatan vorteks $\gamma$:
+\begin{equation}
+  \Gamma = \int_{-c/2}^{c/2} \gamma(\xi)\, \mathrm{d}\xi
+  \label{eq:39-16}
+\end{equation}
+Pada Bab~38 kita menyatakan distribusi vorteks sebagai deret Glauert dan menghubungkan koefisien-koefisien deret tersebut dengan geometri foil. Kita mengganti variabel integrasi $\xi$ pada Persamaan~(\ref{eq:39-16}) dengan $\varphi$~(37.28), menyesuaikan batas-batas integrasi menurut Persamaan~(38.19), dan mensubstitusikan ekspansi deret~(38.17) untuk kekuatan vorteks $\gamma(\xi)$.
+\begin{align*}
+  \Gamma &= \int_0^\pi \gamma(\varphi) \frac{c}{2} \sin(\varphi)\, \mathrm{d}\varphi \\
+  &= \int_0^\pi \left[ A_0 \frac{1 + \cos(\varphi)}{\sin(\varphi)} + \sum_{n=1}^{\infty} A_n \sin(n\varphi) \right] \sin(\varphi)\mathrm{d}\varphi
+\end{align*}
+Selanjutnya, integral tersebut dipisahkan menjadi beberapa bagian.
+\[
+  \Gamma = c\, v_0\, A_0 \int_0^\pi \left[ 1 + \cos(\varphi) \right] \mathrm{d}\varphi + c\, v_0 \sum_{n=1}^{\infty} A_n \int_0^\pi \sin(n\varphi) \sin(\varphi)\mathrm{d}\varphi
+\]
+Integral-integral yang tersisa berbentuk standar dan memberikan hasil-hasil berikut:
+\begin{gather}
+  \int_0^\pi \left[ 1 + \cos(\varphi) \right] \mathrm{d}\varphi = \pi \label{eq:39-17} \\
+  \int_0^\pi \sin(n\varphi) \sin(\varphi)\mathrm{d}\varphi = \begin{cases} \dfrac{\pi}{2} & \text{untuk } n = 1 \\[8pt] 0 & \text{untuk } n \neq 1 \end{cases} \label{eq:39-18}
+\end{gather}
+Karena semua integral lenyap untuk $n > 1$, hanya dua suku pertama dari ekspansi deret yang tersisa.
+\begin{equation}
+  \Gamma = c\, v_0\, A_0\, \pi + c\, v_0\, A_1 \frac{\pi}{2} = c\, v_0\, \pi \left[ A_0 + \frac{A_1}{2} \right]
+  \label{eq:39-19}
+\end{equation}
+
+\margintitle{Koefisien gaya angkat}
+Sebagai konsekuensinya, teorema gaya angkat Kutta-Joukowsky~(\ref{eq:39-15}) menghasilkan gaya angkat yang hanya bergantung pada koefisien $A_0$ dan $A_1$.
+\begin{equation}
+  L = \pi\, \rho\, c\, v_0^2 \left[ A_0 + \frac{A_1}{2} \right]
+  \label{eq:39-20}
+\end{equation}
+Koefisien gaya angkat penampang tak berdimensi $C_l$ mengikuti hubungan tersebut:
+\begin{equation}
+  C_l = \frac{L}{\dfrac{1}{2}\rho\, v_0^2\, c} = 2\pi \left[ A_0 + \frac{A_1}{2} \right]
+  \label{eq:39-21}
+\end{equation}
+Kita mengambil kembali koefisien deret $A_0$ dan $A_1$ dari Persamaan~(38.36) dan~(38.38).
+\begin{equation}
+  A_0 = \alpha + \frac{1}{\pi} \int_0^\pi \frac{\mathrm{d}f_m}{\mathrm{d}x}\, \mathrm{d}\theta \qquad\qquad A_1 = -\frac{2}{\pi} \int_0^\pi \frac{\mathrm{d}f_m}{\mathrm{d}x} \cos(\theta)\, \mathrm{d}\theta
+  \label{eq:39-22}
+\end{equation}
+Memasukkannya ke dalam persamaan koefisien gaya angkat memisahkan $C_l$ menjadi dua bagian yang berbeda, sebagaimana kita harapkan mengingat syarat batas benda~(38.4) kita.
+\begin{equation}
+  C_l = \underbrace{2\pi\, \alpha}_{\text{kontribusi pelat datar pada sudut }\alpha} + \underbrace{2\pi \left( \frac{1}{\pi} \int_0^\pi \frac{\mathrm{d}f_m}{\mathrm{d}x} \left[ 1 - \cos(\theta) \right] \mathrm{d}\theta \right)}_{\text{kontribusi garis lengkung (camber)}}
+  \label{eq:39-23}
+\end{equation}
+\begin{itemize}
+  \item Suku pertama merepresentasikan koefisien gaya angkat dari sebuah pelat datar pada sudut serang $\alpha$.
+  \begin{equation}
+    C_l = 2\pi\, \alpha \qquad \text{pelat datar}
+    \label{eq:39-24}
+  \end{equation}
+  Kemiringan garis camber bernilai nol untuk pelat datar sehingga suku kedua lenyap. Koefisien gaya angkat eksak yang diturunkan dari pemetaan konformal adalah $C_{l_{\text{c.m.}}} = 2\pi \sin(\alpha)$. Persamaan~(\ref{eq:39-24}) ekuivalen dengan hasil eksak untuk sudut serang kecil di mana $\sin(\alpha) \approx \alpha$.
+  \item Suku kedua pada Persamaan~(\ref{eq:39-23}) menangkap efek dari camber. Jelas terlihat bahwa foil yang melengkung (cambered) dapat menghasilkan gaya angkat meskipun beroperasi pada sudut serang nol.
+\end{itemize}
+Perhatikan bahwa kemiringan keseluruhan kurva koefisien gaya angkat adalah $2\pi$ untuk foil tipis. Harap diperhatikan bahwa sudut serang dalam rumus-rumus ini harus dimasukkan dalam satuan radian, bukan derajat!
+
+\margintitle{Sudut angkat nol $\alpha_0$}
+Koefisien gaya angkat lenyap pada apa yang disebut sudut angkat nol $\alpha_0$, yaitu $C_l(\alpha_0) = 0$. Menetapkan $C_l = 0$ dalam Persamaan~(\ref{eq:39-23}) menghasilkan:
+\[
+  C_l = 0 = 2\pi\, \alpha_0 + 2\pi \left( \frac{1}{\pi} \int_0^\pi \frac{\mathrm{d}f_m}{\mathrm{d}x} \left[ 1 - \cos(\theta) \right] \mathrm{d}\theta \right)
+\]
+atau
+\begin{equation}
+  \alpha_0 = -\frac{1}{\pi} \int_0^\pi \frac{\mathrm{d}f_m}{\mathrm{d}x} \left[ 1 - \cos(\theta) \right] \mathrm{d}\theta \qquad \text{sudut angkat nol}
+  \label{eq:39-25}
+\end{equation}
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig39-2-lift-coefficient}}
+  \caption{Koefisien gaya angkat penampang $C_l$ dari penampang foil tipis simetris dan penampang foil tipis melengkung (cambered) dengan sudut angkat nol $\alpha_0 = -4$~derajat}
+  \label{fig:39-2}
+\end{figure}
+
+Sudut angkat nol bernilai negatif untuk penampang foil dengan camber positif.
+
+Gambar~\ref{fig:39-2} menggambarkan koefisien gaya angkat sebagai fungsi sudut serang. Hasil-hasil teori foil tipis berlaku sangat baik dalam praktik selama foil tersebut benar-benar tipis ($t_{\max}/c < 0.1$) dan sudut serangnya kecil ($|\alpha| < 5$~deg). Namun, foil yang lebih tebal memiliki kemiringan kurva yang sedikit lebih curam untuk sudut serang kecil.
+
+\section{Momen dan Titik Tangkap Gaya}
+Selain gaya angkat dan koefisien gaya angkat, mengetahui titik tangkap gaya (center of effort) untuk gaya angkat juga sangat berguna. Hal ini penting untuk menyeimbangkan permukaan kendali seperti daun kemudi (rudder) atau penstabil (stabilizer), serta turut memengaruhi momen spindel daun pada propeler dengan sudut daun dapat diatur (controllable pitch propeller).
+
+\margintitle{Definisi Momen $M_z$}
+Secara umum, momen adalah sebuah vektor dan dihitung dengan mengintegralkan hasil kali silang antara lengan momen $\underline{r}$ dan vektor gaya diferensial $\mathrm{d}\underline{F}$.
+\begin{equation}
+  \underline{M} = \int_{-c/2}^{c/2} \underline{r} \times \mathrm{d}\underline{F}
+  \label{eq:39-26}
+\end{equation}
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig39-3-moment-definition}}
+  \caption{Definisi momen $M_z$ yang ditimbulkan oleh gaya tekanan yang bekerja pada foil tipis}
+  \label{fig:39-3}
+\end{figure}
+
+Masalah aliran kita bersifat dua dimensi sehingga hanya ada momen $M_z$ dengan sumbu yang tegak lurus terhadap bidang-$x$-$y$ (Gambar~\ref{fig:39-3}).
+
+\margintitle{Distribusi gaya tekanan resultan}
+Gaya tekanan diferensial $\mathrm{d}F_p^{\pm} = p^{\pm} \mathrm{d}\xi$ bekerja pada kontur atas dan bawah foil. Namun, sesuai dengan asumsi teori foil tipis, kita melakukan integrasi di sepanjang garis belakang--depan (tail--nose) dari tepi belakang ke tepi depan, alih-alih mengintegralkan sepanjang kontur yang sebenarnya. Gaya yang bekerja pada suatu posisi $\xi$ di sepanjang tali busur merupakan hasil dari selisih tekanan antara sisi bawah dan sisi atas:
+\begin{equation}
+  \mathrm{d}F_y = \mathrm{d}F_p^- - \mathrm{d}F_p^+ = \Delta p\, \mathrm{d}\xi
+  \label{eq:39-27}
+\end{equation}
+Lengan momennya terhadap sumbu-$z$ sama dengan $\xi$. Oleh karena itu, momen $M_z$ menjadi
+\begin{equation}
+  M_z = \int_{-c/2}^{c/2} \xi\, \mathrm{d}F_y = \int_{-c/2}^{c/2} \xi\, \Delta p\, \mathrm{d}\xi
+  \label{eq:39-28}
+\end{equation}
+Selanjutnya, selisih tekanan dinyatakan dengan Persamaan~(\ref{eq:39-4}) dalam suku kekuatan vorteks $\gamma$. Sekali lagi, substitusi variabel yang sudah dikenal $\xi \longrightarrow \varphi$~(37.28) digunakan.
+\begin{align*}
+  M_z &= \rho\, v_0 \int_{-c/2}^{c/2} \xi\, \gamma(\xi)\, \mathrm{d}\xi \\
+  &= \rho\, v_0 \int_{\pi}^{0} \frac{c}{2} \cos(\varphi)\, \gamma(\varphi) \left[ -\frac{c}{2} \sin(\varphi) \right] \mathrm{d}\varphi
+\end{align*}
+Pembalikan batas integrasi menghilangkan tanda minus pada integran.
+\begin{equation}
+  M_z = \rho\, v_0 \frac{c^2}{4} \int_0^\pi \gamma(\varphi) \sin(\varphi) \cos(\varphi)\, \mathrm{d}\varphi
+  \label{eq:39-29}
+\end{equation}
+
+\margintitle{Deret Glauert}
+Akhirnya, ekspansi deret Glauert~(38.17) digunakan untuk merepresentasikan kekuatan vorteks $\gamma(\varphi)$.
+\begin{equation}
+  M_z = \rho\, v_0^2 \frac{c^2}{2} \int_0^\pi \left[ A_0 \frac{1 + \cos(\varphi)}{\sin(\varphi)} + \sum_{n=1}^{\infty} A_n \sin(n\varphi) \right] \sin(\varphi) \cos(\varphi)\, \mathrm{d}\varphi
+  \label{eq:39-30}
+\end{equation}
+Memisahkan integral-integral tersebut menghasilkan:
+\begin{equation}
+  \begin{aligned}
+    M_z = \rho\, v_0^2 \frac{c^2}{2} \Bigg[ &A_0 \int_0^\pi \big(\cos(\varphi) + \cos^2(\varphi)\big)\, \mathrm{d}\varphi \\
+    &+ \sum_{n=1}^{\infty} A_n \int_0^\pi \sin(n\varphi) \sin(\varphi) \cos(\varphi)\, \mathrm{d}\varphi \Bigg]
+  \end{aligned}
+  \label{eq:39-31}
+\end{equation}
+
+\margintitle{Menyelesaikan integral pertama}
+Sekali lagi, kita dihadapkan pada sekumpulan integral yang melibatkan perkalian fungsi-fungsi trigonometri. Integral pertama bertipe standar.
+\begin{align}
+  \int_0^\pi \big(\cos(\varphi) + \cos^2(\varphi)\big)\, \mathrm{d}\varphi &= \big[-\sin(\varphi)\big]_0^\pi + \left[ \frac{\varphi}{2} + \frac{1}{4}\sin(2\varphi) \right]_0^\pi \nonumber \\
+  &= 0 - 0 + \frac{\pi}{2} - 0 = \frac{\pi}{2}
+  \label{eq:39-32}
+\end{align}
+
+\margintitle{Menyelesaikan integral kedua}
+Untuk integral kedua pada Persamaan~(\ref{eq:39-31}), kita memanfaatkan identitas lain untuk fungsi trigonometri.
+\begin{equation}
+  \sin(\varphi) \cos(\varphi) = \frac{1}{2} \sin(2\varphi)
+  \label{eq:39-33}
+\end{equation}
+Oleh karena itu
+\begin{equation}
+  \int_0^\pi \sin(n\varphi) \sin(\varphi) \cos(\varphi)\, \mathrm{d}\varphi = \frac{1}{2} \int_0^\pi \sin(n\varphi) \sin(2\varphi)\, \mathrm{d}\varphi
+  \label{eq:39-34}
+\end{equation}
+Integran dari integral yang tersisa di ruas kanan dapat digantikan dengan generalisasi identitas trigonometri pada Persamaan~(38.25).
+\begin{equation}
+  \sin(n\varphi) \sin(k\varphi) = \frac{1}{2} \Big[ \cos\big((n - k)\varphi\big) - \cos\big((n + k)\varphi\big) \Big]
+  \label{eq:39-35}
+\end{equation}
+Dengan mengingat bahwa $k = 2$, identitas integral~(\ref{eq:39-35}) mengubah integral~(\ref{eq:39-34}) kita menjadi selisih dua integral:
+\begin{align}
+  \frac{1}{2} \int_0^\pi \sin(n\varphi) \sin(k\varphi)\, \mathrm{d}\varphi &= \frac{1}{4} \int_0^\pi \Big[ \cos\big((n - k)\varphi\big) - \cos\big((n + k)\varphi\big) \Big]\, \mathrm{d}\varphi \nonumber \\
+  &= \frac{1}{4} \int_0^\pi \cos\big((n - k)\varphi\big)\, \mathrm{d}\varphi - \frac{1}{4} \int_0^\pi \cos\big((n + k)\varphi\big)\, \mathrm{d}\varphi
+  \label{eq:39-36}
+\end{align}
+Dua kasus dapat terjadi:
+\begin{enumerate}
+  \item[(i)] Untuk $k \neq n$, kita tetapkan $k - n = m$. Integral tentu dari suatu fungsi kosinus lenyap untuk batas $0$ hingga $\pi$.
+  \begin{equation}
+    \int_0^\pi \cos(m\varphi)\, \mathrm{d}\varphi = \left[ \frac{1}{m} \sin(m\varphi) \right]_0^\pi = 0
+    \label{eq:39-37}
+  \end{equation}
+  Hal yang sama berlaku untuk integral kedua dengan $k + n = m$.
+  \item[(ii)] Jika $k = n$, argumen dari integran pertama menjadi konstanta satu.
+  \[
+    \cos\big((n - k)\varphi\big) = \cos(0) = 1 \qquad \text{untuk } n = k
+  \]
+  Oleh karena itu, integral tersebut bernilai
+  \begin{equation}
+    \int_0^\pi \cos\big((n - k)\varphi\big)\, \mathrm{d}\varphi = \int_0^\pi 1\, \mathrm{d}\varphi = \big[\varphi\big]_0^\pi = \pi
+    \label{eq:39-38}
+  \end{equation}
+  Untuk $k = n$, integral kedua berubah menjadi
+  \begin{equation}
+    \int_0^\pi \cos\big((n + k)\varphi\big)\, \mathrm{d}\varphi = \int_0^\pi \cos(2n\varphi)\, \mathrm{d}\varphi = 0
+    \label{eq:39-39}
+  \end{equation}
+  yang juga lenyap seperti integral pada Persamaan~(\ref{eq:39-37}).
+\end{enumerate}
+Sebagai ringkasan, integral pertama pada Persamaan~(\ref{eq:39-31}) untuk momen $M_z$ sama dengan $\pi/2$~(\ref{eq:39-32}). Integral-integral dalam penjumlahan terhadap $n$ pada Persamaan~(\ref{eq:39-31}) semuanya lenyap kecuali untuk kasus $n = 2$. Berdasarkan hasil~(\ref{eq:39-38}) dan~(\ref{eq:39-37}), kita memperoleh
+\begin{equation}
+  \int_0^\pi \sin(n\varphi) \sin(\varphi) \cos(\varphi)\, \mathrm{d}\varphi = \begin{cases} \dfrac{\pi}{4} & \text{untuk } n = 2 \\[8pt] 0 & \text{untuk } n \neq 2 \end{cases}
+  \label{eq:39-40}
+\end{equation}
+
+\margintitle{Hasil untuk momen $M_z$}
+Seperti halnya pada gaya angkat, hanya dua koefisien deret Glauert yang diperlukan untuk menghitung momen $M_z$. Koefisien $A_0$ telah diketahui dari gaya angkat. Sebagai tambahan, kita memerlukan koefisien $A_2$.
+\begin{equation}
+  M_z = \rho\, v_0^2 \frac{c^2}{2} \left[ \frac{\pi}{2} A_0 + \frac{\pi}{4} A_2 \right] = \pi\, \rho\, v_0^2 \frac{c^2}{2} \left[ A_0 + \frac{A_2}{2} \right]
+  \label{eq:39-41}
+\end{equation}
+
+\margintitle{Titik tangkap gaya $x_l$}
+Distribusi tekanan yang menimbulkan momen $M_z$ menciptakan gaya angkat $L$ sebagai gaya resultan. Berdasarkan momen $M_z$, kita dapat menghitung titik tangkap gaya $x_l$ untuk gaya angkat tersebut. Dengan menggunakan Persamaan~(\ref{eq:39-20}) untuk gaya angkat dan Persamaan~(\ref{eq:39-41}) untuk momen, kita memperoleh koordinatnya
+\begin{equation}
+  x_l = \frac{M_z}{L} = \frac{\pi\, \rho\, v_0^2 \dfrac{c^2}{2} \left[ A_0 + \dfrac{A_2}{2} \right]}{\pi\, \rho\, c\, v_0^2 \left[ A_0 + \dfrac{A_1}{2} \right]} = \frac{c}{4} \frac{\left[ A_0 + \dfrac{A_2}{2} \right]}{\left[ A_0 + \dfrac{A_1}{2} \right]}
+  \label{eq:39-42}
+\end{equation}
+
+\margintitle{Titik tangkap gaya untuk pelat datar}
+Untuk kasus khusus pelat datar, semua koefisien $A_n = 0$ lenyap untuk $n > 0$ karena turunan dari camber yang tidak ada bernilai nol $\mathrm{d}f_m/\mathrm{d}x = 0$. Oleh karena itu, titik tangkap gayanya adalah
+\begin{equation}
+  x_l = \frac{c}{4} \qquad \text{untuk pelat datar}
+  \label{eq:39-43}
+\end{equation}
+
+\setcounter{figure}{3}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig39-4-pressure-distribution-flat-plate}}
+  \caption{Distribusi tekanan untuk pelat datar pada sudut serang 2~derajat}
+  \label{fig:39-4}
+\end{figure}
+
+Nilai tersebut bertanda positif, yang berarti titik tangkap gaya berada di bagian hulu (upstream), tepat di tengah-tengah antara titik asal dan tepi depan. Hasil~(\ref{eq:39-43}) juga berlaku untuk foil simetris tipis yang memiliki ketebalan kecil namun berhingga, tanpa camber. Seiring bertambahnya ketebalan, titik tangkap gaya cenderung bergeser ke belakang menuju titik asal di tengah tali busur.
+
+Dengan demikian, jika Anda berencana menggunakan mesin kemudi kecil, poros kemudi Anda harus dipasang pada daun kemudi pada jarak seperempat panjang tali busur dari tepi depannya. Dalam praktiknya, Anda mungkin menempatkan poros sedikit lebih ke depan, lebih dekat ke tepi depan. Hal ini akan mengurangi kemungkinan getaran, dan daun kemudi akan cenderung kembali ke posisi tengah (midships) apabila dibiarkan bebas.
+
+\section{Sudut Serang Ideal}
+\margintitle{Distribusi tekanan pada pelat datar}
+Kita melanjutkan pembahasan untuk mempelajari distribusi tekanan pada pelat datar secara lebih rinci. Dari koefisien-koefisien ekspansi deret $A_0, A_1, A_2, \dots$ pada Persamaan~(38.36) dan~(38.38), hanya $A_0$ yang memiliki nilai berhingga, karena integral dari kemiringan garis camber lenyap.
+\begin{align}
+  A_0 &= \alpha + \frac{1}{\pi} \int_0^\pi \frac{\mathrm{d}f_m}{\mathrm{d}x}\, \mathrm{d}\theta = \alpha \nonumber \\
+  A_n &= -\frac{2}{\pi} \int_0^\pi \frac{\mathrm{d}f_m}{\mathrm{d}x} \cos(n\theta)\, \mathrm{d}\theta = 0 \qquad \text{untuk } n > 0
+  \label{eq:39-44}
+\end{align}
+Koefisien tekanan untuk sisi atas dan sisi bawah foil mengikuti Persamaan~(\ref{eq:39-5}) dan~(\ref{eq:39-6}).
+\begin{align}
+  C_p^{\pm} = \mp \frac{\gamma}{v_0} &= \mp \frac{1}{v_0} 2v_0 \left[ A_0 \frac{1 + \cos(\varphi)}{\sin(\varphi)} + \sum_{n=1}^{\infty} A_n \sin(n\varphi) \right] \nonumber \\
+  &= \mp 2\,\alpha\, \frac{1 + \cos(\varphi)}{\sin(\varphi)}
+  \label{eq:39-45}
+\end{align}
+Gambar~\ref{fig:39-4} menunjukkan koefisien tekanan pada kontur atas dan bawah foil untuk sudut serang sebesar 2~derajat beserta selisih tekanan tak berdimensi $\Delta C_p$ yang dihasilkan.
+\begin{equation}
+  \Delta C_p = C_p^- - C_p^+ = 4\,\alpha\, \frac{1 + \cos(\varphi)}{\sin(\varphi)}
+  \label{eq:39-46}
+\end{equation}
+Dengan bantuan identitas $\sin(\varphi) = \sqrt{1 - \cos^2(\varphi)}$ dan invers dari substitusi variabel~(37.28) $\cos(\varphi) = 2x/c$, kita menyatakan $\Delta C_p$ sebagai fungsi dari $x$.
+\begin{align}
+  \Delta C_p &= 4\,\alpha\, \frac{1 + \cos(\varphi)}{\sin(\varphi)} = 4\,\alpha\, \frac{1 + \cos(\varphi)}{\sqrt{1 - \cos^2(\varphi)}} \nonumber \\
+  &= 4\,\alpha\, \sqrt{\frac{1 + \cos(\varphi)}{1 - \cos(\varphi)}} = 4\,\alpha\, \sqrt{\frac{\dfrac{c}{2} + x}{\dfrac{c}{2} - x}}
+  \label{eq:39-47}
+\end{align}
+
+\margintitle{Kejut tekanan}
+Jelas terlihat bahwa distribusi tekanan memiliki singularitas di tepi depan.
+\begin{equation}
+  \Delta C_p \longrightarrow \infty \qquad \text{untuk } x \longrightarrow +c/2 \text{ dan } \alpha \neq 0
+  \label{eq:39-48}
+\end{equation}
+Tentu saja, dalam fluida nyata, tekanan tidak akan naik sejauh itu dan tidak ada pelat yang tipis tak terhingga yang mampu menahan selisih tekanan sebesar itu. Namun demikian, foil dengan hidung membulat sekalipun akan mengalami puncak pada distribusi tekanannya. Kenaikan dan penurunan tekanan yang mendadak sepanjang posisi arah tali busur memiliki pola yang mirip dengan gelombang kejut tekanan terhadap waktu setelah terjadinya ledakan. Oleh karena itu, puncak distribusi tekanan pada foil yang beroperasi pada sudut serang tidak nol $\alpha \neq 0$ disebut sebagai kejut tekanan (pressure shock). Kelak kita akan melihat bahwa kejut tekanan ini meningkatkan bahaya kavitasi pada foil dan harus dihindari sebisa mungkin.
+
+\margintitle{Sudut serang ideal}
+Secara matematis, singularitas tersebut berasal dari suku yang berkaitan dengan koefisien $A_0$ dalam ekspansi deret untuk kekuatan vorteks $\gamma$~(38.17). Sudut posisi menjadi nol $\varphi \longrightarrow 0$ di tepi depan dengan $x \longrightarrow +c/2$. Akibatnya, suku yang berkaitan dengan $A_0$ tumbuh menuju tak terhingga.
+\begin{equation}
+  \lim_{\varphi \to 0} \left( A_0 \frac{1 + \cos(\varphi)}{\sin(\varphi)} \right) \longrightarrow \infty
+  \label{eq:39-49}
+\end{equation}
+Satu-satunya pilihan untuk menghindari kejut tekanan adalah merancang dan mengoperasikan foil sedemikian rupa sehingga koefisien $A_0$ lenyap. Mengambil kembali Persamaan~(38.36) untuk koefisien tersebut
+\begin{equation}
+  A_0 = \alpha + \frac{1}{\pi} \int_0^\pi \frac{\mathrm{d}f_m}{\mathrm{d}x}\, \mathrm{d}\varphi
+  \tag{38.36}
+\end{equation}
+dan memberlakukan $A_0 = 0$, menghasilkan sudut serang spesifik $\alpha = \alpha_{\text{id}}$:
+\begin{align*}
+  0 &= \alpha_{\text{id}} + \frac{1}{\pi} \int_0^\pi \frac{\mathrm{d}f_m}{\mathrm{d}x}\, \mathrm{d}\varphi
+\end{align*}
+\begin{equation}
+  \alpha_{\text{id}} = -\frac{1}{\pi} \int_0^\pi \frac{\mathrm{d}f_m}{\mathrm{d}x}\, \mathrm{d}\varphi
+  \label{eq:39-50}
+\end{equation}
+Sudut serang ideal $\alpha_{\text{id}}$ sangat penting karena memberikan aliran masuk bebas kejut (shock-free entry) untuk tepi depan. Jika foil beroperasi pada sudut serang $\alpha = \alpha_{\text{id}}$, tekanan bersifat terbatas di mana-mana dan puncak tekanan yang tajam di dekat tepi depan dapat dihindari. Harus dipahami dengan jelas bahwa pelat datar hanya bebas kejut apabila $\alpha = \alpha_{\text{id}} = 0$ karena tidak memiliki camber. Idealnya, sebuah foil akan beroperasi pada sudut serang idealnya untuk menunda awal terjadinya kavitasi (cavitation inception).
+
+\section{Garis Rata-Rata Parabolik}
+\margintitle{Camber parabolik}
+Sebagai contoh penggunaan ekspansi deret Glauert~(38.17), kita menyelidiki garis rata-rata (mean line) parabolik.
+\begin{equation}
+  f_m(x) = f_0 \left[ 1 - \left(\frac{2x}{c}\right)^2 \right]
+  \label{eq:39-51}
+\end{equation}
+Garis camber tersebut simetris terhadap titik tengah panjang tali busur dan memiliki nilai camber maksimum sebesar $f_0$ untuk $x = 0$. Garis rata-rata parabolik sering digunakan sebagai pengganti untuk garis rata-rata dari foil tipe segmen lingkaran, di mana sisi tekannya datar dan sisi isapnya berupa busur lingkaran. Tipe penampang ini merupakan standar untuk propeler pada paruh pertama abad ke-20 dan masih digunakan pada propeler perahu standar yang dijual bebas.
+
+\margintitle{Koefisien $A_0$, $A_1$, dan $A_2$ untuk garis rata-rata parabolik}
+Kita memulai dengan menghitung tiga koefisien pertama dari ekspansi deret~(38.17).
+\begin{align}
+  A_0 &= \alpha + \frac{1}{\pi} \int_0^\pi \frac{\mathrm{d}f_m}{\mathrm{d}x}\, \mathrm{d}\varphi \label{eq:39-52} \\
+  A_1 &= -\frac{2}{\pi} \int_0^\pi \frac{\mathrm{d}f_m}{\mathrm{d}x} \cos(\varphi)\, \mathrm{d}\varphi \label{eq:39-53} \\
+  A_2 &= -\frac{2}{\pi} \int_0^\pi \frac{\mathrm{d}f_m}{\mathrm{d}x} \cos(2\varphi)\, \mathrm{d}\varphi \label{eq:39-54}
+\end{align}
+Dalam ketiga kasus tersebut, kita memerlukan turunan dari garis rata-rata parabolik.
+\begin{equation}
+  \frac{\mathrm{d}f_m}{\mathrm{d}x} = \frac{\mathrm{d}}{\mathrm{d}x} \left( f_0 \left[ 1 - \left(\frac{2x}{c}\right)^2 \right] \right) = -\frac{8\, f_0}{c^2} x
+  \label{eq:39-55}
+\end{equation}
+Mensubstitusikan kemiringan tersebut ke dalam rumus untuk $A_0$ dan menerapkan substitusi variabel $x = c \cos(\varphi)/2$~(37.28) menghasilkan:
+\begin{align}
+  A_0 &= \alpha + \frac{1}{\pi} \int_0^\pi \left( -\frac{8\, f_0}{c^2} \right) \frac{c}{2} \cos(\varphi)\, \mathrm{d}\varphi = \alpha - \frac{4\, f_0}{\pi\, c} \big[\sin(\varphi)\big]_0^\pi \nonumber \\
+  &= \alpha - \frac{4\, f_0}{\pi\, c}(0 - 0) = \alpha
+  \label{eq:39-56}
+\end{align}
+Integral tersebut lenyap, yang sebenarnya tidak mengejutkan. Garis rata-rata parabolik bersifat simetris terhadap titik tengah panjang tali busur. Turunannya pasti bersifat antimetris, dan integral atas fungsi antimetris bernilai nol apabila dihitung pada selang yang simetris. Hasil ini jelas berlaku untuk semua garis rata-rata simetris.
+
+\margintitle{Sudut serang ideal}
+Sebagai konsekuensinya, sudut serang ideal bernilai nol untuk garis rata-rata parabolik atau garis rata-rata simetris lainnya.
+\begin{equation}
+  A_0 = 0 \quad \longrightarrow \quad \alpha_{\text{id}} = 0 \qquad \text{untuk garis rata-rata simetris}
+  \label{eq:39-57}
+\end{equation}
+Koefisien $A_1$ menjadi
+\begin{align}
+  A_1 &= -\frac{2}{\pi} \int_0^\pi \left( -\frac{8\, f_0}{c^2} \right) \frac{c}{2} \cos(\varphi) \cos(\varphi)\, \mathrm{d}\varphi \nonumber \\
+  &= \frac{8\, f_0}{\pi\, c} \int_0^\pi \cos^2(\varphi)\, \mathrm{d}\varphi = \frac{8\, f_0}{\pi\, c} \left[ \frac{1}{2}\varphi + \frac{1}{4}\sin(2\varphi) \right]_0^\pi \nonumber \\
+  &= 4\,\frac{f_0}{c}
+  \label{eq:39-58}
+\end{align}
+Dan kita memperoleh untuk koefisien $A_2$:
+\begin{align*}
+  A_2 &= -\frac{2}{\pi} \int_0^\pi \left( -\frac{8\, f_0}{c^2} \right) \frac{c}{2} \cos(\varphi) \cos(2\varphi)\, \mathrm{d}\varphi \\
+  &= \frac{8\, f_0}{\pi\, c} \int_0^\pi \cos(\varphi) \cos(2\varphi)\, \mathrm{d}\varphi
+\end{align*}
+Integral yang tersisa dapat ditemukan dalam tabel integral standar (misalnya Gradshteyn dan Ryshik, 2000).
+\begin{equation}
+  \int_0^\pi \cos(\varphi) \cos(2\varphi)\, \mathrm{d}\varphi = \left[ \frac{\sin(-\varphi)}{-2} + \frac{\sin(3\varphi)}{6} \right]_0^\pi = 0
+  \label{eq:39-59}
+\end{equation}
+Sebenarnya, integral-integral tersebut lenyap untuk semua koefisien $A_n$ dengan $n \geq 2$.
+
+\setcounter{figure}{4}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig39-5-naca-a08-mean-line}}
+  \caption{Distribusi tekanan yang ditetapkan yang menghasilkan garis rata-rata NACA $a = 0.8$}
+  \label{fig:39-5}
+\end{figure}
+
+\margintitle{Koefisien gaya angkat penampang $C_l$}
+Menurut Persamaan~(\ref{eq:39-21}), koefisien gaya angkat hanya bergantung pada koefisien $A_0$ dan $A_1$:
+\begin{equation}
+  C_l = 2\pi \left[ A_0 + \frac{A_1}{2} \right] = 2\pi \left[ \alpha + 2\frac{f_0}{c} \right]
+  \label{eq:39-60}
+\end{equation}
+Sebagaimana telah dinyatakan sebelumnya, kemiringan kurva koefisien gaya angkat $C_l(\alpha)$ adalah $2\pi$ untuk foil tipis.
+
+\margintitle{Sudut angkat nol}
+Untuk foil dengan camber positif, kurva bergeser ke kiri. Sudut angkat nol $\alpha_0$ diturunkan dari kondisi $C_l = 0$.
+\begin{equation}
+  C_l = 0 \;\longrightarrow\; 0 = 2\,\pi \left[ \alpha_0 + 2\frac{f_0}{c} \right] \;\longrightarrow\; \alpha_0 = -2\frac{f_0}{c}
+  \label{eq:39-61}
+\end{equation}
+Sudut angkat nol~(\ref{eq:39-61}) untuk garis rata-rata parabolik dihitung dalam satuan radian.
+
+\margintitle{Garis rata-rata NACA $a = 0.8$}
+Dalam perancangan praktis penampang foil, para insinyur memulai dengan distribusi tekanan yang diinginkan alih-alih suatu persamaan untuk garis rata-rata. Salah satu contohnya adalah garis rata-rata NACA $a = 0.8$. NACA merupakan singkatan dari National Advisory Committee for Aeronautics dan merupakan pendahulu dari National Aeronautics and Space Administration (NASA) saat ini. Garis rata-rata-$a$ menetapkan selisih tekanan yang konstan dari tepi depan foil hingga fraksi $a$ dari panjang tali busur $c$ ke arah tepi belakang. Untuk kasus $a = 0.8$, selisih tekanan antara kontur bawah dan atas foil akan konstan sepanjang 80\% dari panjang tali busur dimulai dari tepi depan. Dari akhir bagian distribusi tekanan konstan tersebut, selisih tekanan menurun secara linear hingga nol di tepi belakang. Distribusi tekanan ini beserta garis rata-rata yang dihasilkannya disajikan pada Gambar~\ref{fig:39-5} untuk $a = 0.8$, yang merupakan nilai yang paling banyak digunakan. Distribusi tekanan dan garis camber akan diskalakan dengan koefisien gaya angkat desain yang sebenarnya. Biasanya, koefisien gaya angkat untuk penampang foil propeler berada pada rentang $C_l = 0.1$ hingga $0.5$. Persamaan-persamaan aslinya cukup rumit dan berada di luar cakupan buku ini. Rinciannya dapat ditemukan dalam buku teks klasik karya Abbott dan von Doenhoff (1959).
+
+\subsection*{Daftar Pustaka}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Abbott, I. and von Doenhoff, A. (1959). \textit{Theory of wing sections -- including a summary of airfoil data}. Dover Publications, Inc., New York, NY, Dover edition.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Gradshteyn, I. and Ryshik, I. (2000). \textit{Tables of integrals, series and products}. Academic Press, San Diego, CA, sixth edition. p.~1132.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Katz, J. and Plotkin, A. (2001). \textit{Low-speed aerodynamics}. Cambridge Aerospace Series. Cambridge University Press, New York, NY, second edition.\par}
+
+\section*{Soal Belajar Mandiri}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Turunkan Persamaan~(\ref{eq:39-1}) untuk selisih tekanan dalam aliran angkat dari persamaan Bernoulli.
+  \begin{equation}
+    \frac{1}{2} \rho |\underline{\nabla}\Phi|^2 + p = \frac{1}{2} \rho\, v_0^2 + p_0
+    \tag{37.18}
+  \end{equation}
+  Abaikan efek gravitasi dan asumsikan foil tidak memiliki ketebalan. Terapkan asumsi teori foil tipis yang sesuai.
+  \item Plot kurva untuk koefisien gaya angkat penampang $C_l$ sebagai fungsi dari sudut serang $\alpha$ untuk penampang foil tipis dengan garis rata-rata parabolik dan rasio lengkungan terhadap panjang tali busur $f_0/c = 1.5\%$.
+  \item Hitung dan plot distribusi tekanan tak berdimensi di sepanjang tali busur untuk sisi atas dan sisi bawah pelat datar pada sudut serang $\alpha = 3$~derajat.
+  \item Tinjau kembali Soal~4 di akhir Bab~38. Berapakah sudut serang ideal $\alpha_{\text{id}}$ foil tersebut jika rasio camber maksimumnya adalah $f_0/c = 0.03$? Nyatakan hasilnya dalam derajat.
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,1030 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{6}
+\babSetup
+\setcounter{chapter}{5}
+\chapter{Ship propulsion}
+\hdrBab{6}
+
+We will limit ourselves here to ships equipped with propellers. Waterjets as alternative propulsive systems for fast ships, or ships operating on extremely shallow water are discussed by Merz (1993) and Kruppa (1994).
+
+% ============================================================================
+\section{Interaction between ship and propeller}
+% ============================================================================
+
+Any propulsion system interacts with the ship hull. The flow field is changed by the (usually upstream located) hull. The propulsion system changes, in turn, the flow field at the ship hull. These effects and the open-water efficiency of the propeller determine the propulsive efficiency $\eta_D$:
+\[
+  \eta_D = \eta_H \cdot \eta_0 \cdot \eta_R = \frac{R_T \cdot V_s}{P_D}
+\]
+\begin{tabular}{@{}l@{\;}l@{}}
+  $\eta_H$ & $= \text{hull efficiency}$ \\
+  $\eta_0$ & $= \text{open-water propeller efficiency}$ \\
+  $\eta_R$ & $= \text{relative rotative efficiency}$ \\
+  $P_D$    & $= \text{delivered power at propeller}$ \\
+  $R_T$    & $= \text{total calm-water resistance}$ \\
+  $V_s$    & $= \text{ship speed}$
+\end{tabular}
+
+\smallskip
+\noindent
+\begin{tabular}{@{}l@{}}
+  $\eta_D \approx 0.6\text{--}0.7$ for cargo ships \\
+  $\eta_D \approx 0.4\text{--}0.6$ for tugs
+\end{tabular}
+
+\medskip
+\noindent Danckwardt gives the following estimate (Henschke, 1965):
+\[
+  \eta_D = 0.836 - 0.000165 \cdot n \cdot \nabla^{1/6}
+\]
+$n$ is the propeller rpm and $\nabla$ [m$^3$] the displacement volume. All ships checked were within $\pm 10\%$ of this estimate; half of the ships within $\pm 2.5\%$.
+
+Keller (1973) gives:
+\[
+  \eta_D = 0.885 - 0.00012 \cdot n \cdot \sqrt{L_{pp}}
+\]
+
+HSVA gave, for twin-screw ships in 1957:
+\[
+  \eta_D = 0.69 - 12\,000 \cdot \left(0.041 - \frac{V_s}{n \cdot D_P}\right)^3 \pm 0.02
+\]
+Ship speed $V_s$ in [kn], propeller diameter $D_P$ in [m], $0.016 \leq V_s / (n \cdot D_P) \leq 0.04$.
+
+The installed power $P_B$ has to overcome in addition efficiency losses due to shafts and bearings:
+\[
+  P_B = \eta_S \cdot P_D
+\]
+The shaft efficiency $\eta_S$ is typically $0.98\text{--}0.985$.
+
+The hull efficiency $\eta_H$ combines the influence of hull--propeller interaction:
+\[
+  \eta_H = \frac{1 - t}{1 - w}
+\]
+Thrust deduction fraction $t$ and wake fraction $w$ are discussed in more detail below.
+
+For small ships with rake of keel, Helm (1980) gives an empirical formula:
+\[
+  \eta_H = 0.895 - \frac{0.0065 \cdot L}{\nabla^{1/3}} - 0.005 \cdot \frac{B}{T} - 0.033 \cdot C_P + 0.2 \cdot C_M + 0.01 \cdot \mathrm{lcb}
+\]
+$\mathrm{lcb}$ is here the longitudinal centre of buoyancy taken from $L_{pp}/2$ in [$\% L_{pp}$].
+
+The basis for this formula covers $3.5 \leq L/\nabla^{1/3} \leq 5.5$, $0.53 \leq C_P \leq 0.71$, $2.25 \leq B/T \leq 4.50$, $0.60 \leq C_M \leq 0.89$, rake of keel $40\% T$, $D_P = 0.75 T$. $T$ is taken amidships.
+
+\subsection*{Thrust deduction}
+
+The thrust $T$ measured in a propulsion test is higher than the resistance $R_T$ measured in a resistance test (without propeller). So the propeller induces an additional resistance:
+\begin{enumerate}
+  \item The propeller increases the flow velocities in the aftbody of the ship which increases frictional resistance.
+  \item The propeller decreases the pressure in the aftbody, thus increasing the inviscid resistance.
+\end{enumerate}
+
+The second mechanism dominates for usual propeller arrangements. The thrust deduction fraction $t$ couples thrust and resistance:
+\[
+  t = \frac{T - R_T}{T} \quad \text{or} \quad T(1 - t) = R_T
+\]
+$t$ is usually assumed to be the same for model and ship, although the friction component introduces a certain scale effect. Empirical formulae for $t$ are:
+
+For single-screw ships:
+\begin{align*}
+  t &= 0.5 \cdot C_P - 0.12, \quad \text{Heckscher for cargo ships} \\
+  t &= 0.77 \cdot C_P - 0.30, \quad \text{Heckscher for trawlers} \\
+  t &= 0.5 \cdot C_B - 0.15, \quad \text{Danckwardt for cargo ships} \\
+  t &= w \cdot (1.57 - 2.3 \cdot C_B/C_{WP} + 1.5 \cdot C_B), \quad \text{SSPA for cargo ships} \\
+  t &= 0.001979 \cdot L/(B(1 - C_P)) + 1.0585 \cdot B/L - 0.00524 - 0.1418 D^2/(BT), \\
+    &\quad \text{Holtrop and Mennen (1978)}
+\end{align*}
+
+For twin-screw ships:
+\begin{align*}
+  t &= 0.5 \cdot C_P - 0.18, \quad \text{Heckscher for cargo ships} \\
+  t &= 0.52 \cdot C_B - 0.18, \quad \text{Danckwardt for cargo ships} \\
+  t &= w \cdot (1.67 - 2.3 \cdot C_B/C_{WP} + 1.5 \cdot C_B), \quad \text{SSPA for cargo ships} \\
+  t &= 0.325 \cdot C_B - 0.1885 \cdot D_P/\sqrt{B \cdot T}, \quad \text{Holtrop and Mennen (1978)}
+\end{align*}
+
+Alte and Baur (1986) give an empirical coupling between $t$ and the wake fraction $w$:
+\[
+  (1 - t) = (1 - w)^{0.4\text{--}0.8}
+\]
+
+In general, in the early design stage it cannot be determined which $t$ will give the best hull efficiency $\eta_H$. $t$ can be estimated only roughly in the design stage and all of the above formulae have a much larger uncertainty margin than those for $w$ given below. $t$ thus represents the largest uncertainty factor in the power prognosis.
+
+\subsection*{Wake}
+
+The wake is usually decomposed into three components:
+\begin{itemize}
+  \item \textbf{Friction wake} \\
+  Due to viscosity, the flow velocity relative to the ship hull is slowed down in the boundary layer, leading, in regions of high curvature (especially in the aftbody) to flow separation.
+  \item \textbf{Potential wake} \\
+  In an ideal fluid without viscosity and free surface, the flow velocity at the stern resembles the flow velocity at the bow, featuring lower velocities with a stagnation point.
+  \item \textbf{Wave wake} \\
+  The steady wave system of the ship changes locally the flow as a result of the orbital velocity under the waves. A wave crest above the propeller increases the wake fraction, a wave trough decreases it.
+\end{itemize}
+
+For the usual single-screw ships, the frictional wake dominates. Wave wake is only significant for $F_n > 0.3$ (Alte and Baur, 1986).
+
+The measured wake fraction in model tests is larger than in full scale as boundary layer and flow separation are relatively larger in model scale. Correction formulae try to consider this overprediction, but the influence of separation can only be estimated and this often introduces a significant error margin. The errors in predicting the required power remain nevertheless small, as the energy loss due to the wake is partially recovered by the propeller. However, the errors in predicting the wake propagate completely when computing optimal propeller rpm and pitch.
+
+Model tests feature relatively thicker boundary layers and stronger separation than full-scale ships. Consequently the model wake is more pronounced than the full-scale wake. However, this hardly affects the power prognosis, as part of the greater energy losses in the model are regained by the propeller. Errors in correcting the wake for full scale affect mostly the rpm or pitch of the propeller. Proposals to modify the shape of the model to partially correct for the differences of model and full-scale boundary layers (Schneekluth, 1994) have not been implemented.
+
+The propeller action accelerates the flow field, again by typically $5\text{--}20\%$. The wake distribution is either measured by laser-doppler velocimetry or computed by CFD (see Section 2.11). While CFD is not yet capable of reproducing the wake with sufficient accuracy, the integral of the wake over the propeller plane, the wake fraction $w$, is predicted well. In the early design stage, the following empirical formulae may help to estimate the wake fraction:
+
+For single-screw ships, Schneekluth (1988) gives, for cargo ships with stern bulb:
+\[
+  w = 0.5 \cdot C_P \cdot \frac{1.6}{1 + D_P/T} \cdot \frac{16}{10 + L/B}
+\]
+
+Other formulae for single-screw ships are:
+\begin{align*}
+  w &= 0.75 \cdot C_B - 0.24, \quad \text{Kr\"{u}ger (1976)} \\
+  w &= 0.7 \cdot C_P - 0.18, \quad \text{Heckscher for cargo ships} \\
+  w &= 0.77 \cdot C_P - 0.28, \quad \text{Heckscher for trawlers} \\
+  w &= 0.25 + 2.5(C_B - 0.6)^2, \quad \text{Troost for cargo ships} \\
+  w &= 0.5 \cdot C_B, \quad \text{Troost for coastal feeders} \\
+  w &= C_B/3 + 0.01, \quad \text{Caldwell for tugs with } 0.47 \leq C_B \leq 0.56 \\
+  w &= 0.165 \cdot C_B \cdot (\nabla^{1/3}/D_P) - 0.1 \cdot (F_n - 0.2), \quad \text{Papmehl} \\
+  w &= \frac{3}{1 - (C_P/C_{WP})^2} \cdot \frac{B}{L} \cdot \frac{E}{T} \cdot \left[1 - \frac{1.5 \cdot D + (\varepsilon + r)}{B}\right], \quad \text{Telfer for cargo ships}
+\end{align*}
+$\varepsilon$ is the skew angle in radians, $r$ is the rake angle in radians, $E$ is height of the shaft centre over keel.
+
+For twin-screw ships:
+\begin{align*}
+  w &= 0.81 \cdot C_B - 0.34, \quad \text{Kr\"{u}ger (1976) for cargo ships} \\
+  w &= 0.7 \cdot C_P - 0.3, \quad \text{Heckscher for cargo ships} \\
+  w &= C_B/3 - 0.03, \quad \text{Caldwell for tugs with } 0.47 \leq C_B \leq 0.56
+\end{align*}
+
+Holtrop and Mennen (1978) and Holtrop (1984) give further more complicated formulae for $w$ for single-screw and twin-screw ships, which can be integrated in a power prognosis program.
+
+All the above formulae consider only a few main parameters, but the shape of the ship, especially the aftbody, influences the wake considerably. Other important parameters are propeller diameter and propeller clearance, which are unfortunately usually not explicitly represented in the above formulae. For bulk carriers with $C_B \approx 0.85$, $w < 0.3$ have been obtained by form optimization. The above formulae can thus predict too high $w$ values for full ships.
+
+\subsection*{Relative rotative efficiency}
+
+Theoretically, the relative rotative efficiency $\eta_R$ accounts for the differences between the open-water test and the inhomogeneous three-dimensional propeller inflow encountered in a propulsion test. In reality, the propeller efficiency behind the ship cannot be measured and all effects not included in the hull efficiency, i.e.\ wake and thrust deduction fraction, are included in $\eta_R$. In addition, the partial recovery of rotational energy by the rudder contributes to $\eta_R$. This mixture of effects makes it difficult to express $\eta_R$ as a function of a few defined parameters.
+
+Holtrop and Mennen (1978) and Holtrop (1984) give
+\begin{align*}
+  \eta_R &= 0.9922 - 0.05908 \cdot A_E/A_0 + 0.07424 \cdot (C_P - 0.0225 \cdot \mathrm{lcb}) \text{ for} \\
+         &\quad \text{single-screw ships} \\
+  \eta_R &= 0.9737 + 0.111 \cdot (C_P - 0.0225 \cdot \mathrm{lcb}) - 0.06325 \cdot P/D_P \text{ for} \\
+         &\quad \text{twin-screw ships}
+\end{align*}
+\begin{tabular}{@{}l@{\;}l@{}}
+  $\mathrm{lcb}$ & is here the longitudinal centre of buoyancy taken from $L_{wl}/2$ in [$\% L_{wl}$] \\
+  $A_E/A_0$      & is the blade area ratio of the propeller \\
+  $P/D_P$        & is the pitch-to-diameter ratio of the propeller
+\end{tabular}
+
+Helm (1980) gives for small ships:
+\[
+  \eta_R = 0.826 + 0.01 \frac{L}{\nabla^{1/3}} + 0.02 \frac{B}{T} + 0.1 \cdot C_M
+\]
+The basis is the same as for Helm's formula for $\eta_H$.
+
+$\eta_R = 1 \pm 0.05$ for propeller propulsion systems; Alte and Baur (1986) recommend, as a simple estimate, $\eta_R = 1.00$ for single-screw ships, $\eta_R = 0.98$ for twin-screw ships.
+
+Jensen (1994) gives $\eta_R = 1.02\text{--}1.06$ for single-screw ships depending also on details of the experimental and correlation procedure.
+
+% ============================================================================
+\section{Power prognosis using the admiralty formula}
+% ============================================================================
+
+The `admiralty formula' is still used today, but only for a very rough estimate:
+\[
+  P_B = \frac{\Delta^{2/3} \cdot V^3}{C}
+\]
+The admiralty constant $C$ is assumed to be constant for similar ships with similar Froude numbers, i.e.\ ships that have almost the same $C_B$, $C_P$, $\nabla/L$, $F_n$, $\nabla$, etc. Typical values for $C$ in [t$^{2/3} \cdot \mathrm{kn}^3 / \mathrm{kW}$] are:
+
+\smallskip
+\noindent
+\begin{tabular}{@{}l@{\qquad}l@{}}
+  general cargo ships & 400--600 \\
+  bulker and tanker   & 600--750 \\
+  reefer              & 550--700 \\
+  feedership          & 350--500 \\
+  warship             & 150
+\end{tabular}
+
+\smallskip
+These values give an order of magnitude only. The constant $C$ should be determined individually for basis ships used in design. V\"{o}lker (1974) gives a modified admiralty formula for cargo ships with smaller scatter for $C$:
+\[
+  P_D = \frac{\Delta^{0.567} \cdot V^{3.6}}{C \cdot \eta_D}
+\]
+$\eta_D$ in this formula may be estimated by one of the above-mentioned empirical formulae. Strictly speaking, the exponent of $V$ should be a function of speed range and ship hull form. The admiralty formula is thus only useful if a ship of the same type, size and speed range is selected to determine $C$. It is possible to increase the accuracy of the V\"{o}lker formula by adjusting it to specific ship types.
+
+More accurate methods to estimate the power requirements estimate the resistance as described below:
+\[
+  P_B = \frac{R_T \cdot V}{\eta_D \cdot \eta_S}
+\]
+MacPherson (1993) provides some background and guidance to designers for simple computer-based prediction methods, and these are recommended for further studies.
+
+% ============================================================================
+\section{Ship resistance under trial conditions}
+% ============================================================================
+
+\subsection*{Decomposition of resistance}
+
+As the resistance of a full-scale ship cannot be measured directly, our knowledge about the resistance of ships comes from model tests. The measured calm-water resistance is usually decomposed into various components, although all these components usually interact and most of them cannot be measured individually. The concept of resistance decomposition helps in designing the hull form as the designer can focus on how to influence individual resistance components. Larsson and Baba (1996) give a comprehensive overview of modern methods of resistance decomposition (Fig.~6.1).
+
+The total calm-water resistance of a new ship hull can be decomposed as
+\[
+  R_T = R_F + R_W + R_{PV}
+\]
+It is customary to express the resistance by a non-dimensional coefficient, e.g.
+\[
+  C_T = \frac{R_T}{\rho/2 \cdot V^2 \cdot S}
+\]
+$S$ is the wetted surface, usually taken at calm-water conditions, although this is problematic for fast ships.
+
+Empirical formulae to estimate $S$ are:
+
+For cargo ships and ferries (Lap, 1954):
+\[
+  S = \nabla^{1/3} \cdot (3.4 \cdot \nabla^{1/3} + 0.5 \cdot L_{WL})
+\]
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{\subfix{figure/fig6-1.png}}
+  \caption{Decomposition of ship resistance components}
+  \label{fig:6-1}
+\end{figure}
+
+For cargo ships and ferries (Danckwardt, 1969):
+\[
+  S = \frac{\nabla}{B} \cdot \left[\frac{1.7}{C_B - 0.2 \cdot (C_B - 0.65)} + \frac{B}{T}\right]
+\]
+
+For trawlers (Danckwardt, 1969):
+\[
+  S = \frac{\nabla}{B} \cdot \left[\frac{1.7}{C_B} + \frac{B}{T} \cdot \left(0.92 + \frac{0.092}{C_B}\right)\right]
+\]
+
+For modern warships (Schneekluth, 1988):
+\[
+  S = L \cdot (1.8 \cdot T + C_B \cdot B)
+\]
+
+\subsubsection*{\textit{Friction resistance}}
+
+The friction resistance is usually estimated taking the resistance of an `equivalent' flat plate of the same area and length as reference:
+\[
+  R_F = C_F \cdot \frac{\rho}{2} \cdot V^2 \cdot S
+\]
+$C_F = 0.075 / (\log R_n - 2)^2$ according to ITTC 1957. The ITTC formula for $C_F$ includes not only the flat plate friction, but also some form and roughness effects. $C_F$ is a function of speed, shiplength, temperature and viscosity of the water. However, the speed dependence is almost negligible. For low speeds, friction resistance dominates. The designer will then try to keep the wetted surface $S$ small. This results in rather low $L/B$ and $L/T$ ratios for bulkers and tankers.
+
+\subsubsection*{\textit{Viscous pressure resistance}}
+
+A deeply submerged model of a ship will have no wave resistance. But its resistance will be higher than just the frictional resistance. The form of the ship induces a local flow field with velocities that are sometimes higher and sometimes lower than the average velocity. The average of the resulting shear stresses is then higher. Also, energy losses in the boundary layer, vortices and flow separation prevent an increase to stagnation pressure in the aftbody as predicted in an ideal fluid theory. The viscous pressure resistance increases with fullness of waterplane and block coefficient.
+
+An empirical formula for the viscous pressure resistance coefficient is (Schneekluth, 1988):
+\begin{align*}
+  C_{PV} \cdot 10^3 &= (26 \cdot C_\nabla + 0.16) + \left(\frac{B}{T} - \frac{13 - 10^3 \cdot C_\nabla}{6}\right) \\
+                    &\quad \cdot (C_P + 58 \cdot C_\nabla - 0.408) \cdot (0.535 - 35 \cdot C_\nabla)
+\end{align*}
+where $C_\nabla = \nabla/L^3$. The formula was derived from the Taylor experiments based on $B/T = 2.25\text{--}4.5$, $C_P = 0.48\text{--}0.8$, $C_\nabla = 0.001\text{--}0.007$.
+
+This viscous pressure resistance is often written as a function of the friction resistance:
+\[
+  R_{PV} = k \cdot R_F
+\]
+This so-called form factor approach does not properly include the separation effects. For slender ships, e.g.\ containerships, the resistance due to separation is negligible (Jensen, 1994). For some icebreakers, inland vessels and other ships with very blunt bows, the form factor approach appears to be inappropriate.
+
+There are various formulae to estimate $k$:
+\begin{align*}
+  k &= 18.7 \cdot (C_B \cdot B/L)^2 && \text{Granville (1956)} \\
+  k &= 14 \cdot (\nabla/L^3) \cdot (B/T) && \text{Russian, in Alte and Baur (1986)} \\
+  k &= -0.095 + 25.6 \cdot C_B / [(L/B)^2 \cdot \sqrt{B/T}] && \text{Watanabe}
+\end{align*}
+
+The viscous pressure resistance depends on the local shape and CFD can be used to improve this resistance component.
+
+\subsubsection*{\textit{Wave resistance}}
+
+The ship creates a typical wave system which contributes to the total resistance. For fast, slender ships this component dominates. In addition, there are breaking waves at the bow which dominate for slow, full hulls, but may also be considerable for fast ships. The interaction of various wave systems is complicated leading to non-monotonous function of the wave resistance coefficient $C_W$. The wave resistance depends strongly on the local shape. Very general guidelines (see Sections 2.2 to 2.4, 2.9) and CFD (see Section 2.11) are used to improve wave resistance. Slight form changes may result in considerable improvements. This explains the margins of uncertainties for simple predictions of ship total resistance based on a few parameters as described below.
+
+\subsection*{Prediction methods}
+
+Design engineers need simple and reasonably accurate estimates of the power requirements of a ship. Such methods focus on the prediction of the resistance. Some of the older methods listed below are still in use
+\begin{itemize}
+  \item `Ayre' for cargo ships, Remmers and Kempf (1949)
+  \item `Taggart' for tugboats
+  \item `Series-60' for cargo ships, Todd \textit{et al.} (1957)
+  \item `BSRA' for cargo ships, Moor \textit{et al.} (1961)
+  \item `Danckwardt' for cargo ships and trawlers, Danckwardt (1969)
+  \item `Helm' for small ships, Helm (1964)
+  \item `Lap--Keller' for cargo ships and ferries, Lap (1954), Keller (1973)
+\end{itemize}
+
+The following methods have general applicability:
+\begin{itemize}
+  \item `Taylor--Gertler' (for slender ships), Gertler (1954)
+  \item `Guldhammer--Harvald', Guldhammer and Harvald (1974)
+  \item `Holtrop--Mennen', Holtrop and Mennen (1978, 1982), Holtrop (1977, 1978, 1984)
+  \item `SSPA', Williams (1969)
+  \item `Hollenbach', Hollenbach (1997, 1998)
+\end{itemize}
+
+The older methods usually do not consider a bulbous bow. The effect of a bulbous bow may then be approximately introduced by increasing the length in the calculation by $2/3$ of the bulb length.
+
+Tables~6.1 to 6.8 show an overview of some of the older methods. The resistance of modern ships is usually higher than predicted by the above methods. The reason is that the following modern form details increase resistance:
+\begin{itemize}
+  \item Stern bulb.
+  \item Hollow waterlines in the vicinity of the upper propeller blades to reduce thrust deduction.
+  \item Large propeller aperture to reduce propeller induced vibrations.
+  \item Immersed transom stern.
+  \item Very broad stern to accommodate a stern ramp in ro-ro ships or to increase stability.
+  \item V sections in the forebody of containerships to increase deck area.
+  \item Compromises in the location of the shoulders to increase container stowage capacity.
+\end{itemize}
+
+The first two items improve propulsive efficiency. Thus power requirements may be lower despite higher resistance.
+
+The next section describes briefly Hollenbach's method, as this is the most modern, easily programmed and at least as good as the above for modern hull forms.
+
+% ---- Table 6.1 ----
+\begin{table}[H]
+\centering
+\caption{Resistance procedure `Ayre'}
+\label{tab:6-1}
+\begin{tabular}{@{}p{0.96\textwidth}@{}}
+\toprule
+\textit{Year published:} \quad 1927, 1948 \\[4pt]
+\textit{Basis for procedure:} \quad Evaluation of test results and trials \\[4pt]
+\textit{Description of main value} \\[2pt]
+$C = \Delta^{0.64} \cdot V^3 / P_E$ as $f(F_n, L/\Delta^{1/3})$ \\[4pt]
+\textit{Target value} \\[2pt]
+Effective power $P_E$ [HP] \\[4pt]
+\textit{Input values} \\[2pt]
+$L_{pp}$, $F_n = V/\sqrt{g \cdot L_{pp}}$; $\Delta^{0.64}$, $L/\Delta^{1/3}$; $C_{B,pp}$, $B/T$; $\mathrm{lcb}$, $L_{wl}$ \\[4pt]
+\textit{Range of variation of input values} \\[2pt]
+$L_{pp} > 30\,\mathrm{m}$; $0.1 \leq F_n \leq 0.3$; $0.53 \leq C_{B,pp} \leq 0.85$; $-2.5\% L \leq \mathrm{lcb} \leq 2\% L$ \\[4pt]
+\textit{Remarks} \\[2pt]
+1. Influence of bulb not taken into account. \\
+2. Included in the procedure are: \\
+\hspace*{1em} (a) friction resistance using Froude \\
+\hspace*{1em} (b) 8\% additions for wind and appendages \\
+\hspace*{1em} (c) relating to trial conditions. \\
+3. The procedure is not applicable for $F_n > 0.3$ and usually yields higher values than other calculation methods. \\
+4. Area of application: Cargo ships. \\
+5. Constant or dependent variable values: $\beta = f(F_n)$. \\[4pt]
+\textit{References} \\[2pt]
+\textsc{Wendel, K.} (1954). Angen\"{a}herte Bestimmung der notwendigen Maschinenleistung. \textit{Handbuch der Werften}, p.~34 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ---- Table 6.2 ----
+\begin{table}[H]
+\centering
+\caption{Resistance procedure `Taylor--Gertler'}
+\label{tab:6-2}
+\begin{tabular}{@{}p{0.96\textwidth}@{}}
+\toprule
+\textit{Year published:} \quad 1910, 1954, 1964 \\[4pt]
+\textit{Basis for procedure:} \quad Systematic model tests with a model warship (Royal Navy armoured cruiser \textit{Leviathan}) \\[4pt]
+\textit{Description of main value} \\[2pt]
+1. Gertler: $C_R = R_R/((\rho/2) \cdot V^2 \cdot S)$ as $f(B/T, C_P, T_q \text{ or } F_n, \nabla/L_{wl}^3)$ \\
+2. Rostock: $C_R$ as $f(C_P, \nabla/L_{wl}^3, F_n)$ for $B/T = 4.5$ and $R_R/\Delta$ [kp/Mp] as $f(B/T, \nabla/L_{wl}^3, F_n, C_P)$ \\[4pt]
+\textit{Target value:} \quad Residual resistance $R_R$ [kp] \\[4pt]
+\textit{Input values} \\[2pt]
+$L_{wl}$; $F_{n,WL} = \dfrac{V}{\sqrt{g \cdot L_{wl}}}$; $C_{P,WL}$; $\nabla/L_{wl}^3$; $B/T$; $S$ \\[4pt]
+\textit{Range of variation of input values} \\[2pt]
+1. Gertler: \\
+\hspace*{1em} $0.15 \leq F_n \leq 0.58$; $2.25 \leq B/T \leq 3.75$; $0.48 \leq C_P \leq 0.86$; $0.001 \leq \nabla/L_{wl}^3 \leq 0.007$ \\
+2. Rostock: \\
+\hspace*{1em} $0.15 \leq F_n \leq 0.33$; $2.25 \leq B/T \leq 3.75$; $0.48 \leq C_P \leq 0.86$; $0.002 \leq \nabla/L_{wl}^3 \leq 0.007$ \\[4pt]
+\textit{Remarks} \\[2pt]
+1. Influence of bulb not taken into account. \\
+2. The procedure generally underestimates by 5--10\%. \\
+3. Area of application: fast cargo ships, warships. \\
+4. Constant or dependent variable values: $C_M = 0.925 = \text{constant}$, $C_m = \text{constant}$, $\mathrm{lcb} = 0.5 L_{wl}$. \\[4pt]
+\textit{References} \\[2pt]
+\textsc{Gertler, M.} (1954). A reanalysis of the original test data for the Taylor standard series. DTMB report 806, Washington \\
+\textsc{Krappinger, O.} (1963). Schiffswiderstand und Propulsion. \textit{Handbuch der Werften}, Vol.~VII, p.~118 \\
+\textsc{Henschke, W.} (1957). \textit{Schiffbautechnisches Handbuch} Vol.~1, p.~353 \\
+\textsc{H\"{a}hnel, G. and Labes, K. H.} (1964). Systematische Widerstandsversuche mit Taylor-Modellen mit einem Breiten-Tiefgangsverh\"{a}ltnis $B/T = 4.50$. \textit{Schiffbauforschung}, p.~123 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ---- Table 6.3 ----
+\begin{table}[H]
+\centering
+\caption{Resistance procedure `Lap--Keller'}
+\label{tab:6-3}
+\begin{tabular}{@{}p{0.96\textwidth}@{}}
+\toprule
+\textit{Year published:} \quad 1954, 1973 \\[4pt]
+\textit{Basis for procedure:} \quad Evaluation of resistance tests (non-systematic) conducted at MARIN (Netherlands) \\[4pt]
+\textit{Description of main value:} \quad Resistance coefficient $C_R = R_R/((\rho/2) \cdot V^2 \cdot S)$ as $f(\text{Group } [\mathrm{lcb}; C_P], \text{Number of screws and } B/T, V/\sqrt{C_P \cdot L_{pp}})$ \\[4pt]
+\textit{Target value:} \quad Residual resistance $R_R$ \\[4pt]
+\textit{Input values:} \quad $L_{pp}$; $\mathrm{lcb}$; $C_P$; $V/\sqrt{C_P \cdot L_{pp}}$; Number of screws; $B/T$; $A_M = C_M \cdot B \cdot T \cdot S$ \\[4pt]
+\textit{Range of variation of input values} \\[2pt]
+$0.4 \leq V/\sqrt{C_P \cdot L_{pp}} \leq 1.5$; $0.55 \leq C_P \leq 0.85$; $-4\% \leq \mathrm{lcb}/L_{pp} \leq 2\%$ \\[4pt]
+\textit{Remarks} \\[2pt]
+1. Influence of bulb not taken into account. \\
+2. The procedure is highly reliable for the region specified. \\
+3. Area of application: cargo and passenger ships \\[4pt]
+\textit{References} \\[2pt]
+\textsc{Lap, A. J. W.} (1954). Diagrams for determining the resistance of single-screw ships. \textit{International Shipbuilding Progress}, p.~179 \\
+\textsc{Henschke, W.} (1957). \textit{Schiffbautechnisches Handbuch} Vol.~2, p.~129, p.~279 \\
+\textsc{Keller, W. H. auf'm} (1973). Extended diagrams for determining the resistance and required power for single-screw ships. \textit{International Shipbuilding Progress}, p.~133 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ---- Table 6.4 ----
+\begin{table}[H]
+\centering
+\caption{Resistance procedure `Danckwardt'}
+\label{tab:6-4}
+\begin{tabular}{@{}p{0.96\textwidth}@{}}
+\toprule
+\textit{Year published:} \quad 1969 \\[4pt]
+\textit{Basis for procedure:} \quad Evaluation of model test series and individual tests \\[4pt]
+\textit{Description of main value:} \quad Specific resistance $R_T/\Delta$ as $f(L/B, B/T, F_n, C_B)$ for cargo and passenger ships, as $f(L/B, B/T, F_n, C_P)$ for stern trawlers \\[4pt]
+\textit{Target value:} \quad Total resistance $R_T$ \\[4pt]
+\textit{Input values} \\[2pt]
+$L_{pp}$; $L_{pp}/B$; $B/T$; $F_n = V/\sqrt{g \cdot L_{pp}}$; $C_B$ for cargo and passenger ships; $C_P$ for stern trawlers; $C_A$ (roughness); (temperature of seawater and fresh water); $\mathrm{lcb}$; frame form in fore part of ship; $A_{BT}$ (section area at forward perpendicular); $S \cdot L_{pp}/\nabla$ \\[4pt]
+\textit{Range of variation of input values} \\[2pt]
+\textit{Cargo and pass.\ ships:} \quad $6 \leq L/B \leq 8$; $0.14 \leq F_n \leq 0.32$; $2 \leq B/T \leq 3$; $0.525 \leq C_B \leq 0.825$; $50\,\mathrm{m} \leq L_{pp} \leq 280\,\mathrm{m}$; $5^\circ\mathrm{C} \leq t^\circ \leq 30^\circ\mathrm{C}$; $0.01 \leq A_{BT}/A_M \leq 0.15$ \\[4pt]
+\textit{Stern trawlers} \\[2pt]
+$4 \leq L/B \leq 7$; $0.1 \leq F_n \leq 0.36$; $2 \leq B/T \leq 3$; $0.55 \leq C_P \leq 0.7$; $25\,\mathrm{m} \leq L_{pp} \leq 100\,\mathrm{m}$; $-0.05 L_{pp} \leq \mathrm{lcb} \leq 0$ \\[4pt]
+\textit{Remarks} \\[2pt]
+1. Influence of bulb taken into account. \\
+2. The procedure is highly reliable for the region specified. \\
+3. Area of application: cargo and passenger ships, stern trawlers. \\
+4. The $\Delta$ in the expression $R_T/\Delta$ is a weight `force' of the ship, i.e.\ displacement mass times gravity acceleration. \\[4pt]
+\textit{References} \\[2pt]
+\textsc{Danckwardt, E. C. M.} (1969). Ermittlung des Widerstands von Frachtschiffen und Hecktrawlern beim Entwurf. \textit{Schiffbauforschung}, p.~124, Errata p.~288 \\
+\textsc{Danckwardt, E. C. M.} (1981). Algorithmus zur Ermittlung des Widerstands von Hecktrawlern. \textit{Seewirtschaft}, p.~551 \\
+\textsc{Danckwardt, E. C. M.} (1985). Algorithmus zur Ermittlung des Widerstands von Frachtschiffen. \textit{Seewirtschaft}, p.~390 \\
+\textsc{Danckwardt, E. C. M.} (1985). Weiterentwickeltes Verfahren zur Vorausberechnung des Widerstandes von Frachtschiffen. \textit{Seewirtschaft}, p.~136 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ---- Table 6.5 ----
+\begin{table}[H]
+\centering
+\caption{Resistance procedure `Series-60', Washington}
+\label{tab:6-5}
+\begin{tabular}{@{}p{0.96\textwidth}@{}}
+\toprule
+\textit{Year published:} \quad 1951--1960 \\[4pt]
+\textit{Basis for procedure:} \quad Systematic model tests with variations of five basic forms. Each basic form represents a block coefficient between 0.6 and 0.8. The basic form for $C_B = 0.8$ was specially designed for this purpose. The other basic forms were based on existing ships. \\[4pt]
+\textit{Description of main value} \\[2pt]
+$\text{\textcircled{\scriptsize K}} = \dfrac{427 \cdot P_E}{\Delta^{2/3} \cdot V_{kn}^3}$ as $f(B/T, L/B, \text{\textcircled{\scriptsize K}}, C_{B,pp})$ \\[4pt]
+\textit{Target value:} \quad Total resistance $R_t$ [kp] \\[4pt]
+\textit{Input values} \\[2pt]
+$L_{pp}$; $C_{B,pp}$; $L_{pp}/B$; $B/T$; $\text{\textcircled{\scriptsize K}} = \sqrt{4\pi} \cdot V / \sqrt{g \nabla^{1/3}}$; $F_n = V/\sqrt{g \cdot L_{pp}}$ \\[4pt]
+\textit{Range of variation of input values} \\[2pt]
+$5.5 \leq L/B \leq 8.5$; $0.6 \leq C_{B,pp} \leq 0.8$; $2.5 \leq B/T \leq 3.5$; $1.2 \leq \text{\textcircled{\scriptsize K}} \leq 2.4$; $45\,\mathrm{m} \leq L_{pp} \leq 330\,\mathrm{m}$ \\[4pt]
+\textit{Remarks} \\[2pt]
+1. Influence of bulb not taken into account. \\
+2. In addition to resistance, propulsion, partial loading, trim and stern form were also investigated. This is the main advantage of this procedure. \\
+3. Area of application: Cargo ships, tankers \\
+4. Dependent values; constant or variable $\mathrm{lcb} = f(C_{B,pp})$ and $C_M = f(C_{B,pp})$ \\
+5. The investigated forms differ considerably from modern hull forms. \\[4pt]
+The ship forms do not represent modern ship hulls. The greatest value of these series from today's view lies in the investigation of partial loading, trim and propulsion. \\[4pt]
+\textit{References} \\[2pt]
+\textit{Transactions of the Society of Naval Architects and Marine Engineers} 1951, 1953, 1954, 1956, 1957, 1960 \\
+\textit{Handbuch der Werften} Vol.~VII, p.~120 \\
+\textsc{Henschke, W.} (1957), \textit{Schiffbautechnisches Handbuch} Vol.~2, pp.~135, 287 \\
+\textsc{Sabit, A. S.} (1972). An analysis of the Series 60 results, Part~1, Analysis of form and resistance results. \textit{International Shipbuilding Progress}, p.~81 \\
+\textsc{Sabit, A. S.} (1972). An analysis of the Series 60 results, Part~2, Regression analysis of the propulsion factors. \textit{International Shipbuilding Progress}, p.~294 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ---- Table 6.6 ----
+\begin{table}[H]
+\centering
+\caption{Resistance procedure `SSPA', Gothenborg}
+\label{tab:6-6}
+\begin{tabular}{@{}p{0.96\textwidth}@{}}
+\toprule
+\textit{Year published:} \quad 1948--1959 (summarized 1969) \\[4pt]
+\textit{Basis for procedure:} \quad Systematic model tests with ships of selected block coefficients \\[4pt]
+\textit{Description of main value} \\[2pt]
+1. Residual resistance coefficient: $C_R = R_R/((\rho/2) \cdot V^2 \cdot S)$ as $f(C_{B,pp}, L/\nabla^{1/3}, F_n)$. \\
+2. Friction resistance coefficient: $C_F = R_F/((\rho/2) \cdot V^2 \cdot S)$ as $V_{kn}$, $L_{pp}$. \\
+3. Effective power [HP] as $f(V, C_{B,pp}, \nabla, L/\nabla^{1/3}, L_{pp})$. \\[4pt]
+\textit{Target value:} \quad Total resistance $R_t$ [kp] \\[4pt]
+\textit{Input values} \\[2pt]
+$L_{pp}$; $C_{B,pp}$; $\nabla$; $F_n = V/\sqrt{g \cdot L_{pp}}$; $L/\nabla^{1/3}$ \\[4pt]
+\textit{Range of variation of input values} \\[2pt]
+$0.525 \leq C_{B,pp} \leq 0.75$; $1.5 \leq B/T \leq 6.5$; $80\,\mathrm{m} \leq L_{pp} \leq 220\,\mathrm{m}$ $0.18 \leq F_n \leq 0.32$; $5 \leq L/\nabla^{1/3} \leq 7$ \\[4pt]
+\textit{Remarks} \\[2pt]
+1. Influence of bulb not taken into account. \\
+2. The second reference gives propulsion results. \\
+3. Area of application: cargo ships, passenger ships. \\
+4. Dependent values; constant or variable $\mathrm{lcb} = f(C_{B,pp})$ and $C_M = f(C_{B,pp})$ \\[4pt]
+\textit{References} \\[2pt]
+Information from the Gothenborg research institute No.~66 (by A. Williams) \\
+Information from the Gothenborg research institute No.~67 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ---- Table 6.7 ----
+\begin{table}[H]
+\centering
+\caption{Resistance procedure `Taggart'}
+\label{tab:6-7}
+\begin{tabular}{@{}p{0.96\textwidth}@{}}
+\toprule
+\textit{Year published:} \quad 1954 \\[4pt]
+\textit{Basis for procedure:} \quad Systematic model tests \\[4pt]
+\textit{Description of main value:} \quad Residual resistance coefficient $C_R = R_R/((\rho/2) \cdot V^2 \cdot S)$ as $f(C_P, F_n, \nabla/L^3)$ \\[4pt]
+\textit{Target value:} \quad Residual resistance $R_R$ [kp] \\[4pt]
+\textit{Input values} \\[2pt]
+$L_{pp}$, $F_n = V/\sqrt{g \cdot L_{pp}}$, $C_P$, $\nabla/L_{pp}^3$ \\[4pt]
+\textit{Range of variation of input values} \\[2pt]
+$0.18 \leq F_n \leq 0.42$; $0.56 \leq C_P \leq 0.68$; $0.007 \leq \nabla/L_{pp}^3 \leq 0.015$ \\[4pt]
+\textit{Remarks} \\[2pt]
+1. The graph represents the continuation of the Taylor tests for $\nabla/L_{pp}^3 \geq 0.007$, but related to $L_{pp}$. \\
+2. Area of application: tugs, fishing vessels. \\[4pt]
+\textit{References} \\[2pt]
+\textit{Transactions of the Society of Naval Architects and Marine Engineers} 1954, p.~632 \\
+\textsc{Henschke, W.} (1957), \textit{Schiffbautechnisches Handbuch} Vol.~2, p.~1000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ---- Table 6.8 ----
+\begin{table}[H]
+\centering
+\caption{Resistance procedure `Guldhammer--Harvald'}
+\label{tab:6-8}
+\begin{tabular}{@{}p{0.96\textwidth}@{}}
+\toprule
+\textit{Year published:} \quad 1965, 1974 \\[4pt]
+\textit{Basis for procedure:} \quad Evaluation of well-known resistance calculation procedures (Taylor, Lap, Series 60, Gothenborg, BSRA, etc.) \\[4pt]
+\textit{Description of main value:} \quad Residual resistance coefficient $C_R = R_R/((\rho/2) \cdot V^2 \cdot S)$ as $f(F_{nWL} \text{ or } V/\sqrt{L_{wl}}, L_{wl}/\nabla^{1/3}, C_{P,WL})$ \\
+Friction resistance coefficient $C_F = R_F/((\rho/2) \cdot V^2 \cdot S)$ as $f(L_{wl}, V_{kn})$ \\[4pt]
+\textit{Target value:} \quad Total resistance $R_T$ [kp] \\[4pt]
+\textit{Input values} \\[2pt]
+$L_{wl}$, $F_{nWL} = V/\sqrt{g \cdot L_{wl}}$, $B/T$, $\mathrm{lcb}$, frame form, $A_{BT}$ (bulb), $S$, $C_{P,WL}$, $L_{wl}/\nabla^{1/3}$ \\[4pt]
+\textit{Range of variation of input values} \\[2pt]
+$0.15 \leq F_{n,WL} \leq 0.44$; $0.5 \leq C_{P,WL} \leq 0.8$; $4.0 \leq L_{wl}/\nabla^{1/3} \leq 8.0$; $\mathrm{lcb}$ before $\mathrm{lcb}$ standard; Correction for $A_{BT}$ only for $0.5 \leq C_{P,WL} \leq 0.6$ \\[4pt]
+\textit{Remarks} \\[2pt]
+1. Influence of bulb taken into account. \\
+2. Reference to length in WL. \\
+3. Area of application: universal, tankers. \\
+4. The correction for the centre of buoyancy appears (from area to area) overestimated. \\
+5. The procedure underestimates resistance for ships with small $L/B$. \\[4pt]
+\textit{References} \\[2pt]
+\textsc{Guldhammer, H. E. and Harvald, S. A.} (1974). \textit{Ship Resistance, Effect of Form and Principal Dimensions}. Akademisk Forlag, Copenhagen \\
+\textsc{Harvald, S. A.} (1978). Estimation of power of ships. \textit{International Shipbuilding Progress}, p.~65 \\
+\textsc{Henschke, W.} (1957). \textit{Schiffbautechnisches Handbuch} Vol.~2, p.~1000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Hollenbach's method}
+
+Hollenbach (1997, 1998) analysed model tank tests for 433 ships performed by the Vienna Ship Model Basin during the period from 1980 to 1995 to improve the reliability of the performance prognosis of modern cargo ships in the preliminary design stage. Hollenbach gives formulae for the `best-fit' curve, but also a curve describing the lower envelope, i.e.\ the minimum a designer may hope to achieve after extensive optimization of the ship lines if its design is not subject to restrictions.
+
+In addition to $L = L_{pp}$ and $L_{wl}$, which are defined as usual, Hollenbach uses a `length over surface' $L_{os}$ which is defined as follows:
+\begin{itemize}
+  \item For design draft: length between aft end of design waterline and most forward point of ship below design waterline.
+  \item For ballast draft: length between aft end and forward end of ballast waterline (rudder not taken into account).
+\end{itemize}
+
+Hollenbach gives the following empirical formulae to estimate the wetted surface including appendages:
+\begin{align*}
+  S_{\mathrm{total}} &= k \cdot L \cdot (B + 2 \cdot T) \\
+  k &= a_0 + a_1 \cdot L_{os}/L_{wl} + a_2 \cdot L_{wl}/L + a_3 \cdot C_B + a_4 \cdot B/T \\
+    &\quad + a_6 \cdot L/T + a_7 \cdot (T_A - T_F)/L + a_8 \cdot D_P/T \\
+    &\quad + k_{\mathrm{Rudd}} \cdot N_{\mathrm{Rudd}} + k_{\mathrm{Brac}} \cdot N_{\mathrm{Brac}} + k_{\mathrm{Boss}} \cdot N_{\mathrm{Boss}}
+\end{align*}
+with coefficients according to Table~6.9.
+
+% ---- Table 6.9 ----
+\begin{table}[H]
+\centering
+\caption{Coefficients for wetted surface in Hollenbach's method}
+\label{tab:6-9}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{\textit{Single-screw}} & \multicolumn{2}{c}{\textit{Twin-screw}} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5}
+ & \textit{design draft} & \textit{ballast draft} & \textit{bulbous bow} & \textit{no bulbous bow} \\
+\midrule
+$a_0$ & $-0.6837$ & $-0.8037$ & $-0.4319$ & $-0.0887$ \\
+$a_1$ & $0.2771$  & $0.2726$  & $0.1685$  & $0.0000$ \\
+$a_2$ & $0.6542$  & $0.7133$  & $0.5637$  & $0.5192$ \\
+$a_3$ & $0.6422$  & $0.6699$  & $0.5891$  & $0.5839$ \\
+$a_4$ & $0.0075$  & $0.0243$  & $0.0033$  & $-0.0130$ \\
+$a_5$ & $0.0275$  & $0.0265$  & $0.0134$  & $0.0050$ \\
+$a_6$ & $-0.0045$ & $-0.0061$ & $-0.0006$ & $-0.0007$ \\
+$a_7$ & $-0.4798$ & $0.2349$  & $-2.7932$ & $-0.9486$ \\
+$a_8$ & $0.0376$  & $0.0131$  & $0.0072$  & $0.0506$ \\
+$k_{\mathrm{Rudd}}$ & & & $0.0131$ & $0.0076$ \\
+$k_{\mathrm{Brac}}$ & & & $-0.0030$ & $-0.0036$ \\
+$k_{\mathrm{Boss}}$ & & & $0.0061$ & $0.0049$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent
+\begin{tabular}{@{}l@{\quad}l@{}}
+  $D_P$ & propeller diameter \\
+  $T_A$ & draft at aft perpendicular \\
+  $T_F$ & draft at forward perpendicular \\
+  $N_{\mathrm{Rudd}}$ & number of rudders \\
+  $N_{\mathrm{Brac}}$ & number of brackets \\
+  $N_{\mathrm{Boss}}$ & number of bossings
+\end{tabular}
+
+\subsubsection*{\textit{Resistance}}
+
+The resistance is decomposed without using a form factor.
+
+The Froude number in the following formulae is based on the length $L_{fn}$:
+\begin{align*}
+  L_{fn} &= L_{os} && L_{os}/L < 1 \\
+  L_{fn} &= L + 2/3 \cdot (L_{os} - L) && 1 \leq L_{os}/L < 1.1 \\
+  L_{fn} &= 1.0667 \cdot L && 1.1 \leq L_{os}/L
+\end{align*}
+
+The residual resistance is given by:
+\[
+  R_R = C_R \cdot \frac{\rho}{2} \cdot V^2 \cdot \left(\frac{B \cdot T}{10}\right)
+\]
+Note that $(B \cdot T)/10$ is used instead of $S$ as reference area. The non-dimensional coefficient $C_R$ is generally expressed as:
+\begin{align*}
+  C_R &= C_{R,\mathrm{Standard}} \cdot C_{R,\mathrm{Fnkrit}} \cdot k_L \cdot (T/B)^{b1} \cdot (B/L)^{b2} \cdot (L_{os}/L_{wl})^{b3} \cdot (L_{wl}/L)^{b4} \\
+      &\quad \cdot (1 + (T_A - T_F)/L)^{b5} \cdot (D_P/T_A)^{b6} \cdot (1 + N_{\mathrm{Rudd}})^{b7} \\
+      &\quad \cdot (1 + N_{\mathrm{Brac}})^{b8} \cdot (1 + N_{\mathrm{Boss}})^{b9} \cdot (1 + N_{\mathrm{Thruster}})^{b10}
+\end{align*}
+where $N_{\mathrm{Thruster}}$ is the number of side thrusters.
+\begin{align*}
+  C_{R,\mathrm{Standard}} &= c_{11} + c_{12} F_n + c_{13} F_n^2 + C_B \cdot (c_{21} + c_{22} F_n + c_{23} F_n^2) \\
+                          &\quad + C_B^2 \cdot (c_{31} + c_{32} F_n + c_{33} F_n^2) \\
+  C_{R,\mathrm{Fnkrit}}   &= \max(1.0, (F_n / F_{n,\mathrm{krit}})^{f_1}) \\
+  F_{n,\mathrm{krit}}     &= d_1 + d_2 C_B + d_3 C_B^2 \\
+  k_L                     &= e_1 L^{e_2}
+\end{align*}
+
+\subsubsection*{\textit{Typical resistance}}
+
+The typical residual resistance coefficient is then determined by the coefficients in Table~6.10. The range of validity is given by Table~6.11. Table~6.12 gives the range of the standard mean deviation of the database considered. Within this range, the formulae should be reasonably accurate, but values outside this range may also be used.
+
+\subsubsection*{\textit{Minimum resistance}}
+
+Very good hulls, not subject to special design constraints enforcing hydrodynamically suboptimal hull forms, may achieve the following residual resistance coefficients:
+\[
+  C_R = C_{R,\mathrm{Standard}} \cdot (T/B)^{a1} \cdot (B/L)^{a2} \cdot (L_{os}/L_{wl})^{a3} \cdot (L_{wl}/L)^{a4}
+\]
+Table~6.13 gives the appropriate coefficients, Table~6.14 the range of validity.
+
+% ---- Table 6.10 ----
+\begin{table}[H]
+\centering
+\caption{Coefficients for typical resistance in Hollenbach's method}
+\label{tab:6-10}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{\textit{Single-screw}} & \\
+\cmidrule(lr){2-3}
+ & \textit{design draft} & \textit{ballast draft} & \textit{Twin-screw} \\
+\midrule
+$b1$     & $-0.3382$  & $-0.7139$  & $-0.2748$ \\
+$b2$     & $0.8086$   & $0.2558$   & $0.5747$ \\
+$b3$     & $-6.0258$  & $-1.1606$  & $-6.7610$ \\
+$b4$     & $-3.5632$  & $0.4534$   & $-4.3834$ \\
+$b5$     & $9.4405$   & $11.222$   & $8.8158$ \\
+$b6$     & $0.0146$   & $0.4524$   & $-0.1418$ \\
+$b7$     & $0$        & $0$        & $-0.1258$ \\
+$b8$     & $0$        & $0$        & $0.0481$ \\
+$b9$     & $0$        & $0$        & $0.1699$ \\
+$b10$    & $0$        & $0$        & $0.0728$ \\
+$c_{11}$ & $-0.57420$ & $-1.50162$ & $-5.34750$ \\
+$c_{12}$ & $13.3893$  & $12.9678$  & $55.6532$ \\
+$c_{13}$ & $90.5960$  & $-36.7985$ & $-114.905$ \\
+$c_{21}$ & $4.6614$   & $5.55536$  & $19.2714$ \\
+$c_{22}$ & $-39.721$  & $-45.8815$ & $-192.388$ \\
+$c_{23}$ & $-351.483$ & $121.820$  & $388.333$ \\
+$c_{31}$ & $-1.14215$ & $-4.33571$ & $-14.3571$ \\
+$c_{32}$ & $-12.3296$ & $36.0782$  & $142.738$ \\
+$c_{33}$ & $459.254$  & $-85.3741$ & $-254.762$ \\
+$d_1$    & $0.854$    & $0.032$    & $0.897$ \\
+$d_2$    & $-1.228$   & $0.803$    & $-1.457$ \\
+$d_3$    & $0.497$    & $-0.739$   & $0.767$ \\
+$e_1$    & $2.1701$   & $1.9994$   & $1.8319$ \\
+$e_2$    & $-0.1602$  & $-0.1446$  & $-0.1237$ \\
+$f_1$    & $F_n/F_{n,\mathrm{krit}}$ & $10 \cdot C_B \cdot (F_n/F_{n,\mathrm{krit}} - 1)$ & $F_n/F_{n,\mathrm{krit}}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ---- Table 6.11 ----
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Range of validity for typical resistance, Hollenbach's method}
+\label{tab:6-11}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & \multicolumn{2}{c}{\textit{Single-screw}} & \\
+\cmidrule(lr){2-3}
+ & \textit{design draft} & \textit{ballast draft} & \textit{Twin-screw} \\
+\midrule
+$F_{n,\min}$, $C_B \leq 0.6$ & $0.17$ & $0.15 + 0.1 \cdot (0.5 - C_B)$ & $0.16$ \\
+$F_{n,\min}$, $C_B > 0.6$    & $0.17 + 0.2 \cdot (0.6 - C_B)$ & $0.15 + 0.1 \cdot (0.5 - C_B)$ & $0.16 + 0.24 \cdot (0.6 - C_B)$ \\
+$F_{n,\max}$                 & $0.642 - 0.635 \cdot C_B + 0.15 \cdot C_B^2$ & $0.32 + 0.2 \cdot (0.5 - C_B)$ & $0.50 + 0.66 \cdot (0.5 - C_B)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ---- Table 6.12 ----
+\begin{table}[H]
+\centering
+\caption{Standard deviation of database for typical resistance, Hollenbach's method}
+\label{tab:6-12}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & \multicolumn{2}{c}{\textit{Single-screw}} & \\
+\cmidrule(lr){2-3}
+ & \textit{design draft} & \textit{ballast draft} & \textit{Twin-screw} \\
+\midrule
+$L/\nabla^{1/3}$ & $4.490\text{--}6.008$ & $5.450\text{--}7.047$ & $4.405\text{--}7.265$ \\
+$C_B$            & $0.601\text{--}0.830$ & $0.559\text{--}0.790$ & $0.512\text{--}0.775$ \\
+$L/B$            & $4.710\text{--}7.106$ & $4.949\text{--}6.623$ & $3.960\text{--}7.130$ \\
+$B/T$            & $1.989\text{--}4.002$ & $2.967\text{--}6.120$ & $2.308\text{--}6.110$ \\
+$L_{os}/L_{wl}$  & $1.000\text{--}1.050$ & $1.000\text{--}1.050$ & $1.000\text{--}1.050$ \\
+$L_{wl}/L$       & $1.000\text{--}1.055$ & $0.945\text{--}1.000$ & $1.000\text{--}1.070$ \\
+$D_P/T_A$        & $0.430\text{--}0.840$ & $0.655\text{--}1.050$ & $0.495\text{--}0.860$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ---- Table 6.13 ----
+\begin{table}[H]
+\centering
+\caption{Coefficients for minimum resistance in Hollenbach's method}
+\label{tab:6-13}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & $a1$ & $a2$ & $a3$ & $a4$ \\
+\midrule
+Single-screw ship & $-0.3382$ & $0.8086$ & $-6.0258$ & $-3.5632$ \\
+Twin-screw ship   & $-0.2748$ & $0.5747$ & $-6.7610$ & $-4.3834$ \\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{tabular}{@{}lrlrlr@{}}
+\multicolumn{6}{@{}l}{\textit{For single-screw ships}} \\
+\midrule
+$a_{00}$ & $-0.9142367$ & $a_{10}$ & $4.6614022$   & $a_{20}$ & $-1.1421462$ \\
+$a_{01}$ & $13.389283$  & $a_{11}$ & $-39.720987$  & $a_{21}$ & $-12.329636$ \\
+$a_{02}$ & $90.596041$  & $a_{12}$ & $-351.48305$  & $a_{22}$ & $459.25433$ \\
+\midrule
+\addlinespace[6pt]
+\multicolumn{6}{@{}l}{\textit{For twin-screw ships}} \\
+\midrule
+$a_{00}$ & $3.2727938$  & $a_{10}$ & $-11.501201$  & $a_{20}$ & $12.462569$ \\
+$a_{01}$ & $-44.113819$ & $a_{11}$ & $166.55892$   & $a_{21}$ & $-179.50549$ \\
+$a_{02}$ & $171.69229$  & $a_{12}$ & $-644.45600$  & $a_{22}$ & $680.92069$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ---- Table 6.14 ----
+\begin{table}[H]
+\centering
+\small
+\caption{Range of validity for minimum resistance, Hollenbach's method}
+\label{tab:6-14}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & \textit{Single-screw} & \textit{Twin-screw} \\
+\midrule
+$F_{n,\min}$, $C_B \leq 0.6$ & $0.17$ & $0.15$ \\
+$F_{n,\min}$, $C_B > 0.6$    & $0.17 + 0.2 \cdot (0.6 - C_B)$ & $0.14$ \\
+$F_{n,\max}$                 & $0.614 - 0.717 \cdot C_B + 0.261 \cdot C_B^2$ & $0.952 - 1.406 \cdot C_B + 0.643 \cdot C_B^2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Additional resistance under service conditions}
+% ============================================================================
+
+\subsection*{Appendages}
+
+Properly arranged bilge keels contribute only $1\text{--}2\%$ to the total resistance of ships. However, trim and ship motions in seastates increase the resistance more than for ships without bilge keels. Thus, in evaluation of model tests, a much higher increase of resistance should be made for ships in ballast condition.
+
+Bow-thrusters, if properly designed and located, do not significantly increase resistance. Transverse thrusters in the aftbody may increase resistance by $1\text{--}6\%$ (Brix, 1986).
+
+Shaft brackets and bossings increase resistance by $5\text{--}12\%$ (Alte and Baur, 1986). For twin-screw ships with long propeller shafts, the resistance increase maybe more than $20\%$ (Jensen, 1994).
+
+Rudders increase resistance little ($\sim 1\%$) if in neutral position and improve propulsion. But even moderate rudder angles increase resistance by $2\text{--}6\%$ (Alte and Baur, 1986).
+
+\subsection*{Shallow water}
+
+Shallow water increases friction resistance and usually also wave resistance. Near the critical depth Froude number $F_{nh} = V/\sqrt{gh} = 1$, where $h$ is the water depth, the resistance is strongly increased. Figure~6.2 allows one to estimate the speed loss for weak shallow-water influence (Lackenby, 1963). For strong shallow-water influence a simple correction is impossible as wave breaking, squat and deformation of the free surface introduce complex physical interactions. In this case, only model tests or to some extent CFD may help.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.65\textwidth]{\subfix{figure/fig6-2.png}}
+  \caption{Shallow water influence and speed loss for shallow water}
+  \label{fig:6-2}
+\end{figure}
+
+\subsection*{Wind}
+
+Wind resistance is important for ships with large lateral areas above the water level, e.g.\ containerships and car ferries. Fast and unconventional ships, e.g.\ air-cushioned vehicles, also require inclusion of the contribution of wind or air resistance. Jensen (1994) gives a very simple estimate for the wind resistance of cargo ships:
+\[
+  R_{AA} = C_{AA} \frac{\rho_{\mathrm{air}}}{2} \cdot (V + V_{\mathrm{wind}})^2 \cdot A_F
+\]
+For cargo ships $C_{AA} = 0.8\text{--}1.0$. $\rho_{\mathrm{air}} = 1.25\,\mathrm{kg/m}^3$ the density of air, $V_{\mathrm{wind}}$ is the absolute value of wind speed and $A_F$ is the frontal projected area of the ship above sea level.
+
+The wind resistance may be estimated with more accuracy following Blendermann (1993, 1996):
+\[
+  R_{AA} = \frac{\rho_{\mathrm{air}}}{2} u^2 \cdot A_L \cdot \mathrm{CD}_l \frac{\cos \varepsilon}{1 - \dfrac{\delta}{2}\left(1 - \dfrac{\mathrm{CD}_l}{\mathrm{CD}_t}\right)\sin^2 2\varepsilon}
+\]
+where $u$ is the apparent wind velocity, $A_L$ the lateral-plane area, $\varepsilon$ the apparent wind angle ($\varepsilon = 0^\circ$ in head wind), $\delta$ the cross-force parameter, and coefficients $\mathrm{CD}_t$ and $\mathrm{CD}_l$ the non-dimensional drag in beam wind and head wind, respectively. It is convenient to give the longitudinal drag with respect to the frontal projected area $A_F$:
+\[
+  \mathrm{CD}_{l\,AF} = \mathrm{CD}_l \frac{A_L}{A_F}
+\]
+Table~6.15 gives typical values for $\mathrm{CD}_t$, $\mathrm{CD}_{l\,AF}$ and $\delta$. The maximum wind resistance usually occurs for $0^\circ < \varepsilon < 20^\circ$. The above formulae and the values in the table are for uniform or nearly uniform flow, e.g.\ above the ocean. The wind speed at a height of $10\,\mathrm{m}$ above sea level is usually taken as reference speed. Wind speed in Beaufort (Beaufort number $\mathrm{BN}$) is converted to [m/s] by:
+\[
+  u_{10} = 0.836 \cdot \mathrm{BN}^{1.5}
+\]
+Blendermann (1993) gives further details on wind forces, especially for side forces, yaw and roll moments.
+
+% ---- Table 6.15 ----
+\begin{table}[H]
+\centering
+\caption{Coefficients to estimate wind resistance, Blendermann (1996)}
+\label{tab:6-15}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & $\mathrm{CD}_t$ & $\mathrm{CD}_{l\,AF}$ & $\delta$ \\
+\midrule
+Car carrier & 0.95 & 0.55 & 0.80 \\
+Cargo ship, container on & & & \\
+\quad deck, bridge aft & 0.85 & 0.65/0.55 & 0.40 \\
+Containership, loaded & 0.90 & 0.55 & 0.40 \\
+Destroyer & 0.85 & 0.60 & 0.65 \\
+Diving support vessel & 0.90 & 0.60 & 0.55 \\
+Drilling vessel & 1.00 & 0.70--1.00 & 0.10 \\
+Ferry & 0.90 & 0.45 & 0.80 \\
+Fishing vessel & 0.95 & 0.70 & 0.40 \\
+LNG tanker & 0.70 & 0.60 & 0.50 \\
+Offshore supply vessel & 0.90 & 0.55 & 0.55 \\
+Passenger liner & 0.90 & 0.40 & 0.80 \\
+Research vessel & 0.85 & 0.55 & 0.60 \\
+Speed boat & 0.90 & 0.55 & 0.60 \\
+Tanker, loaded & 0.70 & 0.90 & 0.40 \\
+Tanker, in ballast & 0.70 & 0.75 & 0.40 \\
+Tender & 0.85 & 0.55 & 0.65 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Roughness}
+
+The friction resistance can increase considerably for rough surfaces (Naess, 1983). For newbuilds, the effect of roughness is included in the ITTC line or the correlation constant. The values of the correlation constant differ considerably between different towing tanks depending on the extrapolation procedures employed and are subject to continuing debate among hydrodynamicists. In general, correlation allowances decrease with ship size and may become negative for very large ships. For guidance, Table~6.16 recommends values in conjunction with the ITTC 1957 friction coefficients (Keller, 1973). Of course, there is no negative `roughness' in reality. Rather, the correlation allowance includes other effects which dominate the roughness correction for large ships.
+
+% ---- Table 6.16 ----
+\begin{table}[H]
+\centering
+\caption{Correlation allowance with ITTC line}
+\label{tab:6-16}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+$L_{wl}$ [m] & 100 & 180 & 235 & 280 & 325 & 400 \\
+$C_A$        & 0.0004 & 0.0002 & 0.0001 & 0 & $-0.0001$ & $-0.00025$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A rough hull surface (without fouling) increases the frictional resistance by up to $5\%$ (Jensen, 1994). Fouling can increase the resistance by much more. However, modern paints prevent fouling to a large extent and are also `self-polishing', i.e.\ the paint will not become porous like older paints. More extensive discussions of the influence of roughness can be found in Berger (1983), Collatz (1984), and Alte and Baur (1986). For ship hull design, the problem of roughness is not important.
+
+\subsection*{Seaway}
+
+The added resistance of a ship in a seaway may be determined by computational methods which are predominantly based on strip methods (S\"{o}ding and Bertram, 1998). However, such predictions for a certain region or route depend on the accuracy of seastate statistics. Ship size is generally more important than ship shape, although a low $C_B$ is deemed to be advantageous. Bales \textit{et al.} (1980) give seastate statistics that can be recommended for the North Atlantic.
+
+Townsin and Kwon (1983) give simple approximate formulae to estimate the speed loss due to added resistance in wind and waves:
+\[
+  \Delta V = C_\mu \cdot C_{\mathrm{ship}} \cdot V
+\]
+$C_\mu$ is a factor considering the predominant direction of wind and waves, depending on the Beaufort number $\mathrm{BN}$:
+\begin{align*}
+  C_\mu &= 1.0 && \text{for} \quad \mu = 0^\circ\text{--}30^\circ \\
+  C_\mu &= 1.7 - 0.03 \cdot (\mathrm{BN} - 4)^2 && \text{for} \quad \mu = 30^\circ\text{--}60^\circ \\
+  C_\mu &= 0.9 - 0.06 \cdot (\mathrm{BN} - 6)^2 && \text{for} \quad \mu = 60^\circ\text{--}150^\circ \\
+  C_\mu &= 0.4 - 0.03 \cdot (\mathrm{BN} - 8)^2 && \text{for} \quad \mu = 150^\circ\text{--}180^\circ
+\end{align*}
+$C_{\mathrm{ship}}$ is a factor considering the ship type:
+\begin{align*}
+  C_{\mathrm{ship}} &= 0.5\mathrm{BN} + \mathrm{BN}^{6.5}/(2.7 \cdot \nabla^{2/3}) && \text{for tankers, laden} \\
+  C_{\mathrm{ship}} &= 0.7\mathrm{BN} + \mathrm{BN}^{6.5}/(2.7 \cdot \nabla^{2/3}) && \text{for tankers, ballast} \\
+  C_{\mathrm{ship}} &= 0.7\mathrm{BN} + \mathrm{BN}^{6.5}/(2.2 \cdot \nabla^{2/3}) && \text{for containerships}
+\end{align*}
+$\nabla$ is the volume displacement in [m$^3$]. Table~6.17 gives relations between Beaufort number, wind speeds and average wave heights.
+
+% ---- Table 6.17a ----
+\begin{table}[H]
+\centering
+\caption*{Table 6.17a Wind strengths in Beaufort (Bft), Henschke (1965)}
+\begin{tabular}{@{}clc@{}}
+\toprule
+\textit{Bft} & \textit{Wind description} & \textit{Wind speed} [m/s] \\
+\midrule
+0  & No wind             & 0.0--0.2 \\
+1  & Gentle current of air & 0.3--1.5 \\
+2  & Gentle breeze       & 1.6--3.3 \\
+3  & Light breeze        & 3.4--5.4 \\
+4  & Moderate breeze     & 5.5--7.9 \\
+5  & Fresh breeze        & 8.0--10.7 \\
+6  & Strong wind         & 10.8--13.8 \\
+7  & Stiff wind          & 13.9--17.1 \\
+8  & Violent wind        & 17.2--20.7 \\
+9  & Storm               & 20.8--24.4 \\
+10 & Violent storm       & 24.5--28.3 \\
+11 & Hurricane-like storm & 28.5--32.7 \\
+12 & Hurricane           & $> 32.7$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ---- Table 6.17b ----
+\begin{table}[H]
+\centering
+\caption*{Table 6.17b Sea strengths for North Sea coupled to wind strengths, Henschke (1965)}
+\begin{tabular}{@{}cclll@{}}
+\toprule
+ & & & \multicolumn{2}{c}{\textit{Approximate average}} \\
+\cmidrule(lr){4-5}
+\textit{Sea scale} & \textit{Bft} & \textit{Sea description} & \textit{Wave height} [m] & \textit{Wavelength} [m] \\
+\midrule
+0 & 0      & Smooth sea          & ---         & --- \\
+1 & 1      & Calm, rippling sea  & 0--0.5      & 0--10 \\
+2 & 2--3   & Gentle sea          & 0.5--0.75   & 10--12.5 \\
+3 & 4      & Light sea           & 0.75--1.25  & 12.5--22.5 \\
+4 & 5      & Moderate sea        & 1.25--2.0   & 22.5--37.5 \\
+5 & 6      & Rough sea           & 2.0--3.5    & 37.5--60.0 \\
+6 & 7      & Very rough sea      & 3.5--6.0    & 60.0--105.0 \\
+7 & 8--9   & High sea            & $> 6.0$     & $> 105.0$ \\
+8 & 10     & Very high sea       & up to 20    & up to 600 \\
+9 & 11--12 & Extremely heavy sea & up to 20    & up to 600 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{References}
+% ============================================================================
+
+\begin{description}[leftmargin=1.5em, itemindent=-1.5em, labelsep=0pt, itemsep=2pt]
+  \item \textsc{Alte, R. and Baur, M. v.} (1986). Propulsion. \textit{Handbuch der Werften}, Vol.~\textbf{XVIII}, Hansa, p.~132
+  \item \textsc{Bales, S. L., Lee, W. T., Voelker, J. M. and Brandt, W.} (1980). Standardized wave and wind environments for Nato operation areas. DTNSRDC Report SPD-0919-01
+  \item \textsc{Berger, G.} (1983). \textit{Untersuchung der Schiffsrauhigkeit}. Rep.~139, Forschungszentrum des Deutschen Schiffbaus, Hamburg
+  \item \textsc{Blendermann, W.} (1993). Parameter identification of wind loads on ships. \textit{Journal of Wind Engineering and Industrial Aerodynamics} \textbf{51}, p.~339
+  \item \textsc{Blendermann, W.} 1996. Wind loading of ships---Collected data from wind tunnel tests in uniform flow. IfS-Rep.~574, Univ.\ Hamburg
+  \item \textsc{Brix, J.} (1986). Strahlsteuer. \textit{Handbuch der Werften}, Vol.~\textbf{XVIII}, Hansa, p.~80
+  \item \textsc{Collatz, G.} (1984). Widerstanderh\"{o}hung durch Au{\ss}enhautrauhigkeit. \textit{IfS Kontaktstudium}, Univ.\ Hamburg
+  \item \textsc{Danckwardt, E. C. M.} (1969). Ermittlung des Widerstandes von Frachtschiffen und Hecktrawlern beim Entwurf. \textit{Schiffbauforschung}, p.~124
+  \item \textsc{Gertler, M.} (1954). A reanalysis of the original test data for the Taylor standard series. DTMB report 806
+  \item \textsc{Granville, P. S.} (1956). The viscous resistance of surface vessles and the skin friction of flat plates. \textit{Transactions of the Society of Naval Architects and Marine Engineers}, p.~209
+  \item \textsc{Guldhammer, H. E. and Harvald, S. A.} (1974). \textit{Ship Resistance, Effect of Form and Principal Dimensions}. Akademisk Forlag Copenhagen
+  \item \textsc{Helm, G.} (1964). Systematische Widerstands-Untersuchungen von Kleinschiffen. \textit{Hansa}, p.~2179
+  \item \textsc{Helm, G.} (1980). Systematische Propulsions-Untersuchungen von Kleinschiffen. Rep.~100, Forschungszentrum des Deutschen Schiffbaus, Hamburg
+  \item \textsc{Henschke, W.} (1965). \textit{Schiffbautechnisches Handbuch}. 2nd edn, Verlag Technik
+  \item \textsc{Hollenbach, K. U.} (1997). Beitrag zur Absch\"{a}tzung von Widerstand und Propulsion von Ein- und Zweischraubenschiffen im Vorentwurf. IfS-Rep.~588, Univ.\ Hamburg
+  \item \textsc{Hollenbach, K. U.} (1998). Estimating resistance and propulsion for single-screw and twin-screw ships. \textit{Ship Technology Research} 45/2
+  \item \textsc{Holtrop, J.} (1977). A statistical analysis of performance test results. \textit{International Shipbuilding Progress}, p.~23
+  \item \textsc{Holtrop, J.} (1978). Statistical data for the extrapolation of model performance. \textit{International Shipbuilding Progress}, p.~122
+  \item \textsc{Holtrop, J.} (1984). A statistical re-analysis of resistance and propulsion data. \textit{International Shipbuilding Progress}, p.~272
+  \item \textsc{Holtrop, J. and Mennen, G. G.} (1978). A statistical power prediction method. \textit{International Shipbuilding Progress}, p.~253
+  \item \textsc{Holtrop, J. and Mennen, G. G.} (1982). An approximate power prediction method. \textit{International Shipbuilding Progress}, p.~166
+  \item \textsc{Jensen, G.} (1994). Moderne Schiffslinien. \textit{Handbuch der Werften}, Vol.~\textbf{XXII}, Hansa, p.~93
+  \item \textsc{Keller, W. H. auf'm} (1973). Extended diagrams for determining the resistance and required power for single-screw ships. \textit{International Shipbuilding Progress}, p.~253
+  \item \textsc{Kr\"{u}ger, J.} (1976). Widerstand und Propulsion. \textit{Handbuch der Werften}, Vol.~\textbf{XIII}, Hansa, p.~13
+  \item \textsc{Kruppa, C.} (1994). Wasserstrahlantriebe. \textit{Handbuch der Werften}, Vol.~\textbf{XXII}, Hansa, p.~111
+  \item \textsc{Lackenby, H.} (1963) The effect of shallow water on ship speed. \textit{Shipbuilder and Marine Engine-builder}, Vol.~70, p.~446
+  \item \textsc{Lap, A. J. W.} (1954). Diagrams for determining the resistance of single-screw ships. \textit{International Shipbuilding Progress}, p.~179
+  \item \textsc{Larsson, L. and Baba, E.} (1996). Ship resistance and flow computations. \textit{Advances in Marine Hydrodynamics}, M.~Ohkusu (ed.), Comp.\ Mech.\ Publ.
+  \item \textsc{MacPherson, D. M.} (1993). Reliable performance prediction: Techniques using a personal computer. \textit{Marine Technology} \textbf{30/4}, p.~243
+  \item \textsc{Merz, J.} (1993). Ist der Wasserstrahlantrieb die wirtschaftliche Konsequenz?, \textit{Hansa}, p.~52
+  \item \textsc{Moor, D. I., Parker, M. N. and Patullo, R. N. M.} (1961). The BSRA methodical series---An overall presentation. \textit{Transactions RINA}, p.~329
+  \item \textsc{Naess, E.} (1983). Surface roughness and its influence on ship performance. \textit{Jahrbuch Schiffbautechn.\ Gesellschaft}, Springer, p.~125
+  \item \textsc{Remmers, K. and Kempf, E. M.} (1949). Bestimmung der Schleppleistung von Schiffen nach Ayre. \textit{Hansa}, p.~309
+  \item \textsc{Schneekluth, H.} (1988). \textit{Hydromechanik zum Schiffsentwurf}. Koehler
+  \item \textsc{Schneekluth, H.} (1994). Model similitude in towing tests. \textit{Schiffstechnik}, p.~44
+  \item \textsc{S\"{o}ding, H. and Bertram, V.} (1998). Schiffe im Seegang. \textit{Handbuch der Werften}, Vol.~\textbf{XXIV}, Hansa
+  \item \textsc{Todd, F. H., Stuntz, G. R. and Pier, P. C.} (1957). Series 60---The effect upon resistance and power of variation in ship proportions. \textit{Transactions of the Society of Naval Architects and Marine Engineers}, p.~445
+  \item \textsc{Townsin, R. L. and Kwon, Y. J.} (1983). Approximate formulae for the speed loss due to added resistance in wind and waves. \textit{Transactions RINA}, p.~199
+  \item \textsc{V\"{o}lker, H.} (1974) Entwerfen von Schiffen. \textit{Handbuch der Werften} Vol.~\textbf{XII}, Hansa, p.~17
+  \item \textsc{Williams, A.} (1969). The SSPA cargo liner series-resistance. SSPA Rep.~66
+\end{description}
+
+\end{document}

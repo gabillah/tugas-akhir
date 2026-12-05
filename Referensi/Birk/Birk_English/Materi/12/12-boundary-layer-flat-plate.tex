@@ -1,0 +1,549 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{12}
+\babSetup
+
+\setcounter{chapter}{11}
+\chapter{Boundary Layer of a Flat Plate}
+\hdrBab{12}
+
+In previous chapters we derived the simplified conservation of mass and momentum equations which describe the flow in a thin boundary layer. Here, these equations are solved for the special case of a flat plate. The approximate solution provides estimates for boundary layer thickness, displacement thickness, momentum thickness, and the important wall shear stress. We derive flat plate frictional coefficients for laminar flow. A solution for turbulent flow will be presented in the following chapter.
+
+\section*{Learning Objectives}
+At the end of this chapter students will be able to:
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item solve boundary layer flow problems
+  \item interpret results from boundary layer theory
+  \item understand the origin of flat plate friction coefficients
+\end{itemize}
+
+\section{Boundary Layer Equations for a Flat Plate}
+
+\margintitle{Flat plate}
+Consider the flow over a flat plate of length $L$ and beam $b$ (Figure~\ref{fig:12-1}), with the latter measured in the invisible $z$-direction. The onflow is uniform in positive $x$-direction with constant velocity $u_0$ (parallel flow). As usual, thickness of the boundary layer is greatly exaggerated in Figure~\ref{fig:12-1}.
+
+\margintitle{Constant exterior velocity}
+A flat plate does not force the fluid to change course. Therefore, the exterior flow speed $u_e = u_0$ will be maintained everywhere outside the boundary layer.
+\begin{equation}
+  u_e = u_0 = \text{const.} \qquad \text{or} \qquad \frac{\partial u_e}{\partial x} = 0 \qquad \text{for } y > \delta(x)
+  \label{eq:12-1}
+\end{equation}
+
+This assumption is not completely true. In the previous chapter we learned that the boundary layer has a displacement effect. This will also occur on the plate and, consequently, the exterior flow experiences a `body' with finite thickness which will increase exterior flow speed. However, since the boundary layer is thin and much smaller than the length of the plate, this increase in exterior velocity will be very small and the assumption of $u_0 = \text{const.}$ is justified.
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig12-1-laminar-boundary-layer}}
+  \caption{Laminar boundary layer along a flat plate}
+  \label{fig:12-1}
+\end{figure}
+
+\margintitle{Constant pressure along plate}
+With the vanishing $x$-derivative of the external flow velocity, the pressure derivative must vanish as a consequence of the Bernoulli equation (11.41).
+\[
+  \frac{\partial p}{\partial x} = -\rho\,u_e\,\frac{\partial u_e}{\partial x} = 0 \qquad \text{for a flat plate}
+\]
+
+Thus, for a flat plate, pressure is constant along and across the boundary layer ($\partial p/\partial x = 0 \wedge \partial p/\partial y = 0$), the latter being one of the conclusions from the boundary layer equations (10.28).
+
+\margintitle{Wall shear stress equation}
+Utilizing this simplification enables us to eliminate the last term in Equation (11.53) for the wall shear stress. With $u_e(x) = u_0 = \text{const.}$ and $\partial u_0/\partial x = 0$ we get:
+\[
+  \tau_w(x) = \frac{\partial}{\partial x}\!\left(\rho\,u_0^2\,\Theta\right) + \rho\,u_0\,\underbrace{\frac{\partial u_0}{\partial x}}_{=\,0}\,\delta_1
+\]
+
+Extracting the constant density $\rho$ and the squared flow velocity $u_0$ from the first term on the right-hand side yields a relationship between wall shear stress $\tau_w$ and the momentum thickness $\Theta$.
+\begin{equation}
+  \tau_w(x) = \rho\,u_0^2\,\frac{\partial \Theta}{\partial x}
+  \label{eq:12-2}
+\end{equation}
+
+We replace $\Theta$ with its defining integral.
+\begin{equation}
+  \tau_w(x) = \rho\,u_0^2\,\frac{\partial}{\partial x}\int_{0}^{\delta(x)} \frac{u}{u_0}\left(1 - \frac{u}{u_0}\right)\mathrm{d}y
+  \label{eq:12-3}
+\end{equation}
+
+The solution of Equation~(\ref{eq:12-3}) is defined by a dimensionless velocity distribution $u/u_0$ over the thickness of the boundary layer. In fact, we may define the velocity distribution first and employ it to find an expression for the unknown boundary layer thickness $\delta$, which marks the upper limit of the integral. Suitable velocity distributions may be found from measurements.
+
+\section{Dimensionless Velocity Profiles}
+
+\margintitle{Shape of velocity profile assumed to stay similar}
+Based on his observations, Prandtl suggested that the basic shape of the velocity distribution remains approximately the same for increasing $x$-position along the boundary layer. It is simply stretched in $y$-direction as indicated in Figure~\ref{fig:12-1}. If a simple equation for the velocity distribution can be derived from measurements, Equation~(\ref{eq:12-3}) can be solved for the wall shear stress. An example will demonstrate this.
+
+\margintitle{Parabolic velocity profile}
+Let us assume the velocity distribution is reasonably well described by a parabola. It is one of several usable shapes.
+\begin{equation}
+  \frac{u}{u_0} = \bar{a} + \bar{b}\,y + \bar{c}\,y^2
+  \label{eq:12-4}
+\end{equation}
+
+Please note that simple formulas like Equation~(\ref{eq:12-4}) apply only to boundary layers with laminar flow. The velocity distribution in turbulent boundary layers is more complicated (see next chapter).
+
+\margintitle{Dimensionless coordinates}
+Next, proper values need to be found for the coefficients $\bar{a}$, $\bar{b}$, and $\bar{c}$ in Equation~(\ref{eq:12-4}). To simplify this task, we introduce the dimensionless $y$-coordinate $\eta$.
+\begin{equation}
+  \eta = \frac{y}{\delta(x)} \qquad \text{or} \qquad y = \eta\,\delta(x)
+  \label{eq:12-5}
+\end{equation}
+
+$\eta$ grows from zero at the wall to the value one at the edge of the boundary layer (Figure~\ref{fig:12-1}). We replace the $y$-coordinate in Equation~(\ref{eq:12-4}) with $\eta$.
+\begin{align}
+  \frac{u}{u_0} &= \bar{a} + \bar{b}\,y + \bar{c}\,y^2 \nonumber\\
+                &= a + \bar{b}\,\eta\,\delta + \bar{c}\,\eta^2\,\delta^2 \nonumber\\
+                &= a + b\,\eta + c\,\eta^2
+  \label{eq:12-6}
+\end{align}
+
+The new coefficients $a$, $b$, and $c$ are
+\[
+  a = \bar{a} \qquad\qquad b = \bar{b}\,\delta \qquad\qquad c = \bar{c}\,\delta^2
+\]
+
+\margintitle{Matching profile to boundary conditions}
+With the coefficients $a$, $b$, and $c$, the assumed velocity profile may be adjusted to the specific boundary conditions of the flow problem at hand. Three conditions are required to determine the coefficients:
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=2pt]
+  \item Based on the basic boundary layer assumptions (see page 114), fluid sticks to the plate surface.
+  \item Also, the flow velocity $u$ increases from zero to the external flow speed across the boundary layer.
+  \item At the boundary layer edge, the transverse derivative of $u$ vanishes, i.e.\ the velocity remains constant outside of the boundary layer.
+\end{enumerate}
+
+Mathematically, this results in the set of equations below. The no-slip boundary condition at the wall requires:
+\begin{equation}
+  \text{for } y = 0 : \quad u = 0 \qquad \text{or for } \eta = 0 : \quad \frac{u}{u_0} = 0
+  \label{eq:12-7}
+\end{equation}
+
+At the outer edge of the boundary layer we impose:
+\begin{align}
+  \text{for } y = \delta &: \quad u = u_0 \qquad \text{or for } \eta = 1 : \quad \frac{u}{u_0} = 1 \label{eq:12-8}\\
+  \text{also for } y = \delta &: \quad \frac{\partial u}{\partial y} = 0 \qquad \text{or for } \eta = 1 : \quad \frac{\partial}{\partial \eta}\!\left(\frac{u}{u_0}\right) = 0 \label{eq:12-9}
+\end{align}
+
+\margintitle{Coefficient $a$}
+From Equation~(\ref{eq:12-6}) and the first boundary condition~(\ref{eq:12-7}) follows the value for coefficient $a$:
+\begin{equation}
+  \text{from} \quad \left.\frac{u}{u_0}\right|_{\eta=0} = 0 \quad \text{follows} \quad a + b\cdot 0 + c\cdot 0^2 = 0 \quad \text{and} \quad a = 0
+  \label{eq:12-10}
+\end{equation}
+
+Obviously, the $y$-axis part of the velocity distribution must vanish or otherwise the no-slip condition would be violated.
+
+\margintitle{Coefficients $b$ and $c$}
+The second boundary condition Equation~(\ref{eq:12-8}), provides a relationship between coefficients $b$ and $c$.
+\begin{equation}
+  \text{from} \quad \left.\frac{u}{u_0}\right|_{\eta=1} = 1 \quad \text{follows} \quad \not{a} + b\cdot 1 + c\cdot 1^2 = 1 \quad \text{and} \quad b + c = 1
+  \label{eq:12-11}
+\end{equation}
+
+Of course, we exploit that the coefficient $a$ is equal to zero.
+
+From the third boundary condition, Equation~(\ref{eq:12-9}), we derive a second expression connecting $b$ and $c$. The derivative of the velocity profile with respect to $\eta$ is
+\begin{equation}
+  \frac{\partial}{\partial \eta}\!\left(\frac{u}{u_0}\right) = \frac{\partial}{\partial \eta}\!\left(a + b\eta + c\eta^2\right) = b + 2c\,\eta
+  \label{eq:12-12}
+\end{equation}
+
+Equating it to zero at the edge of the boundary layer yields:
+\begin{equation}
+  \left.\frac{\partial}{\partial \eta}\!\left(\frac{u}{u_0}\right)\right|_{\eta=1} = 0 \qquad \text{or} \qquad b + 2c\cdot 1 = 0
+  \label{eq:12-13}
+\end{equation}
+
+We find that
+\begin{equation}
+  b = -2c
+  \label{eq:12-14}
+\end{equation}
+
+Substituting the result~(\ref{eq:12-14}) into condition~(\ref{eq:12-11}) results in
+\[
+  c = -1 \qquad \text{and} \qquad b = 2
+\]
+
+\margintitle{Dimensionless velocity profile}
+Thus, the dimensionless velocity profile within the boundary layer is defined as
+\begin{equation}
+  \frac{u}{u_0} = 2\eta - \eta^2
+  \label{eq:12-15}
+\end{equation}
+
+It is important to note that although Equation~(\ref{eq:12-15}) satisfies the boundary conditions of boundary layer theory, we only assume that it represents a realistic approximation of the actual velocity distribution. Other useful approximations are left as self study problems. Having an expression for the velocity distribution across the boundary layer enables us to compute the boundary layer thickness.
+
+\section{Boundary Layer Thickness}
+
+\margintitle{Momentum thickness integral}
+First, we apply the velocity profile to the definition of the momentum thickness (11.52).
+\begin{equation}
+  \Theta = \int_{0}^{\delta(x)} \frac{u}{u_0}\left(1 - \frac{u}{u_0}\right)\mathrm{d}y
+  \label{eq:12-16}
+\end{equation}
+
+The integration variable and limits of integration are replaced with their dimensionless counterparts.
+\[
+  y = \eta\,\delta \qquad\quad \mathrm{d}y = \delta\,\mathrm{d}\eta \qquad\quad y = 0 \longrightarrow \eta = 0 \qquad\quad y = \delta \longrightarrow \eta = 1
+\]
+
+Considering that the boundary layer thickness $\delta$ can be extracted from the integral because it is only a function of $x$ and not of $y$, we obtain:
+\begin{equation}
+  \int_{0}^{\delta(x)} \frac{u}{u_0}\left(1 - \frac{u}{u_0}\right)\mathrm{d}y = \delta \int_{0}^{1} \frac{u}{u_0}\left(1 - \frac{u}{u_0}\right)\mathrm{d}\eta
+  \label{eq:12-17}
+\end{equation}
+
+Next, the assumed velocity profile $2\eta - \eta^2$ is substituted for $u/u_0$.
+\begin{align}
+  \Theta(x) &= \delta \int_{0}^{1} \left(2\eta - \eta^2\right)\left(1 - 2\eta + \eta^2\right)\mathrm{d}\eta = \delta \int_{0}^{1} \left(2\eta - 5\eta^2 + 4\eta^3 - \eta^4\right)\mathrm{d}\eta \nonumber\\
+            &= \delta \left[\eta^2 - \frac{5}{3}\eta^3 + \eta^4 - \frac{1}{5}\eta^5\right]_{0}^{1} = \frac{2}{15}\,\delta(x)
+  \label{eq:12-18}
+\end{align}
+
+For our assumed velocity profile $u/u_0 = 2\eta - \eta^2$, the momentum thickness is $2/15$ of the geometric boundary layer thickness. Note that both boundary layer thickness $\delta(x)$ and momentum thickness $\Theta(x)$ are functions of position $x$ along the plate. Only the ratio $\Theta(x)/\delta(x)$ is constant, which is a consequence of assuming that the shape of the velocity profile $u/u_0$ is independent of $x$.
+
+\margintitle{Wall shear stress (1\textsuperscript{st} equation)}
+We dump the result for the momentum thickness~(\ref{eq:12-18}) into the equation for the wall shear stress~(\ref{eq:12-3})
+\begin{equation}
+  \tau_w = \rho\,u_0^2\,\frac{\partial}{\partial x}\!\left(\frac{2}{15}\,\delta\right) = \frac{2}{15}\,\rho\,u_0^2\,\frac{\partial \delta}{\partial x} \qquad \text{for } u/u_0 = 2\eta - \eta^2
+  \label{eq:12-19}
+\end{equation}
+
+This equation has two unknowns: the boundary layer thickness $\delta(x)$ and the wall shear stress $\tau_w(x)$. Obviously, we need to consult a second equation to solve this.
+
+\margintitle{Newton's shear stress (2\textsuperscript{nd} equation)}
+The observant reader may remember that we came across a similar problem when we derived the Navier-Stokes equations. There the unknown stresses in the fluid were related to the spatial rate of change of velocities. In that context, we stated the simplest form of this relationship as it was derived by Newton (see Equation (6.27) on page 66). Newton derived this relationship for simple shear flow between two plates. In our case, the second plate is very far away but the flow conditions are similar (2D over a flat surface). If we employ Newton's relationship for shear stress and use the derivative of the velocity at the wall ($y = 0$), we get
+\begin{equation}
+  \tau_w = \left.\mu\,\frac{\partial u}{\partial y}\right|_{y=0}
+  \tag{6.27}
+\end{equation}
+
+Again, we introduce the dimensionless velocity profile $u/u_0$ and the coordinate $\eta = y/\delta$ by multiplying the numerator with $1 = u_0/u_0$ and the denominator with $1 = \delta/\delta$, respectively.
+\begin{equation}
+  \tau_w = \left.\mu\,\frac{\partial u \left(\dfrac{u_0}{u_0}\right)}{\partial y \left(\dfrac{\delta}{\delta}\right)}\right|_{y=0} = \left.\mu\,\frac{u_0}{\delta}\,\frac{\partial \left(\dfrac{u}{u_0}\right)}{\partial \left(\dfrac{y}{\delta}\right)}\right|_{y=0} = \mu\,\frac{u_0}{\delta}\left[\frac{\partial}{\partial \eta}\!\left(\frac{u}{u_0}\right)\right]_{\eta=0}
+  \label{eq:12-20}
+\end{equation}
+
+Extracting external flow speed $u_0$ and boundary layer thickness $\delta$ from the differential operators is possible because they do not depend on the variables $y$ or $\eta$.
+
+The additional, required equation for wall shear stress and boundary layer thickness is obtained by introducing the derivative of the assumed velocity profile~(\ref{eq:12-15}) into Equation~(\ref{eq:12-20}).
+\begin{equation}
+  \tau_w = \mu\,\frac{u_0}{\delta}\Big[2 - 2\eta\Big]_{\eta=0} = 2\mu\,\frac{u_0}{\delta} \qquad \text{for } u/u_0 = 2\eta - \eta^2
+  \label{eq:12-21}
+\end{equation}
+
+\margintitle{ODE for boundary layer thickness}
+Next, we equate the right-hand sides of Equations~(\ref{eq:12-19}) and~(\ref{eq:12-21}) for the wall shear stress.
+\[
+  \frac{2}{15}\,\rho\,u_0^2\,\frac{\partial \delta}{\partial x} = 2\mu\,\frac{u_0}{\delta}
+\]
+
+Division by $2/15$ and $\rho u_0^2$ and reintroducing the kinematic viscosity $\nu = \mu/\rho$ results in
+\begin{equation}
+  \frac{\partial \delta}{\partial x} - \frac{15\nu}{u_0}\,\frac{1}{\delta} = 0
+  \label{eq:12-22}
+\end{equation}
+
+Finally, we have derived an equation which only bears the boundary layer thickness as an unknown quantity.
+
+In fact, Equation~(\ref{eq:12-22}) is an ordinary differential equation (ODE) for the boundary layer thickness. $\delta$ is only a function of the $x$-coordinate. The equation is of type $\delta' - \alpha\delta^{-1} = 0$. This means we are looking for a function whose derivative is equal to the inverse of the function itself. You know a function with this property! It is the square root function. We state the boundary layer thickness as a generic square root function:
+\begin{equation}
+  \delta = C_1\sqrt{x} + C_2 \qquad\quad \text{and its derivative:} \quad \frac{\partial \delta}{\partial x} = \frac{C_1}{2}\,x^{-\frac{1}{2}}
+  \label{eq:12-23}
+\end{equation}
+
+\margintitle{Integration constants}
+The constant $C_2 = 0$ in Equation~(\ref{eq:12-23}) must vanish because the boundary layer thickness is zero at the leading edge of the plate $\delta(x = 0) = 0$, as stated in one of our basic assumptions of boundary layer theory.
+
+Substituting the function and its derivative from Equation~(\ref{eq:12-23}) into the ordinary differential equation~(\ref{eq:12-22}) yields:
+\[
+  \frac{C_1}{2}\,x^{-\frac{1}{2}} - \frac{15\nu}{u_0}\,\frac{1}{C_1 x^{\frac{1}{2}}} = 0
+\]
+or
+\[
+  x^{-\frac{1}{2}}\left(\frac{C_1}{2} - \frac{15\nu}{u_0}\,\frac{1}{C_1}\right) = 0
+\]
+
+This must hold true for all $x$, therefore the term in parentheses must vanish:
+\[
+  C_1 - \frac{30\nu}{u_0}\,\frac{1}{C_1} = 0
+\]
+
+The last equation yields for the constant $C_1$:
+\begin{equation}
+  C_1 = \sqrt{\frac{30\nu}{u_0}} \qquad \text{for } u/u_0 = 2\eta - \eta^2
+  \label{eq:12-24}
+\end{equation}
+
+\margintitle{Laminar boundary layer thickness approximation}
+With the constant $C_1$ our expression is complete for the boundary layer thickness of a flat plate.
+\begin{equation}
+  \delta(x) = \sqrt{\frac{30\nu}{u_0}}\,\sqrt{x}
+  \label{eq:12-25}
+\end{equation}
+
+The boundary layer grows with the square root of the position $x$ along the plate. If you study sketches and pictures of boundary layers, you will recognize the basic shape of the square root function.
+
+Finally, we introduce the local Reynolds number $Re_x$ with
+\begin{equation}
+  Re_x = \frac{u_0\,x}{\nu}
+  \tag{10.1}
+\end{equation}
+
+Note that $Re_x$ differs from our usual definition of the Reynolds number. $Re_x$ uses a variable position $x$ as reference length. As a consequence, the local Reynolds number changes from $Re_x = 0$ at the beginning of the plate ($x = 0$) to $Re_x = u_0 L/\nu$ at the end of the plate ($x = L$). Introducing $Re_x$ into Equation~(\ref{eq:12-25}) yields the following equation for the boundary layer thickness based on the parabolic velocity profile:
+\begin{equation}
+  \delta(x) = \sqrt{30}\,\frac{x}{\sqrt{Re_x}} \approx 5.48\,\frac{x}{\sqrt{Re_x}} \qquad \text{for } u/u_0 = 2\eta - \eta^2
+  \label{eq:12-26}
+\end{equation}
+
+As expected, the boundary layer thickness is proportional to the inverse square root of the local Reynolds number as we discussed in Section 10.2.
+
+It is important to remember that we achieved this result under the assumption that the velocity profile in the boundary layer is well represented by the parabolic function of Equation~(\ref{eq:12-15}): $u/u_0 = 2\eta - \eta^2$. It turns out that this is a reasonable, but inaccurate, assumption for laminar boundary layers. Boundary layers on smooth, flat plates without excessive disturbances in the onflow are laminar up to a position $x$ for which $Re_x = 200\,000$ (Fox and McDonald, 1998).
+
+\margintitle{Blasius' laminar boundary layer thickness solution}
+Blasius used a mathematically more rigorous approach. He first converted the boundary layer Equations (10.26)--(10.28) into an ODE of third order by introducing a stream function. Then he solved the third order, nonlinear ODE for the stream function by a series expansion which allows control of the desired accuracy (Blasius, 1907).
+
+Blasius' result for the boundary layer thickness for laminar flow over a flat plate is (Schlichting and Gersten, 2003)
+\begin{equation}
+  \delta(x) \approx 5.0\,\frac{x}{\sqrt{Re_x}} \qquad \text{Blasius' result}
+  \label{eq:12-27}
+\end{equation}
+
+According to Blasius' more accurate result, our approximation~(\ref{eq:12-26}) overpredicts the thickness by about 10\%.
+
+\margintitle{Boundary layer thickness example}
+For a flat plate of length $L = 0.2\text{ m}$ in a parallel flow of velocity $u_0 = 1.0\text{ m/s}$ in fresh water at $15\,^{\circ}\text{C}$, we can expect the following boundary layer thickness:
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item The kinematic viscosity of fresh water ($15\,^{\circ}\text{C}$) is $\nu = 1.1386\cdot 10^{-6}\text{ m}^2/\text{s}$, according to the ITTC water properties tables (ITTC, 2011).
+  \item The resulting local Reynolds number at the end of the plate will be
+  \[
+    Re_x = \left.\frac{u_0\,x}{\nu}\right|_{x=L} = \frac{1.0\text{ m/s}\cdot 0.2\text{ m}}{1.1386\cdot 10^{-6}\text{ m}^2/\text{s}} = 175654.3 < 200000
+  \]
+  The result is indeed dimensionless as it should be and the value of $Re_x = 175654.3$ indicates that the assumption of laminar flow is acceptable.
+  \item Finally, we compute the maximum boundary layer thickness for the assumed parabolic velocity profile~(\ref{eq:12-15}):
+  \[
+    \delta(x = L) = 5.48\left.\frac{x}{\sqrt{Re_x}}\right|_{x=0.2\text{ m}} = 5.48\,\frac{0.2\text{ m}}{\sqrt{175654.3}} = 0.0026\text{ m}
+  \]
+  With $2.6\text{ mm}$ the boundary layer thickness has reached 1.25\% of the plate length. Although this is fairly thin, we must expect that any predictions based on the boundary layer equations will deviate more and more from the actual flow as the boundary layer becomes thicker.
+\end{enumerate}
+
+\margintitle{Laminar boundary layer results do not apply to ships}
+Luckily, boundary layers of ships are thin as well. Reynolds numbers for ships are in the range of $10^9$ which results in low $\delta/L$ ratios as the boundary layer thickness is proportional to the inverse of $\sqrt{Re_x}$. However, ship boundary layers are turbulent and the formulas presented in this chapter do not apply. Thickness of turbulent boundary layers grows faster along the plate than the thickness of laminar boundary layers. We will discuss more relevant solutions for turbulent boundary layers in Chapter 13.
+
+Having finally found an expression for the thickness of a laminar boundary layer, we can compute the remaining boundary layer characteristics and compare them with Blasius' more accurate results.
+
+\section{Wall Shear Stress}
+
+\margintitle{Shear stress approximation}
+We have two equations to solve for the wall shear stress: Equations~(\ref{eq:12-19}) and~(\ref{eq:12-21}). Of course, both yield the same result. For convenience, we use Equation~(\ref{eq:12-21}) and substitute the result for the boundary layer thickness~(\ref{eq:12-26}) into it:
+\begin{equation}
+  \tau_w = 2\mu\,\frac{u_0}{\delta} = 2\mu\,\frac{u_0}{\sqrt{30}\,\dfrac{x}{\sqrt{Re_x}}} \qquad \text{for } u/u_0 = 2\eta - \eta^2
+  \label{eq:12-28}
+\end{equation}
+
+Rearranging the last term and expanding it by the factor $1 = \rho u_0 / \rho u_0$ yields:
+\begin{equation}
+  \tau_w = 2\,\frac{\sqrt{Re_x}}{\sqrt{30}}\,\frac{\mu\,u_0}{x}\cdot\frac{\rho\,u_0}{\rho\,u_0} = 2\,\frac{\sqrt{Re_x}}{\sqrt{30}}\,\rho\,u_0^2\left(\frac{\mu}{\rho\,u_0\,x}\right)
+  \label{eq:12-29}
+\end{equation}
+
+The last factor in parentheses is the inverse of the local Reynolds number $Re_x$.
+\begin{equation}
+  \tau_w = \frac{2}{\sqrt{30}}\,\rho\,u_0^2\,\frac{1}{\sqrt{Re_x}} \qquad \text{for } u/u_0 = 2\eta - \eta^2
+  \label{eq:12-30}
+\end{equation}
+
+\margintitle{Skin friction coefficient approximation}
+In order to compare this result with measurements and other approximation, it is common practice to present the wall shear stress as a dimensionless skin friction coefficient $C_{f_x}$.
+\begin{equation}
+  C_{f_x}(x) = \frac{\tau_w}{\frac{1}{2}\,\rho\,u_0^2}
+  \label{eq:12-31}
+\end{equation}
+
+For the case of the quadratic velocity profile with wall shear stress from Equation~(\ref{eq:12-30}), the local skin friction coefficient is equal to
+\begin{equation}
+  C_{f_x}(x) = \frac{4}{\sqrt{30}}\,\frac{1}{\sqrt{Re_x}} \approx 0.730\,\frac{1}{\sqrt{Re_x}} \qquad \text{for } u/u_0 = 2\eta - \eta^2
+  \label{eq:12-32}
+\end{equation}
+
+\margintitle{Blasius' more accurate solution}
+With Blasius' solution for the boundary layer thickness, a local skin friction coefficient of
+\begin{equation}
+  C_{f_x}(x) = 0.665\,\frac{1}{\sqrt{Re_x}} \qquad \text{Blasius' result}
+  \label{eq:12-33}
+\end{equation}
+is obtained.
+
+Figure~\ref{fig:12-2} compares our approximation with Blasius' result. It is interesting to note that both solutions predict an infinitely high shear stress at the beginning of the plate at $x = 0$. This is a singularity of the mathematical boundary layer theory model rather than a real phenomenon. Studying the ODE~(\ref{eq:12-22}), we see that we cannot get a valid solution for $\delta(x = 0) = 0$ because of the $1/\delta$-term.
+
+We noted in Figure~\ref{fig:12-1} that the velocity profiles are geometrically similar along the plate but stretched in $y$-direction. The stretching results in a visible reduction of the transverse derivative of the velocity
+\begin{equation}
+  \left.\frac{\partial u}{\partial y}\right|_{x=x_1} > \left.\frac{\partial u}{\partial y}\right|_{x=x_2} > \left.\frac{\partial u}{\partial y}\right|_{x=x_3} \qquad \text{for } x_1 > x_2 > x_3
+  \label{eq:12-34}
+\end{equation}
+
+This decline in the slope of the velocity profile is also reflected in a decreasing shear stress along the plate.
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig12-2-skin-friction-coefficient}}
+  \caption{Boundary layer shear stress for laminar flow over a flat plate as dimensionless position dependent skin friction coefficient $C_{f_x}$}
+  \label{fig:12-2}
+\end{figure}
+
+\section{Displacement Thickness}
+
+\margintitle{Displacement thickness approximation}
+The displacement thickness is defined as the integral
+\begin{equation}
+  \delta_1 = \int_{0}^{\delta(x)} \left(1 - \frac{u}{u_0}\right)\mathrm{d}y
+  \tag{11.51}
+\end{equation}
+
+Its computation is straight forward for our assumed velocity profile from Equation~(\ref{eq:12-15}) $u/u_0 = 2\eta - \eta^2$:
+\begin{align}
+  \delta_1 &= \delta \int_{0}^{1} \left(1 - 2\eta + \eta^2\right)\mathrm{d}\eta = \delta\left[\eta - \eta^2 + \frac{1}{3}\eta^3\right]_{0}^{1} = \frac{1}{3}\,\delta \nonumber\\
+           &= \frac{\sqrt{30}}{3}\,\frac{x}{\sqrt{Re_x}} \approx 1.826\,\frac{x}{\sqrt{Re_x}} \qquad \text{for } u/u_0 = 2\eta - \eta^2
+  \label{eq:12-35}
+\end{align}
+
+\margintitle{Blasius' more accurate result}
+Based on Blasius' results for a laminar boundary layer, the displacement thickness should be
+\begin{equation}
+  \delta_1(x) = 1.72\,\frac{x}{\sqrt{Re_x}} \qquad \text{Blasius' result}
+  \label{eq:12-36}
+\end{equation}
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig12-3-boundary-layer-thicknesses}}
+  \caption{Boundary layer thickness $\delta$, displacement thickness $\delta_1$, and momentum thickness $\Theta$ for laminar flow over a flat plate}
+  \label{fig:12-3}
+\end{figure}
+
+\section{Momentum Thickness}
+
+\margintitle{Momentum thickness approximation}
+The integral for the momentum thickness of a flat plate boundary layer has been solved as part of our quest to find the boundary layer thickness (see page 136).
+\begin{equation}
+  \Theta = \frac{2}{15}\,\delta = \frac{2\sqrt{30}}{15}\,\frac{x}{\sqrt{Re_x}} \approx 0.730\,\frac{x}{\sqrt{Re_x}} \qquad \text{for } u/u_0 = 2\eta - \eta^2
+  \label{eq:12-37}
+\end{equation}
+
+\margintitle{Blasius' more accurate result}
+Blasius' solution for the momentum thickness of a laminar boundary layer is
+\begin{equation}
+  \Theta(x) = 0.665\,\frac{x}{\sqrt{Re_x}} \qquad \text{Blasius' result}
+  \label{eq:12-38}
+\end{equation}
+
+Figure~\ref{fig:12-3} compares the results for boundary layer thickness, displacement thickness, and momentum thickness of Blasius' with our approximation based on the velocity profile $u/u_0 = 2\eta - \eta^2$. The approximate solution somewhat overpredicts the more accurate values of Blasius. In the self study problems readers can explore other approximations. In any case, the following relationship holds true between the three characteristic boundary layer thicknesses:
+\begin{equation}
+  \Theta < \delta_1 < \delta
+  \label{eq:12-39}
+\end{equation}
+
+With Blasius' results for the laminar boundary layer, the following ratios are found:
+\begin{equation}
+  \frac{\delta_1}{\delta} = \frac{1.72}{5.0} \approx 0.344 \qquad\qquad \frac{\Theta}{\delta} = \frac{0.665}{5.0} \approx 0.133
+  \label{eq:12-40}
+\end{equation}
+
+\section{Friction Force and Coefficients}
+
+\margintitle{Friction force}
+Integration of the shear stress distribution~(\ref{eq:12-2}) across the plate results in the total friction force $F_{F_x}$ on one side of the plate.
+\begin{align}
+  F_{F_x} &= \iint \tau_w\,\mathrm{d}S = b\int_{0}^{L} \tau_w\,\mathrm{d}x = \rho\,u_0^2\,b\int_{0}^{L} \frac{\partial \Theta}{\partial x}\,\mathrm{d}x = \rho\,u_0^2\,b\int_{0}^{L} \mathrm{d}\Theta \nonumber\\
+          &= \rho\,u_0^2\,b\Big[\Theta\Big]_{0}^{L} = \rho\,u_0^2\,b\,\Theta_L
+  \label{eq:12-41}
+\end{align}
+
+$\Theta_L$ represents the value of the momentum thickness at the end of the plate at $x = L$. As expected, the total friction force is equal to the momentum lost over the length of the plate.
+
+For the parabolic velocity profile~(\ref{eq:12-15}), momentum thickness~(\ref{eq:12-37}) is $\Theta(x) = 0.730 x/\sqrt{Re_x}$. The momentum thickness at the end of the plate is
+\begin{equation}
+  \Theta(x = L) = 0.730\,\frac{L}{\sqrt{Re_L}} \qquad \text{for } u/u_0 = 2\eta - \eta^2
+  \label{eq:12-42}
+\end{equation}
+
+Substituting this result into the formula for the friction force and using the standard Reynolds number $Re = Re_L = u_0 L/\nu$ yields:
+\begin{equation}
+  F_{F_x} = 0.730\,\rho\,u_0^2\,b\,L\,\frac{1}{\sqrt{Re}} \qquad \text{for } u/u_0 = 2\eta - \eta^2
+  \label{eq:12-43}
+\end{equation}
+
+The product of beam $b$ and plate length $L$ represents the wetted surface of the plate.
+
+Based on the data from the example on page 139 ($L = 0.2\text{ m}$, $u_0 = 1.1\text{ m/s}$, $\nu = 1.1386\cdot 10^{-6}\text{ m}^2/\text{s}$, and density $\rho = 999.1026\text{ kg/m}^3$), the friction force per unit plate width will be
+\begin{align*}
+  \frac{F_{F_x}}{b} &= 0.730\cdot 999.1026\text{ kg/m}^3\,(1.1\text{ m/s})^2\,0.2\text{ m}\,\frac{1}{\sqrt{193168.8}} \\
+                    &= 0.402\text{ N/m}
+\end{align*}
+
+This is a fairly small force and hints at how difficult it is to conduct measurements which are accurate enough to validate assumptions and theories.
+
+\margintitle{Laminar flow friction coefficient}
+Analog to the coefficients introduced for the components of ship resistance, we introduce a dimensionless friction coefficient for the flat plate in laminar flow.
+\begin{equation}
+  C_F = \frac{F_{F_x}}{\frac{1}{2}\,\rho\,u_0^2\,b\,L} = \frac{1.46}{\sqrt{Re}} \qquad \text{for } u/u_0 = 2\eta - \eta^2
+  \label{eq:12-44}
+\end{equation}
+
+With Blasius' result for the momentum thickness the friction coefficient becomes
+\begin{equation}
+  C_F = \frac{1.33}{\sqrt{Re}} \qquad \text{Blasius' result, valid for } Re < 200\,000
+  \label{eq:12-45}
+\end{equation}
+
+Unlike the local skin friction coefficient $C_{f_x}$, flat plate friction coefficients are independent of the position. $C_F$ is valid for plates as a whole.
+
+Unfortunately, the friction coefficient for laminar boundary layers~(\ref{eq:12-45}) is not applicable to ships. Reynolds numbers for ships are considerably higher than the upper limit for laminar flow. Appropriate friction coefficients for turbulent flows will be discussed in the following chapter.
+
+\subsection*{References}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Blasius, H. (1907). \textit{Grenzschichten in Fl\"{u}ssigkeiten mit kleiner Reibung}. PhD thesis, Universit\"{a}t G\"{o}ttingen.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Fox, R. and McDonald, A. (1998). \textit{Introduction to Fluid Mechanics}. John Wiley \& Sons, New York, NY.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+ITTC (2011). \textit{Fresh water and seawater properties}. International Towing Tank Conference, Recommended Procedures and Guidelines 7.5-02-01-03. Revision 2.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Schlichting, H. and Gersten, K. (2003). \textit{Boundary-layer theory}. Springer-Verlag, Berlin, Heidelberg, New York, eigth edition. Corrected printing.\par}
+
+\section*{Self Study Problems}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Order by increasing magnitude: boundary layer thickness $\delta$, displacement thickness $\delta_1$, and momentum thickness $\Theta$.
+
+  \item Show that the integral for the ratio of momentum and boundary layer thickness
+  \[
+    \frac{\Theta}{\delta} = \int_{0}^{1} \frac{u}{u_0}\left(1 - \frac{u}{u_0}\right)\mathrm{d}\eta
+  \]
+  is equal to
+  \[
+    \int_{0}^{1} \frac{u}{u_0}\left(1 - \frac{u}{u_0}\right)\mathrm{d}\eta = \frac{4 - \pi}{2\pi}
+  \]
+  for the following assumed velocity profile
+  \[
+    \frac{u}{u_0} = \sin\!\left(\frac{\pi}{2}\,\eta\right) \qquad \text{for} \quad 0 \le \eta \le 1
+  \]
+
+  \item Following the procedures explained in Section 12.3, compute boundary layer thickness $\delta$, displacement thickness $\delta_1$, momentum thickness $\Theta$, and wall shear stress $\tau_w$ assuming the velocity profile is given by
+  \[
+    \frac{u}{u_0} = \sin\!\left(\frac{\pi}{2}\,\frac{y}{\delta}\right) \qquad \text{for} \quad 0 \le y \le \delta
+  \]
+
+  \item Following the procedures explained in Section 12.3 compute boundary layer thickness $\delta$, displacement thickness $\delta_1$, momentum thickness $\Theta$, and wall shear stress $\tau_w$ assuming the velocity profile is given by
+  \[
+    \frac{u}{u_0} = \frac{3}{2}\eta - \frac{1}{2}\eta^3 \qquad \text{for} \quad 0 \le \eta \le 1
+  \]
+  Remember that $\eta = y/\delta$.
+
+  \item Why is the following equation \textit{not} a suitable velocity profile for the boundary layer flow?
+  \[
+    \frac{u}{u_0} = \frac{2}{3}\eta - \frac{1}{2}\eta^3 \qquad \text{for} \quad 0 \le \eta \le 1
+  \]
+\end{enumerate}
+
+\end{document}

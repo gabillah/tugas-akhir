@@ -1,0 +1,566 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+% ============================================================================
+%  BAB 48 -- PROPELLER DESIGN PROCESS  (satu file untuk seluruh bab)
+%  Disalin dari ch_48 (18 halaman PDF): 48.1--48.5, Learning Objectives,
+%  Tabel 48.1--48.4, Gambar 48.1--48.10, Persamaan 48.1--48.19, References,
+%  Self Study Problems.
+%  Dapat dikompilasi sendiri (XeLaTeX) atau lewat ../../main.tex
+% ============================================================================
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{48}   % aktif hanya jika file ini dikompilasi sendiri
+\propSetupSelection
+
+% =========================================================================
+%  BAB 48 -- PROPELLER DESIGN PROCESS
+% =========================================================================
+% Nomor bab disamakan dengan PDF sumber (Chapter 48), sehingga \chapter menghasilkan "BAB 48".
+\setcounter{chapter}{47}
+\chapter{Propeller Design Process}
+% Header halaman bab ini (makro global, lihat preamble.tex)
+\hdrBab{48}
+
+Once estimates of resistance and hull--propeller interaction parameters are completed, a propeller must be selected before propulsive power for a ship can be determined. As a first step in the propeller design process, basic characteristics are selected on the basis of propeller series data. Afterwards, details of the propeller design are determined with additional computational tools like propeller lifting line and lifting surface programs. In this and the following chapter we study the first step in the propeller design process and define principal propeller characteristics based on Wageningen B-series data. Here, the objectives are discussed which govern the selection process and the basic tools are described. Complete examples are provided in the following chapter.
+
+\section*{Learning Objectives}
+
+At the end of this chapter students will be able to:
+\begin{itemize}
+  \item understand and prepare propeller design tasks
+  \item compute required design constants
+  \item understand the process of hull--propeller matching
+  \item find optimum combinations of propeller characteristics for given thrust or powering requirements
+\end{itemize}
+
+% =========================================================================
+%  [48.1 Design Tasks and Input Preparation]
+% =========================================================================
+\section{Design Tasks and Input Preparation}
+
+\margintitle{Basic design tasks}
+Propeller design problems may be subdivided into two groups:
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=2pt]
+  \item optimum diameter design problems, and
+  \item optimum rate of revolution design problems.
+\end{enumerate}
+
+In the first group (i) the rate of revolution is known, and we search for the optimum diameter which maximizes efficiency of the propeller. In the second group (ii) the diameter is known, and we look for the best rate of revolution. In each group we have two subcategories, depending on whether the delivered power $P_D$ or the thrust $T$ is provided as input. Table~\ref{tab:tasks} summarizes the four basic propeller design tasks. Note that the number of blades $Z$ and the expanded area ratio $A_E/A_0$ are not listed. The number of blades $Z$ is chosen to detune natural frequencies of propeller, shaft, and engine. The expanded area ratio $A_E/A_0$ is determined by a suitable cavitation criterion (see Chapter~46). Besides $Z$ and $A_E/A_0$, the input for a propeller design task consists of a combination of speed of advance $v_A$, thrust $T$ or delivered power $P_D$, and rate of revolution $n$ or diameter $D$. The missing parameters pitch--diameter ratio $P/D$ and diameter $D$ or rate of revolution $n$ are chosen to provide the highest possible open water efficiency $\eta_O$. How will be discussed below.
+
+\begin{table}[!t]
+  \centering
+  \caption{The four basic propeller design tasks}
+  \label{tab:tasks}
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.35}
+  \begin{tabular}{@{}c c l c l c c@{}}
+    \hline
+    & Task & \multicolumn{2}{l}{given} & \multicolumn{2}{l}{wanted} & design constant\\
+    \hline
+    \multirow{6}{*}{\rotatebox{90}{\parbox{2.6cm}{\centering optimum\\diameter}}}
+    & \multirow{3}{*}{\textbf{1}} & delivered power & $P_D$ & diameter & $D$ &
+      \multirow{3}{*}{$\displaystyle\left[\frac{K_Q}{J^5}\right]=\frac{P_D\, n^2\,\eta_R}{2\pi\,\rho\, v_A^5}$}\\
+    & & speed of advance & $v_A$ & pitch--diameter ratio & $P/D$ & \\
+    & & rate of revolution & $n$ & open water efficiency & $\eta_O$ & \\
+    \cline{2-7}
+    & \multirow{3}{*}{\textbf{2}} & thrust & $T$ & diameter & $D$ &
+      \multirow{3}{*}{$\displaystyle\left[\frac{K_T}{J^4}\right]=\frac{T\, n^2}{\rho\, v_A^4}$}\\
+    & & speed of advance & $v_A$ & pitch--diameter ratio & $P/D$ & \\
+    & & rate of revolution & $n$ & open water efficiency & $\eta_O$ & \\
+    \hline
+    \multirow{6}{*}{\rotatebox{90}{\parbox{2.6cm}{\centering optimum rate\\of revolution}}}
+    & \multirow{3}{*}{\textbf{3}} & delivered power & $P_D$ & rate of revolution & $n$ &
+      \multirow{3}{*}{$\displaystyle\left[\frac{K_Q}{J^3}\right]=\frac{P_D\,\eta_R}{2\pi\,\rho\, D^2\, v_A^3}$}\\
+    & & speed of advance & $v_A$ & pitch--diameter ratio & $P/D$ & \\
+    & & diameter & $D$ & open water efficiency & $\eta_O$ & \\
+    \cline{2-7}
+    & \multirow{3}{*}{\textbf{4}} & thrust & $T$ & rate of revolution & $n$ &
+      \multirow{3}{*}{$\displaystyle\left[\frac{K_T}{J^2}\right]=\frac{T}{\rho\, D^2\, v_A^2}$}\\
+    & & speed of advance & $v_A$ & pitch--diameter ratio & $P/D$ & \\
+    & & diameter & $D$ & open water efficiency & $\eta_O$ & \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\margintitle{Service margin}
+Delivered power $P_D$ and thrust $T$ are commonly determined for trial conditions (calm and deep water, no wind, no current). For propeller design purposes $P_D$ and $T$ have to be augmented with a service margin $s_M$.
+\begin{equation}\label{eq:service}
+  T_{\text{service}} \;=\; (1 + s_M)\, T \qquad\qquad P_{D_{\text{service}}} \;=\; (1 + s_M)\, P_D
+\end{equation}
+The service or sea margin accounts for increases in ship resistance during operation. Over time fouling will roughen the hull surface and increase its frictional resistance. It will also increase the wake fraction. Wind, current, and waves will increase resistance as well. If the propeller is erroneously optimized for trial conditions, it will have too much pitch. As a consequence, the engine might not reach its design rate of revolution during normal operations.
+
+Service margins are to a large degree a matter of choice. The margin is influenced by
+\begin{itemize}
+  \item owner preferences
+  \item target area of operations
+  \item size and trade of the vessel
+\end{itemize}
+
+Resistance of a vessel will be higher than the calm water resistance even during normal operation in fair weather. Wind, waves, and currents may cause the resistance to increase by 15\%--35\%. In head seas and heavy weather it might be even more; however, the ship will sail more slowly anyway to avoid damage to its structure. Typical weather patterns influence the size of the margin. Winter navigation on the rough North Atlantic between Europe and North America will require a higher service margin than service in the calmer Mediterranean. On one hand, a smaller margin might suffice for large vessels because they are less affected by wind and waves. On the other hand, frictional resistance is the largest resistance component for large and slow vessels. Therefore an increase in surface roughness due to fouling will have a comparatively larger negative effect than on a fast container ship for which wave (making) resistance is a sizable part of resistance. Marine fouling can cause a 25\%--50\% increase in frictional resistance depending on hull coating and docking intervals. Vessels which sail on a tight schedule, like container ships and ferries, may need larger margins to be able to recover lost time.
+
+In summary, it is important that thrust $T$ and delivered power $P_D$ reflect service conditions rather than trial conditions. Current practice is to adjust trial estimates with a service margin. Service margins are a crude tool considering the effort that goes into estimating, measuring, and computing ship resistance and hull-propeller interaction parameters. Many ships arguably sail across the oceans with underutilized engine power. The ITTC added a manual to its set of recommended procedures with the goal of making service margin estimates more rational ITTC (2008). See also the method proposed by Stasiak (2004).
+
+\margintitle{Engine margin}
+Engine manufacturers provide for their engines the maximum continuous rating ($MCR$) and the associated rate of revolution $n$. The maximum continuous rating is the brake power an engine can deliver during prolonged operation. $MCR$ and $n$ of an engine may be adjusted within narrow limits. The brake power used for propeller selection is typically 10\% to 15\% lower than MCR. This engine margin allows engine operation with greater fuel economy during normal operation and provides reserve power for maneuvering and bad weather. It comes on top of the service margin.
+
+\margintitle{Design constants}
+The available input data is combined into a dimensionless design constant specific for each task. It will allow us to find the self propulsion points. This is essentially the same process we used during the full scale power prediction (see Section~44.2).
+
+% =========================================================================
+%  [48.2 Optimum Diameter Selection]
+% =========================================================================
+\section{Optimum Diameter Selection}
+
+\margintitle{Optimum diameter selection tasks}
+Let us first discuss the optimum diameter selection tasks. In group (i) the rate of revolution $n$ has to be determined first. There are two likely scenarios:
+\begin{itemize}
+  \item The owner already operates ships of similar type and size. He may specify that the new ship must have the same engine as an existing vessel. This will simplify crew training and management. It may also lower maintenance cost.
+  \item A preliminary powering estimate has been completed by assuming desired propeller data. An engine is pre-selected based on the estimated delivered power.
+\end{itemize}
+
+% -------------------------------------------------------------------------
+\subsection{Propeller design task 1}
+
+\margintitle{Task 1, given: $P_D, v_A, n$\quad wanted: $D, P/D, \eta_O$}
+Besides the rate of revolution $n$, we have to know the delivered power $P_D$ and the speed of advance $v_A$ (see Table~\ref{tab:tasks}). Delivered power may be derived from brake power by means of the mechanical or shafting efficiency: $P_D = P_B\eta_S$. Delivered power and rate of revolution also specify the available propeller torque in behind condition.
+\begin{equation}\label{eq:Q}
+  Q \;=\; \frac{P_D}{2\,\pi\, n}
+\end{equation}
+Using the relative rotative efficiency (34.19) yields the torque $Q_O$ for open water conditions:
+\begin{equation}\label{eq:QO}
+  Q_O \;=\; Q\,\eta_R
+\end{equation}
+The next step is to find propellers which absorb this torque at the provided combination of speed of advance and rate of revolution.
+
+\margintitle{Design constant for task 1}
+The torque absorbed by the propeller is embodied in the torque coefficient $K_Q$ of the open water diagram:
+\begin{equation}\label{eq:KQ}
+  K_Q \;=\; \frac{Q_O}{\rho\, n^2\, D^5}
+\end{equation}
+In this equation we miss the propeller diameter $D$. Dividing Equation (\ref{eq:KQ}) by the fifth power of the advance ratio $J = v_A/(nD)$ eliminates the diameter from the right-hand side:
+\begin{equation}\label{eq:KQJ5}
+  \frac{K_Q}{J^5} \;=\; \frac{\dfrac{Q_O}{\rho\, n^2\, D^5}}{J^5}
+  \;=\; \frac{\dfrac{Q_O}{\rho\, n^2\, D^5}}{\left(\dfrac{v_A}{n\, D}\right)^{5}}
+  \;=\; \frac{Q_O\, n^5\, D^5}{\rho\, n^2\, D^5\, v_A^5}
+  \;=\; \frac{Q_O\, n^3}{\rho\, v_A^5}
+\end{equation}
+The last expression in Equation (\ref{eq:KQJ5}) is known. Equations (\ref{eq:QO}) and (\ref{eq:Q}) replace the open water torque with delivered power and relative rotative efficiency $\eta_R$. The result is the dimensionless design constant for task 1:
+\begin{equation}\label{eq:dc1}
+  \left[\frac{K_Q}{J^5}\right] \;=\; \frac{P_D\, n^2\,\eta_R}{2\pi\,\rho\, v_A^5}
+\end{equation}
+Setting the relative rotative efficiency to one is an option if a good estimate for it is unavailable.
+
+\margintitle{Example data}
+Solution of propeller design task 1 is illustrated based on the data set given in Table~\ref{tab:input1}. Input data has to be carefully converted to a consistent set of $SI$-units:
+\begin{itemize}
+  \item delivered power $P_D = 23\,400.00$ kW$= 23\,400\,000$ W,
+  \item rate of revolution $n = 108.0$ rpm$= 1.8$ s$^{-1}$, and
+  \item ship speed $v_S = 21.3$ kn $= 10.958$ m/s.
+\end{itemize}
+The speed of advance is not directly specified but we can compute it from ship speed and wake fraction.
+\[
+  v_A \;=\; (1 - w)\, v_S \;=\; (1 - 0.24)\; 10.958\ \text{m/s} \;=\; 8.295\ \text{m/s}
+\]
+
+\setcounter{table}{1}
+\begin{table}[H]
+  \centering
+  \caption{Input data to illustrate task 1: optimum propeller diameter selection based on delivered power, speed of advance, and rate of revolution}
+  \label{tab:input1}
+  \begin{tabular}{@{}rl@{}}
+    \hline
+    \multicolumn{2}{c}{\textbf{Example ship data -- Task 1}}\\
+    \hline
+    number of blades & $Z = 4$\\
+    expanded area ratio & $A_E/A_0 = 0.85$\\
+    delivered power (service) & $P_D = 23\,400.00$ kW\\
+    rate of revolution & $n = 108.00$ rpm\\
+    design ship speed & $v_S = 21.30$ kn\\
+    wake fraction & $w = 0.243$\\
+    relative rotative efficiency & $\eta_R = 1.03$\\
+    salt water density (at 15\,$^{\circ}$C) & $\rho = 1026.021$ kg/m$^3$\\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig48-1}}
+  \caption{Design task 1 -- Input: open water diagram for Wageningen B-series propellers with $Z = 4$ and $A_E/A_0 = 0.85$ derived from $K_T$ and $K_Q$ polynomials (47.1) and (47.2). Torque coefficient curves $10K_Q$ are emphasized}
+  \label{fig:input1}
+\end{figure}
+
+\margintitle{Step 1: design constant}
+Based on the input data above, Equation (\ref{eq:dc1}) yields the design constant value for task 1.
+\begin{equation}\label{eq:dc1val}
+  \left[\frac{K_Q}{J^5}\right] \;=\; \frac{P_D\, n^2\,\eta_R}{2\pi\,\rho\, v_A^5}
+  \;=\; \frac{23400000\ \text{W}\cdot\bigl(1.8\ \text{s}^{-1}\bigr)^2\cdot 1.03}{2\pi\; 1026.021\ \text{kg m}^{-3}\cdot\bigl(8.295\ \text{m/s}\bigr)^5}
+  \;=\; 0.30846
+\end{equation}
+Check the units to make sure the design constant is dimensionless. The design constant for task 1 measures how much torque is available to turn the propeller.
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig48-2}}
+  \caption{Design task 1 -- Step 2: locate self propulsion points $\circ$ at which the propellers absorb the delivered power specified with the design constant $[K_Q/J^5]$ from Equation (\ref{eq:dc1val})}
+  \label{fig:step2}
+\end{figure}
+
+\margintitle{Step 2: self propulsion points}
+With this design constant a self propulsion point may be estimated for a given propeller. Of course, we do not yet have a specific one, but we have the open water diagram for the B-Series propellers B4-85 (Figure~\ref{fig:input1}). The curves represent six propellers with varying pitch--diameter ratios but all have four blades and an expanded area ratio of $A_E/A_0 = 0.85$. The torque coefficient curves have been emphasized in Figure~\ref{fig:input1} because they represent the torque needed to turn the propellers as a function of the advance ratio $J$. This is equivalent to saying that the propellers absorb the delivered power $2\pi\, n\, Q_O$.
+
+The dimensionless torque available to the propeller is obtained by multiplying the design constant value (\ref{eq:dc1val}) with $J^5$.
+\begin{equation}\label{eq:avail}
+  10\, K_{Q_{\text{available}}} \;=\; 10\left[\frac{K_Q}{J^5}\right] J^5 \;=\; 3.0846\, J^5 \qquad \text{available torque curve}
+\end{equation}
+We compute $10K_{Q_{\text{available}}}$ for a set of advance ratios and plot the result as curve into the open water diagram (Figure~\ref{fig:step2}). Do not forget that in most cases the open water diagram shows ten times the torque coefficient! The intersections of the available torque curve and the six open water torque curves represent the self propulsion points. They are marked with circles $\circ$ in Figure~\ref{fig:step2}. At the self propulsion points the torque from the propeller shaft is in equilibrium with the torque a propeller requires to turn.
+
+Any of the six propellers is a possible solution to our design problem. For example, for a pitch--diameter ratio $P/D = 0.8$ the intersection point is at the advance ratio $J_{0.8} = 0.5775$. From the advance ratio $J_{0.8}$ we may compute the missing propeller diameter $D_{0.8}$.
+\[
+  J_{0.8} \;=\; \frac{v_A}{n\, D_{0.8}} \;\longrightarrow\; D_{0.8} \;=\; \frac{v_A}{n\, J_{0.8}} \;=\; \frac{8.295\ \text{m/s}}{1.8\ \text{s}^{-1}\cdot 0.5775} \;=\; 7.979\ \text{m}
+\]
+The open water efficiency of the propeller with $P/D = 0.8$ at $J_{0.8} = 0.5775$ is 0.5982. That is not necessarily bad; however, our objective is to find the pitch--diameter ratio which will maximize the efficiency. Therefore, a check of the achievable open water efficiency is needed.
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig48-3}}
+  \caption{Design task 1 -- Step 3: find open water efficiencies $\times$ for self propulsion points $\circ$}
+  \label{fig:step3}
+\end{figure}
+
+\margintitle{Step 3: open water efficiencies}
+In Figure~\ref{fig:step3} the open water efficiencies are marked with crosses $\times$ for each self propulsion point. Of these, the open water efficiency is highest for $P/D = 1.0$.
+
+\margintitle{Step 4: auxiliary curve}
+The best possible open water efficiency seems to be found for a pitch--diameter ratio in between $P/D = 0.8$ and 1.0. We draw an interpolation curve through the six open water efficiency points $\times$ (see Figure~\ref{fig:step4}). This curve is sometimes called the auxiliary curve. It represents the achievable open water efficiency for this set of B4-85 propellers and the given design constant (\ref{eq:dc1val}).
+
+\margintitle{Step 5: optimum propeller}
+The maximum of the auxiliary curve marks the highest open water efficiency which can be achieved for the chosen data set. Figure~\ref{fig:step5} shows the optimum at $\eta_O = 0.6051$ and the associated self propulsion point $\square$ and optimum advance ratio $J = 0.6202$. The optimum advance ratio yields an optimum diameter of
+\[
+  D_O \;=\; \frac{v_A}{n\, J} \;=\; \frac{8.295\ \text{m/s}}{1.8\ \text{s}^{-1}\cdot 0.6202} \;=\; 7.430\ \text{m}
+\]
+
+\setcounter{figure}{3}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig48-4}}
+  \caption{Design task 1 -- Step 4: draw auxiliary curve through open water efficiency values}
+  \label{fig:step4}
+\end{figure}
+
+\setcounter{figure}{4}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig48-5}}
+  \caption{Design task 1 -- Result: optimum propeller is defined by maximum of auxiliary curve}
+  \label{fig:step5}
+\end{figure}
+
+This diameter is optimal for open water condition only. The optimum propeller diameter is 2\%--5\% smaller for the behind condition. We will come back to this mystery in the following chapter.
+
+\setcounter{table}{2}
+\begin{table}[H]
+  \centering
+  \caption{Results for the propeller selection task 1 example}
+  \label{tab:result1}
+  \begin{tabular}{@{}rl@{}}
+    \hline
+    \multicolumn{2}{c}{\textbf{Optimum open water propeller data -- Task 1}}\\
+    \hline
+    number of blades & $Z = 4$\\
+    expanded area ratio & $A_E/A_0 = 0.85$\\
+    delivered power (service) & $P_D = 23\,400.00$ kW\\
+    rate of revolution & $n = 108.00$ rpm\\
+    advance ratio & $J = 0.6202$\\
+    pitch--diameter ratio & $P/D = 0.9227$\\
+    open water efficiency & $\eta_O = 0.6051$\\
+    optimum diameter & $D_O = 7.43$ m\\
+    \hline
+  \end{tabular}
+\end{table}
+
+The pitch--diameter ratio of the optimum propeller has to be found by interpolation between the torque coefficient curves. A $10K_Q$ curve is sketched through the self propulsion point $\square$ of the optimum propeller. Figure~\ref{fig:step5} reveals that the optimum pitch--diameter ratio is $P/D = 0.9227$. Table~\ref{tab:result1} summarizes the optimum propeller characteristics based on the input from Table~\ref{tab:input1}.
+
+\margintitle{Next steps}
+In propeller design task 1 we match the propeller torque to an available torque. There is no guarantee that the resulting optimum propeller produces sufficient thrust to achieve the design speed. For that reason, the thrust generated by the optimum propeller has to be checked against the thrust required by the ship in design tasks which use the delivered power as input. If the produced thrust is insufficient, the rate of revolution must be lowered or the available power must be increased.
+
+In addition, the initial value for the expanded area ratio has to be checked against a suitable cavitation limit. A higher expanded area ratio must be chosen if the limit is exceeded. For the sake of brevity these steps are skipped here but we will perform them in the examples of the following chapter.
+
+% -------------------------------------------------------------------------
+\subsection{Propeller design task 2}
+
+\margintitle{Task 2, given: $T, v_A, n$\quad wanted: $D, P/D, \eta_O$}
+The second propeller design task uses the same input as task 1 except that the delivered power is swapped for the required service thrust $T$. Since the final propeller produces exactly the thrust a ship needs the aforementioned check on ship speed is obsolete. However, one must select an engine which must be capable of generating the required torque at the selected rate of revolution.
+
+\margintitle{Design constant for task 2}
+Since the thrust is given, the design constant is based on the definition of the thrust coefficient $K_T$. The equation is divided by the fourth power of the advance ratio to eliminate the unknown diameter $D$.
+\begin{equation}\label{eq:dc2}
+  \left[\frac{K_T}{J^4}\right] \;=\; \frac{\dfrac{T}{\rho\, n^2\, D^4}}{J^4}
+  \;=\; \frac{\dfrac{T}{\rho\, n^2\, D^4}}{\dfrac{v_A^4}{n^4\, D^4}}
+  \;=\; \frac{T\, n^2}{\rho\, v_A^4}
+\end{equation}
+We use the input data from task 1 again but exchange the delivered power $P_D$ in Table~\ref{tab:input1} for the estimated thrust for the service condition.
+
+\setcounter{figure}{5}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig48-6}}
+  \caption{Design task 2 -- Result: optimum propeller is defined by maximum of auxiliary curve}
+  \label{fig:task2res}
+\end{figure}
+
+\begin{equation}\label{eq:48-T}
+  T \;=\; 1762.35\ \text{kN} \qquad\qquad \text{new input for task 2}
+\end{equation}
+The resultant design constant yields the curve of required thrust for the example data.
+\[
+  K_{T_{\text{required}}} \;=\; \left[\frac{K_T}{J^4}\right] J^4 \;=\; 1.1755\, J^4 \qquad \text{required thrust curve}
+\]
+
+\margintitle{Self propulsion points for task 2}
+The self propulsion points are now defined by the intersections of the available thrust curve with the $K_T$ curves of the propellers in the open water diagram. Rather than showing all intermediate steps of the process Figure~\ref{fig:task2res} presents the final result. Note that in contrast to Figure~\ref{fig:step5} from task 1 the solid lines are now the thrust coefficient curves $K_T$. The reader should complete the process as an exercise.
+
+Although a consistent data set has been used for both tasks 1 and 2, it should not surprise that results slightly differ between the tasks. Locating the maximum of the auxiliary curve precisely is hard because the curve may be quite flat around the self propulsion point. In addition, we are working with thrust and torque curves derived from regression polynomials. They themselves have been produced by extensive fairing of the available open water data (Oosterveld and van Oossanen, 1975). In our example, efficiency is minimally higher for the propeller from task 2. The diameter is 1\% larger and the pitch--diameter ratio is 2\% smaller (see Table~\ref{tab:result2}).
+
+\setcounter{table}{3}
+\begin{table}[H]
+  \centering
+  \caption{Results for the propeller selection task 2 example}
+  \label{tab:result2}
+  \begin{tabular}{@{}rl@{}}
+    \hline
+    \multicolumn{2}{c}{\textbf{Optimum open water propeller data -- Task 2}}\\
+    \hline
+    number of blades & $Z = 4$\\
+    expanded area ratio & $A_E/A_0 = 0.85$\\
+    thrust (service) & $T = 1762.35$ kN\\
+    rate of revolution & $n = 108.00$ rpm\\
+    advance ratio & $J = 0.6146$\\
+    pitch--diameter ratio & $P/D = 0.9060$\\
+    open water efficiency & $\eta_O = 0.6070$\\
+    optimum diameter & $D_O = 7.498$ m\\
+    required delivered power & $P_D = 23\,394.60$ kW\\
+    \hline
+  \end{tabular}
+\end{table}
+
+% =========================================================================
+%  [48.3 Optimum Rate of Revolution Selection]
+% =========================================================================
+\section{Optimum Rate of Revolution Selection}
+
+Propeller design tasks 3 and 4 mirror design tasks 1 and 2, respectively. However, now the diameter $D$ instead of the rate of revolution is known. Consequently, the objective is to find a combination of rate of revolution $n$ and pitch--diameter ratio $P/D$ which provides the best efficiency $\eta_O$.
+
+An initial estimate of the diameter $D$ may be derived in two ways:
+\begin{itemize}
+  \item In early design stages the diameter may be estimated from regression formulas. See Section~46.2, page~553 and Equation~(46.2) for some examples.
+  \item Once preliminary hull lines have been drawn, the shape of the stern defines the largest possible diameter which may be used as a starting point. Observe the clearances! A minimum vertical clearance between propeller tip and hull surface of 25\% should be considered. Smaller vessels may have inclined shafts where the propeller disk reaches below the baseline. However, larger commercial vessels maintain a clearance of about 3\% of the diameter to the baseline. It protects the propeller and simplifies docking procedures.
+\end{itemize}
+
+% -------------------------------------------------------------------------
+\subsection{Propeller design task 3}
+
+\margintitle{Task 3, given: $P_D, v_A, D$\quad wanted: $n, P/D, \eta_O$}
+In propeller design task 3 we start again with the delivered power $P_D$ as representation of the available torque. The diameter $D = 7.430$ m replaces the rate of revolution on the list of required input. Otherwise the data is taken from Table~\ref{tab:input1}.
+
+\margintitle{Design constant for task 3}
+Based on the torque coefficient
+\begin{equation}\label{eq:KQ3}
+  K_Q \;=\; \frac{Q_O}{\rho\, n^2\, D^5} \;=\; \frac{P_D\,\eta_R}{2\pi\,\rho\, n^3\, D^5}
+\end{equation}
+we derive the design constant for task 3. The unknown rate of revolution $n$ is eliminated by dividing Equation (\ref{eq:KQ3}) above by $J^3$.
+
+\setcounter{figure}{6}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig48-7}}
+  \caption{Design task 3 -- Result: optimum propeller is defined by maximum of auxiliary curve}
+  \label{fig:task3res}
+\end{figure}
+
+\begin{equation}\label{eq:dc3}
+  \left[\frac{K_Q}{J^3}\right] \;=\; \frac{\dfrac{P_D}{2\pi\,\rho\, n^3\, D^5}}{\dfrac{v_A^3}{n^3\, D^3}} \;=\; \frac{P_D\,\eta_R}{2\pi\,\rho\, D^2\, v_A^3}
+\end{equation}
+The curve of available torque is represented by a cubic polynomial.
+\begin{equation}\label{eq:avail3}
+  10\, K_{Q_{\text{available}}} \;=\; 10\left[\frac{K_Q}{J^3}\right] J^3 \;=\; 1.1866\, J^3
+\end{equation}
+
+\margintitle{Self propulsion points for task 3}
+Figure~\ref{fig:task3res} shows the polynomial (\ref{eq:avail3}) and the self propulsion points at the intersections with the open water torque $10K_Q$ curves. The maximum achievable open water efficiency marks the optimum advance ratio $J = 0.6851$. This is about 10\% higher than in task 1 although the delivered power is the same as in task 1 and we used the resulting diameter $D = 7.430$ m of task 1 as input. The pitch--diameter ratio is also higher. As a consequence of the higher advance ratio, the optimum rate of revolution $n_O$ is smaller than the input to task 1.
+\begin{equation}\label{eq:nO}
+  n_O \;=\; \frac{v_A}{D\, J} \;=\; \frac{8.295\ \text{m/s}}{7.430\ \text{m}\cdot 0.6851} \;=\; 1.6297\ \text{s}^{-1} \;=\; 97.782\ \text{rpm}
+\end{equation}
+The resultant open water efficiency is 1\% higher than the results from tasks 1 and 2.
+
+It should be noted that the maximum of the auxiliary curve depends on the interpolation algorithm used to create the auxiliary curve. Obviously, there is an infinite number of curves of different shape that could be fitted through the six given efficiency points marked with crosses.
+
+% -------------------------------------------------------------------------
+\subsection{Propeller design task 4}
+
+\margintitle{Task 4, given: $T, v_A, D$\quad wanted: $n, P/D, \eta_O$}
+Finally, in propeller design task 4 we know thrust $T$, speed of advance $v_A$, and diameter $D$, and we are looking for the rate of revolution $n_O$ and pitch--diameter ratio which provides the highest open water efficiency. We again employ the thrust $T = 1762.35$ kN from task 2 as an example. The input diameter is again $D = 7.430$ m.
+
+\margintitle{Design constant for task 4}
+The design constant for task 4 was already introduced when we discussed the prediction of full scale power prediction (see Section~44.2).
+\begin{equation}\label{eq:dc4}
+  \left[\frac{K_T}{J^2}\right] \;=\; \frac{\dfrac{T}{\rho\, n^2\, D^4}}{J^2}
+  \;=\; \frac{\dfrac{T}{\rho\, n^2\, D^4}}{\dfrac{v_A^2}{n^2\, D^2}}
+  \;=\; \frac{T}{\rho\, D^2\, v_A^2} \;=\; C_S
+\end{equation}
+From the input data we derive the parabola of required thrust:
+\[
+  K_{T_{\text{required}}} \;=\; \left[\frac{K_T}{J^2}\right] J^2 \;=\; 0.4522\, J^2 \qquad \text{required thrust curve}
+\]
+Figure~\ref{fig:task4res} shows the resulting optimum propeller. Its characteristics are close to the result of task 3.
+
+\begin{center}
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{@{}l@{\hspace{2.5em}}l@{}}
+    optimum open water efficiency & $\eta_O \;=\; 0.6114$\\
+    advance ratio & $J \;=\; 0.6808$\\
+    optimum rate of revolution & $n_O \;=\; 1.6369\ \text{s}^{-1} \;=\; 98.214$ rpm\\
+    required delivered power & $P_D \;=\; 23210.89$ kW
+  \end{tabular}
+\end{center}
+
+\setcounter{figure}{7}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig48-8}}
+  \caption{Design task 4 -- Result: optimum propeller is defined by maximum of auxiliary curve}
+  \label{fig:task4res}
+\end{figure}
+
+As for the other tasks, this result has to be corrected for the behind condition and double checked against the cavitation limit. Details of this process will be explained in the following chapter.
+
+% =========================================================================
+%  [48.4 Design Charts]
+% =========================================================================
+\section{Design Charts}
+
+Selection of the optimum propeller characteristics based on open water charts is quite cumbersome. Nevertheless, understanding and being able to follow the process described above is a valuable skill. It enables basic checks of computational results and can be applied to propellers for which design charts are not available.
+
+\margintitle{$B_P$- and $B_U$-charts}
+Early on, naval architects converted available open water data into more practical propeller design charts. The idea is to redraw the open water data as a function of the design constant. Easy to work with are the $B_P$- and $B_U$-charts. $B_P$ and $B_U$ refer to Admiral D.W.\ Taylor's propeller coefficients. The original coefficients are dimensional and their values depend on the system of units employed. They should no longer be used. Like open water diagrams, design charts show data for a set of fixed number of blades and expanded area ratio. Figure~\ref{fig:bp1} shows a $B_{P_1}$-chart for task 1 with the data for Wageningen B-series propellers B4-85. The chart has been simplified by omitting intermediate curves.
+
+Propeller design charts are plotted into an axes system of task specific design constant and pitch--diameter ratio. Each task therefore has a specific type of chart. Beware that the horizontal axis uses the fourth root of the design constant! For task 1 we use:
+\begin{equation}\label{eq:fourthroot}
+  \sqrt[4]{\left[\frac{K_Q}{J^5}\right]} \;=\; \left(\frac{P_D\, n^2\,\eta_R}{2\pi\,\rho\, v_A^5}\right)^{0.25}
+\end{equation}
+As shown in Figure~\ref{fig:bp1}, this stretches the horizontal axis and makes it easier to read.
+
+$B_P$- and $B_U$-propeller design charts consist of three distinct sets of curves (Figure~\ref{fig:bp1}):
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=2pt]
+  \item curves of constant open water efficiency $\eta_O = \text{const.}$,
+  \item curves of constant inverse advance ratio $1/J = \text{const.}$, and
+  \item optimum propeller curves.
+\end{enumerate}
+
+$B_{P_1}$-charts solve design task 1 and $B_{P_2}$-charts solve design task 3. If the thrust is provided, $B_U$-charts are used: $B_{U_1}$-charts for design task 2 and $B_{U_2}$-charts for design task 4.
+
+\setcounter{figure}{8}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig48-9}}
+  \caption{Simplified task 1 propeller design $B_{P_1}$-chart for Wageningen B-Series propeller with $Z = 4$ and $A_E/A_o = 0.85$}
+  \label{fig:bp1}
+\end{figure}
+
+\margintitle{Open water efficiency isolines}
+The highly curved open water efficiency isolines may be interpreted like the lines of constant altitude on a map. Open water efficiency changes faster where the isolines are closer together and it changes slower where the isolines are farther apart. The open water efficiency forms a `ridge' that curves from the top left corner to the lower right corner of the chart. At the end of a selection process we want to end up somewhere close to the crest of the ridge.
+
+\margintitle{Inverse advance ratio isolines}
+The lines of constant inverse advance ratio $1/J$ appear like a hatching pattern roughly tracing from the lower left toward the upper right on the chart. In contrast to the open water efficiency, values of $1/J = \text{const.}$ increase from the upper left to the lower right corner of the chart.
+
+\margintitle{Optimum open water propeller curve}
+With open water diagrams we found the maximum open water efficiency as the highest point on the auxiliary curve. In Figure~\ref{fig:bp1} the lower, solid optimum propeller curves reflect the pitch--diameter ratios with the maximum open water efficiency $\eta_{O,\text{opt}}$. The `$P/D$ for $\eta_{O,\text{opt}}$'-curve marks the points where the open water efficiency isolines have vertical tangents. Any vertical line in the chart corresponds to a specific design constant value. Deviation from the $P/D$ for $\eta_{O,\text{opt}}$ curve upwards or downwards along $\sqrt[4]{K_Q/J^5} = \text{const.}$ causes a decline in open water efficiency. The decline is, however, much smaller for increases in $P/D$-ratio than for lower $P/D$-ratios.
+
+\setcounter{figure}{9}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig48-10}}
+  \caption{Optimum diameter chart for design task 1}
+  \label{fig:optchart}
+\end{figure}
+
+\margintitle{Optimum propeller curves}
+Many published propeller design charts only feature the curve for the optimum efficiency $\eta_{O,\text{opt}}$. However, as mentioned before, this line identifies the best propeller under open water conditions. It does not necessarily mean that this is the best propeller for the behind condition with a nonuniform wake field. Design experience shows that the optimum propeller in the behind condition operates at a reduced $1/J$-ratio. In fact, diameter or rate of revolution of the optimum propeller are 1\% to 5\% smaller for a nonuniform wake field compared with the optimum propeller for the open water condition. The additional optimum propeller curves (dash-dotted lines) represent the proper pitch--diameter ratio for reductions in $1/J$ from 1\% to 5\%.
+
+\margintitle{Other propeller design charts}
+Even simpler than the $B_P$- and $B_U$-charts are plots of the data along the optimum open water efficiency curve. Figure~\ref{fig:optchart} shows curves for three expanded area ratios. $B_P$-charts like Figure~\ref{fig:bp1} contain data for just one expanded area ratio. However, in many cases $A_E/A_0$ is adjusted during the selection process according to the chosen cavitation criterion. The middle curve of each triplet represents the same data as the $B_p$-chart in Figure~\ref{fig:bp1}. Two reports by Bernitsas and Ray (1982a,b) contain a complete set of design charts like Figure~\ref{fig:optchart}.
+
+Harvald (1983) explains the use of logarithmic propeller design charts. Their advantage is that all four tasks may be solved with a single design chart. They are, however, fairly complex and data take-off is more difficult compared with the charts discussed above.
+
+% =========================================================================
+%  [48.5 Computational Tools]
+% =========================================================================
+\section{Computational Tools}
+
+The propeller design charts above have been derived from the thrust and torque coefficient polynomials of the Wageningen B-Series propellers. It is fairly straight forward to include the polynomials in an optimization tool which solves the selection process computationally rather than with charts. For design task 1, one could minimize the function
+\begin{equation}\label{eq:fmin}
+  f\bigl(P/D, [K_Q/J^5]\bigr) \;=\; 1 - \eta_O(J_{QS},\, P/D,\, A_E/A_0,\, Z)
+\end{equation}
+The pitch--diameter ratio serves as a free variable in the optimization process and the design constant $[K_Q/J^5]$ is a parameter which defines the self propulsion point. The open water efficiency is computed from the $K_T$- and $K_Q$-polynomials (47.1) and (47.2)
+\begin{equation}\label{eq:etaO}
+  \eta_O \;=\; \frac{J_{QS}}{2\,\pi}\;\frac{K_T(J_{QS},\, P/D,\, A_E/A_0,\, Z)}{K_Q(J_{QS},\, P/D,\, A_E/A_0,\, Z)}
+\end{equation}
+with the advance ratio $J_{QS}$ as the solution of the implicit and nonlinear equilibrium condition for the self propulsion point
+\begin{equation}\label{eq:equil}
+  0 \;=\; \left[\frac{K_Q}{J^5}\right] J_{QS}^5 \;-\; K_Q(J_{QS},\, P/D,\, A_E/A_0,\, Z)
+\end{equation}
+The process is similar for the other design tasks.
+
+The result of the propeller selection based on design charts provides the necessary data to complete the power prediction for a ship design. The result also forms the basis for further computations. At a minimum, a propeller lifting line code should be used for the final design. It helps determining the following details of the propeller design:
+\begin{itemize}
+  \item Defines the circulation distribution $\Gamma$ which in turn determines section lift coefficients and section camber.
+  \item Adjust pitch distribution to account for axial and tangential wake distribution (if available) and unload the extreme ends of the propeller blades to reduce tip and hub vortices.
+  \item Optimize chord length distribution to reduce cavitation issues.
+\end{itemize}
+
+Lifting line codes represent the simplest numerical approximation of hydrodynamic propeller characteristics. Unfortunately, this topic extends beyond the scope of this book. Interested readers should take a look at the OpenProp lifting line code (http://engineering.dartmouth.edu/epps/openprop/, last visited 12/25/2018) and the associated documentation (Epps, 2010a,b). Further analysis with lifting surface and panel codes may be required if cavitation inception and sound signature are of interest. For details see Breslin and Andersen (1994) and Kerwin and Hadler (2010).
+
+% =========================================================================
+%  References
+% =========================================================================
+\section*{References}
+\addcontentsline{toc}{section}{References}
+
+\begin{list}{}{\setlength{\leftmargin}{1.5em}\setlength{\itemindent}{-1.5em}\setlength{\parsep}{4pt}}\item[]
+Bernitsas, M. and Ray, D. (1982a). Optimal diameter B-Series propellers. Technical Report 245, The University of Michigan, Ann Arbor, USA.
+
+Bernitsas, M. and Ray, D. (1982b). Optimal revolution B-Series propellers. Technical Report 244, The University of Michigan, Ann Arbor, USA.
+
+Breslin, J. and Andersen, P. (1994). \textit{Hydrodynamics of ship propellers}. Cambridge University Press, Cambridge, United Kingdom.
+
+Epps, B. (2010a). \textit{An impulse framework for hydrodynamic force analysis: fish propulsion, water entry of spheres, and marine propellers}. PhD thesis, Massachusetts Institute of Technology (MIT), Cambridge, MA.
+
+Epps, B. (2010b). OpenProp v2.4 theory document. Technical report, Department of Mechanical Engineering, Massachusetts Institute of Technology (MIT), Cambridge, MA.
+
+Harvald, S. (1983). \textit{Resistance and propulsion of ships}. John Wiley \& Sons, New York, NY.
+
+ITTC (2008). \textit{Predicting powering margins}. International Towing Tank Conference, Recommended Procedures and Guidelines 7.5-02-03-01.5. Revision 1.
+
+Kerwin, J. and Hadler, J. (2010). \textit{Propulsion}. The Principles of Naval Architecture Series. Society of Naval Architects and Marine Engineers (SNAME), Jersey City, NJ.
+
+Oosterveld, M. and van Oossanen, P. (1975). Further computer-analyzed data of the Wageningen B-screw series. \textit{International Shipbuilding Progress}, 22:251--261.
+
+Stasiak, J. (2004). Service margin -- solution of the problem or a problem waiting for solution? \textit{Polish Maritime Research}, 11(Special issue):29--33.
+\end{list}
+
+% =========================================================================
+%  Self Study Problems
+% =========================================================================
+\section*{Self Study Problems}
+\addcontentsline{toc}{section}{Self Study Problems}
+
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=6pt]
+  \item State input and output for all propeller design tasks.
+  \item Derive the design constant for all propeller design tasks.
+  \item The engine chosen for a ship generates a delivered power of $P_D = 22\,000$ kW at a propeller rate of revolution $n = 99$ min$^{-1}$. Use the open water diagram for B4-70 to estimate the optimum propeller diameter $D$, pitch--diameter ratio $P/D$, and open water efficiency $\eta_O$ when the number of blades is $Z = 4$ and the expanded area ratio is $A_E/A_0 = 0.7$. You can assume the propeller produces sufficient thrust to sail at a speed of 22.1 kn with a wake fraction of $w = 0.271$ and relative rotative efficiency $\eta_R$. Density of water is $\rho = 1026.021$ kg/m$^3$ and gravitational acceleration is $g = 9.807$ m/s$^2$. Do not forget to convert everything to consistent units and that the open water diagram shows $10K_Q$.
+\end{enumerate}
+
+\end{document}

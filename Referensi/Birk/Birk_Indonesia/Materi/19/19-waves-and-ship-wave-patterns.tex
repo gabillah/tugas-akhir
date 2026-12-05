@@ -1,0 +1,257 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{19}
+\babSetup
+
+\setcounter{chapter}{18}
+\chapter{Gelombang dan Pola Gelombang Kapal}
+\hdrBab{19}
+
+Kapal menghasilkan pola gelombang yang sangat khas, yang juga dikenal sebagai pola gelombang Kelvin sebagai penghormatan atas upaya William Thomson (Lord Kelvin, \textsuperscript{*}1824 -- \dag 1907) dalam mengembangkan teori yang sesuai (Thomson, Lord Kelvin). Bab ini membahas sifat-sifat dasar gelombang dan pola gelombang Kelvin dengan memanfaatkan hasil dari teori gelombang linier. Hal ini dapat menjadi landasan bagi pembahasan teori gelombang linier yang lebih rinci pada bab-bab selanjutnya.
+
+\section*{Tujuan Pembelajaran}
+Pada akhir bab ini mahasiswa diharapkan mampu:
+\begin{itemize}
+  \item membahas deskriptor dasar gelombang seperti tinggi gelombang, panjang gelombang, dan periode gelombang.
+  \item memahami fenomena dispersi gelombang
+  \item membedakan kecepatan fasa dan kecepatan kelompok
+  \item menjelaskan pola gelombang kapal
+\end{itemize}
+
+\section{Panjang, Periode, dan Tinggi Gelombang}
+\margintitle{Gelombang permukaan bebas}
+Sebelum membahas pola gelombang kapal itu sendiri, kita akan meninjau beberapa sifat dasar gelombang air. Permukaan yang memisahkan air berwujud cair dari udara berwujud gas bebas dari tegangan geser sejajar ketika fluida berada dalam kesetimbangan. Dalam fisika, permukaan ini disebut permukaan bebas. Perubahan tekanan pada permukaan bebas, misalnya akibat angin atau benda yang bergerak, menimbulkan gelombang yang kemudian merambat melintasi permukaan air.
+
+\margintitle{Profil gelombang}
+Memotong permukaan air sejajar dengan arah rambatnya akan memperlihatkan elevasi gelombang $\zeta$, yang mengukur penyimpangan dari muka air tenang $z = 0$. Profil gelombang tersebut akan menyerupai kurva garis utuh yang ditunjukkan pada Gambar~\ref{fig:19-1}.
+
+\margintitle{Panjang dan tinggi gelombang}
+Jarak horizontal antara dua puncak gelombang menandai panjang gelombang $L_w$. Jarak vertikal maksimum antara lembah gelombang dan puncak gelombang mendefinisikan tinggi gelombang $H$. Perhatikan bahwa skala vertikal diperbesar pada Gambar~\ref{fig:19-1}. Umumnya gelombang memiliki rasio kecuraman $H/L_w$ kurang dari $0.05$. Secara teori, gelombang akan pecah setelah mencapai kecuraman gelombang $H/L_w = 1/7$, tetapi biasanya gelombang sudah pecah sebelum mencapai batas ini (Michell, 1893).
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig19-1-wave-length-height}}
+  \caption{Definisi panjang gelombang $L_w$ dan tinggi gelombang $H$; skala vertikal diperbesar}
+  \label{fig:19-1}
+\end{figure}
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig19-2-harmonic-wave-elevation}}
+  \caption{Elevasi permukaan dari suatu gelombang harmonik berpuncak panjang}
+  \label{fig:19-2}
+\end{figure}
+
+\margintitle{Gelombang reguler berpuncak panjang}
+Dalam simulasi, kita sering mengulang profil gelombang yang sama secara terus-menerus: yaitu gelombang reguler. Gelombang alami bersifat ireguler dan harus dideskripsikan menggunakan metode probabilistik. Selanjutnya, profil gelombang diasumsikan sama pada setiap bidang yang sejajar dengan arah rambatnya. Puncak dan lembah dari gelombang berpuncak panjang ini membentang hingga tak terhingga dalam arah melintang. Dalam teori gelombang linier, profil gelombang aktual didekati dengan fungsi kosinus.
+\begin{equation}
+  \zeta(z, t) = \zeta_a \cos(kx - \omega t)
+  \label{eq:19-1}
+\end{equation}
+Gelombang harmonik yang disederhanakan ini digambarkan pada Gambar~\ref{fig:19-1} oleh kurva garis putus-putus. Perhatikan bahwa puncak gelombang pada profil gelombang nyata lebih tinggi daripada kedalaman lembah gelombangnya. Lembah gelombang lebih lebar dibandingkan puncak gelombang.
+
+\margintitle{Amplitudo gelombang}
+Pada Persamaan~\eqref{eq:19-1}, $\theta = kx - \omega t$ mendefinisikan fasa suatu gelombang. Gambar~\ref{fig:19-2} menunjukkan elevasi gelombang $\zeta(x, t)$ untuk satu siklus $\theta \in [0, 2\pi]$ dari puncak gelombang ke puncak gelombang berikutnya. Karena fungsi kosinus terbatas pada nilai antara $\pm 1$, elevasi gelombang mengambil nilai antara $\pm \zeta_a$. Dengan demikian, rentang nilai total untuk gelombang harmonik adalah dua kali amplitudo gelombang $\zeta_a$. Amplitudo gelombang selalu bernilai positif dan mendefinisikan penyimpangan maksimum elevasi gelombang dari nilai rata-ratanya $z = 0$.
+
+\margintitle{Puncak dan lembah gelombang}
+Puncak gelombang (nilai maksimum $\zeta$) terjadi pada fasa yang sama dengan kelipatan genap dari $\pi$, yaitu $0$, $2\pi$, $4\pi$, dan seterusnya:
+\[
+  \max(\zeta(\theta)) = +\zeta_a \qquad \text{untuk } \theta = 2k\pi \text{ dengan } k = 0, 1, 2, \dots
+\]
+Lembah gelombang (nilai minimum $\zeta$) terjadi ketika fasa $\theta$ sama dengan kelipatan ganjil dari $\pi$. Untuk gelombang harmonik, tinggi gelombang $H$ sama dengan dua kali amplitudo gelombang.
+\begin{equation}
+  H = 2\zeta_a
+  \label{eq:19-2}
+\end{equation}
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig19-3-wave-recording-fixed-x}}
+  \caption{Perekaman elevasi permukaan gelombang harmonik berpuncak panjang pada posisi tetap ($x = 0$)}
+  \label{fig:19-3}
+\end{figure}
+
+\margintitle{Periode gelombang}
+Marilah kita tinjau sebuah probe gelombang yang merekam elevasi permukaan bebas $\zeta(t)$ sebagai fungsi waktu pada posisi tetap $x = 0$ (Gambar~\ref{fig:19-3}). Waktu yang berlalu antara perekaman satu puncak gelombang dan puncak gelombang berikutnya adalah periode gelombang $T$.
+
+\margintitle{Frekuensi gelombang}
+Penyelesaian satu siklus penuh selama satu periode $T$ memerlukan perubahan fasa sebesar $\Delta\theta$ yang sama dengan dua $\pi$.
+\[
+  \Delta\theta = 2\pi = (kx - \omega t)_{(x=0, t=T)} = -\omega T
+\]
+Dengan kata lain, frekuensi gelombang $\omega$ berbanding terbalik dengan periode gelombang $T$.
+\begin{equation}
+  \omega = \frac{2\pi}{T} \qquad\qquad T = \frac{2\pi}{\omega}
+  \label{eq:19-3}
+\end{equation}
+Sebagai frekuensi sudut, frekuensi gelombang mengukur seberapa banyak bagian dari satu siklus gelombang yang terjadi dalam $2\pi$ detik. Satuan fisikanya adalah [1/s], namun kita sering menuliskannya sebagai [rad/s] untuk membedakannya dari frekuensi yang diukur dalam $\text{Hz} = 1/\text{s}$. Frekuensi gelombang sebesar $\omega = 1\text{ rad/s}$ berarti satu siklus diselesaikan dalam $T = 2\pi\text{ s}$ atau sekitar $6.283$ detik. Dengan frekuensi gelombang $\omega = 0.5\text{ rad/s}$, hanya setengah siklus yang diselesaikan dalam $2\pi \approx 6.283$ detik. Periode gelombang ini adalah $T = 4\pi\text{ s} = 12.566$ detik. Frekuensi gelombang tipikal untuk gelombang laut dan gelombang yang dibangkitkan kapal berada dalam kisaran $0.1\text{ rad/s}$ hingga $2.0\text{ rad/s}$.
+
+\margintitle{Panjang gelombang}
+Jika kita mengambil foto dengan waktu eksposur yang sangat singkat, gelombang terekam sebagai fungsi ruang $x$. Untuk kemudahan, kita memilih waktu $t = 0$. Memotong gelombang searah rambat gelombang $x$ akan memperlihatkan panjang gelombang $L_w$ (lihat Gambar~\ref{fig:19-4}). Jika panjang gelombangnya besar, gelombang tersebut disebut gelombang panjang. Seperti yang akan kita tunjukkan nanti, gelombang panjang juga memiliki periode gelombang yang besar (frekuensi kecil). Gelombang pendek memiliki periode gelombang kecil dan frekuensi gelombang tinggi.
+
+\setcounter{figure}{3}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig19-4-wave-spatial-extension}}
+  \caption{Sebaran spasial elevasi permukaan dari gelombang linier harmonik berpuncak panjang yang terekam pada waktu ($t = 0$)}
+  \label{fig:19-4}
+\end{figure}
+
+\margintitle{Bilangan gelombang}
+Pada sembarang titik waktu $t$ yang dipilih, perubahan fasa $\Delta\theta$ dari satu puncak gelombang ke puncak berikutnya tetap sama dengan $2\pi$.
+\[
+  \Delta\theta = 2\pi = (kx - \omega t)_{(x=L_w, t=0)} = k L_w
+\]
+Bilangan gelombang $k$ adalah padanan spasial dari frekuensi gelombang. Bilangan gelombang dan panjang gelombang saling berkebalikan.
+\begin{equation}
+  k = \frac{2\pi}{L_w} \qquad\qquad L_w = \frac{2\pi}{k}
+  \label{eq:19-4}
+\end{equation}
+Bilangan gelombang menyatakan seberapa banyak panjang gelombang yang muat dalam jarak $2\pi$ meter. Bilangan gelombang dinyatakan dalam satuan 1/m. Sebagian orang lebih memilih satuan rad/m untuk menunjukkan faktor $2\pi$. Bilangan gelombang sebesar $k = 1\text{ rad/m}$ setara dengan panjang gelombang $L_w = 2\pi\text{ m} \approx 6.283$ meter. Dengan bilangan gelombang $k = 0.1\text{ rad/m}$, suatu gelombang memiliki panjang sekitar $62.83$ meter dan sepersepuluhnya muat dalam $2\pi$ meter. Karena panjang gelombang selalu merupakan jarak yang bernilai positif, bilangan gelombang juga bernilai positif.
+
+\margintitle{Kecepatan fasa}
+Suatu gelombang menempuh satu panjang gelombang selama satu periode gelombang. Oleh karena itu, kecepatan rambat gelombang air adalah
+\begin{equation}
+  c = \frac{L_w}{T} = \frac{\omega}{k}
+  \label{eq:19-5}
+\end{equation}
+Jika Anda bergerak seiring secara konstan dengan puncak gelombang atau titik lain di sepanjang gelombang, Anda harus bergerak dengan kecepatan $c$. Karena Anda akan mempertahankan hubungan fasa yang konstan terhadap gelombang, kecepatan rambat gelombang ini dikenal sebagai kecepatan fasa.
+
+\section{Pengamatan Fundamental}
+\margintitle{Kelompok gelombang}
+Ketika Anda melemparkan kerikil ke dalam kolam yang tenang, terbentuklah suatu kelompok gelombang. Gambar~\ref{fig:19-5} menunjukkan perpindahan vertikal permukaan air $\zeta$ di sepanjang kelompok gelombang tersebut. Seiring gelombang merambat dan meluas dalam bentuk lingkaran-lingkaran konsentris, tiga pengamatan dapat dibuat:
+
+\setcounter{figure}{4}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig19-5-wave-group-snapshot}}
+  \caption{Cuplikan elevasi gelombang dalam suatu kelompok gelombang}
+  \label{fig:19-5}
+\end{figure}
+
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=3pt]
+  \item Gelombang panjang merambat lebih cepat daripada gelombang pendek, yakni jika $L_{w1} > L_{w2}$ maka $c_1 > c_2$.
+  \item Di bagian depan kelompok gelombang, amplitudo gelombang mengecil hingga gelombang menghilang, sedangkan di bagian belakang kelompok gelombang, gelombang tampak muncul dari ketiadaan.
+  \item Gelombang-gelombang individual tampak bergerak dari bagian belakang menuju bagian depan kelompok, sementara selubung kelompok gelombang bergerak lebih lambat daripada gelombang-gelombang individual tersebut.
+\end{enumerate}
+
+\margintitle{Dispersi gelombang}
+Pengamatan pertama (i) dikenal sebagai dispersi gelombang. Gelombang bunyi dengan frekuensi yang beragam seluruhnya merambat dengan kecepatan konstan, yaitu kecepatan bunyi. Gelombang elektromagnetik dengan frekuensi berbeda merambat dengan kecepatan cahaya. Sebaliknya, gelombang air dengan frekuensi gelombang kecil (gelombang panjang) merambat lebih cepat daripada gelombang pendek yang memiliki frekuensi gelombang tinggi. Gelombang yang sangat panjang, seperti yang ditimbulkan oleh tsunami, dapat melintasi seluruh samudra dalam beberapa jam. Kecepatan fasa juga dipengaruhi oleh kedalaman air $h$. Kita akan menurunkan hubungan eksak antara frekuensi gelombang, kedalaman air, dan kecepatan fasa pada Subbab 22.3.
+
+\margintitle{Energi gelombang}
+Pengamatan (ii) berkaitan dengan transpor energi dalam gelombang. Bab 24 menyajikan pembahasan terperinci mengenai energi gelombang dan perambatan gelombang. Untuk saat ini, cukup dinyatakan bahwa gelombang mengandung dua jenis energi:
+\begin{itemize}
+  \item energi kinetik -- partikel air di bawah gelombang bergerak dalam lintasan elips. Karena partikel air memiliki massa dan kecepatan, partikel-partikel tersebut memiliki energi kinetik.
+  \item energi potensial -- gerakan naik dan turun permukaan bebas mengandung energi potensial yang sebanding dengan energi sebuah pendulum. Namun, energi potensial gelombang merambat bersama gelombang.
+\end{itemize}
+Air pada mulanya diam di depan kelompok gelombang. Agar partikel-partikel air dapat bergerak mengikuti pola gerak yang khas bagi gelombang, energi potensial diubah menjadi energi kinetik di bagian depan gelombang. Akibatnya, amplitudo gelombang mengecil. Di bagian belakang kelompok gelombang, energi kinetik diubah kembali menjadi energi potensial sehingga gelombang muncul. Setelah seluruh energi kinetik diubah menjadi energi potensial dan terbawa pergi, air kembali dalam keadaan diam.
+
+\margintitle{Efek viskositas}
+Viskositas air akan mendisipasikan sebagian energi gelombang selama proses ini. Hal ini terutama berlaku bagi gelombang dengan panjang yang sangat pendek ($< 0.1\text{ m}$), yang disebut gelombang kapiler. Gelombang tersebut juga dipengaruhi oleh tegangan permukaan. Gelombang kapal dan gelombang laut memiliki panjang gelombang yang lebih besar, sehingga efek tegangan permukaan dan viskositas dapat diabaikan untuk banyak aplikasi rekayasa.
+
+\margintitle{Kecepatan kelompok}
+Pengamatan (ii) dan (iii) saling berkaitan. Gelombang individual merambat dengan kecepatan fasanya masing-masing $c$. Ketika kelompok gelombang mendekat, partikel air digerakkan, tetapi kurang lebih kembali diam di posisi awalnya setelah kelompok gelombang berlalu. Ini berarti hanya energi potensialnya saja yang merambat. Sebagaimana akan kita bahas pada Bab 24, energi gelombang merambat dengan kecepatan kelompok $c_G$. Di perairan dalam, nilainya hanya setengah dari kecepatan fasa. Selubung kelompok gelombang mencerminkan kecepatan transpor energi yang lebih rendah tersebut. Oleh karena itu, Anda akan melihat gelombang muncul dari bagian belakang kelompok gelombang, bergerak menembus kelompok ke bagian depan, dan akhirnya menghilang karena energinya digunakan untuk menggerakkan partikel-partikel air. Hubungan antara kecepatan kelompok dan kecepatan fasa memengaruhi pembentukan pola gelombang Kelvin, yang akan kita bahas pada subbab berikut.
+
+\margintitle{Superposisi gelombang}
+Lain kali Anda melewati kolam yang tenang, lemparkan dua buah kerikil ke air dengan jarak beberapa meter. Amati bagaimana kedua sistem gelombang melingkar yang terpancar menyebar dan saling berinteraksi. Sebagian besar, keduanya hanya akan saling melewati dan terus merambat tanpa terganggu. Perubahan yang nyata hanya akan terjadi apabila superposisi gelombang menyebabkan gelombang pecah. Anda dapat memperhatikan bahwa gelombang tampak berbentuk melingkar setelah menempuh jarak pendek, tidak peduli bagaimanapun bentuk kerikilnya.
+
+\section{Pola Gelombang Kelvin}
+Segala sesuatu yang bergerak di permukaan air atau cukup dekat dengannya menimbulkan gelombang: Anda dapat menyeret tongkat di dalam air, mengamati angsa meluncur di atas kolam, atau melihat ikan koi berenang tepat di bawah permukaan air. Dalam semua kasus tersebut, Anda akan mengamati pola gelombang yang menjadi ciri khas seluruh kapal yang berlayar di samudra, danau, dan sungai di dunia.
+
+Thomson (Lord Kelvin) mempelajari pola gelombang yang ditimbulkan oleh suatu gangguan titik yang bergerak (Gambar~\ref{fig:19-6}). Kurva garis utuh merepresentasikan garis-garis berfasa konstan, seperti posisi puncak gelombang. Persamaan parametrik pada Gambar~\ref{fig:19-6} telah digunakan untuk membuat grafik tersebut. Persamaan-persamaan itu merupakan pendekatan dari matematika yang cukup rumit di balik persoalan ini. Dari Gambar~\ref{fig:19-6} dan pengamatan, ciri-ciri berikut dapat dikenali untuk pola gelombang:
+
+\setcounter{figure}{5}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig19-6-kelvin-wave-pattern}}
+  \caption{Pola gelombang Kelvin di perairan dalam}
+  \label{fig:19-6}
+\end{figure}
+
+\begin{itemize}
+  \item \margintitle{Sudut Kelvin}Gelombang hanya muncul di dalam daerah berbentuk segitiga di belakang kapal. Elevasi gelombang berkurang dengan cepat di luar segitiga tersebut. Di perairan dalam, sudut dalam pada ujungnya adalah 38.94 derajat dan dikenal sebagai sudut Kelvin.
+  \item \margintitle{Pola gelombang Kelvin}Pola gelombang Kelvin terdiri atas dua jenis gelombang: gelombang divergen dan gelombang transversal. Kita juga menyebut gelombang divergen sebagai `gelombang diagonal' dan gelombang transversal sebagai `gelombang pengikut.' Gelombang divergen muncul di sisi-sisi pola gelombang dan merambat menjauh dari lintasan kapal. Gelombang transversal mengikuti kapal dengan puncak dan lembahnya berarah tegak lurus terhadap haluan kapal.
+  \item \margintitle{Gelombang mengikuti kapal}Jika diamati dari atas perahu yang bergerak, pola gelombang tampak stasioner, yang berarti gelombang-gelombang itu sendiri merambat dengan kecepatan kapal searah dengan gerak maju kapal.
+  \item \margintitle{Kecepatan kapal menentukan panjang gelombang}Panjang gelombang $L_w$ bergantung pada kecepatan kapal dan, dalam beberapa kasus, juga pada kedalaman air (Gambar~\ref{fig:19-7}). Semakin cepat sebuah kapal berlayar, semakin panjang gelombang yang dihasilkannya.
+  \item \margintitle{Gelombang pecah}Terutama pada kecepatan yang lebih tinggi atau dengan haluan tumpul, gelombang di dekat haluan akan pecah, seperti gelombang yang bergulung menuju pantai.
+\end{itemize}
+
+\setcounter{figure}{6}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig19-7-kelvin-pattern-velocity}}
+  \caption{Perubahan pola gelombang Kelvin seiring meningkatnya kecepatan di perairan dalam}
+  \label{fig:19-7}
+\end{figure}
+
+Teori gelombang linier memberikan hubungan antara panjang gelombang $L_w$ dan kecepatan fasa gelombang $c$.
+\begin{equation}
+  L_w = 2\pi \frac{c^2}{g \tanh(kh)}
+  \label{eq:19-6}
+\end{equation}
+Di perairan dalam, hasil kali bilangan gelombang $k$ dan kedalaman air $h$ lebih besar dari $\pi$, yakni $kh > \pi$ dan $\tanh(k\,h) \approx 1$. Gelombang transversal merambat dengan kecepatan yang sama dengan sumber gangguan, yakni $c = v_S$ atau
+\begin{equation}
+  c^2 = v_S^2 = Fr^2 g L_{WL}
+  \label{eq:19-7}
+\end{equation}
+Kita substitusikan Persamaan~\eqref{eq:19-7} ke dalam \eqref{eq:19-6} dan memperoleh rumus yang memberikan panjang gelombang transversal sebagai fungsi bilangan Froude untuk perairan dalam.
+\begin{equation}
+  L_w = 2\pi Fr^2 L_{WL} \qquad \text{untuk } kh > \pi
+  \label{eq:19-8}
+\end{equation}
+
+Foto pada Gambar~\ref{fig:19-8} dapat menjadi contoh bahwa model teoretis Lord Kelvin sangat sesuai dengan kenyataan di alam. Foto satelit tersebut memperlihatkan pola gelombang Kelvin yang divisualisasikan oleh awan di bagian belakang (wake) Pulau Amsterdam di Samudra Hindia. Gunung berapi di pulau tersebut membentuk pola Kelvin pada batas antara dua lapisan udara dengan suhu yang berbeda. Ketika udara hangat dan lembap terdorong naik ke lapisan udara yang lebih dingin, uap air mengembun dan awan terbentuk (puncak gelombang). Ketika udara turun, suhunya menghangat dan awan pun kembali larut (lembah gelombang).
+
+\setcounter{figure}{7}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig19-8-amsterdam-island-clouds}}
+  \caption{Formasi awan menyerupai pola gelombang Kelvin di aliran belakang Pulau Amsterdam di Samudra Hindia bagian selatan. Foto atas izin NASA Earth Observatory}
+  \label{fig:19-8}
+\end{figure}
+
+\margintitle{Pola gelombang kapal}
+Sebuah kapal mengganggu permukaan air di sepanjang seluruh panjang lambungnya, bukan hanya pada satu titik tunggal. Gambar~\ref{fig:19-9} menunjukkan simulasi pola gelombang di belakang lambung kapal. Bentuk spesifik kapal memengaruhi tinggi gelombang dan detail pola gelombangnya. Namun, bentuk dasar pola tersebut tidak berubah selama kapal berlayar di perairan dalam dan ditopang oleh gaya apungnya. Sifat pola gelombang akan berubah apabila kapal bermanuver dari moda displasemen ke moda meluncur (planing). Kapal planing tidak lagi menghasilkan pola gelombang Kelvin.
+
+\setcounter{figure}{8}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig19-9-ship-wave-pattern-fr026}}
+  \caption{Pola gelombang sebuah kapal pada $Fr = 0.26$}
+  \label{fig:19-9}
+\end{figure}
+
+\margintitle{Perambatan gelombang}
+Setelah gelombang dibangkitkan oleh kapal yang bergerak, gelombang tersebut menjadi tidak bergantung pada kapal. Ketika kapal mengubah haluannya, gelombang yang baru dibangkitkan akan berorientasi mengikuti haluan yang baru. Gelombang yang dibangkitkan sebelum perubahan haluan akan terus merambat pada lintasan asalnya. Jika kapal berhenti, pembangkitan gelombang terhenti, tetapi gelombang yang sudah terbentuk tetap terus menyebar.
+
+\margintitle{Tahanan gelombang}
+Gelombang mengandung dan mengangkut energi. Oleh karena itu, pembentukan gelombang memerlukan energi. Energi gelombang tumbuh secara kuadratik terhadap amplitudo gelombang. Apabila dua gelombang memiliki panjang gelombang yang sama, gelombang dengan tinggi gelombang dua kali lipat mengandung energi empat kali lipat. Di air tenang, kapal yang bergerak adalah satu-satunya sumber energi yang mungkin untuk membangkitkan gelombang. Energi kinetik kapal secara terus-menerus diubah menjadi energi gelombang. Kehilangan energi pada kapal ini menghasilkan tahanan gelombang. Sebagai insinyur perkapalan, kita berupaya meminimalkan tinggi gelombang dalam pola gelombang guna meminimalkan kehilangan energi (lihat Bab 25).
+
+\margintitle{Efek perairan dangkal}
+Apabila kedalaman air kurang dari setengah panjang gelombang, dasar laut atau dasar sungai akan memengaruhi perilaku gelombang. Tanda pertama yang tampak jelas adalah melebarnya sudut Kelvin. Sayangnya, efek perairan dangkal juga mengakibatkan meningkatnya tahanan gelombang (Schlichting, 1934).
+
+\subsection*{Daftar Pustaka}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Michell, J. (1893). The hightest wave in water. \textit{Philosophical Magazine Series 5}, 36:430--437.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Schlichting, O. (1934). Schiffswiderstand auf beschr\"ankter Wassertiefe; Widerstand von Seeschiffen auf flachem Wasser. In \textit{Jahrbuch der Schiffbautechnischen Gesellschaft (STG)}, volume 35, halaman 127--148. Springer Verlag, Berlin.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Thomson (Lord Kelvin), W. (2011). \textit{On ship waves}, volume 3 dari \textit{Cambridge Library Collection -- Physical Sciences}, halaman 450--504. Cambridge University Press, Cambridge, United Kingdom. Pertama kali dipresentasikan pada tahun 1887.\par}
+
+\section*{Soal Belajar Mandiri}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Definisikan tinggi gelombang dan panjang gelombang dengan kata-kata Anda sendiri.
+  \item Bagaimana profil gelombang nyata menyimpang dari sinyal harmonik (fungsi kosinus)?
+  \item Sifat geometris apa saja dari pola gelombang Kelvin yang berubah ketika kapal bergerak memasuki perairan yang lebih dangkal sambil mempertahankan kecepatannya?
+  \item Hitunglah panjang gelombang untuk sebuah kapal yang berlayar dengan kecepatan $v_S = 24\text{ kn}$!
+  \item Di perairan dalam, sebuah kapal menghasilkan pola gelombang dengan panjang gelombang dasar $L_w = 50.0\text{ m}$. Berapakah kecepatan kapal tersebut? Hitunglah panjang gelombang dan kecepatan fasa dari gelombang divergen!
+\end{enumerate}
+
+\end{document}

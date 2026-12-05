@@ -1,0 +1,528 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{17}
+\babSetup
+
+\setcounter{chapter}{16}
+\chapter{Ideal Flow Around a Long Cylinder}
+\hdrBab{17}
+
+As an example of potential flow, we solve the basic equations that describe the fluid flow around an infinitely long cylinder oriented with its axis perpendicular to the flow. Since the flow properties will not change in the direction of the cylinder axis, we may pick any plane transverse to the cylinder axis to set up the necessary equations.
+
+Potential flow assumes that the flow is incompressible, inviscid, and irrotational. With these restrictions, the equations to be solved are the Laplace equation (17.1) and the Bernoulli equation (17.2). From the former follows the velocity potential $\Phi$. Its gradient provides the velocity vector $\underline{v}$. The Bernoulli equation yields the pressure distribution.
+\begin{align}
+  \boldsymbol{\Delta}\Phi(\underline{x}, t) &= 0 \qquad \text{for all } \underline{x} \in V \label{eq:17-1} \\
+  \rho\frac{\partial \Phi}{\partial t} + \frac{1}{2}\rho|\underline{v}|^2 + p + \rho g z &= C(t) \qquad \text{for all } \underline{x} \in V \label{eq:17-2}
+\end{align}
+We will see that the solution provides useful insight and forms the basis for the solution of other flow problems, despite omitting viscous effects from the get go.
+
+\section*{Learning Objectives}
+At the end of this chapter students will be able to:
+\begin{itemize}
+  \item set up and solve a boundary value problem
+  \item compute velocities, pressure, and forces for potential flow around a cylinder
+  \item understand d'Alembert's paradox
+  \item understand the concept of added mass
+\end{itemize}
+
+\section{Boundary Value Problem}
+\margintitle{Problem formulation}
+As stated before, the Laplace equation (17.1) is a linear partial differential equation of second order. Since it is also homogeneous, it will have an infinite number of solutions. Similar to problems in elasticity theory where the deflection of a beam loaded with a force or distributed load depends on the types of supports (clamped, pinned, slide, etc.), we need boundary conditions to make the solution unique to the given problem.
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig17-1-moving-cylinder}}
+  \caption{An infinitely long cylinder moving with speed $U_{\infty}$ in positive $x$-direction in a fluid at rest}
+  \label{fig:17-1}
+\end{figure}
+
+\margintitle{Point of view}
+The problem can be formulated in two different ways which ultimately are completely equivalent.
+\begin{itemize}
+  \item We can build a mathematical model that reflects the view of an outside observer, who will see an object moving through a fluid. The fluid is initially at rest and moves only to make way for the cylinder.
+  \item Or, we build a model representing the view of an observer moving with the object. For the observer on the cylinder, the object is at rest and only the fluid moves.
+\end{itemize}
+
+We will formulate both below, but show the detailed solution only for the latter case. It is much more convenient because the flow will be steady (invariant with time) in the moving coordinate system. That simplifies the calculation of the velocity and pressure distributions.
+
+\subsection{Moving cylinder in fluid at rest}
+\margintitle{Cylinder is moving}
+Figure 17.1 shows a cylinder moving with velocity $U_{\infty}$ in positive $x$-direction. The fluid is at rest except for the particles that have to move to make room for the cylinder. The fixed finite control volume $V$ has two boundary surfaces: the body surface $S_b$ and a surface $S_{\infty}$ in the far field. We assume the surface $S_{\infty}$ is far enough away from the body that any disturbance due to the moving cylinder has subsided. Note that the normal vector $\underline{n}$ to the surfaces is pointing out of the fluid domain $V$. As a consequence, the normal vector of the body surface is pointing \emph{into} the cylinder. The interior of the cylinder is not part of the fluid domain.
+
+\margintitle{Types of boundary conditions}
+In order to properly pose the problem, we must define boundary conditions on all surfaces of the control volume. For \emph{boundary value problems} three types of boundary conditions are considered:
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Dirichlet boundary conditions impose values on the unknown function itself. In our case the unknown function is the velocity potential.
+  \item Neumann boundary conditions prescribe the values of derivatives of the unknown function, for instance the velocity components which are the spatial derivatives of the velocity potential.
+  \item Mixed boundary conditions which involve the unknown functions and their derivatives simultaneously.
+\end{enumerate}
+
+\margintitle{Physical boundary conditions}
+In order to obtain a unique solution, we must define boundary conditions on all surfaces of the control volume. There are two boundary surfaces, and we have to specify a boundary condition for each of them.
+\begin{itemize}
+  \item As stated above, the disturbance due to the moving cylinder has subsided in the far field. Therefore, fluid velocity (induced by the moving cylinder) has to vanish in the far field.
+  \[
+    \underline{\nabla}\,\Phi \longrightarrow \underline{0} \qquad \text{for } r \longrightarrow \infty
+  \]
+  This is a Neumann boundary condition, since we impose a requirement for the derivative of the unknown potential $\Phi$.
+  \item We want the fluid to stay out of the cylinder, i.e.\ no fluid particle is allowed to flow across the body surface $S_b$. In a viscous fluid, we expect the molecules to stick to the surface. However, we ignore friction here, which allows molecules to move tangentially along the surface. To prevent fluid from crossing the body surface, we must require that the normal component of the relative velocity between fluid and body vanishes on $S_b$.
+  \[
+    \underline{n}^T \underline{v}_{\text{relative}} = 0 \qquad \text{for points on } S_b
+  \]
+  The relative velocity is the difference between fluid flow velocity $\underline{v} = \underline{\nabla}\,\Phi$ and the local velocity $\underline{v}_b$ of the body surface.
+\end{itemize}
+
+\margintitle{Boundary value problem for unsteady flow}
+In summary, at any given time $t$ we have to satisfy the following set of equations which make up a boundary value problem for unsteady flow.
+\begin{equation}
+  \begin{aligned}
+    \boldsymbol{\Delta}\Phi(\underline{x}, t) &= 0 && \qquad \text{for } \underline{x} \in V \\
+    \frac{\partial \Phi}{\partial n} - \underline{n}^T \underline{v}_b &= 0 && \qquad \text{for } \underline{x} \in S_b,\ \text{for all } t \\
+    \lim_{|\underline{x}|\to\infty} \underline{\nabla}\,\Phi(\underline{x}, t) &= \underline{0} && \qquad \text{for } \underline{x} \in S_{\infty}
+  \end{aligned}
+  \label{eq:17-3}
+\end{equation}
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig17-2-cylinder-parallel-flow}}
+  \caption{An infinitely long cylinder at rest in parallel flow}
+  \label{fig:17-2}
+\end{figure}
+
+\subsection{Cylinder at rest in parallel flow}
+\margintitle{Fluid is moving}
+The boundary value problem (17.3) formulated above is useful if the cylinder is moving with varying forward speed. However, for a cylinder moving with a constant velocity it is better to formulate the problem in a coordinate system which is moving along with the cylinder. The flow becomes steady, we have to satisfy the following set of equations which make up a boundary value problem.
+
+Figure 17.2 shows the cylinder in a parallel flow which is directed in negative $x$-axis direction with constant speed $U_{\infty}$. The parallel flow speed corresponds to the forward speed of the cylinder as seen by an outside observer.
+
+\margintitle{Parallel flow potential}
+The linearity of the Laplace equation allows us to combine solutions of it into new solutions. The velocity potential of parallel flow in negative $x$-direction is
+\begin{equation}
+  \phi_{\infty} = -U_{\infty}\,x
+  \label{eq:17-4}
+\end{equation}
+Its gradient is
+\begin{equation}
+  \underline{\nabla}\,\phi_{\infty} = \begin{pmatrix} \dfrac{\partial \phi_{\infty}}{\partial x} \\[10pt] \dfrac{\partial \phi_{\infty}}{\partial y} \end{pmatrix} = \begin{pmatrix} -U_{\infty} \\[4pt] 0 \end{pmatrix}
+  \label{eq:17-5}
+\end{equation}
+Obviously, all second order derivatives of $\phi_{\infty}$ vanish, and the parallel flow velocity potential satisfies the Laplace equation.
+
+In polar coordinates the parallel stream velocity potential is
+\begin{equation}
+  \phi_{\infty}(r, \varphi) = -U_{\infty}\,r\cos\varphi
+  \label{eq:17-6}
+\end{equation}
+
+\margintitle{Superposition principle}
+Introducing the parallel flow potential splits the yet unknown velocity potential $\phi$ of the flow around a cylinder into two parts: the known parallel flow potential $\phi_{\infty}$ and the yet unknown disturbance potential $\phi_d$. The latter is so named because it represents the disturbance of parallel flow caused by the cylinder.
+\begin{equation}
+  \phi = \phi_{\infty} + \phi_d
+  \label{eq:17-7}
+\end{equation}
+
+\margintitle{Boundary conditions}
+We now reformulate our boundary conditions. There are two boundaries: the far field $S_{\infty}$ and the body surface $S_b$.
+\begin{itemize}
+  \item In the far field, we expect the disturbance caused by the cylinder to subside. A submarine passing by far out at sea will not change flow patterns in the harbor. Mathematically speaking, we request that $\underline{\nabla}\,\phi \to \underline{\nabla}\,\phi_{\infty}$ for $r \to \infty$, i.e.\ we have parallel flow conditions in the far field. This is equivalent to
+  \[
+    \underline{\nabla}\,\phi_d \to \begin{pmatrix} 0 \\ 0 \end{pmatrix} \qquad \text{for } r \to \infty
+  \]
+  \item On the body surface $S_b$, we now request that the component of the fluid particle velocity normal to the body surface vanishes.
+  \[
+    \underline{n}^T \underline{\nabla}\,\phi = 0 \qquad \text{for } \underline{x} \in S_b
+  \]
+  Remember that the body does not move relative to the chosen coordinate system. Again, this is a Neumann boundary condition. For the dot product of normal vector $\underline{n}$ and gradient of the potential $\underline{\nabla}\,\phi$, we usually write $\partial\phi/\partial n$ (normal derivative).
+\end{itemize}
+
+\margintitle{Boundary value problem for steady cylinder flow}
+In summary, the boundary value problem for the cylinder in parallel flow is defined by
+\begin{equation}
+  \begin{aligned}
+    \boldsymbol{\Delta}\phi(\underline{x}) &= 0 && \qquad \text{for } \underline{x} \in V \\
+    \frac{\partial \phi}{\partial n} &= 0 && \qquad \text{for } \underline{x} \in S_b \\
+    \lim_{|\underline{x}|\to\infty} \underline{\nabla}\,\phi(\underline{x}) &= \underline{\nabla}\,\phi_{\infty}(\underline{x}) && \qquad \text{for } \underline{x} \in S_{\infty}
+  \end{aligned}
+  \label{eq:17-8}
+\end{equation}
+
+\section{Solution and Velocity Potential}
+\margintitle{Solution by separation of variables}
+Solution of the boundary value problem (17.8) is easier if it is done in polar coordinates $<r, \varphi>$ rather than Cartesian coordinates $<x, y>$. The Laplace equation in polar coordinates is provided by Equation (15.29) and repeated here for convenience.
+\begin{equation}
+  \frac{\partial^2 \phi}{\partial r^2} + \frac{1}{r}\frac{\partial \phi}{\partial r} + \frac{1}{r^2}\frac{\partial^2 \phi}{\partial \varphi^2} = 0
+  \tag{15.29}
+\end{equation}
+The following equations transform coordinates from a polar into a Cartesian coordinate system:
+\begin{equation}
+  x = r\cos(\varphi) \qquad\qquad y = r\sin(\varphi)
+  \label{eq:17-9}
+\end{equation}
+The reverse transformation is given by
+\begin{equation}
+  r = \sqrt{x^2 + y^2} \qquad\qquad \varphi = \arctan\!\left(\frac{y}{x}\right)
+  \label{eq:17-10}
+\end{equation}
+
+The unknown disturbance potential will be a function of $(r, \varphi)$. We seek a solution by separation of variables:
+\begin{equation}
+  \phi_d(r, \varphi) = P(r)\,Q(\varphi)
+  \label{eq:17-11}
+\end{equation}
+Instead of $\phi_d(r, \varphi)$, we have to find two functions $P(r)$ and $Q(\varphi)$. $P$ and $Q$ are univariate functions.
+
+We substitute $\phi = \phi_{\infty} + P\,Q$ into the Laplace equation (15.29). Because of the superposition principle and the fact that $\phi_{\infty}$ satisfies the Laplace equation, we need only to investigate the product $P\,Q$. Any derivative with respect to $r$ affects function $P$ only while $Q$ is a constant factor. Derivatives with respect to $\varphi$ affect $Q$ only, with $P$ being treated as a constant factor.
+\begin{equation}
+  \frac{\partial^2 P}{\partial r^2} Q + \frac{1}{r}\frac{\partial P}{\partial r} Q + \frac{1}{r^2} P \frac{\partial^2 Q}{\partial \varphi^2} = 0
+  \label{eq:17-12}
+\end{equation}
+Dividing the equation by the product $P\,Q$ yields
+\begin{equation}
+  \frac{\partial^2 P}{\partial r^2}\frac{1}{P} + \frac{1}{r}\frac{\partial P}{\partial r}\frac{1}{P} + \frac{1}{r^2}\frac{\partial^2 Q}{\partial \varphi^2}\frac{1}{Q} = 0
+  \label{eq:17-13}
+\end{equation}
+Of course, we are excluding the trivial solution $P\,Q \equiv 0$.
+
+Multiplication with $r^2$ separates the equation into terms which depend on either $r$ or $\varphi$ but not both.
+\begin{equation}
+  r^2 \frac{\partial^2 P}{\partial r^2}\frac{1}{P} + r\frac{\partial P}{\partial r}\frac{1}{P} + \frac{\partial^2 Q}{\partial \varphi^2}\frac{1}{Q} = 0
+  \label{eq:17-14}
+\end{equation}
+We move the last term to the right-hand side:
+\begin{equation}
+  r^2 \frac{\partial^2 P}{\partial r^2}\frac{1}{P} + r\frac{\partial P}{\partial r}\frac{1}{P} = -\frac{\partial^2 Q}{\partial \varphi^2}\frac{1}{Q} = C
+  \label{eq:17-15}
+\end{equation}
+For this equation to be true for all possible combinations of $r$ and $\varphi$, both sides have to be equal to a constant $C$, otherwise there would be points where the difference between left and right side would not result in zero. $C$ must be independent of the variables $(r, \varphi)$.
+
+\margintitle{PDE converted to system of ODEs}
+The partial differential equation (17.15) is now split into two ordinary differential equations (ODEs). Using subscripts to indicate differentiation we get:
+\begin{align}
+  r^2 P_{rr} + r P_r - P\,C &= 0 \label{eq:17-16} \\
+  Q_{\varphi\varphi} + Q\,C &= 0 \label{eq:17-17}
+\end{align}
+Note that the constant $C$ must be the same in both equations. It represents the coupling between the ODEs. The differential equations (17.16) and (17.17) are of standard shape. Solutions can be found in any book on differential equations.
+
+\margintitle{Basic solution for $P(r)$}
+We solve for the function $P$ first and assume that it takes the form of a reciprocal function.
+\begin{equation}
+  \begin{aligned}
+    P &= C_1 \frac{1}{r} \\
+    P_r &= C_1 \frac{\partial P}{\partial r} = -C_1 \frac{1}{r^2} \\
+    P_{rr} &= C_1 \frac{\partial^2 P}{\partial r^2} = 2 C_1 \frac{1}{r^3}
+  \end{aligned}
+  \label{eq:17-18}
+\end{equation}
+Substituting this into equation (17.16) yields the desired result.
+\begin{align}
+  0 &= r^2\, 2 C_1 \frac{1}{r^3} - r\, C_1 \frac{1}{r^2} - C_1 \frac{1}{r} C \nonumber \\
+  0 &= \frac{C_1}{r}\bigl(1 - C\bigr) \label{eq:17-19}
+\end{align}
+The last equation is satisfied for $C = 1$. The constant $C_1$ remains to be determined.
+
+\margintitle{Basic solution for $Q(\varphi)$}
+With $C = 1$ substituted into (17.17), we need a function $Q$ that is the negative of its second order derivative. The sine and cosine functions are of this type. Because our flow is expected to be symmetric to the $y$-axis, we select the cosine function.
+\begin{align}
+  Q &= C_2 \cos\varphi \nonumber \\
+  Q_{\varphi\varphi} &= -C_2 \cos\varphi \label{eq:17-20}
+\end{align}
+Combining the basic solutions $P = C_1/r$ and $Q = C_2 \cos\varphi$, creates a new constant $C_3 = C_1\,C_2$. We obtain for the disturbance potential $\phi_d$:
+\begin{equation}
+  \begin{aligned}
+    \phi_d(r, \varphi) &= C_1\,C_2 \frac{1}{r}\cos\varphi \\
+    &= C_3 \frac{1}{r}\cos\varphi
+  \end{aligned}
+  \label{eq:17-21}
+\end{equation}
+
+\margintitle{Identification of constant}
+The boundary conditions are exploited to find the constant $C_3$. Let us start with the body boundary condition. On the body surface $S_b$ we have to enforce that
+\begin{equation}
+  \frac{\partial \phi}{\partial n} = 0 \qquad \text{for } r = R
+  \label{eq:17-22}
+\end{equation}
+The normal vector on the cylinder surface points always toward the center or, more importantly, in the opposite direction of $\underline{e}_r$. Thus, the normal derivative is equal to the negative radial derivative.
+\begin{equation}
+  \frac{\partial}{\partial n} = -\frac{\partial}{\partial r} \qquad \text{on } S_b \text{ with } r = R
+  \label{eq:17-23}
+\end{equation}
+Replacing the normal derivative with $-\partial/\partial r$
+\[
+  -\left.\frac{\partial \phi}{\partial r}\right|_{r=R} = 0
+\]
+and splitting the potential in parallel stream and disturbance part yields:
+\begin{align*}
+  -\left.\frac{\partial \phi_{\infty}}{\partial r}\right|_{r=R} - \left.\frac{\partial \phi_d}{\partial r}\right|_{r=R} &= 0 \\
+  -\left.\frac{\partial \phi_d}{\partial r}\right|_{r=R} &= \left.\frac{\partial \phi_{\infty}}{\partial r}\right|_{r=R}
+\end{align*}
+Finally, utilizing Equation (17.6) on the right-hand side and Equation (17.21) on the left-hand side yields for the constant $C_3$:
+\begin{align}
+  -\left.\frac{\partial \phi}{\partial r}\right|_{r=R} &= -U_{\infty}\cos\varphi \nonumber \\
+  C_3 \left.\frac{\cos\varphi}{r^2}\right|_{r=R} &= -U_{\infty}\cos\varphi \nonumber \\
+  C_3 \frac{\cos\varphi}{R^2} &= -U_{\infty}\cos\varphi \nonumber \\
+  C_3 &= -U_{\infty} R^2 \label{eq:17-24}
+\end{align}
+The constant depends on the basic parameters defining the flow problem: the velocity of the parallel stream and the radius $R$ of the cylinder, which makes sense. The unit of the resulting potential is $\text{m}^2/\text{s}$, which is also correct.
+
+\margintitle{Potential of disturbance}
+Substituting the constant $C_3$ into Equation (17.21) for the disturbance potential gives
+\begin{equation}
+  \phi_d(r, \varphi) = \frac{-U_{\infty} R^2}{r}\cos\varphi
+  \label{eq:17-25}
+\end{equation}
+This is a dipole or doublet potential, which we already encountered in the previous chapter (see Equation (16.38)).
+
+\margintitle{Velocity potential for the cylinder flow}
+Finally, the velocity potential for the flow around a cylinder in an unbounded fluid is given by the sum of parallel flow and a dipole with its axis pointing against the parallel flow.
+\begin{equation}
+  \phi(r, \varphi) = -U_{\infty}\,r\cos\varphi - \frac{U_{\infty} R^2}{r}\cos\varphi
+  \label{eq:17-26}
+\end{equation}
+In Cartesian coordinates the velocity potential for the cylinder flow is given by
+\begin{equation}
+  \phi(x, y) = -U_{\infty} x - U_{\infty} R^2 \frac{x}{\bigl(x^2 + y^2\bigr)}
+  \label{eq:17-27}
+\end{equation}
+
+\margintitle{Far field boundary condition}
+Hopefully, you have not forgotten about the boundary condition for the far field surface $S_{\infty}$. We have not used it yet explicitly but, if you check, you can see that the gradient of the second term of the potential vanishes for $r \longrightarrow \infty$ and the parallel flow part remains. See also the velocity field discussed in the next section.
+
+\section{Velocity and Pressure Field}
+\margintitle{Properties of cylinder flow}
+In the previous section we solved the boundary value problem for the cylinder in parallel flow, and derived the velocity potential (17.26). Now we will study the resulting velocity and pressure distributions.
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig17-3-streamlines-velocity-field}}
+  \caption{Streamlines and velocity field for a cylinder in parallel flow}
+  \label{fig:17-3}
+\end{figure}
+
+\subsection{Velocity field}
+\margintitle{Velocity vector}
+The gradient of the potential represents the velocity vector for points $(r, \varphi)$ in the fluid domain. The gradient is stated with respect to the vector basis formed by the unit vectors $\underline{e}_r$ and $\underline{e}_{\varphi}$.
+\begin{equation}
+  \underline{\nabla}\,\phi_{<r,\varphi>} = \begin{pmatrix} \dfrac{\partial \phi}{\partial r} \\[10pt] \dfrac{1}{r}\dfrac{\partial \phi}{\partial \varphi} \end{pmatrix}_{<r,\varphi>} = \begin{pmatrix} -U_{\infty}\cos\varphi + \dfrac{U_{\infty} R^2}{r^2}\cos\varphi \\[10pt] U_{\infty}\sin\varphi + \dfrac{U_{\infty} R^2}{r^2}\sin\varphi \end{pmatrix}_{<r,\varphi>}
+  \label{eq:17-28}
+\end{equation}
+
+Figure 17.3 shows the streamlines and velocity arrows for the cylinder in parallel flow. Since fluid cannot move across streamlines, the distance between streamlines may serve as a gage for the magnitude of the velocity. Where streamlines widen, the flow will slow down, and where they narrow, fluid will move faster. The length of the arrows is proportional to the flow speed. Obviously, we have areas of slow flow speeds in front of ($x = +1\text{ m}$, $y = 0$) and behind the point ($x = -1\text{ m}$, $y = 0$) on the cylinder. High flow speeds occur at the upper and lower side of the cylinder. As expected, the flow is completely symmetric to the $x$-axis. The minimum velocity is zero, and the maximum velocity is apparently two times the onflow velocity.
+
+\margintitle{Velocity vector}
+Let us investigate the velocity distribution on the body surface itself. On $S_b$ the radius is $r = R$, and the angle takes values from the interval $\varphi \in [0, 2\pi]$. Substituting $r = R$ into Equation (17.28) yields:
+\begin{equation}
+  \underline{v}(r = R) = \begin{pmatrix} v_r \\[4pt] v_{\varphi} \end{pmatrix}_{<r,\varphi>} = \begin{pmatrix} 0 \\[4pt] 2 U_{\infty}\sin\varphi \end{pmatrix}_{<r,\varphi>}
+  \label{eq:17-29}
+\end{equation}
+This seems surprising at first but remember that the velocity vector is to the base $<\underline{e}_r, \underline{e}_{\varphi}>$. The vanishing radial velocity $v_r = 0$ simply reflects the body boundary condition from Equation (17.8).
+
+The component $v_{\varphi} = 2 U_{\infty}\sin\varphi$ is always tangent to the cylinder surface. Since the sine is limited to the range $-1$ to $+1$, the maximum velocity of $2 U_{\infty}$ occurs for $\varphi = 90$ degree and $\varphi = 270$ degree which represent the points where the cylinder is widest with respect to the onflow. Stagnation points with $\underline{v} = \underline{0}$ are found for $\varphi = 0$ degree and $\varphi = 180$ degree, i.e.\ at the front and back of the cylinder.
+
+\subsection{Pressure field}
+\margintitle{Pressure distribution}
+The pressure field is derived from the Bernoulli equation. Again, for inviscid, incompressible, and irrotational flow it is
+\begin{equation}
+  \rho\frac{\partial \phi}{\partial t} + \frac{1}{2}\rho\bigl(\underline{\nabla}\,\phi\bigr)^T \underline{\nabla}\,\phi + p + \rho g z = C(t)
+  \tag{15.41}
+\end{equation}
+The equation has been derived from the conservation of momentum per unit volume equation, essentially by integration in space. Consequently, the terms in the equation represent the energy per volume unit of fluid. We consider the cylinder flow for a steady flow speed. Therefore, the unsteady pressure term $\rho\partial\phi/\partial t$ vanishes. Now the constant $C$ will be independent of location and also be independent of time. We are free to choose a suitable value for $C$ because the potential is only unique up to a constant.
+
+For the cylinder flow a suitable value is
+\begin{equation}
+  C = \frac{1}{2}\rho U_{\infty}^2 + p_{\infty}
+  \label{eq:17-30}
+\end{equation}
+Since forces result from pressure differences, we form:
+\begin{equation}
+  p - p_{\infty} = \underbrace{\frac{1}{2}\rho\Bigl(U_{\infty}^2 - \bigl(\underline{\nabla}\,\phi\bigr)^T \underline{\nabla}\,\phi\Bigr)}_{\text{hydrodynamic pressure}} - \underbrace{\rho g z}_{\text{hydrostatic pressure}}
+  \label{eq:17-31}
+\end{equation}
+
+\margintitle{Hydrostatic pressure}
+We assume that the cylinder is neutrally buoyant. In that case, the resultant force of the hydrostatic pressure component $\rho g z_0$ compensates the weight of the cylinder.\footnote{For a vertical cylinder, we could claim that the static pressure is equal all around the circumference. Hence, it has no resultant force.}
+
+\setcounter{figure}{3}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig17-4-pressure-coefficient-contours}}
+  \caption{Contours of constant pressure coefficient $C_p$ for a cylinder in parallel flow}
+  \label{fig:17-4}
+\end{figure}
+
+We divide Equation (17.31) by the dynamic pressure, which yields a dimensionless pressure coefficient $C_p$.
+\begin{equation}
+  C_p = \frac{p - p_{\infty}}{\frac{1}{2}\rho U_{\infty}^2} = 1 - \frac{|\underline{v}|^2}{U_{\infty}^2}
+  \label{eq:17-32}
+\end{equation}
+
+The pressure distribution clearly depends on the magnitude of the velocity $|\underline{v}|$. Since the velocity magnitude is symmetric to both axes, the pressure distribution will be symmetric as well (Figure 17.4).
+
+\margintitle{Pressure on cylinder surface}
+On the cylinder surface, we find with $|\underline{v}|^2 = v_{\varphi}^2 = 4 U_{\infty}^2 \sin^2\varphi$ that the pressure coefficient is equal to
+\begin{equation}
+  C_p = 1 - 4\sin^2\varphi
+  \label{eq:17-33}
+\end{equation}
+It ranges from $+1$ at the stagnation points ($\varphi = 0$ and $180$ degrees) to $-3$ at the shoulders where the velocity is highest ($\varphi = 90$ and $270$ degrees).
+
+\setcounter{figure}{4}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig17-5-pressure-coefficient-surface}}
+  \caption{Pressure coefficient $C_p$ distribution on the cylinder surface ($r = R$) for a cylinder in parallel flow}
+  \label{fig:17-5}
+\end{figure}
+
+\section{D'Alembert's Paradox}
+\margintitle{Pressure force}
+We will now use the pressure distribution on the cylinder surface to compute the resultant pressure force. This problem is also known as d'Alembert's paradox because, in contrast to all practical experience, our computation will find a net zero force in all directions.
+
+A pressure force on a body is obtained by integrating the pressure over the body surface:
+\begin{equation}
+  \underline{F}_p = \begin{pmatrix} F_{px} \\[4pt] F_{py} \end{pmatrix} = \iint_{S_b} p\underline{n}\,\mathrm{d}S
+  \label{eq:17-34}
+\end{equation}
+
+This equation will show a minus sign in front of the integral when the normal vector points into the fluid. In our case, a positive pressure (higher than some reference pressure) will cause a force that points in positive normal direction. As mentioned before, we are not interested in the hydrostatic force. We will only integrate the hydrodynamic pressure component of Equation (17.31).
+
+\margintitle{Surface element}
+We assume our cylinder has the length $\ell$ in $z$-direction. A surface element of the cylinder surface is then given as
+\begin{equation}
+  \mathrm{d}S = \ell R\,\mathrm{d}\varphi
+  \label{eq:17-35}
+\end{equation}
+$R\mathrm{d}\varphi$ represents a small piece of the circular arc of the cylinder contour. Our double integral over $S_b$ reduces to a single integral over the angle $\varphi \in [0, 2\pi]$ because the flow is not changing in $z$-direction.
+
+\margintitle{Pressure integration}
+Substituting the hydrodynamic pressure yields for the pressure force
+\begin{equation}
+  \underline{F}_p = \begin{pmatrix} F_{px} \\[4pt] F_{py} \end{pmatrix} = \int_0^{2\pi} \frac{1}{2}\rho U_{\infty}^2 \bigl(1 - 4\sin^2(\varphi)\bigr) \begin{pmatrix} -\cos(\varphi) \\[4pt] -\sin(\varphi) \end{pmatrix} \ell\,R\mathrm{d}\varphi
+  \label{eq:17-36}
+\end{equation}
+
+Extracting all terms independent of the integration variable $\varphi$ results in the following expression:
+\[
+  \underline{F}_p = \frac{1}{2}\rho U_{\infty}^2 \ell\,R \int_0^{2\pi} \begin{pmatrix} -\cos(\varphi) + 4\sin^2(\varphi)\cos(\varphi) \\[4pt] -\sin(\varphi) + 4\sin^3(\varphi) \end{pmatrix} \mathrm{d}\varphi
+\]
+After splitting the integral at the plus sign, we have
+\[
+  \underline{F}_p = \frac{1}{2}\rho U_{\infty}^2 \ell\,R \left[ \int_0^{2\pi} \begin{pmatrix} -\cos(\varphi) \\[4pt] -\sin(\varphi) \end{pmatrix} \mathrm{d}\varphi + 4 \int_0^{2\pi} \begin{pmatrix} \sin^2(\varphi)\cos(\varphi) \\[4pt] \sin^3(\varphi) \end{pmatrix} \mathrm{d}\varphi \right]
+\]
+and with the antiderivatives from an integral table follows
+\begin{equation}
+  \underline{F}_p = \frac{1}{2}\rho U_{\infty}^2 \ell\,R \left( \left[ \begin{pmatrix} -\sin(\varphi) \\[4pt] +\cos(\varphi) \end{pmatrix} \right]_0^{2\pi} + 4 \left[ \begin{pmatrix} \frac{1}{3}\sin^3(\varphi) \\[4pt] \cos(\varphi) - \frac{1}{3}\cos^3(\varphi) \end{pmatrix} \right]_0^{2\pi} \right)
+  \label{eq:17-37}
+\end{equation}
+
+\margintitle{d'Alembert's paradox}
+Substituting the integral limits finally gives us
+\begin{equation}
+  \underline{F}_p = \begin{pmatrix} F_{px} \\[4pt] F_{py} \end{pmatrix} = \begin{pmatrix} 0 \\[4pt] 0 \end{pmatrix}
+  \label{eq:17-38}
+\end{equation}
+
+Both $x$- and $y$-components of the force vanish. Since the body is symmetric to the $x$-axis, we expected no transverse force $F_{py}$. However, $F_{px} = 0$ clearly violates any practical observation and experiment. If we place a cylinder in a stream, it will experience a drag force, and we have to secure the cylinder or it will be washed downstream. The theory leads to a contradiction with the experiment, a paradox. The conclusion that something is wrong with the theory was drawn by Jean-Baptiste le Rond d'Alembert in 1752 and is therefore named d'Alembert's paradox. Today we know that neglecting the viscous forces (solving Euler equations instead of Navier-Stokes equations) is the cause for the unrealistic pressure force prediction.
+
+\section{Added Mass}
+Of course, pressure forces do not vanish for all potential flows. The picture changes already when we consider, for example, the unsteady potential flow around a cylinder moving through the fluid at rest. Although this thematically belongs to seakeeping and maneuvering, it is shown below that the resultant pressure force gives rise to the so called added mass. It is a hydrodynamic pressure force proportional to the relative acceleration between body and fluid.
+
+\margintitle{Potential of unsteady cylinder flow}
+Solving the boundary value problem (17.3) of the cylinder moving through a fluid at rest yields the velocity potential of a dipole.
+\begin{equation}
+  \phi(r, \varphi, t) = \frac{-U(t) R^2}{r}\cos(\varphi)
+  \label{eq:17-39}
+\end{equation}
+However, here the velocity $U(t)$ of the cylinder (in $x$-direction) is considered a function of time. The gradient of a potential provides the velocity vector for the fluid. With respect to a polar coordinate vector base we have
+\begin{equation}
+  \underline{v}(r, \varphi, t) = \nabla\phi(r, \varphi, t) = \begin{pmatrix} \dfrac{U(t) R^2}{r^2}\cos(\varphi) \\[10pt] \dfrac{U(t) R^2}{r^2}\sin(\varphi) \end{pmatrix}
+  \label{eq:17-40}
+\end{equation}
+The magnitude of the velocity vector is
+\begin{equation}
+  |\underline{v}| = \left|\frac{U(t) R^2}{r^2}\right|
+  \label{eq:17-41}
+\end{equation}
+
+\margintitle{Unsteady pressure field}
+The corresponding unsteady pressure distribution is obtained from the unsteady Bernoulli equation (15.41).
+\begin{equation}
+  \rho\frac{\partial \phi}{\partial t} + \frac{1}{2}\rho\bigl(\underline{\nabla}\,\phi\bigr)^T \underline{\nabla}\,\phi + \rho g z + p = C(t)
+  \tag{15.41}
+\end{equation}
+Like before, we assume that resultant hydrostatic pressure force and weight are in equilibrium. As a constant $C(t)$, we choose the constant pressure $p_{\infty}$ in the far field. The remaining dynamic pressure acting on the cylinder surface will be
+\begin{equation}
+  p_{\text{dyn}}(r, \varphi, t) = p - p_{\infty} = -\rho\frac{\partial \phi}{\partial t} - \frac{1}{2}\rho\bigl(\underline{\nabla}\,\phi\bigr)^T \underline{\nabla}\,\phi
+  \label{eq:17-42}
+\end{equation}
+Only the body velocity is time dependent in the velocity potential (17.39). Therefore, the time derivative of the potential is
+\begin{equation}
+  \frac{\partial \phi}{\partial t} = \frac{\partial}{\partial t}\!\left(\frac{-U(t) R^2}{r}\cos(\varphi)\right) = -\frac{\partial U(t)}{\partial t}\frac{R^2}{r}\cos(\varphi)
+  \label{eq:17-43}
+\end{equation}
+Substituting Equations (17.41) and (17.43) into (17.42) and evaluating the expression for $r = R$ results in the pressure on the cylinder surface.
+\begin{equation}
+  p_{\text{dyn}}(r = R, \varphi, t) = \rho\,R\frac{\partial U(t)}{\partial t}\cos(\varphi) - \frac{1}{2}\rho\,|U(t)|^2
+  \label{eq:17-44}
+\end{equation}
+
+\margintitle{Unsteady pressure force}
+For the resulting pressure force, we use the definition (17.34) and the surface element $\mathrm{d}S$ from Equation (17.35).
+\begin{equation}
+  \underline{F}_p(t) = \begin{pmatrix} F_{px}(t) \\[4pt] F_{py}(t) \end{pmatrix} = \int_0^{2\pi} \left(\rho\,R\frac{\partial U(t)}{\partial t}\cos(\varphi) - \frac{1}{2}\rho\,|U(t)|^2\right) \begin{pmatrix} -\cos(\varphi) \\[4pt] -\sin(\varphi) \end{pmatrix} \ell\,R\mathrm{d}\varphi
+  \label{eq:17-45}
+\end{equation}
+
+As before, we split the integral into terms and extract all factors which do not depend on the integration variable $\varphi$.
+\begin{align}
+  \underline{F}_p(t) &= \rho\,\ell\,R^2 \frac{\partial U(t)}{\partial t} \int_0^{2\pi} \begin{pmatrix} -\cos^2(\varphi) \\[4pt] -\sin(\varphi)\cos(\varphi) \end{pmatrix} \mathrm{d}\varphi \nonumber \\
+  &\qquad\qquad\qquad - \frac{1}{2}\rho\ell\,R\,|U(t)|^2 \int_0^{2\pi} \begin{pmatrix} -\cos(\varphi) \\[4pt] -\sin(\varphi) \end{pmatrix} \mathrm{d}\varphi \label{eq:17-46}
+\end{align}
+
+The second integral in Equation (17.46) already appeared in the steady parallel flow case (17.37) and does not produce a force.
+
+The remaining integral is easily solved.
+\begin{align}
+  \underline{F}_p(t) &= \rho\,\ell\,R^2 \frac{\partial U(t)}{\partial t} \int_0^{2\pi} \begin{pmatrix} -\cos^2(\varphi) \\[4pt] -\sin(\varphi)\cos(\varphi) \end{pmatrix} \mathrm{d}\varphi \nonumber \\
+  &= -\rho\,\ell\,R^2 \frac{\partial U(t)}{\partial t} \left[ \begin{pmatrix} \frac{1}{2}\varphi + \frac{1}{4}\sin(2\varphi) \\[4pt] \frac{1}{2}\sin(2\varphi) \end{pmatrix} \right]_0^{2\pi} \nonumber \\
+  &= -\rho\,\ell\,R^2 \frac{\partial U(t)}{\partial t} \left[ \begin{pmatrix} \pi + 0 - 0 - 0 \\[4pt] 0 - 0 \end{pmatrix} \right]_0^{2\pi} \label{eq:17-47}
+\end{align}
+
+Again, due to the symmetry with respect to the $x$-axis the force in transverse direction vanishes as expected.
+
+\margintitle{Added mass force}
+However, in contrast to the steady flow case, we now have a resultant force in the $x$-direction: the added mass force
+\begin{equation}
+  F_{p_x} = -\rho\,\ell\,\pi R^2 \frac{\partial U(t)}{\partial t}
+  \label{eq:17-48}
+\end{equation}
+The minus sign indicates that it is acting against the direction of motion. The force is proportional to the acceleration $\partial U/\partial t$ of the cylinder. Obviously, if the cylinder moves at a constant speed and $\partial U/\partial t = 0$, we return to the d'Alembert paradox case. In general, the added mass force is proportional to the relative acceleration between fluid and body.
+
+\margintitle{Added mass}
+The factor in front of the acceleration must have the dimension of mass. Indeed, $\rho\,\ell\,\pi R^2$ is equivalent to the mass of the water displaced by the cylinder and is called added mass. For noncylindrical shapes, the added mass is generally different from the mass of the displaced water. The term `added mass' is somewhat misleading. Unlike the ballast water pumped into a ship, there is no actual mass added to the cylinder. However, the unsteady pressure force creates an apparent increase in the inertia of the cylinder because it is proportional to the relative acceleration between body and fluid. Added mass is important for the correct assessment of the dynamics of ships in waves and during maneuvering in calm water.
+
+\section*{Self Study Problems}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Derive the velocity vector in Cartesian coordinates for the flow potential (17.27) for a cylinder in parallel flow.
+  \item The velocity potential for the flow around a rotating cylinder is given by
+  \[
+    \phi(x, y) = -U_{\infty} x - U_{\infty} R^2 \frac{x}{x^2 + y^2} + \frac{\Gamma}{2\pi}\arctan\!\left(\frac{y}{x}\right) \qquad \text{Cartesian coordinates}
+  \]
+  \[
+    \phi(r, \varphi) = -U_{\infty} r\cos(\varphi) - \frac{U_{\infty} R^2}{r}\cos(\varphi) + \frac{\Gamma}{2\pi}\varphi \qquad \text{polar coordinates}
+  \]
+  $\Gamma$ is the circulation strength, $R$ the radius of the cylinder, and $U_{\infty}$ the velocity of the parallel flow.
+  \begin{enumerate}[label=(\alph*), leftmargin=1.8em, itemsep=2pt]
+    \item Derive the equations for the velocity vector in Cartesian and polar coordinates.
+    \item Compute the location of the stagnation points as a function of the position angle $\varphi$ for circulation strength values $\Gamma \leq 4\pi U_{\infty} R$.
+    \item What happens to the stagnation point if $\Gamma > 4\pi U_{\infty} R$?
+    \item Compute the resultant pressure force acting on the cylinder as a function of $U_{\infty}$, $R$, and $\Gamma$. This is best done in polar coordinates.
+  \end{enumerate}
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,271 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{32}
+\babSetup
+
+\setcounter{chapter}{31}
+\chapter{Pengantar Propulsi Kapal}
+\hdrBab{32}
+
+Pembahasan hidrodinamika kapal dalam buku ini diawali dengan memisahkan sistem lambung--propulsor kapal menjadi lambung kapal dan propulsor itu sendiri. Kita telah membahas aliran di sekitar lambung kapal beserta tahanan yang dihasilkannya. Jelas bahwa diperlukan gaya propulsi yang bekerja berlawanan arah dengan tahanan untuk mempertahankan kecepatan konstan.
+
+Bagian ini memberikan gambaran umum mengenai bagaimana sistem-sistem tersebut bekerja bersama, serta menyusun peta jalan untuk mengembangkan informasi yang diperlukan mengenai propulsor dan interaksi lambung--propulsor. Definisi dasar mengenai daya dan rasio daya juga disajikan.
+
+\section*{Tujuan Pembelajaran}
+Pada akhir bab ini mahasiswa diharapkan mampu:
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item mendefinisikan daya dan efisiensi yang berkaitan dengan propulsi kapal
+  \item melakukan perhitungan dengan menggunakan efisiensi
+  \item membahas kelebihan dan kekurangan berbagai jenis propulsor
+\end{itemize}
+
+\section{Tugas Propulsi}
+\margintitle{Daya efektif}
+Dalam pembahasan kita sejauh ini, lambung kapal seolah-olah bergerak melintasi air pada kecepatan konstan $v$ tanpa sistem propulsi apa pun (Gambar~\ref{fig:32-1}(a)). Kita telah mendefinisikan gaya yang bekerja pada lambung sebagai tahanan total $R_T$. Gaya tarik imajiner dengan besar yang sama diperkenalkan untuk menyeimbangkan gaya-gaya eksternal yang bekerja pada kapal. Daya efektif $P_E$ adalah daya yang dikeluarkan untuk menarik lambung tersebut.
+\begin{equation}
+  P_E = R_T\,v \qquad \text{daya efektif (lambung)}
+  \label{eq:32-1}
+\end{equation}
+
+\margintitle{Gaya dorong dan pengurangan gaya dorong}
+Gaya tarik imajiner tersebut pada akhirnya digantikan oleh gaya dorong (\textit{thrust}) yang dihasilkan oleh sistem propulsi. Pada Gambar~\ref{fig:32-1}(b), sebuah propeler laut ditambahkan pada lambung kapal. Berdasarkan hukum pertama Newton, orang akan memperkirakan bahwa gaya dorong propeler sama besar dengan tahanan tetapi bekerja pada arah yang berlawanan sehingga gaya-gaya berada dalam kesetimbangan, yakni $T = R_T$. Namun demikian, penambahan propulsor mengubah rezim aliran di sekitar lambung. Secara umum,
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig32-1-forces-ship-propulsion}}
+  \caption{Gaya-gaya yang bekerja pada kapal tanpa dan dengan sistem propulsi}
+  \label{fig:32-1}
+\end{figure}
+
+gaya hambat yang bekerja pada sistem lambung--propulsor lebih besar daripada tahanan total $R_T$ lambung saja. Sebagian fraksi $t$ dari gaya dorong propulsor $T$ digunakan untuk mengompensasi tahanan tambahan tersebut (Gambar~\ref{fig:32-1}(b)).
+\begin{equation}
+  T = R_T + t\,T
+  \label{eq:32-2}
+\end{equation}
+Bilangan $t$ disebut fraksi pengurangan gaya dorong (\textit{thrust deduction fraction}) dan didefinisikan sebagai rasio antara kenaikan tahanan dan gaya dorong.
+\begin{equation}
+  t = \frac{T - R_T}{T}
+  \label{eq:32-3}
+\end{equation}
+Fraksi pengurangan gaya dorong dan parameter lain yang mengkuantifikasi interaksi antara lambung dan propulsor dibahas secara rinci pada Bab~34.
+
+\margintitle{Fraksi arus ikut (wake)}
+Bagi pengamat dari luar, propulsor bergerak dengan kecepatan $v$ yang sama dengan kecepatan kapalnya. Jika tidak demikian, propulsor tentu akan terlepas! Namun, akibat perubahan medan aliran yang disebabkan oleh benda yang bergerak, propeler di buritan kapal bergerak dengan kecepatan maju (\textit{speed of advance}) $v_A$ relatif terhadap fluida di sekitarnya yang lebih kecil daripada kecepatan kapal. Selisih antara kecepatan kapal dan kecepatan maju dinyatakan oleh fraksi arus ikut (\textit{wake fraction}) tak berdimensi $w$.
+\begin{equation}
+  w = \frac{v - v_A}{v}
+  \label{eq:32-4}
+\end{equation}
+Sekali lagi, rinciannya akan dijelaskan pada Bab~34.
+
+\margintitle{Daya dorong}
+Kita memperkenalkan daya dorong (\textit{thrust power}) $P_T$ sebagai hasil kali antara gaya dorong dan kecepatan maju. Besaran ini menyatakan daya yang dipindahkan oleh propulsor ke dalam fluida.
+\begin{equation}
+  P_T = T\,v_A \qquad \text{daya dorong (sistem lambung--propeler)}
+  \label{eq:32-5}
+\end{equation}
+Salah satu tujuan utama pekerjaan perancang kapal adalah merancang sistem lambung--propulsor yang mampu melakukan pemindahan daya ini dengan efisiensi setinggi mungkin. Proses perancangan dimulai dengan pemilihan sistem propulsi yang sesuai.
+
+\section{Sistem Propulsi}
+Pada subbab ini kita akan membahas secara singkat sifat, kelebihan, dan kekurangan sistem propulsi mekanis yang paling umum digunakan. Untuk tinjauan yang lebih mendalam, lihat Carlton (2007).
+
+Sebagian besar kapal saat ini digerakkan oleh salah satu dari sistem berikut:
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item propeler laut
+  \item propulsi pancaran air (\textit{water jet})
+  \item propeler Voith Schneider (sikloid)
+\end{itemize}
+
+\subsection{Propeler laut}
+Propulsor yang paling umum adalah propeler laut. Propeler ini terdiri atas sebuah bos (\textit{hub}) dan 2--7 daun (\textit{blade}) yang terorientasi secara radial. Propeler laut hadir dalam berbagai variasi:
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item propeler pitch tetap (\textit{fixed pitch propeller}, Gambar~\ref{fig:32-2}),
+  \item propeler pitch terkendali (\textit{controllable pitch propeller}),
+  \item propeler berselubung (\textit{ducted propeller}), dan
+  \item propeler azimut (\textit{azimuthing propeller}).
+\end{itemize}
+
+\margintitle{Kelebihan}
+Propeler memberikan efisiensi yang cukup tinggi dan operasi yang andal. Perubahan sarat atau gerakan kapal hanya memberikan dampak kecil terhadap kinerja propeler selama propeler terendam sepenuhnya. Hal ini merupakan salah satu alasan mengapa propeler begitu cepat menggantikan roda kincir pada kapal laut. Dengan dipadukan bersama roda gigi reduksi yang sesuai, propeler dapat digerakkan oleh berbagai jenis mesin. Karena umumnya terletak di buritan kapal, propeler terlindungi dan tidak mudah rusak.
+
+\margintitle{Kekurangan}
+Bentuknya yang kompleks menimbulkan tantangan manufaktur dan menjadikan propeler sebagai komponen permesinan kapal yang mahal. Propeler dan poros menyumbang sekitar 7\% dari biaya keseluruhan sistem permesinan. Karakteristik utama propeler berdampak besar terhadap kinerjanya. Oleh karena itu, penyetelan parameter propeler secara cermat sangat diperlukan untuk suatu tugas propulsi tertentu.
+
+\margintitle{Propeler pitch tetap}
+Propeler pitch tetap (FPP) merupakan propulsor yang paling umum karena keandalannya yang tinggi dan harganya yang relatif rendah. Istilah pitch tetap merujuk pada kenyataan bahwa daun dan bos terhubung secara kaku. Pada sebagian besar kasus, bos dan daun dicor sebagai satu kesatuan utuh.
+
+\margintitle{Propeler pitch terkendali}
+Daun pada propeler pitch terkendali (CPP) tidak terpasang secara kaku pada bos, melainkan dapat berputar terhadap sumbu radialnya. Kecepatan kapal dapat diubah dengan memperbesar atau memperkecil sudut daun alih-alih mengubah laju putaran mesin. Hal ini menguntungkan apabila poros propeler juga menggerakkan generator yang bekerja paling baik pada laju putaran konstan. Sistem ini juga memungkinkan perubahan kecepatan yang lebih cepat serta pembalikan gaya dorong sehingga menghasilkan kemampuan olah gerak kapal yang lebih tinggi. Namun demikian, efisiensi terbaik hanya
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig32-2-fixed-pitch-propeller}}
+  \caption{Propeler pitch tetap berdaun lima dengan nosel Schneekluth untuk memperbaiki aliran masuk propeler}
+  \label{fig:32-2}
+\end{figure}
+
+tercapai pada titik desain propeler. Pada semua sudut pitch lainnya, efisiensi menurun dan kavitasi menjadi lebih mungkin terjadi. Kompleksitas mekanisme kendali meningkatkan biaya dibandingkan dengan propeler pitch tetap. Propeler pitch terkendali juga memerlukan diameter bos yang lebih besar, sehingga mengurangi efisiensi. Apabila pembalikan gaya dorong diinginkan, rasio luas terkembang (\textit{expanded area ratio}) dibatasi pada nilai di bawah 0.75.
+
+\margintitle{Propeler berselubung}
+Untuk aplikasi yang memerlukan gaya dorong tinggi pada kecepatan maju yang rendah, efisiensi dapat ditingkatkan dengan menempatkan propeler di dalam suatu selubung (\textit{duct}) pendek. Pada beberapa aplikasi, selubung tersebut bersifat tetap, namun umumnya arah (azimut) propeler berselubung dapat diubah untuk menghasilkan gaya dorong ke berbagai arah. Sebagian besar sistem pemosisian dinamis aktif (\textit{dynamic positioning}) menggunakan propeler berselubung tipe azimut.
+
+\margintitle{Propeler azimut}
+Tidak semua propeler azimut dilengkapi selubung. Dalam beberapa tahun terakhir, sistem propulsi \textit{pod} (\textit{podded propulsion}) menjadi populer untuk propulsi diesel--listrik. Pada kapal dengan kebutuhan daya hotel yang tinggi, seperti kapal pesiar, motor listrik digunakan untuk menggerakkan propeler. Motor listrik tersebut dapat ditempatkan di dalam sebuah \textit{pod} azimut yang memberikan tingkat olah gerak tinggi.
+
+\subsection{Propulsi pancaran air (\textit{water jet})}
+Propulsi pancaran air (\textit{water jet}) dapat memberikan efisiensi yang lebih baik dibandingkan propeler laut pada aplikasi kecepatan tinggi ketika propeler cenderung mengalami kavitasi yang signifikan. Peningkatan tekanan internal di dalam pompa menunda munculnya kavitasi hingga kecepatan yang lebih tinggi. Propeler tembus permukaan (\textit{surface piercing propeller}) dapat menjadi alternatif lain. Pada dasarnya, \textit{water jet} adalah sebuah pompa yang umumnya dirancang untuk menghasilkan aliran massa yang besar (Gambar~\ref{fig:32-3}). Air dialihkan dari dasar lambung kapal melalui saluran masuk (\textit{inlet}) menuju impeler. Impeler mempercepat fluida dan
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig32-3-water-jet-schematic}}
+  \caption{Skema sebuah \textit{water jet}}
+  \label{fig:32-3}
+\end{figure}
+
+mendorongnya keluar dengan kecepatan tinggi di atas transom. Nosel kemudi dan ember pembalik gaya dorong (\textit{reverse thrust bucket}) dapat digunakan untuk mengarahkan dan membalikkan gaya dorong.
+
+Propulsi \textit{water jet} meniadakan bagian tambahan (\textit{appendage}) yang menonjol di bawah lambung yang biasanya menyertai instalasi propeler laut untuk kecepatan tinggi (misalnya poros terbuka, bos poros, penyangga, dan daun kemudi). Permesinan yang rentan terlindungi di dalam lambung dan dapat dirawat tanpa harus mengedok kapal. Saluran masuk serta kisi-kisi pencegah masuknya benda besar ke dalam penggerak memerlukan perancangan yang cermat untuk meminimalkan pengaruhnya terhadap tahanan.
+
+\subsection{Propeler Voith Schneider (VSP)}
+\margintitle{Propeler sikloid}
+Jika \textit{water jet} masih dapat dianggap sebagai sejenis propeler yang ditempatkan di dalam pipa, propeler Voith Schneider memiliki bentuk yang sama sekali berbeda. Propeler ini terdiri atas sebuah piringan berputar dengan empat hingga lima daun beraspek rasio tinggi yang terorientasi tegak lurus terhadap piringan tersebut. Daun-daun itu sendiri berputar terhadap sumbu vertikalnya. Sudut serangnya dikendalikan oleh mekanisme di dalam kapal. Propeler Voith Schneider ditemukan pada tahun 1920-an, yang awalnya dirancang sebagai turbin hidrokinetik. Propeler ini juga dikenal sebagai propeler sikloid. Propeler Voith Schneider menggabungkan fungsi propulsi dan pengemudian. Hal ini membuatnya sesuai untuk kapal yang memerlukan kemampuan olah gerak tinggi seperti kapal tunda pelabuhan dan kapal feri.
+
+Propeler Voith Schneider dapat menghasilkan gaya dorong ke segala arah, sehingga memberikan tingkat olah gerak yang tinggi bagi kapal. Umumnya propeler ini dipasang berpasangan, yang memberikan tingkat redundansi tinggi. Sambil mendorong kapal, VSP juga dapat dimanfaatkan untuk meningkatkan redaman oleng (\textit{roll damping}) di laut bergelombang sehingga meniadakan kebutuhan akan perangkat penstabil oleng lainnya. Propeler ini juga cocok untuk pemosisian dinamis. Keunggulan lainnya adalah tingkat kebisingan yang relatif rendah.
+
+VSP memiliki kompleksitas mekanis yang tinggi dan perawatan daunnya hanya dapat dilakukan saat kapal berada di dok kering. Piringan yang berputar maupun daun-daunnya semuanya memerlukan perapat kedap air. Akibat banyaknya komponen bergerak yang harus dipasang, daya tersalur (\textit{delivered power}) dibatasi hingga sekitar 4000~kW.
+
+\section{Efisiensi dalam Propulsi Kapal}
+\margintitle{Definisi efisiensi}
+Efisiensi umumnya didefinisikan sebagai rasio antara daya keluaran (daya berguna) dan daya masukan (daya total):
+\begin{equation}
+  \text{efisiensi} = \frac{\text{daya keluaran}}{\text{daya masukan}} = \frac{\text{daya berguna}}{\text{daya total yang dikeluarkan}}
+  \label{eq:32-6}
+\end{equation}
+Hukum kekekalan energi menuntut agar efisiensi $\eta$ dalam suatu sistem tertutup memenuhi $\eta \le 1$. Ketika Anda menyalakan lampu, hanya sebagian kecil dari energi yang mengalir ke bola lampu (energi total) yang diubah menjadi cahaya (energi berguna). Sebagian besar energi diubah menjadi panas. Kita menganggap hal ini sebagai rugi-rugi, meskipun energi tersebut tidak hilang. Energi itu telah berubah menjadi bentuk energi yang tidak dapat kita manfaatkan untuk tujuan yang diinginkan, yaitu menerangi ruangan. Suatu sistem yang memiliki daya berguna lebih besar daripada daya total yang dikeluarkan akan melanggar hukum pertama dan kedua termodinamika. Oleh karena itu, sistem semacam itu tidak ada!
+
+\margintitle{Efisiensi lambung}
+Sebagaimana akan kita lihat nanti, beberapa efisiensi yang didefinisikan di sini bernilai lebih besar dari satu. Kontradiksi semu ini merupakan akibat dari membandingkan keluaran daya dari dua sistem yang berbeda, bukan dari satu sistem tertutup. Sebagai contoh, membandingkan daya yang dibutuhkan untuk menarik kapal (tanpa sistem propulsi) dengan daya yang dipindahkan oleh propulsor ke dalam air menghasilkan efisiensi lambung $\eta_H$. Efisiensi lambung adalah rasio antara daya efektif dan daya dorong~\eqref{eq:32-5}:
+\begin{equation}
+  \eta_H = \frac{P_E}{P_T} = \frac{R_T\,v}{T\,v_A}
+  \label{eq:32-7}
+\end{equation}
+Efisiensi lambung untuk kapal berbaling-baling tunggal umumnya bernilai dalam kisaran 1.05 hingga 1.1. Tentu saja sistem lambung--propeler kita bukanlah mesin gerak abadi. Ingatlah bahwa daya efektif didefinisikan untuk lambung saja, sedangkan daya dorong merujuk pada sistem gabungan lambung--propeler. Oleh karena itu, efisiensi lambung tidak didefinisikan dalam suatu sistem tertutup dan dapat dikatakan bahwa penggunaan istilah efisiensi di sini mungkin bukan pilihan yang paling tepat.
+
+\margintitle{Daya tersalur}
+Putaran propeler memerlukan pemberian torsi $Q$ pada poros. Pada propeler kita mengukur daya tersalur (\textit{delivered power}) $P_D$ dengan
+\begin{equation}
+  P_D = \omega\,Q = 2\pi\,n\,Q \qquad \text{daya tersalur}
+  \label{eq:32-8}
+\end{equation}
+Kecepatan sudut $\omega$ propeler adalah dua kali $\pi$ dikalikan laju putaran $n$. Perlu diperhatikan bahwa apabila satuan SI digunakan, laju putaran harus dimasukkan dalam satuan $1/\text{s}$, meskipun putaran mesin umumnya dinyatakan dalam rpm (putaran per menit).
+
+\margintitle{Efisiensi di belakang lambung}
+Efisiensi propeler yang bekerja di belakang lambung kapal (\textit{behind efficiency}) adalah rasio antara daya dorong (daya berguna) dan daya tersalur (daya total yang dikeluarkan).
+\begin{equation}
+  \eta_B = \frac{P_T}{P_D} = \frac{T\,v_A}{2\pi\,n\,Q} \qquad \text{efisiensi di belakang lambung}
+  \label{eq:32-9}
+\end{equation}
+
+\margintitle{Efisiensi perairan terbuka}
+Pada Bab~41 kita membahas karakteristik propeler dalam kondisi perairan terbuka (\textit{open water}), yaitu ketika propeler bekerja dalam aliran sejajar yang tak terganggu alih-alih di dalam arus ikut kapal. Untuk kondisi ini kita mendefinisikan efisiensi perairan terbuka propeler.
+\begin{equation}
+  \eta_O = \frac{P_{TO}}{P_{DO}} = \frac{T_O\,v_A}{2\pi\,n\,Q_O} \qquad \text{efisiensi perairan terbuka}
+  \label{eq:32-10}
+\end{equation}
+
+\setcounter{figure}{3}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig32-4-propulsion-system-efficiencies}}
+  \caption{Sistem propulsi beserta daya transmisi dan efisiensinya}
+  \label{fig:32-4}
+\end{figure}
+
+Perbedaannya dengan efisiensi di belakang lambung adalah bahwa gaya dorong $T_O$ dan torsi $Q_O$ merujuk pada nilai yang diukur dalam aliran sejajar.
+
+\margintitle{Efisiensi rotatif relatif}
+Rasio antara efisiensi di belakang lambung dan efisiensi perairan terbuka dikenal sebagai efisiensi rotatif relatif.
+\begin{equation}
+  \eta_R = \frac{\eta_B}{\eta_O} \qquad \text{efisiensi rotatif relatif}
+  \label{eq:32-11}
+\end{equation}
+Besaran ini lebih merupakan suatu rasio daripada efisiensi. Sebagaimana akan dibahas pada Bab~34, efisiensi rotatif relatif umumnya sedikit lebih besar dari satu untuk kapal berbaling-baling tunggal dan sedikit lebih kecil dari satu untuk kapal berbaling-baling ganda.
+
+\margintitle{Efisiensi kuasi-propulsif}
+Keseluruhan sistem hidrodinamika propeler dan lambung hanya menggunakan daya efektif untuk mengatasi tahanan. Rasio antara daya efektif dan daya tersalur mendefinisikan efisiensi kuasi-propulsif $\eta_D$ (Gambar~\ref{fig:32-4}).
+\begin{align}
+  \eta_D &= \frac{P_E}{P_D} \qquad \text{efisiensi kuasi-propulsif} \label{eq:32-12} \\
+         &= \frac{P_E}{P_T}\,\frac{P_T}{P_D} = \eta_H\,\eta_B \label{eq:32-13}
+\end{align}
+Efisiensi kuasi-propulsif menyatakan efisiensi sistem hidrodinamika dan merupakan tanggung jawab utama seorang perancang kapal.
+
+\margintitle{Daya kontinu maksimum (MCR)}
+Untuk lebih memahami keseluruhan sistem propulsi, kita menelusuri aliran daya hingga ke sumbernya di atas kapal (Gambar~\ref{fig:32-4}). Setiap mesin pembakaran, misalnya mesin diesel atau turbin gas, dinilai berdasarkan keluaran daya maksimum yang dapat dihasilkannya selama periode operasi yang panjang tanpa mengalami kerusakan di luar keausan normal. Pabrikan mesin menyebut besaran ini sebagai peringkat kontinu maksimum (\textit{maximum continuous rating}, MCR).
+
+\margintitle{Daya rem (brake power)}
+Motor atau turbin mengubah energi yang terkandung dalam bahan bakarnya menjadi putaran poros mesin. Mesin tanpa beban apa pun akan berputar semakin cepat hingga sistem kendalinya bekerja dan mencegah putaran berlebih (\textit{runaway}) serta kerusakan mesin. Setiap beban (pengambilan daya) yang terpasang pada flens kopling akan mengerem (memperlambat) mesin. Jika Anda mengayuh sepeda dari jalan datar menuju tanjakan terjal, laju Anda akan melambat atau Anda mempertahankan kecepatan dengan mengayuh lebih keras. Daya yang diperlukan untuk mempertahankan laju putaran mesin yang konstan dikenal sebagai daya rem (\textit{brake power}) $P_B$. Daya rem meningkat seiring dengan laju putaran $n$. Pada rentang operasi umumnya, daya rem mesin pembakaran dalam berukuran besar kira-kira sebanding dengan pangkat tiga laju putarannya ($P_B \sim n^3$).
+
+\margintitle{Daya poros dan efisiensi roda gigi}
+Mesin diesel berukuran sangat besar berputar cukup lambat (antara 70 dan 150~rpm) sehingga dapat dihubungkan langsung ke poros propeler tanpa roda gigi apa pun. Tanpa kotak roda gigi (\textit{gearbox}), daya poros sama dengan daya rem.
+\begin{equation}
+  P_S = P_B \qquad \text{penggerak langsung tanpa kotak roda gigi}
+  \label{eq:32-14}
+\end{equation}
+Mesin berukuran sedang dan kecil berputar lebih cepat daripada laju putaran untuk kinerja propeler terbaik. Oleh karena itu, roda gigi reduksi diperlukan untuk menurunkan laju putaran mesin hingga mencapai laju putaran propeler yang optimum. Daya keluaran pada kotak roda gigi menjadi daya poros baru $P_S$. Rasio antara daya poros dan daya rem mendefinisikan efisiensi roda gigi.
+\begin{equation}
+  \eta_G = \frac{P_S}{P_B} \qquad \text{dengan kotak roda gigi}
+  \label{eq:32-15}
+\end{equation}
+Rugi-rugi pada roda gigi biasanya lebih kecil dari 5\%.
+
+\margintitle{Efisiensi perporosan}
+Rugi-rugi gesekan pada bantalan poros mengurangi daya yang disalurkan poros ke propeler. Rasio antara daya tersalur dan daya poros menghasilkan efisiensi perporosan.
+\begin{equation}
+  \eta_S = \frac{P_D}{P_S}
+  \label{eq:32-16}
+\end{equation}
+Pada sebagian besar kapal, mesin dipasang ke arah buritan, dengan poros pendek yang ditumpu oleh sangat sedikit bantalan. Akibatnya, rugi-rugi menjadi kecil dan efisiensi perporosan hanya sedikit lebih kecil dari satu ($\eta_S \approx 0.98$).
+
+\margintitle{Efisiensi propulsif total}
+Daya ditransmisikan dari flens kopling mesin menuju propeler melalui serangkaian subsistem: $\text{mesin} \longrightarrow \text{kotak roda gigi} \longrightarrow \text{perporosan} \longrightarrow \text{propeler} \longrightarrow \text{lambung}$. Efisiensi propulsif $\eta_P$ menggabungkan efisiensi seluruh subsistem tersebut (Gambar~\ref{fig:32-4}).
+\begin{equation}
+  \eta_P = \frac{P_E}{P_B} = \frac{P_E}{P_T}\,\frac{P_T}{P_D}\,\frac{P_D}{P_S}\,\frac{P_S}{P_B} = \eta_H\,\eta_B\,\eta_S\,\eta_G
+  \label{eq:32-17}
+\end{equation}
+Perancangan sistem propulsi bertujuan membuat efisiensi propulsif setinggi mungkin. Efisiensi roda gigi dan perporosan merupakan topik kajian dalam teknik permesinan kapal. Pada bab-bab berikutnya, kita akan memusatkan perhatian pada efisiensi $\eta_D$ dari sistem hidrodinamika yang terdiri atas propeler dan lambung. Kita akan mempelajari sifat-sifat apa saja yang memengaruhi efisiensi kuasi-propulsif $\eta_D$, bagaimana efisiensi ini dapat ditentukan melalui pengujian model, dan bagaimana memperkirakannya untuk keperluan perancangan awal.
+
+\subsection*{Daftar Pustaka}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent\sloppy
+Carlton, J. (2007). \textit{Marine propellers and propulsion}. Butterworth-Heinemann, Oxford, United Kingdom.\par}
+
+\section*{Soal Belajar Mandiri}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Apakah yang dimaksud dengan daya dorong (\textit{thrust power})?
+  \item Di manakah daya rem (\textit{brake power}) diukur?
+  \item Jelaskan dengan kata-kata Anda sendiri perbedaan antara efisiensi propulsif dan efisiensi kuasi-propulsif.
+  \item Apa saja kelebihan dan kekurangan propeler Voith Schneider dibandingkan dengan propeler pitch tetap?
+  \item Jelaskan dengan kata-kata Anda sendiri perbedaan antara efisiensi perairan terbuka dan efisiensi di belakang lambung.
+  \item Efisiensi kuasi-propulsif diperkirakan sebesar $\eta_D = 69\%$ pada kecepatan $18\text{ kn}$. Jika tahanan kapal pada kecepatan ini adalah $R_T = 350\text{ kN}$, berapakah daya efektif dan daya tersalurnya? Selain itu, besaran apa saja yang harus Anda ketahui untuk dapat turut memperkirakan daya dorongnya?
+  \item Untuk sebuah proyek perancangan kapal berbaling-baling tunggal, suatu mesin telah dipilih dan analisis propulsi awal menghasilkan data mesin dan propulsi di bawah ini. Perkirakan efisiensi kuasi-propulsif $\eta_D$ menggunakan data tersebut. Asumsikan nilai-nilai umum untuk data yang \textit{tidak} diberikan, dengan memastikan secara khusus agar Anda tidak menaksir terlalu tinggi efisiensi kuasi-propulsifnya. Nyatakan pula torsi, daya dorong, daya efektif, dan tahanan kapal tersebut.
+
+  \begin{center}
+  \begin{tabular}{ll}
+    \toprule
+    \multicolumn{2}{c}{\textbf{Data kapal dan mesin}} \\
+    \midrule
+    kecepatan desain kapal & $v_S = 24.0\text{ kn}$ \\
+    daya rem mesin & $P_B = 25\,000.0\text{ kW}$ \\
+    laju putaran & $n = 90\text{ rpm}$ \\
+    efisiensi lambung & $\eta_H = 1.100$ \\
+    efisiensi perairan terbuka propeler & $\eta_O = 0.62$ \\
+    efisiensi poros & $\eta_S = 0.98$ \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+\end{enumerate}
+
+\end{document}

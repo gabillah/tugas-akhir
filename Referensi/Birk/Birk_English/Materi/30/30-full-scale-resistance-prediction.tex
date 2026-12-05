@@ -1,0 +1,380 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{30}
+\babSetup
+
+\setcounter{chapter}{29}
+\chapter{Full Scale Resistance Prediction}
+\hdrBab{30}
+
+This chapter continues the discussion of the resistance test. We show how the resistance values found in the model test are used to predict the resistance of the full scale vessel. The description follows the ITTC recommended procedure 7.5-02-02-01 for the resistance test and procedure 7.5-02-03-01.4 for the 1978 ITTC performance prediction method (ITTC, 2017a,b). Additions and corrections to the resistance coefficients of the model test are explained and discussed. An example closes the chapter.
+
+\section*{Learning Objectives}
+At the end of this chapter students will be able to:
+\begin{itemize}
+  \item understand the issues associated with scaling model test results to full scale
+  \item make full scale resistance predictions based on model test results
+  \item understand and apply necessary corrections
+\end{itemize}
+
+\section{Model Test Results}
+\margintitle{Wave resistance and form factor}
+The data of resistance tests result in the form factor $k$ and a set of wave resistance coefficients $C_W$ as a function of Froude number $Fr$. In the case a form factor is not determined, a set of residuary resistance coefficients $C_R$ replaces the wave resistance coefficients.
+
+Wave resistance coefficient (or residuary resistance coefficient) and form factor are used for the full scale vessel without corrections. This is based on the assertions that model and ship are geometrically similar and that $C_W$ only considers forces that are dynamically similar.
+
+\margintitle{Ship speed}
+Resistance tests are conducted under Froude similarity, i.e.\ the full scale ship speed equivalent to the model speed is given by
+\begin{equation}
+  v_S = Fr \sqrt{g L_{WL_S}} = v_M \frac{\sqrt{g L_{WL_M}}}{\sqrt{g L_{WL_S}}} = v_M \sqrt{\lambda}
+\end{equation}
+The last term uses the model scale $\lambda$ and assumes equal gravitational acceleration for model and full scale ship.
+
+\margintitle{Total resistance coefficient of model}
+The total resistance for the model has been measured and used to derive the total resistance coefficient $C_{TM}$. During the model test, only partial dynamic similarity is possible. Therefore, the dimensionless total resistance coefficient of the model cannot be applied to the full scale vessel. The total resistance of the model is split into viscous and wave resistance $C_{TM} = (1 + k) C_{FM} + C_W$ in order to overcome the problem of partial dynamic similarity. Although the wave resistance coefficient $C_W$ applies to both, model and full scale ship, simply replacing the model frictional resistance coefficient $C_{FM}$ with the equivalent full scale coefficient $C_{FS}$ in the formula is not quite sufficient. Additional corrections are needed, which are explained in the next section.
+
+\section{Corrections and Additional Resistance Components}
+\margintitle{Roughness allowance}
+As stated in our discussion of the frictional resistance, the finished surfaces of models are hydraulically smooth. However, the full scale ship hull is not. Due to the high Reynolds number and the resulting thin viscous sublayer, even smooth weld seams and ever present surface imperfections call for an upward correction of the resistance compared to the smooth model. Therefore, a roughness allowance $\Delta C_F$ is applied to account for the relative increase of frictional resistance from model to full scale vessel. ITTC (2017a) recommends the following correction for surface roughness.
+\begin{equation}
+  \Delta C_F = 0.044 \left[ \left( \frac{k_s}{L_{WL_S}} \right)^{\frac{1}{3}} - 10 \left( Re_S \right)^{-\frac{1}{3}} \right] + 0.000125
+\end{equation}
+In this formula $k_s$ is the equivalent sand roughness of the hull and \textit{not} the form factor! The standard value for it is $k_s = 150 \cdot 10^{-6}\text{ m}$. For advanced hull coatings available today, lower values might be more appropriate.
+
+\margintitle{Full scale Reynolds number}
+$Re_S$ is the Reynolds number for the full scale vessel.
+\begin{equation}
+  Re_S = \frac{v_S L_{OS_S}}{\nu_S}
+\end{equation}
+By convention, a kinematic viscosity of $\nu_S = 1.1892\;10^{-6}\text{ m}^2/\text{s}$ for seawater of $15\,^{\circ}\text{C}$ temperature is used for the full scale prediction.
+
+\margintitle{Correlation allowance}
+The correlation allowance accounts for remaining differences between model and full scale vessel which may be attributed to the partial dynamic similarity of the model test. Model basins usually develop their own formula by comparing their predictions with data gathered during ship trials, but ITTC (2017a) suggests using the following equation in combination with the roughness allowance (30.2) above.
+\begin{equation}
+  C_A = \left[ 5.68 - 0.6 \log_{10}(Re_S) \right] \cdot 10^{-3}
+\end{equation}
+
+\margintitle{Surface corrections, bilge keels}
+The sum of 3D frictional resistance $(1 + k) C_{FS}$, roughness allowance $\Delta C_F$, and correlation allowance $C_A$ represent the full scale viscous resistance. It is mainly a function of Reynolds number $Re_S$. Since the viscous resistance is proportional to the wetted surface area $S$, an additional correction factor $\frac{S_S + S_{BK_S}}{S_S}$ is applied to account for extra hull surfaces not replicated at model scale. Here, $S_{BK_S}$ is the wetted surface of the bilge keels.
+
+\margintitle{Air resistance}
+Ship models are usually built without deck house and other superstructure like for example cargo containers. Therefore, the full scale resistance prediction contains an addition for the resistance of a ship moving through air.
+\begin{equation}
+  C_{AAS} = C_{DA} \frac{\rho_A A_{VS}}{\rho_S S_S}
+\end{equation}
+For some vessels wind tunnel test data may be available, but in general, $C_{DA} = 0.8$ is the suggested default value for the air drag coefficient. $\rho_A = 1.225\text{ kg/m}^3$ is the standard density of dry air at a temperature of $15\,^{\circ}\text{C}$. $A_{VS}$ is the projected area above the waterline perpendicular to the direction of motion. It has to be emphasized that Equation (30.5) captures only the resistance of a ship moving through air at rest (trial conditions). Significantly higher forces due to steady wind and wind gusts can occur in service conditions.
+
+\margintitle{Additional corrections}
+Additional resistance components may have to be considered as needed. Examples include the additional viscous resistance due to appendages (struts, bossings for twin propulsion systems, foils, etc.). They are collected in an appendage resistance coefficient $C_{APP_S}$. Estimates of appendage resistances are provided by Holtrop and Mennen (1982). Additional corrections may be needed for spray resistance, steering resistance, or other flow phenomena not captured anywhere else.
+
+\section{Total Resistance and Effective Power}
+\margintitle{Frictional resistance}
+From the ship speed follows the full scale Reynolds number $Re_S$ (30.3) and the corresponding ITTC 1957 model--ship correlation line coefficient $C_{FS}$ for the ship.
+\[
+  C_{FS} = \frac{0.075}{\left[ \log_{10}(Re_S) - 2 \right]^2} \tag{2.18}
+\]
+
+\margintitle{Full scale total resistance coefficient}
+The full scale resistance coefficient $C_{TS}$ is build on $C_{FS}$ and $C_W$ including the additional corrections discussed above.
+\begin{equation}
+  C_{TS} = \frac{S_S + S_{BK_S}}{S_S} \left[ (1 + k) C_{FS} + \Delta C_F + C_A \right] + C_W + C_{AAS} + C_{APP_S}
+\end{equation}
+
+\margintitle{Total resistance}
+The actual, total resistance of the ship without a propulsor in calm water is obtained by multiplying the total resistance coefficient $C_{TS}$ with dynamic pressure $q = \rho v_S^2 / 2$ and wetted surface $S_S$.
+\begin{equation}
+  R_{TS} = \frac{1}{2} \rho v_S^2 S_S C_{TS}
+\end{equation}
+
+\margintitle{Effective power}
+At steady state, work is equal to force multiplied by distance. The effective power needed to tow the vessel is defined by the work done per unit time which is equivalent to force times velocity.
+\begin{equation}
+  P_{ES} = R_{TS} v_S
+\end{equation}
+Make sure you use consistent units! Especially, do not use the ship speed expressed in knots with these equations. The whole procedure is best implemented as a spread sheet or program.
+
+\section{Example Resistance Prediction}
+\begin{table}[H]
+  \centering
+  \caption{Particulars of full scale vessel and model used in the prediction example}
+  \label{tab:30-1}
+  \small
+  \begin{tabular}{r c c r r}
+    \hline
+    \textbf{Main particular} & & \textbf{Unit} & \textbf{Vessel} & \textbf{Model} \\
+    \hline
+    model number & & -- & [--] & 0001 \\
+    model scale & $\lambda$ & -- & [--] & 25 \\
+    length in waterline & $L_{WL}$ & [m] & 172.440 & 6.8976 \\
+    length over wetted surface & $L_{OS}$ & [m] & 178.040 & 7.1216 \\
+    beam & $B$ & [m] & 26.529 & 1.0612 \\
+    draft & $T$ & [m] & 10.204 & 0.4081 \\
+    maximum sectional area & $A_X$ & [m$^2$] & 264.466 & 0.4231 \\
+    transverse area above WL & $A_{VS}$ & [m$^2$] & 464.000 & -- \\
+    wetted surface & $S$ & [m$^2$] & 5\,540.508 & 8.8648 \\
+    bilge keel surface & $S_{BK}$ & [m$^2$] & 85.000 & -- \\
+    displacement (volume) & $V$ & [m$^3$] & 27\,285.788 & 1.7463 \\
+    displacement (mass) & $\Delta$ & [t] & 27\,995.791 & 1.7444 \\
+    distance midship--aft sinkage sensor & $L_1$ & [m] & -- & 2.400 \\
+    distance midship--forward sinkage sensor & $L_2$ & [m] & [--] & 2.700 \\
+    standard sand roughness & $k_S$ & [$\mu$m] & 150.0 & -- \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\margintitle{Summary of vessel data}
+A resistance test has been conducted for a single screw container ship model at scale $\lambda = 25$. Table~30.1 shows an excerpt of geometric particulars for vessel and model. Each model should have a unique identifier within the institution performing the tests (here the fictitious number 0001). Typically, a resistance test report will include a full set of hydrostatic data and potentially a lines plan. ITTC (2017b) lists the minimum set of data to be included. The model discussed here features a sand strip as a turbulence generator and is towed at the $LCB$--propeller shaft line intersection point.
+
+\margintitle{Displacement}
+Note that the displacement mass $\Delta_M$ of the model is not derived by scaling the full scale mass. Only the volumetric displacement $V$ is scaled. Then, the mass at model scale follows from Equation (26.4).
+
+\margintitle{Test environment}
+Important for the evaluation of any model test is the testing environment. Temperature of the tank water $t_W$ determines density and kinematic viscosity of the water. Water depth $h$ and tank cross section area $A$ influence the blockage correction. Full scale resistance predictions are usually performed for standard seawater at temperature $15\,^{\circ}\text{C}$. The relevant environmental data for this example are presented in Table~30.2. Values are taken from ITTC's recommended procedures on fresh and seawater properties (ITTC, 2011).
+
+\begin{table}[H]
+  \centering
+  \caption{Testing and full scale environments for resistance prediction}
+  \label{tab:30-2}
+  \small
+  \begin{tabular}{r c c}
+    \hline
+    gravitational acceleration at test site & $g$ & $9.793167\text{ m/s}^2$ \\
+    water depth in towing tank & $h$ & $4.450\text{ m}$ \\
+    cross section area of towing tank & $A$ & $35.600\text{ m}^2$ \\
+    blockage factor & $m$ & $0.01189$ \\
+    tank water temperature & $t_W$ & $16.300\,^{\circ}\text{C}$ \\
+    tank water density & $\rho_M$ & $998.8968\text{ kg/m}^3$ \\
+    tank water kinematic viscosity & $\nu_M$ & $1.1007\;10^{-6}\text{ m}^2/\text{s}$ \\
+    \hline
+    seawater temperature & $t_{WS}$ & $15.000\,^{\circ}\text{C}$ \\
+    seawater density & $\rho_S$ & $1026.021\text{ kg/m}^3$ \\
+    seawater kinematic viscosity & $\nu_S$ & $1.1892\;10^{-6}\text{ m}^2/\text{s}$ \\
+    standard air density & $\rho_A$ & $1.225\text{ kg/m}^3$ \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Measured total resistance and sinkage of model; blockage correction (Schuster, 1956), dynamic sinkage, and trim}
+  \label{tab:30-3}
+  \scriptsize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{rrrr | rrrrrrr}
+    \hline
+    \multicolumn{4}{c|}{\textbf{Measured data}} & \multicolumn{7}{c}{\textbf{Blockage correction, dynamic sinkage, and trim}} \\
+    \hline
+    \multicolumn{1}{c}{$v_C$} & \multicolumn{1}{c}{$R_{TM}$} & \multicolumn{1}{c}{$z_1$} & \multicolumn{1}{c|}{$z_2$} & \multicolumn{1}{c}{$Fr_h$} & \multicolumn{1}{c}{$\Delta v / v$} & \multicolumn{1}{c}{$v_M$} & \multicolumn{1}{c}{$Fr$} & \multicolumn{1}{c}{$Re_M$} & \multicolumn{1}{c}{$z_{VM}$} & \multicolumn{1}{c}{$t_V$} \\
+    \multicolumn{1}{c}{[m/s]} & \multicolumn{1}{c}{[N]} & \multicolumn{1}{c}{[cm]} & \multicolumn{1}{c|}{[cm]} & \multicolumn{1}{c}{[--]} & \multicolumn{1}{c}{[\%]} & \multicolumn{1}{c}{[m/s]} & \multicolumn{1}{c}{[--]} & \multicolumn{1}{c}{[--]} & \multicolumn{1}{c}{[cm]} & \multicolumn{1}{c}{[deg]} \\
+    \hline
+    1.296 & 28.41 & $-1.080$ & $-0.644$ & 0.1988 & 1.2530 & 1.3125 & 0.1597 & 8\,491\,701.0 & $-0.875$ & $-0.049$ \\
+    1.347 & 30.61 & $-1.214$ & $-0.600$ & 0.2065 & 1.2572 & 1.3635 & 0.1659 & 8\,822\,152.6 & $-0.925$ & $-0.069$ \\
+    1.396 & 32.72 & $-1.286$ & $-0.628$ & 0.2141 & 1.2615 & 1.4136 & 0.1720 & 9\,146\,167.8 & $-0.976$ & $-0.074$ \\
+    1.446 & 35.16 & $-1.343$ & $-0.675$ & 0.2219 & 1.2660 & 1.4647 & 0.1782 & 9\,476\,709.5 & $-1.028$ & $-0.075$ \\
+    1.496 & 37.92 & $-1.421$ & $-0.718$ & 0.2295 & 1.2707 & 1.5148 & 0.1843 & 9\,800\,817.5 & $-1.091$ & $-0.079$ \\
+    1.546 & 40.73 & $-1.547$ & $-0.780$ & 0.2372 & 1.2756 & 1.5659 & 0.1905 & 10\,131\,458.6 & $-1.195$ & $-0.084$ \\
+    1.596 & 43.63 & $-1.669$ & $-0.886$ & 0.2448 & 1.2807 & 1.6160 & 0.1966 & 10\,455\,668.9 & $-1.301$ & $-0.088$ \\
+    1.645 & 46.71 & $-1.780$ & $-0.907$ & 0.2524 & 1.2859 & 1.6661 & 0.2027 & 10\,779\,933.8 & $-1.369$ & $-0.098$ \\
+    1.694 & 49.99 & $-1.895$ & $-0.960$ & 0.2600 & 1.2914 & 1.7163 & 0.2088 & 11\,104\,255.9 & $-1.455$ & $-0.105$ \\
+    1.745 & 53.59 & $-1.965$ & $-1.004$ & 0.2677 & 1.2972 & 1.7674 & 0.2150 & 11\,435\,126.3 & $-1.513$ & $-0.108$ \\
+    1.794 & 57.62 & $-2.073$ & $-1.085$ & 0.2753 & 1.3031 & 1.8175 & 0.2211 & 11\,759\,572.9 & $-1.608$ & $-0.111$ \\
+    1.846 & 62.07 & $-2.192$ & $-1.141$ & 0.2832 & 1.3096 & 1.8697 & 0.2275 & 12\,097\,067.9 & $-1.698$ & $-0.118$ \\
+    1.895 & 66.46 & $-2.378$ & $-1.301$ & 0.2908 & 1.3160 & 1.9199 & 0.2336 & 12\,421\,653.8 & $-1.871$ & $-0.121$ \\
+    1.943 & 71.59 & $-2.519$ & $-1.389$ & 0.2983 & 1.3226 & 1.9690 & 0.2396 & 12\,739\,819.5 & $-1.987$ & $-0.127$ \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\margintitle{Recorded data}
+Carriage speed $v_C$, total resistance $R_{TM}$, and dynamic sinkage measurements $z_1$ (aft) and $z_2$ (forward) recorded during the tests are summarized in Table~30.3. Note that the total resistance is less than $0.5\%$ of the weight force for the model even at the highest speed. Therefore, carriage speed has to be kept as steady as possible because even small fluctuations in velocity may cause accelerations big enough to generate inertia forces of sufficient magnitude to distort the measurement.
+
+\margintitle{Blockage correction, sinkage, and trim}
+As a first step, a blockage correction is selected and applied in order to find the actual speed of the model through the water (see Section 29.2). Here, the blockage correction by Schuster (1956) is applied using Equations (29.4) through (29.9), and Equations (29.2) and (29.1). The velocity correction $\Delta v/v$ ranges from $1.25\%$ to $1.32\%$ above the carriage velocity $v_C$ in this case. With the model velocity $v_M$ known, Froude and Reynolds number are computed with Equation (29.16). Mean sinkage $z_V$ and running trim $t_V$ are found using Equations (29.13) and (29.12). Negative values for $z_V$ and $t_V$ in Table~30.3 indicate that the model is settling down and trimming aft. Both quantities increase with increasing velocity (see Figure~30.2).
+
+\margintitle{Form factor, Prohaska's method}
+Based on the seven tests with Froude numbers in the range $0.1 \le Fr \le 0.2$, Prohaska's method from Section 29.3 is applied to find the form factor with result $k = 0.1566$. Data points and regression line are shown in Figure~30.1.
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig30-1-prohaska-form-factor}}
+  \caption{Finding the form factor with Prohaska's method; only data points with $0.1 \le Fr \le 0.2$ are used}
+  \label{fig:30-1}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{\subfix{figure/fig30-2-sinkage-trim}}
+    \captionof{figure}{Measured mean sinkage and running trim angle of model}
+    \label{fig:30-2}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{\subfix{figure/fig30-3-model-resistance}}
+    \captionof{figure}{Measured total resistance of model as function of model speed}
+    \label{fig:30-3}
+  \end{minipage}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \caption{Resistance coefficients for the model ($k = 0.1566$)}
+  \label{tab:30-4}
+  \small
+  \begin{tabular}{ccccccc}
+    \hline
+    $v_M$ & $Fr$ & $Re_M$ & $R_{TM}$ & $C_{TM}$ & $C_{FM}$ & $C_W$ \\
+    {[m/s]} & {[--]} & {[--]} & {[N]} & {[$10^{-3}$]} & {[$10^{-3}$]} & {[$10^{-3}$]} \\
+    \hline
+    1.3125 & 0.1597 & 8\,491\,701.0 & 28.41 & 3.7257 & 3.0871 & 0.1552 \\
+    1.3635 & 0.1659 & 8\,822\,152.6 & 30.61 & 3.7182 & 3.0664 & 0.1715 \\
+    1.4136 & 0.1720 & 9\,146\,167.8 & 32.72 & 3.6987 & 3.0471 & 0.1743 \\
+    1.4647 & 0.1782 & 9\,476\,709.5 & 35.16 & 3.7021 & 3.0282 & 0.1996 \\
+    1.5148 & 0.1843 & 9\,800\,817.5 & 37.92 & 3.7324 & 3.0105 & 0.2503 \\
+    1.5659 & 0.1905 & 10\,131\,458.6 & 40.73 & 3.7514 & 2.9932 & 0.2894 \\
+    1.6160 & 0.1966 & 10\,455\,668.9 & 43.63 & 3.7736 & 2.9769 & 0.3304 \\
+    1.6661 & 0.2027 & 10\,779\,933.8 & 46.71 & 3.8004 & 2.9612 & 0.3754 \\
+    1.7163 & 0.2088 & 11\,104\,255.9 & 49.99 & 3.8334 & 2.9461 & 0.4258 \\
+    1.7674 & 0.2150 & 11\,435\,126.3 & 53.59 & 3.8749 & 2.9313 & 0.4844 \\
+    1.8175 & 0.2211 & 11\,759\,572.9 & 57.62 & 3.9394 & 2.9173 & 0.5652 \\
+    1.8697 & 0.2275 & 12\,097\,067.9 & 62.07 & 4.0102 & 2.9032 & 0.6522 \\
+    1.9199 & 0.2336 & 12\,421\,653.8 & 66.46 & 4.0727 & 2.8901 & 0.7299 \\
+    1.9690 & 0.2396 & 12\,739\,819.5 & 71.59 & 4.1706 & 2.8777 & 0.8422 \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\margintitle{Resistance coefficients of model}
+Model speed $v_M$ through the water, total resistance $R_{TM}$, and form factor $k$ make up the input for the wave resistance coefficient computation. Following the procedure outlined in Section 29.4, Equation (29.15) yields the wave resistance coefficient by subtracting the viscous model resistance $C_{VM} = (1 + k) C_{FM}$ from the total resistance coefficient $C_{TM}$. The results are shown in Table~30.4 and Figure~30.4. Note that the wave resistance coefficient $C_W$ of the model is also valid for the full scale vessel, because it is based on a dynamically similar force.
+
+\margintitle{Full scale resistance coefficients}
+The resistance coefficients for the full scale vessel are derived from Equations (30.1) through (30.6). Again, full scale resistance predictions are done for seawater at temperature $15\,^{\circ}\text{C}$. The standard seawater properties are included in Table~30.2. First, ship velocities $v_S$ are computed for the Froude numbers of the resistance test. From $v_S$ follow Reynolds numbers and the ITTC 1957 model--ship correlation line coefficient $C_{FS}$ (2.18) for the full scale vessel. Combined with the unchanged form factor $k$ and the roughness allowance $\Delta C_F$, the viscous resistance coefficient $C_{VS}$ of the full scale vessel is built:
+\begin{equation}
+  C_{VS} = (1 + k) C_{FS} + \Delta C_{FS}
+\end{equation}
+The viscous resistance of the full scale vessel is augmented by the correlation allowance $C_A$ and by the increase in wetted surfaces due to areas not included in the model test. Here, the additional surfaces of the bilge keels lead to the following correction factor:
+\[
+  \frac{S_S + S_{BK_S}}{S_S} = \frac{5540.508\text{ m}^2 + 85.0003\text{ m}^2}{5540.508\text{ m}^2} = 1.0153
+\]
+The total resistance coefficient $C_{TS}$ (30.6) for the full scale vessel is obtained by adding wave resistance coefficient $C_W$ and air resistance coefficient $C_{AAS}$ to the augmented viscous resistance coefficient. The example vessel does not feature additional appendages. Consequently, we set $C_{APP_S}$ to zero. All full scale resistance coefficients are presented in Table~30.5 and Figure~30.5. Finally, employing Equations (30.7) and (30.8), the dimensional total resistance $R_{TS}$ and effective power $P_{ES}$ can be predicted for the full scale vessel based on the total resistance coefficient $C_{TS}$. Results are shown in Table~30.6 and Figures~30.6 and 30.7.
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{\subfix{figure/fig30-4-model-coefficients}}
+    \captionof{figure}{Resistance coefficients of model}
+    \label{fig:30-4}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{\subfix{figure/fig30-5-full-scale-coefficients}}
+    \captionof{figure}{Resistance coefficients of full scale ship}
+    \label{fig:30-5}
+  \end{minipage}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \caption{Predicted resistance coefficients for the full scale vessel}
+  \label{tab:30-5}
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{ccrcccccc}
+    \hline
+    $Fr$ & $v_S$ & \multicolumn{1}{c}{$Re_S$} & $C_{FS}$ & $(1+k)C_{FS}$ & $\Delta C_F$ & $C_A$ & $C_W$ & $C_{TS}$ \\
+    {[--]} & {[m/s]} & \multicolumn{1}{c}{[--]} & {[$10^{-3}$]} & {[$10^{-3}$]} & {[$10^{-3}$]} & {[$10^{-3}$]} & {[$10^{-3}$]} & {[$10^{-3}$]} \\
+    \hline
+    0.1597 & 6.562 & 982\,468\,812.4 & 1.5340 & 1.7742 & 0.1024 & 0.2846 & 0.1552 & 2.4296 \\
+    0.1659 & 6.818 & 1\,020\,701\,245.3 & 1.5267 & 1.7659 & 0.1080 & 0.2747 & 0.1715 & 2.4330 \\
+    0.1720 & 7.068 & 1\,058\,189\,005.1 & 1.5199 & 1.7580 & 0.1132 & 0.2653 & 0.1743 & 2.4236 \\
+    0.1782 & 7.324 & 1\,096\,431\,860.8 & 1.5133 & 1.7503 & 0.1183 & 0.2560 & 0.1996 & 2.4368 \\
+    0.1843 & 7.574 & 1\,133\,930\,354.9 & 1.5070 & 1.7431 & 0.1231 & 0.2472 & 0.2503 & 2.4761 \\
+    0.1905 & 7.829 & 1\,172\,184\,711.5 & 1.5009 & 1.7360 & 0.1277 & 0.2386 & 0.2894 & 2.5039 \\
+    0.1966 & 8.080 & 1\,209\,695\,047.8 & 1.4951 & 1.7293 & 0.1321 & 0.2304 & 0.3304 & 2.5342 \\
+    0.2027 & 8.331 & 1\,247\,211\,689.6 & 1.4895 & 1.7228 & 0.1363 & 0.2224 & 0.3754 & 2.5688 \\
+    0.2088 & 8.581 & 1\,284\,734\,951.6 & 1.4841 & 1.7166 & 0.1403 & 0.2147 & 0.4258 & 2.6092 \\
+    0.2150 & 8.837 & 1\,323\,015\,844.6 & 1.4788 & 1.7104 & 0.1442 & 0.2071 & 0.4844 & 2.6577 \\
+    0.2211 & 9.088 & 1\,360\,553\,510.5 & 1.4738 & 1.7046 & 0.1479 & 0.1998 & 0.5652 & 2.7290 \\
+    0.2275 & 9.348 & 1\,399\,600\,847.2 & 1.4687 & 1.6987 & 0.1517 & 0.1924 & 0.6522 & 2.8064 \\
+    0.2336 & 9.599 & 1\,437\,154\,639.4 & 1.4640 & 1.6933 & 0.1551 & 0.1855 & 0.7299 & 2.8750 \\
+    0.2396 & 9.845 & 1\,473\,965\,621.8 & 1.4595 & 1.6881 & 0.1584 & 0.1789 & 0.8422 & 2.9787 \\
+    \hline
+    \multicolumn{9}{c}{for all speeds: factor $(S_S + S_{BK_S})/S_S = 1.0153$; air resistance coefficient is $10^3 C_{AAS} = 0.08$} \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Full scale resistance $R_{TS}$ and effective power $P_{ES}$}
+  \label{tab:30-6}
+  \small
+  \begin{tabular}{cccccc}
+    \hline
+    $Fr$ & $v_S$ & $v_S$ & $C_{TS}$ & $R_{TS}$ & $P_{ES}$ \\
+    {[--]} & {[m/s]} & {[kn]} & {[$10^{-3}$]} & {[kN]} & {[kW]} \\
+    \hline
+    0.1597 & 6.562 & 12.76 & 2.4296 & 297.38 & 1951.53 \\
+    0.1659 & 6.818 & 13.25 & 2.4330 & 321.43 & 2191.42 \\
+    0.1720 & 7.068 & 13.74 & 2.4236 & 344.14 & 2432.43 \\
+    0.1782 & 7.324 & 14.24 & 2.4368 & 371.48 & 2720.54 \\
+    0.1843 & 7.574 & 14.72 & 2.4761 & 403.74 & 3057.89 \\
+    0.1905 & 7.829 & 15.22 & 2.5039 & 436.27 & 3415.79 \\
+    0.1966 & 8.080 & 15.71 & 2.5342 & 470.27 & 3799.84 \\
+    0.2027 & 8.331 & 16.19 & 2.5688 & 506.71 & 4221.24 \\
+    0.2088 & 8.581 & 16.68 & 2.6092 & 546.11 & 4686.30 \\
+    0.2150 & 8.837 & 17.18 & 2.6577 & 589.92 & 5213.09 \\
+    0.2211 & 9.088 & 17.67 & 2.7290 & 640.60 & 5821.53 \\
+    0.2275 & 9.348 & 18.17 & 2.8064 & 697.12 & 6517.00 \\
+    0.2336 & 9.599 & 18.66 & 2.8750 & 753.00 & 7228.31 \\
+    0.2396 & 9.845 & 19.14 & 2.9787 & 820.64 & 8079.37 \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{\subfix{figure/fig30-6-full-scale-resistance}}
+    \captionof{figure}{Full scale total resistance prediction (calm water)}
+    \label{fig:30-6}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{\subfix{figure/fig30-7-full-scale-power}}
+    \captionof{figure}{Full scale effective power}
+    \label{fig:30-7}
+  \end{minipage}
+\end{figure}
+
+\subsection*{References}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Holtrop, J. and Mennen, G. (1982). An approximate power prediction method. \textit{International Shipbuilding Progress}, 29(335):166--170.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+ITTC (2011). \textit{Fresh water and seawater properties}. International Towing Tank Conference, Recommended Procedures and Guidelines 7.5-02-01-03. Revision 2.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+ITTC (2017a). \textit{1978 ITTC performance prediction method}. International Towing Tank Conference, Recommended Procedures and Guidelines 7.5-02-03-01.4. Revision 4.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+ITTC (2017b). \textit{Resistance test}. International Towing Tank Conference, Recommended Procedures and Guidelines 7.5-02-02-01. Revision 4.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent\sloppy
+Schuster, S. (1956). Beitrag zur Frage der Kanalkorrektur bei Modellversuchen. \textit{Schiffstechnik\slash Ship Technology Research}, 3:93--96.\par}
+
+\section*{Self Study Problems}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Why is a roughness allowance applied to the full scale vessel but not to the model?
+  \item Explain the purpose of the correlation allowance.
+  \item Write a program or create a spread sheet to perform the evaluation of a resistance test using the latest version of the ITTC recommended procedures. Use the ship's geometric data, carriage speed $v_C$, and measured total resistance $R_{TM}$ of the model as input. Implement Schuster's blockage correction.
+  \item Add an option for Tamura's blockage correction to your program/spread sheet. How much does the predicted resistance change for the lowest and highest speed of the example in Section 30.4?
+\end{enumerate}
+
+\end{document}

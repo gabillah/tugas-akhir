@@ -1,0 +1,464 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{14}
+\babSetup
+
+\setcounter{chapter}{13}
+\chapter{Inviscid Flow}
+\hdrBab{14}
+
+As stated in Section 7.2, the coefficient for the shear stress forces is very small for water. We will discuss a number of flow conditions, where we treat the fluid as inviscid, i.e. we set its kinematic viscosity to zero:
+\begin{equation}
+  \nu = 0 \qquad \text{for inviscid fluid}
+  \label{eq:14-1}
+\end{equation}
+This assumption leads to many practical solutions in fluid mechanics. However, we have to be careful in interpreting the results because an actual inviscid fluid does not exist. The hypothetical inviscid fluid is also known as ideal fluid.
+
+After defining the Euler equations, we derive the important Bernoulli equation for a streamline. It connects pressure and flow velocity and is widely used in fluid mechanics. Later, we will derive more specific forms of the Bernoulli equation for specific flow types. This chapter also introduces the concepts of rotation, vorticity, and circulation.
+
+\section*{Learning Objectives}
+At the end of this chapter students will be able to:
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item identify the Euler equations
+  \item discuss and apply the Bernoulli equation
+  \item define vorticity and circulation
+\end{itemize}
+
+\section{Euler Equations for Incompressible Flow}
+\margintitle{Euler equations}
+The conservation of momentum equations for inviscid fluids were formulated by Euler (1757) roughly 75 years before Navier included viscous forces in his version of the conservation of momentum equations. We can obtain the Euler equations for the conservation of momentum for an incompressible ($\rho = \text{const.}$) and inviscid fluid by setting the kinematic viscosity to zero ($\nu = 0$) and, consequently, omitting the last term in the Navier-Stokes equations (7.12).
+\begin{equation}
+  \frac{\partial \underline{v}}{\partial t} + \left(\underline{v}^{T}\underline{\nabla}\right)\underline{v} = \underline{f} - \frac{1}{\rho}\underline{\nabla} p \qquad \text{Euler equations}
+  \label{eq:14-2}
+\end{equation}
+This is the differential, conservative form of the Euler equations in Cartesian coordinates.
+
+\margintitle{Careful application required}
+Solving the Euler equations will lead to incorrect results for the total resistance of a body. They ignore the viscous effects which occur in the boundary layer. Although less demanding than the Navier-Stokes equations, the Euler equations (\ref{eq:14-2}) still represent a formidable challenge for numerical solutions. The fundamental tasks of discretizing a three-dimensional domain and solving large systems of linear equations remain. Nonetheless, the Euler equations still provide the basis for practical solutions of important problems in ship hydrodynamics like wave theory, wave resistance, lifting surfaces, and propeller theory to name a few. This requires some extra restrictions in addition to the underlying assumptions in Equations (\ref{eq:14-2}) that the fluid is incompressible and inviscid.
+
+\margintitle{Alternative form of Euler equations}
+A slightly different form of the Euler equations (\ref{eq:14-2}) is obtained by modifying the left-hand side with the following vector identity.
+\begin{equation}
+  \left(\underline{v}^{T}\underline{\nabla}\right)\underline{v} = \frac{1}{2}\underline{\nabla}\left(\underline{v}^{T}\underline{v}\right) - \underline{v}\times\left(\underline{\nabla}\times\underline{v}\right)
+  \label{eq:14-3}
+\end{equation}
+This vector identity is confirmed by expanding the terms on both sides.
+
+Substituting the identity (\ref{eq:14-3}) into the Euler equations (\ref{eq:14-2}) above yields
+\begin{equation}
+  \frac{\partial \underline{v}}{\partial t} + \frac{1}{2}\underline{\nabla}\left(\underline{v}^{T}\underline{v}\right) - \underline{v}\times\left(\underline{\nabla}\times\underline{v}\right) = \underline{f} - \frac{1}{\rho}\underline{\nabla} p
+  \label{eq:14-4}
+\end{equation}
+We will later use this second form of the Euler equations to derive the important Bernoulli equation for \emph{potential flow}. In potential flows, the last term on the left-hand side vanishes because the curl of the fluid velocity vanishes, i.e. $\nabla \times \underline{v} = \underline{0}$. We call these flows \emph{irrotational}. More on this in Chapter 15.
+
+\section{Bernoulli Equation}
+The terms in the Euler equations (\ref{eq:14-2}) represent forces per unit mass. An integration of the forces along a streamline yields the work done by the forces. Of course, for unsteady flow this is just a snapshot as the streamlines may change over time. Before we perform this integration, we take a look at the geometry and kinematics of the problem (Figure~\ref{fig:14-1}).
+
+\margintitle{Tangent vector}
+The tangent $\underline{s}$ to the streamline is a vector of unit length $|\underline{s}| = 1$.
+\[
+  \underline{s} = (s_x, s_y, s_z)^{T}
+\]
+Its coordinates $s_x$, $s_y$, and $s_z$ represent the cosines of the angles a streamline forms with the coordinate axes at that point.
+
+A line element $\mathrm{d}\underline{s}$ of the streamline is defined as a vector stretching an infinitesimally small distance $\mathrm{d}s$ in tangent direction.
+\begin{equation}
+  \mathrm{d}\underline{s} = \begin{pmatrix} \mathrm{d}x \\ \mathrm{d}y \\ \mathrm{d}z \end{pmatrix} \qquad \text{with length} \quad \mathrm{d}s = \sqrt{\mathrm{d}x^{2} + \mathrm{d}y^{2} + \mathrm{d}z^{2}}
+  \label{eq:14-5}
+\end{equation}
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig14-1-fluid-element-streamline}}
+  \caption{A fluid element $\mathrm{d}m$ moves from point A to point B along a streamline}
+  \label{fig:14-1}
+\end{figure}
+
+\margintitle{Velocity vector}
+Per definition, the velocity vector $\underline{v}$ is tangent to the streamline in every instant.
+\[
+  \underline{v} = \begin{pmatrix} u \\ v \\ w \end{pmatrix} \qquad \text{with speed} \quad |\underline{v}| = \sqrt{u^{2} + v^{2} + w^{2}}
+\]
+Consequently, both line element $\mathrm{d}\underline{s}$ and velocity $\underline{v}$ can be rewritten as a product of the tangent vector $\underline{s}$ and their respective length.
+\begin{equation}
+  \mathrm{d}\underline{s} = \underline{s}\,\mathrm{d}s \qquad\qquad \underline{v} = \underline{s}\,|\underline{v}|
+  \label{eq:14-6}
+\end{equation}
+
+\margintitle{Work in a vector field}
+Work is often defined as force times distance traveled. In 3D space, however, force vector and motion are not always parallel. Only the portion of the forces pointing in the direction of motion will contribute to the work done on a fluid element. The dot product allows us to compute the component of a force vector $\underline{F}$ pointing in the direction of the line element $\mathrm{d}\underline{s}$. The work done by the force $\underline{F}$ along the distance $\mathrm{d}s$ is equal to
+\begin{equation}
+  \mathrm{d}W = \mathrm{d}\underline{s}^{T}\underline{F} = \underline{s}^{T}\underline{F}\,\mathrm{d}s
+  \label{eq:14-7}
+\end{equation}
+Of course, we assumed that $\mathrm{d}s$ is so small that the force is considered constant over the distance $\mathrm{d}s$.
+
+\margintitle{Line integral}
+Integration of the differential work element $\mathrm{d}W$ along the streamline results in the total work done between the points A and B. We dot-multiply Equation (\ref{eq:14-2}) with the unit length tangent vector $\underline{s}$ and obtain the forces per unit mass that point in the direction of motion. Subsequently, we integrate the forces per unit mass along the streamline from point A to point B.
+\begin{equation}
+  \int\limits_{s_{\mathrm{A}}}^{s_{\mathrm{B}}} \underline{s}^{T}\frac{\partial \underline{v}}{\partial t}\,\mathrm{d}s
+  + \int\limits_{s_{\mathrm{A}}}^{s_{\mathrm{B}}} \underline{s}^{T}\left(\underline{v}^{T}\underline{\nabla}\right)\underline{v}\,\mathrm{d}s
+  = \int\limits_{s_{\mathrm{A}}}^{s_{\mathrm{B}}} \underline{s}^{T}\underline{f}\,\mathrm{d}s
+  - \int\limits_{s_{\mathrm{A}}}^{s_{\mathrm{B}}} \underline{s}^{T}\frac{1}{\rho}\underline{\nabla} p\,\mathrm{d}s
+  \label{eq:14-8}
+\end{equation}
+
+\margintitle{Study of second term}
+We will study the integrals individually and start with the second integral on the left-hand side of Equation (\ref{eq:14-8}). Its integrand contains the dot product of velocity vector and Nabla operator. We substitute the velocity vector with the product of tangent vector times speed, i.e. $\underline{v} = \underline{s}|\underline{v}|$.
+\begin{equation}
+  \left(\underline{v}^{T}\underline{\nabla}\right) = \left(\underline{s}|\underline{v}|\right)^{T}\underline{\nabla} = |\underline{v}|\underline{s}^{T}\underline{\nabla}
+  \label{eq:14-9}
+\end{equation}
+The speed $|\underline{v}|$ is a scalar and can be extracted from the dot product. The dot product of a unit vector and the Nabla operator is called a \emph{directional derivative}.
+\begin{equation}
+  \underline{s}^{T}\underline{\nabla} = \frac{\partial}{\partial s}
+  \label{eq:14-10}
+\end{equation}
+It specifies the component of the gradient that points in direction of the unit vector (here $\underline{s}$). Together we have:
+\begin{equation}
+  \left(\underline{v}^{T}\underline{\nabla}\right) = |\underline{v}|\frac{\partial}{\partial s}
+  \label{eq:14-11}
+\end{equation}
+We substitute this into the second integral of Equation (\ref{eq:14-8}).
+\begin{equation}
+  \int\limits_{s_{\mathrm{A}}}^{s_{\mathrm{B}}} \underline{s}^{T}\left(\underline{v}^{T}\underline{\nabla}\right)\underline{v}\,\mathrm{d}s
+  = \int\limits_{s_{\mathrm{A}}}^{s_{\mathrm{B}}} \underline{s}^{T}\left(|\underline{v}|\frac{\partial}{\partial s}\right)\underline{v}\,\mathrm{d}s
+  = \int\limits_{s_{\mathrm{A}}}^{s_{\mathrm{B}}} \left(\underline{s}\,|\underline{v}|\right)^{T}\frac{\partial \underline{v}}{\partial s}\,\mathrm{d}s
+  = \int\limits_{s_{\mathrm{A}}}^{s_{\mathrm{B}}} \underline{v}^{T}\frac{\partial \underline{v}}{\partial s}\,\mathrm{d}s
+  \label{eq:14-12}
+\end{equation}
+Again, we utilized the facts that a scalar factor in a dot product can be moved from one operand to the other and that $\underline{v} = \underline{s}\,|\underline{v}|$.
+
+We apply the product rule to the following expression:
+\begin{equation}
+  \frac{\partial}{\partial s}\left(\underline{v}^{T}\underline{v}\right)
+  = \underline{v}^{T}\frac{\partial \underline{v}}{\partial s} + \left(\frac{\partial \underline{v}}{\partial s}\right)^{T}\underline{v}
+  = 2\,\underline{v}^{T}\frac{\partial \underline{v}}{\partial s}
+  \label{eq:14-13}
+\end{equation}
+Multiplication with $1/2$ yields an alternative expression for the integrand of the second integral.
+\begin{equation}
+  \underline{v}^{T}\frac{\partial \underline{v}}{\partial s} = \frac{1}{2}\frac{\partial}{\partial s}\left(\underline{v}^{T}\underline{v}\right)
+  \label{eq:14-14}
+\end{equation}
+\begin{equation}
+  \int\limits_{s_{\mathrm{A}}}^{s_{\mathrm{B}}} \underline{s}^{T}\left(\underline{v}^{T}\underline{\nabla}\right)\underline{v}\,\mathrm{d}s
+  = \int\limits_{s_{\mathrm{A}}}^{s_{\mathrm{B}}} \underline{v}^{T}\frac{\partial \underline{v}}{\partial s}\,\mathrm{d}s
+  = \frac{1}{2}\int\limits_{s_{\mathrm{A}}}^{s_{\mathrm{B}}} \frac{\partial}{\partial s}\left(\underline{v}^{T}\underline{v}\right)\mathrm{d}s
+  \label{eq:14-15}
+\end{equation}
+The integral of a derivative of a function is the function itself. Therefore, the second integral in Equation (\ref{eq:14-8}) results in
+\begin{equation}
+  \int\limits_{s_{\mathrm{A}}}^{s_{\mathrm{B}}} \underline{s}^{T}\left(\underline{v}^{T}\underline{\nabla}\right)\underline{v}\,\mathrm{d}s
+  = \frac{1}{2}\int\limits_{s_{\mathrm{A}}}^{s_{\mathrm{B}}} \frac{\partial}{\partial s}\left(\underline{v}^{T}\underline{v}\right)\mathrm{d}s
+  = \frac{1}{2}\left[\left(\underline{v}^{T}\underline{v}\right)\right]_{s_{\mathrm{A}}}^{s_{\mathrm{B}}}
+  \label{eq:14-16}
+\end{equation}
+Since the dot product of a vector with itself is equal to its length squared, the work per unit mass associated with the convective acceleration is
+\begin{equation}
+  \int\limits_{s_{\mathrm{A}}}^{s_{\mathrm{B}}} \underline{s}^{T}\left(\underline{v}^{T}\underline{\nabla}\right)\underline{v}\,\mathrm{d}s
+  = \frac{1}{2}\left[|\underline{v}|^{2}\right]_{s_{\mathrm{A}}}^{s_{\mathrm{B}}}
+  = \frac{1}{2}|\underline{v}_{\mathrm{B}}|^{2} - \frac{1}{2}|\underline{v}_{\mathrm{A}}|^{2}
+  \label{eq:14-17}
+\end{equation}
+$\underline{v}_{\mathrm{A}}$ being the velocity vector at point A and $\underline{v}_{\mathrm{B}}$ being the velocity vector at point B, respectively. The expression on the right-hand side is equivalent to the increase in kinetic energy per unit mass.
+
+\margintitle{Study of third term}
+Next, we take a closer look at the integral of the body forces per unit mass. It is the first integral on the right-hand side of Equation (\ref{eq:14-8}). The gravity force is the only body force of note that we consider here. Thus, the vector of body forces $\underline{f}$ per unit mass is pointing in negative $z$-direction ($z$ is positive upwards) with strength $g$ (gravitational acceleration).
+\begin{equation}
+  \int\limits_{s_{\mathrm{A}}}^{s_{\mathrm{B}}} \underline{s}^{T}\underline{f}\,\mathrm{d}s
+  = \int\limits_{s_{\mathrm{A}}}^{s_{\mathrm{B}}} \left(s_x, s_y, s_z\right)
+    \begin{pmatrix} 0 \\ 0 \\ -g \end{pmatrix}\mathrm{d}s
+  = \int\limits_{s_{\mathrm{A}}}^{s_{\mathrm{B}}} \left(-g\,s_z\right)\mathrm{d}s
+  \label{eq:14-18}
+\end{equation}
+The product of the cosine $s_z$ of the angle between path element and vertical axis and the length $\mathrm{d}s$ of the path elements is equal to the differential $\mathrm{d}z = s_z\,\mathrm{d}s$. The work per unit mass due to the gravity force then depends only on the vertical distance $(z_{\mathrm{B}} - z_{\mathrm{A}})$ between points A and B, a fact you hopefully remember from your physics classes.
+\begin{equation}
+  \int\limits_{s_{\mathrm{A}}}^{s_{\mathrm{B}}} \underline{s}^{T}\underline{f}\,\mathrm{d}s
+  = -\int\limits_{z_{\mathrm{A}}}^{z_{\mathrm{B}}} g\,\mathrm{d}z
+  = -g\left(z_{\mathrm{B}} - z_{\mathrm{A}}\right)
+  \label{eq:14-19}
+\end{equation}
+For the integral of the work done by pressure forces (surface force), we employ findings from previous integrals.
+\begin{align}
+  -\int\limits_{s_{\mathrm{A}}}^{s_{\mathrm{B}}} \underline{s}^{T}\frac{1}{\rho}\underline{\nabla} p\,\mathrm{d}s
+  &= -\frac{1}{\rho}\int\limits_{s_{\mathrm{A}}}^{s_{\mathrm{B}}} \underline{s}^{T}\underline{\nabla} p\,\mathrm{d}s
+   = -\frac{1}{\rho}\int\limits_{s_{\mathrm{A}}}^{s_{\mathrm{B}}} \frac{\partial p}{\partial s}\,\mathrm{d}s
+   = -\frac{1}{\rho}\left[p\right]_{s_{\mathrm{A}}}^{s_{\mathrm{B}}} \nonumber \\
+  &= -\frac{1}{\rho}\left(p_{\mathrm{B}} - p_{\mathrm{A}}\right)
+  \label{eq:14-20}
+\end{align}
+
+\margintitle{Bernoulli equation for unsteady flow}
+Finally, we substitute the results for the integrals (\ref{eq:14-17}), (\ref{eq:14-19}), and (\ref{eq:14-20}) into Equation (\ref{eq:14-8}).
+\begin{equation}
+  \int\limits_{s_{\mathrm{A}}}^{s_{\mathrm{B}}} \underline{s}^{T}\frac{\partial \underline{v}}{\partial t}\,\mathrm{d}s
+  + \frac{1}{2}|\underline{v}_{\mathrm{B}}|^{2} - \frac{1}{2}|\underline{v}_{\mathrm{A}}|^{2}
+  = -g\left(z_{\mathrm{B}} - z_{\mathrm{A}}\right) - \frac{1}{\rho}\left(p_{\mathrm{B}} - p_{\mathrm{A}}\right)
+  \label{eq:14-21}
+\end{equation}
+We multiply the equation by the density, move terms depending on the initial position A to the right-hand side, and move terms depending on the final point B to the left. The result is known as the Bernoulli equation for unsteady flow.
+\begin{equation}
+  \rho\int\limits_{s_{\mathrm{A}}}^{s_{\mathrm{B}}} \underline{s}^{T}\frac{\partial \underline{v}}{\partial t}\,\mathrm{d}s
+  + \frac{1}{2}\rho\,|\underline{v}_{\mathrm{B}}|^{2} + \rho\,g\,z_{\mathrm{B}} + p_{\mathrm{B}}
+  = \frac{1}{2}\rho\,|\underline{v}_{\mathrm{A}}|^{2} + \rho\,g\,z_{\mathrm{A}} + p_{\mathrm{A}}
+  \label{eq:14-22}
+\end{equation}
+This equation may be used, for instance, to compute the water hammer pressure which occurs in a flow line when a valve is rapidly closed.
+
+Note that points A and B lie on the same streamline. The right-hand side of the unsteady Bernoulli equation (\ref{eq:14-22}) may conveniently be expressed as a constant.
+\begin{equation}
+  \rho\int\limits_{s_{\mathrm{A}}}^{s_{\mathrm{B}}} \underline{s}^{T}\frac{\partial \underline{v}}{\partial t}\,\mathrm{d}s
+  + \frac{1}{2}\rho\,|\underline{v}_{\mathrm{B}}|^{2} + \rho\,g\,z_{\mathrm{B}} + p_{\mathrm{B}}
+  = C_{\mathrm{A}}
+  \label{eq:14-23}
+\end{equation}
+The constant $C_{\mathrm{A}}$ usually changes from streamline to streamline.
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig14-2-contraction-nozzle-manometer}}
+  \caption{Determining the flow speed by measuring pressure difference in a contraction nozzle}
+  \label{fig:14-2}
+\end{figure}
+
+\margintitle{Bernoulli equation for steady flow}
+The remaining path integral on the left-hand side vanishes for steady flow because $\partial \underline{v}/\partial t = 0$.
+\begin{equation}
+  \frac{1}{2}\rho\,|\underline{v}_{\mathrm{B}}|^{2} + \rho\,g\,z_{\mathrm{B}} + p_{\mathrm{B}}
+  = \frac{1}{2}\rho\,|\underline{v}_{\mathrm{A}}|^{2} + \rho\,g\,z_{\mathrm{A}} + p_{\mathrm{A}}
+  \label{eq:14-24}
+\end{equation}
+Equation (\ref{eq:14-24}) emphasizes the important result that the sum of dynamic, hydrostatic, and ambient pressure is constant along a streamline (inviscid flow).
+\begin{equation}
+  \frac{1}{2}\rho\,|\underline{v}|^{2} + \rho\,g\,z + p = \text{const.}
+  \label{eq:14-25}
+\end{equation}
+We will derive more specialized versions of the Bernoulli equation later.
+
+\margintitle{Application of Bernoulli equation}
+The Bernoulli equation is an important tool in the evaluation of flow properties. Consider the flow through the contraction nozzle of a cavitation tunnel (Figure~\ref{fig:14-2}). We intend to determine the flow velocity from the difference in pressure between inlet and outlet. The circulation pump is moving water through the nozzle from left to right. We assume the flow is steady and incompressible. The tunnel is equipped with pressure taps before and after the nozzle. The taps are perpendicular to the flow direction. A u-tube manometer, filled with mercury or more environmentally friendly fluids, measures the pressure difference between inlet and outlet.
+
+\margintitle{Conservation of mass}
+The conservation of mass principle dictates that mass fluxes are equal at inlet \textcircled{\footnotesize 1} and \textcircled{\footnotesize 2}. For steady, incompressible flow, the continuity equation for a fixed control volume requires that the net flow across the surface of the control volume vanishes.
+\begin{equation}
+  \iint\limits_{S} \rho\left(\underline{v}^{T}\underline{n}\right)\mathrm{d}S = -v_1\,A_1 + v_2\,A_2 = 0
+  \qquad \text{or} \qquad
+  v_1 = v_2\,\frac{A_2}{A_1}
+  \label{eq:14-26}
+\end{equation}
+
+\margintitle{Conservation of momentum}
+The Bernoulli equation is our representation of the conservation of momentum principle. We restate Equation (\ref{eq:14-24}) for the steady flow along a streamline between inlet and outlet.
+\begin{equation}
+  \frac{1}{2}\rho\,|\underline{v}_1|^{2} + \rho\,g\,z_1 + p_1
+  = \frac{1}{2}\rho\,|\underline{v}_2|^{2} + \rho\,g\,z_2 + p_2
+  \label{eq:14-27}
+\end{equation}
+Along the center line of the tunnel hydrostatic pressure remains unchanged ($z_1 = z_2$). This eliminates the hydrostatic pressure term $\rho g z$ on both sides. We solve the remaining equation for the velocity $v_2$.
+\begin{equation}
+  v_2 = \sqrt{\frac{2}{\rho}\,\frac{p_1 - p_2}{\left[1 - \left(\dfrac{A_2}{A_1}\right)^{2}\right]}}
+  \label{eq:14-28}
+\end{equation}
+
+\margintitle{Pressure difference}
+The u-tube manometer measures the pressure difference $p_1 - p_2$. Hydrostatic equilibrium between left and right arm of the manometer requires that
+\begin{equation}
+  p_1 = p_2 + \rho_{Hg}\,g\,\Delta h \quad \text{or} \quad p_1 - p_2 = \rho_{Hg}\,g\,\Delta h
+  \label{eq:14-29}
+\end{equation}
+We substitute this result into Equation (\ref{eq:14-28}):
+\begin{equation}
+  v_2 = \sqrt{\frac{\rho_{Hg}}{\rho}\,\frac{2\,g\,\Delta h}{\left[1 - \left(\dfrac{A_2}{A_1}\right)^{2}\right]}}
+  \label{eq:14-30}
+\end{equation}
+The density of the fresh water in the tank is $\rho = 998.2072\ \text{kg/m}^{3}$ (for a temperature of 20~$^{\circ}$C) and the density of mercury is $\rho_{Hg} = 13579.04\ \text{kg/m}^{3}$. Given a cavitation tunnel with a contraction ratio of $A_2/A_1 = 0.4$ and a reading of $\Delta h = 85.2\ \text{mm}$ mercury on the manometer, the velocity at the outlet \textcircled{\footnotesize 2} will be
+\begin{equation}
+  v_2 = \sqrt{\frac{13579.04}{998.2072} \cdot \frac{2 \cdot 9.807\ \text{m/s}^{2}\ 0.0852\ \text{m}}{\left[1 - 0.4^{2}\right]}} \approx 5.202\ \text{m/s}
+  \label{eq:14-31}
+\end{equation}
+High density ratios of gauge fluid and water (here $\rho_{Hg}/\rho$) enable the measurement of large pressure differences. Mercury is about 13.5 times heavier than water. However, mercury is a potent poison and an environmental hazard. Therefore, manometers filled with mercury have to be handled with great care. Colored oil might be used as an alternative gauge fluid.
+
+\section{Rotation, Vorticity, and Circulation}
+\margintitle{Fluid element movement}
+We study a differential fluid element moving with the flow. In general, a fluid element will change position and shape in four different ways:
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=2pt]
+  \item translation
+  \item stretching (linear deformation)
+  \item rotation
+  \item shearing (angular deformation)
+\end{enumerate}
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig14-3-translation-linear-deformation}}
+  \caption{Translation and linear deformation of a fluid element}
+  \label{fig:14-3}
+\end{figure}
+
+\margintitle{Translation and stretching}
+{\sloppy
+For better visualization, we momentarily restrict ourselves to planar (two-dimensional) flow. As the fluid element changes position in the $x$-$y$-plane (translation) it may also lengthen and shorten (stretching). Assume that the fluid element has the side lengths $\mathrm{d}x$ and $\mathrm{d}y$ and an area $\mathrm{d}S = \mathrm{d}x\mathrm{d}y$ at time $t$ (Figure~\ref{fig:14-3}). Horizontal velocity at corner A will be $u$ and $u + (\partial u/\partial x)\,\mathrm{d}x$ at corner B. The latter is again obtained by a Taylor series expansion which is truncated after the linear term.\par}
+
+The distances $u\mathrm{d}t$ and $v\mathrm{d}t$ express the translation of the fluid element as a whole. At time $t+\mathrm{d}t$, the length of side $\overline{\text{AB}}$ will have changed from $\mathrm{d}x$ to the new length $\mathrm{d}x + (\partial u/\partial x)\,\mathrm{d}x\mathrm{d}t$ due to the difference in velocities at points A and B. In the vertical direction, the length of side $\overline{\text{AD}}$ will change from $\mathrm{d}y$ to $\mathrm{d}y + (\partial v/\partial y)\,\mathrm{d}y\mathrm{d}t$ (Figure~\ref{fig:14-3}). For a moving fluid element filled with incompressible fluid ($\rho = \text{const.}$), conservation of mass requires that the area (planar flow, or volume for 3D-flow) of the element remains constant. If one side lengthens, the other side must shrink.
+\begin{align*}
+  \text{area at time } t &= \text{area at time } t + \mathrm{d}t \\
+  \mathrm{d}x\mathrm{d}y &= \overline{\text{AB}} \cdot \overline{\text{AD}} \\
+    &= \left(\mathrm{d}x + \frac{\partial u}{\partial x}\mathrm{d}x\mathrm{d}t\right)\left(\mathrm{d}y + \frac{\partial v}{\partial y}\mathrm{d}y\mathrm{d}t\right)
+\end{align*}
+We expand the product on the right-hand side and divide by the area $\mathrm{d}S = \mathrm{d}x\mathrm{d}y$ on both sides. The remaining change of the surface area must vanish:
+\[
+  0 = \frac{\partial u}{\partial x}\mathrm{d}x\mathrm{d}y\mathrm{d}t
+    + \frac{\partial v}{\partial y}\mathrm{d}x\mathrm{d}y\mathrm{d}t
+    + \frac{\partial u}{\partial x}\frac{\partial v}{\partial y}\mathrm{d}x\mathrm{d}y\mathrm{d}t^{2}
+\]
+The last term is proportional to $\mathrm{d}t^{2}$, i.e. it is of second order small. Since we already cut off higher order terms in the Taylor expansions for the velocities, it is only consequent to ignore this second order term as well. The remaining equation is divided by the area $\mathrm{d}S = \mathrm{d}x\mathrm{d}y$, and we obtain the two-dimensional continuity equation for incompressible fluids.
+\begin{equation}
+  \frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} = 0
+  \label{eq:14-32}
+\end{equation}
+This form of the continuity equation enforces that elongation in one direction is accompanied by shortening in another direction. As a result, area or volume stay constant. This is not necessarily the case for compressible fluids like air of course.
+
+\setcounter{figure}{3}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig14-4-rotation-angular-deformation}}
+  \caption{Rotation and angular deformation of a fluid element}
+  \label{fig:14-4}
+\end{figure}
+
+\margintitle{Rotation and shearing}
+Figure~\ref{fig:14-4} explains the effects of changing velocities on rotation and angular deformation of the fluid element. Like the horizontal velocity $u$, the transverse velocity $v$ may also change along the side $\overline{\text{AB}}$. Over a short time period $\mathrm{d}t$ point B will rise above point A by the distance
+\[
+  \left(v + \frac{\partial v}{\partial x}\mathrm{d}x\right)\mathrm{d}t - v\,\mathrm{d}t = \frac{\partial v}{\partial x}\mathrm{d}x\,\mathrm{d}t
+\]
+As a result, side $\overline{\text{AB}}$ rotates by the angle $\mathrm{d}\alpha_1$ around point A with
+\[
+  \tan(\mathrm{d}\alpha_1) = \frac{\dfrac{\partial v}{\partial x}\mathrm{d}x\,\mathrm{d}t}{\mathrm{d}x} = \frac{\partial v}{\partial x}\mathrm{d}t \approx \mathrm{d}\alpha_1
+\]
+For small angles $\sin(\mathrm{d}\alpha_1) \approx \mathrm{d}\alpha_1$ and $\cos(\mathrm{d}\alpha_1) \approx 1$. Hence, $\tan(\mathrm{d}\alpha_1) \approx \mathrm{d}\alpha_1$. The angular velocity $\omega_1$ of side $\overline{\text{AB}}$ becomes
+\begin{equation}
+  \omega_1 = \frac{\mathrm{d}\alpha_1}{\mathrm{d}t} = \frac{\partial v}{\partial x}
+  \label{eq:14-33}
+\end{equation}
+Side $\overline{\text{AD}}$ of the fluid element is moving in $x$ direction. If point D is moving faster than point A, side $\overline{\text{AD}}$ will turn clockwise around point A (Figure~\ref{fig:14-4}). Since we used the positive sign for the anti-clockwise rotation of side $\overline{\text{AB}}$, clockwise rotation is negative.
+
+Side $\overline{\text{AD}}$ rotates by the angle $\mathrm{d}\alpha_2$ with
+\[
+  \tan(\mathrm{d}\alpha_2) = -\frac{\dfrac{\partial u}{\partial y}\mathrm{d}y\,\mathrm{d}t}{\mathrm{d}y} = -\frac{\partial u}{\partial y}\mathrm{d}t
+\]
+We assume $\mathrm{d}\alpha_2$ is small and obtain the angular velocity of side $\overline{\text{AD}}$
+\begin{equation}
+  \omega_2 = \frac{\mathrm{d}\alpha_2}{\mathrm{d}t} = -\frac{\partial u}{\partial y}
+  \label{eq:14-34}
+\end{equation}
+
+\margintitle{Rotation}
+We define the mean value of the angular velocities $\omega_1$ and $\omega_2$ as the angular velocity of the element. The axis of rotation is perpendicular to the $x$-$y$-plane and parallel to the $z$-axis.
+\begin{equation}
+  \omega_z = \frac{1}{2}\left(\omega_1 + \omega_2\right) = \frac{1}{2}\left(\frac{\partial v}{\partial x} - \frac{\partial u}{\partial y}\right)
+  \label{eq:14-35}
+\end{equation}
+Considering the rotation of fluid elements in the $y$-$z$-plane and $z$-$x$-plane respectively, leads to angular velocities about the $x$- and $y$-axes.
+\begin{equation}
+  \omega_x = \frac{1}{2}\left(\frac{\partial w}{\partial y} - \frac{\partial v}{\partial z}\right)
+  \label{eq:14-36}
+\end{equation}
+\begin{equation}
+  \omega_y = \frac{1}{2}\left(\frac{\partial u}{\partial z} - \frac{\partial w}{\partial x}\right)
+  \label{eq:14-37}
+\end{equation}
+Summarizing Equations (\ref{eq:14-35}) through (\ref{eq:14-37}) yields the general vector of angular velocity $\underline{\omega}$ for a three-dimensional fluid element $\mathrm{d}V$.
+\begin{equation}
+  \underline{\omega}
+  = \frac{1}{2}\begin{pmatrix} \omega_x \\ \omega_y \\ \omega_z \end{pmatrix}
+  = \frac{1}{2}\begin{pmatrix}
+      \dfrac{\partial w}{\partial y} - \dfrac{\partial v}{\partial z} \\[8pt]
+      \dfrac{\partial u}{\partial z} - \dfrac{\partial w}{\partial x} \\[8pt]
+      \dfrac{\partial v}{\partial x} - \dfrac{\partial u}{\partial y}
+    \end{pmatrix}
+  = \frac{1}{2}\left(\underline{\nabla}\times\underline{v}\right)
+  = \frac{1}{2}\operatorname{rot}\underline{v}
+  \label{eq:14-38}
+\end{equation}
+The rotation of the velocity $\operatorname{rot}\underline{v}$ is also known as $\operatorname{curl}\underline{v}$.
+
+\margintitle{Vorticity}
+The vector of vorticity $\underline{\gamma}$ is defined as twice the angular velocity.
+\begin{equation}
+  \underline{\gamma} = 2\,\underline{\omega} = \underline{\nabla}\times\underline{v} = \operatorname{rot}\underline{v}
+  \label{eq:14-39}
+\end{equation}
+According to Helmholtz's theorems of fluid mechanics, vorticity cannot change in an inviscid fluid (Helmholtz, 1978). More information on Helmholtz's theorems is provided in Section 40.1. Generation and dissipation of vorticity may only be explained by viscous flow theory.
+
+\margintitle{Circulation}
+This leads us to the concept of circulation. Circulation $\Gamma$ is defined as the line integral of the projection of the velocity $\underline{v}$ onto a closed path $C$ (Figure~\ref{fig:14-5}). The projection is computed as a dot product and, consequently, a scalar quantity.
+\begin{equation}
+  \Gamma = \oint\limits_{C} \underline{v}^{T}\underline{s}\,\mathrm{d}s
+  \label{eq:14-40}
+\end{equation}
+
+\setcounter{figure}{4}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig14-5-definition-circulation}}
+  \caption{Definition of circulation $\Gamma$}
+  \label{fig:14-5}
+\end{figure}
+
+\setcounter{figure}{5}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig14-6-symmetric-foil-circulation}}
+  \caption{Symmetric foil with lifting flow ($\Gamma \neq 0$) and nonlifting flow ($\Gamma = 0$)}
+  \label{fig:14-6}
+\end{figure}
+
+The integral is similar to the work integral which we discussed at the beginning of the chapter.
+
+Stokes' integral theorem reveals a connection between circulation and vorticity:
+\begin{equation}
+  \Gamma = \oint\limits_{C} \underline{v}^{T}\underline{s}\,\mathrm{d}s
+  = \iint\limits_{S} \left(\underline{\nabla}\times\underline{v}\right)^{T}\underline{n}\,\mathrm{d}S
+  = \iint\limits_{S} \underline{\gamma}^{T}\underline{n}\,\mathrm{d}S
+  \label{eq:14-41}
+\end{equation}
+Circulation is equal to the vorticity integrated over the surface $S$ enclosed by the path $C$.
+
+At first glance, circulation $\Gamma$ appears to be a rather abstract, mathematical concept. However, circulation is important in potential theory and for the description of lifting flows as they occur on foils, e.g. rudders and propeller blades (Figure~\ref{fig:14-6}). An asymmetric foil with camber, or a symmetric foil at a nonzero angle of attack, produces a lifting force perpendicular to the onflow. According to Kutta-Joukowsky's lift theorem, the lift force $L$ is proportional to density $\rho$ of the fluid, onflow velocity $U_{\infty}$, and the circulation $\Gamma$. A symmetric foil at zero angle of attack will not develop a lift force, and the circulation is zero. We will come back to this when we discuss foil theory and propellers.
+
+\subsection*{References}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Euler, L. (1757). Principes g\'{e}n\'{e}raux du mouvement des fluides. In \emph{M\'{e}moires de l'Acad\'{e}mie des Sciences de Berlin}, volume 11, pages 274--315.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Helmholtz, H. (1978). On the integrals of the hydrodynamic equations that correspond to vortex motions. Translation by Uwe Parpart. \emph{Int. Journal of Fusion Energy}, 1(3--4):41--68. Original published in German in Journal f\"{u}r die reine und angewandte Mathematik, 56:25--55, 1858.\par}
+
+\section*{Self Study Problems}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Show that the vector identity of Equation (\ref{eq:14-3}) is true.
+  \[
+    \left(\underline{v}^{T}\underline{\nabla}\right)\underline{v} = \frac{1}{2}\underline{\nabla}\left(\underline{v}^{T}\underline{v}\right) - \underline{v}\times\left(\underline{\nabla}\times\underline{v}\right) \tag{14.3}
+  \]
+  \item Explain the difference between the Euler and the Navier-Stokes equations.
+  \item Which important function does the Bernoulli equation serve?
+  \item State the conditions under which the Bernoulli equation (\ref{eq:14-24}) may be applied.
+  \item Define and explain circulation.
+  \item Consider the following velocity field:
+  \[
+    \underline{v} = \frac{\gamma}{2\pi}
+    \begin{pmatrix}
+      \dfrac{-y}{\left[x^{2} + y^{2}\right]} \\[10pt]
+      \dfrac{x}{\left[x^{2} + y^{2}\right]} \\[10pt]
+      0
+    \end{pmatrix}
+  \]
+  Compute the vector of vorticity $\underline{\gamma}$.
+\end{enumerate}
+
+\end{document}

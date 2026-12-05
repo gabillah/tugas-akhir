@@ -1,0 +1,240 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{26}
+\babSetup
+
+\setcounter{chapter}{25}
+\chapter{Ship Model Testing}
+\hdrBab{26}
+
+Resistance and powering requirements have to be determined as early as possible in the design process because size and layout of engine and propulsor heavily influence general arrangements of the ship. Despite enormous advances made in computational methods, model testing is still the most reliable way of predicting resistance and powering requirements for a future ship. In this chapter we discuss the physical assets used in model tests: ship model, propeller model, and the towing tank or cavitation tunnel which represent the waterway. The chapter closes with a selection of websites for model basins around the world.
+
+\section*{Learning Objectives}
+
+At the end of this chapter students will be able to:
+\begin{itemize}
+  \item understand layout and function of scale models and testing facilities
+  \item discuss advantages and disadvantages of different testing facilities
+  \item know about modern model testing facilities
+\end{itemize}
+
+\section{Testing Facilities}
+
+\margintitle{Model basins}
+Facilities for ship model testing are found in research institutions and universities. Ship models are tested either in long water basins called towing tanks or in circulating water tunnels. Basins and circulating water tunnels stand in for oceans, lakes, and waterways and provide a controlled testing environment. Research institutions with a towing tank are often referred to as model basins due to importance and size of the towing tank. Figure~\ref{fig:26-1} shows a view of the towing tank of the Hamburg Ship Model Basin (HSVA) in Hamburg, Germany. It is 300\,m long, 18\,m wide, and 6\,m deep and of fairly typical size for a model basin that offers testing and consulting services for marine industry and government clients.
+
+Most universities have smaller tanks for teaching and research purposes. Figure~\ref{fig:26-2} shows the towing tank at the University of New Orleans as an example (length 30.8\,m, width 4.6\,m, water depth 1.8\,m). Towing tank buildings often block sun light to slow algae growth which reduces the need for chemical additives and filtering of the water.
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig26-1-hsva-towing-tank}}
+  \caption{Towing tank of the Hamburg Ship Model Basin, Photo courtesy of Hamburgische Schiffbau-Versuchsanstalt GmbH (HSVA), www.hsva.de}
+  \label{fig:26-1}
+\end{figure}
+
+\subsection{Towing tank}
+
+\margintitle{Towing tank}
+Towing tanks are long basins filled with fresh water. They range in length from 30\,m to more than 1300\,m, with widths between 4\,m and 18\,m, and with water depths between 1.5\,m and 8\,m. Figure~\ref{fig:26-3} shows the principal setup of a towing tank. One end typically features a narrow appendix called the trim tank, which provides easy access to a floating model. Before the actual testing, a model is lowered into the trim tank for ballasting. Afterwards the model is hooked up to sensors and the data acquisition system on the towing carriage. Smaller tanks are equipped with underwater viewing windows which are often considered impractical for basins with great water depth.
+
+\margintitle{Rails}
+A pair of rails for the towing carriage is mounted on top of the side walls. The rails have to be precisely parallel to each other and parallel to the water surface. The latter requires that the rails follow the Earth's curvature, i.e.\ the rails form an arc when viewed from the side. This is especially critical for tests where the model is rigidly attached to a force balance to measure maneuvering or wave forces. In the case of a typical resistance test, sinkage would be underestimated in the middle of a towing tank if the rails did not follow the Earth's curvature.
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig26-2-uno-towing-tank}}
+  \caption{Towing tank at the School of Naval Architecture and Marine Engineering of the University of New Orleans}
+  \label{fig:26-2}
+\end{figure}
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig26-3-towing-tank-schematic}}
+  \caption{Schematic view of a towing tank}
+  \label{fig:26-3}
+\end{figure}
+
+\setcounter{figure}{3}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\columnwidth]{\subfix{figure/fig26-4-rail-sagitta}}
+  \caption{Definition of rail sagitta $s$}
+  \label{fig:26-4}
+\end{figure}
+
+The height or sagitta $s$ of a circular arc is a function of its radius $R$ and the length $L$ of the chord.
+\begin{equation}\label{eq:26-1}
+  s = R - \sqrt{R^2 - \frac{L^2}{4}}
+\end{equation}
+
+According to the World Geodetic System 1984 (WGS 84), the mean radius of the Earth is $R = 6\,371\,008.7714\,\text{m}$ (NIMA, 2000). For the towing tank at the Hamburg Ship Model Basin (HSVA, Hamburg, Germany) with a length of $L = 300\,\text{m}$, the rails are $s = 1.8\,\text{mm}$ higher in the middle than at the ends. The $L = 1324\,\text{m}$ long tank at the Krylov State Research Center (St.\ Petersburg, Russia) needs a sagitta of $s = 34.3\,\text{mm}$ ($1\,3/8\,\text{in}$).
+
+\margintitle{Towing carriage}
+A towing carriage is a moving laboratory in itself. It carries power supplies and electronics to process data from the sensors. In large basins the carriage is manned and has its own drive motors. In smaller model basins, the towing carriage is often pulled by a cable system and operated from a fixed outside station. Towing carriages must be free of vibrations that could be transferred into the resistance measurement system. This places great demands on the speed control of the carriage motors, roundness of wheels, alignment of rails, and stiffness of the carriage structure.
+
+\margintitle{Wave maker}
+Most basins feature a wave maker at the end opposite to the trim tank. Wave makers consist of a hydraulically actuated flap or board. A computer controls the board movement to create waves with a wide range of frequencies and wave amplitudes. Typically, wave forces and motions of stationary or moving models can be measured only in head seas. However, model basins with wide tanks might also feature segmented wave makers on the long side of the tank capable of creating waves that propagate at an angle to the model's course. A beach at the trim tank end of the basin dampens the waves generated by models and wave maker. An effective beach will reflect very little wave energy back into the tank.
+
+\margintitle{Advantages and disadvantages}
+Towing a ship model through the basin has the advantage that it reflects the real ship--waterway system: the water is at rest and the vessel moves. A model creates a wave pattern dynamically similar to the wave system of the full scale vessel, if the tests are conducted at the same Froude number. Moving the model at a constant speed is much easier and cheaper than creating a uniform flow over the entire cross section of a tank by pumping water around. Limited length of a basin, however, restricts the usable observation time, especially for high speed vessels. Another difficulty for towing tanks is the simulation of cavitation. Very few model basins have the necessary capability to lower the ambient air pressure above the water surface. Such a tank must be enclosed in an air tight bunker and carriage operation has to be fully automated. The interested reader might look for the depressurized wave tank of the Dutch model basin MARIN in Wageningen as an example.
+
+\setcounter{figure}{4}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig26-5-cavitation-tunnel}}
+  \caption{Schematic of a cavitation tunnel without free surface}
+  \label{fig:26-5}
+\end{figure}
+
+\subsection{Cavitation tunnel}
+
+\margintitle{Circulating water tunnel}
+In a circulating water tunnel the model is stationary, and a pump moves the water past the model. Most circulating water tunnels can reduce the static pressure in the fluid by reducing the effect of atmospheric pressure. Pressure distributions and not just pressure forces become dynamically similar, which is necessary to simulate propellers and foils at model scale that are subject to cavitation (see Chapter~28). For this reason, circulating water tunnels are more commonly known as cavitation tunnels.
+
+\margintitle{Cavitation tunnel}
+Figure~\ref{fig:26-5} shows a schematic view of a cavitation tunnel. In contrast to wind tunnels, circulating water tunnels are built upright: in small tunnels the test section might be as little as 2\,m height above the ciculation pump. Large cavitation tunnels easily span several stories of a building. Although construction is more expensive, the height difference between measuring section and circulation pump increases the static pressure at the latter, thus forestalling cavitation of the pump itself. The fluid accelerated by the circulation pump is slowed down in a diffusor to prevent cavitation at the vanes. Foil shaped vanes help to redirect the flow around corners in the tunnel.
+
+\margintitle{Flow equalizer and test section}
+Before the nozzle accelerates the fluid into the test section, the flow passes through a grid which acts as a flow equalizer. Together, grid and nozzle aim to make the flow as uniform as possible across the test section. Test sections vary in shape and size considerably. Some are circular but most are rectangular, with widths from a few inches to several meters.
+
+Propeller models are mounted to a dynamometer which rotates the propeller and records thrust, torque, and rate of revolution (see Chapter~41). In tunnels with large cross section, models of the submerged hull of a ship may be mounted in front of the propeller model to simulate the wake field.
+
+\setcounter{figure}{5}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig26-6-five-axis-mill}}
+  \caption{A model is prepared for cutting on the five axis mill. Photo courtesy of Hamburgische Schiffbau-Versuchsanstalt GmbH (HSVA), www.hsva.de}
+  \label{fig:26-6}
+\end{figure}
+
+\margintitle{Advantages and disadvantages}
+In a cavitation tunnel, the flow into the test section is never truly uniform. However, deviations from an average flow velocity will be small for a carefully designed tunnel. Circulating water tunnels allow measurements for prolonged periods of time. It is relatively easy to adjust the ambient pressure to the correct scale of the model which enables the detailed investigation of cavitation phenomena. Most tunnels are completely filled with water. Therefore, effects of waves cannot be studied due to the lack of a free surface. Some of the larger tunnels can be operated with a free surface so that the total resistance of a ship model may be measured. Since the cross sections of cavitation tunnels are usually much smaller than the cross section of towing tanks, effects due to blockage and walls have to be carefully studied.
+
+\section{Ship and Propeller Models}
+
+\margintitle{Scale}
+Ship models for resistance and propulsion tests are scale replicas of the actual vessels' outer hull shape. All linear dimensions are reduced by the same scale factor $\lambda$.
+\begin{equation}\label{eq:26-2}
+  \lambda = \frac{L_S}{L_M} = \frac{B_S}{B_M} = \frac{T_S}{T_M}
+\end{equation}
+Consequently, surfaces and volumes scale with $\lambda^2$ and $\lambda^3$, respectively.
+\begin{equation}\label{eq:26-3}
+  S_M = \frac{S_S}{\lambda^2} \qquad\qquad V_M = \frac{V_S}{\lambda^3}
+\end{equation}
+The subscript ${}_S$ marks properties of the full scale vessel and the subscript ${}_M$ stands for model properties. In general, models do not feature deck houses, equipment, or interior structure.
+
+\margintitle{Construction}
+Models are made as long as possible given the restrictions of towing tank or circulating water tunnel. Some of the larger model basins test models up to 12\,m in length. Most models are made of wood. Wood is relatively cheap and easily machined or shaped with hand tools. The resulting models are dimensionally stable if the model is properly treated and sealed. First, thick boards are roughly sawed according to water line contours and glued together into a block (see Figure~\ref{fig:26-6}). The actual shaping is done with industrial five axis mills. The massive computer controlled router can be seen hanging from its gantry in the right half of Figure~\ref{fig:26-6}. As a final step, a model is sanded with 300 or 400 grit sand paper and painted to achieve a hydraulically smooth surface. Cheaper than wooden models are models made of paraffin wax. The wax can be remelted and reused. However, the models are more sensitive to temperature changes and will not keep their shape as long as wooden models.
+
+\margintitle{Accuracy}
+Models are manufactured according to specifications in the ITTC recommended procedures (ITTC, 2017b). The length of a model should be accurate within $\pm 0.05\,\%$ of length between perpendiculars or at least within $\pm 1\,\text{mm}$ of its target value. The latter limit also applies to all other linear dimensions. The locations of knuckle lines and transoms in particular have to be modeled accurately because they may significantly influence the resistance.
+
+\margintitle{Appendages}
+If possible, the ITTC recommends conducting tests with and without appendages to gauge their effects on the resistance. Movable appendages, like rudders and stabilizer fins, should not be included. However, fixed appendages like bilge keels, bossings, and struts are quite often omitted in resistance tests as well. The larger the scale factor $\lambda$, the smaller a model will be and the more difficult it becomes to accurately represent the appendages. They might get too flimsy and would easily be bent out of shape during testing. In addition, appendages mostly affect the viscous resistance which is not scaled correctly in model tests due to the lower Reynolds numbers (see Chapter~28).
+
+\subsection{Turbulence generation}
+
+\margintitle{Sand strips or trip wires}
+Lower Reynolds numbers at model scale are also responsible for the requirement to have turbulence generators. On a full scale vessel, the boundary layer will transition from laminar to turbulent flow a couple of centimeters behind the bow. As a consequence, the boundary layer will be turbulent over essentially the entire hull. On a model this transition would happen at a position considerably further aft relative to its length. To ensure that most of the model boundary layer is turbulent, the flow is tripped by a wire (0.5--0.8\,mm diameter) or a strip of rough sand at a station 5\% of the length behind the forward perpendicular. A bulbous bow receives its own turbulence generator about one third of its length from the tip.
+
+Some model basins prefer a series of studs parallel to the bow contour. Cylindrical studs stick out into the flow and create a turbulent wake behind them. Diameter, height, and separation should follow the guidance given in the ITTC recommended procedures (ITTC, 2017b).
+
+Enforcing a turbulent boundary layer allows us to use the same model--ship correlation line in the computation of the frictional resistance of model and ship (see Chapter~29). It also prevents problems with separation, which is more likely in a laminar boundary layer and may lead to an exaggerated viscous pressure resistance for the model. As a consequence, the performance prediction would fail for the full scale vessel.
+
+\subsection{Loading condition}
+
+\margintitle{Ballast based on volumetric displacement}
+Typically, a model is tested over a range of speeds at different loading conditions (design draft, fully loaded, ballast, etc.). The model is ballasted according to its volumetric displacement for the loading condition in question. Waterline markings on the model are solely for checking heel and trim angles. The distribution of ballast in the model is not important for resistance tests as long as displacement and attitude are correct. However, dynamically similar moments of inertia and centers of gravity must be maintained for maneuvering and seakeeping tests. Ballast must be stored accordingly on the model.
+
+\margintitle{Ballast calculation}
+Calculation of the necessary ballast is straightforward:
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Determine volumetric displacement $V$ for the targeted loading condition, e.g.\ from the ship's curves of form. Equation~\eqref{eq:26-3} provides the relationship between model volume $V_M$ and ship volume $V_S$.
+  \item Weigh the model as built and record its mass $m_M$. This mass should include all the equipment that will be placed on the model during testing. The equipment includes half of the mass of the yoke which connects model and towing carriage (see Figure~29.1).
+  \item Measure the temperature $t_W$ of the tank water at a depth of half the model draft.
+  \item Measure the tank water density $\rho_M$ with a calibrated hydrometer or, if this is not available, use the value from the water properties tables in ITTC (2011).
+  \item Determine the total model mass for the selected loading condition
+  \begin{equation}\label{eq:26-4}
+    \Delta_M = \rho_M V_M
+  \end{equation}
+  \item Compute the ballast mass $m_{\text{ballast}}$ by subtracting the model mass $m_M$ from the total mass $\rho_M V_M$ of the model for the target loading condition
+  \begin{equation}\label{eq:26-5}
+    m_{\text{ballast}} = \Delta_M - m_M
+  \end{equation}
+  \item Adjust the ballast mass if tests are conducted over a longer time period where water temperature and density may change.
+\end{enumerate}
+
+\setcounter{figure}{6}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig26-7-propeller-model}}
+  \caption{The beginnings of a five bladed propeller model. Photo courtesy of Hamburgische Schiffbau-Versuchsanstalt GmbH (HSVA), www.hsva.de}
+  \label{fig:26-7}
+\end{figure}
+
+\subsection{Propeller models}
+
+Fabrication of propeller models requires high precision (Figure~\ref{fig:26-7}). In most cases computer controlled milling machines are used; however, 3D-printing may also be effective. The diameter of model propellers manufactured according to ITTC (2017a) may deviate by at most $\pm 0.1\,\text{mm}$ from its nominal value. Other important propeller parameters like pitch and shape of blade sections also have tight tolerances. The blade surfaces are polished to less than $0.5\,\mu\text{m}$ mean roughness. Turbulence generation is not used on propeller models because it would negatively affect their lift to drag ratio. Relevant Reynolds numbers for the propeller at model scale must be high enough to ensure that the boundary layer flow is mostly turbulent.
+
+\section{Model Basins}
+
+Table~\ref{tab:26-1} lists model basins and their websites. This list is definitely incomplete and my apologies if your favorite institution is missing. Emphasis has been placed on model basins whose websites provide information and photos of their facilities. All reported web links were active in September 2018. The ITTC offers an extensive list of facilities on its website at www.ittc.info. Some of the institutions, like the David Taylor Model Basin in the United States, do not provide a lot of information because they mostly perform classified research for their respective naval forces.
+
+\begin{table}[H]
+  \centering
+  \caption{A selection of model basins around the world, sorted alphabetically according to their commonly used abbreviations}
+  \label{tab:26-1}
+  \footnotesize
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabularx}{\columnwidth}{>{\raggedright\arraybackslash}p{0.36\columnwidth} >{\raggedright\arraybackslash}p{0.20\columnwidth} >{\raggedright\arraybackslash}X}
+    \hline
+    \textbf{Name} & \textbf{Location} & \textbf{Website} \\
+    \hline
+    China Ship Scientific Research Center (CSSRC) & Wuxi, Jiangsu, P.R.\ China & \nolinkurl{www.cssrc.com/} \\
+    David Taylor Model Basin (DTMB), Naval Surface Warfare Center at Carderock & West Bethesda, MD, USA & \nolinkurl{www.navsea.navy.mil/Home/WarfareCenters/NSWCCarderock.aspx} \\
+    Canal de Experiencias Hidrodin\'{a}micas de El Pardo (El Pardo Model Basin) & Madrid, Spain & \nolinkurl{www.cehipar.es/cehiparweb/index.php?lang=english} \\
+    Marine Technology Research Institute (INSEAN) & Rome, Italy & \nolinkurl{www.insean.cnr.it/} \\
+    Hamburg Ship Model Basin (HSVA) & Hamburg, Germany & \nolinkurl{www.hsva.de} \\
+    Korea Research Institute of Ships and Ocean Engineering (KRISO) & Daejeon, South Korea & \nolinkurl{www.kriso.re.kr/eng/} \\
+    Krylov State Research Center & St.\ Petersburg, Russia & \nolinkurl{krylov-center.ru/eng} \\
+    Maritime Research Institute Netherlands (MARIN) & Wageningen, The Netherlands & \nolinkurl{www.marin.nl} \\
+    SINTEF Ocean (formerly Marintek) & Trondheim, Norway & \nolinkurl{www.sintef.no/en/ocean/laboratories2/} \\
+    National Maritime Research Institute (NMRI) & Tokyo, Japan & \nolinkurl{www.nmri.go.jp/index_e.html} \\
+    National Research Council Canada & St.\ John's, Newfoundland, Canada & \nolinkurl{www.nrc-cnrc.gc.ca/eng/solutions/facilities/marine_performance/towing_tank.html} \\
+    QinetiQ Maritime Test Facilities & Haslar, United Kingdom & \nolinkurl{www.qinetiq.com/services-products/maritime/platform-readiness/Pages/maritime-test-facilities.aspx} \\
+    SSPA Sweden AB & Gothenburg, Sweden & \nolinkurl{http://www.sspa.se} \\
+    Schiffbau-Versuchsanstalt Potsdam (SVA) & Potsdam, Germany & \nolinkurl{www.sva-potsdam.de/home.html} \\
+    Vienna Model Basin (SVA) & Vienna, Austria & \nolinkurl{www.sva.at} \\
+    \hline
+  \end{tabularx}
+\end{table}
+
+\subsection*{References}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+ITTC (2011). \textit{Fresh water and seawater properties}. International Towing Tank Conference, Recommended Procedures and Guidelines 7.5-02-01-03. Revision 2.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+ITTC (2017a). \textit{Propeller model accuracy}. International Towing Tank Conference, Recommended Procedures and Guidelines 7.5-01-02-02. Revision 1.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+ITTC (2017b). \textit{Ship models}. International Towing Tank Conference, Recommended Procedures and Guidelines 7.5-01-01-01. Revision 4.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+NIMA (2000). Department of Defense World Geodetic System 1984. Technical Report NIMA TR8350.2, third edition, Amendment 1, National Imagery and Mapping Agency.\par}
+
+\section*{Self Study Problems}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item What are the advantages of conducting a resistance test in a towing tank compared with a resistance test in a cavitation tunnel?
+  \item Why must the rails follow the Earth's curvature?
+  \item What is necessary to conduct model tests with cavitation conditions similar to the full scale vessel?
+  \item Which geometric property of a hull determines how much ballast must be added to a ship model before testing?
+  \item Research the dimensions of the towing tank of the Vienna Model Basin.
+\end{enumerate}
+
+\end{document}

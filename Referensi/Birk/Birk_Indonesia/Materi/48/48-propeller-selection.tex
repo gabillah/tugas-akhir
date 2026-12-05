@@ -1,0 +1,566 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+% ============================================================================
+%  BAB 48 -- PROPELLER DESIGN PROCESS  (satu file untuk seluruh bab)
+%  Disalin dari ch_48 (18 halaman PDF): 48.1--48.5, Learning Objectives,
+%  Tabel 48.1--48.4, Gambar 48.1--48.10, Persamaan 48.1--48.19, References,
+%  Self Study Problems.
+%  Dapat dikompilasi sendiri (XeLaTeX) atau lewat ../../main.tex
+% ============================================================================
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{48}   % aktif hanya jika file ini dikompilasi sendiri
+\propSetupSelection
+
+% =========================================================================
+%  BAB 48 -- PROSES PERANCANGAN PROPELER
+% =========================================================================
+% Nomor bab disamakan dengan PDF sumber (Chapter 48), sehingga \chapter menghasilkan "BAB 48".
+\setcounter{chapter}{47}
+\chapter{Proses Perancangan Propeler}
+% Header halaman bab ini (makro global, lihat preamble.tex)
+\hdrBab{48}
+
+Setelah estimasi tahanan kapal dan parameter interaksi lambung--propeler selesai dilakukan, sebuah propeler harus dipilih sebelum daya propulsi untuk suatu kapal dapat ditentukan. Sebagai langkah pertama dalam proses perancangan propeler, karakteristik dasar dipilih berdasarkan data seri propeler. Setelah itu, rincian rancangan propeler ditentukan dengan perangkat komputasi tambahan seperti program garis angkat (\textit{lifting line}) dan permukaan angkat (\textit{lifting surface}) propeler. Pada bab ini dan bab berikutnya, kita mempelajari langkah pertama dalam proses perancangan propeler dan mendefinisikan karakteristik utama propeler berdasarkan data seri-B Wageningen (\textit{Wageningen B-series}). Di sini, dibahas tujuan-tujuan yang mendasari proses pemilihan serta diuraikan perangkat dasar yang digunakan. Contoh lengkapnya diberikan pada bab berikutnya.
+
+\section*{Tujuan Pembelajaran}
+
+Pada akhir bab ini mahasiswa diharapkan mampu:
+\begin{itemize}
+  \item memahami dan menyiapkan tugas perancangan propeler
+  \item menghitung konstanta desain yang diperlukan
+  \item memahami proses penyelarasan lambung--propeler
+  \item menemukan kombinasi optimum karakteristik propeler untuk kebutuhan gaya dorong atau daya yang diberikan
+\end{itemize}
+
+% =========================================================================
+%  [48.1 Tugas Perancangan dan Penyiapan Masukan]
+% =========================================================================
+\section{Tugas Perancangan dan Penyiapan Masukan}
+
+\margintitle{Tugas perancangan dasar}
+Persoalan perancangan propeler dapat dibagi menjadi dua kelompok:
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=2pt]
+  \item persoalan perancangan diameter optimum, dan
+  \item persoalan perancangan laju putaran optimum.
+\end{enumerate}
+
+Pada kelompok pertama (i) laju putaran diketahui, dan kita mencari diameter optimum yang memaksimalkan efisiensi propeler. Pada kelompok kedua (ii) diameter diketahui, dan kita mencari laju putaran terbaik. Di dalam masing-masing kelompok terdapat dua subkategori, bergantung pada apakah daya hantar (\textit{delivered power}) $P_D$ atau gaya dorong (\textit{thrust}) $T$ yang diberikan sebagai masukan. Tabel~\ref{tab:tasks} merangkum empat tugas dasar perancangan propeler. Perhatikan bahwa jumlah daun $Z$ dan rasio luas terbentang (\textit{expanded area ratio}) $A_E/A_0$ tidak tercantum di dalamnya. Jumlah daun $Z$ dipilih untuk menjauhkan frekuensi pribadi propeler, poros, dan mesin dari resonansi. Rasio luas terbentang $A_E/A_0$ ditentukan oleh kriteria kavitasi yang sesuai (lihat Bab~46). Selain $Z$ dan $A_E/A_0$, masukan untuk suatu tugas perancangan propeler terdiri atas kombinasi kecepatan maju (\textit{speed of advance}) $v_A$, gaya dorong $T$ atau daya hantar $P_D$, serta laju putaran $n$ atau diameter $D$. Parameter yang belum diketahui, yaitu rasio pitch--diameter $P/D$ serta diameter $D$ atau laju putaran $n$, dipilih untuk menghasilkan efisiensi air terbuka (\textit{open water efficiency}) $\eta_O$ setinggi mungkin. Bagaimana cara menentukannya akan dibahas di bawah ini.
+
+\begin{table}[!t]
+  \centering
+  \caption{Empat tugas dasar perancangan propeler}
+  \label{tab:tasks}
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.35}
+  \begin{tabular}{@{}c c l c l c c@{}}
+    \hline
+    & Tugas & \multicolumn{2}{l}{diketahui} & \multicolumn{2}{l}{dicari} & konstanta desain\\
+    \hline
+    \multirow{6}{*}{\rotatebox{90}{\parbox{2.6cm}{\centering diameter\\optimum}}}
+    & \multirow{3}{*}{\textbf{1}} & daya hantar & $P_D$ & diameter & $D$ &
+      \multirow{3}{*}{$\displaystyle\left[\frac{K_Q}{J^5}\right]=\frac{P_D\, n^2\,\eta_R}{2\pi\,\rho\, v_A^5}$}\\
+    & & kecepatan maju & $v_A$ & rasio pitch--diameter & $P/D$ & \\
+    & & laju putaran & $n$ & efisiensi air terbuka & $\eta_O$ & \\
+    \cline{2-7}
+    & \multirow{3}{*}{\textbf{2}} & gaya dorong & $T$ & diameter & $D$ &
+      \multirow{3}{*}{$\displaystyle\left[\frac{K_T}{J^4}\right]=\frac{T\, n^2}{\rho\, v_A^4}$}\\
+    & & kecepatan maju & $v_A$ & rasio pitch--diameter & $P/D$ & \\
+    & & laju putaran & $n$ & efisiensi air terbuka & $\eta_O$ & \\
+    \hline
+    \multirow{6}{*}{\rotatebox{90}{\parbox{2.6cm}{\centering laju putaran\\optimum}}}
+    & \multirow{3}{*}{\textbf{3}} & daya hantar & $P_D$ & laju putaran & $n$ &
+      \multirow{3}{*}{$\displaystyle\left[\frac{K_Q}{J^3}\right]=\frac{P_D\,\eta_R}{2\pi\,\rho\, D^2\, v_A^3}$}\\
+    & & kecepatan maju & $v_A$ & rasio pitch--diameter & $P/D$ & \\
+    & & diameter & $D$ & efisiensi air terbuka & $\eta_O$ & \\
+    \cline{2-7}
+    & \multirow{3}{*}{\textbf{4}} & gaya dorong & $T$ & laju putaran & $n$ &
+      \multirow{3}{*}{$\displaystyle\left[\frac{K_T}{J^2}\right]=\frac{T}{\rho\, D^2\, v_A^2}$}\\
+    & & kecepatan maju & $v_A$ & rasio pitch--diameter & $P/D$ & \\
+    & & diameter & $D$ & efisiensi air terbuka & $\eta_O$ & \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\margintitle{Margin layanan}
+Daya hantar $P_D$ dan gaya dorong $T$ umumnya ditentukan untuk kondisi uji coba pelayaran (trial) (air tenang dan dalam, tanpa angin, tanpa arus). Untuk keperluan perancangan propeler, $P_D$ dan $T$ harus diperbesar dengan suatu margin layanan (\textit{service margin}) $s_M$.
+\begin{equation}\label{eq:service}
+  T_{\text{service}} \;=\; (1 + s_M)\, T \qquad\qquad P_{D_{\text{service}}} \;=\; (1 + s_M)\, P_D
+\end{equation}
+Margin layanan atau margin laut memperhitungkan kenaikan tahanan kapal selama beroperasi. Seiring waktu, pengotoran biologis (\textit{fouling}) akan memperkasar permukaan lambung dan meningkatkan tahanan geseknya. Hal ini juga akan meningkatkan fraksi arus ikut (\textit{wake}). Angin, arus, dan gelombang juga akan menambah tahanan. Apabila propeler secara keliru dioptimalkan untuk kondisi uji coba pelayaran (trial), propeler tersebut akan memiliki pitch yang terlalu besar. Akibatnya, mesin mungkin tidak dapat mencapai laju putaran desainnya selama operasi normal.
+
+Besarnya margin layanan sebagian besar bergantung pada pilihan perancang. Margin ini dipengaruhi oleh
+\begin{itemize}
+  \item preferensi pemilik kapal
+  \item wilayah operasi yang dituju
+  \item ukuran dan jenis pelayaran kapal
+\end{itemize}
+
+Tahanan sebuah kapal akan lebih tinggi daripada tahanan air tenang bahkan selama operasi normal dalam cuaca baik. Angin, gelombang, dan arus dapat menyebabkan tahanan meningkat sebesar 15\%--35\%. Dalam kondisi gelombang haluan dan cuaca buruk kenaikannya bisa jauh lebih besar lagi; namun, kapal tetap akan berlayar lebih lambat untuk menghindari kerusakan pada strukturnya. Pola cuaca khas turut memengaruhi besarnya margin. Pelayaran musim dingin di Atlantik Utara yang berombak besar antara Eropa dan Amerika Utara memerlukan margin layanan yang lebih tinggi dibandingkan operasi di Laut Mediterania yang lebih tenang. Di satu sisi, margin yang lebih kecil mungkin sudah memadai untuk kapal-kapal besar karena kapal tersebut tidak terlalu terpengaruh oleh angin dan gelombang. Di sisi lain, tahanan gesek merupakan komponen tahanan terbesar bagi kapal-kapal besar dan lambat. Oleh karena itu, peningkatan kekasaran permukaan akibat pengotoran lambung (\textit{fouling}) akan memberikan dampak negatif yang secara relatif lebih besar dibandingkan pada kapal peti kemas cepat yang tahanan gelombangnya merupakan porsi tahanan yang cukup besar. Pengotoran biologis laut dapat menyebabkan peningkatan tahanan gesek sebesar 25\%--50\% bergantung pada lapisan cat lambung dan interval pengedokan. Kapal-kapal yang berlayar dengan jadwal ketat, seperti kapal peti kemas dan feri, mungkin memerlukan margin yang lebih besar agar dapat mengejar keterlambatan waktu.
+
+Singkatnya, penting agar gaya dorong $T$ dan daya hantar $P_D$ mencerminkan kondisi layanan, bukan kondisi uji coba pelayaran (trial). Praktik yang berlaku saat ini adalah menyesuaikan estimasi uji coba pelayaran (trial) dengan suatu margin layanan. Margin layanan merupakan pendekatan yang masih kasar mengingat besarnya upaya yang dicurahkan untuk memperkirakan, mengukur, dan menghitung tahanan kapal serta parameter interaksi lambung--propeler. Banyak kapal boleh dikatakan berlayar melintasi samudra dengan daya mesin yang kurang termanfaatkan secara penuh. ITTC menambahkan sebuah manual ke dalam kumpulan prosedur yang direkomendasikannya dengan tujuan menjadikan estimasi margin layanan lebih rasional, ITTC (2008). Lihat pula metode yang diusulkan oleh Stasiak (2004).
+
+\margintitle{Margin mesin}
+Pabrikan mesin menyediakan nilai daya kontinu maksimum (\textit{maximum continuous rating}, $MCR$) dan laju putaran $n$ yang bersesuaian untuk mesin mereka. Daya kontinu maksimum adalah daya rem (\textit{brake power}) yang dapat dihasilkan mesin selama pengoperasian berkepanjangan. $MCR$ dan $n$ suatu mesin dapat disesuaikan dalam batas yang sempit. Daya rem yang digunakan untuk pemilihan propeler lazimnya 10\% hingga 15\% lebih rendah daripada $MCR$. Margin mesin (\textit{engine margin}) ini memungkinkan pengoperasian mesin dengan keekonomisan bahan bakar yang lebih baik selama operasi normal dan menyediakan cadangan daya untuk olah gerak serta cuaca buruk. Margin ini ditambahkan di atas margin layanan.
+
+\margintitle{Konstanta desain}
+Data masukan yang tersedia digabungkan menjadi suatu konstanta desain tak-berdimensi yang khas untuk setiap tugas. Konstanta ini memungkinkan kita menemukan titik gerak sendiri (\textit{self propulsion point}). Pada dasarnya proses ini sama dengan proses yang kita gunakan selama prediksi daya skala penuh (lihat Subbab~44.2).
+
+% =========================================================================
+%  [48.2 Pemilihan Diameter Optimum]
+% =========================================================================
+\section{Pemilihan Diameter Optimum}
+
+\margintitle{Tugas pemilihan diameter optimum}
+Marilah kita bahas terlebih dahulu tugas pemilihan diameter optimum. Pada kelompok (i) laju putaran $n$ harus ditentukan terlebih dahulu. Ada dua skenario yang umum terjadi:
+\begin{itemize}
+  \item Pemilik kapal telah mengoperasikan kapal-kapal dengan tipe dan ukuran yang serupa. Pemilik dapat mensyaratkan bahwa kapal baru harus menggunakan mesin yang sama seperti kapal yang sudah ada. Hal ini akan menyederhanakan pelatihan awak kapal dan pengelolaan, serta dapat menurunkan biaya perawatan.
+  \item Estimasi awal kebutuhan daya telah diselesaikan dengan mengasumsikan data propeler yang diinginkan. Sebuah mesin dipilih terlebih dahulu berdasarkan estimasi daya hantar tersebut.
+\end{itemize}
+
+% -------------------------------------------------------------------------
+\subsection{Tugas perancangan propeler 1}
+
+\margintitle{Tugas 1, diketahui: $P_D, v_A, n$\quad dicari: $D, P/D, \eta_O$}
+Selain laju putaran $n$, kita harus mengetahui daya hantar $P_D$ dan kecepatan maju $v_A$ (lihat Tabel~\ref{tab:tasks}). Daya hantar dapat diturunkan dari daya rem melalui efisiensi mekanis atau efisiensi poros: $P_D = P_B\eta_S$. Daya hantar dan laju putaran juga menentukan torsi propeler yang tersedia pada kondisi di belakang lambung (\textit{behind condition}).
+\begin{equation}\label{eq:Q}
+  Q \;=\; \frac{P_D}{2\,\pi\, n}
+\end{equation}
+Dengan menggunakan efisiensi rotatif relatif (34.19) diperoleh torsi $Q_O$ untuk kondisi air terbuka:
+\begin{equation}\label{eq:QO}
+  Q_O \;=\; Q\,\eta_R
+\end{equation}
+Langkah berikutnya adalah mencari propeler yang menyerap torsi ini pada kombinasi kecepatan maju dan laju putaran yang diberikan.
+
+\margintitle{Konstanta desain untuk tugas 1}
+Torsi yang diserap oleh propeler dinyatakan dalam koefisien torsi $K_Q$ pada diagram air terbuka:
+\begin{equation}\label{eq:KQ}
+  K_Q \;=\; \frac{Q_O}{\rho\, n^2\, D^5}
+\end{equation}
+Dalam persamaan ini kita belum mengetahui diameter propeler $D$. Membagi Persamaan (\ref{eq:KQ}) dengan pangkat lima dari rasio maju $J = v_A/(nD)$ menghilangkan diameter dari ruas kanan:
+\begin{equation}\label{eq:KQJ5}
+  \frac{K_Q}{J^5} \;=\; \frac{\dfrac{Q_O}{\rho\, n^2\, D^5}}{J^5}
+  \;=\; \frac{\dfrac{Q_O}{\rho\, n^2\, D^5}}{\left(\dfrac{v_A}{n\, D}\right)^{5}}
+  \;=\; \frac{Q_O\, n^5\, D^5}{\rho\, n^2\, D^5\, v_A^5}
+  \;=\; \frac{Q_O\, n^3}{\rho\, v_A^5}
+\end{equation}
+Bentuk terakhir pada Persamaan (\ref{eq:KQJ5}) telah diketahui nilainya. Persamaan (\ref{eq:QO}) dan (\ref{eq:Q}) menggantikan torsi air terbuka dengan daya hantar dan efisiensi rotatif relatif $\eta_R$. Hasilnya adalah konstanta desain tak-berdimensi untuk tugas 1:
+\begin{equation}\label{eq:dc1}
+  \left[\frac{K_Q}{J^5}\right] \;=\; \frac{P_D\, n^2\,\eta_R}{2\pi\,\rho\, v_A^5}
+\end{equation}
+Menetapkan efisiensi rotatif relatif sama dengan satu merupakan suatu pilihan apabila estimasi yang baik untuk nilai tersebut tidak tersedia.
+
+\margintitle{Data contoh}
+Penyelesaian tugas perancangan propeler 1 diilustrasikan berdasarkan himpunan data yang diberikan pada Tabel~\ref{tab:input1}. Data masukan harus dikonversi secara cermat ke dalam satu set satuan $SI$ yang konsisten:
+\begin{itemize}
+  \item daya hantar $P_D = 23\,400.00$ kW$= 23\,400\,000$ W,
+  \item laju putaran $n = 108.0$ rpm$= 1.8$ s$^{-1}$, dan
+  \item kecepatan kapal $v_S = 21.3$ kn $= 10.958$ m/s.
+\end{itemize}
+Kecepatan maju tidak ditentukan secara langsung, tetapi dapat kita hitung dari kecepatan kapal dan fraksi arus ikut.
+\[
+  v_A \;=\; (1 - w)\, v_S \;=\; (1 - 0.24)\; 10.958\ \text{m/s} \;=\; 8.295\ \text{m/s}
+\]
+
+\setcounter{table}{1}
+\begin{table}[H]
+  \centering
+  \caption{Data masukan untuk mengilustrasikan tugas 1: pemilihan diameter propeler optimum berdasarkan daya hantar, kecepatan maju, dan laju putaran}
+  \label{tab:input1}
+  \begin{tabular}{@{}rl@{}}
+    \hline
+    \multicolumn{2}{c}{\textbf{Data kapal contoh -- Tugas 1}}\\
+    \hline
+    jumlah daun & $Z = 4$\\
+    rasio luas terbentang & $A_E/A_0 = 0.85$\\
+    daya hantar (layanan) & $P_D = 23\,400.00$ kW\\
+    laju putaran & $n = 108.00$ rpm\\
+    kecepatan kapal desain & $v_S = 21.30$ kn\\
+    fraksi arus ikut & $w = 0.243$\\
+    efisiensi rotatif relatif & $\eta_R = 1.03$\\
+    massa jenis air laut (pada 15\,$^{\circ}$C) & $\rho = 1026.021$ kg/m$^3$\\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig48-1}}
+  \caption{Tugas perancangan 1 -- Masukan: diagram air terbuka untuk propeler seri-B Wageningen dengan $Z = 4$ dan $A_E/A_0 = 0.85$ yang diturunkan dari polinomial $K_T$ dan $K_Q$ (47.1) dan (47.2). Kurva koefisien torsi $10K_Q$ dipertegas}
+  \label{fig:input1}
+\end{figure}
+
+\margintitle{Langkah 1: konstanta desain}
+Berdasarkan data masukan di atas, Persamaan (\ref{eq:dc1}) menghasilkan nilai konstanta desain untuk tugas 1.
+\begin{equation}\label{eq:dc1val}
+  \left[\frac{K_Q}{J^5}\right] \;=\; \frac{P_D\, n^2\,\eta_R}{2\pi\,\rho\, v_A^5}
+  \;=\; \frac{23400000\ \text{W}\cdot\bigl(1.8\ \text{s}^{-1}\bigr)^2\cdot 1.03}{2\pi\; 1026.021\ \text{kg m}^{-3}\cdot\bigl(8.295\ \text{m/s}\bigr)^5}
+  \;=\; 0.30846
+\end{equation}
+Periksalah satuannya untuk memastikan bahwa konstanta desain tersebut tak-berdimensi. Konstanta desain untuk tugas 1 mengukur seberapa besar torsi yang tersedia untuk memutar propeler.
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig48-2}}
+  \caption{Tugas perancangan 1 -- Langkah 2: menentukan titik gerak sendiri $\circ$ tempat propeler menyerap daya hantar yang ditetapkan oleh konstanta desain $[K_Q/J^5]$ dari Persamaan (\ref{eq:dc1val})}
+  \label{fig:step2}
+\end{figure}
+
+\margintitle{Langkah 2: titik gerak sendiri}
+Dengan konstanta desain ini, titik gerak sendiri dapat diestimasi untuk propeler tertentu. Tentu saja kita belum memiliki propeler spesifik, namun kita memiliki diagram air terbuka untuk propeler seri-B B4-85 (Gambar~\ref{fig:input1}). Kurva-kurva tersebut merepresentasikan enam propeler dengan rasio pitch--diameter yang bervariasi, tetapi semuanya memiliki empat daun dan rasio luas terbentang sebesar $A_E/A_0 = 0.85$. Kurva koefisien torsi dipertegas pada Gambar~\ref{fig:input1} karena kurva tersebut menyatakan torsi yang dibutuhkan untuk memutar propeler sebagai fungsi dari rasio maju $J$. Hal ini setara dengan menyatakan bahwa propeler menyerap daya hantar sebesar $2\pi\, n\, Q_O$.
+
+Torsi tak-berdimensi yang tersedia bagi propeler diperoleh dengan mengalikan nilai konstanta desain (\ref{eq:dc1val}) dengan $J^5$.
+\begin{equation}\label{eq:avail}
+  10\, K_{Q_{\text{available}}} \;=\; 10\left[\frac{K_Q}{J^5}\right] J^5 \;=\; 3.0846\, J^5 \qquad \text{kurva torsi tersedia}
+\end{equation}
+Kita menghitung $10K_{Q_{\text{available}}}$ untuk sejumlah nilai rasio maju dan memplot hasilnya sebagai kurva ke dalam diagram air terbuka (Gambar~\ref{fig:step2}). Jangan lupa bahwa dalam sebagian besar kasus diagram air terbuka menampilkan sepuluh kali koefisien torsi! Perpotongan antara kurva torsi tersedia dan keenam kurva torsi air terbuka merepresentasikan titik-titik gerak sendiri. Titik-titik tersebut ditandai dengan lingkaran $\circ$ pada Gambar~\ref{fig:step2}. Pada titik-titik gerak sendiri, torsi dari poros propeler berada dalam kesetimbangan dengan torsi yang dibutuhkan propeler untuk berputar.
+
+Salah satu dari keenam propeler tersebut merupakan solusi yang mungkin bagi persoalan perancangan kita. Sebagai contoh, untuk rasio pitch--diameter $P/D = 0.8$, titik perpotongannya berada pada rasio maju $J_{0.8} = 0.5775$. Dari rasio maju $J_{0.8}$ kita dapat menghitung diameter propeler $D_{0.8}$ yang belum diketahui.
+\[
+  J_{0.8} \;=\; \frac{v_A}{n\, D_{0.8}} \;\longrightarrow\; D_{0.8} \;=\; \frac{v_A}{n\, J_{0.8}} \;=\; \frac{8.295\ \text{m/s}}{1.8\ \text{s}^{-1}\cdot 0.5775} \;=\; 7.979\ \text{m}
+\]
+Efisiensi air terbuka propeler dengan $P/D = 0.8$ pada $J_{0.8} = 0.5775$ adalah 0.5982. Nilai tersebut tidak selalu buruk; namun, tujuan kita adalah menemukan rasio pitch--diameter yang akan memaksimalkan efisiensi. Oleh karena itu, diperlukan pemeriksaan terhadap efisiensi air terbuka yang dapat dicapai.
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig48-3}}
+  \caption{Tugas perancangan 1 -- Langkah 3: menentukan efisiensi air terbuka $\times$ untuk titik-titik gerak sendiri $\circ$}
+  \label{fig:step3}
+\end{figure}
+
+\margintitle{Langkah 3: efisiensi air terbuka}
+Pada Gambar~\ref{fig:step3} efisiensi air terbuka ditandai dengan tanda silang $\times$ untuk setiap titik gerak sendiri. Dari titik-titik tersebut, efisiensi air terbuka tertinggi dicapai untuk $P/D = 1.0$.
+
+\margintitle{Langkah 4: kurva bantu}
+Efisiensi air terbuka terbaik tampaknya berada pada suatu rasio pitch--diameter di antara $P/D = 0.8$ dan 1.0. Kita menggambar kurva interpolasi melalui keenam titik efisiensi air terbuka $\times$ (lihat Gambar~\ref{fig:step4}). Kurva ini terkadang disebut kurva bantu (\textit{auxiliary curve}). Kurva ini merepresentasikan efisiensi air terbuka yang dapat dicapai untuk himpunan propeler B4-85 ini dan konstanta desain yang diberikan (\ref{eq:dc1val}).
+
+\margintitle{Langkah 5: propeler optimum}
+Nilai maksimum kurva bantu menandai efisiensi air terbuka tertinggi yang dapat dicapai untuk himpunan data yang dipilih. Gambar~\ref{fig:step5} menunjukkan nilai optimum pada $\eta_O = 0.6051$ beserta titik gerak sendiri yang bersesuaian $\square$ dan rasio maju optimum $J = 0.6202$. Rasio maju optimum menghasilkan diameter optimum sebesar
+\[
+  D_O \;=\; \frac{v_A}{n\, J} \;=\; \frac{8.295\ \text{m/s}}{1.8\ \text{s}^{-1}\cdot 0.6202} \;=\; 7.430\ \text{m}
+\]
+
+\setcounter{figure}{3}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig48-4}}
+  \caption{Tugas perancangan 1 -- Langkah 4: menggambar kurva bantu melalui nilai-nilai efisiensi air terbuka}
+  \label{fig:step4}
+\end{figure}
+
+\setcounter{figure}{4}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig48-5}}
+  \caption{Tugas perancangan 1 -- Hasil: propeler optimum ditentukan oleh nilai maksimum kurva bantu}
+  \label{fig:step5}
+\end{figure}
+
+Diameter ini hanya optimum untuk kondisi air terbuka. Diameter propeler optimum untuk kondisi di belakang lambung adalah 2\%--5\% lebih kecil. Kita akan kembali membahas persoalan ini pada bab berikutnya.
+
+\setcounter{table}{2}
+\begin{table}[H]
+  \centering
+  \caption{Hasil untuk contoh tugas pemilihan propeler 1}
+  \label{tab:result1}
+  \begin{tabular}{@{}rl@{}}
+    \hline
+    \multicolumn{2}{c}{\textbf{Data propeler air terbuka optimum -- Tugas 1}}\\
+    \hline
+    jumlah daun & $Z = 4$\\
+    rasio luas terbentang & $A_E/A_0 = 0.85$\\
+    daya hantar (layanan) & $P_D = 23\,400.00$ kW\\
+    laju putaran & $n = 108.00$ rpm\\
+    rasio maju & $J = 0.6202$\\
+    rasio pitch--diameter & $P/D = 0.9227$\\
+    efisiensi air terbuka & $\eta_O = 0.6051$\\
+    diameter optimum & $D_O = 7.43$ m\\
+    \hline
+  \end{tabular}
+\end{table}
+
+Rasio pitch--diameter propeler optimum harus dicari melalui interpolasi di antara kurva-kurva koefisien torsi. Sebuah kurva $10K_Q$ digambarkan melalui titik gerak sendiri $\square$ dari propeler optimum. Gambar~\ref{fig:step5} memperlihatkan bahwa rasio pitch--diameter optimum adalah $P/D = 0.9227$. Tabel~\ref{tab:result1} merangkum karakteristik propeler optimum berdasarkan masukan dari Tabel~\ref{tab:input1}.
+
+\margintitle{Langkah berikutnya}
+Pada tugas perancangan propeler 1 kita menyelaraskan torsi propeler dengan torsi yang tersedia. Tidak ada jaminan bahwa propeler optimum yang dihasilkan menghasilkan gaya dorong yang cukup untuk mencapai kecepatan desain. Oleh sebab itu, gaya dorong yang dibangkitkan oleh propeler optimum harus diperiksa terhadap gaya dorong yang dibutuhkan oleh kapal dalam tugas perancangan yang menggunakan daya hantar sebagai masukan. Apabila gaya dorong yang dihasilkan tidak mencukupi, laju putaran harus diturunkan atau daya yang tersedia harus ditingkatkan.
+
+Selain itu, nilai awal rasio luas terbentang harus diperiksa terhadap batas kavitasi yang sesuai. Rasio luas terbentang yang lebih besar harus dipilih jika batas tersebut terlampaui. Demi keringkasan, langkah-langkah ini dilewati di sini, tetapi akan kita lakukan pada contoh-contoh di bab berikutnya.
+
+% -------------------------------------------------------------------------
+\subsection{Tugas perancangan propeler 2}
+
+\margintitle{Tugas 2, diketahui: $T, v_A, n$\quad dicari: $D, P/D, \eta_O$}
+Tugas perancangan propeler kedua menggunakan masukan yang sama seperti tugas 1, kecuali bahwa daya hantar diganti dengan gaya dorong layanan $T$ yang dibutuhkan. Karena propeler akhir menghasilkan tepat gaya dorong yang dibutuhkan kapal, pemeriksaan terhadap kecepatan kapal sebagaimana disebutkan sebelumnya tidak lagi diperlukan. Namun, kita tetap harus memilih mesin yang mampu menghasilkan torsi yang diperlukan pada laju putaran yang dipilih.
+
+\margintitle{Konstanta desain untuk tugas 2}
+Karena gaya dorong diketahui, konstanta desain didasarkan pada definisi koefisien gaya dorong $K_T$. Persamaan tersebut dibagi dengan pangkat empat dari rasio maju untuk menghilangkan diameter $D$ yang belum diketahui.
+\begin{equation}\label{eq:dc2}
+  \left[\frac{K_T}{J^4}\right] \;=\; \frac{\dfrac{T}{\rho\, n^2\, D^4}}{J^4}
+  \;=\; \frac{\dfrac{T}{\rho\, n^2\, D^4}}{\dfrac{v_A^4}{n^4\, D^4}}
+  \;=\; \frac{T\, n^2}{\rho\, v_A^4}
+\end{equation}
+Kita menggunakan kembali data masukan dari tugas 1, tetapi mengganti daya hantar $P_D$ pada Tabel~\ref{tab:input1} dengan estimasi gaya dorong untuk kondisi layanan.
+
+\setcounter{figure}{5}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig48-6}}
+  \caption{Tugas perancangan 2 -- Hasil: propeler optimum ditentukan oleh nilai maksimum kurva bantu}
+  \label{fig:task2res}
+\end{figure}
+
+\begin{equation}\label{eq:48-T}
+  T \;=\; 1762.35\ \text{kN} \qquad\qquad \text{masukan baru untuk tugas 2}
+\end{equation}
+Konstanta desain yang dihasilkan memberikan kurva gaya dorong yang dibutuhkan untuk data contoh tersebut.
+\[
+  K_{T_{\text{required}}} \;=\; \left[\frac{K_T}{J^4}\right] J^4 \;=\; 1.1755\, J^4 \qquad \text{kurva gaya dorong yang dibutuhkan}
+\]
+
+\margintitle{Titik gerak sendiri untuk tugas 2}
+Titik-titik gerak sendiri kini ditentukan oleh perpotongan antara kurva gaya dorong yang dibutuhkan dan kurva-kurva $K_T$ propeler dalam diagram air terbuka. Alih-alih menampilkan seluruh langkah antara dalam proses tersebut, Gambar~\ref{fig:task2res} menyajikan hasil akhirnya. Perhatikan bahwa berbeda dengan Gambar~\ref{fig:step5} dari tugas 1, garis penuh sekarang merupakan kurva koefisien gaya dorong $K_T$. Pembaca hendaknya menyelesaikan proses ini sebagai latihan.
+
+Meskipun himpunan data yang konsisten telah digunakan baik untuk tugas 1 maupun tugas 2, tidak perlu heran apabila hasilnya sedikit berbeda di antara kedua tugas tersebut. Menentukan letak maksimum kurva bantu secara tepat memang sulit karena kurva tersebut dapat berbentuk cukup datar di sekitar titik gerak sendiri. Selain itu, kita bekerja dengan kurva gaya dorong dan torsi yang diturunkan dari polinomial regresi. Polinomial tersebut sendiri dihasilkan melalui perataan kurva (\textit{fairing}) yang ekstensif terhadap data air terbuka yang tersedia (Oosterveld dan van Oossanen, 1975). Dalam contoh kita, efisiensi sedikit lebih tinggi untuk propeler dari tugas 2. Diameternya 1\% lebih besar dan rasio pitch--diameternya 2\% lebih kecil (lihat Tabel~\ref{tab:result2}).
+
+\setcounter{table}{3}
+\begin{table}[H]
+  \centering
+  \caption{Hasil untuk contoh tugas pemilihan propeler 2}
+  \label{tab:result2}
+  \begin{tabular}{@{}rl@{}}
+    \hline
+    \multicolumn{2}{c}{\textbf{Data propeler air terbuka optimum -- Tugas 2}}\\
+    \hline
+    jumlah daun & $Z = 4$\\
+    rasio luas terbentang & $A_E/A_0 = 0.85$\\
+    gaya dorong (layanan) & $T = 1762.35$ kN\\
+    laju putaran & $n = 108.00$ rpm\\
+    rasio maju & $J = 0.6146$\\
+    rasio pitch--diameter & $P/D = 0.9060$\\
+    efisiensi air terbuka & $\eta_O = 0.6070$\\
+    diameter optimum & $D_O = 7.498$ m\\
+    daya hantar yang dibutuhkan & $P_D = 23\,394.60$ kW\\
+    \hline
+  \end{tabular}
+\end{table}
+
+% =========================================================================
+%  [48.3 Pemilihan Laju Putaran Optimum]
+% =========================================================================
+\section{Pemilihan Laju Putaran Optimum}
+
+Tugas perancangan propeler 3 dan 4 masing-masing mencerminkan tugas perancangan 1 dan 2. Namun, kini diameter $D$ yang diketahui, bukan laju putaran. Oleh karena itu, tujuannya adalah menemukan kombinasi laju putaran $n$ dan rasio pitch--diameter $P/D$ yang menghasilkan efisiensi $\eta_O$ terbaik.
+
+Estimasi awal diameter $D$ dapat diperoleh dengan dua cara:
+\begin{itemize}
+  \item Pada tahap awal perancangan, diameter dapat diestimasi dari rumus-rumus regresi. Lihat Subbab~46.2, halaman~553 dan Persamaan~(46.2) untuk beberapa contohnya.
+  \item Setelah gambar garis-garis lambung awal dibuat, bentuk buritan menentukan diameter terbesar yang mungkin digunakan sebagai titik awal. Perhatikan celah bebas (\textit{clearance})! Celah bebas vertikal minimum antara ujung daun propeler dan permukaan lambung sebesar 25\% harus dipertimbangkan. Kapal-kapal berukuran lebih kecil dapat menggunakan poros miring sehingga cakram propeler mencapai bagian di bawah garis dasar (\textit{baseline}). Namun, kapal niaga berukuran besar mempertahankan jarak bebas sekitar 3\% dari diameter terhadap garis dasar. Hal ini melindungi propeler dan menyederhanakan prosedur pengedokan.
+\end{itemize}
+
+% -------------------------------------------------------------------------
+\subsection{Tugas perancangan propeler 3}
+
+\margintitle{Tugas 3, diketahui: $P_D, v_A, D$\quad dicari: $n, P/D, \eta_O$}
+Pada tugas perancangan propeler 3 kita kembali memulai dengan daya hantar $P_D$ sebagai representasi torsi yang tersedia. Diameter $D = 7.430$ m menggantikan laju putaran dalam daftar masukan yang diperlukan. Data selebihnya diambil dari Tabel~\ref{tab:input1}.
+
+\margintitle{Konstanta desain untuk tugas 3}
+Berdasarkan koefisien torsi
+\begin{equation}\label{eq:KQ3}
+  K_Q \;=\; \frac{Q_O}{\rho\, n^2\, D^5} \;=\; \frac{P_D\,\eta_R}{2\pi\,\rho\, n^3\, D^5}
+\end{equation}
+kita menurunkan konstanta desain untuk tugas 3. Laju putaran $n$ yang belum diketahui dihilangkan dengan membagi Persamaan (\ref{eq:KQ3}) di atas dengan $J^3$.
+
+\setcounter{figure}{6}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig48-7}}
+  \caption{Tugas perancangan 3 -- Hasil: propeler optimum ditentukan oleh nilai maksimum kurva bantu}
+  \label{fig:task3res}
+\end{figure}
+
+\begin{equation}\label{eq:dc3}
+  \left[\frac{K_Q}{J^3}\right] \;=\; \frac{\dfrac{P_D}{2\pi\,\rho\, n^3\, D^5}}{\dfrac{v_A^3}{n^3\, D^3}} \;=\; \frac{P_D\,\eta_R}{2\pi\,\rho\, D^2\, v_A^3}
+\end{equation}
+Kurva torsi tersedia dinyatakan oleh suatu polinomial kubik.
+\begin{equation}\label{eq:avail3}
+  10\, K_{Q_{\text{available}}} \;=\; 10\left[\frac{K_Q}{J^3}\right] J^3 \;=\; 1.1866\, J^3
+\end{equation}
+
+\margintitle{Titik gerak sendiri untuk tugas 3}
+Gambar~\ref{fig:task3res} memperlihatkan polinomial (\ref{eq:avail3}) dan titik-titik gerak sendiri pada perpotongannya dengan kurva torsi air terbuka $10K_Q$. Efisiensi air terbuka maksimum yang dapat dicapai menandai rasio maju optimum $J = 0.6851$. Nilai ini sekitar 10\% lebih tinggi daripada hasil pada tugas 1 meskipun daya hantarnya sama dengan tugas 1 dan kita menggunakan diameter hasil tugas 1, yakni $D = 7.430$ m, sebagai masukan. Rasio pitch--diameternya juga lebih tinggi. Sebagai konsekuensi dari rasio maju yang lebih tinggi, laju putaran optimum $n_O$ lebih kecil dibandingkan masukan pada tugas 1.
+\begin{equation}\label{eq:nO}
+  n_O \;=\; \frac{v_A}{D\, J} \;=\; \frac{8.295\ \text{m/s}}{7.430\ \text{m}\cdot 0.6851} \;=\; 1.6297\ \text{s}^{-1} \;=\; 97.782\ \text{rpm}
+\end{equation}
+Efisiensi air terbuka yang dihasilkan 1\% lebih tinggi daripada hasil dari tugas 1 dan 2.
+
+Perlu dicatat bahwa nilai maksimum kurva bantu bergantung pada algoritma interpolasi yang digunakan untuk membentuk kurva bantu tersebut. Jelas terdapat tak terhingga banyaknya kurva dengan bentuk berbeda yang dapat dicocokkan melalui keenam titik efisiensi yang ditandai dengan tanda silang.
+
+% -------------------------------------------------------------------------
+\subsection{Tugas perancangan propeler 4}
+
+\margintitle{Tugas 4, diketahui: $T, v_A, D$\quad dicari: $n, P/D, \eta_O$}
+Akhirnya, pada tugas perancangan propeler 4 kita mengetahui gaya dorong $T$, kecepatan maju $v_A$, dan diameter $D$, serta kita mencari laju putaran $n_O$ dan rasio pitch--diameter yang memberikan efisiensi air terbuka tertinggi. Kita kembali menggunakan gaya dorong $T = 1762.35$ kN dari tugas 2 sebagai contoh. Diameter masukannya kembali $D = 7.430$ m.
+
+\margintitle{Konstanta desain untuk tugas 4}
+Konstanta desain untuk tugas 4 telah diperkenalkan sebelumnya ketika kita membahas prediksi daya skala penuh (lihat Subbab~44.2).
+\begin{equation}\label{eq:dc4}
+  \left[\frac{K_T}{J^2}\right] \;=\; \frac{\dfrac{T}{\rho\, n^2\, D^4}}{J^2}
+  \;=\; \frac{\dfrac{T}{\rho\, n^2\, D^4}}{\dfrac{v_A^2}{n^2\, D^2}}
+  \;=\; \frac{T}{\rho\, D^2\, v_A^2} \;=\; C_S
+\end{equation}
+Dari data masukan tersebut kita menurunkan parabola gaya dorong yang dibutuhkan:
+\[
+  K_{T_{\text{required}}} \;=\; \left[\frac{K_T}{J^2}\right] J^2 \;=\; 0.4522\, J^2 \qquad \text{kurva gaya dorong yang dibutuhkan}
+\]
+Gambar~\ref{fig:task4res} menunjukkan propeler optimum yang dihasilkan. Karakteristiknya mendekati hasil tugas 3.
+
+\begin{center}
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{@{}l@{\hspace{2.5em}}l@{}}
+    efisiensi air terbuka optimum & $\eta_O \;=\; 0.6114$\\
+    rasio maju & $J \;=\; 0.6808$\\
+    laju putaran optimum & $n_O \;=\; 1.6369\ \text{s}^{-1} \;=\; 98.214$ rpm\\
+    daya hantar yang dibutuhkan & $P_D \;=\; 23210.89$ kW
+  \end{tabular}
+\end{center}
+
+\setcounter{figure}{7}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig48-8}}
+  \caption{Tugas perancangan 4 -- Hasil: propeler optimum ditentukan oleh nilai maksimum kurva bantu}
+  \label{fig:task4res}
+\end{figure}
+
+Sebagaimana tugas-tugas lainnya, hasil ini harus dikoreksi untuk kondisi di belakang lambung dan diperiksa ulang terhadap batas kavitasi. Rincian proses ini akan dijelaskan pada bab berikutnya.
+
+% =========================================================================
+%  [48.4 Diagram Desain]
+% =========================================================================
+\section{Diagram Desain}
+
+Pemilihan karakteristik propeler optimum berdasarkan diagram air terbuka cukup merepotkan. Meskipun demikian, memahami dan mampu mengikuti proses yang diuraikan di atas merupakan keterampilan yang berharga. Hal ini memungkinkan pemeriksaan dasar terhadap hasil komputasi dan dapat diterapkan pada propeler yang belum tersedia diagram desainnya.
+
+\margintitle{Diagram $B_P$ dan $B_U$}
+Sejak awal, para arsitek perkapalan mengubah data air terbuka yang tersedia menjadi diagram desain propeler yang lebih praktis. Gagasannya adalah menggambar ulang data air terbuka sebagai fungsi dari konstanta desain. Diagram yang mudah digunakan adalah diagram $B_P$ dan $B_U$. $B_P$ dan $B_U$ merujuk pada koefisien propeler Laksamana D.W.\ Taylor. Koefisien aslinya bersifat berdimensi dan nilainya bergantung pada sistem satuan yang digunakan. Koefisien asli tersebut sebaiknya tidak lagi digunakan. Sebagaimana diagram air terbuka, diagram desain menampilkan data untuk himpunan jumlah daun dan rasio luas terbentang yang tetap. Gambar~\ref{fig:bp1} menunjukkan diagram $B_{P_1}$ untuk tugas 1 dengan data propeler seri-B Wageningen B4-85. Diagram tersebut telah disederhanakan dengan menghilangkan kurva-kurva antara.
+
+Diagram desain propeler diplot dalam sistem sumbu konstanta desain khas tugas dan rasio pitch--diameter. Oleh karena itu, setiap tugas memiliki jenis diagram yang khusus. Perhatikan bahwa sumbu horizontal menggunakan akar pangkat empat dari konstanta desain! Untuk tugas 1 kita menggunakan:
+\begin{equation}\label{eq:fourthroot}
+  \sqrt[4]{\left[\frac{K_Q}{J^5}\right]} \;=\; \left(\frac{P_D\, n^2\,\eta_R}{2\pi\,\rho\, v_A^5}\right)^{0.25}
+\end{equation}
+Sebagaimana ditunjukkan pada Gambar~\ref{fig:bp1}, hal ini meregangkan sumbu horizontal dan membuatnya lebih mudah dibaca.
+
+Diagram desain propeler $B_P$ dan $B_U$ terdiri atas tiga himpunan kurva yang berbeda (Gambar~\ref{fig:bp1}):
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=2pt]
+  \item kurva efisiensi air terbuka konstan $\eta_O = \text{konst.}$,
+  \item kurva kebalikan rasio maju konstan $1/J = \text{konst.}$, dan
+  \item kurva propeler optimum.
+\end{enumerate}
+
+Diagram $B_{P_1}$ menyelesaikan tugas perancangan 1 dan diagram $B_{P_2}$ menyelesaikan tugas perancangan 3. Apabila gaya dorong yang diberikan, diagram $B_U$ digunakan: diagram $B_{U_1}$ untuk tugas perancangan 2 dan diagram $B_{U_2}$ untuk tugas perancangan 4.
+
+\setcounter{figure}{8}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig48-9}}
+  \caption{Diagram desain propeler $B_{P_1}$ tugas 1 yang disederhanakan untuk propeler seri-B Wageningen dengan $Z = 4$ dan $A_E/A_o = 0.85$}
+  \label{fig:bp1}
+\end{figure}
+
+\margintitle{Garis kontur efisiensi air terbuka}
+Garis kontur efisiensi air terbuka yang sangat melengkung dapat ditafsirkan seperti garis ketinggian konstan pada peta. Efisiensi air terbuka berubah lebih cepat di tempat garis-garis kontur saling berdekatan dan berubah lebih lambat di tempat garis-garis kontur saling berjauhan. Efisiensi air terbuka membentuk suatu `punggung bukit' yang melengkung dari sudut kiri atas ke sudut kanan bawah diagram. Pada akhir proses pemilihan, kita ingin berada di suatu titik yang dekat dengan puncak punggung bukit tersebut.
+
+\margintitle{Garis kontur kebalikan rasio maju}
+Garis-garis kebalikan rasio maju konstan $1/J$ tampak seperti pola arsiran yang secara kasar membentang dari kiri bawah menuju kanan atas pada diagram. Berlawanan dengan efisiensi air terbuka, nilai $1/J = \text{konst.}$ meningkat dari sudut kiri atas ke sudut kanan bawah diagram.
+
+\margintitle{Kurva propeler air terbuka optimum}
+Dengan diagram air terbuka kita menemukan efisiensi air terbuka maksimum sebagai titik tertinggi pada kurva bantu. Pada Gambar~\ref{fig:bp1}, kurva propeler optimum bagian bawah yang bergaris penuh mencerminkan rasio pitch--diameter dengan efisiensi air terbuka maksimum $\eta_{O,\text{opt}}$. Kurva `$P/D$ untuk $\eta_{O,\text{opt}}$' menandai titik-titik tempat garis kontur efisiensi air terbuka memiliki garis singgung vertikal. Setiap garis vertikal pada diagram bersesuaian dengan suatu nilai konstanta desain tertentu. Penyimpangan dari kurva $P/D$ untuk $\eta_{O,\text{opt}}$ ke arah atas atau bawah sepanjang $\sqrt[4]{K_Q/J^5} = \text{konst.}$ menyebabkan penurunan efisiensi air terbuka. Namun, penurunannya jauh lebih kecil untuk kenaikan rasio $P/D$ dibandingkan untuk rasio $P/D$ yang lebih rendah.
+
+\setcounter{figure}{9}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig48-10}}
+  \caption{Diagram diameter optimum untuk tugas perancangan 1}
+  \label{fig:optchart}
+\end{figure}
+
+\margintitle{Kurva propeler optimum}
+Banyak diagram desain propeler yang diterbitkan hanya memuat kurva untuk efisiensi optimum $\eta_{O,\text{opt}}$. Namun, sebagaimana disebutkan sebelumnya, garis ini mengidentifikasi propeler terbaik pada kondisi air terbuka. Hal tersebut tidak serta-merta berarti bahwa propeler itu adalah yang terbaik untuk kondisi di belakang lambung dengan medan arus ikut (\textit{wake}) yang tak seragam. Pengalaman perancangan menunjukkan bahwa propeler optimum pada kondisi di belakang lambung beroperasi pada rasio $1/J$ yang lebih kecil. Kenyataannya, diameter atau laju putaran propeler optimum adalah 1\% hingga 5\% lebih kecil untuk medan arus ikut yang tak seragam dibandingkan dengan propeler optimum untuk kondisi air terbuka. Kurva propeler optimum tambahan (garis putus-titik) menyatakan rasio pitch--diameter yang tepat untuk pengurangan $1/J$ sebesar 1\% hingga 5\%.
+
+\margintitle{Diagram desain propeler lainnya}
+Yang bahkan lebih sederhana daripada diagram $B_P$ dan $B_U$ adalah plot data sepanjang kurva efisiensi air terbuka optimum. Gambar~\ref{fig:optchart} menunjukkan kurva untuk tiga rasio luas terbentang. Diagram $B_P$ seperti Gambar~\ref{fig:bp1} hanya memuat data untuk satu rasio luas terbentang saja. Namun, dalam banyak kasus $A_E/A_0$ disesuaikan selama proses pemilihan menurut kriteria kavitasi yang dipilih. Kurva tengah dari setiap kelompok tiga kurva merepresentasikan data yang sama seperti diagram $B_P$ pada Gambar~\ref{fig:bp1}. Dua laporan oleh Bernitsas dan Ray (1982a,b) memuat seperangkat lengkap diagram desain seperti Gambar~\ref{fig:optchart}.
+
+Harvald (1983) menjelaskan penggunaan diagram desain propeler logaritmik. Keunggulannya adalah keempat tugas dapat diselesaikan dengan satu diagram desain saja. Namun, diagram tersebut cukup rumit dan pembacaan datanya lebih sulit dibandingkan diagram-diagram yang dibahas di atas.
+
+% =========================================================================
+%  [48.5 Perangkat Komputasi]
+% =========================================================================
+\section{Perangkat Komputasi}
+
+Diagram desain propeler di atas telah diturunkan dari polinomial koefisien gaya dorong dan koefisien torsi propeler seri-B Wageningen. Cukup mudah untuk memasukkan polinomial tersebut ke dalam suatu perangkat optimasi yang menyelesaikan proses pemilihan secara komputasional alih-alih dengan diagram. Untuk tugas perancangan 1, kita dapat meminimalkan fungsi
+\begin{equation}\label{eq:fmin}
+  f\bigl(P/D, [K_Q/J^5]\bigr) \;=\; 1 - \eta_O(J_{QS},\, P/D,\, A_E/A_0,\, Z)
+\end{equation}
+Rasio pitch--diameter berperan sebagai variabel bebas dalam proses optimasi dan konstanta desain $[K_Q/J^5]$ adalah parameter yang menentukan titik gerak sendiri. Efisiensi air terbuka dihitung dari polinomial $K_T$ dan $K_Q$ (47.1) dan (47.2)
+\begin{equation}\label{eq:etaO}
+  \eta_O \;=\; \frac{J_{QS}}{2\,\pi}\;\frac{K_T(J_{QS},\, P/D,\, A_E/A_0,\, Z)}{K_Q(J_{QS},\, P/D,\, A_E/A_0,\, Z)}
+\end{equation}
+dengan rasio maju $J_{QS}$ sebagai solusi dari kondisi kesetimbangan implisit dan tak-linier untuk titik gerak sendiri
+\begin{equation}\label{eq:equil}
+  0 \;=\; \left[\frac{K_Q}{J^5}\right] J_{QS}^5 \;-\; K_Q(J_{QS},\, P/D,\, A_E/A_0,\, Z)
+\end{equation}
+Prosesnya serupa untuk tugas perancangan lainnya.
+
+Hasil pemilihan propeler berdasarkan diagram desain menyediakan data yang diperlukan untuk menyelesaikan prediksi daya bagi suatu rancangan kapal. Hasil tersebut juga menjadi dasar bagi perhitungan lanjutan. Paling tidak, sebuah kode garis angkat (\textit{lifting line}) propeler harus digunakan untuk rancangan akhir. Kode ini membantu menentukan rincian rancangan propeler berikut:
+\begin{itemize}
+  \item Mendefinisikan distribusi sirkulasi $\Gamma$ yang selanjutnya menentukan koefisien gaya angkat penampang dan lengkungan penampang (\textit{camber}).
+  \item Menyesuaikan distribusi pitch untuk memperhitungkan distribusi arus ikut aksial dan tangensial (jika tersedia) serta mengurangi beban pada ujung-ujung ekstrem daun propeler guna mereduksi pusaran ujung daun (\textit{tip vortex}) dan pusaran hub (\textit{hub vortex}).
+  \item Mengoptimalkan distribusi panjang tali busur (\textit{chord}) untuk mengurangi masalah kavitasi.
+\end{itemize}
+
+Kode garis angkat merepresentasikan aproksimasi numerik paling sederhana dari karakteristik hidrodinamika propeler. Sayangnya, topik ini berada di luar cakupan buku ini. Pembaca yang berminat dapat meninjau kode garis angkat OpenProp (http://engineering.dartmouth.edu/epps/openprop/, terakhir dikunjungi 12/25/2018) beserta dokumentasinya (Epps, 2010a,b). Analisis lebih lanjut dengan kode permukaan angkat (\textit{lifting surface}) dan kode panel mungkin diperlukan apabila awal terjadinya kavitasi dan jejak akustik (\textit{sound signature}) menjadi perhatian. Untuk rinciannya, lihat Breslin dan Andersen (1994) serta Kerwin dan Hadler (2010).
+
+% =========================================================================
+%  Daftar Pustaka
+% =========================================================================
+\section*{Daftar Pustaka}
+\addcontentsline{toc}{section}{Daftar Pustaka}
+
+\begin{list}{}{\setlength{\leftmargin}{1.5em}\setlength{\itemindent}{-1.5em}\setlength{\parsep}{4pt}}\item[]
+Bernitsas, M. and Ray, D. (1982a). Optimal diameter B-Series propellers. Technical Report 245, The University of Michigan, Ann Arbor, USA.
+
+Bernitsas, M. and Ray, D. (1982b). Optimal revolution B-Series propellers. Technical Report 244, The University of Michigan, Ann Arbor, USA.
+
+Breslin, J. and Andersen, P. (1994). \textit{Hydrodynamics of ship propellers}. Cambridge University Press, Cambridge, United Kingdom.
+
+Epps, B. (2010a). \textit{An impulse framework for hydrodynamic force analysis: fish propulsion, water entry of spheres, and marine propellers}. PhD thesis, Massachusetts Institute of Technology (MIT), Cambridge, MA.
+
+Epps, B. (2010b). OpenProp v2.4 theory document. Technical report, Department of Mechanical Engineering, Massachusetts Institute of Technology (MIT), Cambridge, MA.
+
+Harvald, S. (1983). \textit{Resistance and propulsion of ships}. John Wiley \& Sons, New York, NY.
+
+ITTC (2008). \textit{Predicting powering margins}. International Towing Tank Conference, Recommended Procedures and Guidelines 7.5-02-03-01.5. Revision 1.
+
+Kerwin, J. and Hadler, J. (2010). \textit{Propulsion}. The Principles of Naval Architecture Series. Society of Naval Architects and Marine Engineers (SNAME), Jersey City, NJ.
+
+Oosterveld, M. and van Oossanen, P. (1975). Further computer-analyzed data of the Wageningen B-screw series. \textit{International Shipbuilding Progress}, 22:251--261.
+
+Stasiak, J. (2004). Service margin -- solution of the problem or a problem waiting for solution? \textit{Polish Maritime Research}, 11(Special issue):29--33.
+\end{list}
+
+% =========================================================================
+%  Soal Belajar Mandiri
+% =========================================================================
+\section*{Soal Belajar Mandiri}
+\addcontentsline{toc}{section}{Soal Belajar Mandiri}
+
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=6pt]
+  \item Sebutkan masukan dan keluaran untuk semua tugas perancangan propeler.
+  \item Turunkan konstanta desain untuk semua tugas perancangan propeler.
+  \item Mesin yang dipilih untuk sebuah kapal menghasilkan daya hantar sebesar $P_D = 22\,000$ kW pada laju putaran propeler $n = 99$ min$^{-1}$. Gunakan diagram air terbuka untuk B4-70 guna mengestimasi diameter propeler optimum $D$, rasio pitch--diameter $P/D$, dan efisiensi air terbuka $\eta_O$ ketika jumlah daun adalah $Z = 4$ dan rasio luas terbentang adalah $A_E/A_0 = 0.7$. Anda dapat mengasumsikan propeler menghasilkan gaya dorong yang cukup untuk berlayar pada kecepatan 22.1 kn dengan fraksi arus ikut sebesar $w = 0.271$ dan efisiensi rotatif relatif $\eta_R$. Massa jenis air adalah $\rho = 1026.021$ kg/m$^3$ dan percepatan gravitasi adalah $g = 9.807$ m/s$^2$. Jangan lupa untuk mengonversi semuanya ke satuan yang konsisten dan ingat bahwa diagram air terbuka menampilkan $10K_Q$.
+\end{enumerate}
+
+\end{document}

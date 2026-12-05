@@ -1,0 +1,542 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+% ============================================================================
+%  BAB 15 -- POTENTIAL FLOW  (satu file untuk seluruh bab)
+%  Isi: judul bab + pengantar + Learning Objectives, Section 15.1 (Velocity
+%       Potential), 15.2 (Circulation and Velocity Potential), 15.3 (Laplace
+%       Equation), 15.4 (Bernoulli Equation for Potential Flow) + References,
+%       Self Study Problems.
+%  Dapat dikompilasi sendiri (XeLaTeX) atau lewat ../../main.tex
+% ============================================================================
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{15}
+\babSetup
+
+\setcounter{chapter}{14}
+\chapter{Potential Flow}
+\hdrBab{15}
+
+In this section we discuss potential flow. Although viscous effects are ignored, it has many practical applications. Potential flow is used to determine basic properties of hydrofoils and lifting wings. That includes keels, rudders, and propellers. It is also employed in the prediction of cavitation inception and in seakeeping. We start this section by introducing the concept of the velocity potential. The velocity potential is then used to derive the important Laplace and Bernoulli equations from the principles of conservation of mass and momentum.
+
+\section*{Learning Objectives}
+
+At the end of this chapter students will be able to:
+\begin{itemize}
+  \item explain the concept of a velocity potential
+  \item apply the principles of conservation of mass and conservation of momentum to potential flow
+  \item predict velocities and pressure for potential flow
+  \item identify limitations of potential flow
+\end{itemize}
+
+\section{Velocity Potential}
+
+\margintitle{Circulation}
+In Chapter~14, we introduced the circulation as the integral of the velocity vector along a closed path through the flow field.
+\begin{equation}\tag{14.41}
+  \Gamma \;=\; \oint_{C} \underline{v}^{T}\underline{s}\,\mathrm{d}s
+\end{equation}
+The dot product between velocity vector and path element $\underline{v}^{T}\underline{s}\,\mathrm{d}s$ looks similar to the dot product of force vector and path element when work is computed.
+
+\margintitle{Work}
+The work to move an object from point A to point B is determined by integration of the external force $\underline{F}$ acting on the object along the path from A to B.
+\begin{equation}\label{eq:15-1}
+  W \;=\; \int_{\mathrm{A}}^{\mathrm{B}} \underline{F}^{T}\underline{s}\,\mathrm{d}s
+\end{equation}
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.65\columnwidth]{\subfix{figure/fig15-1-work-path-a-to-b}}
+  \caption{The work spent on moving an object from point A to point B}
+  \label{fig:15-1}
+\end{figure}
+
+Again, vector $\underline{s}$ represents the unit length tangent vector to the path. A major difference to the definition of circulation is that the path for the work does not have to be closed. As the dot product between force $\underline{F}$ and tangent vector indicates, only the component of the force vector pointing in the tangent direction is contributing to the work. No work is done when the force is perpendicular to the path.
+
+\margintitle{Conservative force field}
+Usually, we prefer to move objects along the shortest path from A to B to conserve energy. Sometimes a longer path is used because the required force might be too large otherwise. Mountain roads have switchbacks because your car engine would not be strong enough to push the car directly up the hill. Does that mean you spend more energy following the switchbacks? Not really, because the car works in a \textit{conservative force field}. In conservative force fields, like Earth's gravity, the work done in moving an object from A to B becomes independent of the path. Assuming the force field $\underline{F}$ depicted in Figure~\ref{fig:15-1} is conservative, the work integrals for paths $A$, $B$, and $C$ will be equal.
+\begin{equation}\label{eq:15-2}
+  W \;=\; \int_{\mathrm{A}}^{\mathrm{B}} \underline{F}^{T}\underline{s}\,\mathrm{d}s \;=\; W_{A} \;=\; W_{B} \;=\; W_{C}
+\end{equation}
+As a consequence, the work $W$ is only a function of the location of the end points A and B. To be fair, in our mountain road analogy we probably spend some more energy on the switchback road due to the longer exposure to roll and wind resistance. However, the work related to just lifting the car is the same for the steep hill climb and the switchbacks.
+
+\margintitle{Potential}
+The capability of a conservative force field to perform work is expressed by its potential. Like work, potential is a scalar function. Work is equal to the difference in potential between point B and point A.
+\begin{equation}\label{eq:15-3}
+  W \;=\; E_{\mathrm{B}} - E_{\mathrm{A}}
+\end{equation}
+In Earth's gravity field, the potential for an object of mass $m$ is
+\begin{equation}\label{eq:15-4}
+  E \;=\; -g\,z\,m
+\end{equation}
+The minus sign stems from the chosen positive $z$-direction (positive upwards). The work related to lifting the car will be
+\begin{equation}\label{eq:15-5}
+  W \;=\; E_{\mathrm{B}} - E_{\mathrm{A}} \;=\; -g\,z_{\mathrm{B}}\,m - (-g\,z_{\mathrm{A}}\,m) \;=\; -g\,m\bigl(z_{\mathrm{B}} - z_{\mathrm{A}}\bigr)
+\end{equation}
+The value is negative if $z_{\mathrm{B}} > z_{\mathrm{A}}$ because we have to work against the force field to lift the car higher. If it runs downhill, the work is done by the force field and is positive. Note that the amount of work follows from the change in potential energy between A and B. The absolute size of the potential is irrelevant, there is no difference in work if you lift the car from 2\,m to 4\,m or from 1002\,m to 1004\,m.
+
+The rate of change in potential is equal to the vector field. If we take the gradient of the potential (\ref{eq:15-4}), we obtain the gravity force acting on mass $m$.
+\begin{equation}\label{eq:15-6}
+  \underline{\nabla}\,E \;=\;
+  \begin{pmatrix}
+    \dfrac{\partial E}{\partial x} \\[8pt]
+    \dfrac{\partial E}{\partial y} \\[8pt]
+    \dfrac{\partial E}{\partial z}
+  \end{pmatrix}
+  \;=\;
+  \begin{pmatrix}
+    \dfrac{\partial(-g\,m\,z)}{\partial x} \\[8pt]
+    \dfrac{\partial(-g\,m\,z)}{\partial y} \\[8pt]
+    \dfrac{\partial(-g\,m\,z)}{\partial z}
+  \end{pmatrix}
+  \;=\;
+  \begin{pmatrix}
+    0 \\
+    0 \\
+    -g\,m
+  \end{pmatrix}
+\end{equation}
+We will come back to this important relationship between a vector field and its potential.
+
+\margintitle{Sufficient condition}
+Not all force fields are conservative. So you may ask, when is a force field $\underline{F}$ conservative and when does a potential exist? Mathematically speaking, a force field is conservative and a potential exists, if the rotation\footnote{See Section~4.2.3 for an introduction to rotation, also called curl} of the vector field vanishes in a simply connected region (Kellogg, 1929).
+\begin{equation}\label{eq:15-7}
+  \operatorname{rot}\,(\underline{F}) \;=\; \underline{\nabla} \times \underline{F} \;=\; \underline{0}
+\end{equation}
+Such a vector field is called irrotational. Equation~(\ref{eq:15-7}) is a sufficient condition, i.e.\ if it holds true, the vector field $\underline{F}$ is conservative. If $\underline{\nabla} \times \underline{F} \neq \underline{0}$, we cannot draw a conclusion. Additional checks will be necessary to determine whether a potential exists or not.
+
+\margintitle{Simply and multiply connected regions}
+A simply connected region is a space where all closed curves can be contracted to a point without leaving the region. Study Figure~\ref{fig:15-2}: In a simply connected region a sling can be pulled tight to any point within the region without any part of the sling leaving the gray shaded area. In Figure~\ref{fig:15-2}(a) no part of the loop leaves the gray shaded area during the tightening of the sling. If the region contains an object like a foil, any sling which encompasses the object can no longer be reduced to a point. This situation is depicted in Figure~\ref{fig:15-2}(b). The closest you get is the dotted line. Such a region is called multiply connected. Any region that does not contain the object is still simply connected.
+
+Let us switch back to fluid mechanics. We started this section by pointing out that the definition of the circulation (14.41) looks similar to the work integral (\ref{eq:15-1}). However, the path $C$ is always closed and the force field $\underline{F}$ is replaced with the velocity field $\underline{v}$.
+
+\margintitle{Velocity potential}
+We apply the concept of a potential to the velocity field. A flow field is called irrotational if it satisfies equation~(\ref{eq:15-8}) in all simply connected regions.
+\begin{equation}\label{eq:15-8}
+  \operatorname{rot}\,(\underline{v}) \;=\; \underline{\nabla} \times \underline{v} \;=\; \underline{0}
+\end{equation}
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig15-2-simply-multiply-connected}}
+  \caption{Definition of simply and multiply connected regions}
+  \label{fig:15-2}
+\end{figure}
+
+A velocity potential $\phi$ will exist under this condition.
+
+\margintitle{Potential flow}
+A flow field represented by a velocity potential is a potential flow. The only formal condition is that the flow is irrotational. In practice, this usually implies that the fluid is also inviscid. Shear stresses in the fluid will cause rotation.
+
+Analog to the relationship (\ref{eq:15-6}) between weight force and the potential of the gravity field, the velocity vector is equal to the gradient of the velocity potential
+\begin{equation}\label{eq:15-9}
+  \underline{v} \;=\; \underline{\nabla}\,\phi
+\end{equation}
+This relationship is extremely useful. For a potential flow, we may replace the velocity vector which has three unknown components with the yet unknown scalar potential leading to a reduction in equations and unknowns to solve for.
+
+Two basic examples may illustrate this reduction.
+
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=4pt]
+  \item \margintitle{Parallel flow}
+  Consider the following velocity potential:
+  \begin{equation}\label{eq:15-10}
+    \phi(x, y, z) \;=\; -U\,x
+  \end{equation}
+  The velocity potential has the physical units m$^{2}$/s. Taking the gradient yields the velocity vector.
+  \begin{equation}\label{eq:15-11}
+    \underline{v}(\underline{x}) \;=\; \underline{v}(x, y, z) \;=\; \underline{\nabla}\,\phi \;=\;
+    \begin{pmatrix}
+      \dfrac{\partial}{\partial x}\bigl(-U\,x\bigr) \\[8pt]
+      \dfrac{\partial}{\partial y}\bigl(-U\,x\bigr) \\[8pt]
+      \dfrac{\partial}{\partial z}\bigl(-U\,x\bigr)
+    \end{pmatrix}
+    \;=\;
+    \begin{pmatrix}
+      -U \\
+      0 \\
+      0
+    \end{pmatrix}
+  \end{equation}
+  At every point $\underline{x} = (x, y, z)^{T}$ in the flow field, the velocity in $x$-direction is equal to $-U$ and zero in all other directions. This represents parallel flow in negative $x$-direction. Figure~\ref{fig:15-3}(a) shows the velocity field and selected isolines of the potential ($\phi = \text{const.}$).
+
+  \setcounter{figure}{2}
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=\columnwidth]{\subfix{figure/fig15-3-basic-potential-flows}}
+    \caption{Examples of basic potential flows}
+    \label{fig:15-3}
+  \end{figure}
+
+  \item \margintitle{Vortex flow}
+  The next example is a bit more complex.
+  \begin{equation}\label{eq:15-12}
+    \phi(x, y, z) \;=\; \frac{\gamma}{2\pi}\arctan\!\left(\frac{y}{x}\right)
+  \end{equation}
+  The flow field described by this potential has this velocity distribution:
+  \begin{align}\label{eq:15-13}
+    \underline{v}(x, y, z) &\;=\; \underline{\nabla}\,\phi \nonumber\\
+    &\;=\; \frac{\gamma}{2\pi}
+    \begin{pmatrix}
+      \dfrac{\partial}{\partial x}\!\left[\arctan\!\left(\dfrac{y}{x}\right)\right] \\[12pt]
+      \dfrac{\partial}{\partial y}\!\left[\arctan\!\left(\dfrac{y}{x}\right)\right] \\[12pt]
+      \dfrac{\partial}{\partial z}\!\left[\arctan\!\left(\dfrac{y}{x}\right)\right]
+    \end{pmatrix}
+    \;=\; \frac{\gamma}{2\pi}
+    \begin{pmatrix}
+      \dfrac{-y}{x^{2} + y^{2}} \\[12pt]
+      \dfrac{x}{x^{2} + y^{2}} \\[10pt]
+      0
+    \end{pmatrix}
+  \end{align}
+  The strength of the vortex $\gamma$ is given in units of m$^{2}$/s.
+
+  At points $\underline{x}_{1} = (1, 0, 0)\,\text{m}$, $\underline{x}_{2} = (0, 1, 0)\,\text{m}$, and $\underline{x}_{3} = (1, 1, 0)\,\text{m}$ the velocity vectors are
+  \[
+    \underline{v}_{1}(\underline{x}_{1}) = \frac{\gamma}{2\pi}
+    \begin{pmatrix}
+      0\,\dfrac{1}{\text{m}} \\[6pt]
+      1\,\dfrac{1}{\text{m}} \\[6pt]
+      0\,\dfrac{1}{\text{m}}
+    \end{pmatrix}
+    \qquad\qquad
+    \underline{v}_{2}(\underline{x}_{2}) = \frac{\gamma}{2\pi}
+    \begin{pmatrix}
+      -1\,\dfrac{1}{\text{m}} \\[6pt]
+      0\,\dfrac{1}{\text{m}} \\[6pt]
+      0\,\dfrac{1}{\text{m}}
+    \end{pmatrix}
+  \]
+  \[
+    \underline{v}_{3}(\underline{x}_{3}) = \frac{\gamma}{2\pi}
+    \begin{pmatrix}
+      -\dfrac{1}{2}\,\dfrac{1}{\text{m}} \\[8pt]
+      \dfrac{1}{2}\,\dfrac{1}{\text{m}} \\[8pt]
+      0\,\dfrac{1}{\text{m}}
+    \end{pmatrix}
+  \]
+  When we evaluate the velocity vectors at many points, we see that the fluid moves in concentric circles around the $z$-axis (Figure~\ref{fig:15-3}(b)). The magnitude of the velocity declines rapidly as we move further away from the origin.
+
+  At the origin $(x, y)^{T} = (0, 0)\,\text{m}$, we cannot evaluate the velocity. The derivatives $\partial\phi/\partial x$ and $\partial\phi/\partial y$ of the potential do not exist, and the velocity components become infinite:
+  \[
+    u, v \longrightarrow (-\infty, \infty) \qquad \text{for } (x, y)^{T} \longrightarrow (0, 0)
+  \]
+  A point at which a function approaches infinity is called a singular point or, succinctly, a singularity. Therefore, we call the vortex potential a singularity. We will discuss more of these special velocity potentials in the following chapter.
+\end{enumerate}
+
+\margintitle{Velocity is perpendicular to isolines of potential}
+The gradient of a function always points in the direction of its steepest ascent and is always perpendicular to isolines of the function. Therefore, the velocity -- the gradient of a potential -- is always perpendicular to the lines of constant potential (see Figure~\ref{fig:15-3}).
+
+\section{Circulation and Velocity Potential}
+
+Before we study the equations that allow us to actually compute a potential, we explore the somewhat confusing connection between circulation $\Gamma$ and velocity potential $\phi$.
+
+\margintitle{No circulation -- no lift force}
+We started this chapter recapping the definition of circulation $\Gamma$:
+\begin{equation}\tag{14.41}
+  \Gamma \;=\; \oint_{C} \underline{v}^{T}\underline{s}\,\mathrm{d}s \;=\; \oint_{C} \mathrm{d}\Gamma
+\end{equation}
+We also mentioned previously that the lift force $L$ generated by hydrofoils, sails, etc.\ is proportional to the circulation $\Gamma$. This is known as Kutta-Joukowsky's lift theorem (Moran, 1984).
+\begin{equation}\label{eq:15-14}
+  L \;=\; \rho\,U\,\Gamma \qquad (\text{2D, force per unit length})
+\end{equation}
+Thus, vanishing circulation $\Gamma = 0$ means there is no lift force $L$ either.
+
+With Stokes' integral theorem (see Equation~(14.41) on page~175), we also found a relationship between circulation and rotation (curl) of the velocity vector.
+\begin{equation}\tag{14.41}
+  \Gamma \;=\; \oint_{C} \underline{v}^{T}\underline{s}\,\mathrm{d}s \;=\; \iint_{S} (\underline{\nabla} \times \underline{v})^{T}\underline{n}\,\mathrm{d}S \;=\; \iint_{S} (\operatorname{rot}\underline{v})^{T}\underline{n}\,\mathrm{d}S
+\end{equation}
+The last integral of Equation~(14.41) above will vanish in potential flow fields because $\operatorname{rot}\underline{v} = \underline{0}$ in simply connected regions. Therefore, the circulation is zero for all paths $C$ enclosing a simply connected region $S$.
+\begin{equation}\label{eq:15-15}
+  \Gamma \;=\; \oint_{C} \mathrm{d}\Gamma \;=\; 0 \qquad \text{for potential flow (simply connected)}
+\end{equation}
+So, how can we use potential flow to describe lifting flows around hydrofoils?
+
+The answer to that question lies in the difference between simply and multiply connected regions. Consider the differential line element in the path integral of Equation~(14.41):
+\begin{equation}\label{eq:15-16}
+  \underline{s}\,\mathrm{d}s \;=\; (\mathrm{d}x, \mathrm{d}y, \mathrm{d}z)^{T}
+\end{equation}
+A comparison of the integrands in (14.41) above enables us to state the total differential $\mathrm{d}\Gamma$ of the circulation:
+\begin{equation}\label{eq:15-17}
+  \mathrm{d}\Gamma \;=\; \underline{v}^{T}\underline{s}\,\mathrm{d}s \;=\; u\mathrm{d}x + v\mathrm{d}y + w\mathrm{d}z
+\end{equation}
+
+\margintitle{Total differentials $\mathrm{d}\Gamma$ and $\mathrm{d}\phi$}
+For potential flow, the components $u$, $v$, and $w$ of the velocity vector may be replaced with the spatial derivatives of the velocity potential.
+\begin{equation}\label{eq:15-18}
+  \mathrm{d}\Gamma \;=\; \frac{\partial\phi}{\partial x}\mathrm{d}x + \frac{\partial\phi}{\partial y}\mathrm{d}y + \frac{\partial\phi}{\partial z}\mathrm{d}z
+\end{equation}
+The term on the right-hand side also represents the definition of the total differential for the potential $\phi$.
+\begin{equation}\label{eq:15-19}
+  \mathrm{d}\phi \;=\; \frac{\partial\phi}{\partial x}\mathrm{d}x + \frac{\partial\phi}{\partial y}\mathrm{d}y + \frac{\partial\phi}{\partial z}\mathrm{d}z \;=\; \mathrm{d}\Gamma \quad (\text{potential flow})
+\end{equation}
+Thus, the total differentials of circulation and potential are identical for potential flow: $\mathrm{d}\phi = \mathrm{d}\Gamma$.
+
+Combining the findings of Equations~(\ref{eq:15-19}) and (\ref{eq:15-15}) with the definition of circulation (14.41) yields:
+\begin{equation}\label{eq:15-20}
+  \Gamma \;=\; \oint_{C} \mathrm{d}\Gamma \;=\; \oint_{C} \mathrm{d}\phi \;=\; 0 \qquad \text{for potential flow (simply connected)}
+\end{equation}
+A definite integral is equal to the difference of antiderivative values at the limits.
+\begin{equation}\label{eq:15-21}
+  \int_{\mathrm{A}}^{\mathrm{B}} \mathrm{d}\phi \;=\; \phi_{\mathrm{B}} - \phi_{\mathrm{A}}
+\end{equation}
+Start and end point will be equal for a closed path A=B. Employing this in Equation~(\ref{eq:15-20}) yields
+\begin{equation}\label{eq:15-22}
+  \Gamma \;=\; \oint_{\mathrm{A}}^{\mathrm{B}=\mathrm{A}} \mathrm{d}\phi \;=\; \phi_{\mathrm{B}=\mathrm{A}} - \phi_{\mathrm{A}} \;=\; 0
+\end{equation}
+Therefore, the potential must be single valued in a simply connected region:
+\begin{equation}\label{eq:15-23}
+  \phi_{\mathrm{A}} \;=\; \phi_{\mathrm{B}=\mathrm{A}} \qquad \text{for a simply connected region}
+\end{equation}
+
+\setcounter{figure}{3}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig15-4-lifting-foil-paths}}
+  \caption{Flow field around a symmetric foil at angle of attack $\alpha$}
+  \label{fig:15-4}
+\end{figure}
+
+\margintitle{Lifting foil}
+Let's apply this to the lifting flow around a foil. Figure~\ref{fig:15-4}(a) shows a path $C$ enclosing a foil. The symmetric foil is operating at a small angle of attack $\alpha$. We know from experience and observation that the foil will generate a lift force $L$ perpendicular to the onflow. The presence of a lift force $L \neq 0$ requires that $\Gamma \neq 0$. Consequently, the potential at points A=B cannot be single valued.
+\begin{equation}\label{eq:15-24}
+  \Gamma \;=\; \phi_{\mathrm{B}} - \phi_{\mathrm{A}} \neq 0 \qquad \text{for a multiply connected region}
+\end{equation}
+This is not a contradiction of potential flow theory because the region enclosed by the path $C$ is multiply connected with the foil in it.
+
+A simply connected region is constructed by extending the path to exclude the foil (Figure~\ref{fig:15-4}(b)). The extended path $C'$ follows the wake streamline from point B to the trailing edge of the foil, then wraps around the foil and returns along the wake streamline to point A. Since fluid does not cross the wake streamline this artificial barrier will not disrupt the flow. In contrast to the figure, there is no distance between the path elements above and below the wake barrier. Integration of $\mathrm{d}\Gamma$ along path $C'$ will find $\Gamma' = 0$ because the region enclosed by $C'$ is simply connected.
+
+\section{Laplace Equation}
+
+\margintitle{Viscous, incompressible flow}
+Velocity potentials are a powerful tool for the description of a large class of flows, so-called potential flows. The application of the conservation of mass and conservation of momentum principles for Newtonian fluids led us to the continuity equation and Navier-Stokes equations (see Chapters~5 and 6). We restricted ourselves to fluids with constant density $\rho = \text{const.}$, which we call incompressible. The differential conservative forms of continuity equation and Navier-Stokes equations are (see Chapter~7).
+\begin{align}
+  \underline{\nabla}^{T}\underline{v} &\;=\; 0 \qquad \text{continuity equation, } \rho = \text{const.} \tag{5.12} \\
+  \frac{\partial\underline{v}}{\partial t} + \bigl(\underline{v}^{T}\underline{\nabla}\bigr)\underline{v} &\;=\; \underline{f} - \frac{1}{\rho}\underline{\nabla}\,p + \nu\mathbf{\Delta}\underline{v} \qquad \text{NSE, } \rho = \text{const.} \tag{7.12}
+\end{align}
+
+\margintitle{Inviscid, incompressible flow}
+Outside the boundary layer, viscous effects are small and may often be neglected. This simplification leads to the Euler equation (see Chapter~14). The continuity equation does not change of course.
+\begin{align}
+  \underline{\nabla}^{T}\underline{v} &\;=\; 0 \qquad \text{continuity equation, } \rho = \text{const.} \tag{5.12} \\
+  \frac{\partial\underline{v}}{\partial t} + \bigl(\underline{v}^{T}\underline{\nabla}\bigr)\underline{v} &\;=\; \underline{f} - \frac{1}{\rho}\underline{\nabla}\,p \qquad \text{Euler eq., } \nu = 0,\; \rho = \text{const.} \tag{14.2}
+\end{align}
+
+\margintitle{Inviscid, incompressible, irrotational flow}
+For potential flow, we add the restriction that the flow must be irrotational in simply connected regions: $\operatorname{rot}\underline{v} = \underline{0}$. In that case, the velocity vector may be replaced by the gradient of a velocity potential. We substitute $\underline{v} = \underline{\nabla}\,\phi$ into the continuity equation~(5.12).
+\begin{align}
+  \underline{\nabla}^{T}\underline{v} &\;=\; 0 \nonumber \\
+  \underline{\nabla}^{T}\underline{\nabla}\,\phi &\;=\; 0 \nonumber \\
+  \mathbf{\Delta}\phi &\;=\; 0 \label{eq:15-25}
+\end{align}
+The dot product of the Nabla operator with itself results in the Laplace operator, which has been introduced in Section~4.2.4. Rewriting the last equation in Cartesian coordinates yields the important Laplace equation.
+\begin{equation}\label{eq:15-26}
+  \frac{\partial^{2}\phi}{\partial x^{2}} + \frac{\partial^{2}\phi}{\partial y^{2}} + \frac{\partial^{2}\phi}{\partial z^{2}} \;=\; 0 \qquad \text{Laplace equation}
+\end{equation}
+
+\margintitle{Laplace equation}
+The Laplace equation forms the basis of potential theory. Besides in fluid mechanics, potential theory is used in other fields of physics, like gravity, electrodynamics, and magnetism. In mathematics, potential theory and the Laplace equation are closely linked to harmonic functions. We will get back to this when we discuss wave theories.
+
+\margintitle{Properties of Laplace equation}
+Its favorable properties make the Laplace equation so important. The Laplace equation is
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=2pt]
+  \item a partial differential equation (PDE)
+  \item of second order (derivatives of second order),
+  \item homogeneous (because the right-hand side is zero), and
+  \item linear.
+\end{enumerate}
+
+The linearity (iv) of the Laplace equation is its most consequential property. Do not get distracted by the `exponents' of 2. They indicate second order derivatives and not that the terms are multiplied by themselves. Note that
+\[
+  \frac{\partial^{2}\phi}{\partial x^{2}} \;\neq\; \left(\frac{\partial\phi}{\partial x}\right)^{2}
+\]
+
+\margintitle{Laplace equation is linear}
+Any linear combination of two or more solutions of a linear equation is again a solution of the equation. Specifically, if $\phi_{1}$ and $\phi_{2}$ are solutions of the Laplace equation~(\ref{eq:15-26}), i.e.
+\[
+  \mathbf{\Delta}\phi_{1} \;=\; 0 \qquad \text{and} \qquad \mathbf{\Delta}\phi_{2} \;=\; 0
+\]
+then the function $\phi$ formed by a linear combination of $\phi_{1}$ and $\phi_{2}$
+\[
+  \phi \;=\; a_{1}\phi_{1} + a_{2}\phi_{2}
+\]
+will also satisfy the Laplace equation. The finite valued constants $a_{1}$ and $a_{2}$ have to be independent of the spatial coordinates $x$, $y$, and $z$.
+\begin{equation}\label{eq:15-27}
+  \mathbf{\Delta}\phi \;=\; \mathbf{\Delta}\bigl(a_{1}\phi_{1} + a_{2}\phi_{2}\bigr) \;=\; a_{1}\mathbf{\Delta}\phi_{1} + a_{2}\mathbf{\Delta}\phi_{2} \;=\; 0
+\end{equation}
+
+\margintitle{Laplace equation is homogeneous}
+The Laplace equation is also homogeneous (iii). A homogeneous equation has an infinite number of solutions. In order to find the velocity potential for a particular flow problem, we will need boundary conditions in addition to the Laplace equation. Examples will be presented in Chapters~17 and 20.
+
+\margintitle{Polar coordinates}
+In many practical applications the Laplace equation is stated in polar, cylindrical, or spherical coordinates. Planar flows make use of polar coordinates with the transformations
+\begin{equation}\label{eq:15-28}
+  (x, y) \longrightarrow (r, \varphi) \quad \text{with} \quad x = r\cos(\varphi),\; y = r\sin(\varphi) \text{ and } \sqrt{x^{2} + y^{2}} = r
+\end{equation}
+
+\margintitle{Laplace equation in polar coordinates}
+The variable $r$ measures distance from the origin, and $\varphi$ measures the angle between the vector $(x, y)^{T}$ and the positive $x$-axis. Performing the variable substitution in the Laplace equation results in
+\begin{equation}\label{eq:15-29}
+  \frac{\partial^{2}\phi}{\partial r^{2}} + \frac{1}{r}\frac{\partial\phi}{\partial r} + \frac{1}{r^{2}}\frac{\partial^{2}\phi}{\partial \varphi^{2}} \;=\; 0
+\end{equation}
+The velocity vector in polar coordinates is derived from the gradient in polar coordinates.
+\begin{equation}\label{eq:15-30}
+  \underline{v}(r, \varphi) \;=\;
+  \begin{pmatrix}
+    \dfrac{\partial\phi}{\partial r} \\[10pt]
+    \dfrac{1}{r}\dfrac{\partial\phi}{\partial \varphi}
+  \end{pmatrix}
+\end{equation}
+Note that the components of $\underline{v}(r, \varphi)$ are not pointing in $x$- and $y$-direction. The first component points radially away from the origin, and the second component is normal to the radial.
+
+For axially symmetric three-dimensional flows, or flows that rotate around a common axis, cylindrical coordinates might be helpful. The transformation of Cartesian coordinates into cylindrical coordinates is accomplished by adding the longitudinal $z$-axis to the planar polar coordinates:
+\begin{equation}\label{eq:15-31}
+  \begin{aligned}
+    &(x, y, z) \longrightarrow (r, \varphi, z) \\
+    &\text{with} \quad x = r\cos(\varphi),\; y = r\sin(\varphi) \quad \text{and} \quad z = z
+  \end{aligned}
+\end{equation}
+
+\margintitle{Laplace equation in cylindrical coordinates}
+The Laplace equation becomes
+\begin{equation}\label{eq:15-32}
+  \frac{\partial^{2}\phi}{\partial r^{2}} + \frac{1}{r}\frac{\partial\phi}{\partial r} + \frac{1}{r^{2}}\frac{\partial^{2}\phi}{\partial \varphi^{2}} + \frac{\partial^{2}\phi}{\partial z^{2}} \;=\; 0
+\end{equation}
+The corresponding velocity vector in cylindrical coordinates is
+\begin{equation}\label{eq:15-33}
+  \underline{v}(r, \varphi, z) \;=\;
+  \begin{pmatrix}
+    \dfrac{\partial\phi}{\partial r} \\[10pt]
+    \dfrac{1}{r}\dfrac{\partial\phi}{\partial \varphi} \\[10pt]
+    \dfrac{\partial\phi}{\partial z}
+  \end{pmatrix}
+\end{equation}
+
+For point symmetric spatial flows, spherical coordinates may be used.
+\begin{equation}\label{eq:15-34}
+  \begin{aligned}
+    &(x, y, z) \longrightarrow (r, \varphi, \theta) \\
+    &\qquad \text{with} \quad x = r\sin(\theta)\cos(\varphi),\; y = r\sin(\theta)\cos(\varphi) \quad \text{and} \quad z = r\cos(\theta)
+  \end{aligned}
+\end{equation}
+The first angle $\varphi$ (azimuth) describes the longitude with $\varphi \in [0, 2\pi]$ and is measured with respect to the positive $x$-axis. The second angle defines the latitude and is measured from the positive $z$-axis: $\theta \in [0, \pi]$ with $\theta = 0$ at the North pole, $\theta = \pi/2$ at the equator, and $\theta = \pi$ at the South pole of the sphere.
+
+\margintitle{Laplace equation in spherical coordinates}
+The Laplace equation now reads
+\begin{equation}\label{eq:15-35}
+  \frac{\partial^{2}\phi}{\partial r^{2}} + \frac{2}{r}\frac{\partial\phi}{\partial r} + \frac{1}{r^{2}\sin^{2}(\theta)}\frac{\partial^{2}\phi}{\partial \varphi^{2}} + \frac{1}{r^{2}}\frac{\partial^{2}\phi}{\partial \theta^{2}} + \frac{1}{r^{2}}\frac{\cos(\theta)}{\sin(\theta)}\frac{\partial\phi}{\partial \theta} \;=\; 0
+\end{equation}
+The corresponding velocity vector in spherical coordinates is
+\begin{equation}\label{eq:15-36}
+  \underline{v}(r, \varphi, \theta) \;=\;
+  \begin{pmatrix}
+    \dfrac{\partial\phi}{\partial r} \\[10pt]
+    \dfrac{1}{r\sin(\theta)}\dfrac{\partial\phi}{\partial \varphi} \\[10pt]
+    \dfrac{1}{r}\dfrac{\partial\phi}{\partial \theta}
+  \end{pmatrix}
+\end{equation}
+
+\margintitle{Laplace eq.\ represents conservation of mass}
+The Laplace equation is derived from the continuity equation for incompressible fluids. For irrotational flow, the velocity vector is replaced by the gradient of the velocity potential. In conclusion, the Laplace equation represents the conservation of mass principle for incompressible, inviscid, and irrotational flow. We did not specifically use the assumption of inviscid fluid ($\nu = 0$) in its derivation. However, a viscous fluid is usually never really irrotational.
+
+If the Laplace equation replaces the continuity equation, what happens to the conservation of momentum equations? We will discuss this next.
+
+\section{Bernoulli Equation for Potential Flow}
+
+In Section~14.2, we integrated the Euler equation along a streamline and obtained the important Bernoulli equation~(14.22).
+
+We revisit the alternative form of the Euler equation for incompressible flow.
+\begin{equation}\tag{14.4}
+  \frac{\partial\underline{v}}{\partial t} + \frac{1}{2}\underline{\nabla}\,\bigl(\underline{v}^{T}\underline{v}\bigr) - \underline{v} \times (\underline{\nabla} \times \underline{v}) \;=\; \underline{f} - \frac{1}{\rho}\underline{\nabla}\,p
+\end{equation}
+For potential flow the last term on the left-hand side of (14.4) will vanish:
+\[
+  \text{with} \quad \operatorname{rot}\underline{v} = \underline{\nabla} \times \underline{v} = \underline{0} \qquad \text{follows} \qquad \underline{v} \times (\underline{\nabla} \times \underline{v}) = \underline{0}
+\]
+
+\margintitle{Only conservative force fields allowed}
+In addition, we will allow only conservative volume forces. The only volume force we usually consider is the gravity force. We already stated that the weight force is conservative and its potential is given on page~15.4: $E = -g\,z\,m$. The Euler equation is expressed as force per unit mass. Therefore, the vector of weight force per unit mass $\underline{f}$ may be replaced with the gradient of its potential per unit mass.
+\begin{equation}\label{eq:15-37}
+  \underline{f} \;=\; \underline{\nabla}\,(-gz)
+\end{equation}
+We substitute the new expression for the body forces $\underline{f}$ and replace the velocity vector with the gradient of the velocity potential.
+\begin{equation}\label{eq:15-38}
+  \frac{\partial\underline{\nabla}\,\phi}{\partial t} + \frac{1}{2}\underline{\nabla}\,\Bigl[\bigl(\underline{\nabla}\,\phi\bigr)^{T}\underline{\nabla}\,\phi\Bigr] \;=\; \underline{\nabla}\,(-gz) - \frac{1}{\rho}\underline{\nabla}\,p
+\end{equation}
+Assuming that the velocity potential has continuous second order derivatives, we may interchange the time derivative with the Nabla operator (taking spatial derivatives). This is also known as Schwartz's or Clairaut's theorem (Rogawski, 2008).
+\begin{equation}\label{eq:15-39}
+  \underline{\nabla}\,\frac{\partial\phi}{\partial t} + \frac{1}{2}\underline{\nabla}\,\Bigl[\bigl(\underline{\nabla}\,\phi\bigr)^{T}\underline{\nabla}\,\phi\Bigr] \;=\; \underline{\nabla}\,(-gz) - \frac{1}{\rho}\underline{\nabla}\,p
+\end{equation}
+We notice that every term in Equation~(\ref{eq:15-39}) involves a gradient. Since a sum of derivatives is equal to the derivative of the sum, we shuffle all terms to the left-hand side and extract the Nabla operator.
+\begin{equation}\label{eq:15-40}
+  \underline{\nabla}\,\left[\frac{\partial\phi}{\partial t} + \frac{1}{2}\bigl(\underline{\nabla}\,\phi\bigr)^{T}\underline{\nabla}\,\phi + gz + \frac{p}{\rho}\right] \;=\; \underline{0}
+\end{equation}
+
+\margintitle{Bernoulli equation for potential flow}
+The term in brackets has to be constant and independent from $x$, $y$, and $z$ for the spatial derivatives to be zero everywhere. The constant may be a function of time, though. Finally, we have found the Bernoulli equation for potential flow (incompressible, inviscid, and irrotational fluid).
+\begin{equation}\label{eq:15-41}
+  \frac{\partial\phi}{\partial t} + \frac{1}{2}\bigl(\underline{\nabla}\,\phi\bigr)^{T}\underline{\nabla}\,\phi + gz + \frac{p}{\rho} \;=\; C(t)
+\end{equation}
+The major difference to the Bernoulli equation for general incompressible, inviscid flow (14.23) is that the constant $C$ is now valid for the whole domain and not just for a single streamline. This gives us great freedom to adjust the constant according to practical considerations.
+
+The main application of the Bernoulli equation is to compute pressure after the velocity potential, and hence the fluid velocity vector, are known. If we choose a reference point far away from the body where the potential is steady $\partial\phi_{\infty}/\partial t = 0$, velocity id equal to $\underline{v})_{\infty}$, height is $z_{\infty}$, and the pressure is $p_{\infty}$, the constant becomes
+\[
+  C \;=\; \frac{1}{2}\underline{v}_{\infty}^{T}\underline{v}_{\infty} + gz_{\infty} + \frac{p_{\infty}}{\rho}
+\]
+Remember that the dot product of a vector with itself yields its length (magnitude) squared. Substituting $C$ into Bernoulli's equation~(\ref{eq:15-41}) yields
+\begin{equation}\label{eq:15-42}
+  \frac{\partial\phi}{\partial t} + \frac{1}{2}|\underline{\nabla}\,\phi|^{2} + gz + \frac{p}{\rho} \;=\; \frac{1}{2}|\underline{v}_{\infty}|^{2} + gz_{\infty} + \frac{p_{\infty}}{\rho}
+\end{equation}
+
+\margintitle{Pressure in potential flow}
+We can solve this for the change in pressure
+\begin{equation}\label{eq:15-43}
+  p - p_{\infty} \;=\; -\rho\frac{\partial\phi}{\partial t} + \frac{1}{2}\rho\Bigl[|\underline{v}_{\infty}|^{2} - |\underline{\nabla}\,\phi|^{2}\Bigr] + \rho\,g(z_{\infty} - z)
+\end{equation}
+Pressure forces are obtained by integration of the pressure difference (\ref{eq:15-43}) over the body surface.
+
+\margintitle{Pressure in steady potential flow}
+In steady flow all local time derivatives vanish and Equation~(\ref{eq:15-43}) reduces to
+\begin{equation}\label{eq:15-44}
+  p - p_{\infty} \;=\; \frac{1}{2}\rho\Bigl[|\underline{v}_{\infty}|^{2} - |\underline{\nabla}\,\phi|^{2}\Bigr] + \rho\,g(z_{\infty} - z)
+\end{equation}
+
+\margintitle{Linearized Bernoulli equation for unsteady flow}
+We often assume in wave theory and seakeeping that the local velocity $\underline{\nabla}\,\Phi$ does not deviate much from the far field velocity $\underline{v}_{\infty}$. This allows us to neglect the nonlinear term $\frac{1}{2}\rho\Bigl[|\underline{v}_{\infty}|^{2} - |\underline{\nabla}\,\phi|^{2}\Bigr]$ in Equation~(\ref{eq:15-43}). For convenience, if the reference height is put at the calm water level $z_{\infty} = 0$, we obtain the linearized Bernoulli equation:
+\begin{equation}\label{eq:15-45}
+  p - p_{\infty} \;=\; -\rho\frac{\partial\phi}{\partial t} - \rho\,g\,z
+\end{equation}
+The $z$-axis is pointing upwards and all points in the fluid have negative $z$ values.
+
+\margintitle{Conservation of mass and momentum}
+In summary of this section on potential flow, we see that the physical principles of conservation of mass and momentum are cast into the Laplace equation and Bernoulli equation for potential flow.
+\begin{align}
+  \mathbf{\Delta}\phi &\;=\; 0 && \text{Laplace eq.} \label{eq:15-46} \\
+  \rho\frac{\partial\phi}{\partial t} + \frac{1}{2}\rho|\underline{\nabla}\,\phi|^{2} + \rho\,g\,z + p &\;=\; C(t) && \text{Bernoulli eq.} \label{eq:15-47}
+\end{align}
+The constant $C(t)$ is valid for the whole fluid domain.
+
+\subsection*{References}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Kellogg, O. (1929). \textit{Foundations of potential theory}. Springer, Berlin, Germany.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Moran, J. (1984). \textit{An introduction to theoretical and computational aerodynamics}. John Wiley \& Sons, New York, NY.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Rogawski, J. (2008). \textit{Multivariable calculus -- early transcendentals}. W.H. Freeman and Company, New York, NY.\par}
+
+\section*{Self Study Problems}
+
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Which principle of fluid mechanics is expressed by the Laplace equation, and what are the necessary assumptions for applying the Laplace equation?
+  \item State the general assumptions necessary to apply potential theory.
+  \item How do you find the velocity vector once a scalar velocity potential is known?
+  \item What are advantages of potential flow theory compared with solving the Euler equations directly?
+  \item Explain which assumptions are made to get from the Navier-Stokes equations to the Bernoulli equation for potential flow.
+  \item What is the key difference of the two forms of the Bernoulli equation stated in Equations~(14.23) and (\ref{eq:15-41})?
+\end{enumerate}
+
+\end{document}

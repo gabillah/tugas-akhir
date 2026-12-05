@@ -1,0 +1,355 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{25}
+\babSetup
+
+\setcounter{chapter}{24}
+\chapter{Ship Wave Resistance}
+\hdrBab{25}
+
+Every object traveling at or close to a free fluid interface will create a wave pattern: a ship sailing across the ocean, a koi close to the water surface, or a sea plane about to land. In this chapter we apply our knowledge about waves to the problem of wave resistance. The actual computation of wave resistance is beyond the scope of this book, but we will discuss basic concepts and introduce Michell's integral and panel methods, which may be employed to assess wave pattern resistance.
+
+\section*{Learning Objectives}
+At the end of this chapter students will be able to:
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item understand the origin and mechanism of wave resistance
+  \item discuss favorable and unfavorable wave superposition
+  \item know about methods for wave resistance computation
+\end{itemize}
+
+\section{Physics of Wave Resistance}
+\margintitle{Effect of free surface}
+A deeply submerged body in a frictionless fluid will not experience a drag force. D'Alembert investigated this hypothetical case and found that the resulting pressure force vanishes for a body deeply submerged in an inviscid fluid regardless of the body shape. This result is known as d'Alembert's paradox (see Section~17.4). However, vessels moving at or close to the free surface create the typical ship wave pattern and experience an additional resistance component that we call wave resistance $R_W$. It exists even in a hypothetical inviscid fluid. Thus, wave resistance is linked to the presence of a free surface. The dimensionless wave resistance coefficient is defined in the usual manner as
+\begin{equation}
+  C_W = \frac{2 R_W}{\rho\,v^2\,S}
+  \label{eq:25-1}
+\end{equation}
+
+Two models may be used to explain how the generation of a wave system results in wave resistance. We may argue either that
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=2pt]
+  \item continuously generating waves extracts kinetic energy from the ship, or that
+  \item the generated waves change the pressure distribution around the hull, which results in an additional pressure force.
+\end{enumerate}
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig25-1-wigley-hull-pressure-waves}}
+  \caption{Wigley hull at Froude number $Fr = 0.26$ showing the connection between fluid and hull surface pressure and the resulting wave elevation. Light colors indicate high pressure and high wave elevation. Dark colors indicate low pressure and low values of wave elevation}
+  \label{fig:25-1}
+\end{figure}
+
+Both are true, of course, and explain the same phenomenon. Let us discuss the models in more detail.
+
+\margintitle{Loss of energy}
+In the preceding chapter we learned that waves contain and transport energy. As a consequence, creating and sustaining a wave pattern requires energy. The higher the waves are, the more energy is used. In a fluid otherwise at rest, only the moving ship can provide the necessary energy. Apparently, a portion of the ship's kinetic energy is continuously converted into wave energy. The extracted kinetic energy must be replaced with work done by the propulsion system, otherwise the vessel would slow down. The work done per unit time is equivalent to the wave resistance multiplied by ship speed (in steady conditions).
+
+\margintitle{Pressure force}
+Wind creates waves by locally changing pressure above the water surface. Just blow into your coffee mug and you will create small ripples.\footnote{In case you wonder why the waves in your mug quickly dissipate once you stop blowing, whereas ship and ocean waves persist for fairly long time periods, here is an explanation: The short waves in your mug are heavily affected by the surface tension of the fluid. In ocean waves with much greater wave lengths, effects of surface tension are negligible.} A body traveling at or just beneath the free surface also changes the pressure distribution. Figure~\ref{fig:25-1} shows the pressure distribution over a Wigley hull and the associated water surface elevations. Low pressure (dark gray to black) on the hull pulls the water surface down and creates a wave trough. High pressure (light gray to white) pushes the water surface upwards and generates wave crests. Any deformation of the free surface, in turn, changes the pressure distribution over the hull. Wave resistance is the $x$-component of the net pressure force resulting from the changes in pressure.
+
+\margintitle{Wave pattern and wave breaking resistance}
+Wave resistance $R_W$ is commonly subdivided into two parts:
+\begin{equation}
+  R_W = R_{WP} + R_{WB}
+  \label{eq:25-2}
+\end{equation}
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item wave pattern resistance $R_{WP}$, associated with the work done to generate the ship wave system, and
+  \item wave breaking resistance $R_{WB}$, associated with energy dissipation that occurs when waves break. Ships with high block coefficients $C_B$ sail slowly. Wave heights are generally small and wave pattern resistance makes up only a small portion of the overall resistance. Their blunt bows, however, create steep bow waves which immediately break. The swirling motion caused by wave breaking dissipates energy. Again, kinetic energy is lost to the ship, which results in an additional resistance component.
+\end{itemize}
+
+We are unable to measure wave resistance directly. It may, however, be computed from measured wave profiles or deduced from total resistance by subtracting estimates or predictions of other resistance components. Wave resistance is typically the largest portion of the residual resistance.
+
+\section{Wave Superposition}
+\margintitle{Humps and hollows}
+According to linear wave theory, energy contained in a wave is proportional to half its squared amplitude $\bar{E} \sim \zeta_a^2/2$. Thus, wave resistance is high if the waves in a ship wave pattern are high, which means a lot of energy is spent in creating and sustaining the waves. Ship waves tend to become higher with increasing ship speed. However, wave amplitudes do not grow monotonically with velocity. At certain speeds, waves in the wave pattern are less high than at other speeds. As a result, the wave resistance curve shows distinct humps and hollows. Figure~\ref{fig:25-2} shows the wave resistance coefficient $C_W$ of a Wigley hull form as a function of Froude number $Fr$. At humps, the wave resistance is high compared to the values at adjacent speeds. In contrast, hollows in the $C_W$-curve seem to indicate favorable conditions with diminished wave resistance.
+
+\margintitle{Wave superposition}
+Humps and hollows are the effect of favorable and unfavorable wave superposition. Waves can be superimposed without significant effects onto each other. Just throw two stones into a pond some distance apart! The circular waves will cross but continue on their individual paths essentially unimpeded. Significant changes will occur only if the superimposed waves become too steep and break.
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig25-2-humps-hollows-wigley}}
+  \caption{Pronounced humps and hollows in a wave resistance curve. Data from model tests with Wigley hulls (Bai and McCarthy, 1979)}
+  \label{fig:25-2}
+\end{figure}
+
+\margintitle{Wave resistance of a submerged sphere}
+In general, analytical solutions of the wave resistance problem are not known for ship shaped bodies. Therefore, we study the phenomenon of wave superposition and its effect on wave resistance with the wave systems created by submerged spheres. Linear wave theory was successfully employed by Havelock (1919) to compute the wave resistance $R_W$ of a sphere traveling at constant speed $v$ with its center submerged at a depth $s$ below the calm water level. Using a Froude depth number
+\begin{equation}
+  Fr_s = \frac{v}{\sqrt{g\,s}} \qquad \text{and the factor} \quad \alpha = \frac{1}{Fr_s^2}
+  \label{eq:25-3}
+\end{equation}
+the wave resistance of a submerged sphere with diameter $D$ is given by
+\begin{equation}
+  R_{W_{\text{sphere}}} = \frac{\pi\rho\,g^4}{64}\,\frac{D^6}{v^6}\,\mathrm{e}^{-\alpha}\left[K_0(\alpha) + \left(1 + \frac{1}{2\alpha}\right) K_1(\alpha)\right]
+  \label{eq:25-4}
+\end{equation}
+$K_0$ and $K_1$ are modified Bessel functions of the second kind (Abramowitz and Stegun, 1972).
+
+Figure~\ref{fig:25-3} shows the resultant wave resistance coefficient as a function of the Froude number based on a reference length $L = 10D$. $S_{\text{sphere}} = \pi D^2$ is the wetted surface of the sphere. Wave resistance coefficient curves are shown for three submergence--diameter ratios $s/D = 1.0$, $1.25$, and $1.5$. The absolute values of the wave resistance coefficient are of no further use to us. However, the curves allow three general conclusions regarding wave resistance:
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig25-3-cw-single-sphere}}
+  \caption{Wave resistance coefficient of a single submerged sphere; see Equations~\eqref{eq:25-4} and \eqref{eq:25-1}}
+  \label{fig:25-3}
+\end{figure}
+
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item The wave resistance is negligible for small Froude numbers below $Fr < 0.1$.
+  \item Submergence has a significant influence. Moving the sphere just one radius further away from the free surface reduces the maximum wave resistance of the sphere by 80\%. This concurs with our experience that slender ships with deep draft tend to have less wave resistance than beamy vessels with shallow draft where more displacement is concentrated close to the water surface.
+  \item The wave resistance coefficient curve is not monotonic. In the case of the sphere, it has a distinct maximum. Its speed and value strongly depend on submergence. A declining coefficient means that the wave resistance force will grow slower and slower with increasing speed once the maximum has been passed.
+\end{itemize}
+
+Besides the analytical solutions, Figure~\ref{fig:25-3} also shows some numerical results for the submergence--diameter ratio $s/D = 1$. They have been obtained with a panel method (see later). Although it overpredicts the maximum by about 2\%, the results are generally in good agreement with the exact potential theory result from Equation~\eqref{eq:25-4}.
+
+\margintitle{Wave pattern of a submerged sphere}
+Figure~\ref{fig:25-4} shows the wave pattern created by a sphere of diameter $D/L = 0.1$ positioned forward at $x/L = +0.5$. The sphere center is located one diameter below the calm water surface, i.e.\ its submergence is $s = D$. A moving reference frame is traveling with the sphere at constant Froude number $Fr = v/\sqrt{g\,L} = 0.252$. Imagine that the position $x/L = +0.5$ marks the bow if the reference length $L$ is interpreted as the ship's length. The line plot at the bottom of Figure~\ref{fig:25-4} depicts the wave profile through the sphere's center plane $y/L = 0$. The larger plot above it shows the port side half of its symmetric wave pattern. A 3D view of sphere and wave pattern is presented in the small insert at the top right corner.
+
+\setcounter{figure}{3}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig25-4-wave-pattern-sphere-forward}}
+  \caption{Wave pattern and wave profile created by a single submerged sphere at position $x/L = +0.5$ (forward). The sphere's dimensionless speed is the Froude number $Fr = 0.252$, which is based on $L = 10D$}
+  \label{fig:25-4}
+\end{figure}
+
+According to Equation~(19.8), the wave length of the transverse waves is on deep water equal to
+\begin{equation}
+  L_w = 2\pi\,Fr^2\,L \qquad \text{for } k\,h > \pi
+  \label{eq:25-5}
+\end{equation}
+Then the ratio of wave length and reference length becomes
+\begin{equation}
+  \frac{L_w}{L} = 2\pi\,Fr^2
+  \label{eq:25-6}
+\end{equation}
+With Froude number $Fr = 0.252$ in Figure~\ref{fig:25-4}, we get for the sphere:
+\begin{equation}
+  \frac{L_w}{L} = 0.4 \qquad \text{or} \qquad \frac{L}{L_w} = 2.5
+  \label{eq:25-7}
+\end{equation}
+
+\margintitle{Wave pattern of second submerged sphere}
+After this preparatory work, we study the wave pattern of a second sphere. It has the same speed $Fr = 0.252$, diameter $D/L = 0.1$, and submergence but is located aft at $x/L = -0.5$ (Figure~\ref{fig:25-5}). Comparing the wave profiles of forward sphere (Figure~\ref{fig:25-4}) and aft sphere (Figure~\ref{fig:25-5}), we notice that both produce the same wave length $L_w = 0.4L$. This is of course expected for identical Froude numbers. The waves following immediately behind the aft sphere also have the same heights as the waves following the forward sphere.
+
+\setcounter{figure}{4}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig25-5-wave-pattern-sphere-aft}}
+  \caption{Wave pattern and wave profile created by a single submerged sphere at position $x/L = -0.5$ (aft). The sphere's dimensionless speed is the Froude number $Fr = 0.252$}
+  \label{fig:25-5}
+\end{figure}
+
+\margintitle{Superposition of wave patterns}
+Figure~\ref{fig:25-6} shows the wave pattern created by both spheres simultaneously. The combined waves trailing the aft sphere are now much lower. The transverse waves in the pattern have almost vanished.
+
+\margintitle{Favorable wave superposition}
+Figure~\ref{fig:25-7} explains this effect. The wave profiles of forward and aft sphere are exactly out of phase, i.e.\ the bow sphere produces a wave crest where the stern sphere creates a wave trough. As a consequence, waves created by the stern sphere are almost canceled by the waves of the bow sphere. The low wave heights in the wave pattern are an indication for small wave resistance and a hollow in the wave resistance curve.
+
+\margintitle{Unfavorable wave superposition}
+Next, we study the superposition of waves for the same pair of spheres at the slightly higher Froude number $Fr = 0.282$. The ratio of wave length to reference length is according to Equation~\eqref{eq:25-6}.
+\begin{equation}
+  \frac{L_w}{L} = 0.5 \qquad \text{or} \qquad \frac{L}{L_w} = 2.0
+  \label{eq:25-8}
+\end{equation}
+The resultant wave pattern is shown in Figure~\ref{fig:25-8}. It is apparent that the transverse waves are much higher compared with the waves at the smaller Froude number in Figure~\ref{fig:25-6}.
+
+\setcounter{figure}{5}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig25-6-two-spheres-fr0252}}
+  \caption{Combined wave pattern and profile of two submerged spheres. Froude number $Fr = 0.252$; favorable superposition of waves resulting in low wave heights}
+  \label{fig:25-6}
+\end{figure}
+
+\setcounter{figure}{6}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig25-7-wave-profiles-fr0252}}
+  \caption{Comparison of wave profiles created by submerged spheres at positions $x/L = \pm 0.5$. The spheres' dimensionless speed is the Froude number $Fr = 0.252$}
+  \label{fig:25-7}
+\end{figure}
+
+In contrast to the wave profiles at $Fr = 0.252$, the waves of bow and stern sphere now superimpose crest on crest (in phase, see Figure~\ref{fig:25-9}). This results in wave amplification rather than cancellation. This unfavorable superposition of waves will result in high wave resistance and a hump in the wave resistance curve.
+
+\setcounter{figure}{7}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig25-8-two-spheres-fr0282}}
+  \caption{Wave pattern and wave profile of two submerged spheres. Froude number $Fr = 0.282$; unfavorable superposition of waves, resulting in high wave heights}
+  \label{fig:25-8}
+\end{figure}
+
+\setcounter{figure}{8}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig25-9-wave-profiles-fr0282}}
+  \caption{Comparison of wave profiles created by submerged spheres at positions $x/L = \pm 0.5$. The spheres' dimensionless speed is Froude number $Fr = 0.282$}
+  \label{fig:25-9}
+\end{figure}
+
+\margintitle{Effect on wave resistance}
+In our study case, bow and stern spheres are separated by ten sphere diameters $L = 10D$. The flow around the bow sphere should have only a minimal impact on the flow around the stern sphere. One might initially guess that the wave resistance of the two sphere system is approximately twice the wave resistance of a single sphere. However, favorable and unfavorable wave superpositions create a much more complicated picture.
+
+\setcounter{figure}{9}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig25-10-comparison-wave-patterns}}
+  \caption{Comparison of wave patterns and wave profiles created by two submerged spheres for Froude numbers $Fr = 0.252$ (upper half, favorable superposition) and $Fr = 0.282$ (lower half, unfavorable superposition)}
+  \label{fig:25-10}
+\end{figure}
+
+Figure~\ref{fig:25-10} compares the wave patterns and profiles created by the spheres moving with different velocities. It is obvious that the waves generated by the moving spheres are much higher for the Froude number with unfavorable wave superposition and, consequently, this results in a much higher wave resistance. $Fr = 0.282$ is not the only case of unfavorable wave superposition. Figure~\ref{fig:25-11} compares the wave resistance curves of a single sphere with the curve for the two sphere system. The latter shows large fluctuations around the single sphere wave resistance. In the case of $Fr = 0.252$, the wave resistance coefficient of two spheres is much smaller than the $C_W$-value of a single sphere. As expected, for $Fr = 0.282$, we see a much higher wave resistance coefficient.
+
+\setcounter{figure}{10}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig25-11-cw-two-spheres}}
+  \caption{Wave resistance coefficient for a system of two submerged spheres; distance between centers is $L = 10D$, submergence is $s = D$}
+  \label{fig:25-11}
+\end{figure}
+
+\margintitle{Back to ships}
+Ships represent continuous pressure disturbances. Therefore, contributions to the ship wave system come from every part of the hull and not just bow and stern. The humps and hollows in the wave resistance curves of ships are much less pronounced than for the two sphere system. In fact, sometimes they are almost invisible. Details of the pressure distribution along the vessel depend on hull shape and speed. Only a detailed assessment with model tests or numerical analysis will provide a clear picture of the wave generation for a specific hull.
+
+The example of the two spheres makes clear that wave resistance may not be effectively minimized for all speeds simultaneously. If the hull is optimized to produce a minimum wave resistance at a specific speed, it may increase wave resistance at other speeds. Therefore, optimization should be applied with care to avoid extreme measures which decrease the overall performance of the ship.
+
+\margintitle{Bulbous bow}
+One of the most common design measures to lower wave resistance is the bulbous bow. It lengthens and smooths the pressure disturbance created by the bow. The bow wave system becomes lower, which decreases the wave pattern resistance. Even for slow ships with already small wave pattern resistance, a bulbous bow might lower wave breaking resistance by reducing the height of the bow wave.
+
+\section{Michell's Integral}
+\margintitle{John Henry Michell}
+The first reasonably successful attempt to compute the wave resistance of a ship is attributed to the Australian mathematician John H. Michell (*1863--\textdagger 1940). Michell (1898) derived an equation for the wave resistance that resulted in a triple integral. The derivation of the equation is not for the mathematically fainthearted and is beyond the scope of this book. In his derivation, Michell made the following basic assumptions:
+
+\margintitle{Assumptions}
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=2pt]
+  \item potential flow, i.e.\ the flow is inviscid, incompressible, and irrotational
+  \item linearized free surface boundary condition, i.e.\ wave amplitudes are small compared to wave lengths
+  \item the body boundary condition is linearized and satisfied at the center plane, i.e.\ the beam is small compared with the length of the vessel, and the angle of hull surface elements to the center plane is small.
+\end{enumerate}
+
+The limitations of the third and second assumptions render the wave resistance values from Michell's theory close to useless for modern merchant vessel hull forms and speeds. Practical applications are limited to extreme narrow hulls as they are used in catamarans and other multihull vessels and to high Froude numbers. That having been said, one has to acknowledge that Michell's solution of the problem is mathematically sound and proofed to be a big step forward in our understanding of ship waves and the resultant resistance. Michell's solution resulted in a multidimensional integral which can only be solved numerically for realistic hull forms. Michell (1898) included a numerical solution of his wave resistance integral for a ship and he reportedly has solved it for many more cases. At a time where even slide rules were scarce and computers did not exist even in science fiction, this was a formidable accomplishment by itself. Even with today's computer power special algorithms are necessary to accurately solve Michell's wave resistance integral. Readers are encouraged to read the summary on Michell's accomplishment by Tuck (1989).
+
+\margintitle{Michell's integral}
+The following discussion of Michell's integral uses the notation by Tuck (1987) and Tuck et al.\ (1999). A coordinate system is fixed to the bow and its $x$-axis points aft. The vertical $z$-axis is positive upward and starts at the waterline. In Michell's integral the wave resistance is obtained from an analysis of the wave energy contained in the ship's wave pattern.
+\begin{equation}
+  R_w = \frac{\pi}{2}\,\rho\,v^2 \int\limits_{-\pi/2}^{+\pi/2} |A(\theta)|^2 \cos^3(\theta)\,\mathrm{d}\theta
+  \label{eq:25-9}
+\end{equation}
+The complex function $A(\theta)$ is known as a free wave spectrum or Kochin function, and is a measure for the energy of ship waves traveling in direction $\theta$ (Tuck et al., 1999). $\theta$ measures the angle between the ship's path and the direction of wave propagation. For $\theta = 0$, waves follow the ship (transverse waves) and for $\theta = \pm \pi/2$ waves have crests parallel to the ship's path.
+
+\margintitle{Free wave spectrum}
+The free wave spectrum is a function of ship geometry and the propagation angle $\theta$.
+\begin{equation}
+  A(\theta) = \frac{2\mathrm{i}}{\pi}\,\frac{k_0^2}{\cos^4(\theta)}\left[P(\theta) + \mathrm{i}Q(\theta)\right]
+  \label{eq:25-10}
+\end{equation}
+The fundamental (transverse) wave number $k_0$ on deep water is equal to
+\begin{equation}
+  k_0 = \frac{g}{v^2} = \frac{1}{Fr^2\,L}
+  \label{eq:25-11}
+\end{equation}
+The functions $P(\theta)$ and $Q(\theta)$ incorporate the geometry of the hull. They are computed as integrals along the length of a vessel from bow to stern.
+\begin{align}
+  P(\theta) &= \int\limits_{0}^{L} F(x,\theta) \cos\!\left(\frac{k_0 x}{\cos(\theta)}\right)\mathrm{d}x \label{eq:25-12} \\
+  Q(\theta) &= \int\limits_{0}^{L} F(x,\theta) \sin\!\left(\frac{k_0 x}{\cos(\theta)}\right)\mathrm{d}x \label{eq:25-13}
+\end{align}
+
+\margintitle{$z$-integral}
+The function $F(x,\theta)$ is an integral over the submerged center plane of the hull from $z = -T$ to the waterline at $z = 0$.
+\begin{equation}
+  F(x,\theta) = \int\limits_{-T}^{0} Y(x,z)\,\mathrm{e}^{\left(\frac{k_0 z}{\cos^2(\theta)}\right)}\,\mathrm{d}z
+  \label{eq:25-14}
+\end{equation}
+Michell's original integral employed the longitudinal derivatives of the hull offsets $\partial Y(x,z)/\partial x$ whereas Tuck's solution works directly with the half breadths $Y(x,z)$ (Tuck, 1987). The equations above assume that the hull offsets at bow and stern vanish, i.e.\ $Y(0,z) = Y(L,z) = 0$. Practical algorithms for numerical integration of the integrals in Equations~\eqref{eq:25-14}, \eqref{eq:25-12}, \eqref{eq:25-13}, and \eqref{eq:25-9} are described in Tuck (1987) and Tuck et al.\ (1999). Read (2009) also contains a description and provides some specifics on the treatment of transoms where $Y(L,z) \neq 0$.
+
+\margintitle{Wigley hull}
+Figure~\ref{fig:25-12} shows the wave resistance coefficient for a standard Wigley hull with offsets
+\begin{equation}
+  Y(x,z) = \frac{B}{2}\left[1 - \left(\frac{2x - L}{L}\right)^2\right]\left[1 - \left(\frac{z}{T}\right)^2\right]
+  \label{eq:25-15}
+\end{equation}
+with $x \in [0,L]$ and $z = [-T,0]$. $L$, $B$, and $T$ are length, beam, and draft of the vessel, respectively.
+
+As for the case of two spheres, the theoretical wave resistance curve for the Wigley hull computed with Michell's integral~\eqref{eq:25-9} features numerous humps and hollows. With decreasing Froude number, fluctuations between humps and hollows become more frequent but also decline in amplitude. Figure~\ref{fig:25-12} also contains the range of experimental results for the wave resistance already featured in Figure~\ref{fig:25-2} (Bai and McCarthy, 1979). It is pretty obvious that discrepancies between experimental and numerical results are significant in the relevant range of Froude numbers for merchant vessels $Fr \in [0.15, 0.35]$. Even the humps and hollows are not completely aligned. However, one has to bear in mind, that wave resistance cannot be measured directly. Its derivation from experimental results includes estimates of other resistance components which have their own limitations.
+
+\setcounter{figure}{11}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig25-12-cw-wigley-michell}}
+  \caption{Wave resistance coefficient for a Wigley hull with length--beam ratio of $L/B = 10$ and beam--draft ratio of $B/T = 1.6$}
+  \label{fig:25-12}
+\end{figure}
+
+Michell's integral predicts wave resistance quite accurately for high Froude numbers $Fr > 0.4$ and for very slender vessels with large $L/B$ and small $B/T$ ratios. However, linear wave theory is of limited use in predicting wave resistance for common merchant and naval vessel hull forms at the low and moderate Froude numbers they usually sail at. Reliable prediction of wave resistance requires the solution of a nonlinear problem using advanced numerical tools which go beyond the scope of this book. A brief introduction and further references are provided in the following section.
+
+\section{Panel Methods}
+\margintitle{Panel methods}
+Today, panel methods are the most reliable way of computing the wave resistance of ships. These numerical methods derive their name from the small elements which are used to discretize the underlying mathematical equations. Figure~\ref{fig:25-13} shows the bow of a container ship discretized into small quadrilateral and triangular panels. Quadrilateral panels are usually preferred because they reduce the total number of panels. However, quadrilaterals may not be flat. If quadrilateral panels become too twisted, like at the intersection of bulbous bow and stem in Figure~\ref{fig:25-13}, it is better to split quadrilaterals into triangles.
+
+Panel methods belong to the larger class of boundary element methods (BEM), which are also employed in structural analysis. Boundary element methods solve three-dimensional problems by reducing them to equations which have to be satisfied on the domain boundaries.\footnote{Hence the name boundary element method.} This effectively reduces the 3D problem to a two-dimensional problem. Instead of subdividing the domain into several hundred thousand or millions of small finite volumes, the boundaries of the domain are subdivided into a couple of hundred or thousand panels $S_0, S_1, \ldots, S_N$ thus substantially reducing the computational effort.
+
+\setcounter{figure}{12}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig25-13-bow-panel-discretization}}
+  \caption{Discretization of vessel bow into small panels for wave resistance computation}
+  \label{fig:25-13}
+\end{figure}
+
+3D panel methods have been successfully used first in the design of aircraft wings and fuselages (Hess and Smith, 1967). A general derivation of the underlying theory and equations can be found in Katz and Plotkin (2001). Two principal methods are in use:
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=2pt]
+  \item The direct method: Green's integral theorem is used to derive a Fredholm integral equation of the second kind for the velocity potential. It utilizes the Laplace equation and the boundary conditions of the problem to reduce the portion of the boundary which affects the solution. Typically, only the ship hull itself has to be discretized. If a nonlinear free surface boundary condition is employed, the free surface has to be discretized as well (Newman, 1977).
+  \item The indirect method: the potential is assumed to be the sum of singularity distributions over all panels. Different types of singularities or combinations of singularities are in use. Distribution of sources are most common. Typically, the source strength $\sigma_j$ is assumed to be constant for each panel. The body boundary condition and, if necessary, the free surface boundary condition are employed to determine the source strength values. The boundary conditions will only be truly satisfied at the panel centers, the so-called collocation points.
+\end{enumerate}
+
+Important developments and modern panel methods for ship wave resistance computations are described by Jensen (1988), Nakos (1990), Raven (1996), and Janson (1997).
+
+Although viscous effects are ignored in panel methods, they are well suited for wave resistance computations and the shape optimization of bulbous bows and the entrance of ship hulls. They may also serve as a preprocessor for more complex 3D boundary layer and general viscous flow computations, especially if the latter involve a free surface.
+
+\subsection*{References}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Abramowitz, M. and Stegun, I., editors (1972). \textit{Handbook of mathematical functions with formulas, graphs, and mathematical tables}. Number 55 in Applied Mathematics Series. National Bureau of Standards, Washington, DC. Tenth printing, with corrections.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Bai, K. and McCarthy, J. (1979). Proceedings of the workshop on ship wave resistance computations. Technical report, David W. Taylor Ship Research and Development Center, Bethesda, Maryland 20084.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Havelock, T. (1919). Wave resistance: some cases of three-dimensional fluid motion. \textit{Proceedings of the Royal Society of London. Series A, Containing Papers of a Mathematical and Physical Character}, 95(670):354--365.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Hess, J. and Smith, A. (1967). Calculation of potential flow about arbitrary bodies. \textit{Progress in Aeronautical Sciences}, 8:1--138.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Janson, C.-E. (1997). \textit{Potential flow panel methods for the calculation of free surface flows with lift}. PhD thesis, Department of Naval Architecture and Ocean Engineering, Chalmers University of Technology, Gothenburg, Sweden.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Jensen, G. (1988). Berechung der stationären Potentialströmung um ein Schiff unter Berücksichtigung der nichtlinearen Randbedingung an der Wasseroberfläche. Technical Report 484, Technische Universität Hamburg-Harburg.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Katz, J. and Plotkin, A. (2001). \textit{Low-speed aerodynamics}. Cambridge Aerospace Series. Cambridge University Press, New York, NY, second edition.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Michell, J. (1898). The wave resistance of a ship. \textit{Philosophical Magazine Series 5}, 45(272):106--123.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Nakos, D. (1990). \textit{Ship wave patterns and motions by a three-dimensional Rankine panel method}. PhD thesis, Massachusetts Institute of Technology, Cambridge, MA, USA.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Newman, J. (1977). \textit{Marine hydrodynamics}. The MIT Press, Cambridge, MA.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Raven, H. (1996). \textit{A solution method for the nonlinear ship wave resistance problem}. PhD thesis, Technical University Delft, Delft, The Netherlands.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Read, D. (2009). \textit{A drag estimate for concept-stage ship design optimization}. PhD thesis, The Graduate School, The University of Maine, Orono, ME.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Tuck, E. (1987). Wave resistance of thin ships and catamarans. Technical Report T8701, Applied Mathematics Department, The University of Adelaide, Australia. Unaltered October 1997 reprint of internal report T8701.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Tuck, E. (1989). The wave resistance formula of J.H. Michell (1898) and its significance to recent research in ship hydrodynamics. \textit{Journal of Australian Math. Soc. Series B}, 30(4):365--377.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Tuck, E., Lazauskas, L., and Scullen, D. (1999). Sea wave pattern evaluation -- Part 1 report: Primary code and test results (surface vessels). Technical report, Applied Mathematics Department, The University of Adelaide, Australia.\par}
+
+\section*{Self Study Problems}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item A ship of length $L_{WL} = 172\text{ m}$ creates pronounced bow and stern wave systems. Similar to the system of two spheres you may assume that other parts of the wave making are negligible for this exercise. Compute the length of the transverse waves and reason whether or not the design speed of $Fr = 0.23$ is a good choice regarding low wave resistance.
+  \item If you want to lower the wave resistance of a ship, would it be better to make it wider and shallower or narrower (smaller beam) and deeper (higher draft)? Give reasons.
+  \item Read the paper by Tuck (1989) on Michell's wave resistance theory.
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,370 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{20}
+\babSetup
+
+\setcounter{chapter}{19}
+\chapter{Wave Theory}
+\hdrBab{20}
+
+Waves are fascinating objects. At times, they demurely lap on a beach and at other times they cause havoc and destruction. In this chapter we develop a mathematical model for waves that will enable us to study many of their properties. Because waves independently propagate from their source, we deliberately ignore how they are created. It is helpful to first study the behavior of waves alone.
+
+\section*{Learning Objectives}
+
+At the end of this chapter students will be able to:
+\begin{itemize}
+  \item formulate wave flow as a boundary value problem
+  \item derive free surface boundary conditions
+  \item interpret the physical meaning of boundary conditions in wave theory
+\end{itemize}
+
+\section{Overview}
+
+\margintitle{History}
+Attempts to capture the physics of waves in mathematical models go way back in time. Craik (2004) provides a discussion of the development of water wave theory over the past three centuries. Many famous scientists and mathematicians contributed to the field: Newton, Lagrange, Laplace, Green, Cauchy, and Poisson to name a few.
+
+\margintitle{Stokes and Airy wave theories}
+The mathematics of the problem are quite difficult because we deal with nonlinear partial differential equations. Different theories have been developed for general, as well as specialized, applications. The most commonly used were developed by Stokes (1847) who provided approximations of first, second, and higher order for the original nonlinear problem. The approximations are known as Stokes' wave theories of first, second, third, and fifth order. We encountered Sir George Gabriel Stokes already in the context of the Navier-Stokes equations. The first order, or linear solution, is also known as Airy wave theory because Airy published his work a few years before Stokes did (Airy, 1841). Sir George Biddell Airy (*1801--\textdagger 1892), an English mathematician and astronomer, became Astronomer Royal and established the prime meridian in Greenwich, UK, which is still in use as the reference line for longitude.
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig20-1-coordinate-system}}
+  \caption{Definition of coordinate system and domain boundaries for wave theory of long-crested waves}
+  \label{fig:20-1}
+\end{figure}
+
+\margintitle{Linear wave theory}
+Linear wave theory is one of the most important tools in seakeeping analyis and probabilistic prediction of the short and long term behavior of marine vessels in waves. Although it is limited to waves with a small wave height to wave length ratio $H/L_w \ll 1$, linear wave theory provides important insight into the behavior of waves and the wave making of a ship. Therefore, we will discuss linear wave theory in some detail.
+
+\margintitle{Wave resistance}
+The Australian mathematician Michell (1898) developed a model for wave resistance based on linear theory. It can be used to estimate wave resistance of fast, slender vessels, especially multihull vessels. More on this in Section~25.3.
+
+\section{Mathematical Model for Long-crested Waves}
+
+\margintitle{Long-crested waves}
+In order to develop a two-dimensional mathematical model for waves, we assume that their crests and troughs stretch in $y$-direction from negative infinity to positive infinity (Figure~\ref{fig:20-1}). These are commonly known as long-crested waves. This simplification renders all flow properties independent of the $y$-coordinate and restricts wave flow modeling to the $x$-$z$-plane. The $x$-axis points in the direction of wave propagation and the $z$-axis is pointing upward. We place the origin at the calm water level ($z = 0$). As a consequence, points below the calm water level, i.e.\ in the water, will have negative $z$-coordinates ($z < 0$).
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig20-2-fluid-domain}}
+  \caption{Simplified two-dimensional fluid domain for long-crested waves}
+  \label{fig:20-2}
+\end{figure}
+
+Figure~\ref{fig:20-2} shows the simplified two-dimensional flow domain. The fluid domain $V$ is bordered at the top by the free surface $S_F$. The ocean bottom $S_B$ forms the lower boundary of the domain. We assume that the ocean bottom is parallel to the calm water surface, i.e.\ the water depth $h$ is constant throughout the domain. Note that the water depth $h$ is defined as a positive length.
+
+\margintitle{Ignoring viscous effects}
+As noted before, viscous effects are small for water waves of lengths typically created by a moving ship. However, a notable amount of energy is dissipated in the case of breaking waves. If we exclude the phenomenon of wave breaking, the fluid flow in waves may be treated as inviscid for practical applications. Again, water is considered incompressible ($\rho = \text{const.}$). In addition, we assume that the flow is irrotational ($\operatorname{rot} \underline{v} = \underline{0}$), which enables us to employ potential theory.
+
+\margintitle{Conservation of mass and momentum}
+The Laplace equation and the Bernoulli equation represent the conservation of mass and conservation of momentum principles of fluid mechanics for potential flow.
+\begin{align}
+  \mathbf{\Delta}\phi &= 0 & &\text{Laplace eq.} \label{eq:20-1} \\
+  \rho \frac{\partial \phi}{\partial t} + \frac{\rho}{2} |\underline{\nabla}\phi|^2 + \rho\, g\, z + p &= C(t) & &\text{Bernoulli eq.\ for pot.\ flow} \label{eq:20-2}
+\end{align}
+
+The wave flow is represented by its velocity potential $\phi$, which in general is a function of space $\underline{x}$ and time $t$. In order to define a unique solution of the Laplace equation, boundary conditions are imposed at the borders of the flow region $V$.
+
+\margintitle{Domain boundaries}
+The domain $V$ is bordered by the ocean bottom $S_B$ and the free surface $S_F$ (see Figure~\ref{fig:20-2}). From our discussion of the two-dimensional flow around a cylinder in Chapter~17, we know that an additional condition for the far field boundary $S_\infty$ at the inlet and outlet of the flow is also required.
+
+\subsection{Ocean bottom boundary condition}
+
+\margintitle{No flow through ocean bottom}
+Let us start with a simple boundary condition. Like the cylinder surface, the ocean bottom $S_B$ is considered a fixed, impenetrable surface. Since we ignore friction, fluid motion parallel to the bottom is allowed. However, the normal velocity has to vanish over $S_B$.
+\begin{equation}\label{eq:20-3}
+  \frac{\partial \phi}{\partial n} = 0 \quad \text{on } S_B
+\end{equation}
+
+Since the ocean floor is parallel to the water surface, its outward oriented normal vector points in the negative $z$-direction, i.e.\ $\underline{n}^T = (0, 0, -1)$. Consequently, the normal derivative is equal to the derivative in the negative $z$-direction.
+\[
+  \frac{\partial \phi}{\partial n} = \underline{n}^T \underline{\nabla}\phi = (0, 0, -1)
+  \begin{pmatrix}
+    \phi_x \\
+    \phi_y \\
+    \phi_z
+  \end{pmatrix}
+  = -\frac{\partial \phi}{\partial z}
+\]
+
+As a means to shorten the notation, we represent the partial derivatives with subscripts
+\begin{equation}\label{eq:20-4}
+  \phi_x = \frac{\partial \phi}{\partial x} \qquad\qquad \phi_y = \frac{\partial \phi}{\partial y} \qquad\qquad \phi_z = \frac{\partial \phi}{\partial z}
+\end{equation}
+
+The minus sign for the $z$ derivative is of no consequence, since we require the vertical velocity component to vanish. Therefore, our final ocean bottom boundary condition reads
+\begin{equation}\label{eq:20-5}
+  \phi_z = \frac{\partial \phi}{\partial z} = 0 \qquad \text{for } \underline{x} \text{ on } S_B,\; z = -h
+\end{equation}
+
+Physically, it is a kinematic boundary condition because it restricts how the water may move. Mathematically it is classified as a Neumann boundary condition because it applies to a derivative of the unknown potential $\phi$.
+
+\subsection{Free surface boundary conditions}
+
+The ocean bottom $S_B$ is easily described mathematically: $S_B$ consists of all points with $z = -h$. Similarly, the calm water surface is formed by points $\underline{x} = (x, y, 0)$. However, the position of the water surface is a priori unknown when waves are present. The shape of the free surface $S_F$ has to be computed as part of the solution of the flow problem. As a consequence the boundary conditions for the free surface have to be satisfied at a yet unknown surface $S_F$.
+
+\margintitle{Mathematical model for free surface}
+As a first step, a mathematical model is introduced for the shape of the free surface. We employ an implicit function as you may have seen in the definition of a circle of radius $R$: $x^2 + y^2 - R^2 = 0$. The contour is formed by all points whose distance from the origin is equal to $R$. The implicit function for the free surface captures all points whose vertical distance from the calm water level ($z = 0$) is equal to the free surface elevation $\zeta$.
+\begin{equation}\label{eq:20-6}
+  F(x, z, t) = z - \zeta(x, t) = 0
+\end{equation}
+We call $\zeta$ the wave elevation. Because we restricted the problem to long-crested waves, the implicit function $F$ and the wave elevation $\zeta$ do not depend on the transverse coordinate $y$.
+
+\margintitle{Limitations of free surface model}
+The formulation~(\ref{eq:20-6}) implies that $F$ and $\zeta$ are analytic functions. In that case, a unique $\zeta$ value must exist for all combinations $(x, t)$ which automatically excludes overturning or breaking waves. As indicated in Figure~\ref{fig:20-3}, in cases of wave breaking more than one $\zeta$ value might occur for a pair $(x, t)$. As a consequence the function $z = \zeta(x, t)$ is not unique and does not exist. For the discussion of breaking waves, other mathematical models have to be employed.
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig20-3-nonbreaking-waves}}
+  \caption{The mathematical free surface model is valid for nonbreaking waves only}
+  \label{fig:20-3}
+\end{figure}
+
+\margintitle{Two boundary conditions needed}
+At the ocean bottom, we specify a single boundary condition because its geometry is known. The only unknown is the velocity potential. For the free surface we need two boundary conditions because we have two unknowns: the potential $\phi$ and the wave elevation $\zeta$. The two free surface boundary conditions will be discussed in the following subsections.
+
+\subsubsection*{Kinematic free surface boundary condition}
+
+The free surface must be a stream surface at all times $t$. Consequently, no fluid particle may cross the stream surface $S_F$. Like in the case of the body boundary condition for the cylinder flow, we restrict the movement of the fluid, therefore this will be a kinematic free surface boundary condition. The explicit expression for the kinematic boundary condition at the free surface may be derived in two different ways: (a) using a physical argument or (b) a more mathematical argument.
+
+\margintitle{Physical argument}
+Let us start with the longer but probably more comprehensible physical argument. If $S_F$ is a stream surface, fluid particles at the surface may move tangential to the surface but not normal to it. Therefore, the relative normal velocity between surface and water particles must vanish. The velocity of a water particle is $\underline{v} = \underline{\nabla}\phi$. The surface moves up and down with local velocity
+\[
+  \underline{v}_{S_F} = \frac{\partial \zeta}{\partial t}\underline{k}
+\]
+where $\underline{k} = (0, 0, 1)^T$ is the unit vector in vertical direction. Thus, the relative velocity is
+\begin{equation}\label{eq:20-7}
+  \underline{v} - \underline{v}_{S_F} = \underline{\nabla}\phi - \frac{\partial \zeta}{\partial t}\underline{k}
+\end{equation}
+
+According to our stream surface requirement, the component of the relative velocity in normal direction must vanish. The latter is obtained by forming the dot product of normal vector $\underline{n}$ and relative velocity:
+\begin{equation}\label{eq:20-8}
+  \underline{n}^T \left(\underline{\nabla}\phi - \frac{\partial \zeta}{\partial t}\underline{k}\right) = 0
+\end{equation}
+
+\margintitle{Normal vector}
+For implicit surfaces, the normal vector $\underline{n}$ is identical to the gradient normalized to unit length.
+\begin{equation}\label{eq:20-9}
+  \underline{n} = \frac{\underline{\nabla}F}{|\underline{\nabla}F|}
+\end{equation}
+This relationship follows from the characteristic of gradients to always point into the direction of steepest ascent, which in turn is perpendicular to the lines of constant function value.
+
+We substitute the expression~(\ref{eq:20-9}) into Equation~(\ref{eq:20-8}) and multiply it with the length $|\underline{\nabla}F|$ of the gradient:
+\[
+  \left(\underline{\nabla}F\right)^T \left(\underline{\nabla}\phi - \frac{\partial \zeta}{\partial t}\underline{k}\right) = 0
+\]
+
+\margintitle{Normal relative velocity must vanish}
+Expanding the dot products yields
+\[
+  \left(\frac{\partial F}{\partial x}, \frac{\partial F}{\partial y}, \frac{\partial F}{\partial z}\right)
+  \begin{pmatrix}
+    \dfrac{\partial \phi}{\partial x} \\[10pt]
+    \dfrac{\partial \phi}{\partial y} \\[10pt]
+    \dfrac{\partial \phi}{\partial z}
+  \end{pmatrix}
+  - \frac{\partial \zeta}{\partial t}\frac{\partial F}{\partial z} = 0
+\]
+and we get
+\begin{equation}\label{eq:20-10}
+  \frac{\partial F}{\partial x}\frac{\partial \phi}{\partial x} + \frac{\partial F}{\partial y}\frac{\partial \phi}{\partial y} + \frac{\partial F}{\partial z}\frac{\partial \phi}{\partial z} - \frac{\partial \zeta}{\partial t}\frac{\partial F}{\partial z} = 0
+\end{equation}
+
+The partial derivatives of the implicit surface function $F = z - \zeta(x, t)$ are
+\begin{equation}\label{eq:20-11}
+\begin{aligned}
+  \frac{\partial F}{\partial x} &= -\frac{\partial \zeta}{\partial x} & \qquad\qquad \frac{\partial F}{\partial y} &= -\frac{\partial \zeta}{\partial y} \\[6pt]
+  \frac{\partial F}{\partial z} &= +1 & \qquad\qquad \frac{\partial F}{\partial t} &= -\frac{\partial \zeta}{\partial t}
+\end{aligned}
+\end{equation}
+
+Finally, we substitute the derivatives~(\ref{eq:20-11}) into the condition~(\ref{eq:20-10}) that the normal component of the relative velocity between water particles and free surface vanishes.
+
+\margintitle{3D kinematic free surface condition}
+For a three-dimensional wave field $F(x, y, z, t) = z - \zeta(x, y, t) = 0$, the following is obtained for the kinematic free surface condition:
+\begin{equation}\label{eq:20-12}
+  -\frac{\partial \zeta}{\partial t} - \frac{\partial \zeta}{\partial x}\frac{\partial \phi}{\partial x} - \frac{\partial \zeta}{\partial y}\frac{\partial \phi}{\partial y} + \frac{\partial \phi}{\partial z} = 0 \quad \text{on } S_F \text{ with } z = \zeta(x, y, t)
+\end{equation}
+
+\margintitle{2D kinematic free surface condition}
+In the case of long-crested waves, the transverse derivatives $\partial/\partial y$ vanish, and the kinematic boundary condition for long-crested waves requires that the following condition is satisfied at the free surface.
+\begin{equation}\label{eq:20-13}
+  -\frac{\partial \zeta}{\partial t} - \frac{\partial \zeta}{\partial x}\frac{\partial \phi}{\partial x} + \frac{\partial \phi}{\partial z} = 0 \quad \text{on } S_F \text{ with } z = \zeta(x, t)
+\end{equation}
+
+\margintitle{Mathematical argument}
+The equivalent mathematical argument will of course lead to the same kinematic boundary condition: The condition $F = z - \zeta(x, t) = 0$ must be valid at all times in order for $F$ to accurately describe the free surface $S_F$. Consequently, its value $F = 0$ cannot change over time, and its total derivative with respect to time must vanish. Applying the substantial derivative, fluid mechanics' equivalent of the total derivative, to $F$ yields in vector form:
+\[
+  \frac{\mathrm{D}F}{\mathrm{D}t} = \frac{\partial F}{\partial t} + \underline{v}^T \underline{\nabla}F = 0
+\]
+and in components
+\begin{equation}\label{eq:20-14}
+  \frac{\partial F}{\partial t} + u\frac{\partial F}{\partial x} + v\frac{\partial F}{\partial y} + w\frac{\partial F}{\partial z} = 0
+\end{equation}
+We rewrite the latter equation by replacing the partial derivatives of $F$ with the results from Equation~(\ref{eq:20-11}) and by substituting partial derivatives of the potential $\phi$ for the components $u$, $v$, and $w$ of the velocity vector. As expected, the result is the same as Equation~(\ref{eq:20-12})
+\begin{equation}
+  -\frac{\partial \zeta}{\partial t} - \underbrace{\frac{\partial \phi}{\partial x}\frac{\partial \zeta}{\partial x} - \frac{\partial \phi}{\partial y}\frac{\partial \zeta}{\partial y}}_{\text{nonlinear terms}} + \frac{\partial \phi}{\partial z} 1 = 0 \tag{20.12}
+\end{equation}
+In long-crested waves, the transverse velocity $v = 0$ vanishes and we obtain again Equation~(\ref{eq:20-13}) as the kinematic boundary condition for the free surface.
+
+\margintitle{Nonlinear and implicit}
+Unfortunately, the resulting kinematic free surface conditions~(\ref{eq:20-12}) and~(\ref{eq:20-13}) are nonlinear because they contain products of the derivatives of the unknown surface elevation $\zeta$ and the velocity potential $\phi$. As an added difficulty, the condition has to be satisfied at a yet unknown location $z = \zeta(x, t)$.
+
+\subsubsection*{Dynamic free surface boundary condition}
+
+As mentioned above, a second boundary condition is needed because we do not know the actual location of the free surface. This second condition will be employed to eliminate the unknown surface elevation $\zeta$ from the kinematic boundary condition.\footnote{Admittedly, this is a simplification which works for the linearized equations only. The exact boundary conditions form a system of coupled equations that has to be solved simultaneously.}
+
+\margintitle{Physical argument}
+Besides kinematic boundary conditions that impose restrictions on how the fluid can move, we can also prescribe dynamic conditions which define how forces interact or do not interact with the fluid. We are interested in the behavior of free waves, i.e.\ waves that have been created by wind or a ship but are now progressing on their own. That means, we will explicitly ignore the interaction of waves with the atmosphere. Pressure forces on the surface vanish if pressure differences at the water surface vanish.
+
+\margintitle{Mathematical model}
+To cast this into a mathematical model we recall Bernoulli's equation for potential flow:
+\begin{equation}
+  \frac{\partial \phi}{\partial t} + \frac{1}{2}\left(\underline{\nabla}\phi\right)^T \underline{\nabla}\phi + gz + \frac{p}{\rho} = C(t) \tag{15.41}
+\end{equation}
+The fluid is at rest far away from the progressing waves, and the free surface is exposed to atmospheric pressure $p_0$. This forms our constant for the right-hand side $C(t) = p_0/\rho$.
+\begin{equation}\label{eq:20-15}
+  \frac{\partial \phi}{\partial t} + \frac{1}{2}\left(\underline{\nabla}\phi\right)^T \underline{\nabla}\phi + gz + \frac{p}{\rho} = \frac{p_0}{\rho} \qquad \text{at } S_F
+\end{equation}
+The dynamic boundary condition requests that the pressure difference $p_0 - p$ vanishes at the free surface:
+\begin{equation}\label{eq:20-16}
+  \frac{\partial \phi}{\partial t} + \frac{1}{2}\left(\underline{\nabla}\phi\right)^T \underline{\nabla}\phi + gz = 0 \qquad \text{at } S_F \text{ with } z = \zeta(x, y, t)
+\end{equation}
+Note that all terms in Equation~(\ref{eq:20-16}) have to be evaluated at $z = \zeta(x, y, t)$. Thus, solving Equation~(\ref{eq:20-16}) for the unknown wave elevation does not provide a means to immediately calculate $\zeta$:
+\begin{equation}\label{eq:20-17}
+  \zeta(x, y, t) = -\frac{1}{g}\frac{\partial \phi}{\partial t} - \frac{1}{2g}\left(\underline{\nabla}\phi\right)^T \underline{\nabla}\phi \quad \text{at } S_F \text{ with } z = \zeta(x, y, t)
+\end{equation}
+The wave elevation is also part of the right-hand side in~(\ref{eq:20-17}) as argument of potential $\phi$.
+
+\margintitle{Nonlinear dynamic free surface condition}
+Expansion of the dot product of the gradients of the potential reveals that the dynamic free surface boundary condition is nonlinear, like the kinematic free surface boundary condition.
+\begin{equation}\label{eq:20-18}
+  \frac{\partial \phi}{\partial t} + \frac{1}{2}\underbrace{\left[\left(\frac{\partial \phi}{\partial x}\right)^2 + \left(\frac{\partial \phi}{\partial y}\right)^2 + \left(\frac{\partial \phi}{\partial z}\right)^2\right]}_{\text{nonlinear terms}} + gz = 0 \quad \text{at } S_F \text{ with } z = \zeta(x, y, t)
+\end{equation}
+The second nonlinear term vanishes for the two-dimensional problem of long-crested waves and the dynamic free surface boundary condition reads:
+\begin{equation}\label{eq:20-19}
+  \frac{\partial \phi}{\partial t} + \frac{1}{2}\underbrace{\left[\left(\frac{\partial \phi}{\partial x}\right)^2 + \left(\frac{\partial \phi}{\partial z}\right)^2\right]}_{\text{nonlinear terms}} + gz = 0 \quad \text{at } S_F \text{ with } z = \zeta(x, t)
+\end{equation}
+
+\subsection{Far field condition}
+
+\margintitle{Radiation condition}
+We have considered boundary conditions for the ocean bottom $S_B$ and the free surface $S_F$. What remains to be specified are conditions for the inlet and outlet surfaces $S_\infty$ in the far field. In the case of waves, the far field condition is often referred to as the radiation condition.
+
+\margintitle{Throw a stone into a pond}
+A radiation condition commonly involves statements about the direction in which waves are traveling and how their amplitude develops. Observe the waves created after you throw a stone into a quiet pond: a set of circular waves emerges which travel away from the spot where the stone hit the water surface. The amplitudes of the waves diminish as the rings expand until they finally fade away. In modeling this wave system, the radiation condition would have to enforce the direction of wave propagation (away from the stone) and that the amplitudes of waves vanish far away from their origin.
+
+\margintitle{Radiation condition for long-crested waves}
+Friction forces do not exist in an inviscid fluid. Therefore, energy contained in the wave flow cannot be dissipated into heat or eddies. In long-crested waves, no forces act in the $y$-direction and thus energy cannot be distributed along the wave crests (parallel to the $y$-axis). As a consequence, the wave height cannot vanish in the far field of our two-dimensional domain. The only far field condition we impose is the requirement that the waves progress with constant velocity $c$ in positive $x$-direction.
+\begin{equation}\label{eq:20-20}
+  c = \text{const.} \ge 0 \qquad \text{at } S_\infty \text{ for } |x| \to \infty
+\end{equation}
+
+\subsection{Nonlinear boundary value problem}
+
+\margintitle{3D boundary value problem}
+Analogous to the cylinder flow problem, the Laplace equation together with the boundary conditions form a boundary value problem whose solution contains the velocity potential $\phi$ and the wave elevation $\zeta$.
+\begin{equation}\label{eq:20-21}
+\begin{aligned}
+  \mathbf{\Delta}\phi &= 0 & \qquad &\underline{x} = (x, y, z)^T \in V \\
+  -\frac{\partial \zeta}{\partial t} - \frac{\partial \zeta}{\partial x}\frac{\partial \phi}{\partial x} - \frac{\partial \zeta}{\partial y}\frac{\partial \phi}{\partial y} + \frac{\partial \phi}{\partial z} &= 0 & \qquad &\underline{x} \text{ on } S_F,\; z = \zeta(x, y, t) \\
+  \frac{\partial \phi}{\partial t} + \frac{1}{2}\left|\underline{\nabla}\phi\right|^2 + gz &= 0 & \qquad &\underline{x} \text{ on } S_F,\; z = \zeta(x, y, t) \\
+  \frac{\partial \phi}{\partial z} &= 0 & \qquad &\underline{x} \text{ on } S_B,\; z = -h \\
+  \text{propagation, energy conservation} & & \qquad &\text{on } S_\infty
+\end{aligned}
+\end{equation}
+
+\margintitle{2D boundary value problem}
+This reduces to the following set of equations for long-crested waves in the two-dimensional case.
+\begin{equation}\label{eq:20-22}
+\begin{aligned}
+  \mathbf{\Delta}\phi &= 0 & \qquad &\underline{x} = (x, z)^T \in V \\
+  -\frac{\partial \zeta}{\partial t} - \frac{\partial \zeta}{\partial x}\frac{\partial \phi}{\partial x} + \frac{\partial \phi}{\partial z} &= 0 & \qquad &\underline{x} \text{ on } S_F,\; z = \zeta(x, t) \\
+  \frac{\partial \phi}{\partial t} + \frac{1}{2}\left|\underline{\nabla}\phi\right|^2 + gz &= 0 & \qquad &\underline{x} \text{ on } S_F,\; z = \zeta(x, t) \\
+  \frac{\partial \phi}{\partial z} &= 0 & \qquad &\underline{x} \text{ on } S_B,\; z = -h \\
+  c &= \text{const.} \ge 0 & \qquad &\text{at } S_\infty \text{ for } |x| \to \infty
+\end{aligned}
+\end{equation}
+
+{\sloppy
+A general analytic solution is not known for the exact two- and three-dimensional boundary value problems because of the nonlinear free surface boundary conditions. However, approximate solutions can be derived by using a Fourier series expansion or similar methods. If required, applications use the Stokes' wave theories with approximations from first to fifth order. Most important for practical applications is the first order wave theory, which solves the linearized problem as outlined below and in subsequent chapters.\par}
+
+\section{Linearized Boundary Value Problem}
+
+\margintitle{Linearized boundary value problem}
+The nonlinear free surface boundary condition can be linearized if the analysis is restricted to waves with very small steepness $H/L \ll 1$. The linearization process is based on a perturbation series expansion of the exact solution. A detailed description of the process is provided in the following chapter. For now we simply study the result of the linearization and point out the major differences to the exact boundary value problem.
+
+\margintitle{Linearized boundary value problem}
+Obviously, the Laplace equation~(\ref{eq:20-23}) and boundary conditions at the sea bottom $S_B$~(\ref{eq:20-26}) and the far field $S_\infty$~(\ref{eq:20-27}) are unchanged. As expected, the nonlinear terms have vanished on the left-hand side of the kinematic and dynamic free surface conditions~(\ref{eq:20-24}) and~(\ref{eq:20-25}). In addition, however, the two free surface conditions are now imposed on the calm water surface $z = 0$ instead of on the actual free surface $S_F$. This is a major simplification enabling an analytic solution which will be derived in Chapter~22 on linear wave theory.
+\begin{align}
+  \mathbf{\Delta}\phi &= 0 & \underline{x} &= (x, z)^T \in V \label{eq:20-23} \\
+  -\frac{\partial \zeta}{\partial t} + \frac{\partial \phi}{\partial z} &= 0 & \underline{x} &\text{ with } z = 0 \label{eq:20-24} \\
+  \frac{\partial \phi}{\partial t} + g\zeta &= 0 & \underline{x} &\text{ with } z = 0 \label{eq:20-25} \\
+  \frac{\partial \phi}{\partial z} &= 0 & \underline{x} &\text{ on } S_B,\; z = -h \label{eq:20-26} \\
+  c &= \text{const.} \ge 0 & &\text{at } S_\infty \text{ for } |x| \to \infty \label{eq:20-27}
+\end{align}
+
+A less obvious change in the linearized boundary value problem is that potential $\phi$ and wave elevation $\zeta$ are now interpreted as generally small disturbances of the fluid at rest.
+
+\margintitle{Combined linear free surface condition}
+Now that the free surface conditions are enforced at the calm water level, they are no longer implicit. This allows us to solve the dynamic boundary condition~(\ref{eq:20-25}) for the wave elevation $\zeta$.
+\begin{equation}\label{eq:20-28}
+  \zeta(x, t) = -\frac{1}{g}\frac{\partial \phi}{\partial t} \qquad \underline{x} \text{ with } z = 0
+\end{equation}
+We take the time derivative of Equation~(\ref{eq:20-28}) and substitute the result for the time derivative of the wave elevation into the linearized kinematic boundary condition~(\ref{eq:20-24}):
+\begin{equation}\label{eq:20-29}
+  \frac{\partial^2 \phi}{\partial t^2} + g\frac{\partial \phi}{\partial z} = 0 \qquad \underline{x} \text{ with } z = 0
+\end{equation}
+
+With the combined free surface condition for the free surface, the linearized boundary value problem can be stated with the velocity potential $\phi$ as the only unknown:
+\begin{equation}\label{eq:20-30}
+\begin{aligned}
+  \mathbf{\Delta}\phi &= 0 & \qquad &\underline{x} = (x, z)^T \in V \\
+  \frac{\partial^2 \phi}{\partial t^2} + g\frac{\partial \phi}{\partial z} &= 0 & \qquad &\underline{x} \text{ with } z = 0 \\
+  \frac{\partial \phi}{\partial z} &= 0 & \qquad &\underline{x} \text{ on } S_B,\; z = -h \\
+  c &= \text{const.} \ge 0 & \qquad &\text{at } S_\infty \text{ for } |x| \to \infty
+\end{aligned}
+\end{equation}
+
+Once we know the potential, the flow field in the fluid domain is given by the gradient of the potential $\underline{v} = \underline{\nabla}\phi$. The pressure follows from the linearized Bernoulli equation~(15.45):
+\begin{equation}
+  p - p_\infty = -\rho\frac{\partial \phi}{\partial t} - \rho\, g\, z \tag{15.45}
+\end{equation}
+and the wave elevation from Equation~(\ref{eq:20-28}).
+
+\subsection*{References}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Airy, G. (1841). Tides and waves. In Smedley, E., Rose, H. J., and Rose, H. J., editors, \textit{Encyclopaedia Metropolitana}, volume V of \textit{Mixed Sciences, Vol. 3}, pages 241--396. B. Fellowes et al., London.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Craik, A. (2004). The origins of water wave theory. \textit{Annual Review of Fluid Mechanics}, 36:1--28.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Michell, J. (1898). The wave resistance of a ship. \textit{Philosophical Magazine Series 5}, 45(272):106--123.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Stokes, G. (1847). On the theory of oscillatory waves. \textit{Transactions of the Cambridge Philosophical Society}, 8:441--455.\par}
+
+\section*{Self Study Problems}
+
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Why may we ignore viscosity for typical wind or ship generated free surface waves?
+  \item Why do we need two boundary conditions for the free surface but only one for the ocean bottom?
+  \item Derive the exact kinematic and dynamic free surface conditions for the three-dimensional case, i.e.\ with $F(x, y, z, t) = z - \zeta(x, y, t) = 0$.
+  \item Name and explain in words the four boundary conditions of the exact boundary value problem for long-crested waves:
+  \begin{align*}
+    -\frac{\partial \zeta}{\partial t} - \frac{\partial \zeta}{\partial x}\frac{\partial \phi}{\partial x} + \frac{\partial \phi}{\partial z} &= 0 & \underline{x} &\text{ on } S_F,\; z = \zeta(x, t) \\
+    \frac{\partial \phi}{\partial t} + \frac{1}{2}\left|\underline{\nabla}\phi\right|^2 + gz &= 0 & \underline{x} &\text{ on } S_F,\; z = \zeta(x, t) \\
+    \frac{\partial \phi}{\partial z} &= 0 & \underline{x} &\text{ on } S_B,\; z = -d \\
+    c &= \text{const.} > 0 & &\text{at } S_\infty \text{ for } |x| \to \infty
+  \end{align*}
+  \item Why is no analytic solution of the exact two-dimensional boundary value problem~(\ref{eq:20-22}) known?
+\end{enumerate}
+
+\end{document}

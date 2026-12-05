@@ -1,0 +1,386 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+% ============================================================================
+%  BAB 34 -- HULL-PROPELLER INTERACTION  (disalin dari 34-439-450.pdf)
+% ============================================================================
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{34}
+\babSetup
+
+\setcounter{chapter}{33}
+\chapter{Hull--Propeller Interaction}
+\hdrBab{34}
+
+Based on our discussions of the fluid flow around a ship hull, it should be obvious that the hull affects the inflow to the propeller. A propeller, in turn, affects how fluid flows around the hull. It almost always increases the drag of the hull--propulsor system beyond the bare hull resistance. These mutual effects are commonly referred to as hull--propeller interaction.
+
+Effects of a hull on the propeller are represented by wake fraction $w$ and relative rotative efficiency $\eta_R$. The former expresses changes in inflow velocity and the latter the change of propeller efficiency in comparison to the open water condition. The effect of a propeller on the hull is captured in the thrust deduction fraction $t$.
+
+Separating the mutual effects is an imperfect model of the real word. It helps to explain and, in part, quantify the effects, but keep in mind that we are dealing with a single, integrated system.
+
+\section*{Learning Objectives}
+
+At the end of this chapter students will be able to:
+\begin{itemize}
+  \item explain hull--propeller interaction phenomena
+  \item define interaction parameters and their effects
+  \item apply hull--propeller interaction parameters
+\end{itemize}
+
+% =========================================================================
+%  34.1 Wake Fraction
+% =========================================================================
+\section{Wake Fraction}
+
+\margintitle{Effect of hull on propeller}
+The presence of the ship hull causes non-uniform inflow to a propeller behind the ship. It will significantly differ from the open water condition with its undisturbed parallel inflow. The propeller is now working in the wake of the hull. As a consequence, the speed of advance $v_A$ of a propeller will differ from the ship speed $v$. At first glance this seems impossible. For an outside observer, both hull and propeller move with the same speed and the propeller, hopefully, stays attached to the ship. So how can its speed differ from that of the ship? The speed of advance $v_A$ is the velocity of a propeller relative to the surrounding water. At the stern of a vessel, the fluid flow slows down relative to the hull, in part to rebuild pressure and in part due to viscous losses in the boundary layer which is thickest at the stern.
+
+\margintitle{Wake fraction}
+The difference in speed of advance and ship speed is expressed in the wake fraction $w$.
+\begin{equation}\label{eq:34-1}
+  \text{wake fraction:}\quad w \;=\; \frac{\text{wake speed}}{\text{ship speed}} \;=\; \frac{v - v_A}{v}
+\end{equation}
+This definition is attributed to Admiral David W. Taylor.\footnote{Some old publications use a definition by Froude which divides the wake speed $(v - v_A)$ with the speed of advance instead of ship speed $v$.
+\[
+  w_{\text{Froude}} \;=\; \frac{v - v_A}{v_A} \qquad \text{(this is no longer used)}
+\]} The difference between ship and propeller speed is also referred to as propeller slip. Later we will learn how to estimate or experimentally determine the wake fraction.
+
+\margintitle{Speed of advance}
+Once the wake fraction $w$ is known, the speed of advance $v_A$ can be computed for the propeller.
+\begin{equation}\label{eq:34-2}
+  v_A \;=\; (1 - w)\,v
+\end{equation}
+For most ships the wake fraction is positive, which means speed of advance of the propeller is smaller than ship speed. For example, if $w = 0.28$ and the ship speed is $20\,\text{kn}$, the speed of advance becomes
+\[
+  v_A \;=\; (1 - w)\,v \;=\; (1 - 0.28)\,v \;=\; 0.72\,v
+\]
+For the speed of advance a representation in meter per second is more appropriate, since it is used in several equations later on.
+\[
+  v \;=\; 20\,\text{kn} \;=\; 20\,\frac{\text{sm}}{\text{h}} \;=\; 20\,\frac{1852\,\text{m}}{3600\,\text{s}} \;=\; 10.289\,\frac{\text{m}}{\text{s}} \qquad \text{ship speed}
+\]
+Thus the speed of advance in the example is
+\[
+  v_A \;=\; 0.72 \cdot 10.289\,\frac{\text{m}}{\text{s}} \;=\; 7.408\,\frac{\text{m}}{\text{s}} \qquad \text{propeller speed of advance}
+\]
+
+\margintitle{Local wake fraction and wake field}
+The wake fraction for a ship is an average of inflow speed over the propeller disk.
+\begin{equation}\label{eq:34-3}
+  w \;=\; \frac{1}{\bigl(A_0 - \pi r_h^2\bigr)} \iint_{A_0 \setminus \text{hub}} w(y,z)\,\mathrm{d}A \;=\; \frac{1}{\bigl(A_0 - \pi r_h^2\bigr)} \int_{0}^{2\pi} \int_{r_h}^{R} w(r,\varphi)\,r\,\mathrm{d}r\,\mathrm{d}\varphi
+\end{equation}
+Figure~\ref{fig:34-1} shows isolines of local wake fraction as it would be typically found for a slender single screw vessel with V-type frames in the run. The local wake fraction is based on the local axial inflow $v_A(y,z)$ into the propeller plane:
+\begin{equation}\label{eq:34-4}
+  w(y,z) \;=\; \frac{v - v_A(y,z)}{v}
+\end{equation}
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig34-1-nominal-wake-moderate-cb}}
+  \caption{Example of a nominal wake field of a single propeller ship with moderate block coefficient}
+  \label{fig:34-1}
+\end{figure}
+
+For example, at point $(y, z) = (0.22, 0.1)$, marked with a dot in Figure~\ref{fig:34-1}, the local wake fraction is $w(0.22, 0.1) = 0.3192$. Therefore, the difference between local axial inflow velocity and a ship speed of $v = 9\,\text{m/s}$ at point $(0.22, 0.1)$ is
+\[
+  v - v_A(0.22, 0.1) \;=\; v\,w(0.22, 0.1) \;=\; 9\,\text{m/s} \cdot 0.3192 \;=\; 2.873\,\text{m/s}
+\]
+Consequently, the local axial inflow speed is
+\[
+  v_A(0.22, 0.1) \;=\; v\bigl[1 - w(0.22, 0.1)\bigr] \;=\; 9\,\text{m/s} - 2.873\,\text{m/s} \;=\; 6.127\,\text{m/s}
+\]
+
+\margintitle{Wake hook}
+Figure~\ref{fig:34-2} shows a wake fraction distribution typical for a full bodied vessel with U-type sections in the run. The wake field in each half of the propeller disk is formed like a hook. This feature is caused by a pronounced vortex emanating from the turn of the bilge. Vessels with high block coefficient tend to have a higher wake fraction, but parameters like beam--draft ratio $B/T$, mid ship section coefficient $C_M$, shape of the run, and surface roughness influence the wake distribution as well.
+
+\margintitle{Nominal and effective wake}
+Data for plots like Figure~\ref{fig:34-1} and \ref{fig:34-2} stems from flow speed measurements or flow speed calculations in the propeller plane. Note that a propeller is not present and its influence on the flow is not accounted for. The wake field determined in the absence of a propeller is called nominal wake. Measurements of the wake field are difficult in the plane of a working propeller and also difficult to interpret because the wake field is locally time dependent. A wake field that includes the influence of a working propeller is called effective wake.
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig34-2-nominal-wake-high-cb}}
+  \caption{Example of a nominal wake field of a single propeller ship with high block coefficient}
+  \label{fig:34-2}
+\end{figure}
+
+\margintitle{Phenomena influencing wake}
+For design and analysis purposes, it is useful to study contributions to wake or wake fraction individually. Once the dominant influences are identified, procedures and measures may be conceived for wake prediction and control. Remind yourself that wake is an influence of the hull on the flow pattern in the vicinity of the propeller and that the wake fraction states how much the flow has slowed down compared to the ship speed. In our recapture of basic flow phenomena, we came across three flow patterns that cause local changes of flow speed:
+\begin{itemize}
+  \item boundary layers on walls
+  \item potential flow around bodies
+  \item particle movement in waves
+\end{itemize}
+Friction between water and ship hull causes fluid to slow down within the boundary layer. Even in an inviscid flow around a body, molecules slow down toward the aft stagnation point, converting kinetic into potential energy. Underneath a wave crest, particles move in the direction of wave propagation, whereas underneath a wave trough they move in the opposite direction.
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig34-3-nominal-wake-contributions}}
+  \caption{Major contributions to the nominal wake fraction}
+  \label{fig:34-3}
+\end{figure}
+
+\margintitle{Theoretical wake model}
+The phenomena give rise to a simple three part model of the wake fraction (Harvald, 1983).
+\begin{equation}\label{eq:34-5}
+  w \;=\; w_p + w_f + w_w
+\end{equation}
+The total wake fraction is split into a potential wake fraction $w_p$, a frictional wake fraction $w_f$, and a wave wake fraction $w_w$. Note that the model (\ref{eq:34-5}) is not based on a conclusive theory. For starters, none of the three parts can be truly measured individually and the additive model expressed by Equation (\ref{eq:34-5}) suggests that the parts have no influence on each other, which is definitely not true. Nevertheless, the model will prove helpful in explaining what influences the wake and how to deal with scale effects in model tests.
+
+\margintitle{Potential wake fraction $w_p$}
+In our discussion of potential flow around a cylinder, we learned that stagnation points exist at the front and back of a body. Thus, a propeller at the stern of a vessel operates close to the virtual stagnation point in a region with small inflow velocity (Figure~\ref{fig:34-3}(a)). This is also applicable to viscous flows. For most vessels, the exterior flow will not come to a complete stop but will slow down nonetheless. This conversion of kinetic energy into potential energy causes the potential wake which is captured as the wake fraction component $w_p$.
+
+\setcounter{figure}{3}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\columnwidth]{\subfix{figure/fig34-4-frictional-wake-twin-screw}}
+  \caption{Frictional wake for twin screw vessels}
+  \label{fig:34-4}
+\end{figure}
+
+\margintitle{Frictional wake fraction $w_f$}
+The frictional portion of the wake fraction is attributed to the momentum loss caused by viscous forces within a boundary layer. The propeller of single screw vessels is completely immersed in the boundary layer of the hull and experiences its decelerated flow over the entire disk. Note that the propeller is drawn with dashed lines in Figure~\ref{fig:34-3}(b) to indicate that we are studying the nominal wake, i.e.\ the influence of the hull on a propeller without flow effects caused by the working propeller.
+
+\margintitle{Wave wake fraction $w_w$}
+The wave wake fraction $w_w$ is negligibly small for most vessels. The idea is that, depending on the propeller location relative to the ship wave pattern, the water particle velocities within the stern wave add to or subtract from the wake. Under the crest of a stern, wave particles move in the direction of the ship, which reduces the local speed of advance. A slower inflow causes a higher wake fraction. Under a wave trough, particles move against the motion of the ship and slightly increase the velocity of advance (lower wake fraction).
+
+\margintitle{Wake of twin screw vessels}
+In twin screw arrangements, propellers are only partially immersed in the hull's boundary layer (Figure~\ref{fig:34-4}). As a consequence, wake fractions of twin screw vessels tend to be smaller than for single screw vessels.
+
+\margintitle{Model and full scale wake fraction}
+Potential and frictional part are the major contributions to the wake fraction. Chapter 43 discusses how the wake fraction is determined through model tests. Since the frictional part of the wake fraction is of considerable size, and the Reynolds number is a lot smaller in the model test than for the full scale vessel, wake fractions determined from model test data have to be corrected before they can be applied to the ship.
+
+Typical wake fraction values for single screw vessels are in the range from $0.2$ to $0.35$. Ships with high block coefficients or short runs tend to have higher values toward the upper end of the range, slender vessels have lower wake fractions.
+
+\margintitle{Wake fraction estimate}
+The resistance estimate by Guldhammer and Harvald (see Chapter 31) has been extended by Andersen and Guldhammer (1986) to provide estimates for the hull--propeller interaction parameters. For the wake fraction $w$ of single screw vessels, Andersen and Guldhammer (1986) suggest the following method:
+
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=4pt]
+  \item First, compute the parameters $a$, $b$, and $c$:
+  \begin{equation}\label{eq:34-6}
+  \begin{aligned}
+    a &\;=\; 0.1\frac{B}{L} + 0.149 \\
+    b &\;=\; 0.05\frac{B}{L} + 0.449 \\
+    c &\;=\; 585 - 5027\frac{B}{L} + 11700\left(\frac{B}{L}\right)^2
+  \end{aligned}
+  \end{equation}
+  Again, $L$ stands for the computation length introduced in Section 31.2.2.
+
+  \item The wake fraction is split into three parts: $w_1$ captures the influence of the hull form, $w_2$ represents a correction for the stern shape, and $w_3$ marks the influence of the propeller.
+  \begin{equation}\label{eq:34-7}
+  \begin{aligned}
+    w_1 &\;=\; a + \frac{b}{c(0.98 - C_B)^3 + 1} \\
+    w_2 &\;=\; \frac{0.025 F_A}{100(C_B - 0.7)^2 + 1} \\
+    w_3 &\;=\; -0.18 + \frac{0.00756}{\left(\dfrac{D}{L} + 0.002\right)} \qquad \text{however, } w_3 \le 0.1
+  \end{aligned}
+  \end{equation}
+  The parameter $F_A$ is the shape factor for the aft body. $D$ stands for the propeller diameter. If the computed value for $w_3$ exceeds $0.1$ it is set to $0.1$.
+
+  \item The estimate for the model scale wake fraction is the sum of $w_1$, $w_2$, and $w_3$. $70\%$ of the model scale value is assigned to the full scale wake fraction for trial conditions.
+  \begin{align}
+    w_M &\;=\; w_1 + w_2 + w_3 && \text{model} \label{eq:34-8} \\
+    w_S &\;=\; 0.7 w_M && \text{full scale, trial condition} \label{eq:34-9}
+  \end{align}
+  For in service conditions, Andersen and Guldhammer (1986) suggest using the model scale value for the full scale ship. This has to be coordinated with the selected service margin.
+\end{enumerate}
+
+Based on comparisons with model test data for contemporary bulk carrier and tanker hull designs, Kristensen and Lützen (2012) suggest to correct the value obtained from Equation (\ref{eq:34-8}) based on the length--displacement ratio $M$:
+\begin{equation}\label{eq:34-10}
+  w_{S_{\text{corrected}}} \;=\; 0.7 w_M - 0.45 + 0.08 M \qquad \text{bulk carriers and tankers}
+\end{equation}
+Other methods for wake fraction estimates are presented in Chapters 50 and 51.
+
+% =========================================================================
+%  34.2 Thrust Deduction Fraction
+% =========================================================================
+\section{Thrust Deduction Fraction}
+
+\margintitle{Thrust deduction}
+A working propeller affects the flow around a ship hull, especially in the stern region. The propeller causes an additional resistance which we expressed as a fraction of thrust (see Equation (32.2)). Since part of the propeller thrust is used to compensate for the increase in resistance, we called the effect thrust deduction.
+
+Let us look into the mechanisms which cause the increase in resistance. As we discussed in Chapter 33 on momentum theory, propellers accelerate the fluid aft even before it reaches the propeller. Changes in flow velocity over the hull surface will affect the boundary layer development and will change pressure and shear stress distribution. As a consequence, the drag force on the hull will differ from the case without a propeller. In addition to changes in hull drag, we have to consider the propeller's own drag. Experience shows that the resistance of a hull with propeller is larger than the resistance of a hull alone. Therefore, thrust $T$ needs to be larger than the calm water total resistance $R_T$.
+
+\setcounter{figure}{4}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig34-5-propeller-stern-pressure-velocity}}
+  \caption{Effect of propeller on pressure and velocity distribution at the stern}
+  \label{fig:34-5}
+\end{figure}
+
+\margintitle{Thrust deduction fraction}
+The effect is quantified by the thrust deduction $T - R_T$ and a corresponding thrust deduction fraction $t$:
+\begin{equation}\label{eq:34-11}
+  t \;=\; \frac{\text{thrust deduction}}{\text{thrust}} \;=\; \frac{T - R_T}{T}
+\end{equation}
+Like the wake fraction, the thrust deduction fraction is subdivided into three parts for a discussion of influencing factors.
+\begin{equation}\label{eq:34-12}
+  t \;=\; t_p + t_f + t_w
+\end{equation}
+
+\margintitle{Potential thrust deduction}
+The potential part of the thrust deduction fraction $t_p$ is by far the largest contribution to $t$. From momentum theory we learned that the propeller is accelerating water through the propeller disk. The increasing velocity causes a drop in pressure compared with the flow around the bare hull without propeller (see Figure~\ref{fig:34-5}). Lower pressure at the stern results in additional resistance which has to be compensated by thrust larger than the total resistance $R_T$ of the hull alone.
+
+\margintitle{Frictional thrust deduction}
+The frictional part $t_f$ may be attributed to the increased flow velocities in the stern region (Figure~\ref{fig:34-5}). Higher velocities will result in higher wall shear stress values. Since efficient propellers keep the increase in velocity small, the frictional part of the thrust deduction fraction is negligibly small for propellers with moderate thrust loading.
+
+\margintitle{Wave thrust deduction}
+The wave portion $t_w$ of the thrust deduction fraction captures the small effect that the propeller has on the wave resistance. The working propeller changes the pressure distribution in its vicinity which in turn will affect the contribution of the stern wave to the wave pattern. The effect on the wave resistance may be positive or negative. In general this contribution is also negligible.
+
+\margintitle{Scale effects are negligible}
+Reynolds number effects are very small in the thrust deduction fraction. Therefore, the value determined in model tests is applied to the full scale ship without corrections.
+
+Thrust deduction fraction values are typically lower than the wake fraction. As a rough estimate $t = 0.7 w$ may be used. Hollenbach (1996) uses a fixed value of $t = 0.19$ for single screw vessels and $t = 0.15$ for a standard twin screw arrangement with two rudders.
+
+\margintitle{Thrust deduction estimate}
+For the thrust deduction fraction $t$ of single screw vessels Andersen and Guldhammer (1986) suggest the following procedure:
+
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=4pt]
+  \item Compute three parameters $d$, $e$, and $f$:
+  \begin{equation}\label{eq:34-13}
+  \begin{aligned}
+    d &\;=\; 0.625\frac{B}{L} + 0.08 \\
+    e &\;=\; 0.165 - 0.25\frac{B}{L} \\
+    f &\;=\; 825 - 8060\frac{B}{L} + 20300\left(\frac{B}{L}\right)^2
+  \end{aligned}
+  \end{equation}
+  $L$ represents the computation length introduced in Section 31.2.2.
+
+  \item The thrust deduction is split into three parts: $t_1$ captures the influence of the hull form, $t_2$ represents a correction for the stern shape, and $t_3$ marks the influence of the propeller.
+  \begin{equation}\label{eq:34-14}
+  \begin{aligned}
+    t_1 &\;=\; d + \frac{e}{f(0.98 - C_B)^3 + 1} \\
+    t_2 &\;=\; -0.01 F_A \\
+    t_3 &\;=\; 2\left(\frac{D}{L} - 0.04\right)
+  \end{aligned}
+  \end{equation}
+  The parameter $F_A$ is the shape factor for the aftbody. $D$ is the propeller diameter.
+
+  \item The estimate for the thrust deduction fraction is the sum of $t_1$, $t_2$, and $t_3$ (Andersen and Guldhammer, 1986):
+  \begin{equation}\label{eq:34-15}
+    t \;=\; t_1 + t_2 + t_3
+  \end{equation}
+\end{enumerate}
+
+Similar to the correction for the wake fraction, Kristensen and Lützen (2012) suggest correcting the thrust deduction fraction obtained from Equation (\ref{eq:34-15}) for bulk carriers and tankers.
+\begin{equation}\label{eq:34-16}
+  t_{\text{corrected}} \;=\; t - 0.26 + 0.04 M \qquad \text{bulk carriers and tankers}
+\end{equation}
+Since the influence of viscosity on the thrust deduction fraction is small, we assume the same value for model and ship.
+
+% =========================================================================
+%  34.3 Relative Rotative Efficiency
+% =========================================================================
+\section{Relative Rotative Efficiency}
+
+\margintitle{Open water condition}
+During open water tests, thrust $T_O$ and torque $Q_O$ are determined as a function of the advance coefficient $J$. The subscript $_O$ indicates the open water condition with uniform parallel inflow into the propeller. The ratio of thrust power and delivered power determines the open water efficiency $\eta_O$.
+\begin{equation}\label{eq:34-17}
+  \eta_O \;=\; \frac{P_T}{P_D} \;=\; \frac{T_O v_A}{2\pi\,n\,Q_O}
+\end{equation}
+It expresses how effectively the torque $Q_O$ delivered via the shaft to the propeller is converted into thrust $T_O$. Increasing thrust requires increased torque.
+
+\margintitle{Behind condition}
+As mentioned, a propeller in the behind condition is affected by the hull wake. Provided we use the same advance coefficient $J$, the ratio of average speed of advance $v_A$ and rate of revolution $n$ will be the same for open water and behind condition. However, generated thrust and required torque will probably differ in open water and behind condition. This also affects the efficiency of the propeller. We defined the behind efficiency $\eta_B$ as
+\begin{equation}\label{eq:34-18}
+  \eta_B \;=\; \frac{P_T}{P_D} \;=\; \frac{T v_A}{2\pi\,n\,Q}
+\end{equation}
+This is seemingly the same as the open water efficiency. However, the flow conditions are vastly different: uniform (open water) versus nonuniform flow (behind condition).
+
+\margintitle{Thrust identity}
+This scenario has many influencing factors. To simplify matters we introduce the assumption of thrust identity: we postulate that the propeller produces the same thrust $T = T_O$ in open water and behind condition for the same advance coefficient $J$. Only the torque differs $Q \ne Q_O$. We will discuss this further in Chapter 43.
+
+\margintitle{Relative rotative efficiency}
+Under the condition of thrust identity, the ratio of behind and open water efficiency yields:
+\begin{equation}\label{eq:34-19}
+  \eta_R \;=\; \frac{\eta_B}{\eta_O} \;=\; \left.\frac{\dfrac{T\,v_A}{2\pi\,n\,Q}}{\dfrac{T_O\,v_A}{2\pi\,n\,Q_O}}\right|_{T = T_O} \;=\; \frac{Q_O}{Q} \qquad \text{assuming thrust identity}
+\end{equation}
+The ratio $\eta_R$ is known as relative rotative efficiency. It expresses the change in propeller efficiency from open water (uniform flow) to behind condition (nonuniform flow).
+
+Surprisingly, relative rotative efficiency tends to be slightly larger than one for single screw vessels ($\eta_R \in [1.0, 1.05]$), i.e.\ the propeller is more efficient in the nonuniform wake than in the uniform inflow. For twin screw vessels, relative rotative efficiency is usually smaller than one ($\eta_R \in [0.96, 1.0]$). The difference in $\eta_R$ values between single and twin screw vessels is attributed to the fact that propellers of twin screw vessels are less affected by the hull wake. A portion of the propeller disks usually falls outside of the boundary layer of the hull.
+
+\margintitle{Torque identity}
+The definition of the relative rotative efficiency provided with Equation (\ref{eq:34-19}) is not unique. We could also define relative rotative efficiency under the assumption of torque identity: at the same advance coefficient $J$ the same torque in behind and open water condition $Q = Q_O$ results in different thrust $T \ne T_O$.
+\begin{equation}\label{eq:34-20}
+  \eta_R \;=\; \frac{\eta_B}{\eta_O} \;=\; \left.\frac{\dfrac{T\,v_A}{2\pi\,n\,Q}}{\dfrac{T_O\,v_A}{2\pi\,n\,Q_O}}\right|_{Q = Q_O} \;=\; \frac{T}{T_O} \qquad \text{assuming torque identity}
+\end{equation}
+
+\margintitle{Thrust identity is preferred}
+Torque identity has the advantage that performance predictions are more easily verified in ship trials. Torque can be measured on board a ship without great effort, thrust less so. In general, however, thrust identity seems to produce more accurate performance predictions. Therefore, the ITTC recommends the use of thrust identity.
+
+\margintitle{Estimates}
+In ship design we often know the open water efficiency of a propeller from series data or propeller design calculations like lifting line and lifting surface computations. Prediction of the vessel performance requires the efficiency for the behind condition. Consequently, estimates for the relative rotative efficiency are necessary, which enables us to convert the measured or computed open water efficiency into the behind efficiency:
+\begin{equation}\label{eq:34-21}
+  \eta_B \;=\; \eta_O\,\eta_R
+\end{equation}
+As a first conservative estimate $\eta_R = 1$ may be used for single screw vessels and $\eta_R = 0.96$ for twin screw vessels. Hollenbach (1998) suggests the following values:
+
+\begin{center}
+\begin{tabular}{lc}
+\toprule
+\textbf{Relative rotative efficiency} & $\boldsymbol{\eta_R}$ \\
+\midrule
+single screw vessel at design draft & 1.009 \\
+single screw vessel in ballast condition & 1.000 \\
+twin screw vessel at design draft & 0.981 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+See also Chapters 50 and 51 on the performance prediction methods by Holtrop (1984) and Hollenbach (1996). Chapter 43 explains how the hull--propeller interaction parameters are determined during model tests.
+
+% =========================================================================
+%  References
+% =========================================================================
+\subsection*{References}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Andersen, P. and Guldhammer, H. (1986). A computer-oriented power prediction procedure. In \textit{Proc.\ of Int.\ Conf.\ on Computer Aided Design, Manufacture, and Operation in the Marine and Offshore Industries (CADMO '86)}, Washington, DC, USA.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Harvald, S. (1983). \textit{Resistance and propulsion of ships}. John Wiley \& Sons, New York, NY.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Hollenbach, K. (1996). Verfahren zur Abschätzung von Widerstand und Propulsion von Ein- und Zweischraubenschiffen im Vorentwurf. In \textit{Jahrbuch der Schiffbautechnischen Gesellschaft}, volume 90, pages 119--133. Schiffbautechnische Gesellschaft (STG).\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Hollenbach, K. (1998). Estimating resistance and propulsion for single-screw and twin-screw ships. \textit{Schiffstechnik/Ship Technology Research}, 45(2):72--76.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Holtrop, J. (1984). A statistical re-analysis of resistance and propulsion data. \textit{International Shipbuilding Progress}, 31(363):272--276.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Kristensen, H. and Lützen, M. (2012). Prediction of resistance and propulsion power of ships. Technical Report Project No.\ 2010-56, Work Package 2, Report No.\ 04, University of Southern Denmark and Technical University of Denmark.\par}
+
+% =========================================================================
+%  Self Study Problems
+% =========================================================================
+\section*{Self Study Problems}
+
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Name and explain the three hull--propeller interaction parameters.
+  \item Discuss the major contributions of the wake fraction.
+  \item Discuss the effect the propeller has on the hull.
+  \item What is the relative rotative efficiency?
+  \item Explain the nature of the potential part of the thrust deduction fraction.
+  \item Given a ship speed of $v_S = 18.2\,\text{kn}$ and a wake fraction of $w = 0.242$, compute the speed of advance of the propeller.
+  \item A ship is sailing at a speed of $v_S = 18.2\,\text{kn}$. Resistance and propulsion estimates yield the following characteristics for the service speed:
+  \begin{center}
+  \begin{tabular}{lr@{}l}
+  \toprule
+  \multicolumn{3}{c}{\textbf{Ship and engine data}} \\
+  \midrule
+  total resistance & $R_T = {}$ & $316.00\,\text{kN}$ \\
+  wake fraction & $w = {}$ & $0.242$ \\
+  thrust deduction fraction & $t = {}$ & $0.175$ \\
+  open water efficiency & $\eta_O = {}$ & $0.62$ \\
+  rate of revolution & $n = {}$ & $124.00\,\text{rpm}$ \\
+  propeller diameter & $D = {}$ & $5.24\,\text{m}$ \\
+  \bottomrule
+  \end{tabular}
+  \end{center}
+  Compute the effective power, calm water thrust, speed of advance, advance coefficient, hull efficiency, and perform an estimate of quasi-propulsive efficiency, delivered power, and propeller torque. Assume conservative values for data not provided.
+\end{enumerate}
+
+\end{document}

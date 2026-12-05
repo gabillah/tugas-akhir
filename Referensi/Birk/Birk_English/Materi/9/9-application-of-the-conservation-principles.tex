@@ -1,0 +1,759 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{9}
+\babSetup
+
+\setcounter{chapter}{8}
+\chapter{Application of the Conservation Principles}
+\hdrBab{9}
+
+The conservation of mass and momentum equations -- also known as continuity equation and Navier-Stokes equations -- form a system of coupled, nonlinear, partial differential equations. They are without doubt complicated and no generally applicable analytical solution is known. We will explain the basic concepts of using the conservation of mass and conservation of momentum principles with two examples:
+
+\begin{itemize}[leftmargin=1.8em, itemsep=3pt]
+  \item calculating the drag of an object in a wind tunnel, and
+  \item computing the drag of a submerged vessel in an unbounded fluid.
+\end{itemize}
+
+Admittedly, the examples are constructed and simplified to allow an analytical solution. However, they show the principal procedures employed in a wake analysis, and the use of such analysis in determining the resistance of a body in a flow. Along the way we will use appropriate boundary conditions. This discussion will also provide an introduction to an integral form of the conservation of momentum equations.
+
+\section*{Learning Objectives}
+
+At the end of this chapter students will be able to:
+
+\begin{itemize}[leftmargin=1.8em, itemsep=3pt]
+  \item apply conservation of mass and momentum principles
+  \item determine the drag of a body with known wake field
+\end{itemize}
+
+\section{Body in a Wind Tunnel}
+
+\margintitle{Problem}
+Consider a streamlined body of revolution in a wind tunnel with a circular cross section (diameter $\varnothing D = 2r_{0} = 2~\text{m}$) (see Figure~\ref{fig:9-1}). You are tasked with the computation of the drag force $\underline{F}_{D}$ acting on the body. The installed measurement equipment allows us to read pressure and velocity distribution at the inlet \tikz[baseline=(c.base)]{\node[shape=circle, draw, inner sep=0.8pt, font=\scriptsize] (c) {1};} upstream of the body and outlet \tikz[baseline=(c.base)]{\node[shape=circle, draw, inner sep=0.8pt, font=\scriptsize] (c) {2};} downstream of the body.
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig9-1-body-wind-tunnel}}
+  \caption{Body of revolution in a wind tunnel (simplified)}
+  \label{fig:9-1}
+\end{figure}
+
+\margintitle{Input data}
+Measured pressure at the inlet is $p_{1} = 1005~\text{hPa}$ ($= 100\,500~\text{N/m}^{2}$) and at the outlet $p_{2} = 1000~\text{hPa}$. The pressure is constant across the tunnel cross section. We neglect the boundary layer at the tunnel wall and assume the inflow velocity is constant with a steady $x$-component of $v_{1} = 10~\text{m/s}$. The measured local velocity at the outlet was simplified to a radial distribution (constant on circles concentric to the $x$-axis) $\underline{v}_{2}(r) = \bigl(v_{\max}r/r_{0}, 0, 0\bigr)^{T}$. The air density is $\rho = 1.225~\text{kg/m}^{3}$.
+
+\margintitle{Solution}
+The reaction of the drag force is an external force (surface force) acting on the fluid between inlet and outlet. We can employ the conservation of mass and momentum principles to solve this problem. Since the equations are applicable to any flow problem, we need additional equations to make the solution specific to the given problem. These additional equations are derived from boundary conditions. You may remember from mechanics of materials that the deflection of a beam under load depends on how the beam is supported. We will specify appropriate boundary conditions below.
+
+Conservation of momentum states that the rate of change of momentum is equal to the sum of external forces. The integral form of the conservation of momentum principle reads as
+\begin{equation}
+  \frac{\partial}{\partial t}\iiint_{V} \rho\,\underline{v}\,\mathrm{d}V + \iint_{S} \rho\,\underline{v}\bigl(\underline{v}^{T}\underline{n}\bigr)\,\mathrm{d}S = \sum (\text{external forces})
+  \label{eq:9-1}
+\end{equation}
+The fixed control volume $V$ is the wind tunnel content between inlet and outlet. Its surface $S$ consists of inlet $S_{1}$, outlet $S_{2}$, the cylinder $S_{c}$, and indeed the body surface $S_{b}$.
+
+\margintitle{Rate of change of momentum}
+The left-hand side consists of two terms. The volume integral describes the change of momentum over time. Since the flow is steady and the control volume is fixed, the time derivative of the volume integral must vanish.
+\begin{equation}
+  \frac{\partial}{\partial t}\iiint_{V} \rho\,\underline{v}\,\mathrm{d}V = 0
+  \label{eq:9-2}
+\end{equation}
+
+\margintitle{Momentum flux for wall and body}
+We split the surface integral for the momentum flux into four parts: inlet, outlet, cylinder and body.
+\begin{equation}
+  \iint_{S} \rho\,\underline{v}\bigl(\underline{v}^{T}\underline{n}\bigr)\,\mathrm{d}S = \iint_{S_1} \dots\,\mathrm{d}S + \iint_{S_2} \dots\,\mathrm{d}S + \iint_{S_c} \dots\,\mathrm{d}S + \iint_{S_b} \dots\,\mathrm{d}S
+  \label{eq:9-3}
+\end{equation}
+
+The tunnel wall will not allow any air to escape, and the dot product of velocity and normal vector vanishes everywhere on the cylindrical tunnel wall
+\[
+  \underline{v}^{T}\underline{n}_{c} = 0 \qquad \text{on tunnel wall } S_{c}
+\]
+
+In addition, we consider the test body $S_{b}$ impermeable, i.e.\ no fluid flows through it, i.e.\ $\underline{v}^{T}\underline{n}_{b} = 0$ on $S_{b}$ as well. Consequently, the integrals over $S_{c}$ and $S_{b}$ vanish.
+
+\margintitle{Momentum flux through inlet}
+Velocity distribution $\underline{v}$ and normal vector $\underline{n}_{1}$ are constant at the inlet. Therefore, the surface integral over the inlet reduces to
+\begin{equation}
+  \iint_{S_1} \rho\,\underline{v}_{1}\bigl(\underline{v}_{1}^{T}\underline{n}_{1}\bigr)\,\mathrm{d}S = -\rho\pi r_{0}^{2}
+  \begin{pmatrix}
+    v_{1}^{2} \\
+    0 \\
+    0
+  \end{pmatrix}
+  \label{eq:9-4}
+\end{equation}
+
+\margintitle{Momentum flux through outlet}
+For this exercise, we assume a heavily simplified, analytical radial velocity distribution. In a real world application this would be replaced by a detailed wake measurement. Using polar coordinates for the cross section, the surface element becomes $\mathrm{d}S = r\,\mathrm{d}\varphi\,\mathrm{d}r$ (with $r \in [0, r_{0}]$ and $\varphi \in [0, 2\pi]$). We expand the integrand for the integral over $S_{2}$:
+\begin{equation}
+  \iint_{S_2} \rho\,\underline{v}_{2}\bigl(\underline{v}_{2}^{T}\underline{n}_{2}\bigr)\,\mathrm{d}S = \rho \int_{0}^{r_0}\!\int_{0}^{2\pi}
+  \begin{pmatrix}
+    v_{\max}\dfrac{r}{r_{0}} \\[6pt]
+    0 \\
+    0
+  \end{pmatrix}
+  \left[
+    \left(v_{\max}\frac{r}{r_{0}}, 0, 0\right)
+    \begin{pmatrix}
+      1 \\
+      0 \\
+      0
+    \end{pmatrix}
+  \right]
+  r\,\mathrm{d}\varphi\,\mathrm{d}r
+  \label{eq:9-5}
+\end{equation}
+
+The integrand on the right-hand side does not depend on the polar coordinate $\varphi$, and the inner integral simplifies to multiplication with the difference between its upper and lower boundary.
+\begin{align}
+  \iint_{S_2} \rho\,\underline{v}_{2}\bigl(\underline{v}_{2}^{T}\underline{n}_{2}\bigr)\,\mathrm{d}S
+  &= 2\pi\rho
+  \begin{pmatrix}
+    v_{\max}^{2} \\
+    0 \\
+    0
+  \end{pmatrix}
+  \int_{0}^{r_0} \frac{r^{3}}{r_{0}^{2}}\,\mathrm{d}r
+  = 2\pi\rho
+  \begin{pmatrix}
+    v_{\max}^{2} \\
+    0 \\
+    0
+  \end{pmatrix}
+  \left[\frac{r^{4}}{4r_{0}^{2}}\right]_{0}^{r_0} \nonumber \\
+  &= \frac{1}{2}\rho\pi r_{0}^{2}
+  \begin{pmatrix}
+    v_{\max}^{2} \\
+    0 \\
+    0
+  \end{pmatrix}
+  \label{eq:9-6}
+\end{align}
+
+In summary, the rate of change of momentum on the left-hand side of (\ref{eq:9-1}) is equal to
+\begin{equation}
+  \frac{\partial}{\partial t}\iiint_{V} \rho\,\underline{v}\,\mathrm{d}V + \iint_{S} \rho\,\underline{v}\bigl(\underline{v}^{T}\underline{n}\bigr)\,\mathrm{d}S
+  = \rho\pi r_{0}^{2}
+  \left[
+    \frac{1}{2}
+    \begin{pmatrix}
+      v_{\max}^{2} \\
+      0 \\
+      0
+    \end{pmatrix}
+    -
+    \begin{pmatrix}
+      v_{1}^{2} \\
+      0 \\
+      0
+    \end{pmatrix}
+  \right]
+  \label{eq:9-7}
+\end{equation}
+
+\margintitle{Conservation of mass}
+The only unknown term in this expression is the maximum velocity $v_{\max}$ in the outlet. If it cannot be measured properly, we can compute it from the conservation of mass principle. At a relatively low speed\footnote{More exact: low Mach number $Ma = \frac{v}{a}$ with $a$ being the speed of sound in the respective medium. For $Ma < 0.2$ air flows may be treated as incompressible.} in the wind tunnel, we can assume that the flow is incompressible (constant density).
+
+For incompressible, steady flow the continuity equation for a fixed control volume states
+\begin{equation}
+  \iint_{S} \rho\bigl(\underline{v}^{T}\underline{n}\bigr)\,\mathrm{d}S = 0
+  \label{eq:9-8}
+\end{equation}
+
+The vanishing mass flux integral indicates that as much fluid is flowing out of the control volume as is flowing into it. Again, we split the surface $S$ of the control volume into four parts. Zero flow boundary conditions are imposed on the solid walls of $S_{c}$ and $S_{b}$. The mass flux through inlet and outlet must be equal but of opposite sign:
+\begin{align}
+  0 &= \iint_{S_1} \rho\bigl(\underline{v}^{T}\underline{n}\bigr)\,\mathrm{d}S + \iint_{S_2} \rho\bigl(\underline{v}^{T}\underline{n}\bigr)\,\mathrm{d}S \label{eq:9-9} \\
+  &= \rho \int_{0}^{r_0}\!\int_{0}^{2\pi} (v_{1}, 0, 0)
+  \begin{pmatrix}
+    -1 \\
+    0 \\
+    0
+  \end{pmatrix}
+  r\,\mathrm{d}\varphi\,\mathrm{d}r
+  + \rho \int_{0}^{r_0}\!\int_{0}^{2\pi} \left(v_{\max}\frac{r}{r_{0}}, 0, 0\right)
+  \begin{pmatrix}
+    1 \\
+    0 \\
+    0
+  \end{pmatrix}
+  r\,\mathrm{d}\varphi\,\mathrm{d}r \label{eq:9-10} \\
+  &= \rho\pi r_{0}^{2} \left[\frac{2}{3}\,v_{\max} - v_{1}\right] \label{eq:9-11}
+\end{align}
+or
+\begin{equation}
+  v_{\max} = \frac{3}{2}\,v_{1}
+  \label{eq:9-12}
+\end{equation}
+This simple relationship should not be mistaken for a general solution. It is a consequence of our simplified velocity distribution at the outlet.
+
+\margintitle{Total momentum flux}
+Substituting this result into the momentum flux (\ref{eq:9-7}) yields:
+\begin{equation}
+  \frac{\partial}{\partial t}\iiint_{V} \rho\,\underline{v}\,\mathrm{d}V + \iint_{S} \rho\,\underline{v}\bigl(\underline{v}^{T}\underline{n}\bigr)\,\mathrm{d}S
+  = \frac{1}{8}\rho\pi r_{0}^{2}
+  \begin{pmatrix}
+    v_{1}^{2} \\
+    0 \\
+    0
+  \end{pmatrix}
+  \label{eq:9-13}
+\end{equation}
+
+\margintitle{Sum of external forces}
+We now turn to the sum of external forces making up the right-hand side of our conservation of momentum equation (\ref{eq:9-1}).
+
+There are body and surface forces acting on the fluid in our control volume. Gravity will act as a body force on the fluid. However, the gravity force is acting vertically to the flow and is balanced by the aero-static pressure distribution in the fluid.\footnote{Our assumption that the pressure is constant across inlet and outlet is not 100\% true. There is a small variation of static pressure depending on the tunnel diameter (about 24~Pa or 0.024\% of $p_{2}$ in the example).} The influence of gravity on our wind tunnel flow can safely be neglected.
+
+Only the surface forces remain. There will be pressure forces on inlet $\underline{F}_{p_{1}}$ and outlet $\underline{F}_{p_{2}}$. Of course, there is also the force exerted by the body onto the fluid $-\underline{F}_{D}$. The minus sign expresses the fact that the reaction of the drag force (fluid acting on body) is acting against the motion of the fluid. It is consistent to ignore the friction force on the wind tunnel wall $S_{c}$, since we neglected the wall influence on the velocity distribution near the wall as well. A more accurate assessment would measure complete velocity profiles without and with body to distinguish between the change of momentum caused by the tank wall and that caused by the body.
+
+In our simplified case the sum of external forces reduces to
+\begin{equation}
+  \sum (\text{external forces}) = \underline{F}_{p_{1}} + \underline{F}_{p_{2}} - \underline{F}_{D}
+  \label{eq:9-14}
+\end{equation}
+
+\margintitle{Inlet pressure force}
+Integration of the pressure over the surface yields the pressure forces. For the inlet this results in
+\begin{equation}
+  \underline{F}_{p_{1}} = -\iint_{S_1} p_{1}\,\underline{n}_{1}\,\mathrm{d}S
+  \label{eq:9-15}
+\end{equation}
+
+The minus sign in front of the integral is a consequence of our choice for the normal vector direction: it is pointing \textit{out} of the control volume. Therefore, a positive pressure will cause a force acting in the negative normal direction. Since the inlet is a flat disc with constant normal vector and the pressure $p_{1}$ is assumed constant, the integration simplifies to a multiplication with the tunnel cross section area.
+\begin{equation}
+  \underline{F}_{p_{1}} = -\pi r_{0}^{2}\,p_{1}
+  \begin{pmatrix}
+    -1 \\
+    0 \\
+    0
+  \end{pmatrix}
+  = \pi r_{0}^{2}\,p_{1}
+  \begin{pmatrix}
+    1 \\
+    0 \\
+    0
+  \end{pmatrix}
+  \label{eq:9-16}
+\end{equation}
+As expected, the resulting force on $S_{1}$ points in the positive $x$-direction.
+
+\margintitle{Outlet pressure force}
+Analysis of the pressure force on the outlet yields
+\begin{equation}
+  \underline{F}_{p_{2}} = -\iint_{S_2} p_{2}\,\underline{n}_{2}\,\mathrm{d}S = -\pi r_{0}^{2}\,p_{2}
+  \begin{pmatrix}
+    1 \\
+    0 \\
+    0
+  \end{pmatrix}
+  \label{eq:9-17}
+\end{equation}
+This force points in the negative $x$-direction.
+
+\margintitle{Body drag force}
+Our test object is a body of revolution, which allows the conclusion that only the $x$-component of the drag force will be nonzero. Therefore, the sum of external forces is equal to
+\begin{equation}
+  \sum (\text{external forces}) = \pi r_{0}^{2}\,p_{1}
+  \begin{pmatrix}
+    1 \\
+    0 \\
+    0
+  \end{pmatrix}
+  - \pi r_{0}^{2}\,p_{2}
+  \begin{pmatrix}
+    1 \\
+    0 \\
+    0
+  \end{pmatrix}
+  -
+  \begin{pmatrix}
+    F_{D} \\
+    0 \\
+    0
+  \end{pmatrix}
+  \label{eq:9-18}
+\end{equation}
+
+\margintitle{Drag force}
+Equating the $x$-components of the rate of change in momentum (\ref{eq:9-13}) and the external force (\ref{eq:9-18}) results in
+\begin{equation}
+  \frac{1}{8}\rho\pi r_{0}^{2}\,v_{1}^{2} = \pi r_{0}^{2}\bigl(p_{1} - p_{2}\bigr) - F_{D}
+  \label{eq:9-19}
+\end{equation}
+We solve for the unknown drag force $F_{D}$:
+\begin{equation}
+  F_{D} = \pi r_{0}^{2}\left[\bigl(p_{1} - p_{2}\bigr) - \frac{1}{8}\rho\,v_{1}^{2}\right]
+  \label{eq:9-20}
+\end{equation}
+
+Finally, substituting values for the known quantities on the right-hand side results in:
+\begin{align}
+  F_{D} &= \pi 1^{2}~\text{m}^{2}\left[(100500~\text{Pa} - 100000~\text{Pa}) - \frac{1}{8}\,1.22\,\frac{\text{kg}}{\text{m}^{3}}\,10^{2}\,\frac{\text{m}^{2}}{\text{s}^{2}}\right] \nonumber \\
+  &= 1523~\text{N}
+  \label{eq:9-21}
+\end{align}
+
+Do not forget to check the units: pressure $[\text{Pa} = \text{N/m}^{2}]$ multiplied by surface area $[\text{m}^{2}]$ results in a force $[\text{N}]$. The units in the last term reduce to
+\[
+  \left[\text{m}^{2}\left(\frac{\text{kg}}{\text{m}^{3}}\right)\left(\frac{\text{m}^{2}}{\text{s}^{2}}\right)\right] = \left[\frac{\text{kg}\,\text{m}}{\text{s}^{2}}\right]
+\]
+which is also equal to Newton $[\text{N}]$.
+
+\section{Submerged Vessel in an Unbounded Fluid}
+
+Our second example considers a body moving with constant velocity $u_{0}$ in positive $x$-axis direction. The principal difference from the first example is the fact that there is no tunnel wall. Instead, the body is moving in an unbounded fluid. The resistance of the body is to be determined using conservation of mass and momentum principles:
+\begin{equation}
+  \frac{\partial}{\partial t}\iiint_{V} \rho\,\mathrm{d}V + \iint_{S} \rho\bigl(\underline{v}^{T}\underline{n}\bigr)\,\mathrm{d}S = 0
+  \label{eq:9-22}
+\end{equation}
+\begin{equation}
+  \frac{\partial}{\partial t}\iiint_{V} \rho\,\underline{v}\,\mathrm{d}V + \iint_{S} \rho\,\underline{v}\bigl(\underline{v}^{T}\underline{n}\bigr)\,\mathrm{d}S = \sum (\text{external forces})
+  \tag{9.1}
+\end{equation}
+
+\margintitle{Fixed finite but open control volume}
+We select a $<x, y, z>$-coordinate system that is fixed to the moving body (Figure~\ref{fig:9-2}). The control volume $V$ is a cylinder with mantle $S_{c}$. Its length and its radius $R_{c}$ are chosen so large that the disturbance due to the body has declined. Specifically, we require that the pressure has returned to its reference value $p_{0}$ everywhere outside of the control volume. The horizontal component of the velocity vector is again $u_{0}$. The zero flow boundary condition of the wind tunnel example is replaced by a constant pressure boundary condition. As a consequence, a small mass flow across the mantle $S_{c}$ must exist for the submerged body in an unbounded fluid.
+
+\margintitle{Steady flow assumption}
+The flow is steady and the control volume is fixed with respect to the chosen coordinate system. Consequently, the terms with time derivatives vanish in Equations~(\ref{eq:9-22}) and (\ref{eq:9-1}), and they simplify to
+\begin{align}
+  \iint_{S} \rho\bigl(\underline{v}^{T}\underline{n}\bigr)\,\mathrm{d}S &= 0
+  && \begin{array}{l}\text{conservation of}\\\text{mass, steady flow}\end{array}
+  \label{eq:9-23} \\[6pt]
+  \iint_{S} \rho\,\underline{v}\bigl(\underline{v}^{T}\underline{n}\bigr)\,\mathrm{d}S &= \sum (\text{external forces})
+  && \begin{array}{l}\text{conservation of}\\\text{momentum, steady flow}\end{array}
+  \label{eq:9-24}
+\end{align}
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig9-2-ellipsoid-unbounded-fluid}}
+  \caption{Ellipsoid moving in an unbounded fluid}
+  \label{fig:9-2}
+\end{figure}
+
+\margintitle{Velocity field}
+At the inlet $S_{i}$, fluid enters the control volume $V$ with constant velocity $u_{0}$. Again, for the outside observer the fluid is at rest, and the body moves with speed $u_{0}$. However, for an observer on the body, fluid is streaming toward the body. Due to friction between water and body, a boundary layer develops and the momentum loss will cause a drag force $F_{D}$ acting on the body. The momentum loss becomes apparent in the `wake dent' behind the body (Figure~\ref{fig:9-2}). At the outlet $S_{o}$ of the control volume fluid velocity is reduced by $\Delta u$ from its initial value $u_{0}$.
+
+In this example we assume the velocity loss $\Delta u$ is radially symmetric to the $x$-axis and given by
+\begin{equation}
+  \frac{\Delta u(r)}{u_{0}} =
+  \begin{cases}
+    \dfrac{1}{16R^{4}}(R + r)^{2}(R - r)^{2} & \qquad \text{for } |r| < R \\[10pt]
+    0 & \qquad \text{elsewhere}
+  \end{cases}
+  \label{eq:9-25}
+\end{equation}
+
+The velocity is reduced by a variable $\Delta u$ in a region of the outlet centered around the $x$-axis. Obviously, we must choose the control volume radius $R_{c}$ to be larger than the radius $R$ of the region with reduced velocity. In an actual application, careful measurement of the wake field behind the body would provide $\Delta u$ values, which then would be integrated numerically.
+
+\subsection{Conservation of mass}
+
+\margintitle{Mass flux}
+The boundary surface $S$ of the control volume consists of four parts: inlet $S_{i}$, outlet $S_{o}$, mantle $S_{c}$, and body $S_{b}$. The interior of the body is not part of the control volume. We split the surface integral in Equation~(\ref{eq:9-23}) into four parts.
+\begin{equation}
+  0 = \iint_{S_i} \dots\,\mathrm{d}S + \iint_{S_o} \dots\,\mathrm{d}S + \iint_{S_c} \dots\,\mathrm{d}S +
+  \tikz[baseline=(X.base)]{\node[inner sep=1pt] (X) {$\displaystyle \iint_{S_b} \dots\,\mathrm{d}S$}; \draw[-{Latex[length=4pt]}, line width=0.45pt] (X.south west) -- ([xshift=6pt, yshift=4pt]X.north east) node[right, font=\small] {$= 0$};}
+  \label{eq:9-26}
+\end{equation}
+
+Nothing flows through the body surface $S_{b}$ and the integrand $\underline{v}^{T}\underline{n}$ vanishes.
+
+\margintitle{Mass flux over mantle}
+In contrast to the wind tunnel example, we may not claim that the mass flow integral vanishes over the mantle surface $S_{c}$. To the contrary, if the flow through the outlet $S_{o}$ is smaller than the inflow through $S_{i}$, a mass flow $\dot{m}_{c}$ over the mantle exists. From Equation~(\ref{eq:9-26}) follows
+\begin{equation}
+  \dot{m}_{c} = \iint_{S_c} \rho\bigl(\underline{v}^{T}\underline{n}\bigr)\,\mathrm{d}S = -\iint_{S_i} \rho\bigl(\underline{v}^{T}\underline{n}\bigr)\,\mathrm{d}S - \iint_{S_o} \rho\bigl(\underline{v}^{T}\underline{n}\bigr)\,\mathrm{d}S
+  \label{eq:9-27}
+\end{equation}
+
+At the inlet, velocity vector and normal vector are
+\begin{equation}
+  \underline{v} =
+  \begin{pmatrix}
+    -u_{0} \\
+    0 \\
+    0
+  \end{pmatrix}
+  \qquad\qquad
+  \underline{n}_{i} =
+  \begin{pmatrix}
+    1 \\
+    0 \\
+    0
+  \end{pmatrix}
+  \label{eq:9-28}
+\end{equation}
+
+The corresponding vectors for the outlet are
+\begin{equation}
+  \underline{v} =
+  \begin{pmatrix}
+    -(u_{0} - \Delta u) \\
+    0 \\
+    0
+  \end{pmatrix}
+  \qquad\qquad
+  \underline{n}_{o} =
+  \begin{pmatrix}
+    -1 \\
+    0 \\
+    0
+  \end{pmatrix}
+  \label{eq:9-29}
+\end{equation}
+
+Substituting the vectors into Equation~\ref{eq:9-27} for the mass flow across the mantle yields:
+\begin{align*}
+  \dot{m}_{c} &= -\iint_{S_i} \rho\bigl(-u_{0}, 0, 0\bigr)
+  \begin{pmatrix}
+    1 \\
+    0 \\
+    0
+  \end{pmatrix}
+  \mathrm{d}S
+  - \iint_{S_o} \rho\bigl[-(u_{0} - \Delta u), 0, 0\bigr]
+  \begin{pmatrix}
+    -1 \\
+    0 \\
+    0
+  \end{pmatrix}
+  \mathrm{d}S \\
+  &= +\iint_{S_i} \rho\,u_{0}\,\mathrm{d}S - \iint_{S_o} \rho\bigl(u_{0} - \Delta u\bigr)\,\mathrm{d}S
+\end{align*}
+
+After extraction of all constant terms in the integrals over $S_{i}$ and $S_{o}$, a single integral remains to be solved:
+\begin{equation}
+  \dot{m}_{c} = \rho\,\pi R_{c}^{2}\,u_{0} - \rho\,\pi R_{c}^{2}\,u_{0} + \iint_{S_o} \rho\,\Delta u\,\mathrm{d}S = +\iint_{S_o} \rho\,\Delta u\,\mathrm{d}S
+  \label{eq:9-30}
+\end{equation}
+
+The integration is straightforward in polar coordinates $<r, \varphi>$. The radial distance $r$ from the $x$-axis takes values from $0$ to $R_{c}$, or more precisely $r \in [0, R < R_{c}]$, because $\Delta u = 0$ for $r > R$. The angle $\varphi$ describes a full circle $\varphi \in [0, 2\pi]$. Substituting expression~(\ref{eq:9-25}) for the velocity difference $\Delta u$ gives us
+\begin{align}
+  \dot{m}_{c} &= \iint_{S_o} \rho\,\Delta u\,\mathrm{d}S = \int_{0}^{R}\!\int_{0}^{2\pi} \rho\,u_{0}\,\frac{1}{16R^{4}}(R + r)^{2}(R - r)^{2}\,r\,\mathrm{d}\varphi\,\mathrm{d}r \nonumber \\
+  &= 2\pi\,\rho\,u_{0}\,\frac{1}{16R^{4}}\int_{0}^{R} (R + r)^{2}(R - r)^{2}\,r\,\mathrm{d}r
+  \label{eq:9-31}
+\end{align}
+
+Expanding all terms leaves a simple polynomial integral to solve.
+\begin{align}
+  \dot{m}_{c} &= \frac{2\pi\,\rho\,u_{0}}{16R^{4}}\int_{0}^{R}\bigl(R^{4} - 2R^{2}r^{2} + r^{4}\bigr)\,r\,\mathrm{d}r
+  = \frac{2\pi\,\rho\,u_{0}}{16R^{4}}\left[\frac{R^{4}r^{2}}{2} - \frac{R^{2}r^{4}}{2} + \frac{r^{6}}{6}\right]_{0}^{R} \nonumber \\
+  &= \frac{2\pi\,\rho\,u_{0}}{16R^{4}}\left[\frac{R^{6}}{2} - \frac{R^{6}}{2} + \frac{R^{6}}{6}\right]
+  = \frac{\rho}{48}\,\pi\,R^{2}\,u_{0}
+  \label{eq:9-32}
+\end{align}
+$\dot{m}_{c}$ represents how much mass is `escaping' over the mantle surface $S_{c}$ per time unit. We will employ this result shortly to estimate the amount of longitudinal momentum that passes through $S_{c}$.
+
+\subsection{Conservation of momentum}
+
+Conservation of momentum states that the rate of change in momentum is equal to the sum of external forces. We are most interested in the longitudinal component of the equation. So, flow will be mostly axially symmetric if the body is axially symmetric. Vortex shedding might cause a time varying transverse force, but we assume here that the flow is steady.
+
+\subsubsection*{Sum of external forces}
+
+\margintitle{Pressure force vanishes}
+External forces consist of body and surface forces. The only body force is the gravity force. It is acting perpendicular to the flow and will not affect the resistance of the body. At the outer surfaces of the control volume $S_{i}$, $S_{o}$, and $S_{c}$ the pressure acts with a constant value $p_{0}$ and the resultant pressure force vanishes. The velocity has no gradient perpendicular to the surfaces $S_{i}$, $S_{o}$, and $S_{c}$. Therefore, no shear stresses occur.
+
+\margintitle{Drag force}
+The only boundary with a resultant pressure and shear stress related force is the body. The resultant force in $x$-direction is the resistance $F_{D}$ we are looking for. The resistance will act against the body's motion. For the sum of external forces we need the resistance's reaction which acts on the fluid in positive $x$-direction.
+\begin{equation}
+  \sum (\text{external forces}) =
+  \begin{pmatrix}
+    F_{D} \\
+    0 \\
+    0
+  \end{pmatrix}
+  \label{eq:9-33}
+\end{equation}
+
+\subsubsection*{Rate of change of momentum}
+
+\margintitle{Momentum flux}
+The surface integral (\ref{eq:9-1}) for the momentum flux is broken into four parts.
+\begin{equation}
+  \iint_{S} \rho\,\underline{v}\bigl(\underline{v}^{T}\underline{n}\bigr)\,\mathrm{d}S = \iint_{S_i} \dots\,\mathrm{d}S + \iint_{S_o} \dots\,\mathrm{d}S + \iint_{S_c} \dots\,\mathrm{d}S +
+  \tikz[baseline=(X.base)]{\node[inner sep=1pt] (X) {$\displaystyle \iint_{S_b} \dots\,\mathrm{d}S$}; \draw[-{Latex[length=4pt]}, line width=0.45pt] (X.south west) -- ([xshift=6pt, yshift=4pt]X.north east) node[right, font=\small] {$= 0$};}
+  \label{eq:9-34}
+\end{equation}
+The body $S_{b}$ is a stream surface and consequently no flow crosses into the body ($\underline{v}^{T}\underline{n}_{c} = 0$) and the corresponding integral vanishes.
+
+\margintitle{Momentum flux through mantle}
+In the case of the wind tunnel, the third integral vanishes as well. However, in the current case $S_{c}$ is not a solid boundary, as we discovered applying the conservation of mass principle. Instead, we made the radius $R_{c}$ of the control volume $V$ so big that the velocity vector on the mantle $S_{c}$ is in good approximation constant and equal to
+\begin{equation}
+  \underline{v} =
+  \begin{pmatrix}
+    -u_{0} \\
+    0 \\
+    0
+  \end{pmatrix}
+  \qquad \text{for } r = R_{c}
+  \label{eq:9-35}
+\end{equation}
+
+Since there is a small mass flow across surface $S_{c}$, the velocity cannot be exactly parallel to the $x$-axis everywhere. However, we may always increase the radius $R$ to justify that $v, w \ll u_{0}$. As a consequence, the momentum flux across the mantle $S_{c}$ can be expressed as a function of the mass flux $\dot{m}_{c}$ (\ref{eq:9-27}).
+\begin{align}
+  \iint_{S_c} \rho\,\underline{v}\bigl(\underline{v}^{T}\underline{n}_{c}\bigr)\,\mathrm{d}S
+  &\approx \iint_{S_c} \rho
+  \begin{pmatrix}
+    -u_{0} \\
+    0 \\
+    0
+  \end{pmatrix}
+  \bigl(\underline{v}^{T}\underline{n}_{c}\bigr)\,\mathrm{d}S
+  =
+  \begin{pmatrix}
+    -u_{0} \\
+    0 \\
+    0
+  \end{pmatrix}
+  \iint_{S_c} \rho\,\bigl(\underline{v}^{T}\underline{n}_{c}\bigr)\,\mathrm{d}S \nonumber \\
+  &\approx
+  \begin{pmatrix}
+    -u_{0} \\
+    0 \\
+    0
+  \end{pmatrix}
+  \dot{m}_{c}
+  \label{eq:9-36}
+\end{align}
+
+\margintitle{Momentum flux through inlet}
+The momentum flux over the inlet $S_{i}$ is
+\begin{equation}
+  \iint_{S_i} \rho\,\underline{v}\bigl(\underline{v}^{T}\underline{n}_{i}\bigr)\,\mathrm{d}S
+  = \iint_{S_i} \rho
+  \begin{pmatrix}
+    -u_{0} \\
+    0 \\
+    0
+  \end{pmatrix}
+  \left[
+    \bigl(-u_{0}, 0, 0\bigr)
+    \begin{pmatrix}
+      1 \\
+      0 \\
+      0
+    \end{pmatrix}
+  \right]
+  \mathrm{d}S
+  = \rho\,\pi R_{c}^{2}
+  \begin{pmatrix}
+    u_{0}^{2} \\
+    0 \\
+    0
+  \end{pmatrix}
+  \label{eq:9-37}
+\end{equation}
+
+\margintitle{Momentum flux through outlet}
+For the momentum flux integral over the outlet $S_{o}$, we employ polar coordinates. The surface element becomes $\mathrm{d}S = r\,\mathrm{d}\varphi\,\mathrm{d}r$.
+\begin{align*}
+  \iint_{S_o} \rho\,\underline{v}\bigl(\underline{v}^{T}\underline{n}_{o}\bigr)\,\mathrm{d}S
+  &= \iint_{S_o} \rho
+  \begin{pmatrix}
+    -(u_{0} - \Delta u) \\
+    0 \\
+    0
+  \end{pmatrix}
+  \left[
+    \bigl(-(u_{0} - \Delta u), 0, 0\bigr)
+    \begin{pmatrix}
+      -1 \\
+      0 \\
+      0
+    \end{pmatrix}
+  \right]
+  \mathrm{d}S \\
+  &= \rho \int_{0}^{R_c}\!\int_{0}^{2\pi}
+  \begin{pmatrix}
+    -u_{0}^{2} + 2u_{0}\Delta u - (\Delta u)^{2} \\
+    0 \\
+    0
+  \end{pmatrix}
+  r\,\mathrm{d}\varphi\,\mathrm{d}r
+\end{align*}
+
+Splitting the integral into parts and solving the first integral yields:
+\begin{align}
+  \iint_{S_o} \rho\,\underline{v}\bigl(\underline{v}^{T}\underline{n}_{o}\bigr)\,\mathrm{d}S
+  = \rho\,\pi R_{c}^{2}
+  \begin{pmatrix}
+    -u_{0}^{2} \\
+    0 \\
+    0
+  \end{pmatrix}
+  &+ \rho \int_{0}^{R}\!\int_{0}^{2\pi}
+  \begin{pmatrix}
+    2u_{0}\Delta u \\
+    0 \\
+    0
+  \end{pmatrix}
+  r\,\mathrm{d}\varphi\,\mathrm{d}r \label{eq:9-38} \\
+  &+ \rho \int_{0}^{R}\!\int_{0}^{2\pi}
+  \begin{pmatrix}
+    -(\Delta u)^{2} \\
+    0 \\
+    0
+  \end{pmatrix}
+  r\,\mathrm{d}\varphi\,\mathrm{d}r \nonumber
+\end{align}
+
+The first term in the momentum flux over the outlet (\ref{eq:9-38}) will cancel with the contribution from the inlet (\ref{eq:9-37}).
+
+The two remaining integrals involve the change in velocity $\Delta u$ and because $\Delta u = 0$ for $r > R$, the upper limit of the integrals has been adjusted to $R$ (which is smaller than $R_{c}$). Substitution of Equation~(\ref{eq:9-25}) into the first remaining integral results in an integral similar to the one already solved for the mass flux $\dot{m}_{c}$.
+\begin{align}
+  \rho \int_{0}^{R}\!\int_{0}^{2\pi}
+  \begin{pmatrix}
+    2u_{0}\Delta u \\
+    0 \\
+    0
+  \end{pmatrix}
+  r\,\mathrm{d}\varphi\,\mathrm{d}r
+  &= \frac{2\rho\,u_{0}^{2}}{16R^{4}} \int_{0}^{R}\!\int_{0}^{2\pi}
+  \begin{pmatrix}
+    (R + r)^{2}(R - r)^{2} \\
+    0 \\
+    0
+  \end{pmatrix}
+  r\,\mathrm{d}\varphi\,\mathrm{d}r \nonumber \\
+  &= \frac{4\pi\,\rho\,u_{0}^{2}}{16R^{4}}
+  \begin{pmatrix}
+    \dfrac{R^{6}}{6} \\[6pt]
+    0 \\
+    0
+  \end{pmatrix} \nonumber \\
+  &= \rho\,\pi R^{2}u_{0}^{2}
+  \begin{pmatrix}
+    \dfrac{1}{24} \\[6pt]
+    0 \\
+    0
+  \end{pmatrix}
+  \label{eq:9-39}
+\end{align}
+
+The second integral over $(\Delta u)^{2}$ is often neglected if the changes in velocity at the outlet are small. We have an analytical expression, therefore solving the integral poses no further difficulty.
+\begin{align*}
+  &\rho \int_{0}^{R}\!\int_{0}^{2\pi}
+  \begin{pmatrix}
+    -(\Delta u)^{2} \\
+    0 \\
+    0
+  \end{pmatrix}
+  r\,\mathrm{d}\varphi\,\mathrm{d}r \\
+  &\quad= \frac{2\pi\,\rho\,u_{0}^{2}}{256\,R^{8}} \int_{0}^{R}
+  \begin{pmatrix}
+    -\bigl[(R + r)^{2}(R - r)^{2}\bigr]^{2} \\
+    0 \\
+    0
+  \end{pmatrix}
+  r\,\mathrm{d}r \\
+  &\quad= \frac{2\pi\,\rho\,u_{0}^{2}}{256\,R^{8}} \int_{0}^{R}
+  \begin{pmatrix}
+    -R^{8} + 4R^{6}r^{2} - 6R^{4}r^{4} + 4R^{2}r^{6} - r^{8} \\
+    0 \\
+    0
+  \end{pmatrix}
+  r\,\mathrm{d}r \\
+  &\quad= \frac{2\pi\,\rho\,u_{0}^{2}}{256\,R^{8}}
+  \left[
+    \begin{pmatrix}
+      -\dfrac{R^{8}r^{2}}{2} + R^{6}r^{4} - R^{4}r^{6} + \dfrac{R^{2}r^{8}}{2} - \dfrac{r^{10}}{10} \\[8pt]
+      0 \\
+      0
+    \end{pmatrix}
+  \right]_{0}^{R}
+\end{align*}
+\begin{align}
+  \rho \int_{0}^{R}\!\int_{0}^{2\pi}
+  \begin{pmatrix}
+    -(\Delta u)^{2} \\
+    0 \\
+    0
+  \end{pmatrix}
+  r\,\mathrm{d}\varphi\,\mathrm{d}r
+  &= \frac{2\pi\,\rho\,u_{0}^{2}}{256\,R^{8}}
+  \begin{pmatrix}
+    -\dfrac{R^{10}}{2} + R^{10} - R^{10} + \dfrac{R^{10}}{2} - \dfrac{R^{10}}{10} \\[8pt]
+    0 \\
+    0
+  \end{pmatrix} \nonumber \\
+  &= \rho\,\pi R^{2}u_{0}^{2}
+  \begin{pmatrix}
+    -\dfrac{1}{1280} \\[8pt]
+    0 \\
+    0
+  \end{pmatrix}
+  \label{eq:9-40}
+\end{align}
+
+\margintitle{Momentum flux result}
+Finally, we can collect the results for the momentum flux over the boundary $S$ of the control volume. With results from Equations~(\ref{eq:9-32}), (\ref{eq:9-36}), (\ref{eq:9-37}), (\ref{eq:9-38}), (\ref{eq:9-39}), and (\ref{eq:9-40}) we get
+\begin{align}
+  \iint_{S} \rho\,\underline{v}\bigl(\underline{v}^{T}\underline{n}\bigr)\,\mathrm{d}S
+  &= \rho\,\pi R^{2}u_{0}^{2}
+  \left[
+    \begin{pmatrix}
+      \dfrac{1}{24} \\[8pt]
+      0 \\
+      0
+    \end{pmatrix}
+    +
+    \begin{pmatrix}
+      -\dfrac{1}{1280} \\[8pt]
+      0 \\
+      0
+    \end{pmatrix}
+    +
+    \begin{pmatrix}
+      -\dfrac{1}{48} \\[8pt]
+      0 \\
+      0
+    \end{pmatrix}
+  \right] \nonumber \\
+  &= \rho\,\pi R^{2}u_{0}^{2}
+  \begin{pmatrix}
+    \dfrac{77}{3840} \\[8pt]
+    0 \\
+    0
+  \end{pmatrix}
+  \label{eq:9-41}
+\end{align}
+
+\margintitle{Drag force}
+Equating the result for the momentum flux with the sum of external forces provides us with an equation for the drag force $F_{D}$ acting on the body.
+\begin{equation}
+  \rho\,\pi R^{2}u_{0}^{2}
+  \begin{pmatrix}
+    \dfrac{77}{3840} \\[8pt]
+    0 \\
+    0
+  \end{pmatrix}
+  =
+  \begin{pmatrix}
+    F_{D} \\
+    0 \\
+    0
+  \end{pmatrix}
+  \label{eq:9-42}
+\end{equation}
+
+\begin{equation}
+  F_{D} \approx 0.020052\,\rho\,\pi R^{2}u_{0}^{2}
+  \label{eq:9-43}
+\end{equation}
+As it should be, the drag force will not depend on the cross section $\pi R_{c}^{2}$ of the control volume, if it is chosen large enough. It solely depends on magnitude and extent of the wake dent.
+
+If we assume a body velocity of $u_{0} = 2.5~\text{m/s}$ and a radius of the wake $R = 1.0~\text{m}$, the resistance of the body in salt water of density $\rho = 1026.021~\text{kg/m}^{3}$ will be
+\begin{align*}
+  F_{D} &= 0.020052 \cdot 1026.021~\text{kg/m}^{3}\,\pi\,1.0^{2}~\text{m}^{2}\,2.5^{2}~\text{(m/s)}^{2} \\
+  &= 403.96~\frac{\text{kg}\,\text{m}}{\text{s}^{2}} \\
+  &= 403.96~\text{N}
+\end{align*}
+The units work out as expected and the result is a force in Newton.
+
+As you hopefully noted, this type of analysis does not require any knowledge about the geometry of the body. It could have any shape. The only requirement is the accurate measurement of magnitude and extent of the wake field. If the body causes noticeable asymmetries in the flow, careful assessment of the three-dimensional wake will also deliver the force components in transverse and vertical direction.
+
+\end{document}

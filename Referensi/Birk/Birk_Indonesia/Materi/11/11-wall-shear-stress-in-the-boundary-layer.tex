@@ -1,0 +1,560 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{11}
+\babSetup
+
+\setcounter{chapter}{10}
+\chapter{Tegangan Geser Dinding dalam Lapisan Batas}
+\hdrBab{11}
+
+Dalam bab ini, kita menerapkan pengetahuan tentang lapisan batas untuk menemukan hubungan antara sifat-sifat aliran dan tegangan geser dinding resultan yang menjadi sumber utama tahanan gesek. Pembahasan ini memanfaatkan prinsip kekekalan massa dan momentum, dan Anda akan melihat bahwa pendekatannya sangat mirip dengan contoh-contoh pada Bab~9.
+
+\section*{Tujuan Pembelajaran}
+Pada akhir bab ini, mahasiswa diharapkan mampu:
+\begin{itemize}[leftmargin=1.8em, itemsep=3pt]
+  \item menerapkan prinsip kekekalan massa dan momentum pada permasalahan aliran lapisan batas
+  \item memahami lebih lanjut implikasi dari asumsi-asumsi yang dibuat dalam teori lapisan batas
+  \item mendefinisikan ketebalan lapisan batas, ketebalan perpindahan, dan ketebalan momentum
+\end{itemize}
+
+\section{Pemilihan Volume Atur}
+
+Sebagai volume atur $V$, kita memotong satu irisan tipis dengan panjang $\mathrm{d}x$ dari lapisan batas (lihat Gambar~\ref{fig:11-1}). Untuk memudahkan, kita mengasumsikan bahwa sumbu-$x$ mengarah sepanjang dinding dan sumbu-$y$ tegak lurus terhadap dinding. Selain itu, kita membatasi pembahasan pada aliran dua dimensi, tak-termampatkan, dan tunak. Untuk memeriksa satuan fisis dalam persamaan, kita mengasumsikan bahwa volume atur memiliki lebar $b$ pada arah sumbu-$z$ ketiga yang tidak tampak. Perhatikan bahwa vektor normal $\underline{n}$ mengarah keluar dari volume atur di seluruh permukaan $S$ dan bahwa volume atur tersebut diam di dalam ruang.
+
+Batas $S$ dari volume atur dibagi menjadi empat bagian. Dimulai dari sebelah kiri dan bergerak searah jarum jam, kita memiliki:
+
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Permukaan masuk $S_{\mathrm{AB}}$, yang ditandai dengan huruf AB. Fluida mengalir masuk ke dalam volume atur melalui permukaan masuk ini.
+  \item Tepi luar lapisan batas $S_{\mathrm{BC}}$ yang membentang antara B dan C. Perhatikan bahwa batas ini tidak merepresentasikan sebuah garis arus. Akan terdapat aliran massa yang melintasi batas ini (lihat Persamaan~(11.10)).
+  \item Di sisi kanan, terdapat permukaan keluar $S_{\mathrm{CD}}$ yang ditandai dengan huruf CD.
+  \item Terakhir, sebagian dinding membentuk batas bawah $S_{\mathrm{DA}}$ yang ditandai dengan huruf DA.
+\end{enumerate}
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig11-1-control-volume}}
+  \caption{Penampang melintang sebuah volume atur $V$ yang berhingga dan tetap di dalam lapisan batas}
+  \label{fig:11-1}
+\end{figure}
+
+\section{Kekekalan Massa dalam Lapisan Batas}
+
+\margintitle{Bentuk integral persamaan kontinuitas}
+Kekekalan massa menyatakan bahwa di dalam suatu volume atur $V$, laju perubahan massa harus sama dengan aliran massa resultan yang melintasi batas $S$ dari volume atur tersebut. Prinsip fisika ini dinyatakan dengan persamaan kontinuitas. Bentuk integral dan konservatifnya telah diturunkan pada Bab~5.
+\begin{equation}
+  \underbrace{\iiint\limits_{V} \frac{\partial \rho}{\partial t}\,\mathrm{d}V}_{\substack{\text{laju perubahan}\\ \text{massa dalam } V}}
+  \;=\;
+  \underbrace{- \iint\limits_{S} \rho\,\underline{v}^{T}\underline{n}\,\mathrm{d}S}_{\substack{\text{aliran massa resultan}\\ \text{melintasi batas } S}}
+  \tag{5.18}
+\end{equation}
+
+\margintitle{Aliran tunak dalam volume atur tetap}
+Karena massa jenis $\rho$ bernilai konstan dan volume atur diam di dalam ruang, integral volume di ruas kiri menjadi lenyap untuk aliran tunak dan tak-termampatkan.
+\begin{equation}
+  \iiint\limits_{V} \frac{\partial \rho}{\partial t}\,\mathrm{d}V \;=\; 0
+  \label{eq:11-1}
+\end{equation}
+
+Akibatnya, pada setiap saat, jumlah fluida yang mengalir keluar sama dengan jumlah fluida yang mengalir masuk ke dalam volume atur.
+
+\margintitle{Fluks massa melintasi batas}
+Kita membagi integral permukaan tersebut menjadi empat integral, satu untuk setiap bagian batas. Masing-masing integral menyatakan fluks massa $\dot{m}_{ij}$ yang melintasi batas $S_{ij}$.
+\begin{equation}
+  0 \;=\; \iint\limits_{S} \rho\,\underline{v}^{T}\underline{n}\,\mathrm{d}S \;=\; \dot{m}_{\mathrm{AB}} + \dot{m}_{\mathrm{BC}} + \dot{m}_{\mathrm{CD}} + \dot{m}_{\mathrm{DA}}
+  \label{eq:11-2}
+\end{equation}
+
+Mari kita bahas kontribusi masing-masing bagian terhadap fluks massa total menggunakan definisi dari Gambar~\ref{fig:11-1}:
+
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=6pt]
+  \item \margintitle{Fluks massa melalui sisi masuk}
+  Fluks massa yang melintasi batas masuk $S_{\mathrm{AB}}$ adalah
+  \begin{equation}
+    \dot{m}_{\mathrm{AB}} \;=\; \iint\limits_{S_{\mathrm{AB}}} \rho\,\underline{v}^{T}\underline{n}\,\mathrm{d}S \qquad \text{dengan}
+    \label{eq:11-3}
+  \end{equation}
+  \begin{equation}
+    \text{kecepatan } \underline{v}(x,y) = \begin{pmatrix} u(x,y) \\ v(x,y) \end{pmatrix}
+    \quad \text{dan normal } \underline{n}_{\mathrm{AB}}(x,y) = \begin{pmatrix} -1 \\ 0 \end{pmatrix}
+    \label{eq:11-4}
+  \end{equation}
+
+  Elemen permukaan $\mathrm{d}S$ hanyalah hasil kali kedalaman $b$ (tidak tampak pada Gambar~\ref{fig:11-1}) dan langkah diferensial $\mathrm{d}y$ pada arah-$y$:
+  \begin{equation}
+    \mathrm{d}S \;=\; b\,\mathrm{d}y
+    \label{eq:11-5}
+  \end{equation}
+
+  Integral lipat dua tersebut tereduksi menjadi integral tunggal sepanjang ketebalan lapisan batas $\delta(x)$. Kita memperoleh fluks massa sebesar
+  \begin{equation}
+    \dot{m}_{\mathrm{AB}} \;=\; \int\limits_{0}^{\delta(x)} \rho\,(u,v)^{T} \begin{pmatrix} -1 \\ 0 \end{pmatrix} b\,\mathrm{d}y \;=\; -b \int\limits_{0}^{\delta(x)} \rho\,u(x,y)\,\mathrm{d}y
+    \label{eq:11-6}
+  \end{equation}
+
+  Tanpa pengetahuan mengenai distribusi kecepatan, kita belum dapat melangkah lebih jauh untuk saat ini.
+
+  \item \margintitle{Fluks massa melalui sisi keluar}
+  Kita simpan batas lapisan batas $S_{\mathrm{BC}}$ untuk bagian terakhir dan terlebih dahulu menangani permukaan keluar $S_{\mathrm{CD}}$. Vektor normalnya mengarah ke sumbu-$x$ positif.
+  \[
+    \underline{n}_{\mathrm{CD}}(x + \mathrm{d}x, y) \;=\; \begin{pmatrix} 1 \\ 0 \end{pmatrix} \;=\; -\underline{n}_{\mathrm{AB}}
+  \]
+
+  Sepanjang jarak pendek $\mathrm{d}x$, ketebalan lapisan batas $\delta$ dan kecepatan horizontal $u$ berubah dengan cara yang belum diketahui. Untuk menghindari penambahan lebih banyak besaran yang tidak diketahui, kita menguraikan aliran massa keluar sebagai ekspansi deret Taylor dari aliran masuk. Karena vektor normal $S_{\mathrm{CD}}$ mengarah ke arah yang berlawanan, kita mengambil nilai negatif dari deret Taylor tersebut. Deret ini dapat dipotong setelah suku linearnya karena $\mathrm{d}x$ bernilai kecil.
+  \begin{equation}
+    \dot{m}_{\mathrm{CD}} \;=\; -\left( \dot{m}_{\mathrm{AB}} + \frac{\partial \dot{m}_{\mathrm{AB}}}{\partial x}\,\mathrm{d}x \right)
+    \label{eq:11-7}
+  \end{equation}
+
+  Dengan menyubstitusikan hasil untuk $\dot{m}_{\mathrm{AB}}$ dari Persamaan~(11.6), diperoleh:
+  \begin{align}
+    \dot{m}_{\mathrm{CD}} &= -b \left[ -\int\limits_{0}^{\delta(x)} \rho\,u(x,y)\,\mathrm{d}y - \frac{\partial}{\partial x} \left( \int\limits_{0}^{\delta(x)} \rho\,u(x,y)\,\mathrm{d}y \right) \mathrm{d}x \right] \nonumber \\
+    &= b \left[ \int\limits_{0}^{\delta(x)} \rho\,u(x,y)\,\mathrm{d}y + \frac{\partial}{\partial x} \left( \int\limits_{0}^{\delta(x)} \rho\,u(x,y)\,\mathrm{d}y \right) \mathrm{d}x \right]
+    \label{eq:11-8}
+  \end{align}
+
+  \item \margintitle{Tidak ada fluks massa melalui dinding}
+  Penentuan aliran massa yang melintasi dinding $S_{\mathrm{DA}}$ kali ini sangat mudah: bagian tersebut adalah dinding, sehingga tidak ada fluida yang dapat mengalir menembusnya.
+  \begin{equation}
+    \dot{m}_{\mathrm{DA}} \;=\; 0
+    \label{eq:11-9}
+  \end{equation}
+
+  \item \margintitle{Fluks massa melalui batas lapisan batas}
+  Terakhir, kita harus meninjau aliran massa yang melintasi tepi lapisan batas $S_{\mathrm{BC}}$. Mengingat fakta bahwa tidak ada yang mengalir melalui dinding dan bahwa fluks massa di sisi masuk dan sisi keluar berbeda, maka harus ada sesuatu yang mengalir melintasi batas luar untuk menyeimbangkan aliran masuk dan aliran keluar.
+
+  Kita menggunakan Persamaan~(11.2) untuk menentukan aliran massa tersebut.
+  \[
+    \dot{m}_{\mathrm{BC}} \;=\; -\dot{m}_{\mathrm{AB}} - \dot{m}_{\mathrm{CD}} - \dot{m}_{\mathrm{DA}}
+  \]
+
+  Dengan $\dot{m}_{\mathrm{DA}} = 0$, kita memperoleh
+  \begin{align}
+    \dot{m}_{\mathrm{BC}} &= -\dot{m}_{\mathrm{AB}} - \dot{m}_{\mathrm{CD}} \nonumber \\
+    &= -b\,\frac{\partial}{\partial x} \left( \int\limits_{0}^{\delta(x)} \rho\,u(x,y)\,\mathrm{d}y \right) \mathrm{d}x
+    \label{eq:11-10}
+  \end{align}
+
+  Aliran massa $\dot{m}_{\mathrm{BC}}$ merupakan selisih antara aliran masuk dan aliran keluar, yang masuk akal apabila tidak ada aliran yang melewati bagian dinding dari batas tersebut. Mari kita ingat hasil~(11.10) ini, karena kita akan segera memerlukannya.
+\end{enumerate}
+
+\section{Kekekalan Momentum dalam Lapisan Batas}
+
+Kekekalan momentum menyatakan bahwa laju perubahan momentum dalam $V$ sama dengan jumlah gaya eksternal yang bekerja pada volume atur sesuai dengan hukum kedua Newton. Kita tertarik pada gaya dan tegangan geser yang bekerja sejajar dengan dinding, yaitu dalam hal ini pada arah-$x$.
+
+\margintitle{Bentuk integral prinsip kekekalan momentum}
+Untuk volume atur yang berhingga dan tetap, kita menerapkan bentuk integral dari persamaan kekekalan momentum (lihat Bab~9), tetapi hanya menggunakan komponen-$x$. Komponen-$y$ dan-$z$ diperoleh dengan mengganti $\rho\,u$ dengan $\rho\,v$ atau $\rho\,w$ serta komponen gaya eksternal yang bersesuaian.
+\begin{equation}
+  \frac{\partial}{\partial t} \iiint\limits_{V} \rho u\,\mathrm{d}V + \iint\limits_{S} \rho\,u\bigl(\underline{v}^{T}\underline{n}\bigr)\,\mathrm{d}S \;=\; \sum (\text{gaya eksternal dalam arah-}x)
+  \tag{9.1}
+\end{equation}
+
+Integral volume menjadi lenyap untuk aliran tunak dan tak-termampatkan di dalam volume atur yang tetap.
+
+Gaya volume (\textit{body force}) dan gaya permukaan berkontribusi terhadap jumlah gaya eksternal. Mengingat asumsi~8 teori lapisan batas dari halaman~115, kita mengabaikan gaya volume. Yang tersisa hanyalah jumlah gaya permukaan $F_{S_{x}}$.
+\begin{equation}
+  \iint\limits_{S} \rho\,u\bigl(\underline{v}^{T}\underline{n}\bigr)\,\mathrm{d}S \;=\; F_{S_{x}}
+  \label{eq:11-11}
+\end{equation}
+
+\subsection{Fluks momentum melintasi batas volume atur}
+
+Sebagaimana pada kekekalan massa, kita membagi integral permukaan di ruas kiri yang menyatakan fluks momentum-$x$ melalui $S$ menjadi empat bagian.
+\begin{equation}
+  \iint\limits_{S} \rho\,u\bigl(\underline{v}^{T}\underline{n}\bigr)\,\mathrm{d}S \;=\; \dot{M}_{\mathrm{AB}} + \dot{M}_{\mathrm{BC}} + \dot{M}_{\mathrm{CD}} + \dot{M}_{\mathrm{DA}}
+  \label{eq:11-12}
+\end{equation}
+
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=6pt]
+  \item \margintitle{Fluks momentum melalui sisi masuk}
+  Kita mulai dari batas masuk $S_{\mathrm{AB}}$. Vektor kecepatan $\underline{v}$, vektor normal $\underline{n}$, dan elemen permukaan $\mathrm{d}S$ tetap sama seperti pada Persamaan~(11.4) dan~(11.5). Dengan demikian, fluks momentum dalam arah-$x$ adalah
+  \begin{align}
+    \dot{M}_{\mathrm{AB}} &= \iint\limits_{S_{\mathrm{AB}}} \rho\,u\bigl(\underline{v}^{T}\underline{n}\bigr)\,\mathrm{d}S \;=\; \int\limits_{0}^{\delta(x)} (\rho\,u)(u,v)^{T} \begin{pmatrix} -1 \\ 0 \end{pmatrix} b\,\mathrm{d}y \nonumber \\
+    &= -b \int\limits_{0}^{\delta(x)} (\rho\,u)\,u\,\mathrm{d}y
+    \label{eq:11-13}
+  \end{align}
+
+  \item \margintitle{Fluks momentum melalui sisi keluar}
+  Strategi yang digunakan untuk transpor massa melalui sisi keluar juga diterapkan pada fluks momentum: kita menguraikan fluks melalui sisi keluar sebagai ekspansi deret Taylor dari fluks melalui sisi masuk. Sekali lagi, perubahan orientasi vektor normal dari sisi masuk ke sisi keluar menyebabkan perubahan tanda pada deret Taylor:
+  \begin{equation}
+    \dot{M}_{\mathrm{CD}} \;=\; -\left( \dot{M}_{\mathrm{AB}} + \frac{\partial \dot{M}_{\mathrm{AB}}}{\partial x}\,\mathrm{d}x \right)
+    \label{eq:11-14}
+  \end{equation}
+
+  Dengan menyubstitusikan hasil untuk $\dot{M}_{\mathrm{AB}}$ dari Persamaan~(11.13), diperoleh:
+  \begin{align}
+    \dot{M}_{\mathrm{CD}} &= -b \left[ -\int\limits_{0}^{\delta(x)} (\rho\,u)\,u\,\mathrm{d}y - \frac{\partial}{\partial x} \left( \int\limits_{0}^{\delta(x)} (\rho\,u)\,u\,\mathrm{d}y \right) \mathrm{d}x \right] \nonumber \\
+    &= b \left[ \int\limits_{0}^{\delta(x)} (\rho\,u)\,u\,\mathrm{d}y + \frac{\partial}{\partial x} \left( \int\limits_{0}^{\delta(x)} (\rho\,u)\,u\,\mathrm{d}y \right) \mathrm{d}x \right]
+    \label{eq:11-15}
+  \end{align}
+
+  \item \margintitle{Tidak ada fluks momentum melalui dinding}
+  Seperti halnya transpor massa, fluks momentum melalui dinding $S_{\mathrm{DA}}$ bernilai nol karena vektor kecepatan dan vektor normal saling tegak lurus sehingga hasil kali titiknya lenyap, yaitu $(\underline{v}^{T}\underline{n}) = 0$.
+  \begin{equation}
+    \dot{M}_{\mathrm{DA}} \;=\; 0
+    \label{eq:11-16}
+  \end{equation}
+
+  \item \margintitle{Fluks momentum melalui batas lapisan batas}
+  Terakhir, fluks momentum $\dot{M}_{\mathrm{BC}}$ yang melintasi batas luar $S_{\mathrm{BC}}$ memerlukan perhatian khusus.
+
+  Pada tepi lapisan batas, kecepatannya sama dengan kecepatan aliran luar $u_{e}$. Dalam kasus umum benda yang melengkung, kecepatan aliran luar $u_{e}$ akan berubah sepanjang jarak $\mathrm{d}x$.
+  \begin{equation}
+    u_{e}(x + \mathrm{d}x) \;=\; u_{e}(x) + \frac{\partial u_{e}(x)}{\partial x}\,\mathrm{d}x
+    \label{eq:11-17}
+  \end{equation}
+
+  \margintitle{Kecepatan rata-rata}
+  Kita tidak dapat menyatakan besarnya perubahan tersebut secara spesifik tanpa mengetahui bentuk benda. Namun, turunan $\partial u_{e}/\partial x$ pada Persamaan~(11.17) dapat dianggap konstan apabila $\mathrm{d}x$ cukup kecil. Hal ini memungkinkan kita mengestimasi kecepatan horizontal rata-rata $\bar{u}_{e}$ pada batas BC secara akurat.
+  \begin{equation}
+    \bar{u}_{e} \;=\; \frac{1}{2} \left( u_{e} + u_{e} + \frac{\partial u_{e}}{\partial x}\,\mathrm{d}x \right) \;=\; u_{e} + \frac{1}{2}\,\frac{\partial u_{e}}{\partial x}\,\mathrm{d}x
+    \label{eq:11-18}
+  \end{equation}
+
+  Momentum (pada arah-$x$) yang mengalir melalui batas BC kira-kira sama dengan hasil kali aliran massa dan kecepatan rata-rata $\bar{u}_{e}$.
+  \begin{align}
+    \dot{M}_{\mathrm{BC}} &= \iint\limits_{S_{\mathrm{BC}}} \rho\,u\bigl(\underline{v}^{T}\underline{n}\bigr)\,\mathrm{d}S \nonumber \\
+    &\approx \bar{u}_{e} \iint\limits_{S_{\mathrm{BC}}} \rho\,\bigl(\underline{v}^{T}\underline{n}\bigr)\,\mathrm{d}S \nonumber \\
+    &= \bar{u}_{e}\,\dot{m}_{\mathrm{BC}}
+    \label{eq:11-19}
+  \end{align}
+
+  Sekarang saatnya menyubstitusikan hasil fluks massa melintasi BC~(11.10) ke dalam Persamaan~(11.19) untuk fluks momentum. Dengan menggunakan Persamaan~(11.18) untuk menggantikan kecepatan rata-rata $\bar{u}_{e}$, diperoleh:
+  \begin{align}
+    \dot{M}_{\mathrm{BC}} &= \left( u_{e} + \frac{1}{2}\,\frac{\partial u_{e}}{\partial x}\,\mathrm{d}x \right) \left[ -b\,\frac{\partial}{\partial x} \left( \int\limits_{0}^{\delta(x)} \rho\,u\,\mathrm{d}y \right) \mathrm{d}x \right] \nonumber \\
+    &= -b\,u_{e}\,\frac{\partial}{\partial x} \left( \int\limits_{0}^{\delta(x)} \rho\,u\,\mathrm{d}y \right) \mathrm{d}x - \underbrace{b\,\frac{1}{2}\,\frac{\partial u_{e}}{\partial x}\,\frac{\partial}{\partial x} \left( \int\limits_{0}^{\delta(x)} \rho\,u\,\mathrm{d}y \right) (\mathrm{d}x)^{2}}_{\approx\; 0}
+    \label{eq:11-20}
+  \end{align}
+
+  Suku terakhir sebanding dengan $(\mathrm{d}x)^{2}$ dan oleh karena itu merupakan besaran kecil orde kedua. Sebagaimana pada deret Taylor sebelumnya, kita mengabaikan suku-suku orde kedua dan orde yang lebih tinggi.
+  \begin{equation}
+    \dot{M}_{\mathrm{BC}} \;=\; -b\,u_{e}\,\frac{\partial}{\partial x} \left( \int\limits_{0}^{\delta(x)} \rho\,u\,\mathrm{d}y \right) \mathrm{d}x
+    \label{eq:11-21}
+  \end{equation}
+\end{enumerate}
+
+\margintitle{Fluks momentum resultan}
+Seluruh bagian fluks momentum telah dihitung dan siap digabungkan ke dalam persamaan fluks momentum resultan. Kita menyubstitusikan kembali hasil untuk $\dot{M}_{\mathrm{AB}}$~(11.13), $\dot{M}_{\mathrm{CD}}$~(11.15), $\dot{M}_{\mathrm{DA}}$~(11.16), dan $\dot{M}_{\mathrm{BC}}$~(11.21) ke dalam Persamaan~(11.12).
+\begin{align}
+  \iint\limits_{S} \rho\,u\bigl(\underline{v}^{T}\underline{n}\bigr)\,\mathrm{d}S &= \dot{M}_{\mathrm{AB}} + \dot{M}_{\mathrm{CD}} + \dot{M}_{\mathrm{DA}} + \dot{M}_{\mathrm{BC}} \nonumber \\
+  &= -b \int\limits_{0}^{\delta(x)} (\rho\,u)\,u\,\mathrm{d}y \nonumber \\
+  &\qquad + b \left[ \int\limits_{0}^{\delta(x)} (\rho\,u)\,u\,\mathrm{d}y + \frac{\partial}{\partial x} \left( \int\limits_{0}^{\delta(x)} (\rho\,u)\,u\,\mathrm{d}y \right) \mathrm{d}x \right] \nonumber \\
+  &\qquad + 0 - b\,u_{e}\,\frac{\partial}{\partial x} \left( \int\limits_{0}^{\delta(x)} \rho\,u\,\mathrm{d}y \right) \mathrm{d}x
+  \label{eq:11-22}
+\end{align}
+
+Tampak jelas bahwa dua integral pertama pada Persamaan~(11.22) saling meniadakan. Kita memperoleh ungkapan berikut untuk fluks momentum-$x$ total yang melintasi batas $S$ dari elemen fluida $V$.
+\begin{equation}
+  \iint\limits_{S} \rho\,u\bigl(\underline{v}^{T}\underline{n}\bigr)\,\mathrm{d}S \;=\; b\,\frac{\partial}{\partial x} \left( \int\limits_{0}^{\delta(x)} (\rho\,u)\,u\,\mathrm{d}y \right) \mathrm{d}x - b\,u_{e}\,\frac{\partial}{\partial x} \left( \int\limits_{0}^{\delta(x)} \rho\,u\,\mathrm{d}y \right) \mathrm{d}x
+  \label{eq:11-23}
+\end{equation}
+
+\subsection{Gaya permukaan yang bekerja pada volume atur}
+
+Sekarang kita beralih ke ruas kanan persamaan kekekalan momentum~(11.11), yaitu jumlah gaya eksternal. Seperti telah disebutkan di atas, hanya gaya permukaan $F_{S_{x}}$ pada arah-$x$ yang perlu dipertimbangkan.
+
+\margintitle{Gaya permukaan yang dipertimbangkan}
+Sebelum masuk ke perhitungannya secara matematis, mari kita tinjau aspek fisika, geometri, dan asumsi-asumsi kita. Gaya permukaan timbul dari tekanan yang bekerja tegak lurus terhadap permukaan atau dari tegangan geser yang bekerja menyinggung permukaan. Karena vektor normal batas masuk dan batas keluar AB dan CD sejajar dengan sumbu-$x$, hanya gaya tekanan yang memberikan pengaruh. Gaya geser pada AB dan CD bekerja tegak lurus terhadap sumbu-$x$. Pada batas luar BC, kita telah mencapai aliran luar dan, sesuai dengan asumsi teori lapisan batas, kita dapat mengabaikan gaya viskos di sana. Akibatnya, hanya gaya tekanan yang bekerja pada batas BC. Pada dinding DA, terdapat gaya geser dan gaya tekanan. Namun, dinding sejajar dengan sumbu-$x$ dan vektor normalnya $\underline{n}_{\mathrm{DA}}$ mengarah ke arah-$y$. Gaya tekanan yang dihasilkan tidak memiliki komponen pada arah-$x$. Terakhir, ingatlah bahwa menurut kesimpulan kita dari persamaan lapisan batas, tekanan $p(x)$ bernilai konstan melintasi lapisan batas selama lapisan batas cukup tipis.
+
+Kita lanjutkan ke gaya-gaya yang bekerja pada masing-masing batas.
+
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=6pt]
+  \item \margintitle{Gaya tekanan pada sisi masuk}
+  Tekanan aliran luar $p(x)$ bekerja pada permukaan masuk $S_{\mathrm{AB}}$. Seperti biasa, gaya tekanan dihitung dengan mengintegralkan tekanan di atas permukaan. Arah gaya diferensial ditentukan oleh arah vektor normal.
+  \begin{equation}
+    \underline{F}_{S_{\mathrm{AB}}} \;=\; -\iint\limits_{S_{\mathrm{AB}}} p\,\underline{n}_{\mathrm{AB}}\,\mathrm{d}S
+    \label{eq:11-24}
+  \end{equation}
+
+  Untuk permukaan masuk, persamaan ini sangat disederhanakan karena baik tekanan maupun vektor normal bernilai konstan di seluruh permukaan masuk. Akibatnya, gaya tekanan resultan pada arah-$x$ tereduksi menjadi hasil kali tekanan dan luas. Luas permukaan masuk yang berbentuk persegi panjang sama dengan hasil kali ketebalan lapisan batas $\delta(x)$ (tinggi) dan kedalaman $b$.
+  \begin{equation}
+    F_{S_{\mathrm{AB}_{x}}} \;=\; p(x)\,\delta(x)\,b
+    \label{eq:11-25}
+  \end{equation}
+
+  \item \margintitle{Gaya tekanan pada sisi keluar}
+  Hal yang sama berlaku untuk permukaan keluar $S_{\mathrm{CD}}$. Sekali lagi, tekanan dan vektor normal bernilai konstan. Namun, keduanya telah berubah sebesar jumlah diferensial. Selain itu, kita harus memperhatikan bahwa gaya tekanan tersebut bekerja berlawanan dengan arah-$x$ positif.
+  \[
+    F_{S_{\mathrm{CD}_{x}}} \;=\; -\left( p(x) + \frac{\partial p(x)}{\partial x}\,\mathrm{d}x \right)\left( \delta(x) + \frac{\partial \delta(x)}{\partial x}\,\mathrm{d}x \right) b
+  \]
+
+  Dengan menjabarkan hasil kalinya, diperoleh:
+  \begin{align*}
+    F_{S_{\mathrm{CD}_{x}}} &= -p(x)\,\delta(x)\,b - \delta(x)\,\frac{\partial p(x)}{\partial x}\,\mathrm{d}x\,b \\
+    &\qquad - p(x)\,\frac{\partial \delta(x)}{\partial x}\,\mathrm{d}x\,b - \underbrace{\frac{\partial p(x)}{\partial x}\,\frac{\partial \delta(x)}{\partial x}\,(\mathrm{d}x)^{2}\,b}_{\approx\; 0}
+  \end{align*}
+
+  Suku terakhir sebanding dengan $(\mathrm{d}x)^{2}$ dan karenanya merupakan besaran kecil orde kedua. Dengan mengabaikan suku orde kedua tersebut, kita memperoleh gaya tekanan pada sisi keluar:
+  \begin{equation}
+    F_{S_{\mathrm{CD}_{x}}} \;=\; -p(x)\,\delta(x)\,b - \delta(x)\,\frac{\partial p(x)}{\partial x}\,\mathrm{d}x\,b - p(x)\,\frac{\partial \delta(x)}{\partial x}\,\mathrm{d}x\,b
+    \label{eq:11-26}
+  \end{equation}
+
+  \item \margintitle{Gaya gesek pada dinding}
+  Sebagaimana telah dibahas di atas, gaya tekanan tidak memiliki komponen pada arah-$x$. Gaya yang bekerja pada fluida dalam arah-$y$ adalah gaya reaksi yang menahan dinding tetap di tempatnya. Satu-satunya komponen-$x$ untuk gaya luar berasal dari tegangan geser $\tau_{w}$ yang belum diketahui.
+  \begin{equation}
+    \underline{F}_{S_{\mathrm{DA}}} \;=\; -\iint\limits_{S_{\mathrm{DA}}} \tau_{w}\,\underline{i}\,\mathrm{d}S
+    \label{eq:11-27}
+  \end{equation}
+
+  Vektor $\underline{i} = (1,0)^{T}$ adalah vektor satuan pada arah-$x$ positif dan menyatakan vektor singgung terhadap permukaan $S_{\mathrm{DA}}$.
+
+  \margintitle{Tegangan geser dinding rata-rata}
+  Sebagaimana pada seluruh besaran aliran lainnya, kita menguraikan nilai di titik~D sebagai deret Taylor berdasarkan nilai $\tau_{w}(x)$ di titik~A (Gambar~\ref{fig:11-2}(a)). Seperti kecepatan aliran luar rata-rata~(11.18), kita mengestimasi tegangan geser rata-rata $\bar{\tau}_{w}(x)$ yang bekerja sepanjang jarak pendek $\mathrm{d}x$ sebesar:
+  \begin{equation}
+    \bar{\tau}_{w} \;=\; \frac{1}{2} \left( \tau_{w} + \tau_{w} + \frac{\partial \tau_{w}}{\partial x}\,\mathrm{d}x \right) \;=\; \tau_{w} + \frac{1}{2}\,\frac{\partial \tau_{w}}{\partial x}\,\mathrm{d}x
+    \label{eq:11-28}
+  \end{equation}
+
+  Perhatikan bahwa meskipun gaya pada dinding mengarah ke sumbu-$x$ positif, yakni fluida berusaha menyeret pelat bersamanya, kita harus meninjau gaya-gaya yang bekerja pada fluida. Dinding memberikan gaya pada volume atur yang berlawanan dengan arah gerak fluida.
+
+  \setcounter{figure}{1}
+  \begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.48\columnwidth}
+      \centering
+      \includegraphics[width=\textwidth]{\subfix{figure/fig11-2a-wall-shear-stress}}
+      \caption{Tegangan geser rata-rata yang bekerja pada dinding $S_{\mathrm{DA}}$}
+      \label{fig:11-2a}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\columnwidth}
+      \centering
+      \includegraphics[width=\textwidth]{\subfix{figure/fig11-2b-outer-pressure}}
+      \caption{Tekanan rata-rata yang bekerja pada batas luar lapisan batas $S_{\mathrm{BC}}$}
+      \label{fig:11-2b}
+    \end{subfigure}
+    \caption{Gaya permukaan yang bekerja pada volume atur}
+    \label{fig:11-2}
+  \end{figure}
+
+  Karena tegangan geser rata-rata bernilai konstan ($\bar{\tau}_{w} = \text{konst.}$) di seluruh luas yang kecil $S_{\mathrm{DA}} = \mathrm{d}x\,b$, integral pada Persamaan~(11.27) tereduksi menjadi hasil kali tegangan geser rata-rata dan luas.
+  \begin{equation}
+    F_{S_{\mathrm{DA}_{x}}} \;=\; -\bar{\tau}_{w}\,\mathrm{d}x\,b
+    \label{eq:11-29}
+  \end{equation}
+
+  \item \margintitle{Gaya tekanan pada batas lapisan batas}
+  Terakhir, gaya tekanan bekerja pada tepi luar lapisan batas $S_{\mathrm{BC}}$. Turunan kecepatan melintang bernilai nol, $\partial u/\partial y = 0$ untuk $y = \delta(x)$. Oleh karena itu, tidak ada tegangan geser yang bekerja pada batas luar lapisan batas. Hal ini sesuai dengan asumsi kita bahwa aliran luar dapat diperlakukan sebagai aliran tak-viskos (\textit{inviscid}).
+
+  Secara analog dengan tegangan geser rata-rata pada dinding, kita menghitung tekanan rata-rata $\bar{p}$ yang bekerja pada permukaan $S_{\mathrm{BC}} = \mathrm{d}s\,b$ (lihat Gambar~\ref{fig:11-2}(b)).
+  \begin{equation}
+    \bar{p} \;=\; \frac{1}{2} \left( p + p + \frac{\partial p}{\partial x}\,\mathrm{d}x \right) \;=\; p + \frac{1}{2}\,\frac{\partial p}{\partial x}\,\mathrm{d}x
+    \label{eq:11-30}
+  \end{equation}
+
+  Gaya tekanan resultannya adalah:
+  \begin{equation}
+    \underline{F}_{S_{\mathrm{BC}}} \;=\; -\iint\limits_{S_{\mathrm{BC}}} p\,\underline{n}_{\mathrm{BC}}\,\mathrm{d}S
+    \label{eq:11-31}
+  \end{equation}
+
+  Dengan mengasumsikan bahwa tekanan $p$ dan vektor normal $\underline{n}_{\mathrm{BC}}$ konstan dengan
+  \[
+    p \;=\; \bar{p} \qquad\qquad \underline{n}_{\mathrm{BC}} \;=\; \begin{pmatrix} -\sin(\alpha) \\ \cos(\alpha) \end{pmatrix}
+  \]
+  maka gaya tekanan dalam bentuk vektor adalah
+  \begin{equation}
+    \underline{F}_{S_{\mathrm{BC}}} \;=\; -\bar{p}\,\underline{n}_{\mathrm{BC}}\,\mathrm{d}s\,b
+    \label{eq:11-32}
+  \end{equation}
+
+  Panjang $\mathrm{d}s$ dari tepi lapisan batas akan sedikit lebih besar daripada panjang dinding $\mathrm{d}x$, dan sudut $\alpha$ diperoleh dari geometri penampang melintang volume atur $V$. Nilai sinus dari $\alpha$ sama dengan perbandingan $\mathrm{d}\delta$ dan $\mathrm{d}s$
+  \[
+    \sin(\alpha) \;=\; \frac{\mathrm{d}\delta}{\mathrm{d}s}
+  \]
+  Dengan menggunakan hubungan geometris ini, komponen-$x$ dari gaya tekanan menjadi
+  \begin{align}
+    F_{S_{\mathrm{BC}_{x}}} &= \bar{p}\,\sin(\alpha)\,\mathrm{d}s\,b \nonumber \\
+    &= \bar{p}\,\frac{\mathrm{d}\delta}{\mathrm{d}s}\,\mathrm{d}s\,b \nonumber \\
+    &= \bar{p}\,\mathrm{d}\delta\,b
+    \label{eq:11-33}
+  \end{align}
+
+  Diferensial total $\mathrm{d}\delta$ dari ketebalan lapisan batas sama dengan
+  \begin{equation}
+    \mathrm{d}\delta \;=\; \frac{\partial \delta}{\partial x}\,\mathrm{d}x
+    \label{eq:11-34}
+  \end{equation}
+
+  {\sloppy
+  Oleh karena itu, dengan menggunakan Persamaan~(11.34) dan persamaan untuk tekanan rata-rata~(11.30), gaya tekanan~(11.33) menjadi:\par}
+  \begin{align}
+    F_{S_{\mathrm{BC}_{x}}} &= \left( p + \frac{1}{2}\,\frac{\partial p}{\partial x}\,\mathrm{d}x \right)\left( \frac{\partial \delta}{\partial x}\,\mathrm{d}x \right) b \nonumber \\
+    &= p\,\frac{\partial \delta}{\partial x}\,\mathrm{d}x\,b + \underbrace{\frac{1}{2}\,\frac{\partial p}{\partial x}\,\frac{\partial \delta}{\partial x}\,(\mathrm{d}x)^{2}\,b}_{\approx\; 0}
+    \label{eq:11-35}
+  \end{align}
+
+  Sekali lagi, kita akan mengabaikan suku orde kedua yang sebanding dengan besaran kecil $(\mathrm{d}x)^{2}$.
+\end{enumerate}
+
+\margintitle{Jumlah gaya eksternal}
+Dengan merangkum hasil~(11.25), (11.26), (11.29), dan~(11.35), kita menghitung gaya total $F_{S_{x}}$ pada permukaan $S$ yang bekerja pada arah-$x$. Untuk memudahkan penulisan, kita menghilangkan argumen posisi, dengan tetap mengetahui bahwa tekanan $p = p(x)$, ketebalan lapisan batas $\delta = \delta(x)$, dan tegangan geser dinding $\tau_{w} = \tau_{w}(x)$ merupakan fungsi dari $x$.
+\begin{align}
+  F_{S_{x}} &= p\,\delta\,b - p\,\delta\,b - \delta\,\frac{\partial p}{\partial x}\,\mathrm{d}x\,b - p\,\frac{\partial \delta}{\partial x}\,\mathrm{d}x\,b + p\,\frac{\partial \delta}{\partial x}\,\mathrm{d}x\,b - \tau_{w}\,\mathrm{d}x\,b \nonumber \\
+  &= -\tau_{w}\,\mathrm{d}x\,b - \delta\,\frac{\partial p}{\partial x}\,\mathrm{d}x\,b
+  \label{eq:11-36}
+\end{align}
+
+\margintitle{Persamaan kekekalan momentum}
+Berbekal fluks momentum resultan~(11.23) dan gaya eksternal resultan~(11.36), persamaan kekekalan momentum pun disusun.
+\begin{align}
+  b\,\frac{\partial}{\partial x} \left( \int\limits_{0}^{\delta(x)} (\rho\,u)\,u\,\mathrm{d}y \right) \mathrm{d}x &- b\,u_{e}\,\frac{\partial}{\partial x} \left( \int\limits_{0}^{\delta(x)} \rho\,u(x,y)\,\mathrm{d}y \right) \mathrm{d}x \nonumber \\
+  &= -\tau_{w}\,\mathrm{d}x\,b - \frac{\partial p}{\partial x}\,\delta(x)\,\mathrm{d}x\,b
+  \label{eq:11-37}
+\end{align}
+
+Dengan membagi kedua ruas dengan luas dinding $(\mathrm{d}x\,b)$ dan menyelesaikan untuk tegangan geser dinding $\tau_{w}$ yang tidak diketahui, diperoleh:
+\begin{equation}
+  \tau_{w}(x) \;=\; -\frac{\partial}{\partial x} \left( \int\limits_{0}^{\delta(x)} (\rho\,u)\,u\,\mathrm{d}y \right) + u_{e}\,\frac{\partial}{\partial x} \left( \int\limits_{0}^{\delta(x)} \rho\,u\,\mathrm{d}y \right) - \delta(x)\,\frac{\partial p}{\partial x}
+  \label{eq:11-38}
+\end{equation}
+
+Persamaan~(11.38) menghubungkan tegangan geser dinding dengan sifat-sifat aliran di dalam volume atur. Untuk menghitung tegangan geser dan tahanan resultan, kita harus mengetahui kecepatan aliran luar $u_{e}(x)$, ketebalan lapisan batas $\delta(x)$, distribusi kecepatan di dalam lapisan batas $u(x,y)$, dan distribusi tekanan $p(x)$. Saat ini, kita belum memiliki cukup persamaan untuk menyelesaikannya.
+
+\margintitle{Menyatakan tekanan sebagai fungsi kecepatan}
+Kita dapat mengeliminasi tekanan dari persamaan ini dengan menggunakan persamaan Bernoulli~(14.8) yang diturunkan dari persamaan Euler (lihat nanti pada Bab~14). Persamaan Bernoulli menghubungkan tekanan dengan kecepatan aliran. Seperti telah dinyatakan sebelumnya, kita menganggap aliran bersifat tunak dan mengabaikan pengaruh gaya volume. Aliran luar bersifat tak-viskos sesuai dengan asumsi lapisan batas. Jika kita menambahkan syarat bahwa aliran bersifat tak-berotasi (\textit{irrotational}), yaitu $\operatorname{rot}\underline{v} = \underline{0}$, maka aliran luar dapat diperlakukan sebagai aliran potensial (lihat Bab~15). Pada kondisi tersebut, persamaan Bernoulli menyatakan bahwa jumlah tekanan $p$ dan tekanan dinamik $1/2\,\rho\,u_{e}^{2}$ tetap konstan di seluruh titik dalam aliran.
+\begin{equation}
+  p + \frac{1}{2}\,\rho\,u_{e}^{2} \;=\; \text{const.}
+  \label{eq:11-39}
+\end{equation}
+
+Pada titik~B terdapat tekanan $p$ dan kecepatan aliran luar $u_{e}$. Pada titik~C keduanya mungkin telah berubah sebesar jumlah yang kecil, yang kita hampiri dengan ekspansi deret Taylor. Dengan demikian, penerapan persamaan Bernoulli antara titik~B dan~C menghasilkan:
+\begin{equation}
+  p + \frac{1}{2}\,\rho\,u_{e}^{2} \;=\; p + \frac{\partial p}{\partial x}\,\mathrm{d}x + \frac{1}{2}\,\rho \left( u_{e} + \frac{\partial u_{e}}{\partial x}\,\mathrm{d}x \right)^{2} \;=\; \text{const.}
+  \label{eq:11-40}
+\end{equation}
+
+Kita menjabarkan suku-sukunya dan mengabaikan suku orde kedua di bagian akhir:
+\[
+  p + \frac{1}{2}\,\rho\,u_{e}^{2} \;=\; p + \frac{\partial p}{\partial x}\,\mathrm{d}x + \frac{1}{2}\,\rho\,u_{e}^{2} + \rho\,u_{e}\,\frac{\partial u_{e}}{\partial x}\,\mathrm{d}x + \underbrace{\frac{1}{2}\,\rho \left( \frac{\partial u_{e}}{\partial x} \right)^{2} (\mathrm{d}x)^{2}}_{\approx\; 0}
+\]
+
+Hasilnya adalah ungkapan untuk gradien tekanan sebagai fungsi kecepatan aliran luar dan turunannya.
+\begin{equation}
+  \frac{\partial p}{\partial x} \;=\; -\rho\,u_{e}\,\frac{\partial u_{e}}{\partial x}
+  \label{eq:11-41}
+\end{equation}
+
+Kita menggunakan Persamaan~(11.41) untuk menggantikan suku tekanan pada Persamaan~(11.38) untuk tegangan geser:
+\begin{equation}
+  \tau_{w}(x) \;=\; -\frac{\partial}{\partial x} \left( \int\limits_{0}^{\delta(x)} (\rho\,u)\,u\,\mathrm{d}y \right) + u_{e}\,\frac{\partial}{\partial x} \left( \int\limits_{0}^{\delta(x)} \rho\,u\,\mathrm{d}y \right) + \delta(x)\,\rho\,u_{e}\,\frac{\partial u_{e}}{\partial x}
+  \label{eq:11-42}
+\end{equation}
+
+Ini masih belum merupakan bentuk akhir persamaan yang kita perlukan.
+
+\margintitle{Menyederhanakan persamaan tegangan geser dinding}
+Perhatikan ungkapan berikut di mana ruas kanannya diturunkan dengan menerapkan aturan perkalian: $u_{e}(x)$ menyatakan faktor pertama dan integralnya merupakan faktor kedua yang bergantung pada $x$.
+\begin{equation}
+  \frac{\partial}{\partial x} \left( u_{e} \int\limits_{0}^{\delta(x)} (\rho\,u)\,\mathrm{d}y \right) \;=\; \frac{\partial u_{e}}{\partial x} \int\limits_{0}^{\delta(x)} (\rho\,u)\,\mathrm{d}y + u_{e}\,\frac{\partial}{\partial x} \left( \int\limits_{0}^{\delta(x)} \rho\,u\,\mathrm{d}y \right)
+  \label{eq:11-43}
+\end{equation}
+
+Integral terakhir tersebut juga muncul pada Persamaan~(11.42) untuk tegangan geser. Kita menyusun ulang Persamaan~(11.43) untuk menyelesaikan integral ini:
+\begin{equation}
+  u_{e}\,\frac{\partial}{\partial x} \left( \int\limits_{0}^{\delta(x)} \rho\,u\,\mathrm{d}y \right) \;=\; \frac{\partial}{\partial x} \left( u_{e} \int\limits_{0}^{\delta(x)} (\rho\,u)\,\mathrm{d}y \right) - \frac{\partial u_{e}}{\partial x} \int\limits_{0}^{\delta(x)} (\rho\,u)\,\mathrm{d}y
+  \label{eq:11-44}
+\end{equation}
+
+Kita menyubstitusikan ruas kanan tersebut ke dalam integral pada Persamaan~(11.42) yang -- sekilas pandang -- tampak semakin merumitkan persamaan. Kita hampir sampai!
+\begin{align}
+  \tau_{w}(x) &= -\frac{\partial}{\partial x} \left( \int\limits_{0}^{\delta(x)} (\rho\,u)\,u\,\mathrm{d}y \right) + \frac{\partial}{\partial x} \left( u_{e} \int\limits_{0}^{\delta(x)} (\rho\,u)\,\mathrm{d}y \right) \nonumber \\
+  &\qquad - \frac{\partial u_{e}}{\partial x} \int\limits_{0}^{\delta(x)} (\rho\,u)\,\mathrm{d}y + \delta(x)\,\rho\,u_{e}\,\frac{\partial u_{e}}{\partial x}
+  \label{eq:11-45}
+\end{align}
+
+Ingat bahwa kecepatan aliran luar $u_{e}(x)$ hanya merupakan fungsi dari $x$. Akibatnya, kita dapat memindahkan faktor $u_{e}$ di depan integral kedua ke dalam tanda integral. Dari dua suku terakhir, kita mengeluarkan faktor turunan $\partial u_{e}/\partial x$:
+\begin{align}
+  \tau_{w}(x) &= -\frac{\partial}{\partial x} \left( \int\limits_{0}^{\delta(x)} (\rho\,u)\,u\,\mathrm{d}y \right) + \frac{\partial}{\partial x} \left( \int\limits_{0}^{\delta(x)} (\rho\,u)\,u_{e}\,\mathrm{d}y \right) \nonumber \\
+  &\qquad + \frac{\partial u_{e}}{\partial x} \left[ -\int\limits_{0}^{\delta(x)} (\rho\,u)\,\mathrm{d}y + \delta(x)\,\rho\,u_{e} \right]
+  \label{eq:11-46}
+\end{align}
+
+Dua integral pertama dapat digabungkan karena jumlah dari turunan sama dengan turunan dari jumlah.
+\begin{equation}
+  \tau_{w}(x) \;=\; \frac{\partial}{\partial x} \left( \int\limits_{0}^{\delta(x)} (\rho\,u)\bigl(u_{e} - u\bigr)\,\mathrm{d}y \right) + \frac{\partial u_{e}}{\partial x} \left[ -\int\limits_{0}^{\delta(x)} (\rho\,u)\,\mathrm{d}y + \delta(x)\,\rho\,u_{e} \right]
+  \label{eq:11-47}
+\end{equation}
+
+Untuk menggabungkan suku-suku di dalam tanda kurung siku, kita menuliskan ulang suku terakhir:
+\begin{equation}
+  \delta(x)\,\rho\,u_{e} \;=\; \int\limits_{0}^{\delta(x)} 1\,\mathrm{d}y\,\rho\,u_{e} \;=\; \int\limits_{0}^{\delta(x)} \rho\,u_{e}\,\mathrm{d}y
+  \label{eq:11-48}
+\end{equation}
+
+Sekali lagi, kita memanfaatkan kenyataan bahwa massa jenis $\rho$ dan kecepatan aliran luar $u_{e}$ bukan merupakan fungsi dari $y$ di dalam lapisan batas.
+\begin{equation}
+  \tau_{w}(x) \;=\; \frac{\partial}{\partial x} \left( \int\limits_{0}^{\delta(x)} \rho\,u\bigl(u_{e} - u\bigr)\,\mathrm{d}y \right) + \frac{\partial u_{e}}{\partial x} \int\limits_{0}^{\delta(x)} \rho\bigl(u_{e} - u\bigr)\,\mathrm{d}y
+  \label{eq:11-49}
+\end{equation}
+
+Akhirnya, kita menormalisasi kecepatan di dalam integran dengan mengalikannya masing-masing dengan $u_{e}^{2}/u_{e}^{2}$ dan $u_{e}/u_{e}$ serta mengeluarkan semua faktor yang tidak bergantung pada variabel integrasi $y$ dari dalam integral.
+\begin{equation}
+  \tau_{w}(x) \;=\; \frac{\partial}{\partial x} \left[ \rho\,u_{e}^{2} \int\limits_{0}^{\delta(x)} \frac{u}{u_{e}} \left( 1 - \frac{u}{u_{e}} \right) \mathrm{d}y \right] + \frac{\partial u_{e}}{\partial x}\,(\rho\,u_{e}) \int\limits_{0}^{\delta(x)} \left( 1 - \frac{u}{u_{e}} \right) \mathrm{d}y
+  \label{eq:11-50}
+\end{equation}
+
+Integral-integral yang tersisa pada Persamaan~(11.50) memiliki makna khusus dalam teori lapisan batas dan akan dijelaskan lebih rinci pada dua subbab berikut.
+
+\subsection{Ketebalan perpindahan}
+
+Integral terakhir pada Persamaan~(11.50) adalah ketebalan perpindahan (\textit{displacement thickness}).
+\begin{equation}
+  \delta_{1} \;=\; \int\limits_{0}^{\delta(x)} \left( 1 - \frac{u}{u_{e}} \right) \mathrm{d}y
+  \label{eq:11-51}
+\end{equation}
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig11-3-displacement-thickness}}
+  \caption{Definisi ketebalan perpindahan $\delta_{1}$ dan efek perpindahan terhadap aliran luar}
+  \label{fig:11-3}
+\end{figure}
+
+Ketebalan perpindahan $\delta_{1}$ dapat ditafsirkan sebagai `penebalan' benda. Secara matematis, integral pada Persamaan~11.51 sama dengan daerah yang diarsir abu-abu pada Gambar~\ref{fig:11-3}(a). Besaran ini menjadi ukuran seberapa banyak lebih sedikitnya fluida viskos yang mengalir melalui lapisan batas dibandingkan dengan fluida tak-viskos. Ketebalan perpindahan dapat digunakan untuk memasukkan efek perpindahan lapisan batas ke dalam perhitungan aliran tak-viskos. Benda diperbesar sebesar $\delta_{1}$ yang biasanya memperbaiki prediksi pola gelombang dan garis arus (lihat Gambar~\ref{fig:11-3}(b)).
+
+\subsection{Ketebalan momentum}
+
+Integral pertama pada Persamaan~(11.50) adalah ketebalan momentum (\textit{momentum thickness}).
+\begin{equation}
+  \Theta \;=\; \int\limits_{0}^{\delta(x)} \frac{u}{u_{e}} \left( 1 - \frac{u}{u_{e}} \right) \mathrm{d}y
+  \label{eq:11-52}
+\end{equation}
+
+Ketebalan momentum $\Theta$ merupakan ukuran seberapa banyak momentum yang hilang di dalam lapisan batas. Sebagaimana akan kita lihat, $\Theta$ memainkan peran penting dalam perhitungan tegangan geser dinding dan tahanan gesek.
+
+\section{Tegangan Geser Dinding}
+
+Dengan memasukkan ketebalan perpindahan $\delta_{1}$~(11.51) dan ketebalan momentum $\Theta$~(11.52) ke dalam Persamaan~(11.50) untuk tegangan geser dinding, diperoleh:
+\begin{equation}
+  \tau_{w}(x) \;=\; \frac{\partial}{\partial x} \left( \rho\,u_{e}^{2}\,\Theta \right) + \rho\,u_{e}\,\frac{\partial u_{e}}{\partial x}\,\delta_{1}
+  \label{eq:11-53}
+\end{equation}
+
+Ini merupakan hasil umum dari teori lapisan batas. Persamaan diferensial parsial~(11.53) untuk tegangan geser melibatkan tiga fungsi yang tidak diketahui beserta turunannya:
+
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item kecepatan aliran luar $u_{e}$,
+  \item ketebalan perpindahan $\delta_{1}$, dan
+  \item ketebalan momentum $\Theta$.
+\end{enumerate}
+
+Ketebalan perpindahan dan ketebalan momentum, pada gilirannya, bergantung pada ketebalan lapisan batas $\delta$, yang digunakan sebagai batas atas bagi integral-integral pendefinisinya. Kita akan membahas penyelesaian pendekatan dari persamaan tegangan geser~(11.53) pada bab berikutnya. Hal tersebut akan membawa kita selangkah lebih dekat pada jawaban tentang bagaimana menentukan tahanan gesek kapal.
+
+\section*{Soal Belajar Mandiri}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Berikan catatan pada teks dalam bab ini dengan menunjukkan asumsi teori lapisan batas mana yang digunakan pada setiap langkah.
+  \item Mengapa batas luar lapisan batas bukan merupakan sebuah garis arus?
+  \item Tinjau profil kecepatan berikut untuk sebuah lapisan batas laminar:
+  \[
+    \frac{u}{u_{e}} \;=\; \sin\!\left( \frac{\pi\,y}{2\,\delta} \right)
+  \]
+  Hitunglah ketebalan perpindahan dan ketebalan momentum (sebagai fungsi dari ketebalan lapisan batas $\delta$).
+  \item Bagaimana perubahan pada Persamaan~(11.53) apabila aliran dengan gradien tekanan yang lenyap $\partial p/\partial x = 0$ ditinjau? \textit{Petunjuk: Kembalilah ke Persamaan~(11.38) dan lakukan langkah-langkah yang digunakan dalam menyederhanakan persamaan untuk tegangan geser.}
+\end{enumerate}
+
+\end{document}

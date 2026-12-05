@@ -1,0 +1,758 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+% ============================================================================
+%  BAB 50 -- HOLTROP AND MENNEN'S METHOD  (satu file untuk seluruh bab)
+%  Isi: judul bab + pengantar + Learning Objectives, Section 50.1 (Overview),
+%       50.2 (Procedure), 50.3 (Example), References, Self Study Problems.
+%  Dapat dikompilasi sendiri (XeLaTeX) atau lewat ../../main.tex
+% ============================================================================
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{50}   % aktif hanya jika file ini dikompilasi sendiri
+\renewcommand{\tablename}{\textbf{Table}}
+\renewcommand{\thetable}{\thechapter.\arabic{table}}
+
+% =========================================================================
+%  BAB 50 -- HOLTROP AND MENNEN'S METHOD  (disalin dari 50-642-658.pdf, hlm. 642--658)
+% =========================================================================
+% Nomor bab disamakan dengan PDF sumber (Chapter 50), sehingga \chapter menghasilkan "BAB 50".
+\setcounter{chapter}{49}
+%\chapter{HOLTROP AND MENNEN'S METHOD}
+\chapter{Holtrop and Mennen's Method}
+% Header halaman bab ini (makro global, lihat preamble.tex)
+\hdrBab{50}
+
+In the late 1970s and early 1980s, J. Holtrop and G.G.J. Mennen developed a resistance and propulsion prediction method based on the regression analysis of model tests and trial data of MARIN, the model basin in Wageningen, The Netherlands (Holtrop, 1977; Holtrop and Mennen, 1978, 1982; Holtrop, 1984, 1988). All necessary equations are presented in their newest published form and an example data set with intermediate results allows readers to check their own implementations.
+
+\section*{Learning Objectives}
+\addcontentsline{toc}{section}{Learning Objectives}
+
+At the end of this chapter students will be able to:
+\begin{itemize}
+  \item understand applicability and limitations of Holtrop and Mennen’s resistance and propulsion estimate
+  \item implement the method as a computer program or spreadsheet
+  \item apply the method in design projects
+\end{itemize}
+
+% ----------------------------------------------------------------------
+%  Section 50.1: Overview of the Method
+% ----------------------------------------------------------------------
+
+\section{Overview of the Method}
+
+Holtrop and Mennen’s method is arguably the most popular method to estimate resistance and powering of displacement type ships. It is based on the regression analysis of a vast range of model tests and trial data which give it a wide applicability. It is – to the best of the author’s knowledge – the only method that adopted the use of the ITTC form factor $k$. Resistance is calculated as a dimensional force. The method also provides formulas to estimate the hull–propeller interaction parameters thrust deduction, full scale wake fraction, and relative rotative efficiency.
+
+\subsection{Applicability}
+
+\mh{Range of application}Not much information is provided in the publications about the range of application of the method. Holtrop (1977) provides a table with ranges for prismatic coefficient, length to beam ratio, and Froude number of the ship types considered in the original regression analysis. Summarizing the numbers, reasonable estimates can be expected for cases that fit the following conditions:
+\begin{equation}\tag{50.1}
+\begin{split}
+Fr &\le 0.45\\
+0.55 \le C_P &\le 0.85\\
+3.9 \le \frac{L}{B} &\le 9.5
+\end{split}
+\end{equation}
+
+\begin{table*}[!t]
+\setcounter{table}{0}
+\caption{Required and optional input parameters for Holtrop and Mennen’s method}
+\centering\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{5.3cm}|c|>{\raggedright\arraybackslash}p{6.0cm}|}
+\hline
+Parameter & Symbol & Remarks \\
+\hline
+\multicolumn{3}{|c|}{required parameters}\\
+\hline
+length in waterline & $L_{WL}$ & \\ \hline
+molded beam & $B$ & \\ \hline
+molded mean draft & $T$ & typically $T=\frac12\left(T_A+T_F\right)$\\ \hline
+molded draft at aft perpendicular & $T_A$ & \\ \hline
+molded draft at forward perpendicular & $T_F$ & \\ \hline
+volumetric displacement (molded) & $V$ & alternatively use the block coefficient as $C_B=V/(B\,T\,L_{WL})$\\ \hline
+prismatic coefficient (based on $L_{WL}$) & $C_P$ & \\ \hline
+midship section coefficient & $C_M$ & or use $C_M=C_B/C_P$\\ \hline
+waterplane area coefficient & $C_{WP}$ & may have to be estimated in early design stages\\ \hline
+longitudinal center of buoyancy & $\ell_{CB}$ & positive forward; with respect to $L_{WL}/2$ in percent of $L_{WL}$\\ \hline
+area of ship and cargo above waterline & $A_V$ & projected in direction of $v_S$\\ \hline
+immersed transom area & $A_T$ & measured at rest\\ \hline
+transverse area of bulbous bow & $A_{BT}$ & measured at forward perpendicular\\ \hline
+height of center of $A_{BT}$ above basis & $h_B$ & has to be smaller than $0.6\,T_F$\\ \hline
+propeller diameter & $D$ & \\ \hline
+propeller expanded area ratio & $A_E/A_0$ & \\ \hline
+stern shape parameter & $C_{\text{stern}}$ & typical values provided with Equation (50.14) below\\
+\hline
+\multicolumn{3}{|c|}{optional parameters}\\
+\hline
+wetted surface (hull) & $S$ & \\ \hline
+wetted surface of appendages & $S_{APP_i}$ & bilge keels, stabilizer fins, etc.\\ \hline
+half angle of waterline entrance & $i_E$ & \\ \hline
+diameter of bow thruster tunnel & $d_{TH}$ & \\
+\hline
+\end{tabular}
+\end{table*}
+
+\subsection{Required input}
+
+Input to Holtrop and Mennen’s method consists of principal dimensions and a few basic hull form parameters. The necessary parameters are listed in Table 50.1.
+
+\mh{Characteristic length}Note that the method uses the length in waterline $L_{WL}$ as the characteristic length of the vessel. Do not forget to recompute the block coefficient $C_B$ and prismatic coefficient $C_P$ based on $L_{WL}$.
+\begin{equation}\tag{50.2}
+C_{B(\text{w.r.t } L_{WL})} = \left(\frac{L_{PP}}{L_{WL}}\right) C_{B(\text{w.r.t } L_{PP})}
+\end{equation}
+Do the same for the prismatic coefficient, if it is provided on the basis of length between perpendiculars $L_{PP}$.
+
+\mh{Missing parameters}In early design stages some input parameters may still be unknown. They may be initially derived from design formulas and later replaced with the actual values.
+
+\mh{Longitudinal center of buoyancy}If, for instance, the longitudinal center of buoyancy is not yet known, the following suggestion for the optimum $LCB$ location by Guldhammer and Harvald (1974) may be used.
+\begin{equation}\tag{50.3}
+\ell_{CB} = -\bigl(0.44\,Fr_{\text{design}} - 0.094\bigr)
+\end{equation}
+It is important to enter $\ell_{CB}$ as a percentage. Say a ship with a waterline length of $L_{WL}=182$ m has its longitudinal center of buoyancy $L_{CB}=1.5$ m aft of $L_{WL}/2$. Thus $\ell_{CB}$ will be negative (aft of $L_{WL}/2$) and
+\begin{equation*}
+\ell_{CB} = -\frac{L_{CB}}{L_{WL}}\cdot 100 = -\frac{1.5\text{ m}}{182\text{ m}}\cdot 100\% = -0.8242\%
+\end{equation*}
+Only the value $-0.8242$ will be entered into the formulas. If $LCB$ is given with respect to $L_{PP}/2$, it first has to be referenced to $L_{WL}/2$.
+
+\mh{Midship section coefficient}A regression equation based on a graph by Jensen (1994) may help with the midship section coefficient:
+\begin{equation}\tag{50.4}
+C_M = \frac{1}{1+(1-C_B)^{3.5}}
+\end{equation}
+
+\mh{Waterplane area coefficient}The waterplane area coefficient $C_{WP}$ is often unknown until the lines plan is completed. Bertram and Wobig (1999) offer this formula for initial estimates:
+\begin{equation}\tag{50.5}
+C_{WP}=\left\{\begin{array}{@{}l@{}}
+0.763\,(C_P+0.34)\ \text{for tanker, bulk carrier,}\\
+\hspace{3.2em}\text{general cargo with } 0.56<C_P<0.87\\[3pt]
+3.226\,(C_P-0.36)\ \text{for container ships with}\\
+\hspace{3.2em}0.57<C_P<0.62
+\end{array}\right.
+\end{equation}
+Similar formulas may be found in Watson (1998) and Papanikolaou (2014).
+
+\mh{Wetted surface}The wetted surface of the hull at rest $S$ may be estimated by the following formula, if it is not yet known from hydrostatic analysis (Holtrop and Mennen, 1982).
+\begin{equation}\tag{50.6}
+\begin{split}
+S ={}& c_{23}\,L_{WL}\,(2T+B)\sqrt{C_M}+2.38\,\frac{A_{BT}}{C_B}\\
+&\text{see also Equation (50.8)}
+\end{split}
+\end{equation}
+with the factor
+\begin{equation}\tag{50.7}
+\begin{split}
+c_{23}=\Bigl[&0.453+0.4425\,C_B-0.2862\,C_M\\
+&-0.003467\,\frac{B}{T}+0.3696\,C_{WP}\Bigr]
+\end{split}
+\end{equation}
+Equation (50.6) was later updated to provide a more accurate prediction, especially for slender hull forms with small midship section coefficients (Holtrop, 1988).
+\begin{equation}\tag{50.8}
+\begin{split}
+S ={}& L_{WL}\,(2T+B)\sqrt{C_M}\Bigl[0.615989\,c_{23}+0.111439\,C_M^3\\
+&+0.000571111\,C_{\text{stern}}+0.245357\,\frac{c_{23}}{C_M}\Bigr]\\
+&+3.45538\,A_T+\frac{A_{BT}}{C_B}\Bigl(1.4660538+\frac{0.5839497}{C_M}\Bigr)
+\end{split}
+\end{equation}
+
+\mh{Waterline entrance angle}For the half angle of the waterline entrance, Holtrop and Mennen (1982) provide the following formula:
+\begin{equation}\tag{50.9}
+i_E = 1+89\,\mathrm{e}^{a}
+\end{equation}
+The necessary exponent $a$ is found by evaluating
+\begin{equation}\tag{50.10}
+\begin{split}
+a = -\Biggl[&\Bigl(\frac{L_{WL}}{B}\Bigr)^{0.80856}\bigl(1-C_{WP}\bigr)^{0.30484}\\
+&\bigl[1-C_P-0.0225\,\ell_{CB}\bigr]^{0.6367}\Bigl(\frac{L_R}{B}\Bigr)^{0.34574}\\
+&\Bigl(\frac{100\,V}{L_{WL}^{\,3}}\Bigr)^{0.16302}\Biggr]
+\end{split}
+\end{equation}
+Note that the angle $i_E$ is returned in degrees like it is needed in formulas below.
+
+\mh{Length of run}The length of the run $L_R$ is required as an additional input for Equation (50.10). It may be estimated by the following formula (Holtrop, 1984):
+\begin{equation}\tag{50.11}
+L_R = L_{WL}\left(\frac{1-C_P+0.06\,C_P\,\ell_{CB}}{4\,C_P-1}\right)
+\end{equation}
+
+% ----------------------------------------------------------------------
+%  Section 50.2: Procedure
+% ----------------------------------------------------------------------
+
+\section{Procedure}
+
+The Holtrop (1984) method computes a dimensional total resistance which is broken down into several components:
+\begin{itemize}
+  \item frictional resistance $R_F$,
+  \item appendage resistance $R_{APP}$,
+  \item wave resistance $R_W$,
+  \item resistance due to bulbous bow near the water surface $R_B$,
+  \item pressure resistance due to immersed transom $R_{TR}$,
+  \item model–ship correlation resistance $R_A$, and
+  \item air resistance $R_{AA}$.
+\end{itemize}
+
+\mh{Form factor is used}As mentioned, Holtrop and Mennen’s method is the only early design estimate for resistance and propulsion that has adopted the ITTC form factor approach. Since the use of a form factor affects the estimate of the residuary resistance, or, in this case, the wave resistance, the method should \textit{not be used without} a form factor.
+
+\mh{Froude and Reynolds number}Resistance components will be computed as functions of Froude and Reynolds numbers for the range of speeds in question.
+\begin{equation}\tag{50.12}
+Fr=\frac{v_S}{\sqrt{g\,L_{WL}}}\qquad Re=\frac{v_S\,L_{WL}}{\nu}
+\end{equation}
+Note that both are based on the length in waterline $L_{WL}$ in the context of this method.
+
+\subsection{Resistance components}
+
+\mh{Frictional resistance}The frictional resistance $R_F$ is computed on the basis of the ITTC 1957 model–ship correlation line coefficient $C_F$ (2.18) as the resistance of a flat plate with wetted surface $S$.
+\begin{equation}\tag{50.13}
+R_F=\frac12\,\rho\,v_S^2\,S\,C_F
+\end{equation}
+Do not forget to convert density $\rho$, ship speed $v_S$, and wetted surface $S$ into a consistent set of units.
+
+\mh{Form factor}The flat plate resistance $R_F$ is later augmented by a form factor $k$ when the resistance components are assembled into the total resistance. First, a constant labeled $c_{14}$ has to be found which captures the influence of the aft body shape.
+\begin{equation}\tag{50.14}
+c_{14}=1.0+0.011\,C_{\text{stern}}
+\end{equation}
+with
+\begin{center}
+\small
+\begin{tabular}{|l|c|}
+\hline
+Aft body shape & $C_{\text{stern}}$\\
+\hline
+pram with gondola & $-25$\\ \hline
+V-shaped sections & $-10$\\ \hline
+normal sections & $0$\\ \hline
+U-shaped sections & $+10$\\
+\hline
+\end{tabular}
+\end{center}
+Using the constant $c_{14}$, the length of run $L_R$ (50.11), and input values from Table 50.1, the hull form factor $k$ may be estimated (named $k_1$ in Holtrop, 1984).
+\begin{equation}\tag{50.15}
+\begin{split}
+k ={}& -0.07+0.487118\,c_{14}\Bigl[\Bigl(\frac{B}{L_{WL}}\Bigr)^{1.06806}\Bigl(\frac{T}{L_{WL}}\Bigr)^{0.46106}\\
+&\Bigl(\frac{L_{WL}}{L_R}\Bigr)^{0.121563}\Bigl(\frac{L_{WL}^{\,3}}{V}\Bigr)^{0.36486}\\
+&\bigl(1-C_P\bigr)^{-0.604247}\Bigr]
+\end{split}
+\end{equation}
+The original formula for the form factor provided by Holtrop (1984) computes $(1+k)$. In a later update, Holtrop (1988) introduced a speed dependent correction for the form factor. However, this only seems to yield improvements for very fast vessels ($Fr>0.5$).
+
+\mh{Appendage resistance}A method to estimate the appendage resistance $R_{APP}$ is provided in Holtrop and Mennen (1982). The form factor values for appendages in Table 50.2 have been updated in Holtrop (1988). Appendages mostly affect the viscous resistance. As discussed at length, Reynolds numbers are considerably smaller in model tests than at full scale. Consequently, model tests are not best suited to quantify appendage resistance. Unfortunately, they are often the only option. In addition, effects of appendages are usually registered as a whole and not individually. Practice has shown that reasonable estimates can be made based on the individual form factors listed in Table 50.2. A single, equivalent form factor is determined for the calculation of appendage resistance (50.18).
+
+\begin{table}[!t]
+\setcounter{table}{1}
+\caption{Approximate values for appendage form factors $k_{2i}$ according to Holtrop (1988)}
+\centering\small
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{|l|c|}
+\hline
+Appendage & $k_{2i}$ value\\
+\hline
+rudder behind skeg & 0.2–0.5\\ \hline
+rudder behind stern & 0.5\\ \hline
+twin screw rudder (slender) & 1.5\\ \hline
+twin screw rudder (thick) & 2.5\\ \hline
+shaft brackets & 2.0–4.0\\ \hline
+skeg & 0.5–1.0\\ \hline
+strut bossing & 2.0–3.0\\ \hline
+hull bossing & 1.0\\ \hline
+exposed shafts (angle with buttocks about 10 degrees) & 1.0\\ \hline
+\hspace{6.2em}(angle with buttocks about 20 degrees) & 4.0\\ \hline
+stabilizer fins & 1.8\\ \hline
+dome & 1.7\\ \hline
+bilge keels & 0.4\\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{equation}\tag{50.16}
+\bigl(1+k_2\bigr)_{\mathrm{eq}}=\frac{\sum_i(1+k_{2i})\,S_{APP_i}}{\sum_i S_{APP_i}}
+\end{equation}
+The resistance due to a bow thruster tunnel opening may be computed according to
+\begin{equation}\tag{50.17}
+R_{TH}=\rho\,v_S^2\,\pi\,d_{TH}^2\,C_{D_{TH}}
+\end{equation}
+The drag coefficient $C_{D_{TH}}$ for the thruster tunnel takes values between 0.003 and 0.012. The smaller values are for thrusters which are in the cylindrical part of the bulbous bow, i.e. the rim of the opening is fairly parallel to the midship plane. See also Equation (51.27).
+
+The appendage resistance is calculated as the sum of thruster resistance and all considered appendages.
+\begin{equation}\tag{50.18}
+R_{APP}=\frac12\,\rho\,v_S^2\,\bigl(1+k_2\bigr)_{\mathrm{eq}}\,C_F\sum_i S_{APP_i}+\sum R_{TH}
+\end{equation}
+$C_F$ is the ITTC 1957 model–ship correlation line coefficient which was already computed for the frictional resistance $R_F$.
+
+\mh{Wave resistance}Wave resistance is a function of Froude number $Fr$. For the estimate of $R_W$, Holtrop (1984) subdivided the range of Froude numbers into three sections.
+\begin{equation}\tag{50.19}
+R_W(Fr)=\left\{\begin{array}{@{}l@{\ }l@{}}
+R_{Wa}(Fr)\ \text{Eq. (50.20)} & \text{if } Fr\le0.4\\[2pt]
+\text{interpolation, see Eq. (50.22)} & \text{if } 0.4<Fr\le0.55\\[2pt]
+R_{Wb}(Fr)\ \text{Eq. (50.21)} & \text{if } Fr>0.55
+\end{array}\right.
+\end{equation}
+The wave resistance for Froude numbers $Fr<0.4$ is computed from (Holtrop, 1984)
+\begin{equation}\tag{50.20}
+R_{Wa}(Fr)=c_1\,c_2\,c_5\,\rho\,g\,V\exp\Bigl[m_1\,Fr^{d}+m_4\cos\bigl(\lambda\,Fr^{-2}\bigr)\Bigr]
+\end{equation}
+The expression $\exp[x]$ is used here for the function $\mathrm{e}^x$ to make the formula more readable. Equations for the coefficients in Equation (50.20) are provided in Table 50.3.
+
+The wave resistance for Froude numbers $Fr>0.55$ is computed from (Holtrop, 1984)
+\begin{equation}\tag{50.21}
+R_{Wb}(Fr)=c_{17}\,c_2\,c_5\,\rho\,g\,V\exp\Bigl[m_3\,Fr^{d}+m_4\cos\bigl(\lambda\,Fr^{-2}\bigr)\Bigr]
+\end{equation}
+Formulas for the coefficients in Equation (50.21) are provided in Tables 50.3 and 50.4.
+
+For the remaining range of Froude numbers $0.4>Fr\le0.55$, a linear blending between Equations (50.20) and (50.21) is performed (Holtrop, 1984). Ships typically do not operate in this uneconomical speed range for prolonged periods of time.
+\begin{equation}\tag{50.22}
+R_W(Fr)=R_{Wa}(0.4)+\frac{(20\,Fr-8)}{3}\Bigl[R_{Wb}(0.55)-R_{Wa}(0.4)\Bigr]
+\end{equation}
+The expressions $R_{Wa}(0.4)$ and $R_{Wb}(0.55)$ mean that the wave resistance is evaluated with the equation for $R_{Wa}$ or $R_{Wb}$ at Froude number $Fr=0.4$ or $Fr=0.55$ respectively. Do not forget to recompute the factor $m_4$ with the respective Froude numbers $Fr=0.4$ or $Fr=0.55$.
+
+Holtrop (1988) presents additional reduction factors to capture the effect of bulbous bow and transom on the ship’s wave resistance. However, only few data sets were available where models had been tested with and without bulbous bow or transom. For early design purposes one should venture on the side of caution not to underpredict the wave resistance.
+
+\mh{Resistance of bulbous bow}The formula for the pressure resistance of a bulbous bow close to the water surface was updated in Holtrop (1988) to include the effects of forward sinkage $h_F$ and local wave height at the bow $h_W$.
+\begin{equation}\tag{50.23}
+\begin{split}
+h_F ={}& C_P\,C_M\,\frac{B\,T}{L_{WL}}\bigl(136-316.3\,Fr\bigr)Fr^3\\
+&\text{but } h_F\ge-0.01\,L_{WL}
+\end{split}
+\end{equation}
+\begin{equation}\tag{50.24}
+h_W=\frac{i_E\,v_S^2}{400\,g}\quad\text{but at most } h_W\le0.01\,L_{WL}
+\end{equation}
+The values of $h_F$ and $h_W$ are used in the definition of an immersion Froude number $Fr_i$ for the bulbous bow.
+\begin{equation}\tag{50.25}
+Fr_i=\frac{v_S}{\sqrt{g\bigl(T_F-h_B-0.25\sqrt{A_{BT}}+h_F+h_W\bigr)}}
+\end{equation}
+
+\begin{table*}[!t]
+\setcounter{table}{2}
+\caption{Coefficients for the wave resistance computation in Equation (50.20) if $Fr\le0.4$ (Holtrop, 1984)}
+\centering\small
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|l|}
+\hline
+$c_7$ & $=\;\displaystyle \left\{\begin{array}{@{}ll@{}}
+0.229577\left(\dfrac{B}{L_{WL}}\right)^{(1/3)} & \text{if } B/L_{WL}\le0.11\\[8pt]
+\dfrac{B}{L_{WL}} & \text{if } 0.11<B/L_{WL}\le0.25\\[8pt]
+0.5-0.0625\,\dfrac{L_{WL}}{B} & \text{if } B/L_{WL}>0.25
+\end{array}\right.$ \\ \hline
+$c_1$ & $=\;\displaystyle 2223105\,c_7^{3.78613}\left(\dfrac{T}{B}\right)^{1.07961}\bigl(90-i_E\bigr)^{-1.37565}$ \\ \hline
+$c_3$ & $=\;\displaystyle 0.56\,\dfrac{A_{BT}^{1.5}}{\Bigl[B\,T\bigl(0.31\sqrt{A_{BT}}+T_F-h_B\bigr)\Bigr]}$ \\ \hline
+$c_2$ & $=\;\displaystyle \mathrm{e}^{(-1.89\sqrt{c_3})}$ \\ \hline
+$c_5$ & $=\;\displaystyle 1-0.8\,\dfrac{A_T}{B\,T\,C_M}$ \\ \hline
+$c_{15}$ & $=\;\displaystyle \left\{\begin{array}{@{}ll@{}}
+-1.69385 & \text{if } \dfrac{L_{WL}^{\,3}}{V}\le512\\[8pt]
+-1.69385+\dfrac{\dfrac{L_{WL}}{V^{(1/3)}}-8}{2.36} & \text{if } 512<\dfrac{L_{WL}^{\,3}}{V}\le1726.91\\[12pt]
+0 & \text{if } \dfrac{L_{WL}^{\,3}}{V}>1726.91
+\end{array}\right.$ \\ \hline
+$c_{16}$ & $=\;\displaystyle \left\{\begin{array}{@{}ll@{}}
+8.07981\,C_P-13.8673\,C_P^2+6.984388\,C_P^3 & \text{if } C_P\le0.8\\[4pt]
+1.73014-0.7067\,C_P & \text{if } C_P>0.8
+\end{array}\right.$ \\ \hline
+$d$ & $=\;\displaystyle -0.9$ \\ \hline
+$\lambda$ & $=\;\displaystyle \left\{\begin{array}{@{}ll@{}}
+1.446\,C_P-0.03\,\dfrac{L_{WL}}{B} & \text{if } \dfrac{L_{WL}}{B}\le12\\[8pt]
+1.446\,C_P-0.36 & \text{if } \dfrac{L_{WL}}{B}>12
+\end{array}\right.$ \\ \hline
+$m_1$ & $=\;\displaystyle 0.0140407\,\dfrac{L_{WL}}{T}-1.75254\,\dfrac{V^{(1/3)}}{L_{WL}}-4.79323\,\dfrac{B}{L_{WL}}-c_{16}$ \\ \hline
+$m_4$ & $=\;\displaystyle 0.4\,c_{15}\,\mathrm{e}^{(-0.034\,Fr^{-3.29})}$ \\ \hline
+\end{tabular}
+\end{table*}
+
+\begin{table}[!t]
+\setcounter{table}{3}
+\caption{Additional coefficients for the wave resistance computation in Equation (50.21) if $Fr>0.55$ (Holtrop, 1984)}
+\centering\small
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|l|}
+\hline
+$c_5$ & $=\;\displaystyle 1-0.8\,\dfrac{A_T}{B\,T\,C_M}$ \\ \hline
+$c_{17}$ & $=\;\displaystyle 6919.3\,C_M^{-1.3346}\Bigl(\dfrac{V}{L_{WL}^{\,3}}\Bigr)^{2.00977}$ \\ \hline
+$$ & $=\;\displaystyle \Bigl(\dfrac{L_{WL}}{B}-2.0\Bigr)^{1.40692}$ \\ \hline
+$m_3$ & $=\;\displaystyle -7.2035\Bigl(\dfrac{B}{L_{WL}}\Bigr)^{0.326869}\Bigl(\dfrac{T}{B}\Bigr)^{0.605375}$ \\ \hline
+$m_4$ & $=\;\displaystyle 0.4\,c_{15}\,\mathrm{e}^{(-0.034\,Fr^{-3.29})}$ \\ \hline
+\end{tabular}
+\end{table}
+
+The parameter $P_B$ quantifies the emergence of the bulb from the still water line.
+\begin{equation}\tag{50.26}
+P_B=0.56\,\frac{\sqrt{A_{BT}}}{T_F-1.5\,h_B+h_F}
+\end{equation}
+The additional resistance $R_B$ is computed with (Holtrop, 1984):
+\begin{equation}\tag{50.27}
+R_B=0.11\,\rho\,g\,\bigl(\sqrt{A_{BT}}\bigr)^3\,\frac{Fr_i^3}{1+Fr_i^2}\,\mathrm{e}^{(-3.0\,P_B^{-2})}
+\end{equation}
+Again, these formulas should be applied with caution since they are based on a limited number of data points (Holtrop, 1984).
+
+The effects of a bulbous bow are only captured in a very broad way. One should refrain from optimizing the bulbous bow based on the presented formulas. This task should be done with a nonlinear wave resistance code in later design stages (see for instance Raven, 1996).
+
+\mh{Transom resistance}An immersed transom may cause an additional pressure resistance $R_{TR}$. It is a function of a depth Froude number $Fr_T$ which considers the immersion of the transom. If a transom area $A_T>0$ is given as input, $Fr_T$ is defined by
+\begin{equation}\tag{50.28}
+Fr_T=\frac{v_S}{\sqrt{\dfrac{2\,g\,A_T}{(B+B\,C_{WP})}}}
+\end{equation}
+The expression $A_T/(B+B\,C_{WP})$ is a measure for the average draft of the transom. If this average draft is small compared to the speed, the flow will separate cleanly at the transom edge and the additional transom drag vanishes. This is expressed with the coefficient $c_6$.
+\begin{equation}\tag{50.29}
+c_6=\left\{\begin{array}{@{}ll@{}}
+0.2\,\bigl(1-0.2\,Fr_T\bigr) & \text{if } Fr_T<5\\
+0 & \text{if } Fr_T>5
+\end{array}\right.
+\end{equation}
+The transom drag $R_{TR}$ is deemed negligible above the limit $Fr_T=5$.
+\begin{equation}\tag{50.30}
+R_{TR}=\frac12\,\rho\,v_S^2\,A_T\,c_6
+\end{equation}
+
+\mh{Correlation allowance resistance}The correlation allowance considered here includes effects of roughness and additional phenomena not captured in other resistance components. Note that correlation allowance and roughness effects have been separated in the current ITTC performance prediction procedure (ITTC, 2014). First, we need the additional coefficient $c_4$.
+\begin{equation}\tag{50.31}
+c_4=\left\{\begin{array}{@{}ll@{}}
+\dfrac{T_F}{L_{WL}} & \text{if } T_F/L_{WL}\le0.04\\[6pt]
+0.04 & \text{if } T_F/L_{WL}>0.04
+\end{array}\right.
+\end{equation}
+$T_F$ is the draft at the forward perpendicular.
+
+Then, the correlation allowance coefficient follows from Equation (50.32) below (Holtrop, 1988).
+\begin{equation}\tag{50.32}
+\begin{split}
+C_A ={}& 0.00546\bigl(L_{WL}+100\bigr)^{-0.16}-0.002\\
+&+0.003\sqrt{\frac{L_{WL}}{7.5}}\,C_B^4\,c_2\,(0.04-c_4)
+\end{split}
+\end{equation}
+The coefficient $c_2$ is found in Table 50.3. Holtrop (1988) states that with modern hull coatings, values of $C_A$ may be achieved that are $0.1\cdot10^{-3}$ lower than predicted. However, this will not make a significant difference for early design estimates. The effect of surface roughness higher than the standard value of $k_S=150\ \mu$m may be estimated by an addition to $C_A$ (Holtrop and Mennen, 1982).
+\begin{equation}\tag{50.33}
+\Delta C_A=\left\{\begin{array}{@{}ll@{}}
+0 & \text{if } k_S=150\ \mu\text{m}\\[4pt]
+\dfrac{0.105\,k_S^{(1/3)}-0.005579}{L_{WL}^{(1/3)}} & \text{if } k_S>150\ \mu\text{m}
+\end{array}\right.
+\end{equation}
+In contrast to other formulas in Holtrop and Mennen’s method, Equation (50.33) is not dimensionless. $k_S$ and $L_{WL}$ have to be entered in meters to obtain correct results.
+
+The correlation resistance is then given by
+\begin{equation}\tag{50.34}
+R_A=\frac12\,\rho\,v_S^2\,\bigl(C_A+\Delta C_A\bigr)\Bigl[S+\sum S_{APP}\Bigr]
+\end{equation}
+
+\mh{Air resistance}The resistance caused by moving the ship above the waterplane through air at rest is calculated according to the standard ITTC procedure.
+\begin{equation}\tag{50.35}
+R_{AA}=\frac12\,\rho_{\mathrm A}\,v_S^2\,C_{DA}\,A_V
+\end{equation}
+$A_V$ is the area of the lengthwise projection of hull and superstructure above the waterline. The density of air is $\rho_A=1.225$ kg/m$^3$ for standard atmospheric pressure and a temperature of 15\,$^\circ$C. The default air drag coefficient is $C_{DA}=0.8$. Note that $C_{DA}$ itself cannot simply be added to the other ship resistance coefficients since it is not based on the wetted surface.
+
+\subsection{Total resistance}
+
+The resistance components from the previous subsection are assembled into the total resistance.
+\begin{equation}\tag{50.36}
+R_T=(1+k)\,R_F+R_{APP}+R_A+R_W+R_B+R_{TR}+R_{AA}
+\end{equation}
+This calm water resistance should be augmented by a service margin before it is used to select an optimum propeller for the ship.
+
+\subsection{Hull–propeller interaction parameters}
+
+\mh{Single screw vessels}Holtrop (1984) provides different sets of formulas of the propulsion parameters for single and twin screw vessels. The formulas for single screw vessels are more complex and are discussed first.
+
+\mh{Viscous resistance coefficient}In both cases a viscous resistance coefficient $C_V$ is needed, which combines all friction related components of the resistance and the correlation resistance from Equation (50.34).
+\begin{equation}\tag{50.37}
+C_V=\frac{(1+k)\,R_F+R_{APP}+R_A}{\dfrac12\,\rho\,v_S^2\Bigl(S+\sum_i S_{APP_i}\Bigr)}
+\end{equation}
+
+\mh{Full scale wake fraction}The effect of the hull onto propeller inflow is expressed as a wake fraction $w_S$ for the full scale vessel.
+\begin{equation}\tag{50.38}
+\begin{split}
+w_S ={}& c_9\,c_{20}\,C_V\,\frac{L_{WL}}{T_A}\Bigl[0.050776+0.93405\,\frac{c_{11}\,C_V}{1-C_{P1}}\Bigr]\\
+&+0.27915\,c_{20}\sqrt{\frac{B}{L_{WL}\,(1-C_{P1})}}\\
+&+c_{19}\,c_{20}
+\end{split}
+\end{equation}
+Formulas for the necessary coefficients are listed in Table 50.5.
+
+\begin{table}[!t]
+\setcounter{table}{4}
+\caption{Coefficients for the full scale wake fraction of single screw vessels in Equation (50.38) (Holtrop, 1984)}
+\centering\small
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|l|}
+\hline
+$c_8$ & $=\;\displaystyle \left\{\begin{array}{@{}ll@{}}
+\dfrac{S}{L_{WL}\,D}\Bigl(\dfrac{B}{T_A}\Bigr) & \text{if } B/T_A\le5\\[10pt]
+\dfrac{S\Bigl(7\dfrac{B}{T_A}-25\Bigr)}{L_{WL}\,D\Bigl(\dfrac{B}{T_A}-3\Bigr)} & \text{if } B/T_A>5
+\end{array}\right.$ \\ \hline
+$c_9$ & $=\;\displaystyle \left\{\begin{array}{@{}ll@{}}
+c_8 & \text{if } c_8\le28\\[4pt]
+32-\dfrac{16}{c_8-24} & \text{if } c_8>28
+\end{array}\right.$ \\ \hline
+$c_{11}$ & $=\;\displaystyle \left\{\begin{array}{@{}ll@{}}
+\dfrac{T_A}{D} & \text{if } T_A/D\le2\\[6pt]
+0.0833333\Bigl(\dfrac{T_A}{D}\Bigr)^3+1.33333 & \text{if } T_A/D>2
+\end{array}\right.$ \\ \hline
+$c_{19}$ & $=\;\displaystyle \left\{\begin{array}{@{}l@{}}
+\dfrac{0.12997}{(0.95-C_B)}-\dfrac{0.11056}{(0.95-C_P)}\\ \hline
+\hfill\text{if } C_P\le0.7\\[6pt]
+\dfrac{0.18567}{(1.3571-C_M)}-0.71276+0.38648\,C_P\\ \hline
+\hfill\text{if } C_P>0.7
+\end{array}\right.$ \\ \hline
+$c_{20}$ & $=\;\displaystyle 1+0.015\,C_{\text{stern}}$ \\ \hline
+$C_{P1}$ & $=\;\displaystyle 1.45\,C_P-0.315-0.0225\,\ell_{CB}$ \\ \hline
+\end{tabular}
+\end{table}
+
+\mh{Thrust deduction fraction}Thrust deduction fraction for single screw vessels is estimated as
+\begin{equation}\tag{50.39}
+t=\frac{0.25014\Bigl(\dfrac{B}{L_{WL}}\Bigr)^{0.28956}\Bigl(\dfrac{\sqrt{B\,T}}{D}\Bigr)^{0.2624}}{\bigl(1-C_P+0.0225\,\ell_{CB}\bigr)^{0.01762}}+0.0015\,C_{\text{stern}}
+\end{equation}
+
+\mh{Relative rotative efficiency}Finally, Holtrop (1984) states the following formula for the relative rotative efficiency of single screw vessels.
+\begin{equation}\tag{50.40}
+\eta_R=0.9922-0.05908\,\frac{A_E}{A_0}+0.07424\,\bigl(C_P-0.0225\,\ell_{CB}\bigr)
+\end{equation}
+
+\mh{Twin screw vessels}The respective formulas for twin screw vessels are:
+\begin{equation}\tag{50.41}
+w_S=0.3095\,C_B+10\,C_V\,C_B-0.23\,\frac{D}{\sqrt{B\,T}}
+\end{equation}
+\begin{equation}\tag{50.42}
+t=0.325\,C_B-0.1885\,\frac{D}{\sqrt{B\,T}}\quad\text{twin screw vessels}
+\end{equation}
+\begin{equation}\tag{50.43}
+\eta_R=0.9737+0.111\,\bigl(C_P-0.0225\,\ell_{CB}\bigr)-0.06325\,\frac{P}{D}
+\end{equation}
+With the stated estimates for resistance and hull–propeller interaction parameters, a power prediction can be completed following the procedure outlined in Section 44.2.
+
+% ----------------------------------------------------------------------
+%  Section 50.3: Example
+% ----------------------------------------------------------------------
+
+\section{Example}
+
+As an example, we repeat the resistance estimate for the container ship from Section 31.3 and add an estimate for the powering requirements.
+
+\subsection{Completion of input parameters}
+
+The basic input parameters from Table 31.5 are used again to facilitate a comparison. However, block coefficient and prismatic coefficient have to be recomputed with respect to the length in waterline $L_{WL}$ as explained in Section 50.1.2.
+
+\mh{Length in waterline}The waterline length is taken as the sum of length between perpendiculars and the aft overhang, assuming that the waterline reaches all the way to the unwetted transom ($A_T=0$ m$^2$).
+\begin{equation}\tag{50.44}
+L_{WL}=L_{PP}+L_{\text{aft}}=145\text{ m}+2.7\text{ m}=147.7\text{ m}
+\end{equation}
+
+\mh{Block and prismatic coefficient}Based on this length in waterline, we obtain for block and prismatic coefficients:
+\begin{equation}\tag{50.45}
+C_B=\frac{V}{L_{WL}\,B\,T}=0.6492
+\end{equation}
+\begin{equation}\tag{50.46}
+C_P=\frac{V}{L_{WL}\,A_M}=0.6659
+\end{equation}
+
+\mh{LCB position}The position of the longitudinal center of buoyancy also has to be stated as a fraction of length in waterline. The given $LCB_0$ position of 0.4\% $L_{PP}/2$ before midships translates into
+\begin{equation}\tag{50.47}
+\ell_{CB}=1.3067\%\text{ forward of }L_{WL}/2.
+\end{equation}
+
+\mh{Waterplane area coefficient}Furthermore, Holtrop and Mennen’s method requires the waterplane area coefficient $C_{WP}$. With the help of the first case in Equation (50.5), we estimate:
+\begin{equation}\tag{50.48}
+C_{WP}=0.7675
+\end{equation}
+
+\mh{Wetted surface}For consistency, the presented results are based on the given wetted surface of $S=4400$ m$^2$. Equation (50.8) yields a slightly smaller value of $S=4380.5947$ m$^2$, but we rather employ given data when it is available.
+
+\mh{Air drag input}For the air resistance estimate, a transverse area above the waterline of $A_V=383.76$ m$^2$ has been used. The air drag coefficient is $C_{DA}=0.8$, and air density is 1.225 kg/m$^3$.
+
+\mh{Half angle of entrance}With the provided data, Equations (50.9) and (50.11) predict a half angle of the waterline entrance and length of run of $i_E=19.231$ degree and $L_R=53.982$ meters.
+
+\mh{Propeller data}The propulsion estimate is based on the propeller data from Table 50.6 and open water characteristics according to the $K_T$ and $K_Q$ polynomials presented in Section 47.2.
+
+\subsection{Resistance estimate}
+
+\mh{Computational coefficients}A resistance and powering estimate is executed using the equations presented in this chapter. Table 50.7 lists values for all procedural coefficients that do not depend on ship speed. Table 50.8 presents intermediate coefficients which are a function of ship speed.
+
+\begin{table}[!t]
+\setcounter{table}{5}
+\caption{Propeller data for powering estimate; see also Table 31.5}
+\centering\small
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{|l|c|r|}
+\hline
+\multicolumn{3}{|c|}{Propeller data}\\
+\hline
+number of blades & $Z$ & 5\\ \hline
+diameter & $D$ & 4.9000 m\\ \hline
+pitch–diameter ratio & $P/D$ & 0.9924\\ \hline
+expanded area ratio & $A_E/A_0$ & 0.7692\\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table*}[!t]
+\setcounter{table}{6}
+\caption{Holtrop and Mennen resistance and powering estimate example; speed independent procedural coefficients}
+\centering\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|r@{\,=\,}l|r@{\,=\,}l|r@{\,=\,}l|r@{\,=\,}l|}
+\hline
+$c_1$ & 2.045485 & $c_7$ & 0.162492 & $c_{15}$ & $-1.693850$ & $d$ & $-0.900000$\\ \hline
+$c_2$ & 0.707301 & $c_8$ & 17.793996 & $c_{16}$ & 1.293587 & $\lambda$ & 0.778264\\ \hline
+$c_3$ & 0.033572 & $c_9$ & 17.793996 & $c_{17}$ & 1.731558 & $m_1$ & $-2.135451$\\ \hline
+$c_4$ & 0.040000 & $c_{11}$ & 1.673469 & $c_{19}$ & 0.042998 & $m_3$ & $-2.076076$\\ \hline
+$c_5$ & 1.000000 & $c_{14}$ & 1.000000 & $c_{20}$ & 1.000000 & $P_B$ & 2.555278\\ \hline
+\multicolumn{6}{|c|}{} & $C_{P1}$ & 0.621151\\
+\hline
+\end{tabular}
+\end{table*}
+
+\begin{table*}[!t]
+\setcounter{table}{7}
+\caption{Holtrop and Mennen resistance and powering estimate example; speed dependent procedural coefficients}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{|r|r|r|r|r|r|r|r|r|}
+\hline
+$v_S$ & $Fr$ & $Fr_i$ & $Fr_T$ & $c_6$ & $m_2$ & $m_3Fr^d$ & $m_4$ & $m_4\cos(\lambda/Fr^2)$\\ \hline
+$[kn]$ & $[-]$ & $[-]$ & $[-]$ & $[-]$ & $[-]$ & $[-]$ & $[-]$ & $[-]$\\
+\hline
+15.00 & 0.20275 & 1.36572 & 0.00 & 0.20 & $-0.06596$ & $-8.72909$ & $-0.00104$ & $-0.00104$\\ \hline
+15.50 & 0.20951 & 1.39805 & 0.00 & 0.20 & $-0.07697$ & $-8.47525$ & $-0.00202$ & $-0.00088$\\ \hline
+16.00 & 0.21627 & 1.42948 & 0.00 & 0.20 & $-0.08855$ & $-8.23651$ & $-0.00359$ & $0.00214$\\ \hline
+16.50 & 0.22303 & 1.46001 & 0.00 & 0.20 & $-0.10060$ & $-8.01153$ & $-0.00595$ & $0.00594$\\ \hline
+17.00 & 0.22979 & 1.48968 & 0.00 & 0.20 & $-0.11303$ & $-7.79915$ & $-0.00926$ & $0.00524$\\ \hline
+17.50 & 0.23655 & 1.51848 & 0.00 & 0.20 & $-0.12576$ & $-7.59831$ & $-0.01369$ & $-0.00310$\\ \hline
+18.00 & 0.24331 & 1.54644 & 0.00 & 0.20 & $-0.13869$ & $-7.40808$ & $-0.01933$ & $-0.01617$\\ \hline
+18.50 & 0.25006 & 1.57358 & 0.00 & 0.20 & $-0.15177$ & $-7.22764$ & $-0.02627$ & $-0.02608$\\ \hline
+19.00 & 0.25682 & 1.59991 & 0.00 & 0.20 & $-0.16491$ & $-7.05623$ & $-0.03452$ & $-0.02485$\\
+\hline
+\end{tabular}
+\end{table*}
+
+\mh{Form factors}Equation (50.15) yields an ITTC form factor of $k_1=0.193743$. The appendage resistance is based on the surface of the bilge keels $S_{APP}=52$ m$^2$ and a form factor of $k_2=0.4$.
+
+\mh{Correlation coefficient}The estimate for the model–ship correlation coefficient (50.32) results in $10^3\,C_A=0.433837$.
+
+\mh{Resistance components}Based on the input and the coefficients listed in Tables 50.7 and 50.8, resistance components and total resistance have been computed for trial conditions. Holtrop and Mennen’s method computes dimensional resistance values rather than resistance coefficients. Table 50.9 states resistance values for the same set of Froude numbers that has been used in Section 31.3. The values lie about 10\% above the estimate from Section 31.3 but the gap closes for higher speeds.
+
+\begin{table*}[!t]
+\setcounter{table}{8}
+\caption{Holtrop and Mennen resistance and powering estimate example; resistance components and total resistance}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{|r|r|r|r|r|r|r|r|r|}
+\hline
+$v_S$ & $Fr$ & $R_F$ & $R_A$ & $R_W$ & $R_B$ & $R_{\mathrm{APP}}$ & $R_{AA}$ & $R_T$\\ \hline
+$[kn]$ & $[-]$ & $[kN]$ & $[kN]$ & $[kN]$ & $[kN]$ & $[kN]$ & $[kN]$ & $[kN]$\\
+\hline
+15.00 & 0.20275 & 206.82 & 58.31 & 34.60 & 32.56 & 3.42 & 11.20 & 386.98\\ \hline
+15.50 & 0.20951 & 219.94 & 62.27 & 44.93 & 33.87 & 3.64 & 11.96 & 419.21\\ \hline
+16.00 & 0.21627 & 233.44 & 66.35 & 57.61 & 35.15 & 3.86 & 12.74 & 454.37\\ \hline
+16.50 & 0.22303 & 247.31 & 70.56 & 72.88 & 36.39 & 4.09 & 13.55 & 492.70\\ \hline
+17.00 & 0.22979 & 261.56 & 74.90 & 90.61 & 37.61 & 4.33 & 14.38 & 534.07\\ \hline
+17.50 & 0.23655 & 276.18 & 79.37 & 110.48 & 38.79 & 4.57 & 15.24 & 578.14\\ \hline
+18.00 & 0.24331 & 291.18 & 83.97 & 132.61 & 39.93 & 4.82 & 16.12 & 625.06\\ \hline
+18.50 & 0.25006 & 306.55 & 88.70 & 158.08 & 41.05 & 5.07 & 17.03 & 675.88\\ \hline
+19.00 & 0.25682 & 322.29 & 93.56 & 188.80 & 42.13 & 5.33 & 17.97 & 732.51\\
+\hline
+\end{tabular}
+\end{table*}
+
+\begin{table*}[!t]
+\setcounter{table}{9}
+\caption{Holtrop and Mennen resistance and powering estimate example; wake fraction and self propulsion point analysis}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{|r|r|r|r|r|r|r|r|r|r|}
+\hline
+$v_S$ & $v_S$ & $Fr$ & $w_{TS}$ & $v_A$ & $T_{\mathrm{req}}$ & $C_S$ & $J_{TS}$ & $K_{TS}$ & $10K_{QTS}$\\ \hline
+$[kn]$ & $[m/s]$ & $[-]$ & $[-]$ & $[m/s]$ & $[kN]$ & $[-]$ & $[-]$ & $[-]$ & $[-]$\\
+\hline
+15.0 & 7.717 & 0.2028 & 0.2696 & 5.636 & 482.69 & 0.61677 & 0.6108 & 0.2301 & 0.3790\\ \hline
+15.5 & 7.974 & 0.2095 & 0.2694 & 5.826 & 522.89 & 0.62544 & 0.6082 & 0.2314 & 0.3807\\ \hline
+16.0 & 8.231 & 0.2163 & 0.2693 & 6.015 & 566.75 & 0.63591 & 0.6052 & 0.2329 & 0.3827\\ \hline
+16.5 & 8.488 & 0.2230 & 0.2691 & 6.204 & 614.56 & 0.64813 & 0.6016 & 0.2346 & 0.3850\\ \hline
+17.0 & 8.746 & 0.2298 & 0.2690 & 6.393 & 666.15 & 0.66156 & 0.5978 & 0.2365 & 0.3874\\ \hline
+17.5 & 9.003 & 0.2365 & 0.2688 & 6.583 & 721.13 & 0.67555 & 0.5940 & 0.2383 & 0.3899\\ \hline
+18.0 & 9.260 & 0.2433 & 0.2687 & 6.772 & 779.64 & 0.69009 & 0.5900 & 0.2403 & 0.3924\\ \hline
+18.5 & 9.517 & 0.2501 & 0.2685 & 6.961 & 843.04 & 0.70616 & 0.5858 & 0.2423 & 0.3952\\ \hline
+19.0 & 9.774 & 0.2568 & 0.2684 & 7.151 & 913.68 & 0.72532 & 0.5808 & 0.2447 & 0.3983\\
+\hline
+\end{tabular}
+\end{table*}
+
+\subsection{Powering estimate}
+
+\mh{Constant hull–propeller interaction parameters}The powering estimate starts with the computation of thrust deduction fraction and relative rotative efficiency. Both are treated as constants in this method.
+\begin{center}
+\begin{tabular}{|l|r@{\;=\;}l|}
+thrust deduction fraction & $t$ & 0.1983\\ \hline
+relative rotative efficiency & $\eta_R$ & 0.9940
+\end{tabular}
+\end{center}
+With the thrust deduction fraction, the required thrust can be computed via Equation (44.1). Once the estimate for the wake fraction is completed, the procedure in Section 44.2 is followed to predict the necessary delivered power for trial conditions.
+
+\mh{Delivered power}Table 50.10 shows the results for wake fraction estimates and the self propulsion point analysis based on the propeller characteristics provided in Table 50.6. Table 50.11 summarizes propulsive efficiencies, the propeller rate of revolution, and the necessary delivered power $P_D$.
+
+\begin{table*}[!t]
+\setcounter{table}{10}
+\caption{Holtrop and Mennen resistance and powering estimate example; efficiencies, propeller rate of revolution, and delivered power}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{|r|r|r|r|r|r|r|r|r|}
+\hline
+$v_S$ & $v_S$ & $Fr$ & $\eta_H$ & $\eta_O$ & $\eta_D$ & $n$ & $n$ & $P_D$\\ \hline
+$[kn]$ & $[m/s]$ & $[-]$ & $[-]$ & $[-]$ & $[-]$ & $[1/s]$ & $[rpm]$ & $[kW]$\\
+\hline
+15.0 & 7.717 & 0.2028 & 1.0976 & 0.5902 & 0.6440 & 1.883 & 112.990 & 4637.23\\ \hline
+15.5 & 7.974 & 0.2095 & 1.0974 & 0.5884 & 0.6418 & 1.955 & 117.277 & 5208.37\\ \hline
+16.0 & 8.231 & 0.2163 & 1.0971 & 0.5861 & 0.6392 & 2.028 & 121.700 & 5850.65\\ \hline
+16.5 & 8.488 & 0.2230 & 1.0969 & 0.5835 & 0.6363 & 2.104 & 126.269 & 6573.49\\ \hline
+17.0 & 8.746 & 0.2298 & 1.0967 & 0.5808 & 0.6331 & 2.182 & 130.949 & 7378.31\\ \hline
+17.5 & 9.003 & 0.2365 & 1.0965 & 0.5780 & 0.6299 & 2.262 & 135.703 & 8263.98\\ \hline
+18.0 & 9.260 & 0.2433 & 1.0963 & 0.5750 & 0.6265 & 2.342 & 140.542 & 9239.76\\ \hline
+18.5 & 9.517 & 0.2501 & 1.0961 & 0.5717 & 0.6229 & 2.425 & 145.520 & 10328.13\\ \hline
+19.0 & 9.774 & 0.2568 & 1.0959 & 0.5680 & 0.6187 & 2.512 & 150.747 & 11573.40\\
+\hline
+\end{tabular}
+\end{table*}
+
+% ----------------------------------------------------------------------
+%  References
+% ----------------------------------------------------------------------
+\section*{References}
+\addcontentsline{toc}{section}{References}
+
+\begin{list}{}{\setlength{\leftmargin}{1.27cm}\setlength{\itemindent}{-1.27cm}\setlength{\labelwidth}{0pt}\setlength{\labelsep}{0pt}\setlength{\itemsep}{6pt}\setlength{\parsep}{0pt}}
+\item Bertram, V. and Wobig, M. (1999). Simple empirical formulae to estimate main form parameters of ships. \textit{Schiff \& Hafen}, (11):118–121.
+\item Guldhammer, H. and Harvald, S. (1974). \textit{Ship resistance – effect of form and principal dimensions (revised)}. Akademisk Forlag, Copenhagen.
+\item Holtrop, J. (1977). A statistical analysis of performance test results. \textit{International Shipbuilding Progress}, 24(270):23–28.
+\item Holtrop, J. (1984). A statistical re-analysis of resistance and propulsion data. \textit{International Shipbuilding Progress}, 31(363):272–276.
+\item Holtrop, J. (1988). A statistical resistance prediction method with a speed dependent form factor. In \textit{Scientific and Methodological Seminar on Ship Hydrodynamics (SMSSH ’88)}, Varna, Bulgaria.
+\item Holtrop, J. and Mennen, G. (1978). A statistical power prediction method. \textit{International Shipbuilding Progress}, 25(290):253–256.
+\item Holtrop, J. and Mennen, G. (1982). An approximate power prediction method. \textit{International Shipbuilding Progress}, 29(335):166–170.
+\item ITTC (2014). \textit{1978 ITTC performance prediction method}. International Towing Tank Conference, Recommended Procedures and Guidelines 7.5-02-03-01.4. Revision 3.
+\item Jensen, G. (1994). Moderne Schiffslinien. In Keil, H., editor, \textit{Handbuch der Werften}, volume XXII, pages 93–110. Schiffahrts-Verlag Hansa.
+\item Papanikolaou, A. (2014). \textit{Ship design – Methodologies of preliminary design}. Springer, Dordrecht, The Netherlands.
+\item Raven, H. (1996). \textit{A solution method for the nonlinear ship wave resistance problem}. PhD thesis, Technical University Delft, Delft, The Netherlands.
+\item Watson, D. (1998). \textit{Practical ship design}. Elsevier Ocean Engineering Book Series. Elsevier Science, Oxford, United Kingdom.
+\end{list}
+
+% ----------------------------------------------------------------------
+%  Self Study Problems
+% ----------------------------------------------------------------------
+\section*{Self Study Problems}
+\addcontentsline{toc}{section}{Self Study Problems}
+
+\begin{enumerate}
+\item Discuss the principal difference between Guldhammer and Harvald’s method for the resistance estimate and Holtrop and Mennen’s method.
+
+\item For a ship design project, the following data is provided:
+\begin{center}
+\small
+\begin{tabular}{|l|r@{\;=\;}l|}
+\hline
+\multicolumn{3}{|c|}{Ship data}\\
+\hline
+length between perpendiculars & $L_{PP}$ & 145.00 m\\ \hline
+length in waterline & $L_{WL}$ & 149.80 m\\ \hline
+molded beam & $B$ & 22.30 m\\ \hline
+molded draft & $T$ & 8.26 m\\ \hline
+block coefficient (based on $L_{PP}$) & $C_B$ & 0.66\\ \hline
+prismatic coefficient (based on $L_{PP}$) & $C_P$ & 0.68\\
+\hline
+\end{tabular}
+\end{center}
+Compute the input values for block coefficient $C_B$ and prismatic coefficient $C_P$ for Holtrop and Mennen’s method.
+
+\item Implement the Holtrop and Mennen method as a program in Python, Matlab, or similar, and test it with the data presented in the last section.
+\end{enumerate}
+
+\end{document}

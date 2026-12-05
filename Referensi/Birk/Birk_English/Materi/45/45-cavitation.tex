@@ -1,0 +1,298 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+% ============================================================================
+%  BAB 45 -- CAVITATION  (satu file untuk seluruh bab)
+%  Isi: judul bab + pengantar + Learning Objectives, Section 45.1 (Cavitation
+%       Phenomenon), 45.2 (Cavitation Inception), 45.3 (Locations and Types of
+%       Cavitation), 45.4 (Detrimental Effects of Cavitation) + References,
+%       Self Study Problems.
+%  Dapat dikompilasi sendiri (XeLaTeX) atau lewat ../../main.tex
+% ============================================================================
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{45}   % aktif hanya jika file ini dikompilasi sendiri
+\cavSetup
+
+% =========================================================================
+%  [00-bab]
+% =========================================================================
+% =========================================================================
+%  BAB 45 -- CAVITATION  (disalin dari 45-572-582.pdf)
+% =========================================================================
+% Nomor bab disamakan dengan PDF sumber (Chapter 45), sehingga \chapter menghasilkan "BAB 45".
+\setcounter{chapter}{44}
+\chapter{Cavitation}
+% Header halaman bab ini (makro global, lihat preamble.tex)
+\hdrBabCavitation
+
+The substance known as water (H$_2$O) exists in three phases: as a liquid (water), solid (ice), or gas (vapor). The sudden transition from its liquid to its gaseous phase is called cavitation. Cavitation may occur in all flows which have high local flow velocities and associated low pressures. In marine systems, propellers and lifting foils especially are subject to the cavitation phenomena. Cavitation may also occur in pumps and piping systems. This chapter discusses the cavitation phenomenon, where it is likely to occur, and which negative effects it can have. Design measures to prevent cavitation are discussed in the following chapter.
+
+\section*{Learning Objectives}
+
+At the end of this chapter students will be able to:
+\begin{itemize}
+  \item explain and identify cavitation
+  \item quantify the likelihood of cavitation with cavitation numbers
+  \item know about detrimental effects of cavitation
+\end{itemize}
+
+% =========================================================================
+%  [01-cavitation-phenomenon]
+% =========================================================================
+\section{Cavitation Phenomenon}
+
+Water (H$_2$O) exists in three different phases:
+\margintitle{Phases of Water}
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=2pt]
+  \item solid as ice,
+  \item liquid as water, and
+  \item gaseous as vapor.
+\end{enumerate}
+
+Which phase is present depends on the combination of temperature and pressure. The relationship is visualized in a phase diagram like the one shown in Figure~\ref{fig:phase}. Solid ice exists for temperatures below freezing (0\,$^{\circ}$C) and (not shown here) at higher temperatures under very high pressure. For temperatures above 0\,$^{\circ}$C ice becomes liquid. If the combination of pressure and temperature falls below the vapor pressure, ice or water turn into vapor. Vapor pressure is also called saturation pressure.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig45-1-phase-diagram}}
+  \caption{Simplified phase diagram of fresh water}
+  \label{fig:phase}
+\end{figure}
+
+\margintitle{Boiling or cavitating?}
+We are interested in the transition from the liquid to the gaseous phase. According to the phase diagram Figure~\ref{fig:phase}, transition from liquid to gaseous phase may happen in two different ways:
+\begin{itemize}
+  \item If temperature is increased at constant pressure, water will change from liquid to vapor. On the phase diagram we move horizontally from left to right. At the standard atmospheric pressure of 101\,325\,Pa, transition from liquid to vapor happens at a temperature of 100\,$^{\circ}$C. This is known as the boiling point. You observe bubbles popping up from the bottom of a saucepan with boiling water. The bubbles burst at the free surface and release the vapor into the air. As mentioned, temperature is considered constant for flow patterns around ships and propellers. Thus this first method of transition from liquid to gas does not apply.
+  \item For constant temperature, the transition into the gaseous phase may be triggered by a drop in pressure. We move vertically in the phase diagram. At the level of the vapor pressure $p_v$, water changes into its gaseous phase. This is called cavitation. Vapor pressure $p_v$ increases with temperature, i.e.\ cavitation is more likely in warm than in cold water.
+\end{itemize}
+
+\margintitle{Cavitation}
+When the pressure in a flow approaches vapor pressure, the fluid vaporizes in an instant. Cavitation is the formation of vapor filled cavities in the liquid. Typically, dissolved air or tiny sand grains serve as nuclei for the bubble. The cavities move along with the flow and collapse when they reach areas with higher ambient pressure. This phenomenon occurs in any hydrodynamic or hydraulic system where low pressure is generated by moving fluids or bodies.
+
+Cavitation is a highly unsteady process and depends on numerous fluid properties and flow features, which makes accurate prediction of cavitation and its impact on performance difficult. This difficulty applies to numerical as well as experimental methods.
+
+% =========================================================================
+%  [02-cavitation-inception]
+% =========================================================================
+\section{Cavitation Inception}
+
+\margintitle{Cavitation number}
+One objective in the design of hydrodynamic systems is the avoidance or at least the delay of cavitation. Cavitation numbers $\sigma$ are used as a measure to quantify the likelihood of cavitation to occur.
+\begin{equation}\label{eq:sigma}
+  \sigma \;=\; \frac{p_0 - p_v}{\tfrac{1}{2}\rho\, v^2}
+\end{equation}
+The numerator $p_0 - p_v$ measures the difference between the static pressure in the flow $p_0$ and the vapor pressure $p_v$. The denominator is the dynamic pressure $q$.
+\begin{equation}\label{eq:q}
+  q \;=\; \tfrac{1}{2}\rho v^2
+\end{equation}
+Cavitation numbers express the resistance of a flow against cavitation. The larger the cavitation number the less likely is cavitation. High static pressure $p_0$ lowers the danger of cavitation (higher cavitation number $\sigma$). This can be achieved by deeply submerging a foil or propeller. High flow velocities increase dynamic pressure which increases the likelihood of cavitation (smaller cavitation number $\sigma$).
+
+\margintitle{Pressure drop}
+Consider the two-dimensional flow of an inviscid fluid around a foil section shown in Figure~\ref{fig:foil}. Two points, A and B, are marked along the same streamline. At point A the fluid has a velocity $v_0$ and a total static pressure $p_0$. According to Bernoulli’s equation (14.25) for steady flow, the sum of total static pressure and dynamic pressure is constant.
+\begin{equation}\label{eq:bernoulli}
+  p_0 + \tfrac{1}{2}\rho v_0^2 \;=\; p_1 + \tfrac{1}{2}\rho v_1^2 \;=\; \text{const.}
+\end{equation}
+At point B on the back side of the foil, velocity $v_1$ will be larger than $v_0$, and, as a consequence, the pressure $p_1$ smaller than $p_0$.
+
+The drop in pressure $\Delta p$ between points A and B is given by
+\begin{equation}\label{eq:dp}
+  \Delta p \;=\; p_1 - p_0 \;=\; \tfrac{1}{2}\rho\bigl(v_0^2 - v_1^2\bigr)
+\end{equation}
+In this case, pressure decreases from A and B, and the drop in pressure $\Delta p$ is negative. Rewriting the left part of the Equation (\ref{eq:dp}) above yields:
+\begin{equation}\label{eq:p1}
+  p_1 \;=\; p_o + \Delta p
+\end{equation}
+Increasing the angle of attack $\alpha$ will lower the pressure $p_1$ further and $|\Delta p(\alpha_2)| > |\Delta p(\alpha_1)|$ when $\alpha_2 > \alpha_1$. It may happen that $\Delta p$ becomes equal to $-p_0$, and the pressure at point B reaches zero.
+\begin{equation}\label{eq:p1zero}
+  p_1 \;=\; p_0 + \Delta p \;=\; p_0 - p_0 \;=\; 0 \qquad \text{for } \Delta p = -p_0
+\end{equation}
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig45-2-foil-pressure}}
+  \caption{Flow around a cavitating foil section and the associated pressure distribution for back (upper) and face (lower) side}
+  \label{fig:foil}
+\end{figure}
+
+This is a theoretical limit. The pressure at point B cannot fall below zero as water does not support tension. The flow will break down with the formation of cavities. In practice this will already happen when the vapor pressure or saturation pressure $p_v > 0$ is reached:
+\begin{equation}\label{eq:p1v}
+  p_1 \;=\; p_v \;=\; p_0 + \Delta p \qquad \text{for } \Delta p = -p_0 + p_v
+\end{equation}
+or
+\begin{equation}\label{eq:incept}
+  \Delta p \;=\; p_v - p_0 \;=\; -(p_0 - p_v) \qquad \text{cavitation inception}
+\end{equation}
+The vapor pressure $p_v$ at which the fluid changes its phase is temperature dependent. Values have been provided earlier in Chapter~3.
+
+Division by the dynamic pressure $q$ (\ref{eq:q}) renders Equation (\ref{eq:incept}) dimensionless:
+\begin{equation}\label{eq:inceptnd}
+  \frac{\Delta p}{q} \;=\; \frac{-(p_0 - p_v)}{q} \qquad \text{cavitation inception}
+\end{equation}
+The absolute value of the right-hand side is equal to the cavitation number $\sigma$. $p_0$ is the total static pressure, and $q = \tfrac{1}{2}\rho v_0^2$ represents the inflow.
+
+\margintitle{Cavitation inception}
+The cavitation number $\sigma$ characterizes the flow’s resistance to cavitation. If the negative change of pressure becomes larger than the cavitation number, cavitation will occur.
+\begin{equation}\label{eq:inceptcond}
+  -\frac{\Delta p}{q} \;>\; \sigma \qquad \text{cavitation inception}
+\end{equation}
+This cavitation inception is indicated in Figure~\ref{fig:foil} for an example value of $\sigma = 1.2$. Cavitation bubbles will appear and grow in the region with
+\[
+  -C_p \;>\; \sigma \;=\; 1.2
+\]
+The cavities will stretch downstream of this region but will begin to collapse due to the increased pressure outside of the cavity.
+
+\margintitle{Free stream cavitation number}
+The ability of a flow to withstand cavitation depends on the combination of static pressure $p_0$ and flow velocity. High static pressure $p_0$ will lower the danger of cavitation inception. High velocity will increase the risk of cavitation. Both quantities may vary substantially within a given flow regime. A suitable combination of static pressure and velocity must be selected to define the cavitation number which is characteristic for the flow. Common choices are the free stream cavitation number and the propeller cavitation number. The free stream cavitation number $\sigma_0$ is formed with the uniform flow speed $v_0$ of the far field and the total static pressure at the depth $h$ of the considered object.
+\begin{equation}\label{eq:sigma0}
+  \sigma_0 \;=\; \frac{p_A + \rho\, g\, h - p_v}{\tfrac{1}{2}\rho\, v_0^2}
+\end{equation}
+Note that the atmospheric pressure $p_A$ in Equation (\ref{eq:sigma0}) is usually the larger part of the total static pressure.
+
+\margintitle{Propeller cavitation number}
+Velocity at propeller blades are functions of speed of advance $v_A$ and rate of revolution $n$. The latter creates a transverse flow speed which linearly increases with growing distance from the shaft center. Highest flow speeds are encountered at the blade tips. Since most of the thrust is created over a region near the radius $r/R = 0.7$, the 70\% radius is often used to calculate a representative flow speed $v_1$.
+\begin{equation}\label{eq:v1-b45}
+  v_1 \;=\; \sqrt{v_A^2 + (\pi\, n\, 0.7D)^2}
+\end{equation}
+Submergence also varies considerably over the diameter of the propeller since its axis is more or less horizontal. Submergence will be smallest for a blade in 12 o’clock position, and cavitation always appears first at the blade in upright position. In most cases submergence of the propeller shaft $h_0$ forms the basis to compute the static pressure but other definitions have been used in the relevant literature. The propeller cavitation number $\sigma_b$ is defined as
+\begin{equation}\label{eq:sigmab}
+  \sigma_b \;=\; \frac{p_A + \rho g h_0 - p_v}{\tfrac{1}{2}\rho\bigl(v_A^2 + (\pi\, n\, 0.7D)^2\bigr)}
+\end{equation}
+We will come back to this in the next chapter to select propeller characteristics which minimize or prevent cavitation.
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig45-3-cavitation-types}}
+  \caption{Locations and common types of cavitation}
+  \label{fig:types}
+\end{figure}
+
+% =========================================================================
+%  [03-locations-types]
+% =========================================================================
+\section{Locations and Types of Cavitation}
+
+Cavitation is identified by visual appearance and location. Figure~\ref{fig:types} depicts common types of cavitation for a four bladed propeller.
+
+\margintitle{Tip vortex and hub vortex cavitation}
+The highest flow velocities occur near the tip of the propeller blades and especially in the tip vortex. At first, only a portion of the tip vortex of the blade in upright position will cavitate because pressure has dropped to vapor pressure level. The cavitation will occur on each blade passing through the twelve o’clock position and vanish again until the next blade passes through. If flow speeds increase further, tip vortex cavitation will start at all blade tips and persist for sometimes several rotations until decreasing velocities cause the cavitation bubbles to collapse further downstream (see Figure~\ref{fig:tipbubble}). Vortices are also shed from the root of each blade. The root vortices combine into a single hub vortex. If the pressure in the hub vortex drops to vapor pressure, a continuous string of cavitation bubbles will appear behind the hub. Hub vortex cavitation is not visible in the photo shown in Figure~\ref{fig:tipbubble}. The propeller is mounted in open water condition with the propeller dynamometer downstream of the propeller which disrupts the hub vortex.
+
+\setcounter{figure}{3}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig45-4-tip-vortex-bubble}}
+  \caption{Open water test of five-bladed model propeller in a cavitation tunnel; tip vortex and bubble cavitation}
+  \label{fig:tipbubble}
+\end{figure}
+
+\margintitle{Bubble and cloud cavitation}
+As the cavitation pattern develops, pressure will also drop on the back (suction) side of the blades and cavitation bubbles appear. At first, individual bubbles can be identified as they pop up and collapse pretty soon downstream. Figure~\ref{fig:tipbubble} shows bubble cavitation on the back of the blade. Near the tip of the blades, groups of bubbles form clouds that are washed downstream. These intermittent congregations of bubbles are called cloud cavitation.
+
+\margintitle{Sheet cavitation}
+Figure~\ref{fig:types} shows sheet cavitation on the blades in twelve and three o’clock position. Sheet cavitation develops when the pressure drops below vapor pressure over a whole stretch of the leading edge of a blade. It starts near the tip and grows as flow speeds increase and pressure decreases toward the hub and across the blade chord. Due to the smaller static pressure, sheet cavitation extends over a larger area on the blade in 12 o’clock position compared to other blades. Shown is an approximately 10\% coverage of the blade surface. This is arguably the worst condition still acceptable for continuous operations. If cavitation is unavoidable, naval architects aim to restrict sheet cavitation patterns to less than 5\% as shown on the blade in three o’clock position.
+
+\margintitle{Propeller--hull cavitation}
+Vessels with relatively large propellers, which leave only a minimum of clearance between blade tip and hull, sometimes experience propeller--hull cavitation. A vortex forms briefly between blade tip and adjacent hull surfaces. If the pressure is low enough, the vortex cavitates like the tip vortices. This highly unsteady process leads to increased noise and vibrations.
+
+\setcounter{figure}{4}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig45-5-sheet-cavitation}}
+  \caption{Open water test of five-bladed model propeller in a cavitation tunnel; propeller blades completely covered in sheet cavitation}
+  \label{fig:sheet}
+\end{figure}
+
+\margintitle{Face cavitation}
+Cavitation is mostly seen on the suction side of the blade. However, face cavitation may occur, if the angle of attack of the blade section becomes negative. This often happens when the propeller rate of revolution is winding down but the ship is still going forward close to its original speed. The same effect may occur on controllable pitch propellers when they are operated in off-design conditions.
+
+\margintitle{Fully cavitating propellers}
+Cavitation is a problem for all propellers with high loading (high thrust and small diameter) or high velocities (high ship speed and /or high rate of revolution). As a rule of thumb: if your vessel goes faster than 35 knots you will not be able to avoid cavitation. Figure~\ref{fig:sheet} shows a propeller which is fully cavitating. All blades are completely engulfed in sheet cavitation. Serious degradation of performance is to be expected. Propellers designed for this operating condition have blade sections with a sharp leading edge and a blunt trailing edge. This arrangement creates a stable sheet cavitity over the whole chord which collapses downstream of the foil and thus avoids blade erosion.
+
+% =========================================================================
+%  [04-detrimental-effects]
+% =========================================================================
+\section{Detrimental Effects of Cavitation}
+
+\margintitle{Detrimental effects}
+Cavitation has several negative effects. Lifting foils, pumps, and propellers will experience:
+\begin{itemize}
+  \item loss of lift force, thrust, and efficiency
+  \item vibrations and noise
+  \item destruction of blades due to erosion
+\end{itemize}
+
+\margintitle{Loss of thrust and efficiency}
+In the open water diagram of the propeller effects of cavitation become first visible at lower advance ratios where the propeller loading is high. A distinct loss of thrust is observed. Although torque is decreasing as well, thrust drops faster and results in a loss of propeller efficiency (Figure~\ref{fig:thrust}). Initially this does not affect the peak efficiency of the propeller. However, with decreasing cavitation number, effects of cavitation spread over larger portions of the propeller blade and affect the working conditions at higher advance ratios $J$. Eventually loss of thrust in the whole operating range will cause a significant drop in peak propeller efficiency.
+
+\setcounter{figure}{5}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig45-6-thrust-loss}}
+  \caption{Loss of thrust and efficiency due to cavitation}
+  \label{fig:thrust}
+\end{figure}
+
+\margintitle{Noise}
+Cavitation can actually be heard before it is visible. Imagine the sound of pebbles hitting a hard surface. As cavitation intensifies, a persistent crackling noise can be heard. Noise itself is of concern for naval vessels. Skilled sonar operators may use the cavitation noise to identify classes of vessels. Today, naval architects should also consider the environmental impact of noise especially its effects on marine mammals.
+
+\margintitle{Vibrations}
+The highly unsteady nature of cavitation with constant production and collapses of cavities creates high pressure shock waves which are capable of exciting propeller blades, rudder, and nearby hull plating to measurable vibrations. This adds to the signature of a vessel, creates discomfort for crew and passengers, and may lead to fatigue damage in the long term.
+
+\margintitle{Erosion}
+The mechanisms leading to erosion of fairly strong materials are still subject of ongoing research. Damage occurs when cavitation bubbles collapse, not when they are created. Two mechanisms have been identified:
+\begin{itemize}
+  \item micro-jets and
+  \item high pressure shock waves
+\end{itemize}
+
+\setcounter{figure}{6}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig45-7-bubble-life}}
+  \caption{Life of cavitation bubble}
+  \label{fig:bubble}
+\end{figure}
+
+Figure~\ref{fig:bubble} pictures the short life of a cavitation bubble. It starts with a nucleus moving into an area of pressure equal to the vapor pressure. Air dissolved in the fluid or small solid particles may serve as nuclei. Water surrounding the nucleus evaporates and a cavitation bubble is formed. The bubble is filled with vapor at saturation pressure and grows as long as the pressure stays low. Once the bubble moves into an area with increasing pressure it collapses. Slow motion pictures revealed that the bubbles fold inward which creates a high pressure micro water jet. The water jet is strong enough to break material out of propeller blades and foils. Very hard and polished materials are less susceptible to damage but persistent cavitation will eventually destroy all materials typically used in shipbuilding. The collapsing bubbles also emit high pressure shock waves with short term pressure peaks of several thousand atmospheres. The pressure waves produce the crackling noise and may cause elastic and plastic deformations on propeller blades and hull plating.
+
+Cavitation is still a field of ongoing research. Numerous conference proceedings and a couple of textbooks are available for further study. The book by Franc and Michel (2004) may serve as a starting point for a more scientific discussion of cavitation and the dynamics of cavitation bubbles. In the next chapter, we discuss simple design measures to prevent cavitation under normal operating conditions.
+
+\subsection*{References}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Franc, J.-P.\ and Michel, J.-M.\ (2004). \textit{Fundamentals of cavitation}. Fluid Mechanics and Its Applications (Book 76). Kluwer Academic Publishers, Dordrecht, The Netherlands. ISBN 978-1402022326.\par}
+
+% =========================================================================
+%  [05-self-study-problems]
+% =========================================================================
+\section*{Self Study Problems}
+
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Explain in your own words the difference between boiling and cavitation.
+  \item Discuss the effect of submergence and flow speed on the ability of a flow to withstand cavitation.
+  \item Which areas of a hydrofoil are likely to cavitate?
+  \item Summarize the negative effects of cavitation.
+  \item A propeller is operating under the following conditions.
+\end{enumerate}
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\hline
+\multicolumn{2}{c}{\textbf{Propeller data}}\\
+\hline
+propeller diameter & $D = 3.210$ m\\
+rate of revolution & $n = 160.00$ rpm\\
+speed of advance & $v_A = 9.120$ m/s\\
+shaft submergence & $h_0 = 2.900$ m\\
+standard air pressure & $p_A = 1013.250$ hPa\\
+gravitational acceleration & $g = 9.807$ m/s$^2$\\
+salt water temperature & $t_W = 15.000$\,$^{\circ}$C\\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{enumerate}[label={},leftmargin=1.8em]
+  \item Compute the propeller cavitation number $\sigma_b$ according to Equation (\ref{eq:sigmab}).
+\end{enumerate}
+
+\end{document}

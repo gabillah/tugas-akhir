@@ -1,0 +1,865 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{31}
+\babSetup
+
+\setcounter{chapter}{30}
+\chapter{Resistance Estimates -- Guldhammer and Harvald's Method}
+\hdrBab{31}
+
+Data on resistance and powering requirements are required in the ship design process long before a model test can be conducted. Therefore, methods have been developed which allow the naval architect to estimate resistance and powering requirements based on ship speed and a few principal geometric characteristics. Traditionally, data of model tests with systematically varied hull forms and resulting design charts have been used. However, the advent of the personal computer has mostly replaced these with formulas derived from regression analysis of vast sets of model test and trial data. As an example for such a method, this chapter illustrates a resistance estimate which was originally developed by Guldhammer and Harvald (1974) and later amended in collaboration with other researchers (Andersen and Guldhammer, 1986; Kristensen and Lützen, 2012).
+
+\section*{Learning Objectives}
+
+At the end of this chapter students will be able to:
+\begin{itemize}
+  \item understand the basics of resistance estimates
+  \item program and apply Guldhammer and Harvald's method
+  \item study the relationships between main particulars and calm water resistance
+\end{itemize}
+
+\section{Historical Development}
+
+One of the earliest attempts to compare and predict performance of ships is based on the admiralty coefficient:
+\margintitle{Admiralty coefficient}
+\begin{equation}
+  A_C = \frac{\Delta^{2/3} v_S^3}{P}
+\end{equation}
+In order to estimate the effective power $P_E = R_T v_S$ for a new ship design, the admiralty coefficient of a \emph{very} similar ship is multiplied by the third root of displacement $\Delta$ squared and the design speed $v_S$ cubed, i.e.\ $P_E = \sqrt[3]{\Delta^2}\, v_S^3\, A_C$.
+
+Unfortunately, admiralty coefficients $A_C$ are dimensional and their values depend on the units used. Harvald (1983) suggests the following formula for preliminary design:
+\begin{equation}
+  A_C = 3.7 \left(\sqrt{L} + \frac{75}{v_S}\right)
+\end{equation}
+Here, length of the ship $L$ is entered in meter and the speed $v_S$ in meter per second. The power is obtained in kilowatt, if the displacement $\Delta$ is entered in metric tons, i.e.\ $1\text{ t} = 1000\text{ kg}$. As ship length $L$ the length in waterline $L_{WL}$ is applied for vessels without a bulbous bow, and length over wetted surface $L_{OS}$ is used for vessels with bulbous bow.
+
+Admiralty coefficients capture fundamental relationships between speed, size of the vessel, and the power required to move them. Due to the simplicity of the formula (31.1), power estimates are only good for ships with similar geometry and speed and the results encompass high uncertainty. If at all, they should be used only as a rough first estimate.
+
+With Froude's hypothesis and the availability of model testing facilities, naval architects could analyze the resistance of an existing hull form. Obviously, it is desirable to predict the resistance in advance to eliminate impractical hull forms before time consuming model tests are conducted. Early on in the 20th century, model basins developed basic hull designs and then systematically varied important geometric characteristics like the prismatic coefficient $C_P$, position of the longitudinal center of buoyancy $LCB$, beam--draft ratio, and more.
+\margintitle{Systematic series}
+
+Already in 1906 the Experimental Model Basin, which became later known as the David Taylor Model Basin, developed a parent hull model from the lines of the British cruiser Leviathan. 38 models were derived from this hull and tested to explore the effect of the prismatic coefficient on resistance. Over the following five decades more parent hulls and overall more than 200 models were added to the data base which is referred to as Taylor Standard Series. Like the model basin he founded, the Taylor Standard Series is named after Admiral David W. Taylor (*1864 -- \dag 1920), naval architect, engineer, and Chief Constructor of the United States Navy during World War I. With the continuous improvement of model testing procedures, the data have been reanalyzed and published by Gertler (1954) as residuary resistance curves based on the Schoenherr friction line Equation (13.29).
+\margintitle{Taylor standard series}
+
+In the 1950s, a new series was developed for merchant vessels covering a wide range of block coefficients. It became known as Series 60, and the data have been widely used in ship design (Todd, 1963). Several other systematic series exist, some of which address specific ship types like trawlers and high speed planing boats (Lewis, 1988). All series provide useful insight into the relationships between resistance and key geometric characteristics. However, most of the series are decades old and do not reflect modern hull designs.
+\margintitle{Series 60}
+
+Some series data are available as regression formulas, but most are only available as charts that do not fit very well into today's computerized engineering work flow. Over the past 40 years several researchers have developed resistance estimates which condensed the results of available model test and ship trial data into relatively simple formula which are easily programmed. Three of these that are applicable to displacement type vessels are discussed in this book. As a first example, the following section presents the method by Guldhammer and Harvald (1974) in its latest form. Methods by Holtrop and Mennen (1982) and Hollenbach (1999) are described in some detail after we have covered ship propulsion and propeller selection.
+\margintitle{Estimates based on regression}
+
+\begin{table}[H]
+  \centering
+  \caption{Range of parameters suitable for Guldhammer and Harvald's method}
+  \begin{tabular}{lccc}
+    \toprule
+    \multicolumn{4}{c}{\textbf{Permissible range of main dimensions}} \\
+    \multicolumn{1}{c}{\textbf{Parameter}} & \textbf{Symbol} & \textbf{Unit} & \textbf{Range} \\
+    \midrule
+    ship speed & $v$ & [m/s] & $Fr < 0.33$ \\
+    length-beam ratio & $L/B$ & [--] & $5.0 \dots 8.0$ \\
+    block coefficient & $C_B$ & [--] & $0.55 \dots 0.85$ \\
+    length-displacement ratio & $M = L/\sqrt[3]{V}$ & [--] & $4.0 \dots 6.0$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Guldhammer and Harvald's Method}
+
+The method was developed in the late 60s and early 70s when most ships did not yet have a bulbous bow. In later publications, Harvald (1983) and Andersen and Guldhammer (1986) updated the procedure and introduced a \emph{computation length} $L$ which made the method applicable to ships with bulbous bows. Andersen and Guldhammer (1986) provide regression formulas to replace the traditional $C_R$-charts and extend the method to include powering estimates. The regression formulas are the basis for this section, as they are more applicable to today's computerized work flow than H.E. Guldhammer and S.A. Harvald's original design charts. However, the design charts provide an important tool to perform basic error checks during implementation.
+\margintitle{Origin and computerization}
+
+In addition, more recent updates reported by Kristensen and Lützen (2012) are referenced. The report provides formulas for wetted surfaces of common vessel types and an updated bulbous bow correction for the residuary resistance, which promises to give more accurate results for modern hull forms. Kristensen and Lützen (2012) also include additional regression formulas for the residuary resistance of ships with high prismatic coefficient $C_P$.
+\margintitle{Updates to the method}
+
+\subsection{Applicability}
+
+The method of Guldhammer and Harvald is applicable to single and twin screw displacement type vessels. Based on the regression formulas provided by Andersen and Guldhammer (1986) for the residuary resistance, limits of application for the method are shown in Table 31.1. The original charts allow predictions for velocities up to Froude number $Fr = 0.45$.
+\margintitle{Single and twin screw vessels}
+
+\subsection{Required input}
+
+Guldhammer and Harvald's method requires only the hull form parameters listed in Table 31.2. A special computation length $L$ plays a prominent role for modern hull forms.
+\margintitle{Input}
+
+\begin{table}[H]
+  \centering
+  \caption{Required and optional input parameters for Guldhammer and Harvald's method}
+  {\small\setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}lcl@{}}
+    \toprule
+    \multicolumn{1}{c}{\textbf{Parameter}} & \textbf{Symbol} & \multicolumn{1}{c}{\textbf{Remarks}} \\
+    \midrule
+    \multicolumn{3}{c}{required parameters} \\
+    \midrule
+    length between perpendiculars & $L_{PP}$ & \\
+    length of aft overhang in waterline & $L_{\text{aft}}$ & usually $L_{WL} = L_{PP} + L_{\text{aft}}$ \\
+    extension of $S$ beyond fore perpend. & $L_{\text{fore}}$ & \\
+    computation length & $L$ & total extension of wetted surface (usually \\
+     & & equal to $L_{OS}$) \\
+    maximum molded beam in waterline & $B$ & \\
+    molded draft & $T$ & \\
+    block coefficient & $C_B$ & or volumetric displacement $V$ \\
+    prismatic coefficient & $C_P$ & or midship section area $A_M$ \\
+    transverse cross section area of bulb & $A_{BT}$ & at forward perpendicular FP \\
+    \midrule
+    \multicolumn{3}{c}{optional parameters} \\
+    \midrule
+    propeller diameter & $D_P$ & for propulsion analysis \\
+    longitudinal center of buoyancy & $LCB$ & or assume optimum position \\
+    wetted surface (hull+rudder) & $S$ & \\
+    wetted surface of appendages & $S_{APP}$ & bilge keels, stabilizer fins, bossings, etc. \\
+    form factors for fore and aft body & $F_F, F_A$ & $-3 \leq F_A, F_F \leq +3$ \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig31-1-midship-computation-length}}
+  \caption{Definition of the midship section and the computational length $L$ for Guldhammer and Harvald's resistance estimate (Andersen and Guldhammer, 1986)}
+  \label{fig:31-1}
+\end{figure}
+
+Before 1970, the longitudinal extension of a submerged hull was usually equal to its length in the waterline $L_{WL}$. Therefore, the waterline length often served as basis for resistance computations. However, with the introduction of bulbous bows, submerged volume is stretched over a longer length. The increased length has to be considered in the resistance estimate. Andersen and Guldhammer (1986) called it the computation length $L$ (see Figure 31.1). It is used as reference length throughout the method described here.
+\margintitle{Computation length}
+
+For most modern ships, the computation length will be equal to the length over wetted surface $L_{OS}$. It is derived from the length between perpendiculars $L_{PP}$ by adding the length $L_{\text{fore}}$ of the additional wetted parts protruding forward of the forward perpendicular FP (mostly for bulbous bows) and the length $L_{\text{aft}}$ of wetted surface extending past the aft perpendicular AP.
+\begin{equation}
+  L = L_{PP} + L_{\text{aft}} + L_{\text{fore}}
+\end{equation}
+$L_{\text{aft}}$ is positive, if the submerged hull extends \emph{aft} of the aft perpendicular. $L_{\text{fore}}$ is positive, if the submerged hull extends \emph{forward} of the fore perpendicular. In unusual cases, $L_{\text{fore}}$ or $L_{\text{aft}}$ may be negative.
+
+If the length in waterline or the aft overhang are unknown, Kristensen and Lützen (2012) suggest to use the following relationships:
+\begin{equation}
+  \begin{aligned}
+    L_{WL} &= 1.02\, L_{PP} \quad \text{for tanker and bulk carriers} \\
+    L_{WL} &= 1.01\, L_{PP} \quad \text{for container ships}
+  \end{aligned}
+\end{equation}
+
+Guldhammer and Harvald (1974) assumed that the waterline extends about 3\% of $L_{PP}$ aft of the aft perpendicular AP. Therefore, midship was located 48.5\% of the length in waterline $L_{WL}$ aft of the foremost point of displacement (originally equal to FP). Within the method, this definition of midship location is kept for vessels with bulbous bow. Nowadays, the foremost point of displacement is the tip of the bulb. As a result, the midship location moves forward of the usual position at $L_{PP}/2$ (see Figure 31.1).
+\margintitle{Definition of midship location}
+
+Consequently, the longitudinal location of the center of buoyancy has to be stated with respect to the midship position as defined by Andersen and Guldhammer (1986).
+\margintitle{Longitudinal center of buoyancy}
+
+If the position of the center of buoyancy is given as length $LCB_0$ with respect to the traditional midship position ($L_{PP}/2$), its location with respect to Guldhammer's midship definition is
+\begin{equation}
+  LCB = LCB_0 - 0.015 L_{PP} + 0.485 L_{\text{aft}} - 0.515 L_{\text{fore}}
+\end{equation}
+Obviously, all quantities have the dimension of the selected length unit. The equation in Andersen and Guldhammer (1986) corresponding to Equation (31.5) has a misprint: $0.15\, L_{PP}$ instead of $0.015\, L_{PP}$. Note that in contrast to Andersen and Guldhammer (1986), a positive $LCB$ indicates that the center of buoyancy is \emph{forward} of midships throughout this book.
+
+In early design stages, the wetted surface $S$ is often not yet known. Andersen and Guldhammer (1986) suggest Mumford's formula (31.6) but it is likely to underpredict the wetted surface of modern ship hulls with bulbous bow.
+\margintitle{Wetted surface}
+\begin{equation}
+  \begin{aligned}
+    S &= 1.025\, L_{PP} \left(C_B\, B + 1.7\, T\right) \\
+      &= 1.025 \left(\frac{V}{T} + 1.7\, L_{PP}\, T\right) \qquad \text{Mumford's formula}
+  \end{aligned}
+\end{equation}
+
+Kristensen and Lützen (2012) modified the constants in Mumford's formula to improve the wetted surface prediction for modern hull forms. The formulas employ the length in waterline instead of the length between perpendiculars.
+\begin{equation}
+  \begin{aligned}
+    S &= 0.99 \left(\frac{V}{T} + 1.9\, L_{WL}\, T\right) \quad \text{bulk carriers, tankers, vessels with high } C_B \\
+    S &= 0.995 \left(\frac{V}{T} + 1.9\, L_{WL}\, T\right) \quad \text{container ships (vessels with low to medium } C_B\text{)}
+  \end{aligned}
+\end{equation}
+\begin{equation}
+  \begin{aligned}
+    S &= 1.53 \left(\frac{V}{T} + 0.55\, L_{WL}\, T\right) \quad \parbox[t]{6.5cm}{twin screw ships (Ro-Ro vessels) with open shaft lines} \\
+    S &= 1.2 \left(\frac{V}{T} + 1.5\, L_{WL}\, T\right) \quad \parbox[t]{6.5cm}{twin skeg ships (Ro-Ro vessels with twin rudders)} \\
+    S &= 1.11 \left(\frac{V}{T} + 1.7\, L_{WL}\, T\right) \quad \text{double ended ferries}
+  \end{aligned}
+\end{equation}
+
+Kristensen and Lützen (2012) also provide two useful equations to estimate the change in wetted surface for changes in draft. Assuming that the wetted surface $S_1$ at draft $T_1$ is known, the wetted surface $S_2$ at draft $T_2$ is approximately equal to
+\begin{equation}
+  \begin{aligned}
+    S_2 &= S_1 + 2.0 (T_2 - T_1)(L_{WL} + B) \quad \text{tanker, bulk carrier} \\
+    S_2 &= S_1 + 2.4 (T_2 - T_1)(L_{WL} + B) \quad \text{container ships}
+  \end{aligned}
+\end{equation}
+
+\subsection{Resistance estimate}
+
+Within the resistance estimation method by Guldhammer and Harvald the total resistance coefficient is defined as
+\margintitle{Total resistance}
+\begin{equation}
+  C_T = C_R + C_F' + C_A + C_{AA} + \left[C_{AS}\right]
+\end{equation}
+$C_R$ is the residuary resistance coefficient. The frictional resistance coefficient $C_F'$ is based on the ITTC 1957 model--ship correlation line augmented by the effect of appendage surfaces not included in the wetted surface $S$. $C_A$ stands for a combined correlation and roughness allowance. As usual, $C_{AA}$ is the air resistance coefficient. The steering resistance coefficient $C_{AS}$ originally included in Equation (31.10) has been dropped by Kristensen and Lützen (2012).
+
+All resistance coefficients have been rendered dimensionless by division with the dynamic pressure $\frac{1}{2}\rho v^2$ and the wetted surface $S$ of the hull at rest. Therefore, the total resistance is computed as usual:
+\begin{equation}
+  R_T = \frac{1}{2}\rho v^2 S\, C_T
+\end{equation}
+
+\subsubsection*{Residuary resistance}
+
+Key to all resistance estimates is the derivation of wave or residuary resistance. The method does not employ a form factor, hence, the residuary resistance coefficient $C_R$ is used. In Guldhammer and Harvald's method, it is a function of Froude number $Fr$, prismatic coefficient $C_P$, and the length--displacement ratio (31.12).
+\margintitle{Residuary resistance}
+\begin{equation}
+  M = \frac{L}{\sqrt[3]{V}}
+\end{equation}
+For consistency, the prismatic coefficient $C_P$ should be computed on the basis of the computation length $L$.
+
+Guldhammer and Harvald (1974) provided charts for $C_R$ similar to the ones shown in Figures 31.5 and 31.6. Charts are selected based on the length--displacement ratio $M$, and values for $C_R$ read from the curve with the correct prismatic coefficient $C_P$ as a function of Froude number $Fr$.
+\margintitle{Residuary resistance charts}
+
+In order to accommodate today's computerized work flow, Andersen and Guldhammer (1986) provided regression formulas for $C_R$ which replace the charts. The example charts have been redrawn based on the regression formula (31.13). They represent the original charts fairly well. Although for Froude numbers above 0.3 and higher prismatic coefficients ($C_P > 0.7$), resistance coefficients tend to be larger as found in the original charts, Andersen and Guldhammer (1986) state that the regression formulas for $C_R$ are usable for Froude numbers smaller than $Fr < 0.33$. Consequently, curves for $Fr > 0.33$ are printed in light gray in Figures 31.5 and 31.6. For higher Froude numbers, the original charts should be consulted which provide residuary resistance coefficients up to $Fr = 0.45$ (Guldhammer and Harvald, 1974).
+\margintitle{Residuary resistance formula}
+
+Andersen and Guldhammer (1986) stated the following regression formula for a standard residuary resistance coefficient $C_{R_{\text{std}}}$:
+\margintitle{$C_{R_{\text{std}}}$ value for standard form}
+\begin{equation}
+  10^3 C_{R_{\text{std}}} = E + G + H + K
+\end{equation}
+The four contributions depend on Froude number $Fr$, length--displacement ratio $M$, and prismatic coefficient $C_P$:
+\begin{equation}
+  E = \left(A_0 + 1.5 Fr^{1.8} + A_1 Fr^{N_1}\right) \left[0.98 + \frac{2.5}{(M - 2)^4}\right] + (M - 5)^4 (Fr - 0.1)^4
+\end{equation}
+with variables
+\begin{align*}
+  A_0 &= 1.35 - 0.23\, M + 0.012\, M^2 & A_1 &= 0.0011\, M^{9.1} \\
+  N_1 &= 2\, M - 3.7 & M &= \frac{L}{\sqrt[3]{V}}
+\end{align*}
+\begin{equation}
+  G = \frac{(7 - 0.09\, M^2)(5\, C_P - 2.5)^2}{\left[600(Fr - 0.315)^2 + 1\right]^{1.5}}
+\end{equation}
+\begin{align}
+  H &= \mathrm{e}^{H_1} \qquad \text{with } H_1 = 80\left[Fr - (0.04 + 0.59\, C_P) - 0.015(M - 5)\right] \\
+  K &= 180\, Fr^{3.7}\, \mathrm{e}^{(20\, C_P - 16)}
+\end{align}
+
+The residuary resistance coefficient $C_{R_{\text{std}}}$ is valid only for what was considered a standard hull form in the 1960s:
+\margintitle{Standard hull form}
+\begin{enumerate}
+  \item beam--draft ratio of $B/T = 2.5$
+  \item location of $LCB$ at its optimal position (see later)
+  \item no bulbous bow
+  \item no appendages like bossings, struts, etc.
+\end{enumerate}
+
+For ship hulls that deviate from the standard shape, five corrections have been introduced by Guldhammer and Harvald (1974):
+\margintitle{$C_R$ corrections}
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\columnwidth]{\subfix{figure/fig31-2-optimum-lcb}}
+  \caption{Guidance for the optimum location of $LCB$ as a function of Froude number $Fr$. Here, negative $LCB$ values indicate a location aft of midship}
+  \label{fig:31-2}
+\end{figure}
+
+\begin{enumerate}
+  \item $\Delta C_{R(B/T)}$ for beam--draft ratios other than 2.5
+  \item $\Delta C_{R(LCB)}$ for $LCB$ positions deviating from optimum
+  \item $\Delta C_{R(\text{form})}$ for section shapes at bow and stern that deviate from normal hull forms
+  \item $\Delta C_{R(\text{bulb})}$ for bulbous bows
+  \item $\Delta C_{R(\text{app})}$ for appendages other than the typical single rudder and bilge keels
+\end{enumerate}
+
+The adjusted residuary resistance coefficient will be
+\begin{equation}
+  \begin{aligned}
+    C_R &= C_{R_{\text{std}}} + \Delta C_{R(B/T)} + \Delta C_{R(\text{form})} + \Delta C_{R(\text{bulb})} \\
+        &\qquad + \Delta C_{R(LCB)} + \Delta C_{R(\text{app})}
+  \end{aligned}
+\end{equation}
+
+For vessels with $B/T \neq 2.5$ a simple speed independent correction is applied.
+\margintitle{Beam--draft ratio correction}
+\begin{equation}
+  10^3 \Delta C_{R(B/T)} = 0.16 \left(\frac{B}{T} - 2.5\right)
+\end{equation}
+
+In their original work, Guldhammer and Harvald (1974) provided two charts to estimate a correction for $LCB$-locations which deviate from the presumed optimum. This correction bears considerable uncertainties, and Kristensen and Lützen (2012) suggest to drop it altogether. For the sake of completeness, we detail the procedure outlined in Andersen and Guldhammer (1986).
+\margintitle{Longitudinal center of buoyancy correction}
+
+Figure 31.2 provides an $LCB$-location corridor which is considered optimal for a given design speed. A regression formula for the mean line is reported in Andersen and Guldhammer (1986). The formula below has an additional minus sign, reflecting the convention that a positive $LCB$ is \emph{forward} of midships.
+\margintitle{Standard $LCB$}
+\begin{equation}
+  LCB_{\text{std}}(Fr) = -(0.44 Fr - 0.094)\, L
+\end{equation}
+
+\begin{table}[H]
+  \centering
+  \caption{Bulbous bow corrections to the standard residuary resistance coefficient (Andersen and Guldhammer, 1986)}
+  \begin{tabular}{ccccccccc}
+    \toprule
+    $C_P$ & $Fr$ & $0.15$ & $0.18$ & $0.21$ & $0.24$ & $0.27$ & $0.30$ & $0.33$ \\
+    \midrule
+    $0.5$ & \multirow{4}{*}{$\Delta C_{R(\text{table})}$} & $+0.2$ & $+0.2$ & $+0.2$ & $0.0$ & $-0.2$ & $-0.4$ & $-0.4$ \\
+    $0.6$ & & $+0.2$ & $+0.2$ & $+0.2$ & $0.0$ & $-0.2$ & $-0.3$ & $-0.3$ \\
+    $0.7$ & & $+0.2$ & $+0.2$ & $0.0$ & $-0.2$ & $-0.3$ & $-0.3$ & $-0.3$ \\
+    $0.8$ & & $+0.1$ & $0.0$ & $-0.2$ & $-0.2$ & $-0.2$ & $-0.2$ & $-0.2$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Based on the actual longitudinal center of buoyancy location $LCB_{\text{actual}}$ of the ship project, the relative deviation from the standard value for each speed is determined:
+\begin{equation}
+  \Delta LCB(Fr) = \frac{LCB_{\text{actual}} - LCB_{\text{std}}(Fr)}{L}
+\end{equation}
+The actual $LCB_{\text{actual}}$ is of course considered constant. Effects due to sinkage and trim are ignored.
+
+A correction for the residuary resistance coefficient is computed, if, for a given Froude number $Fr$, the actual $LCB$ is forward of the standard $LCB$ location, i.e.\ $\Delta LCB > 0$.
+\margintitle{$LCB$-correction}
+\begin{equation}
+  10^3 \Delta C_{R(LCB)} =
+  \begin{cases}
+    0 \qquad \text{if } Fr < (-C_P^2 + 1.1 C_P - 0.0875) \text{ or } \Delta LCB \leq 0 \\[6pt]
+    90\left(\dfrac{Fr}{-C_P^2 + 1.1 C_P - 0.0875} - 1\right) \Delta LCB \qquad \text{else}
+  \end{cases}
+\end{equation}
+Again, this correction has been dropped from the newest version of the Guldhammer and Harvald method (Kristensen and Lützen, 2012).
+
+A standard hull form has neither pronounced V- nor pronounced U-shaped stations in entrance and run of the hull. A raked stem without a bulbous bow and a moderate cruiser stern are considered normal. Modern bulk carriers and tankers with high block coefficient often feature extreme U-shaped stations in the fore body (entrance). Fast container ships often have entrances with pronounced V-shaped stations. Guldhammer and Harvald (1974) assigned fore and aft body shape factors $F_F$ and $F_A$ between $-3$ and $+3$, respectively. The value $-3$ is for extreme V-shaped stations, $0$ for normal stations, and $+3$ for extreme U-shaped stations.
+\margintitle{Shape factors}
+
+Once values have been assigned to $F_F$ and $F_A$, a correction to residuary resistance coefficient is computed from
+\margintitle{Form correction}
+\begin{equation}
+  10^3 \Delta C_{R(\text{form})} = -\frac{0.1}{3} \left(F_F - F_A\right)
+\end{equation}
+Clearly, U-shaped stations in the fore body are deemed beneficial whereas V-shaped stations increase resistance. Vice-versa for the aft body.
+
+The influence of a bulbous bow on residuary resistance is derived by interpolation in $Fr$- and $C_P$-directions between the values provided in Table 31.3 (Andersen and Guldhammer, 1986).
+\margintitle{Bulbous bow correction}
+
+The full correction is applied, if the transverse cross section area of the bulb at the forward perpendicular $A_{BT}$ is larger than 10\% of the midship section area $A_M$. If $A_{BT} < 0.1 A_M$, the correction is linearly scaled down to zero.
+\margintitle{Original bulbous bow correction}
+\begin{equation}
+  10^3 \Delta C_{R(\text{bulb})} =
+  \begin{cases}
+    10^3 \Delta C_{R(\text{table})} & \text{from Table 31.3 if } A_{BT} \geq 0.1 A_M \\[6pt]
+    10^3 \Delta C_{R(\text{table})} \dfrac{10 A_{BT}}{A_M} & \text{if } A_{BT} < 0.1 A_M
+  \end{cases}
+\end{equation}
+
+Kristensen and Lützen (2012) analyzed model tests of 27 newer tanker and bulk carrier hull forms and 21 newer hull forms of vessels with lower block coefficients. As indicated by Andersen and Guldhammer (1986), they concluded that the original bulbous bow correction is too pessimistic. Experience in the design of bulbs and optimization of their shape has made them more effective. The effectiveness of a bulbous bow depends on different factors and its exact shape should be determined by shape optimization later in the design process. Design guidance can be found in Kracht (1978).
+\margintitle{New bulbous bow correction}
+
+To reflect these improvements, Kristensen and Lützen (2012) proposed new corrections making a distinction between vessels with high ($C_B \approx 0.8$) and low block coefficients ($C_B \approx 0.6$).
+\begin{equation}
+  10^3 \Delta C'_{R(\text{bulb})} =
+  \begin{cases}
+    \max\big(-0.4,\ -(0.1 + 1.6 Fr)\big) & \parbox[t]{4.8cm}{for tankers and bulk carriers (high $C_B$)} \\[8pt]
+    \dfrac{(250 Fr - 90)}{100}\, 10^3 C_{R(\text{no bulb})} & \parbox[t]{4.8cm}{for container ships (vessels with low $C_B$)}
+  \end{cases}
+\end{equation}
+For vessels with high block coefficient (and $M \in [4.4, 5.2]$ and $C_P \in [0.78, 0.87]$), the correction is mostly speed dependent. More slender vessels have larger variations of the length--displacement ratio $M$ and prismatic coefficient $C_P$. Therefore, the correction is expressed as a fraction of the residuary resistance coefficient without a bulb.
+\begin{equation}
+  10^3 C_{R(\text{no bulb})} = 10^3 \left(C_{R_{\text{std}}} + \Delta C_{R(B/T)} + \Delta C_{R(LCB)} + \Delta C_{R(\text{form})}\right)
+\end{equation}
+
+Although not specifically mentioned, it seems safe to assume that the new correction values (31.25) have to be scaled for bulbous bows with $A_{BT}$ less than 10\% of $A_M$.
+\begin{equation}
+  10^3 \Delta C_{R(\text{bulb})} =
+  \begin{cases}
+    10^3 \Delta C'_{R(\text{bulb})} & \text{from Equation (31.25) if } A_{BT} \geq 0.1 A_M \\[6pt]
+    10^3 \Delta C'_{R(\text{bulb})} \dfrac{10 A_{BT}}{A_M} & \text{if } A_{BT} < 0.1 A_M
+  \end{cases}
+\end{equation}
+
+Once all adjustments have been evaluated, the final residuary resistance coefficient can be computed from Equation (31.18).
+
+Guldhammer and Harvald (1974) also include a correction for appendages. Effects of single rudder and bilge keels are included in the standard $C_R$ value. However, if the vessel features bossings, exposed shafts, and shaft brackets they may affect wave and viscous pressure resistance which warrants additional corrections to the residuary resistance coefficient.
+\margintitle{Appendage correction for $C_R$}
+\begin{itemize}
+  \item bossings: add 3\%--5\% of $C_{R_{\text{std}}}$ for full ship forms
+  \item shafts and brackets: add 5\%--8\% of $C_{R_{\text{std}}}$ for fine hull forms
+\end{itemize}
+
+Andersen and Guldhammer (1986) caution that the corrections should be small compared to the overall $C_R$ value.
+
+\subsubsection*{Frictional resistance}
+
+The frictional resistance coefficient is computed with the ITTC 1957 model--ship correlation line.
+\margintitle{Frictional resistance coefficient}
+\begin{equation}
+  C_F = \frac{0.075}{\left[\log_{10} Re - 2\right]^2} \tag{2.18}
+\end{equation}
+Again, a form factor is not used in Guldhammer and Harvald's method.
+
+In case the wetted surface $S$ does not include the surface of appendages, the frictional coefficient should be augmented by the ratio of total wetted surface $S + S_{APP}$ and wetted surface of the hull $S$.
+\begin{equation}
+  C_F' = \frac{S + S_{APP}}{S}\, C_F
+\end{equation}
+
+\subsubsection*{Additional resistance components}
+
+The incremental resistance coefficient represents a combined correlation and roughness allowance $C_A$. Guldhammer and Harvald (1974, (page 5)) stated only a few discrete values depending on vessel length. In their update to the procedure, Andersen and Guldhammer (1986) provided the formula (31.29).
+\margintitle{Incremental resistance coefficient}
+\begin{equation}
+  10^3 C_A = 0.5 \log_{10}(V) - 0.1 \big(\log_{10}(V)\big)^2
+\end{equation}
+It considers that the roughness effect tends to decrease with increasing ship length and size. The input is unfortunately dimensional, and the displacement $V$ must be entered in cubic meter [m$^3$]. This equation should potentially be replaced with the roughness allowance $\Delta C_F$ from the ITTC 1978 performance prediction procedure (see Equation (30.2)).
+
+Air resistance coefficient $C_{AA}$ and steering resistance coefficient $C_{AS}$ are assumed to be constant in Guldhammer and Harvald (1974) and Andersen and Guldhammer (1986). Suggested values are
+\margintitle{Air and steering resistance}
+\begin{align}
+  10^3 C_{AA} &= 0.07 \\
+  10^3 C_{AS} &= 0.04
+\end{align}
+The air resistance represents the resistance caused by moving the superstructure of the vessel through air at rest. Resistance in high winds must be considered separately for the selection of a service margin and maneuvering assessment. Steering resistance may occur in vessels which need constant rudder action to counter the wheel effect of a single propeller.
+
+\begin{table}[H]
+  \centering
+  \caption{Air resistance coefficients for different types of vessels (Kristensen and Lützen, 2012)}
+  \begin{tabular}{lr}
+    \toprule
+    \multicolumn{1}{c}{\textbf{Vessel type}} & $10^3 C_{AA}$ \\
+    \midrule
+    small tanker & $0.07$ \\
+    Handysize tanker & $0.07$ \\
+    Handymax tanker & $0.07$ \\
+    Panamamax tanker & $0.05$ \\
+    Aframax tanker & $0.05$ \\
+    Suezmax tanker & $0.05$ \\
+    very large crude carrier (VLCC) & $0.04$ \\
+    container ship & see Equation (31.32) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Principal dimensions for resistance estimate example}
+  \begin{tabular}{lcr}
+    \toprule
+    \multicolumn{3}{c}{\textbf{1000 TEU container ship}} \\
+    \midrule
+    length between perpendiculars & $L_{PP}$ & $145.0\text{ m}$ \\
+    extension of bulb forward of FP & $L_{\text{fore}}$ & $3.3\text{ m}$ \\
+    extension of waterline aft of AP & $L_{\text{aft}}$ & $2.7\text{ m}$ \\
+    beam & $B$ & $24.0\text{ m}$ \\
+    draft & $T$ & $8.2\text{ m}$ \\
+    displacement & $V$ & $18\,872.0\text{ m}^3$ \\
+    estimated wetted surface & $S$ & $4400.0\text{ m}^2$ \\
+    bulbous bow cross section area at FP & $A_{BT}$ & $14.0\text{ m}^2$ \\
+    wetted area of appendages & $S_{APP}$ & $52.0\text{ m}^2$ \\
+    prismatic coefficient (based on $L_{PP}$) & $C_P$ & $0.6783$ \\
+    location of (with respect to $L_{PP}/2$) & $LCB_0$ & $+0.4\text{ \% of } L_{PP}$ \\
+    design speed & $v_S$ & $17.5\text{ kn}$ \\
+    standard shaped fore and aft body & & \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Kristensen and Lützen (2012) analyzed data for different types of vessels and recommend the constants in Table 31.4. For container ships they developed a simple formula based on the container carrying capacity of the vessel.
+\begin{equation}
+  10^3 C_{AA} = \max\left(\left(0.28\, \text{TEU}^{-0.126}\right), 0.09\right)
+\end{equation}
+TEU stands for Twenty-foot Equivalent Unit, i.e.\ a 20 ft long container. The steering resistance is no longer used in their update to the Guldhammer and Harvald method.
+
+Andersen and Guldhammer (1986) complemented the resistance estimate with equations for the hull--propeller interaction parameters. We will discuss these in Chapter 34.
+
+\section{Extended Resistance Estimate Example}
+
+In this section, the Guldhammer and Harvald method in its latest form is illustrated with an example. Table 31.5 summarizes data selected for the preliminary design of a 1000 TEU container ship. The task at hand is to determine total resistance $R_T$ and effective power $P_E$ as a function of ship speed $v$.
+\margintitle{Example input data}
+
+\subsection{Completion of input parameters}
+
+As a first step we have to complete our set of input data. To perform the resistance estimate we have to know
+\begin{itemize}
+  \item computation length $L$,
+  \item length--displacement ratio $M = L/V^{1/3}$,
+  \item midship section area $A_M$,
+  \item prismatic coefficient based on computation length, and
+  \item longitudinal center of buoyancy position in the reference frame defined by Guldhammer and Harvald
+\end{itemize}
+
+The computation length is equal to the total length of the wetted surface $L = L_{OS}$. With Equation (31.3) and the values from Table 31.5 we get
+\margintitle{Computation length}
+\[
+  L = L_{PP} + L_{\text{aft}} + L_{\text{fore}} = 145.0\text{ m} + 2.7\text{ m} + 3.3\text{ m} = 151.0\text{ m}
+\]
+
+The length--displacement ratio $M$ for this vessel is
+\margintitle{Length--displacement ratio}
+\[
+  M = \frac{L}{V^{1/3}} = \frac{151.0\text{ m}}{\left(18\,872.0\text{ m}^3\right)^{1/3}} = 5.6716
+\]
+
+From displacement and given prismatic coefficient $C_P$ (based on $L_{PP}$) follows the midship section area.
+\margintitle{Midship section area}
+\[
+  A_M = \frac{V}{L_{PP}\, C_P} = \frac{18\,872.0\text{ m}^3}{145.0\text{ m} \cdot 0.6783} = 191.88\text{ m}^2
+\]
+
+For the assessment of the residuary resistance coefficient and its corrections, the prismatic coefficient has to be stated on the basis of the computational length $L$.
+\margintitle{Prismatic coefficient}
+\[
+  C_P = \frac{V}{L\, A_M} = 0.6513 \qquad \text{based on computational length } L
+\]
+
+Redefinition of the longitudinal center of buoyancy position is required only if the $LCB$-correction (31.22) is employed. Although it is not included in the new version of the method, an example is provided to illustrate the confusing procedure.
+\margintitle{$LCB$ position}
+
+As explained by Andersen and Guldhammer (1986), midships is considered 48.5\% of $L$ aft of the foremost point of displacement (usually the tip of bulbous bow). Based on Equation (31.5) the $LCB$ position with respect to the redefined midship section is:
+\begin{align*}
+  LCB &= LCB_0 - 0.015 L_{PP} + 0.485 L_{\text{aft}} - 0.515 L_{\text{fore}} \\
+      &= 0.004 \cdot 145\text{ m} - 0.015 \cdot 145\text{ m} + 0.485 \cdot 2.7\text{ m} - 0.515 \cdot 3.3\text{ m} \\
+      &= -1.985\text{ m} \\
+      &= -1.315\text{ \% of } L \text{ aft of G+H midship}
+\end{align*}
+
+\begin{table}[H]
+  \centering
+  \caption{Selected ship speeds and resulting Froude and Reynolds number}
+  \begin{tabular}{cccc}
+    \toprule
+    $v$ & $v$ & $Fr = \dfrac{v}{\sqrt{g\, L}}$ & $Re = \dfrac{v\, L}{\nu}$ \\
+    {[kn]} & {[m/s]} & {[--]} & {[--]} \\
+    \midrule
+    15.00 & 7.717 & 0.2005 & 979832380 \\
+    15.50 & 7.974 & 0.2072 & 1012493460 \\
+    16.00 & 8.231 & 0.2139 & 1045154539 \\
+    16.50 & 8.488 & 0.2205 & 1077815618 \\
+    17.00 & 8.746 & 0.2272 & 1110476698 \\
+    17.50 & 9.003 & 0.2339 & 1143137777 \\
+    18.00 & 9.260 & 0.2406 & 1175798856 \\
+    18.50 & 9.517 & 0.2473 & 1208459936 \\
+    19.00 & 9.774 & 0.2540 & 1241121015 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Range of speeds}
+
+The service speed of our vessel is $v_S = 17.5\text{ kn}$. In our example we will perform the estimates for speeds in the range of $v = 15\text{ kn}$ to $19\text{ kn}$. In a full application, estimates would be done for more speeds and different loading conditions if applicable.
+
+Table 31.6 summarizes ship speed in knots and meter per second and the corresponding Froude and Reynolds numbers. We made use of the gravitational acceleration $g = 9.807\text{ m/s}^2$ in SI-units. Density and kinematic viscosity for salt water at $15\,^{\circ}\text{C}$ are taken from the ITTC Recommended Procedure 7.5-02-01-03 (ITTC, 2011). Density is $\rho = 1026.021\text{ kg/m}^3$ and kinematic viscosity is $\nu = 1.1892 \cdot 10^{-6}\text{ m}^2\text{/s}$. Note that, in contrast to ITTC recommendation, the method derives Froude number $Fr$ and Reynolds number $Re$ based on the computation length $L$ rather than length in waterline and length over wetted surface.
+
+\subsection{Residuary resistance coefficient}
+
+The range of speeds is well within the limit of $Fr < 0.33$. There is no chart of our length-displacement ratio of $M = 5.6716$. If charts were to be used, a linear interpolation is performed between the standard $C_{R_{\text{std}}}$ values read from the charts with the next lower and the next higher length--displacement ratio.
+\begin{equation}
+  \begin{aligned}
+    10^3 C_{R_{\text{std}}\left(\frac{L}{V^{1/3}}=5.6716\right)} &= 10^3 C_{R_{\text{std}}\left(\frac{L}{V^{1/3}}=5.5\right)} \\
+    &\quad + \frac{(5.6716 - 5.5)}{(6.0 - 5.5)} \cdot \Bigl[10^3 C_{R_{\text{std}}\left(\frac{L}{V^{1/3}}=6.0\right)} \\
+    &\qquad - 10^3 C_{R_{\text{std}}\left(\frac{L}{V^{1/3}}=5.5\right)}\Bigr]
+  \end{aligned}
+\end{equation}
+
+The $C_{R_{\text{std}}}$ values presented in Table 31.7 have been derived with the regression formula (31.13). The contribution $H$ (31.16) is negligibly small in this case (of order $10^{-8}$).
+\margintitle{$C_{R_{\text{std}}}$ values}
+
+The last column in Table 31.7 lists the residuary resistance coefficients for the presumed standard hull form. Now, the somewhat tedious process of adjusting the $C_{R_{\text{std}}}$ values for the actual hull shape begins.
+
+\begin{table}[H]
+  \centering
+  \caption{Residuary resistance value computation for the standard hull form}
+  \begin{tabular}{ccccccc}
+    \toprule
+    $v$ & $Fr$ & $E$ & $G$ & $H$ & $K$ & $C_{R_{\text{std}}}$ \\
+    {[kn]} & {[--]} & {[--]} & {[--]} & {[--]} & {[--]} & {[$10^{-3}$]} \\
+    \midrule
+    15.00 & 0.2005 & 0.548147 & 0.089096 & 0.000000 & 0.024105 & 0.6613 \\
+    15.50 & 0.2072 & 0.563610 & 0.104452 & 0.000000 & 0.027215 & 0.6953 \\
+    16.00 & 0.2139 & 0.581698 & 0.123384 & 0.000000 & 0.030607 & 0.7357 \\
+    16.50 & 0.2205 & 0.602898 & 0.146934 & 0.000000 & 0.034298 & 0.7841 \\
+    17.00 & 0.2272 & 0.627774 & 0.176503 & 0.000000 & 0.038303 & 0.8426 \\
+    17.50 & 0.2339 & 0.656977 & 0.213986 & 0.000000 & 0.042640 & 0.9136 \\
+    18.00 & 0.2406 & 0.691249 & 0.261950 & 0.000000 & 0.047324 & 1.0005 \\
+    18.50 & 0.2473 & 0.731443 & 0.323880 & 0.000000 & 0.052374 & 1.1077 \\
+    19.00 & 0.2540 & 0.778524 & 0.404461 & 0.000000 & 0.057805 & 1.2408 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{enumerate}
+  \item $B/T$-correction: The $C_{R_{\text{std}}}$ values are only valid for a beam--draft ratio of $B/T = 2.5$. Our ship project has a shallower hull with
+  \margintitle{$B/T$-correction}
+  \begin{equation}
+    \frac{B}{T} = \frac{24.0\text{ m}}{8.2\text{ m}} = 2.9268.
+  \end{equation}
+  With Equation (31.19), the speed independent correction becomes
+  \begin{equation}
+    10^3 \Delta C_{R(B/T)} = 0.16 \left(\frac{B}{T} - 2.5\right) = 0.16\, (2.9268 - 2.5) = 0.0683
+  \end{equation}
+
+  \item $LCB$-correction: If an $LCB$-correction is computed at all, the $LCB$-location has to be expressed in the method's reference frame first. We completed this above and found that $LCB$ is $-1.315\%$ of the computation length $L$ aft of midships (48.5\% of $L$ aft or foremost point of displacement).
+  \margintitle{$LCB$-correction}
+
+  Computation of the correction requires monitoring both factors in Equation (31.22)
+  \begin{align*}
+    \Delta LCB &= \frac{LCB_{\text{actual}} - LCB_{\text{std}}(Fr)}{L} \stackrel{!}{>} 0 \\
+    C_1 &= \left(\frac{Fr}{-C_P^2 + 1.1 C_P - 0.0875} - 1\right) \stackrel{!}{>} 0
+  \end{align*}
+  The correction is zero if either or both values are negative for a given Froude number. $\Delta LCB$ is positive only if the actual $LCB$-position is aft of the standard position. The optimum $LCB$-position moves aft with increasing Froude number. Therefore, corrections are likely to occur only for higher vessel speeds. In our example, a positive correction is applied for the two highest velocities $18.5\text{ kn}$ and $19.0\text{ kn}$.
+
+  Table 31.8 presents the values for the $LCB$-correction of $C_R$ for the example at hand.
+
+  \item Hull form correction: As stated in Table 31.5, we assume standard section shapes ($F_A = F_F = 0$). As a consequence, there is no contribution from this adjustment.
+  \margintitle{Hull form correction}
+  \[
+    10^3 C_{R(\text{form})} = 0
+  \]
+
+  \begin{table}[H]
+    \centering
+    \caption{Computation of the $LCB$-correction for the residuary resistance coefficient}
+    \begin{tabular}{ccccccc}
+      \toprule
+      $v$ & $Fr$ & $LCB_{\text{std}}$ & $LCB_{\text{actual}}$ & $\Delta LCB$ & $C_1$ & $\Delta C_{R(LCB)}$ \\
+      {[kn]} & {[--]} & {[\% of $L$]} & {[\% of $L$]} & {[\% of $L$]} & {[--]} & {[$10^{-3}$]} \\
+      \midrule
+      15.00 & 0.2005 & $\phantom{-}0.5768$ & $-1.3146$ & $-1.8914$ & $-0.0205$ & 0.0000 \\
+      15.50 & 0.2072 & $\phantom{-}0.2827$ & $-1.3146$ & $-1.5973$ & $\phantom{-}0.0121$ & 0.0000 \\
+      16.00 & 0.2139 & $-0.0114$ & $-1.3146$ & $-1.3032$ & $\phantom{-}0.0448$ & 0.0000 \\
+      16.50 & 0.2206 & $-0.3055$ & $-1.3146$ & $-1.0091$ & $\phantom{-}0.0774$ & 0.0000 \\
+      17.00 & 0.2273 & $-0.5996$ & $-1.3146$ & $-0.7149$ & $\phantom{-}0.1101$ & 0.0000 \\
+      17.50 & 0.2339 & $-0.8937$ & $-1.3146$ & $-0.4208$ & $\phantom{-}0.1427$ & 0.0000 \\
+      18.00 & 0.2406 & $-1.1878$ & $-1.3146$ & $-0.1267$ & $\phantom{-}0.1754$ & 0.0000 \\
+      18.50 & 0.2473 & $-1.4819$ & $-1.3146$ & $\phantom{-}0.1674$ & $\phantom{-}0.2080$ & 0.0313 \\
+      19.00 & 0.2540 & $-1.7760$ & $-1.3146$ & $\phantom{-}0.4615$ & $\phantom{-}0.2407$ & 0.1000 \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+
+  \begin{table}[H]
+    \centering
+    \caption{Comparison of old and updated bulbous bow correction to the residuary resistance coefficient}
+    \begin{tabular}{cccccc}
+      \toprule
+       & & \multicolumn{2}{c}{old method} & \multicolumn{2}{c}{updated method} \\
+       & & \multicolumn{2}{c}{interpolated, Table 31.3} & \multicolumn{2}{c}{Equations (31.25), (31.27)} \\
+      $v$ & $Fr$ & unscaled & $\Delta C_{R(\text{bulb})}$ & unscaled & $\Delta C_{R(\text{bulb})}$ \\
+      {[kn]} & {[--]} & {[$10^{-3}$]} & {[$10^{-3}$]} & {[$10^{-3}$]} & {[$10^{-3}$]} \\
+      \midrule
+      15.00 & 0.2005 & $\phantom{-}0.1297$ & $\phantom{-}0.0947$ & $-0.2909$ & $-0.2122$ \\
+      15.50 & 0.2072 & $\phantom{-}0.1069$ & $\phantom{-}0.0780$ & $-0.2917$ & $-0.2128$ \\
+      16.00 & 0.2139 & $\phantom{-}0.0713$ & $\phantom{-}0.0521$ & $-0.2937$ & $-0.2143$ \\
+      16.50 & 0.2206 & $\phantom{-}0.0268$ & $\phantom{-}0.0195$ & $-0.2971$ & $-0.2168$ \\
+      17.00 & 0.2273 & $-0.0178$ & $-0.0130$ & $-0.3023$ & $-0.2205$ \\
+      17.50 & 0.2339 & $-0.0623$ & $-0.0455$ & $-0.3094$ & $-0.2258$ \\
+      18.00 & 0.2406 & $-0.1058$ & $-0.0772$ & $-0.3190$ & $-0.2327$ \\
+      18.50 & 0.2473 & $-0.1389$ & $-0.1014$ & $-0.3401$ & $-0.2482$ \\
+      19.00 & 0.2540 & $-0.1721$ & $-0.1255$ & $-0.3734$ & $-0.2724$ \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+
+  \item Bulbous bow correction: The necessary corrections $\Delta 10^3 C_{R(\text{bulb})}$ can be found by interpolating between the values given in Table 31.3 (original method) or by employing Equation (31.25) (updated method, Kristensen and Lützen, 2012). Table 31.9 compares the results for both methods. The values of the updated correction are employed for this example.
+  \margintitle{Bulbous bow correction}
+
+  The bulbous bow has a cross section area of less than 10\% of the midship cross section area. Therefore, the values derived from Equation (31.25) are scaled with factor $10\, A_{BT}/A_M = 0.7296$.
+
+  \item Appendage correction: Effects of standard appendages like rudder and bilge keels are already included in the $C_R$ values above. We have a single screw vessel which usually does not feature bossings, brackets, or exposed shafts. Thus, a correction considering appendages is not necessary here.
+  \margintitle{Appendage correction}
+  \[
+    10^3 \Delta C_{R(\text{app})} = 0
+  \]
+\end{enumerate}
+
+\begin{table}[H]
+  \centering
+  \caption{Estimate of residual resistance coefficient}
+  {\small\setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}cccccccc@{}}
+    \toprule
+    $v$ & $Fr$ & $C_{R_{\text{std}}}$ & $\Delta C_{R(B/T)}$ & $\Delta C_{R(LCB)}$ & $\Delta C_{R(\text{form})}$ & $\Delta C_{R(\text{bulb})}$ & $C_R$ \\
+    {[kn]} & {[--]} & {[$10^{-3}$]} & {[$10^{-3}$]} & {[$10^{-3}$]} & {[$10^{-3}$]} & {[$10^{-3}$]} & {[$10^{-3}$]} \\
+    \midrule
+    15.00 & 0.2005 & 0.6613 & 0.0683 & 0.0000 & 0.0000 & $-0.2122$ & 0.5174 \\
+    15.50 & 0.2072 & 0.6953 & 0.0683 & 0.0000 & 0.0000 & $-0.2128$ & 0.5508 \\
+    16.00 & 0.2139 & 0.7357 & 0.0683 & 0.0000 & 0.0000 & $-0.2143$ & 0.5897 \\
+    16.50 & 0.2206 & 0.7841 & 0.0683 & 0.0000 & 0.0000 & $-0.2168$ & 0.6356 \\
+    17.00 & 0.2273 & 0.8426 & 0.0683 & 0.0000 & 0.0000 & $-0.2205$ & 0.6903 \\
+    17.50 & 0.2339 & 0.9136 & 0.0683 & 0.0000 & 0.0000 & $-0.2258$ & 0.7561 \\
+    18.00 & 0.2406 & 1.0005 & 0.0683 & 0.0000 & 0.0000 & $-0.2327$ & 0.8361 \\
+    18.50 & 0.2473 & 1.1077 & 0.0683 & 0.0313 & 0.0000 & $-0.2482$ & 0.9592 \\
+    19.00 & 0.2540 & 1.2408 & 0.0683 & 0.1000 & 0.0000 & $-0.2724$ & 1.1366 \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Frictional resistance estimate}
+  \begin{tabular}{cccccc}
+    \toprule
+    $v$ & $Fr$ & $v$ & $Re$ & $C_F$ & $C_F'$ \\
+    {[kn]} & {[--]} & {[m/s]} & {[--]} & {[$10^{-3}$]} & {[$10^{-3}$]} \\
+    \midrule
+    15.00 & 0.2005 & 7.717 & 979832380 & 1.5345 & 1.5526 \\
+    15.50 & 0.2072 & 7.974 & 1012493460 & 1.5283 & 1.5463 \\
+    16.00 & 0.2139 & 8.231 & 1045154539 & 1.5223 & 1.5402 \\
+    16.50 & 0.2205 & 8.488 & 1077815618 & 1.5165 & 1.5344 \\
+    17.00 & 0.2272 & 8.746 & 1110476698 & 1.5109 & 1.5288 \\
+    17.50 & 0.2339 & 9.003 & 1143137777 & 1.5055 & 1.5233 \\
+    18.00 & 0.2406 & 9.260 & 1175798856 & 1.5003 & 1.5180 \\
+    18.50 & 0.2473 & 9.517 & 1208459936 & 1.4953 & 1.5129 \\
+    19.00 & 0.2540 & 9.774 & 1241121015 & 1.4904 & 1.5080 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Pulling together the standard value and its corrections, we obtain the residuary resistance coefficient $C_R$ for our vessel as listed in Table 31.10.
+\margintitle{Corrected residuary resistance}
+
+\subsection{Frictional resistance coefficient}
+
+Based on the ITTC 1957 model--ship correlation line (2.18) and the scaling factor
+\[
+  \frac{S + S_{APP}}{S} = \frac{4400\text{ m}^2 + 52\text{ m}^2}{4400\text{ m}^2} = 1.01182
+\]
+we obtain the friction coefficients stated in Table 31.11.
+
+\subsection{Additional resistance coefficients}
+
+Minor contributions to the total resistance result from the correlation allowance, Equation (31.29), and the air resistance $C_{AA}$. The displacement has to be entered in cubic meter.
+\margintitle{Additional resistance contributions}
+\begin{align*}
+  10^3 C_A &= 0.5 \log_{10}(V) - 0.1 \big(\log_{10}(V)\big)^2 \\
+           &= 0.5 \log_{10}(18\,872) - 0.1 \big(\log_{10}(18\,872.0)\big)^2 = 0.3096
+\end{align*}
+
+\begin{table}[H]
+  \centering
+  \caption{Resistance coefficients computed with Guldhammer and Harvald's method using input from Table 31.5}
+  \begin{tabular}{ccccccccc}
+    \toprule
+    $v$ & $v$ & $Fr$ & $C_F'$ & $C_R$ & $C_A$ & $C_{AA}$ & $C_{AS}$ & $C_T$ \\
+    {[kn]} & {[m/s]} & {[--]} & {[$10^{-3}$]} & {[$10^{-3}$]} & {[$10^{-3}$]} & {[$10^{-3}$]} & {[$10^{-3}$]} & {[$10^{-3}$]} \\
+    \midrule
+    15.00 & 7.717 & 0.2005 & 1.5526 & 0.5174 & 0.3096 & 0.1173 & 0.0000 & 2.4969 \\
+    15.50 & 7.974 & 0.2072 & 1.5463 & 0.5508 & 0.3096 & 0.1173 & 0.0000 & 2.5240 \\
+    16.00 & 8.231 & 0.2139 & 1.5402 & 0.5897 & 0.3096 & 0.1173 & 0.0000 & 2.5569 \\
+    16.50 & 8.488 & 0.2206 & 1.5344 & 0.6356 & 0.3096 & 0.1173 & 0.0000 & 2.5970 \\
+    17.00 & 8.746 & 0.2273 & 1.5288 & 0.6903 & 0.3096 & 0.1173 & 0.0000 & 2.6460 \\
+    17.50 & 9.003 & 0.2339 & 1.5233 & 0.7561 & 0.3096 & 0.1173 & 0.0000 & 2.7064 \\
+    18.00 & 9.260 & 0.2406 & 1.5180 & 0.8361 & 0.3096 & 0.1173 & 0.0000 & 2.7811 \\
+    18.50 & 9.517 & 0.2473 & 1.5129 & 0.9592 & 0.3096 & 0.1173 & 0.0000 & 2.8990 \\
+    19.00 & 9.774 & 0.2540 & 1.5080 & 1.1366 & 0.3096 & 0.1173 & 0.0000 & 3.0715 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Kristensen and Lützen (2012) suggest using Equation (31.32) for the air drag coefficient $C_{AA}$ of container ships.
+\begin{align*}
+  10^3 C_{AA} &= \max\left(\left(0.28\, \text{TEU}^{-0.126}\right), 0.09\right) = \max\left(\left(0.28 \cdot 1000^{-0.126}\right), 0.09\right) \\
+              &= \max(0.1173, 0.09) = 0.1173
+\end{align*}
+The steering resistance is zero $C_{AS} = 0$ in this example.
+
+\subsection{Total resistance coefficient}
+
+Finally, we assemble all resistance parts into the total resistance coefficient $C_T$ according to Equation (31.10). Results are collected in Table 31.12 and shown in Figure 31.3.
+\margintitle{Resistance estimate}
+
+\subsection{Total resistance and effective power}
+
+Required total resistance $R_T$ and the effective power $P_E$ at trial conditions (new hull, calm water) follow from
+\begin{align}
+  R_T &= \frac{1}{2}\rho v^2 S\, C_T \\
+  P_E &= R_T\, v
+\end{align}
+Results are presented in Table 31.13 and Figure 31.4.
+
+\begin{table}[H]
+  \centering
+  \caption{Total resistance and effective power computed with Guldhammer and Harvald's method using input from Table 31.5}
+  \begin{tabular}{cccccc}
+    \toprule
+    $v$ & $Fr$ & $v$ & $C_T$ & $R_T$ & $P_E$ \\
+    {[kn]} & {[--]} & {[m/s]} & {[$10^{-3}$]} & {[kN]} & {[kW]} \\
+    \midrule
+    15.00 & 0.2005 & 7.717 & 2.4969 & 335.62 & 2589.85 \\
+    15.50 & 0.2072 & 7.974 & 2.5240 & 362.25 & 2888.54 \\
+    16.00 & 0.2139 & 8.231 & 2.5569 & 391.03 & 3218.58 \\
+    16.50 & 0.2206 & 8.488 & 2.5970 & 422.36 & 3585.17 \\
+    17.00 & 0.2273 & 8.746 & 2.6460 & 456.82 & 3995.13 \\
+    17.50 & 0.2339 & 9.003 & 2.7064 & 495.13 & 4457.51 \\
+    18.00 & 0.2406 & 9.260 & 2.7811 & 538.28 & 4984.49 \\
+    18.50 & 0.2473 & 9.517 & 2.8990 & 592.72 & 5641.07 \\
+    19.00 & 0.2540 & 9.774 & 3.0715 & 662.39 & 6474.54 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.65\columnwidth]{\subfix{figure/fig31-3-resistance-coefficients}}
+  \caption{Resistance coefficients for the Guldhammer and Harvald method example}
+  \label{fig:31-3}
+\end{figure}
+
+\setcounter{figure}{3}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.65\columnwidth]{\subfix{figure/fig31-4-total-resistance-power}}
+  \caption{Total resistance and effective power for the Guldhammer and Harvald method example}
+  \label{fig:31-4}
+\end{figure}
+
+\subsection*{References}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Andersen, P. and Guldhammer, H. (1986). A computer-oriented power prediction procedure. In \emph{Proc. of Int. Conf. on Computer Aided Design, Manufacture, and Operation in the Marine and Offshore Industries (CADMO '86)}, Washington, DC, USA.\par
+Gertler, M. (1954). A reanalysis of the original test data for the Taylor Standard Series. Report 806, David Taylor Model Basin, Washington, DC.\par
+Guldhammer, H. and Harvald, S. (1974). \emph{Ship resistance -- effect of form and principal dimensions (revised)}. Akademisk Forlag, Copenhagen.\par
+Harvald, S. (1983). \emph{Resistance and propulsion of ships}. John Wiley \& Sons, New York, NY.\par
+Hollenbach, K. (1999). Estimating resistance and propulsion for single-screw and twin-screw ships in the preliminary design. In \emph{Proc. of 10\textsuperscript{th} Int. Conference on Computer Applications in Shipbuilding (ICCAS '99)}.\par
+Holtrop, J. and Mennen, G. (1982). An approximate power prediction method. \emph{International Shipbuilding Progress}, 29(335):166--170.\par
+ITTC (2011). Fresh water and seawater properties. International Towing Tank Conference, Recommended Procedures and Guidelines 7.5-02-01-03. Revision 2.\par
+Kracht, A. (1978). Design of bulbous bows. \emph{SNAME Transactions}, 86:197--217.\par
+Kristensen, H. and Lützen, M. (2012). Prediction of resistance and propulsion power of ships. Technical Report Project No. 2010-56, Work Package 2, Report No. 04, University of Southern Denmark and Technical University of Denmark.\par
+Lewis, E., editor (1988). \emph{Principles of naval architecture, volume II -- Resistance, propulsion and vibration}. The Society of Naval Architects and Marine Engineers, Jersey City, NJ, second edition.\par
+Todd, F. (1963). SERIES 60 -- Methodical experiments with models of single-screw merchant ships. Technical Report Techn. Report 1712, David Taylor Model Basin.\par}
+
+\section*{Self Study Problems}
+
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Implement Guldhammer and Harvald's method for resistance estimates and compute the total resistance for the PANMAX container ship specified below. Check the standard $C_R$-value against Figures 31.5 and 31.6. The total resistance at design speed should be $R_T = 1114.96\text{ kN}$ and $R_T = 1532.00\text{ kN}$ at 24 kn if a correction for $LCB$ is included.
+
+  \begin{table}[H]
+    \centering
+    \begin{tabular}{lcl}
+      \toprule
+      \multicolumn{3}{c}{\textbf{Principal dimensions}} \\
+      \midrule
+      length between perpendiculars & $L_{PP}$ & $201.1\text{ m}$ \\
+      length of bulb forward of FP & $L_{\text{fore}}$ & $5.6\text{ m}$ \\
+      length of waterline aft of AP & $L_{\text{aft}}$ & $4.92\text{ m}$ \\
+      beam & $B$ & $32.2\text{ m}$ \\
+      draft & $T$ & $11.3\text{ m}$ \\
+      displacement & $V$ & $43171.63\text{ m}^3$ \\
+      container capacity & TEU & $2800$ \\
+      block coefficient (based on $L_{PP}$) & $C_B$ & $0.5900$ \\
+      prismatic coefficient (based on $L_{PP}$) & $C_P$ & $0.6244$ \\
+      longitudinal center of buoyancy & $LCB$ & $0.4\text{ \% of } L_{PP} \text{ aft of } L_{PP}/2$ \\
+      wetted surface & $S$ & $7316.81\text{ m}^2$ \\
+      wetted surface of bilge keels & $S_{APP}$ & $120.00\text{ m}^2$ \\
+      bulbous bow cross section area at FP & $A_{BT}$ & $31.0\text{ m}^2$ \\
+      ship design speed & $v$ & $22.0\text{ kn}$ \\
+      ship speeds to consider & $v$ & from $15\text{ kn}$ to $24\text{ kn}$ \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+\end{enumerate}
+
+\setcounter{figure}{4}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig31-5-crstd-chart-m60}}
+  \caption{Charts for standard residuary resistance coefficients $C_{R_{\text{std}}}$ after Guldhammer and Harvald (1974) for vessels with length-speed ratio $L/V^{1/3} = 6.0$. The values have been computed and redrawn based on the regression formula provided by Andersen and Guldhammer (1986)}
+  \label{fig:31-5}
+\end{figure}
+
+\setcounter{figure}{5}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig31-6-crstd-chart-m65}}
+  \caption{Charts for standard residuary resistance coefficients $C_{R_{\text{std}}}$ after Guldhammer and Harvald (1974) for vessels with length-speed ratio $L/V^{1/3} = 6.5$. The values have been computed and redrawn based on the regression formula provided by Andersen and Guldhammer (1986)}
+  \label{fig:31-6}
+\end{figure}
+
+\end{document}

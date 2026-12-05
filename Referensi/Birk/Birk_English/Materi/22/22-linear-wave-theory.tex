@@ -1,0 +1,525 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{22}
+\babSetup
+
+\setcounter{chapter}{21}
+\chapter{Linear Wave Theory}
+\hdrBab{22}
+
+After thoroughly explaining the mathematical model for long-crested waves, it is time to actually solve the boundary value problem. In this chapter the linearized boundary value problem is solved for the two-dimensional case of long-crested waves progressing in positive $x$-direction. Again, the separation of variables is applied to derive the now time dependent velocity potential. Equipped with the potential, we will study the behavior and properties of waves.
+
+\section*{Learning Objectives}
+At the end of this chapter students will be able to:
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item apply potential theory to water waves
+  \item solve potential flow problems
+  \item compute the wave number
+  \item distinguish exact formulation from deep water approximation
+\end{itemize}
+
+\section{Solution of Linear Boundary Value Problem}
+\margintitle{Mathematical model recaptured}
+The linearized boundary value problem for long-crested waves has been introduced in Section~20.3. Chapter~21 provides a detailed account of the linearization process. A solution to the boundary value problem~(20.30) (repeated below) will yield a velocity potential that describes the unsteady flow in waves with small wave steepness.
+
+Laplace equation (conservation of mass)
+\begin{equation}
+  \boldsymbol{\Delta}\phi(\underline{x}, t) = \frac{\partial^2 \phi}{\partial x^2} + \frac{\partial^2 \phi}{\partial z^2} = 0
+  \qquad \underline{x} = (x, z)^T \in V
+  \label{eq:22-1}
+\end{equation}
+
+generalized linear free surface boundary condition
+\begin{equation}
+  \frac{\partial^2 \phi}{\partial t^2} + g \frac{\partial \phi}{\partial z} = 0
+  \qquad \underline{x} \text{ with } z = 0
+  \label{eq:22-2}
+\end{equation}
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig22-1-fluid-domain}}
+  \caption{Simplified two-dimensional fluid domain for long-crested regular waves}
+  \label{fig:22-1}
+\end{figure}
+
+ocean bottom boundary condition
+\begin{equation}
+  \frac{\partial \phi}{\partial z} = 0
+  \qquad \underline{x} \text{ on } S_B,\; z = -h
+  \label{eq:22-3}
+\end{equation}
+
+far field boundary condition
+\begin{equation}
+  c = \text{const.} \ge 0
+  \qquad \text{at } S_\infty \text{ for } |x| \to \infty
+  \label{eq:22-4}
+\end{equation}
+
+The coordinate system, fluid domain, and its boundaries are depicted in Figure~22.1. The origin is at the calm water level $z = 0$. With the $z$-axis pointing upwards, points in the fluid domain $V$ have negative $z$-coordinates $z \le 0$. Note that the linear free surface boundary condition~(22.2) is satisfied at the calm water level $z = 0$ and not at the yet unknown displaced free surface $S_F$ with $z = \zeta(x, t)$.
+
+\margintitle{Separation of variables}
+The velocity potential is a function of $x$, $z$, and time $t$. Therefore, we seek a solution which represents the potential as a product of three functions $X(x)$, $Z(z)$, and $T(t)$. Each of these is a function of just one independent variable.
+\begin{equation}
+  \phi(x, z, t) = X(x)\,Z(z)\,T(t)
+  \label{eq:22-5}
+\end{equation}
+
+This approach is called separation of variables because it will convert the partial differential Laplace equation into a set of three simultaneous, ordinary differential equations.
+
+The second order spatial derivatives of the potential~(22.5) are needed for the Laplace equation.
+\begin{equation}
+  \begin{aligned}
+    \frac{\partial^2 \phi}{\partial x} &= \frac{\partial^2}{\partial x^2}\bigl(X\,Z\,T\bigr) = \frac{\partial^2 X}{\partial x^2}\,Z\,T = X_{xx}\,Z\,T \\
+    \frac{\partial^2 \phi}{\partial z} &= \frac{\partial^2}{\partial z^2}\bigl(X\,Z\,T\bigr) = X\,\frac{\partial^2 Z}{\partial z^2}\,T = X\,Z_{zz}\,T
+  \end{aligned}
+  \label{eq:22-6}
+\end{equation}
+
+With substitution of the derivatives~(22.6) into~(22.1) and using subscripts to denote differentiation, the Laplace equation becomes:
+\begin{equation}
+  X_{xx}\,Z\,T + X\,Z_{zz}\,T = 0
+  \qquad \text{for } \underline{x} = (x, z)^T \text{ in } V
+  \label{eq:22-7}
+\end{equation}
+
+Remember that the zero order potential $\phi^{(0)} \equiv 0$ describes the fluid at rest. Therefore, it is safe to assume that $X\,Z \ne 0$, and we may divide Equation~(22.7) by $X Z$:
+\begin{equation}
+  \left[\frac{X_{xx}}{X} + \frac{Z_{zz}}{Z}\right] T = 0
+  \label{eq:22-8}
+\end{equation}
+
+For this to be true at all times, the term in brackets must vanish, i.e.
+\begin{equation}
+  \frac{X_{xx}}{X} + \frac{Z_{zz}}{Z} = 0
+  \label{eq:22-9}
+\end{equation}
+
+The first fraction is a function of $x$ alone. The second fraction only depends on $z$. As a consequence, the fractions will be equal for all $(x, z)$ only if they are constant in $(x, z)$ and one is the negative of the other.
+\begin{equation}
+  \frac{X_{xx}}{X} = -\frac{Z_{zz}}{Z} = \text{const.} = C
+  \label{eq:22-10}
+\end{equation}
+
+\margintitle{Ordinary differential equations}
+Equation~(22.10) may be split into two ordinary differential equations that are connected by the same constant $C$
+\begin{equation}
+  \begin{aligned}
+    \text{for } X(x)\text{:} &\qquad \frac{X_{xx}}{X} = C \\
+    \text{for } Z(z)\text{:} &\qquad -\frac{Z_{zz}}{Z} = C
+  \end{aligned}
+  \label{eq:22-11}
+\end{equation}
+
+We select the constant to be $C = -k^2$ with $k$ being the wave number. Equations~(22.11) are multiplied by $X$ and $Z$ respectively, and all terms are moved to the left-hand side.
+\begin{align}
+  X_{xx} + k^2 X &= 0 \label{eq:22-12} \\
+  Z_{zz} - k^2 Z &= 0 \label{eq:22-13}
+\end{align}
+
+\margintitle{Solution for $X$}
+The complimentary solution of the ordinary differential equation in $x$~(22.12) is a function whose second order derivative is equal to the negative of the function itself, except for a constant factor. The sine and cosine functions are of this type. However, we do not know which of the two. Since combinations of sine and cosine are also plausible, we define
+\begin{equation}
+  X = C_1 \mathrm{e}^{\mathrm{i} k x}
+  \label{eq:22-14}
+\end{equation}
+
+The exponential function combines sine and cosine with Euler's formula for complex numbers $\mathrm{e}^{\mathrm{i} x} = \cos x + \mathrm{i}\sin x$. The complex notation is a useful mathematical tool which simplifies the treatment of our equations significantly. However, the velocity field is real and only the real part of the resulting velocity potential will bear physical meaning.
+
+Differentiating Equation~(22.14) twice and substituting it back shows that this is indeed a solution of ODE~(22.12). Boundary conditions will be used later to solve for the new constant $C_1$ which generally differs from constant $C$ above.
+
+\margintitle{Solution for $Z$}
+The second ODE~(22.13) is satisfied by functions whose second order derivative is equal to the function itself. This time hyperbolic sine and cosine functions will suffice. Selecting the hyperbolic cosine, a general solution to~(22.13) is given by
+\begin{equation}
+  Z = C_2 \cosh(k z + \alpha_2)
+  \label{eq:22-15}
+\end{equation}
+
+\margintitle{Solution for $T$}
+Finally, a solution is needed for the time dependent function $T$. Equation~(22.7) is of no use because it would only yield the trivial solution $T \equiv 0$. Instead, the product~(22.5) $\phi = X\,Y\,Z$ is introduced into the generalized linear free surface boundary condition~(22.2).
+\begin{equation}
+  \phi_{tt} + g\,\phi_z = X\,Z\,T_{tt} + g\,X\,Z_z\,T = 0
+  \qquad \text{for } z = 0
+  \label{eq:22-16}
+\end{equation}
+
+Division by the product $X\,Z$ yields
+\begin{equation}
+  T_{tt} + g \left.\frac{Z_z}{Z}\right|_{z=0} T = 0
+  \label{eq:22-17}
+\end{equation}
+
+The expression $Z_Z / Z$ has to be evaluated at $z = 0$ because Equation~(22.17) is derived from the free surface boundary condition. $z$ is the only variable in the expression $Z_Z / Z$. Consequently, the term $g Z_z / Z|_{z=0}$ is constant. We select
+\begin{equation}
+  g \left.\frac{Z_z}{Z}\right|_{z=0} = \omega^2
+  \label{eq:22-18}
+\end{equation}
+$\omega$ is the wave frequency.
+
+The ordinary differential equation for $T$ is of the same type as the ODE~(22.14) for $X$.
+\begin{equation}
+  T_{tt} + \omega^2 T = 0
+  \label{eq:22-19}
+\end{equation}
+
+An appropriate complimentary solution is
+\begin{equation}
+  T = C_3 \mathrm{e}^{-\mathrm{i}\omega t}
+  \label{eq:22-20}
+\end{equation}
+
+The minus sign is deliberate in the argument of the exponential function. We come back to this when we discuss the far field condition.
+
+So far, the solution for the velocity potential is using the results from Equations~(22.14), (22.15), and~(22.20):
+\begin{equation}
+  \phi(x, z, t) = X(x)\,Z(z)\,T(t) = C_1 C_2 C_3 \cosh(k z + \alpha_2)\,\mathrm{e}^{\mathrm{i} k x}\mathrm{e}^{-\mathrm{i}\omega t}
+  \label{eq:22-21}
+\end{equation}
+
+The product of constants is yet another constant. We substitute $C_4 = C_1 C_2 C_3$ and get
+\begin{equation}
+  \phi(x, z, t) = C_4 \cosh(k z + \alpha_2)\,\mathrm{e}^{\mathrm{i} k x}\mathrm{e}^{-\mathrm{i}\omega t}
+  \label{eq:22-22}
+\end{equation}
+
+\margintitle{Constants}
+The remaining constants $C_4$ and $\alpha_2$ in~(22.22) are selected so that the solution $\phi = X\,Y\,Z$ satisfies the remaining boundary conditions of the problem.
+
+The ocean bottom boundary condition requires that the normal velocity vanishes at the ocean floor.
+\begin{equation}
+  \frac{\partial \phi}{\partial z} = 0
+  \qquad \text{for } z = -h
+  \label{eq:22-23}
+\end{equation}
+
+Introducing the partial solution~(22.22) yields:
+\begin{equation}
+  \frac{\partial}{\partial z}\left[C_4 \cosh(k z + \alpha_2)\,\mathrm{e}^{\mathrm{i} k x}\mathrm{e}^{-\mathrm{i}\omega t}\right] = 0
+  \qquad \text{for } z = -h
+  \label{eq:22-24}
+\end{equation}
+
+Since only the hyperbolic cosine is a function of $z$ and $C_4 \mathrm{e}^{\mathrm{i} k x}\mathrm{e}^{-\mathrm{i}\omega t} \ne 0$ this simplifies to
+\begin{equation}
+  \frac{\partial}{\partial z}\bigl[\cosh(k z + \alpha_2)\bigr] = 0
+  \qquad \text{for } z = -h
+  \label{eq:22-25}
+\end{equation}
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\columnwidth]{\subfix{figure/fig22-2-sinh-cosh}}
+  \caption{The hyperbolic sine and cosine functions}
+  \label{fig:22-2}
+\end{figure}
+
+Differentiation results in
+\begin{equation}
+  k \sinh(k z + \alpha_2) = 0
+  \qquad \text{for } z = -h
+  \label{eq:22-26}
+\end{equation}
+
+The hyperbolic sine only vanishes if its argument is zero (see Figure~22.2). Substituting the negative water depth for $z$, we get
+\begin{equation}
+  k(-h) + \alpha_2 = 0
+  \label{eq:22-27}
+\end{equation}
+
+Therefore, the constant $\alpha_2$ is equal to
+\begin{equation}
+  \alpha_2 = k h
+  \label{eq:22-28}
+\end{equation}
+
+This leaves the constant $C_4$ to be determined. Except for the far field boundary condition, we have explicitly used all boundary conditions listed in the linearized boundary value problem~(22.1) through~(22.4). The far field condition is of no use to determine $C_4$. One has to remember that the generalized free surface condition~(22.2) actually consists of two boundary conditions, i.e. the kinematic and the dynamic free surface condition. The linearized dynamic free surface condition~(21.34) requires that the pressure at the free surface remains constant.
+\begin{equation}
+  \frac{\partial \phi}{\partial t} + g \zeta = 0
+  \qquad \text{at } S_F \text{ with } z = 0
+  \tag{21.34}
+\end{equation}
+
+Solving~(21.34) for the unknown wave elevation $\zeta$ and substituting the partial solution for the potential~(22.22) and the new found constant $\alpha_2$ from Equation~(22.28) yields:
+\begin{align}
+  \zeta(x, t) = -\frac{1}{g}\left.\frac{\partial \phi}{\partial t}\right|_{z=0} &= -\frac{1}{g} C_4 \cosh(k \cdot 0 + k h)\,\mathrm{e}^{\mathrm{i} k x}(-\mathrm{i}\omega)\mathrm{e}^{-\mathrm{i}\omega t} \nonumber \\
+  &= \frac{\mathrm{i}\,\omega}{g} C_4 \cosh(k h)\,\mathrm{e}^{\mathrm{i}(k x - \omega t)}
+  \label{eq:22-29}
+\end{align}
+
+\margintitle{Wave amplitude}
+The exponential function represents a general harmonic oscillation of unit amplitude.
+\[
+  \mathrm{e}^{\mathrm{i}(k x - \omega t)} = \cos(k x - \omega t) + \mathrm{i}\sin(k x - \omega t)
+\]
+
+Consequently, the factor preceding the harmonic function may be interpreted as an amplitude $\zeta_a$, which must be real valued since the surface elevation is real.
+\begin{equation}
+  \zeta_a = \frac{\mathrm{i}\,\omega}{g} C_4 \cosh(k h)
+  \label{eq:22-30}
+\end{equation}
+
+Accordingly, the constant $C_4$ must be complex and is given by
+\begin{equation}
+  C_4 = -\frac{\mathrm{i}\,g}{\omega \cosh(k h)} \zeta_a
+  \label{eq:22-31}
+\end{equation}
+
+\margintitle{Solution for wave elevation}
+This completes the solution of the linearized boundary value problem. We found that the first order wave elevation is a cosine function with amplitude $\zeta_a$. In complex notation the wave profile is
+\begin{equation}
+  \bar{\zeta}(x, t) = \zeta_a \mathrm{e}^{\mathrm{i}(k x - \omega t)}
+  \label{eq:22-32}
+\end{equation}
+
+However, only its real part $\Re(\bar{\zeta})$ is of interest to us:
+\begin{equation}
+  \zeta(x, t) = \Re\bigl(\bar{\zeta}(x, t)\bigr) = \zeta_a \cos(k x - \omega t)
+  \label{eq:22-33}
+\end{equation}
+
+\margintitle{Solution for velocity potential}
+The second part of the solution is the first order velocity potential for a long-crested wave in two dimensions. Equation~(22.22) with the results for constants $\alpha_2$~(22.28) and $C_4$~(22.31) becomes
+\begin{equation}
+  \bar{\phi}(x, z, t) = -\zeta_a \frac{\mathrm{i}\,g}{\omega}\frac{\cosh(k z + k h)}{\cosh(k h)}\,\mathrm{e}^{\mathrm{i} k x}\mathrm{e}^{-\mathrm{i}\omega t}
+  \label{eq:22-34}
+\end{equation}
+
+In order to compute the velocity field, we need the real valued potential $\phi$.
+\begin{align*}
+  \phi(x, z, t) &= \Re\bigl(\bar{\phi}(x, z, t)\bigr) \\
+  &= -\frac{\zeta_a g}{\omega}\frac{\cosh(k z + k h)}{\cosh(k h)}\Re\bigl(\mathrm{i}\,\mathrm{e}^{\mathrm{i} k x}\mathrm{e}^{-\mathrm{i}\omega t}\bigr) \\
+  &= -\frac{\zeta_a g}{\omega}\frac{\cosh(k z + k h)}{\cosh(k h)}\Re\bigl(\mathrm{i}\cos(k x - \omega t) + \mathrm{i}^2 \sin(k x - \omega t)\bigr)
+\end{align*}
+which results in
+\begin{equation}
+  \phi(x, z, t) = \frac{\zeta_a g}{\omega}\frac{\cosh(k z + k h)}{\cosh(k h)}\sin(k x - \omega t)
+  \label{eq:22-35}
+\end{equation}
+
+Note that the velocity potential~(22.35) is valid for all water depths $h$ as long as the general assumptions for linear wave theory are satisfied.
+
+\margintitle{Wave parameters}
+A wave on constant water depth $h$ is defined by two parameters:
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item wave frequency $\omega$, and
+  \item wave amplitude $\zeta_a$
+\end{itemize}
+
+Wave frequency and wave number are connected via the dispersion relation (see below). Therefore, the wave number $k$ may be used instead of the wave frequency $\omega$ to define the wave.
+
+\section{Far Field Condition Revisited}
+\margintitle{Direction of propagation}
+In the solution of the boundary value problem we hinted that the choice of $\mathrm{e}^{-\mathrm{i}\omega t}$ (see page~262) as a basis for the time dependent part of the potential is deliberate to satisfy the far field condition.
+\begin{equation}
+  c = \text{const.} \ge 0
+  \qquad \text{at } S_\infty \text{ for } |x| \to \infty
+  \tag{22.4}
+\end{equation}
+
+The far field condition enforces that the wave is moving with constant velocity in positive $x$-direction.
+
+\margintitle{Constant phase}
+The velocity of a wave is determined by how fast the crest-trough-crest contour travels. An observer moving as fast as the wave crest experiences a stationary wave field as we have observed for our ship wave system. Traveling with a specific point of the wave contour, like for instance a crest, requires a constant phase $\theta = k x - \omega t = \text{const.}$ Therefore, the velocity with which a wave progresses is called phase velocity. If the phase is to be constant in the far field, it cannot change over time and its derivative must vanish.
+\begin{equation}
+  \frac{\mathrm{d}\theta}{\mathrm{d}t} = \frac{\mathrm{d}}{\mathrm{d}t}(k x - \omega t) = 0
+  \label{eq:22-36}
+\end{equation}
+
+\margintitle{Phase velocity}
+Wave frequency $\omega$ and wave number $k$ are constants for the wave. Therefore, the phase velocity of a regular wave is
+\begin{equation}
+  c = \frac{\mathrm{d}x}{\mathrm{d}t} = \frac{\omega}{k} = \frac{L_w}{T} \ge 0
+  \label{eq:22-37}
+\end{equation}
+
+Since both wave length $L_w$ and wave period $T$ are positive and constant, the phase velocity $c$ is positive and constant as well. The far field condition is satisfied.
+
+If we had opted for $\mathrm{e}^{+\mathrm{i}\omega t}$ instead of $\mathrm{e}^{-\mathrm{i}\omega t}$ as the basic time function (see Equation~(22.20)), the condition of constant phase~(22.36) would have resulted in $c = -L_w / T$ and the wave would move in negative $x$-direction.
+
+\section{Dispersion Relation}
+\margintitle{Link between frequency and wave number}
+Back on page~234, we stated that wave number and wave frequency are connected. The linearized kinematic free surface condition~(21.31) provides this connection.
+\begin{equation}
+  -\frac{\partial \zeta}{\partial t} + \frac{\partial \phi}{\partial z} = 0
+  \qquad \text{on } S_F \text{ with } z = 0
+  \tag{21.31}
+\end{equation}
+
+Based on our linear solution for wave elevation~(22.33) and potential~(22.35), we form the derivatives:
+\begin{align*}
+  \frac{\partial \zeta}{\partial t} &= \omega \zeta_a \sin(k x - \omega t) \\
+  \frac{\partial \phi}{\partial z} &= k \frac{\zeta_a g}{\omega}\frac{\sinh(k z + k h)}{\cosh(k h)}\sin(k x - \omega t)
+\end{align*}
+
+Both derivatives are evaluated at $z = 0$ and substituted into the kinematic free surface condition above.
+\[
+  -\omega \zeta_a \sin(k x - \omega t) + k \frac{\zeta_a g}{\omega}\frac{\sinh(k h)}{\cosh(k h)}\sin(k x - \omega t) = 0
+\]
+
+The ratio of hyperbolic sine and cosine is equal to the hyperbolic tangent.
+\begin{equation}
+  \zeta_a \sin(k x - \omega t)\left[-\omega + k \frac{g}{\omega}\tanh(k h)\right] = 0
+  \label{eq:22-38}
+\end{equation}
+
+The latter equation is satisfied when the sine vanishes for $\theta = n\pi$ with $n = 0, 1, 2, \dots$, or, much more generally, if the term in brackets vanishes.
+\begin{equation}
+  \left[-\omega + k \frac{g}{\omega}\tanh(k h)\right] = 0
+  \label{eq:22-39}
+\end{equation}
+
+\margintitle{Dispersion relation}
+This may be transformed into
+\begin{equation}
+  \omega^2 = k\,g \tanh(k h)
+  \label{eq:22-40}
+\end{equation}
+which is known as the dispersion relation. Since wave frequencies are considered positive, one may also write
+\begin{equation}
+  \omega = \sqrt{k\,g \tanh(k h)}
+  \label{eq:22-41}
+\end{equation}
+
+The relationship between wave frequency and wave number is a nonlinear, transcendental equation. It is influenced by the gravitational acceleration $g$ and the water depth $h$. Thus, waves will behave differently depending on the water depth. If one would consider wave experiments on the Moon, with one sixth of Earth's gravity, quite different wave behavior could be expected. Obviously, the wave frequency can be readily determined for any combination of water depth and wave number. In the next chapter, you will learn how to compute the wave number $k$ for a given water depth and wave frequency using the dispersion relation.
+
+\margintitle{Phase velocity}
+As stated above, the surface elevation moves with phase velocity $c = \omega / k = L_w / T$. Replacing the wave frequency $\omega$ with the dispersion relation~(22.41) yields the phase velocity as a function of wave length. The water depth $h$ serves as a parameter.
+\begin{equation}
+  c = \frac{\omega}{k} = \frac{\sqrt{k\,g \tanh(k h)}}{k} = \sqrt{\frac{g \tanh(k h)}{k}}
+  \label{eq:22-42}
+\end{equation}
+
+Figure~22.3 visualizes this relationship. The primary horizontal axis is the wave number $k$. The lower axis shows the corresponding wave length $L_w$. Both axes use a logarithmic scale. Wave number is increasing from left to right. The reciprocal wave length grows from right to left, and the vertical axis represents the phase velocity $c$. Note that the vertical axis is logarithmic in the left part of Figure~22.3 but linear in the right subfigure which shows values appropriate for model scale.
+
+\margintitle{Dispersion}
+Several important observations can be made:
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item The phase velocity of waves changes with wave length (or wave frequency). As mentioned, this effect is called dispersion. Water waves are therefore quite different from sound and electromagnetic waves, which have constant phase velocities that are independent of wave length (speed of sound, speed of light).
+  \item Waves become faster with increasing wave length (decreasing wave number). Long waves progress astonishingly fast. A wave of 1000~m length reaches a velocity of almost 40~m/s. A wave of 10000~m length travels in deep water as fast as a commercial air liner.
+\end{itemize}
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig22-3-phase-velocity}}
+  \caption{Wave phase velocity as function of wave number and water depth based on linear wave theory}
+  \label{fig:22-3}
+\end{figure}
+
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item Depending on the water depth $h$, waves reach a limiting phase velocity. The lower the water depth, the lower the maximum attainable phase velocity. In very shallow water, dispersion vanishes and waves of different wave length have the same phase velocity.
+\end{itemize}
+
+\section{Deep Water Approximation}
+Ship trial conditions usually include the requirement of `deep water.' In this context, water is deep if it does not affect wave motion at the free surface and other parts of the flow around a ship hull. We still have to clarify which water depth is considered deep enough.
+
+Figure~22.4 shows the hyperbolic tangent function as it appears in the dispersion relation. For large arguments $k h \longrightarrow \infty$, the hyperbolic tangent asymptotically approaches the value one.
+
+\setcounter{figure}{3}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig22-4-tanh}}
+  \caption{The positive arm of the hyperbolic tangent function}
+  \label{fig:22-4}
+\end{figure}
+
+For a value of $k h = \pi$, the deviation is only 0.373\% from the asymptotic limit 1. For $k h = 5$, the difference is less than 0.01\% and for $k h = 10$, the tangent is smaller than one by less than $1.0 \cdot 10^{-8}$.
+
+\margintitle{Deep water condition}
+For practical purposes, water is considered deep if:
+\[
+  k h \ge \pi
+\]
+
+Under this premise, we obtain the following relationship between wave length and water depth:
+\[
+  k h = \frac{2\pi}{L_w} h \ge \pi
+\]
+which is equivalent to
+\begin{equation}
+  h \ge \frac{L_w}{2} \qquad \text{or} \qquad L_w \le 2\,h
+  \label{eq:22-43}
+\end{equation}
+
+Thus, if the water depth is larger than half the wave length, the influence of the ocean floor on a wave becomes negligible.
+
+\margintitle{Deep water wave number}
+If $k h$ is large enough, the hyperbolic tangent will be close to one ($\tanh(k h) \approx 1$) and the dispersion relation~(22.41) becomes
+\begin{equation}
+  \omega = \sqrt{k_0 g} \qquad \text{or} \qquad k_0 = \frac{\omega^2}{g}
+  \label{eq:22-44}
+\end{equation}
+$k_0$ is the deep water wave number.
+
+\margintitle{Deep water phase velocity}
+With the deep water wave number, phase velocity~(22.42) simplifies to
+\begin{equation}
+  c_0 = \sqrt{\frac{g}{k_0}}
+  \label{eq:22-45}
+\end{equation}
+
+Therefore, the relationships between wave length and phase velocity are
+\begin{equation}
+  c_0 = \sqrt{\frac{g\,L_w}{2\pi}} \qquad \text{or} \qquad L_w = \frac{2\pi}{g} c_0^2 \qquad \text{on deep water } (k h \ge \pi)
+  \label{eq:22-46}
+\end{equation}
+
+\margintitle{Deep water velocity potential}
+The assumption of deep water simplifies the velocity potential as well. The only term in the velocity potential~(22.35) (or~(22.34) for the complex form) that depends on the water depth is the ratio of hyperbolic cosines.
+\[
+  \frac{\cosh\bigl(k(z + h)\bigr)}{\cosh(k h)}
+\]
+
+The hyperbolic functions may be replaced by a special combination of exponential functions (Abramowitz and Stegun, 1972, p.~83).
+\begin{align}
+  \sinh(x) &= \frac{1}{2}\bigl(\mathrm{e}^x - \mathrm{e}^{-x}\bigr) \label{eq:22-47} \\
+  \cosh(x) &= \frac{1}{2}\bigl(\mathrm{e}^x + \mathrm{e}^{-x}\bigr) \label{eq:22-48}
+\end{align}
+
+Using the latter for our ratio of hyperbolic cosines yields:
+\begin{equation}
+  \frac{\cosh\bigl(k(z + h)\bigr)}{\cosh(k h)} = \frac{\mathrm{e}^{k z + k h} + \mathrm{e}^{-(k z + k h)}}{\mathrm{e}^{k h} + \mathrm{e}^{-k h}} = \frac{\mathrm{e}^{k z}\mathrm{e}^{k h} + \mathrm{e}^{-k z}\mathrm{e}^{-k h}}{\mathrm{e}^{k h} + \mathrm{e}^{-k h}}
+  \label{eq:22-49}
+\end{equation}
+
+If the product of wave number and water depth becomes very large, i.e. $k h \to \infty$, then the exponential of $(-k h)$ will vanish $\mathrm{e}^{-k h} \to 0$. Therefore, the limit of the ratio of hyperbolic cosines for deep water is equal to the exponential function with argument $k z$.
+\begin{equation}
+  \lim_{k h \to \infty} \frac{\cosh\bigl(k(z + h)\bigr)}{\cosh(k h)}
+  = \lim_{k h \to \infty} \frac{\mathrm{e}^{k z}\mathrm{e}^{k h} + \mathrm{e}^{-k z}\underbrace{\mathrm{e}^{-k h}}_{\to 0}}{\mathrm{e}^{k h} + \underbrace{\mathrm{e}^{-k h}}_{\to 0}}
+  = \lim_{k h \to \infty} \frac{\mathrm{e}^{k z}\mathrm{e}^{k h}}{\mathrm{e}^{k h}}
+  = \mathrm{e}^{k_0 z}
+  \label{eq:22-50}
+\end{equation}
+
+Finally, the linear velocity potential for waves in deep water becomes
+\begin{align}
+  \bar{\phi}(x, z, t) &= -\zeta_a \frac{\mathrm{i}\,g}{\omega}\,\mathrm{e}^{k_0 z}\,\mathrm{e}^{\mathrm{i} k_0 x}\mathrm{e}^{-\mathrm{i}\omega t} \qquad \text{(complex)} \label{eq:22-51} \\
+  \phi(x, z, t) &= \frac{\zeta_a g}{\omega}\,\mathrm{e}^{k_0 z}\sin(k_0 x - \omega t) \qquad \text{(real)} \label{eq:22-52}
+\end{align}
+
+This simplification was very important in the pre-computer age. With modern desktop computers, it is better to work with the exact solution for the velocity potential~(22.35), which is valid for all water depths.
+
+\subsection*{References}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Abramowitz, M. and Stegun, I., editors (1972). \textit{Handbook of mathematical functions with formulas, graphs, and mathematical tables}. Number~55 in Applied Mathematics Series. National Bureau of Standards, Washington, DC. Tenth printing, with corrections.\par}
+
+\section*{Self Study Problems}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Summarize the assumptions that have been made in deriving the linearized boundary value problem~(22.1) through~(22.4).
+  \item Show that the first order velocity potential for a harmonic wave
+  \[
+    \phi(x, z, t) = \frac{\zeta_a g}{\omega}\frac{\cosh(k z + k h)}{\cosh(k h)}\sin(k x - \omega t)
+  \]
+  satisfies the Laplace equation~(22.1) and boundary conditions~(22.2), (22.3), and~(22.4).
+  \item At which water depth $h$ is a wave of length $L_w = 80\text{ m}$ considered a deep water wave?
+  \item Compute wave number and wave frequency for the wave of length $L_w = 80\text{ m}$ in deep water.
+  \item You have two waves of different wave length: $L_{w1} = 100\text{ m}$ and $L_{w2} = 120\text{ m}$. Which wave has the greater phase velocity (assume deep water)? Is this still true for a water depth of 20~m? Use Figure~22.3 to justify your answer.
+  \item A ship is producing a transverse wave of wave length $L_w = 120\text{ m}$. Assuming deep water, what is the ship's speed? Use Figure~22.3 to check if your answer is reasonable.
+\end{enumerate}
+
+\end{document}

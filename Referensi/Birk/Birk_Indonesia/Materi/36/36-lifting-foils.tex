@@ -1,0 +1,348 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{36}
+\babSetup
+
+\setcounter{chapter}{35}
+\chapter{Foil Pengangkat}
+\hdrBab{36}
+
+Elemen dasar dari sebuah daun propeler adalah penampang foil. Gambar~35.3 memvisualisasikan bagaimana penampang foil tertanam di dalam sebuah daun propeler. Penampang foil merupakan bentuk ramping (\textit{streamlined}) yang dirancang untuk menghasilkan gaya angkat yang tegak lurus terhadap aliran datang, sehingga dinamakan foil pengangkat (\textit{lifting foil}). Foil pengangkat juga digunakan pada daun kemudi (\textit{rudder}), sirip penstabil (\textit{stabilizer fin}), dan layar kapal. Pada bab ini kita membahas geometri dan pola aliran dasar di sekitar foil pengangkat. Kita juga memperkenalkan teori foil tipis yang merupakan salah satu alat yang paling banyak digunakan dalam perancangan foil.
+
+\section*{Tujuan Pembelajaran}
+Pada akhir bab ini mahasiswa diharapkan mampu:
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item menjelaskan geometri dan pola aliran pada foil pengangkat
+  \item mendefinisikan koefisien gaya angkat dan koefisien gaya hambat
+  \item memahami asumsi-asumsi dalam teori foil tipis
+\end{itemize}
+
+\section{Geometri Foil dan Pola Aliran}
+\margintitle{Geometri penampang foil}
+Bentangan sebuah foil dari tepi belakang (\textit{trailing edge}) hingga tepi depan (\textit{leading edge}) disebut panjang tali busur (\textit{chord length}) $c$ (Gambar~\ref{fig:36-1}). Garis lurus ekor--hidung (\textit{tail--nose line}) menghubungkan tepi belakang dan tepi depan serta berfungsi sebagai sumbu-$x$ pada sistem koordinat foil. Di sini kita menempatkan titik asal di tengah panjang tali busur $c$. Panjang tali busur $c$ bersama dengan distribusi ketebalan $t(x)$ dan distribusi kelengkungan (\textit{camber}) $f_m(x)$ mendefinisikan geometri dari suatu penampang foil. Untuk tepi depan, sebuah radius $r_{LE}$ (radius hidung) dapat ditentukan guna mendefinisikan bentuk bagian hidung yang penting secara hidrodinamika dengan lebih baik. Tepi belakang foil pada sebagian besar kasus relatif tajam. Namun, ketebalan pada tepi belakang harus bernilai hingga demi alasan kekuatan dan manufaktur. Superskrip $^+$ dan $^-$ digunakan untuk mengidentifikasi titik atau sifat pada kontur foil bagian atas dan bagian bawah secara berturut-turut.
+
+Titik-titik $\underline{f}^+$ pada sisi atas foil diperoleh dengan bergerak sejauh $t(x)$ ke atas dalam arah normal terhadap garis kelengkungan (\textit{camber line}). Sisi bawah foil diperoleh dengan bergerak sejauh $t(x)$ ke bawah dalam arah normal terhadap garis kelengkungan. Persamaan-persamaan berikut mendefinisikan kontur foil bagian atas $^+$ dan bagian bawah $^-$:
+\begin{align}
+  x^{\pm} &= x \mp t(x)\sin\big(\theta(x)\big) \label{eq:36-1} \\
+  f^{\pm} &= f_m(x) \pm t(x)\cos\big(\theta(x)\big) \label{eq:36-2}
+\end{align}
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig36-1-foil-geometry}}
+  \caption{Definisi geometri foil}
+  \label{fig:36-1}
+\end{figure}
+
+Tanda minus pada ruas kanan Persamaan~(\ref{eq:36-1}) dituliskan di bagian atas karena berlaku untuk sisi atas foil. $\theta(x)$ mengukur sudut distribusi kelengkungan $f_m(x)$ terhadap garis ekor--hidung.
+\begin{equation}
+  \theta(x) = \tan^{-1}\left(\frac{\mathrm{d}f_m}{\mathrm{d}x}\right) \label{eq:36-3}
+\end{equation}
+
+Umumnya, rasio $f_0/c$ antara kelengkungan maksimum $f_0$ dan panjang tali busur $c$ kurang dari 2\%. Akibatnya, sudut $\theta$ bernilai kecil, yang membenarkan penyederhanaan $\sin(\theta) \approx 0$ dan $\cos(\theta) \approx 1$. Hal ini setara dengan mendefinisikan kontur foil dengan bergerak ke atas atau ke bawah dari garis yang tegak lurus terhadap garis ekor--hidung, alih-alih normal terhadap garis kelengkungan.
+\begin{align}
+  x^{\pm} &= x \label{eq:36-4} \\
+  f^{\pm} &= f_m(x) \pm t(x) \label{eq:36-5}
+\end{align}
+
+Dokumentasi bentuk foil harus mencantumkan versi definisi koordinat mana yang digunakan.
+
+Dengan deskripsi kontur foil yang disederhanakan (\ref{eq:36-4}) dan (\ref{eq:36-5}), distribusi ketebalan dan kelengkungan masing-masing setara dengan setengah selisih dan setengah jumlah koordinat-$y$ kontur atas dan kontur bawah.
+\begin{equation}
+  t(x) = \frac{1}{2}(f^+ - f^-) \qquad\qquad f_m(x) = \frac{1}{2}(f^+ + f^-) \label{eq:36-6}
+\end{equation}
+Berkat persamaan terakhir tersebut, garis kelengkungan juga sering disebut sebagai garis rata-rata (\textit{mean line}).
+
+\margintitle{Pola aliran}
+Gambar~\ref{fig:36-2} menunjukkan pola aliran yang umum terjadi beserta distribusi tekanan yang menyertainya. Foil diputar berlawanan arah jarum jam sebesar sudut serang (\textit{angle of attack}) $\alpha$ terhadap aliran datang $\underline{v}_0$. Pada sisi atas (punggung) foil, garis-garis arus saling merapat. Persamaan kontinuitas memberi tahu kita bahwa penyempitan garis arus menunjukkan adanya percepatan aliran. Oleh karena itu, sebagian besar sisi atas foil mengalami kecepatan aliran $|\underline{v}|$ yang lebih tinggi daripada kecepatan aliran datang $|\underline{v}_0|$. Menurut persamaan Bernoulli, peningkatan kecepatan aliran menyebabkan penurunan tekanan. Hal ini terlihat jelas dari nilai koefisien tekanan $C_p^+$ yang negatif pada punggung foil. Sebagaimana telah dinyatakan sebelumnya, koefisien tekanan negatif tidak berarti tekanannya bernilai negatif; melainkan menyiratkan bahwa tekanan lokal $p$ lebih kecil daripada tekanan referensi $p_0$. Oleh karena itu, nama lain untuk punggung foil adalah sisi isap (\textit{suction side}). Terutama ke arah tepi depan, kita menjumpai tekanan rendah dan kecepatan aliran tinggi ketika foil beroperasi pada sudut serang yang besar.
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig36-2-flow-pressure}}
+  \caption{Pola aliran dan distribusi tekanan untuk penampang foil 2D pada sudut serang $\alpha$}
+  \label{fig:36-2}
+\end{figure}
+
+Hal sebaliknya terjadi pada sisi bawah foil, yaitu sisi tekan (\textit{pressure side}). Aliran melambat hingga berhenti pada titik stagnasi dan bergerak lebih lambat daripada aliran datang di hampir seluruh sisi muka foil. Koefisien tekanan $C_p^-$ bernilai positif. Perbedaan tekanan antara sisi atas dan sisi bawah foil menentukan gaya angkatnya.
+\begin{equation}
+  \Delta C_p = C_p^+ - C_p^- \label{eq:36-7}
+\end{equation}
+
+Gesekan antara fluida dan foil berkembang menjadi lapisan batas (\textit{boundary layer}) yang tipis. Tegangan geser dinding yang dihasilkan menimbulkan gaya hambat (\textit{drag}).
+
+\margintitle{Stall}
+Perhatikan bahwa pada Gambar~\ref{fig:36-2}, sudut serang $\alpha$ yang digambarkan cukup besar, yakni sekitar 12~derajat. Sudut operasi foil yang umum jauh lebih kecil. Peningkatan sudut serang akan menyebabkan foil mengalami \textit{stall}. Selama peristiwa \textit{stall}, aliran sudah terpisah sejak di tepi depan, sebagaimana diilustrasikan pada Gambar~\ref{fig:36-3}. Alih-alih menghasilkan aliran berkecepatan tinggi dan bertekanan rendah, foil menghasilkan arus ikut (\textit{wake}) yang besar dan dipenuhi oleh pusaran-pusaran besar. Gaya angkat hampir seluruhnya lenyap dan gaya hambat menjadi gaya yang dominan.
+
+\textit{Stall} menyebabkan hilangnya gaya angkat dan kendali terbang secara tiba-tiba pada pesawat udara. Jika pilot gagal mengatasinya dengan segera, pesawat akan jatuh. Fenomena \textit{stall} pada daun propeler kapal memiliki konsekuensi yang tidak terlalu fatal, namun tetap mengakibatkan penurunan performa dan peningkatan getaran.
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig36-3-stalled-flow}}
+  \caption{Foil dalam kondisi aliran \textit{stall}}
+  \label{fig:36-3}
+\end{figure}
+
+\setcounter{figure}{3}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig36-4-vortex-system}}
+  \caption{Sistem vorteks lengkap pada penampang foil}
+  \label{fig:36-4}
+\end{figure}
+
+\section{Gaya Angkat dan Gaya Hambat}
+\margintitle{Teorema gaya angkat Kutta-Joukowsky}
+Matematikawan Jerman Martin Wilhelm Kutta (*1867--$\dagger$1944) dan ilmuwan Rusia Nikolay Yegorovich Joukowsky (*1847--$\dagger$1921, namanya di-Inggris-kan dari bahasa Rusia) secara terpisah menurunkan teorema gaya angkat Kutta-Joukowsky.
+\begin{equation}
+  L = \rho\,|\underline{v}_0|\,\Gamma \label{eq:36-8}
+\end{equation}
+
+Perhatikan bahwa gaya angkat penampang $L$ memiliki dimensi gaya per satuan panjang [N/m]. Kutta paling dikenal sebagai salah satu penemu metode Runge-Kutta untuk menyelesaikan persamaan diferensial biasa serta kondisi Kutta yang diperlukan untuk mendeskripsikan aliran pengangkat dengan teori aliran potensial. Joukowsky adalah salah satu bapak pendiri aerodinamika.
+
+Gaya angkat dapat dihitung secara akurat dengan teori aliran potensial dengan mengasumsikan fluida tak-viskos (\textit{inviscid}), tak-termampatkan (\textit{incompressible}), dan tak-berotasi (\textit{irrotational}). Sirkulasi tak-nol $\Gamma \neq 0$ mensyaratkan bahwa \textit{curl} dari vektor kecepatan juga tidak lenyap, yakni $\underline{\nabla} \times \underline{v} \neq \underline{0}$. Hal ini tampak bertentangan dengan penerapan aliran potensial. Namun, sebagaimana dijelaskan pada Bab~15, syarat bahwa \textit{curl} harus lenyap hanya berlaku untuk daerah yang terhubung sederhana (\textit{simply connected}). Jika kita menyertakan foil, daerah aliran menjadi terhubung jamak (\textit{multiply connected}).
+
+Pengaruh sirkulasi pada aliran pengangkat dapat dimodelkan dengan vorteks. Menurut teorema Helmholtz, kekuatan vorteks harus konstan dalam fluida tak-viskos. Lalu, dari manakah sirkulasi itu berasal jika sebelumnya tidak ada (saat foil diam)? Ketika foil dipercepat dan sirkulasi terbentuk di sekeliling foil, sebuah vorteks awal (\textit{start-up vortex}) tertinggal di belakang (Gambar~\ref{fig:36-4}). Vorteks awal tersebut memiliki kekuatan yang sama namun berotasi dalam arah yang berlawanan dibandingkan dengan sirkulasi yang bergerak bersama foil. Oleh karena itu, jumlah vortisitas di seluruh medan aliran tetap bernilai nol.
+
+\setcounter{figure}{4}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig36-5-forces-foil}}
+  \caption{Gaya-gaya yang bekerja pada penampang foil pada sudut serang $\alpha$}
+  \label{fig:36-5}
+\end{figure}
+
+Meskipun ini merupakan model fisika yang sederhana, vorteks awal benar-benar nyata. Vorteks awal yang ditinggalkan oleh pesawat jet komersial besar saat lepas landas dapat dengan mudah membalikkan pesawat kecil bermesin tunggal yang kebetulan terbang melaluinya. Hal ini merupakan salah satu alasan mengapa pesawat dengan ukuran berbeda memerlukan jeda waktu yang lebih lama antara pendaratan dan lepas landas dibandingkan pesawat yang berukuran sama. Vorteks awal terdisipasi oleh gesekan seiring waktu, dan pusaran-pusaran tersebut tertiup menjauh oleh angin.
+
+\margintitle{Gaya angkat dan gaya hambat}
+Gambar~\ref{fig:36-5} menunjukkan gaya angkat $L$ dan gaya hambat $D$ yang bekerja pada sebuah penampang foil. Gaya angkat bekerja tegak lurus terhadap aliran datang. Namun, gaya hambat tambahan $D$ muncul dalam fluida viskos (nyata) yang bekerja searah dengan aliran datang $\underline{v}_0$. Hambatan tekanan viskos untuk foil tipis bernilai kecil selama sudut serangnya kecil. Nilai tersebut meningkat seiring bertambahnya sudut serang $\alpha$. Hambatan gesek merupakan komponen hambatan utama dan juga bergantung pada kekasaran permukaan foil. Peningkatan kekasaran permukaan akibat penempelan biota laut (\textit{fouling}) atau kerusakan sangat merugikan performa apabila mengenai tepi depan dan seperempat bagian pertama dari sisi isap. Lihat Subbab~13.5 untuk rinciannya.
+
+\margintitle{Momen angguk}
+Selain gaya angkat dan gaya hambat, terdapat pula momen rotasi yang cenderung membalikkan foil. Pesawat udara memiliki unit ekor untuk mengimbangi momen tersebut. Momen ini penting diperhatikan dalam perancangan propeler dengan sudut daun terkendali (\textit{controllable pitch propeller}).
+
+\margintitle{Koefisien gaya angkat dan gaya hambat}
+Sifat-sifat hidrodinamika penampang foil sering kali disajikan sebagai koefisien gaya angkat $C_l$ dan koefisien gaya hambat $C_d$.
+\begin{align}
+  C_l &= \frac{L}{\dfrac{1}{2}\rho\,v_0^2\,c} \label{eq:36-9} \\[6pt]
+  C_d &= \frac{D}{\dfrac{1}{2}\rho\,v_0^2\,c} \label{eq:36-10}
+\end{align}
+Koefisien penampang foil dua dimensi ini menggunakan panjang tali busur $c$ sebagai panjang referensi. Perhatikan bahwa hal ini berbeda dengan koefisien tahanan tiga dimensi yang digunakan dalam hidrodinamika kapal, yang menggunakan luas permukaan basah lambung sebagai luas referensi alih-alih proyeksi pada suatu bidang.
+
+\setcounter{figure}{5}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\columnwidth]{\subfix{figure/fig36-6-lift-drag-curves}}
+  \caption{Kurva gaya angkat--hambat tipikal untuk foil tipis yang melengkung (\textit{cambered})}
+  \label{fig:36-6}
+\end{figure}
+
+\margintitle{Rasio gaya angkat--hambat}
+Kualitas suatu penampang foil dapat dinyatakan sebagai rasio gaya angkat--hambat $L/D$ atau $C_l/C_d$. Semakin besar gaya angkat yang dihasilkan per satuan gaya hambat, semakin efektif foil tersebut. Hambatan bentuk (\textit{form drag}) penampang foil meningkat seiring sudut serang $\alpha$ dan rasio gaya angkat--hambat pun menurun. Hal ini paling baik divisualisasikan dalam plot koefisien gaya hambat $C_d$ terhadap koefisien gaya angkat $C_l$ sebagaimana diilustrasikan pada Gambar~\ref{fig:36-6}. Grafik tersebut menunjukkan kurva koefisien gaya hambat penampang tipikal untuk penampang foil yang halus dan yang kasar. Foil tersebut memiliki kelengkungan (\textit{camber}) kecil dan rentang operasinya yang paling efisien berada pada koefisien gaya angkat penampang antara 0.0 dan 0.5. Kurva gaya angkat--hambat untuk banyak bentuk penampang foil standar dapat ditemukan dalam Abbott dan von Doenhoff (1959).
+
+Pada bagian selanjutnya kita akan membahas suatu metode yang sesuai untuk menganalisis aliran potensial di sekitar penampang foil dua dimensi. Metode ini secara mengejutkan sangat akurat dalam memprediksi gaya angkat penampang foil. Gaya hambat harus ditentukan dari pengujian model atau melalui rumus semi-empiris yang memadukan teori dan hasil eksperimen. Koefisien gaya hambat penampang sebesar $C_d = 0.008$ sering digunakan untuk perancangan awal propeler.
+
+\section{Teori Foil Tipis}
+\margintitle{Pemetaan konformal}
+Pemetaan konformal (\textit{conformal mapping}) merupakan metode paling akurat untuk analisis aliran potensial dua dimensi di sekitar penampang foil. Pemetaan konformal mentransformasikan solusi yang telah diketahui untuk aliran di sekitar silinder menjadi aliran di sekitar foil. Geometri silinder dan foil masing-masing direpresentasikan dalam bidang kompleks $z = x + \mathrm{i}y$ dan $\zeta = \xi + \mathrm{i}\eta$. Inti dari prosedur ini adalah sebuah fungsi transformasi kompleks yang memetakan titik-titik pada bidang-$z$ (silinder) ke titik-titik pada bidang-$\zeta$ (foil). Menemukan fungsi transformasi yang tepat untuk suatu geometri tertentu merupakan tugas yang paling sulit. Pembaca yang tertarik pada aliran pengangkat dianjurkan untuk mempelajari pemetaan konformal. Penjelasan terperinci dapat ditemukan dalam Abbott dan von Doenhoff (1959) serta Katz dan Plotkin (2001).
+
+\setcounter{figure}{6}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig36-7-bvp-setup}}
+  \caption{Pengaturan masalah nilai batas untuk foil tipis yang beroperasi pada sudut serang $\alpha$}
+  \label{fig:36-7}
+\end{figure}
+
+\margintitle{Asumsi teori foil tipis}
+Meskipun pemetaan konformal adalah alat yang ampuh untuk analisis bentuk dua dimensi, metode ini kurang cocok untuk tujuan perancangan. Dalam pemetaan konformal, sifat-sifat hidrodinamika dievaluasi untuk bentuk yang telah ditentukan. Selama perancangan foil pengangkat, kita ingin menetapkan karakteristik dinamik yang diinginkan terlebih dahulu, misalnya koefisien gaya angkat penampang, lalu mencari geometri yang menghasilkan karakteristik tersebut. Alat yang sesuai untuk tujuan ini adalah teori foil tipis. Kita mengasumsikan bahwa geometri foil diberikan dalam bentuk garis rata-rata $f_m(x)$ dan distribusi ketebalan $t(x)$. Koordinat (\textit{offset}) kontur foil bagian atas dan bawah $f^{\pm}(x)$ dapat diturunkan dari Persamaan~(\ref{eq:36-4}) dan (\ref{eq:36-5}). Suatu foil dianggap tipis apabila kemiringannya terhadap sumbu-$x$ (garis ekor--hidung) bernilai kecil.
+\begin{equation}
+  \frac{\partial f^{\pm}}{\partial x} \ll 1 \qquad\text{untuk } x \in [-c/2,\,c/2] \label{eq:36-11}
+\end{equation}
+Selain itu, teori foil tipis mengasumsikan bahwa sudut serang $\alpha$ bernilai kecil.
+\begin{equation}
+  \alpha \ll 1 \qquad\text{sudut serang dalam radian} \label{eq:36-12}
+\end{equation}
+
+\subsection{Masalah nilai batas foil tipis}
+Serupa dengan analisis aliran di sekitar silinder, kita mencari potensial kecepatan $\Phi$ sebagai solusi dari suatu masalah nilai batas. Kita menggunakan sistem koordinat yang melekat pada benda $\langle x, y \rangle$, dengan sumbu-$x$ berimpit pada garis ekor--hidung dan mengarah dari tepi belakang ke tepi depan (Gambar~\ref{fig:36-7}). Potensial kecepatan $\Phi$ pada awalnya terdiri atas dua bagian:
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item aliran paralel seragam di medan jauh yang berorientasi pada sudut serang $\alpha$ terhadap sumbu-$x$. Aliran ini memiliki potensial kecepatan
+  \begin{equation}
+    \phi_{\infty}(x,y) = -v_0\,x\cos(\alpha) + v_0\,y\sin(\alpha) \label{eq:36-13}
+  \end{equation}
+  Kecepatan $v_0$ adalah kecepatan foil relatif terhadap fluida di medan jauh.
+  \item gangguan yang disebabkan oleh foil yang memudar di medan jauh. Potensialnya $\phi(x,y)$ belum diketahui dan harus ditentukan.
+\end{itemize}
+
+Kita kembali memanfaatkan prinsip superposisi yang berlandaskan pada kelinearan persamaan Laplace. Potensial aliran total hanyalah penjumlahan dari bagian-bagiannya.
+\begin{equation}
+  \Phi(x,y) = \phi_{\infty}(x,y) + \phi(x,y) \label{eq:36-14}
+\end{equation}
+
+Batas dari domain fluida $V$ terdiri atas kontur foil $S_b$, medan jauh $S_{\infty}$, dan penghalang arus ikut (\textit{wake barrier}) $S_w$ (Gambar~\ref{fig:36-7}). Batas terakhir ini diperlukan untuk menentukan sirkulasi $\Gamma$. Seperti sebelumnya, vektor normal $\underline{n}$ mengarah keluar dari domain fluida. Artinya, $\underline{n}$ mengarah masuk ke dalam kontur foil pada $S_b$.
+
+\margintitle{Masalah nilai batas}
+Masalah nilai batas terdiri atas persamaan Laplace sebagai persamaan medan yang merepresentasikan kekekalan massa dari fluida ideal dan tak-berotasi, serta kondisi batas untuk masing-masing batas.
+\begin{equation}
+\begin{aligned}
+  \boldsymbol{\Delta}\Phi &= 0 && \text{pada } V \\
+  \frac{\partial \Phi}{\partial n} &= 0 && \text{kondisi batas benda untuk } S_b \\
+  \frac{\partial \phi}{\partial n} &= 0 && \text{kondisi medan jauh untuk } S_{\infty}
+\end{aligned}
+\label{eq:36-15}
+\end{equation}
+ditambah sebuah kondisi Kutta untuk arus ikut (\textit{wake}) $S_w$. Kita akan merinci kondisi Kutta secara lebih detail ketika menyelesaikan masalah aliran pengangkat pada Bab~38. Kondisi batas benda mensyaratkan bahwa tidak ada fluida yang mengalir menembus kontur foil $S_b$. Ini berarti komponen kecepatan yang normal terhadap kontur harus bernilai nol dan kontur itu sendiri menjadi sebuah garis arus. Kondisi medan jauh mensyaratkan bahwa potensial gangguan $\phi$ lenyap jauh dari foil.
+
+\subsection{Kondisi batas benda foil tipis}
+\margintitle{Interpretasi fisis}
+Kondisi batas benda memegang kunci bagi penyederhanaan masalah yang signifikan. Oleh karena itu, hal ini dibahas secara lebih mendalam. Kondisi batas benda dalam masalah nilai batas (\ref{eq:36-15}) menuntut agar turunan normal dari potensial bernilai nol. Turunan normal merupakan komponen gradien potensial yang mengarah searah vektor normal. Komponen ini dihitung melalui hasil kali titik (\textit{dot product}), dan kondisi batas benda mensyaratkan agar komponen ini memiliki panjang nol, yakni kedua vektor tersebut, vektor normal dan gradien potensial, saling tegak lurus.
+\begin{equation}
+  \frac{\partial \Phi}{\partial n} = \underline{n}^T \underline{\nabla}\Phi = 0 \label{eq:36-16}
+\end{equation}
+Karena gradien potensial kecepatan sama dengan vektor kecepatan, maka vektor kecepatan tersebut harus menyinggung kontur foil. Tidak ada aliran yang melewati permukaan foil.
+
+\margintitle{Vektor normal}
+Pertama, kita perlu menghubungkan vektor normal dengan geometri kontur foil. Sebagaimana dalam pembahasan kondisi permukaan bebas pada teori gelombang linear, kita memanfaatkan fungsi implisit. Seperti sebelumnya, kita menggunakan superskrip $^+$ dan $^-$ untuk mengidentifikasi sifat kontur foil bagian atas dan bawah secara berturut-turut.
+\begin{align}
+  \text{permukaan atas foil } F^+(x,y) &= y - f^+(x) = 0 \label{eq:36-17} \\
+  \text{permukaan bawah foil } F^-(x,y) &= y - f^-(x) = 0 \label{eq:36-18}
+\end{align}
+
+\setcounter{figure}{7}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.78\columnwidth]{\subfix{figure/fig36-8-normal-vectors}}
+  \caption{Definisi vektor normal untuk permukaan atas dan bawah foil}
+  \label{fig:36-8}
+\end{figure}
+
+Definisi implisit tersebut merepresentasikan sebuah garis kontur (\textit{isoline}) dari $F^{\pm}$, di sini $F^{\pm} = \text{konst.} = 0$. Gradien suatu fungsi mengarah ke arah kenaikan tercuram, yang setara dengan tegak lurus terhadap garis kontur fungsi tersebut. Maka, vektor normal dari suatu fungsi implisit harus sejajar dengan gradiennya.
+\begin{equation}
+  \underline{n}^{\pm} = \mp \frac{\underline{\nabla}F^{\pm}}{|\underline{\nabla}F^{\pm}|} \label{eq:36-19}
+\end{equation}
+
+Karena kontur $f^{\pm}$ hanya merupakan fungsi dari $x$, gradien dari $F^+$ dan $F^-$ sama dengan
+\begin{equation}
+  \underline{\nabla}F^{\pm} = \begin{pmatrix} \dfrac{\partial F^{\pm}}{\partial x} \\[8pt] \dfrac{\partial F^{\pm}}{\partial y} \end{pmatrix} = \begin{pmatrix} -\dfrac{\partial f^{\pm}}{\partial x} \\[8pt] 1 \end{pmatrix} \label{eq:36-20}
+\end{equation}
+
+Akibatnya, vektor normal $\underline{n}^+$ pada sisi isap menjadi
+\begin{equation}
+  \underline{n}^+ = \frac{1}{\sqrt{1 + \left(\dfrac{\partial f^+}{\partial x}\right)^2}} \begin{pmatrix} \dfrac{\partial f^+}{\partial x} \\[8pt] -1 \end{pmatrix} \label{eq:36-21}
+\end{equation}
+dan vektor normal pada sisi tekan adalah
+\begin{equation}
+  \underline{n}^- = \frac{1}{\sqrt{1 + \left(\dfrac{\partial f^-}{\partial x}\right)^2}} \begin{pmatrix} -\dfrac{\partial f^-}{\partial x} \\[8pt] 1 \end{pmatrix} \label{eq:36-22}
+\end{equation}
+Perhatikan perbedaan tanda agar vektor normal mengarah masuk ke dalam foil (keluar dari domain fluida $V$) baik pada sisi isap maupun sisi tekan (lihat Gambar~\ref{fig:36-8}).
+
+\margintitle{Sisi isap}
+Substitusi vektor normal (\ref{eq:36-21}) ke dalam kondisi batas benda (\ref{eq:36-16}) menghasilkan:
+\begin{align}
+  (\underline{n}^+)^T \underline{\nabla}\Phi &= \left(\frac{\partial f^+}{\partial x},\,-1\right) \begin{pmatrix} \dfrac{\partial \Phi}{\partial x} \\[8pt] \dfrac{\partial \Phi}{\partial y} \end{pmatrix} = 0 \label{eq:36-23} \\[6pt]
+  \frac{\partial f^+}{\partial x}\frac{\partial \Phi}{\partial x} - \frac{\partial \Phi}{\partial y} &= 0 \qquad\text{pada } f^+ \label{eq:36-24}
+\end{align}
+Selain itu, kita memisahkan potensial kecepatan total menjadi aliran paralel dan potensial gangguan
+\begin{equation}
+  \frac{\partial f^+}{\partial x}\left(-v_0\cos(\alpha) + \frac{\partial \phi^+}{\partial x}\right) - v_0\sin(\alpha) - \frac{\partial \phi^+}{\partial y} = 0 \label{eq:36-25}
+\end{equation}
+Untuk pelat datar, perubahan kecepatan $\partial \phi / \partial x$ di sepanjang pelat akan bernilai nol. Untuk foil tipis, nilainya tidak nol namun jauh lebih kecil daripada kecepatan aliran datang $v_0$. Bersama dengan asumsi dasar (\ref{eq:36-11}) dan (\ref{eq:36-12}) dari teori foil tipis, kita memperkenalkan penyederhanaan berikut:
+\begin{equation}
+  \frac{\partial f^+}{\partial x} \ll 1,\qquad \cos(\alpha) \approx 1,\qquad \sin(\alpha) \approx \alpha,\text{ dan}\qquad \frac{\partial \phi^+}{\partial x} \ll v_0 \label{eq:36-26}
+\end{equation}
+Akibatnya, suku dalam kurung pertama pada Persamaan~(\ref{eq:36-25}) tereduksi menjadi $-v_0$.
+\begin{equation}
+  -\frac{\partial f^+}{\partial x}\,v_0 - \alpha\,v_0 - \frac{\partial \phi^+}{\partial y} = 0 \label{eq:36-27}
+\end{equation}
+Kita menyusun ulang suku-suku tersebut agar turunan-$y$ dari potensial gangguan yang belum diketahui berada di ruas kiri.
+\begin{equation}
+  \frac{\partial \phi^+}{\partial y} = -\frac{\partial f^+}{\partial x}\,v_0 - \alpha\,v_0 \label{eq:36-28}
+\end{equation}
+Persamaan ini terkadang disebut kondisi batas benda terlinearisasi untuk teori foil tipis, meskipun secara teknis kondisi batas benda (\ref{eq:36-16}) sudah bersifat linear. Meskipun demikian, kondisi batas benda dalam bentuknya (\ref{eq:36-28}) untuk permukaan atas foil merupakan penyederhanaan yang signifikan. Seluruh suku di ruas kanan telah diketahui.
+
+\margintitle{Sisi tekan}
+Mengulangi langkah konversi Persamaan~(\ref{eq:36-23}) hingga (\ref{eq:36-28}) untuk sisi tekan $f^-$ menghasilkan kondisi batas benda tersederhanakan yang sama, kecuali bahwa $f^+$ digantikan oleh $f^-$.
+\begin{equation}
+  \frac{\partial \phi^-}{\partial y} = -\frac{\partial f^-}{\partial x}\,v_0 - \alpha\,v_0 \label{eq:36-29}
+\end{equation}
+atau secara singkat kondisi batas benda untuk foil tipis kini berbunyi
+\begin{equation}
+  \frac{\partial \phi^{\pm}}{\partial y} = -\frac{\partial f^{\pm}}{\partial x}\,v_0 - \alpha\,v_0 \qquad\text{untuk } y = \pm 0,\; x \in [-c/2,\,c/2] \label{eq:36-30}
+\end{equation}
+Kita memenuhi kondisi ini pada sisi atas dan sisi bawah sumbu-$x$ dengan $y = \pm 0$ karena ruas kanannya merupakan fungsi univariat dari $x$.
+
+\margintitle{Kondisi batas benda foil tipis}
+Dengan memasukkan definisi (\ref{eq:36-5}) geometri foil ke dalam kondisi batas benda foil tipis (\ref{eq:36-30}), kita dapat memecah ruas kanan menjadi tiga bagian yang terpisah. Dengan $f^{\pm} = f_m + t$ kita memperoleh:
+\begin{align}
+  \frac{\partial \phi^{\pm}}{\partial y} &= -\left(\frac{\partial f_m}{\partial x} \pm \frac{\partial t}{\partial x}\right)v_0 - \alpha\,v_0 \nonumber \\
+  &= \mp \frac{\partial t}{\partial x}\,v_0 - \frac{\partial f_m}{\partial x}\,v_0 - \alpha\,v_0 \qquad\text{untuk } y = \pm 0 \label{eq:36-31}
+\end{align}
+Kondisi ini harus dipenuhi pada garis ekor--hidung antara tepi belakang dan tepi depan, yakni $x \in [-c/2,\,c/2]$.
+
+\subsection{Dekomposisi potensial gangguan}
+\margintitle{Dekomposisi potensial gangguan}
+Setiap suku pada ruas kanan Persamaan~(\ref{eq:36-31}) bergantung pada karakteristik foil yang berbeda.
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=2pt]
+  \item Suku pertama merupakan fungsi dari kemiringan distribusi ketebalan $\partial t(x)/\partial x$.
+  \item Suku kedua didefinisikan oleh kemiringan distribusi kelengkungan $\partial f_m(x)/\partial x$.
+  \item Suku terakhir bergantung pada sudut serang $\alpha$.
+\end{enumerate}
+
+Prinsip superposisi untuk solusi persamaan Laplace memungkinkan kita membagi potensial gangguan menjadi tiga bagian.
+\begin{equation}
+  \phi = \phi_1 + \phi_2 + \phi_3 \label{eq:36-32}
+\end{equation}
+
+\margintitle{Aliran perpindahan}
+\margintitle{Aliran pengangkat}
+Masalah nilai batas awal dipecah menjadi tiga masalah nilai batas yang terpisah. Tabel~\ref{tab:36-1} merangkum poin-poin utamanya. Dalam praktiknya, kedua masalah aliran pengangkat diselesaikan bersama-sama. Potensial $\phi_1$ hanya bergantung pada distribusi ketebalan $t(x)$ dan mendeskripsikan aliran di sekitar foil simetris. Hal ini disebut masalah aliran perpindahan (\textit{displacement flow problem}) atau masalah ketebalan. Untuk sudut serang nol, alirannya juga akan simetris dan kita tidak memperkirakan adanya gaya resultan yang bekerja normal terhadap aliran. Potensial $\phi_2$ dan $\phi_3$ masing-masing menangkap efek aliran yang disebabkan oleh kelengkungan (\textit{camber}) dan sudut serang. Pada kedua kasus tersebut, aliran akan asimetris terhadap sumbu-$x$ dan gaya angkat akan dihasilkan. Secara bersama-sama, $\phi_2$ dan $\phi_3$ mendeskripsikan aliran pengangkat (\textit{lifting flow}). Pada dua bab berikutnya kita akan menyelesaikan masalah aliran perpindahan dan aliran pengangkat dengan syarat bahwa foil tersebut tipis. Kita akan memulai dengan aliran perpindahan. Untuk aliran pengangkat, kita juga harus membahas persoalan kekuatan sirkulasi $\Gamma$.
+
+\subsection*{Daftar Pustaka}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Abbott, I. and von Doenhoff, A. (1959). \textit{Theory of wing sections -- including a summary of airfoil data}. Dover Publications, Inc., New York, NY, Dover edition.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Katz, J. and Plotkin, A. (2001). \textit{Low-speed aerodynamics}. Cambridge Aerospace Series. Cambridge University Press, New York, NY, second edition.\par}
+
+\begin{table}[H]
+\centering
+\caption{Tiga sub-masalah dalam teori foil tipis}
+\label{tab:36-1}
+\renewcommand{\arraystretch}{1.35}
+{\small
+\begin{tabular}{@{}p{0.278\textwidth}|p{0.278\textwidth}p{0.278\textwidth}@{}}
+\hline
+\multicolumn{1}{c|}{\textbf{aliran perpindahan}} & \multicolumn{2}{c}{\textbf{aliran pengangkat}} \\
+\hline
+\multicolumn{1}{c|}{\textbf{Foil simetris pada $\alpha = 0$}} & \multicolumn{1}{c}{\textbf{Pelat melengkung pada $\alpha = 0$}} & \multicolumn{1}{c}{\textbf{Pelat datar pada sudut serang $\alpha$}} \\
+\hline
+$\boldsymbol{\Delta}\phi_1 = 0$ & $\boldsymbol{\Delta}\phi_2 = 0$ & $\boldsymbol{\Delta}\phi_3 = 0$ \\[4pt]
+$\dfrac{\partial \phi_1^{\pm}}{\partial y} = \mp \dfrac{\partial t}{\partial x}\,v_0 \quad\text{pada } y = \pm 0$ & $\dfrac{\partial \phi_2^{\pm}}{\partial y} = -\dfrac{\partial f_m}{\partial x}\,v_0 \quad\text{pada } y = \pm 0$ & $\dfrac{\partial \phi_3^{\pm}}{\partial y} = -\alpha\,v_0 \quad\text{pada } y = \pm 0$ \\[8pt]
+$\underline{\nabla}\phi_1 \longrightarrow \underline{0} \text{ untuk } x \to \pm\infty$ & $\underline{\nabla}\phi_2 \longrightarrow \underline{0} \text{ untuk } x \to \pm\infty$ & $\underline{\nabla}\phi_3 \longrightarrow \underline{0} \text{ untuk } x \to \pm\infty$ \\[4pt]
+& Kondisi Kutta untuk $\Gamma$ & Kondisi Kutta untuk $\Gamma$ \\[6pt]
+Baik kelengkungan maupun sudut serang tidak terdapat dalam masalah ini. Masalah ini mendeskripsikan aliran di sekitar foil simetris dengan distribusi ketebalan $t(x)$. &
+Masalah nilai batas untuk $\phi_2$ tidak melibatkan distribusi ketebalan maupun sudut serang. Hanya garis rata-rata $f_m(x)$ yang diperlukan. Masalah ini mendefinisikan aliran di atas pelat melengkung pada sudut serang nol. &
+Geometri foil ($f_m(x)$ dan $t(x)$) tidak muncul dalam masalah ini. Potensial $\phi_3$ merepresentasikan aliran di atas pelat datar pada sudut serang $\alpha$. \\[6pt]
+\includegraphics[width=\linewidth]{\subfix{figure/tab36-1-disp}} &
+\includegraphics[width=\linewidth]{\subfix{figure/tab36-1-camber}} &
+\includegraphics[width=\linewidth]{\subfix{figure/tab36-1-flat}} \\
+\hline
+\end{tabular}}
+\end{table}
+
+\section*{Soal Belajar Mandiri}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Jelaskan apa yang dimaksud dengan \textit{stall} dengan kata-kata Anda sendiri. Kapankah hal tersebut terjadi dan apa saja dampaknya?
+  \item Rangkumlah asumsi-asumsi dasar dari teori foil tipis.
+  \item Kondisi batas benda untuk sisi tekan suatu foil mensyaratkan agar komponen kecepatan normal bernilai nol.
+  \[
+    -\frac{\partial f^-}{\partial x}\left(-v_0\cos(\alpha) + \frac{\partial \phi^-}{\partial x}\right) + v_0\sin(\alpha) + \frac{\partial \phi^-}{\partial y} = 0
+  \]
+  Terapkan asumsi-asumsi teori foil tipis untuk menurunkan kondisi batas benda bagi teori foil tipis~(\ref{eq:36-31}).
+  \item Pelajari geometri seri foil NACA 4-digit dan seri NACA 16-xxx. Pelajari cara mengekstrak karakteristik foil yang penting dari spesifikasinya, yakni spesifikasi apa saja yang terkandung dalam penunjukan NACA~2412. Gunakan persamaan-persamaan yang telah diberikan untuk memplot bentuk NACA~2412.
+\end{enumerate}
+
+\end{document}

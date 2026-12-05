@@ -1,0 +1,386 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+% ============================================================================
+%  BAB 34 -- HULL-PROPELLER INTERACTION  (disalin dari 34-439-450.pdf)
+% ============================================================================
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{34}
+\babSetup
+
+\setcounter{chapter}{33}
+\chapter{Interaksi Lambung--Propeler}
+\hdrBab{34}
+
+Berdasarkan pembahasan kita mengenai aliran fluida di sekitar lambung kapal, jelas terlihat bahwa lambung kapal memengaruhi aliran masuk ke propeler. Sebaliknya, propeler juga memengaruhi bagaimana fluida mengalir di sekitar lambung kapal. Hal ini hampir selalu meningkatkan gaya hambat sistem lambung--propulsor melebihi tahanan lambung telanjang. Pengaruh timbal balik ini secara umum disebut sebagai interaksi lambung--propeler.
+
+Pengaruh lambung terhadap propeler dinyatakan oleh fraksi arus ikut (wake fraction) $w$ dan efisiensi rotatif relatif $\eta_R$. Besaran pertama menyatakan perubahan kecepatan aliran masuk, sedangkan besaran kedua menyatakan perubahan efisiensi propeler dibandingkan dengan kondisi air terbuka (open water). Pengaruh propeler terhadap lambung ditangkap dalam fraksi pengurangan gaya dorong (thrust deduction fraction) $t$.
+
+Memisahkan pengaruh timbal balik tersebut merupakan pemodelan yang tidak sempurna terhadap dunia nyata. Cara ini membantu menjelaskan dan, sebagian, mengkuantifikasi pengaruh tersebut, tetapi perlu diingat bahwa kita berhadapan dengan satu sistem tunggal yang terintegrasi.
+
+\section*{Tujuan Pembelajaran}
+
+Pada akhir bab ini mahasiswa diharapkan mampu:
+\begin{itemize}
+  \item menjelaskan fenomena interaksi lambung--propeler
+  \item mendefinisikan parameter-parameter interaksi beserta pengaruhnya
+  \item menerapkan parameter-parameter interaksi lambung--propeler
+\end{itemize}
+
+% =========================================================================
+%  34.1 Wake Fraction
+% =========================================================================
+\section{Fraksi Arus Ikut (Wake Fraction)}
+
+\margintitle{Pengaruh lambung pada propeler}
+Keberadaan lambung kapal menyebabkan aliran masuk yang tidak seragam ke propeler di belakang kapal. Kondisi ini berbeda secara signifikan dari kondisi air terbuka dengan aliran masuk sejajar yang tidak terganggu. Propeler kini bekerja di dalam arus ikut (wake) lambung kapal. Akibatnya, kecepatan maju (speed of advance) $v_A$ propeler akan berbeda dari kecepatan kapal $v$. Sekilas hal ini tampak mustahil. Bagi pengamat dari luar, baik lambung maupun propeler bergerak dengan kecepatan yang sama dan propeler, tentunya, tetap terpasang pada kapal. Lalu bagaimana kecepatannya dapat berbeda dari kecepatan kapal? Kecepatan maju $v_A$ adalah kecepatan propeler relatif terhadap air di sekelilingnya. Di bagian buritan kapal, aliran fluida melambat relatif terhadap lambung, sebagian untuk membangun kembali tekanan dan sebagian lagi akibat kerugian viskos di dalam lapisan batas yang paling tebal di buritan.
+
+\margintitle{Fraksi arus ikut}
+Perbedaan antara kecepatan maju dan kecepatan kapal dinyatakan dalam fraksi arus ikut $w$.
+\begin{equation}\label{eq:34-1}
+  \text{fraksi arus ikut:}\quad w \;=\; \frac{\text{kecepatan arus ikut}}{\text{kecepatan kapal}} \;=\; \frac{v - v_A}{v}
+\end{equation}
+Definisi ini dikaitkan dengan Laksamana David W. Taylor.\footnote{Beberapa publikasi lama menggunakan definisi menurut Froude yang membagi kecepatan arus ikut $(v - v_A)$ dengan kecepatan maju alih-alih kecepatan kapal $v$.
+\[
+  w_{\text{Froude}} \;=\; \frac{v - v_A}{v_A} \qquad \text{(definisi ini tidak lagi digunakan)}
+\]} Perbedaan antara kecepatan kapal dan kecepatan propeler juga disebut sebagai slip propeler. Nantinya kita akan mempelajari cara mengestimasi atau menentukan fraksi arus ikut secara eksperimental.
+
+\margintitle{Kecepatan maju}
+Setelah fraksi arus ikut $w$ diketahui, kecepatan maju $v_A$ dapat dihitung untuk propeler.
+\begin{equation}\label{eq:34-2}
+  v_A \;=\; (1 - w)\,v
+\end{equation}
+Untuk sebagian besar kapal, fraksi arus ikut bernilai positif, yang berarti kecepatan maju propeler lebih kecil daripada kecepatan kapal. Sebagai contoh, jika $w = 0.28$ dan kecepatan kapal adalah $20\,\text{kn}$, maka kecepatan majunya menjadi
+\[
+  v_A \;=\; (1 - w)\,v \;=\; (1 - 0.28)\,v \;=\; 0.72\,v
+\]
+Untuk kecepatan maju, penyajian dalam satuan meter per detik lebih sesuai karena satuan ini digunakan pada beberapa persamaan berikutnya.
+\[
+  v \;=\; 20\,\text{kn} \;=\; 20\,\frac{\text{sm}}{\text{h}} \;=\; 20\,\frac{1852\,\text{m}}{3600\,\text{s}} \;=\; 10.289\,\frac{\text{m}}{\text{s}} \qquad \text{kecepatan kapal}
+\]
+Dengan demikian, kecepatan maju pada contoh tersebut adalah
+\[
+  v_A \;=\; 0.72 \cdot 10.289\,\frac{\text{m}}{\text{s}} \;=\; 7.408\,\frac{\text{m}}{\text{s}} \qquad \text{kecepatan maju propeler}
+\]
+
+\margintitle{Fraksi arus ikut lokal dan medan arus ikut}
+Fraksi arus ikut untuk sebuah kapal merupakan nilai rata-rata kecepatan aliran masuk di seluruh cakram propeler.
+\begin{equation}\label{eq:34-3}
+  w \;=\; \frac{1}{\bigl(A_0 - \pi r_h^2\bigr)} \iint_{A_0 \setminus \text{hub}} w(y,z)\,\mathrm{d}A \;=\; \frac{1}{\bigl(A_0 - \pi r_h^2\bigr)} \int_{0}^{2\pi} \int_{r_h}^{R} w(r,\varphi)\,r\,\mathrm{d}r\,\mathrm{d}\varphi
+\end{equation}
+Gambar~\ref{fig:34-1} memperlihatkan garis-garis isolin fraksi arus ikut lokal sebagaimana yang umumnya dijumpai pada kapal berpropeler tunggal ramping dengan gading tipe-V di bagian belakang lambung (run). Fraksi arus ikut lokal didasarkan pada aliran masuk aksial lokal $v_A(y,z)$ ke bidang propeler:
+\begin{equation}\label{eq:34-4}
+  w(y,z) \;=\; \frac{v - v_A(y,z)}{v}
+\end{equation}
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig34-1-nominal-wake-moderate-cb}}
+  \caption{Contoh medan arus ikut nominal kapal berpropeler tunggal dengan koefisien blok sedang}
+  \label{fig:34-1}
+\end{figure}
+
+Sebagai contoh, pada titik $(y, z) = (0.22, 0.1)$, yang ditandai dengan noktah pada Gambar~\ref{fig:34-1}, fraksi arus ikut lokalnya adalah $w(0.22, 0.1) = 0.3192$. Oleh karena itu, selisih antara kecepatan aliran masuk aksial lokal dan kecepatan kapal sebesar $v = 9\,\text{m/s}$ pada titik $(0.22, 0.1)$ adalah
+\[
+  v - v_A(0.22, 0.1) \;=\; v\,w(0.22, 0.1) \;=\; 9\,\text{m/s} \cdot 0.3192 \;=\; 2.873\,\text{m/s}
+\]
+Akibatnya, kecepatan aliran masuk aksial lokal adalah
+\[
+  v_A(0.22, 0.1) \;=\; v\bigl[1 - w(0.22, 0.1)\bigr] \;=\; 9\,\text{m/s} - 2.873\,\text{m/s} \;=\; 6.127\,\text{m/s}
+\]
+
+\margintitle{Kait arus ikut (wake hook)}
+Gambar~\ref{fig:34-2} memperlihatkan distribusi fraksi arus ikut yang khas untuk kapal bertubuh gemuk dengan penampang tipe-U di bagian belakang lambung. Medan arus ikut pada masing-masing belahan cakram propeler terbentuk menyerupai kait (hook). Ciri ini disebabkan oleh pusaran (vortex) yang kuat yang berasal dari lengkungan bilga. Kapal dengan koefisien blok tinggi cenderung memiliki fraksi arus ikut yang lebih besar, namun parameter seperti rasio lebar terhadap sarat $B/T$, koefisien penampang tengah kapal $C_M$, bentuk bagian belakang lambung, serta kekasaran permukaan juga memengaruhi distribusi arus ikut.
+
+\margintitle{Arus ikut nominal dan efektif}
+Data untuk plot seperti Gambar~\ref{fig:34-1} dan \ref{fig:34-2} berasal dari pengukuran kecepatan aliran atau perhitungan kecepatan aliran pada bidang propeler. Perhatikan bahwa propeler tidak berada di tempat dan pengaruhnya terhadap aliran tidak diperhitungkan. Medan arus ikut yang ditentukan tanpa kehadiran propeler disebut arus ikut nominal (nominal wake). Pengukuran medan arus ikut sulit dilakukan pada bidang propeler yang sedang bekerja dan juga sulit diinterpretasikan karena medan arus ikut bergantung pada waktu secara lokal. Medan arus ikut yang mencakup pengaruh propeler yang sedang bekerja disebut arus ikut efektif (effective wake).
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig34-2-nominal-wake-high-cb}}
+  \caption{Contoh medan arus ikut nominal kapal berpropeler tunggal dengan koefisien blok tinggi}
+  \label{fig:34-2}
+\end{figure}
+
+\margintitle{Fenomena yang memengaruhi arus ikut}
+Untuk keperluan perancangan dan analisis, sangat berguna mempelajari kontribusi terhadap arus ikut atau fraksi arus ikut secara terpisah. Setelah pengaruh-pengaruh dominan teridentifikasi, prosedur dan langkah-langkah dapat dirumuskan untuk memprediksi dan mengendalikan arus ikut. Ingatlah bahwa arus ikut merupakan pengaruh lambung terhadap pola aliran di sekitar propeler, dan fraksi arus ikut menyatakan seberapa besar aliran telah melambat dibandingkan dengan kecepatan kapal. Dalam kilas balik kita mengenai fenomena aliran dasar, kita menjumpai tiga pola aliran yang menyebabkan perubahan lokal kecepatan aliran:
+\begin{itemize}
+  \item lapisan batas pada dinding
+  \item aliran potensial di sekitar benda
+  \item gerakan partikel dalam gelombang
+\end{itemize}
+Gesekan antara air dan lambung kapal menyebabkan fluida melambat di dalam lapisan batas. Bahkan dalam aliran tak-viskos di sekitar benda, molekul-molekul melambat menuju titik stagnasi buritan, mengubah energi kinetik menjadi energi potensial. Di bawah puncak gelombang, partikel bergerak searah dengan perambatan gelombang, sedangkan di bawah lembah gelombang partikel bergerak ke arah yang berlawanan.
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig34-3-nominal-wake-contributions}}
+  \caption{Kontribusi utama terhadap fraksi arus ikut nominal}
+  \label{fig:34-3}
+\end{figure}
+
+\margintitle{Model arus ikut teoretis}
+Fenomena-fenomena tersebut melahirkan model tiga bagian sederhana untuk fraksi arus ikut (Harvald, 1983).
+\begin{equation}\label{eq:34-5}
+  w \;=\; w_p + w_f + w_w
+\end{equation}
+Fraksi arus ikut total dipecah menjadi fraksi arus ikut potensial $w_p$, fraksi arus ikut gesekan $w_f$, dan fraksi arus ikut gelombang $w_w$. Perhatikan bahwa model pada Persamaan~(\ref{eq:34-5}) tidak didasarkan pada teori yang konklusif. Pertama, tidak satu pun dari ketiga bagian tersebut dapat diukur secara terpisah secara sempurna, dan model penjumlahan yang dinyatakan oleh Persamaan~(\ref{eq:34-5}) mengasumsikan bahwa bagian-bagian tersebut tidak saling memengaruhi, yang jelas tidak benar. Meskipun demikian, model ini terbukti membantu dalam menjelaskan faktor-faktor yang memengaruhi arus ikut serta cara menangani efek skala pada uji model.
+
+\margintitle{Fraksi arus ikut potensial $w_p$}
+Dalam pembahasan kita mengenai aliran potensial di sekitar silinder, kita mempelajari bahwa titik-titik stagnasi terdapat di bagian depan dan belakang suatu benda. Dengan demikian, propeler di buritan kapal beroperasi dekat dengan titik stagnasi maya pada daerah dengan kecepatan aliran masuk yang kecil (Gambar~\ref{fig:34-3}(a)). Hal ini juga berlaku pada aliran viskos. Bagi sebagian besar kapal, aliran luar tidak akan berhenti sepenuhnya tetapi tetap melambat. Pengubahan energi kinetik menjadi energi potensial ini menimbulkan arus ikut potensial yang dinyatakan sebagai komponen fraksi arus ikut $w_p$.
+
+\setcounter{figure}{3}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\columnwidth]{\subfix{figure/fig34-4-frictional-wake-twin-screw}}
+  \caption{Arus ikut gesekan untuk kapal berpropeler ganda}
+  \label{fig:34-4}
+\end{figure}
+
+\margintitle{Fraksi arus ikut gesekan $w_f$}
+Bagian gesekan dari fraksi arus ikut disebabkan oleh kehilangan momentum akibat gaya-gaya viskos di dalam lapisan batas. Propeler kapal berpropeler tunggal terendam sepenuhnya di dalam lapisan batas lambung dan mengalami aliran yang melambat di seluruh luasan cakramnya. Perhatikan bahwa propeler digambar dengan garis putus-putus pada Gambar~\ref{fig:34-3}(b) untuk menunjukkan bahwa kita sedang mempelajari arus ikut nominal, yaitu pengaruh lambung terhadap propeler tanpa efek aliran yang ditimbulkan oleh propeler yang sedang bekerja.
+
+\margintitle{Fraksi arus ikut gelombang $w_w$}
+Fraksi arus ikut gelombang $w_w$ bernilai sangat kecil hingga dapat diabaikan untuk sebagian besar kapal. Gagasannya adalah bahwa, bergantung pada posisi propeler terhadap pola gelombang kapal, kecepatan partikel air di dalam gelombang buritan dapat menambah atau mengurangi arus ikut. Di bawah puncak gelombang buritan, partikel bergerak searah dengan kapal, sehingga mengurangi kecepatan maju lokal. Aliran masuk yang lebih lambat menghasilkan fraksi arus ikut yang lebih besar. Di bawah lembah gelombang, partikel bergerak berlawanan dengan gerak kapal dan sedikit meningkatkan kecepatan maju (fraksi arus ikut lebih kecil).
+
+\margintitle{Arus ikut kapal berpropeler ganda}
+Pada susunan propeler ganda, propeler hanya terendam sebagian di dalam lapisan batas lambung (Gambar~\ref{fig:34-4}). Akibatnya, fraksi arus ikut kapal berpropeler ganda cenderung lebih kecil dibandingkan kapal berpropeler tunggal.
+
+\margintitle{Fraksi arus ikut model dan skala penuh}
+Bagian potensial dan gesekan merupakan kontribusi utama terhadap fraksi arus ikut. Bab 43 membahas bagaimana fraksi arus ikut ditentukan melalui uji model. Karena bagian gesekan dari fraksi arus ikut berukuran cukup besar, sedangkan bilangan Reynolds jauh lebih kecil pada uji model dibandingkan pada kapal skala penuh, fraksi arus ikut yang diperoleh dari data uji model harus dikoreksi terlebih dahulu sebelum dapat diterapkan pada kapal.
+
+Nilai fraksi arus ikut yang umum untuk kapal berpropeler tunggal berada pada rentang $0.2$ hingga $0.35$. Kapal dengan koefisien blok tinggi atau bagian belakang lambung yang pendek cenderung memiliki nilai lebih tinggi menuju batas atas rentang tersebut, sedangkan kapal yang ramping memiliki fraksi arus ikut yang lebih rendah.
+
+\margintitle{Estimasi fraksi arus ikut}
+Estimasi tahanan oleh Guldhammer dan Harvald (lihat Bab 31) telah diperluas oleh Andersen dan Guldhammer (1986) untuk memberikan estimasi parameter-parameter interaksi lambung--propeler. Untuk fraksi arus ikut $w$ pada kapal berpropeler tunggal, Andersen dan Guldhammer (1986) menyarankan metode berikut:
+
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=4pt]
+  \item Pertama, hitung parameter $a$, $b$, dan $c$:
+  \begin{equation}\label{eq:34-6}
+  \begin{aligned}
+    a &\;=\; 0.1\frac{B}{L} + 0.149 \\
+    b &\;=\; 0.05\frac{B}{L} + 0.449 \\
+    c &\;=\; 585 - 5027\frac{B}{L} + 11700\left(\frac{B}{L}\right)^2
+  \end{aligned}
+  \end{equation}
+  Sekali lagi, $L$ menyatakan panjang perhitungan yang diperkenalkan pada Subbab 31.2.2.
+
+  \item Fraksi arus ikut dipecah menjadi tiga bagian: $w_1$ menangkap pengaruh bentuk lambung, $w_2$ menyatakan koreksi untuk bentuk buritan, dan $w_3$ menandai pengaruh propeler.
+  \begin{equation}\label{eq:34-7}
+  \begin{aligned}
+    w_1 &\;=\; a + \frac{b}{c(0.98 - C_B)^3 + 1} \\
+    w_2 &\;=\; \frac{0.025 F_A}{100(C_B - 0.7)^2 + 1} \\
+    w_3 &\;=\; -0.18 + \frac{0.00756}{\left(\dfrac{D}{L} + 0.002\right)} \qquad \text{namun, } w_3 \le 0.1
+  \end{aligned}
+  \end{equation}
+  Parameter $F_A$ adalah faktor bentuk untuk bagian belakang lambung (aft body). $D$ menyatakan diameter propeler. Jika nilai hitungan untuk $w_3$ melebihi $0.1$, maka nilainya ditetapkan sebesar $0.1$.
+
+  \item Estimasi fraksi arus ikut skala model adalah jumlah dari $w_1$, $w_2$, dan $w_3$. Sebesar $70\%$ dari nilai skala model ditetapkan sebagai fraksi arus ikut skala penuh untuk kondisi uji coba pelayaran (trial).
+  \begin{align}
+    w_M &\;=\; w_1 + w_2 + w_3 && \text{skala model} \label{eq:34-8} \\
+    w_S &\;=\; 0.7 w_M && \text{skala penuh, kondisi uji coba pelayaran} \label{eq:34-9}
+  \end{align}
+  Untuk kondisi operasi dinas (in service), Andersen dan Guldhammer (1986) menyarankan penggunaan nilai skala model untuk kapal skala penuh. Hal ini harus diselaraskan dengan margin dinas (service margin) yang dipilih.
+\end{enumerate}
+
+Berdasarkan perbandingan dengan data uji model untuk rancangan lambung kapal curah (bulk carrier) dan kapal tanker modern, Kristensen dan Lützen (2012) menyarankan untuk mengoreksi nilai yang diperoleh dari Persamaan~(\ref{eq:34-8}) berdasarkan rasio panjang--perpindahan $M$:
+\begin{equation}\label{eq:34-10}
+  w_{S_{\text{corrected}}} \;=\; 0.7 w_M - 0.45 + 0.08 M \qquad \text{kapal curah dan kapal tanker}
+\end{equation}
+Metode lain untuk mengestimasi fraksi arus ikut disajikan pada Bab 50 dan 51.
+
+% =========================================================================
+%  34.2 Thrust Deduction Fraction
+% =========================================================================
+\section{Fraksi Pengurangan Gaya Dorong (Thrust Deduction Fraction)}
+
+\margintitle{Pengurangan gaya dorong}
+Propeler yang sedang bekerja memengaruhi aliran di sekitar lambung kapal, terutama di daerah buritan. Propeler menimbulkan tahanan tambahan yang telah kita nyatakan sebagai fraksi dari gaya dorong (lihat Persamaan (32.2)). Karena sebagian gaya dorong (thrust) propeler digunakan untuk mengompensasi kenaikan tahanan tersebut, efek ini kita sebut pengurangan gaya dorong (thrust deduction).
+
+Mari kita tinjau mekanisme yang menyebabkan kenaikan tahanan tersebut. Sebagaimana telah kita bahas pada Bab 33 mengenai teori momentum, propeler mempercepat fluida ke arah belakang bahkan sebelum fluida mencapai propeler. Perubahan kecepatan aliran di atas permukaan lambung akan memengaruhi perkembangan lapisan batas serta mengubah distribusi tekanan dan tegangan geser. Akibatnya, gaya hambat pada lambung akan berbeda dibandingkan kasus tanpa propeler. Selain perubahan gaya hambat lambung, kita juga harus memperhitungkan gaya hambat propeler itu sendiri. Pengalaman menunjukkan bahwa tahanan lambung dengan propeler lebih besar daripada tahanan lambung saja. Oleh karena itu, gaya dorong $T$ harus lebih besar daripada tahanan total air tenang $R_T$.
+
+\setcounter{figure}{4}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig34-5-propeller-stern-pressure-velocity}}
+  \caption{Pengaruh propeler terhadap distribusi tekanan dan kecepatan di buritan}
+  \label{fig:34-5}
+\end{figure}
+
+\margintitle{Fraksi pengurangan gaya dorong}
+Efek ini dikuantifikasi oleh pengurangan gaya dorong $T - R_T$ dan fraksi pengurangan gaya dorong $t$ yang bersesuaian:
+\begin{equation}\label{eq:34-11}
+  t \;=\; \frac{\text{pengurangan gaya dorong}}{\text{gaya dorong}} \;=\; \frac{T - R_T}{T}
+\end{equation}
+Seperti halnya fraksi arus ikut, fraksi pengurangan gaya dorong dibagi menjadi tiga bagian untuk membahas faktor-faktor yang memengaruhinya.
+\begin{equation}\label{eq:34-12}
+  t \;=\; t_p + t_f + t_w
+\end{equation}
+
+\margintitle{Pengurangan gaya dorong potensial}
+Bagian potensial dari fraksi pengurangan gaya dorong $t_p$ sejauh ini merupakan kontribusi terbesar terhadap $t$. Dari teori momentum kita mempelajari bahwa propeler mempercepat air melewati cakram propeler. Kecepatan yang meningkat menyebabkan penurunan tekanan dibandingkan dengan aliran di sekitar lambung telanjang tanpa propeler (lihat Gambar~\ref{fig:34-5}). Tekanan yang lebih rendah di buritan menghasilkan tahanan tambahan yang harus dikompensasi oleh gaya dorong yang lebih besar daripada tahanan total $R_T$ lambung saja.
+
+\margintitle{Pengurangan gaya dorong gesekan}
+Bagian gesekan $t_f$ dapat dikaitkan dengan meningkatnya kecepatan aliran di daerah buritan (Gambar~\ref{fig:34-5}). Kecepatan yang lebih tinggi akan menghasilkan nilai tegangan geser dinding yang lebih besar. Karena propeler yang efisien menjaga agar kenaikan kecepatan tetap kecil, bagian gesekan dari fraksi pengurangan gaya dorong bernilai sangat kecil hingga dapat diabaikan untuk propeler dengan pembebanan gaya dorong sedang.
+
+\margintitle{Pengurangan gaya dorong gelombang}
+Bagian gelombang $t_w$ dari fraksi pengurangan gaya dorong menyatakan pengaruh kecil propeler terhadap tahanan gelombang. Propeler yang sedang bekerja mengubah distribusi tekanan di sekitarnya, yang pada gilirannya akan memengaruhi kontribusi gelombang buritan terhadap pola gelombang. Pengaruh terhadap tahanan gelombang ini dapat bernilai positif maupun negatif. Secara umum kontribusi ini juga dapat diabaikan.
+
+\margintitle{Efek skala dapat diabaikan}
+Pengaruh bilangan Reynolds sangat kecil pada fraksi pengurangan gaya dorong. Oleh karena itu, nilai yang ditentukan dari uji model diterapkan langsung pada kapal skala penuh tanpa koreksi.
+
+Nilai fraksi pengurangan gaya dorong umumnya lebih rendah daripada fraksi arus ikut. Sebagai taksiran kasar dapat digunakan $t = 0.7 w$. Hollenbach (1996) menggunakan nilai tetap $t = 0.19$ untuk kapal berpropeler tunggal dan $t = 0.15$ untuk susunan standar berpropeler ganda dengan dua daun kemudi.
+
+\margintitle{Estimasi pengurangan gaya dorong}
+Untuk fraksi pengurangan gaya dorong $t$ pada kapal berpropeler tunggal, Andersen dan Guldhammer (1986) menyarankan prosedur berikut:
+
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=4pt]
+  \item Hitung tiga parameter $d$, $e$, dan $f$:
+  \begin{equation}\label{eq:34-13}
+  \begin{aligned}
+    d &\;=\; 0.625\frac{B}{L} + 0.08 \\
+    e &\;=\; 0.165 - 0.25\frac{B}{L} \\
+    f &\;=\; 825 - 8060\frac{B}{L} + 20300\left(\frac{B}{L}\right)^2
+  \end{aligned}
+  \end{equation}
+  $L$ menyatakan panjang perhitungan yang diperkenalkan pada Subbab 31.2.2.
+
+  \item Pengurangan gaya dorong dipecah menjadi tiga bagian: $t_1$ menangkap pengaruh bentuk lambung, $t_2$ menyatakan koreksi untuk bentuk buritan, dan $t_3$ menandai pengaruh propeler.
+  \begin{equation}\label{eq:34-14}
+  \begin{aligned}
+    t_1 &\;=\; d + \frac{e}{f(0.98 - C_B)^3 + 1} \\
+    t_2 &\;=\; -0.01 F_A \\
+    t_3 &\;=\; 2\left(\frac{D}{L} - 0.04\right)
+  \end{aligned}
+  \end{equation}
+  Parameter $F_A$ adalah faktor bentuk untuk bagian belakang lambung (aftbody). $D$ adalah diameter propeler.
+
+  \item Estimasi untuk fraksi pengurangan gaya dorong adalah jumlah dari $t_1$, $t_2$, dan $t_3$ (Andersen dan Guldhammer, 1986):
+  \begin{equation}\label{eq:34-15}
+    t \;=\; t_1 + t_2 + t_3
+  \end{equation}
+\end{enumerate}
+
+Serupa dengan koreksi untuk fraksi arus ikut, Kristensen dan Lützen (2012) menyarankan pengoreksian fraksi pengurangan gaya dorong yang diperoleh dari Persamaan~(\ref{eq:34-15}) untuk kapal curah dan kapal tanker.
+\begin{equation}\label{eq:34-16}
+  t_{\text{corrected}} \;=\; t - 0.26 + 0.04 M \qquad \text{kapal curah dan kapal tanker}
+\end{equation}
+Karena pengaruh viskositas terhadap fraksi pengurangan gaya dorong kecil, kita mengasumsikan nilai yang sama untuk model dan kapal.
+
+% =========================================================================
+%  34.3 Relative Rotative Efficiency
+% =========================================================================
+\section{Efisiensi Rotatif Relatif (Relative Rotative Efficiency)}
+
+\margintitle{Kondisi air terbuka}
+Selama uji air terbuka (open water test), gaya dorong $T_O$ dan torsi $Q_O$ ditentukan sebagai fungsi dari koefisien maju $J$. Subskrip $_O$ menunjukkan kondisi air terbuka dengan aliran masuk sejajar yang seragam ke dalam propeler. Rasio antara daya dorong dan daya yang disalurkan (delivered power) menentukan efisiensi air terbuka $\eta_O$.
+\begin{equation}\label{eq:34-17}
+  \eta_O \;=\; \frac{P_T}{P_D} \;=\; \frac{T_O v_A}{2\pi\,n\,Q_O}
+\end{equation}
+Persamaan ini menyatakan seberapa efektif torsi $Q_O$ yang disalurkan melalui poros ke propeler diubah menjadi gaya dorong $T_O$. Peningkatan gaya dorong memerlukan peningkatan torsi.
+
+\margintitle{Kondisi di belakang lambung}
+Sebagaimana disebutkan sebelumnya, propeler pada kondisi di belakang lambung (behind condition) dipengaruhi oleh arus ikut lambung. Selama kita menggunakan koefisien maju $J$ yang sama, rasio antara kecepatan maju rata-rata $v_A$ dan laju putaran $n$ akan sama untuk kondisi air terbuka dan kondisi di belakang lambung. Namun, gaya dorong yang dihasilkan dan torsi yang diperlukan kemungkinan besar akan berbeda antara kondisi air terbuka dan kondisi di belakang lambung. Hal ini juga memengaruhi efisiensi propeler. Kita mendefinisikan efisiensi di belakang lambung $\eta_B$ sebagai
+\begin{equation}\label{eq:34-18}
+  \eta_B \;=\; \frac{P_T}{P_D} \;=\; \frac{T v_A}{2\pi\,n\,Q}
+\end{equation}
+Bentuk persamaan ini tampak sama dengan efisiensi air terbuka. Akan tetapi, kondisi alirannya sangat berbeda: aliran seragam (air terbuka) berbanding aliran tak-seragam (kondisi di belakang lambung).
+
+\margintitle{Identitas gaya dorong}
+Skenario ini memiliki banyak faktor yang memengaruhi. Untuk menyederhanakan persoalan, kita memperkenalkan asumsi identitas gaya dorong (thrust identity): kita mempostulatkan bahwa propeler menghasilkan gaya dorong yang sama $T = T_O$ pada kondisi air terbuka dan kondisi di belakang lambung untuk koefisien maju $J$ yang sama. Hanya torsinya yang berbeda, $Q \ne Q_O$. Kita akan membahas hal ini lebih lanjut pada Bab 43.
+
+\margintitle{Efisiensi rotatif relatif}
+Di bawah kondisi identitas gaya dorong, rasio antara efisiensi di belakang lambung dan efisiensi air terbuka menghasilkan:
+\begin{equation}\label{eq:34-19}
+  \eta_R \;=\; \frac{\eta_B}{\eta_O} \;=\; \left.\frac{\dfrac{T\,v_A}{2\pi\,n\,Q}}{\dfrac{T_O\,v_A}{2\pi\,n\,Q_O}}\right|_{T = T_O} \;=\; \frac{Q_O}{Q} \qquad \text{dengan asumsi identitas gaya dorong}
+\end{equation}
+Rasio $\eta_R$ dikenal sebagai efisiensi rotatif relatif (relative rotative efficiency). Besaran ini menyatakan perubahan efisiensi propeler dari kondisi air terbuka (aliran seragam) ke kondisi di belakang lambung (aliran tak-seragam).
+
+Secara mengejutkan, efisiensi rotatif relatif cenderung sedikit lebih besar dari satu untuk kapal berpropeler tunggal ($\eta_R \in [1.0, 1.05]$), artinya propeler bekerja lebih efisien dalam arus ikut tak-seragam dibandingkan dalam aliran masuk seragam. Untuk kapal berpropeler ganda, efisiensi rotatif relatif biasanya lebih kecil dari satu ($\eta_R \in [0.96, 1.0]$). Perbedaan nilai $\eta_R$ antara kapal berpropeler tunggal dan ganda disebabkan oleh fakta bahwa propeler kapal berpropeler ganda lebih sedikit dipengaruhi oleh arus ikut lambung. Sebagian cakram propeler biasanya berada di luar lapisan batas lambung.
+
+\margintitle{Identitas torsi}
+Definisi efisiensi rotatif relatif yang diberikan oleh Persamaan~(\ref{eq:34-19}) tidaklah unik. Kita juga dapat mendefinisikan efisiensi rotatif relatif berdasarkan asumsi identitas torsi (torque identity): pada koefisien maju $J$ yang sama, torsi yang sama pada kondisi di belakang lambung dan kondisi air terbuka $Q = Q_O$ menghasilkan gaya dorong yang berbeda $T \ne T_O$.
+\begin{equation}\label{eq:34-20}
+  \eta_R \;=\; \frac{\eta_B}{\eta_O} \;=\; \left.\frac{\dfrac{T\,v_A}{2\pi\,n\,Q}}{\dfrac{T_O\,v_A}{2\pi\,n\,Q_O}}\right|_{Q = Q_O} \;=\; \frac{T}{T_O} \qquad \text{dengan asumsi identitas torsi}
+\end{equation}
+
+\margintitle{Identitas gaya dorong lebih disukai}
+Identitas torsi memiliki keunggulan bahwa prediksi performa lebih mudah diverifikasi dalam uji coba pelayaran kapal. Torsi dapat diukur di atas kapal tanpa kesulitan berarti, sedangkan gaya dorong tidak semudah itu. Namun secara umum, identitas gaya dorong tampaknya menghasilkan prediksi performa yang lebih akurat. Oleh karena itu, ITTC merekomendasikan penggunaan identitas gaya dorong.
+
+\margintitle{Estimasi}
+Dalam perancangan kapal, kita sering kali mengetahui efisiensi air terbuka suatu propeler dari data seri atau perhitungan desain propeler seperti komputasi garis angkat (lifting line) dan permukaan angkat (lifting surface). Prediksi performa kapal memerlukan efisiensi untuk kondisi di belakang lambung. Akibatnya, estimasi efisiensi rotatif relatif diperlukan, yang memungkinkan kita mengonversi efisiensi air terbuka yang diukur atau dihitung menjadi efisiensi di belakang lambung:
+\begin{equation}\label{eq:34-21}
+  \eta_B \;=\; \eta_O\,\eta_R
+\end{equation}
+Sebagai estimasi awal yang konservatif, $\eta_R = 1$ dapat digunakan untuk kapal berpropeler tunggal dan $\eta_R = 0.96$ untuk kapal berpropeler ganda. Hollenbach (1998) menyarankan nilai-nilai berikut:
+
+\begin{center}
+\begin{tabular}{lc}
+\toprule
+\textbf{Efisiensi rotatif relatif} & $\boldsymbol{\eta_R}$ \\
+\midrule
+kapal berpropeler tunggal pada sarat desain & 1.009 \\
+kapal berpropeler tunggal pada kondisi balast & 1.000 \\
+kapal berpropeler ganda pada sarat desain & 0.981 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Lihat juga Bab 50 dan 51 mengenai metode prediksi performa oleh Holtrop (1984) dan Hollenbach (1996). Bab 43 menjelaskan bagaimana parameter-parameter interaksi lambung--propeler ditentukan selama uji model.
+
+% =========================================================================
+%  References
+% =========================================================================
+\subsection*{Daftar Pustaka}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Andersen, P. and Guldhammer, H. (1986). A computer-oriented power prediction procedure. In \textit{Proc.\ of Int.\ Conf.\ on Computer Aided Design, Manufacture, and Operation in the Marine and Offshore Industries (CADMO '86)}, Washington, DC, USA.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Harvald, S. (1983). \textit{Resistance and propulsion of ships}. John Wiley \& Sons, New York, NY.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Hollenbach, K. (1996). Verfahren zur Abschätzung von Widerstand und Propulsion von Ein- und Zweischraubenschiffen im Vorentwurf. In \textit{Jahrbuch der Schiffbautechnischen Gesellschaft}, volume 90, pages 119--133. Schiffbautechnische Gesellschaft (STG).\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Hollenbach, K. (1998). Estimating resistance and propulsion for single-screw and twin-screw ships. \textit{Schiffstechnik/Ship Technology Research}, 45(2):72--76.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Holtrop, J. (1984). A statistical re-analysis of resistance and propulsion data. \textit{International Shipbuilding Progress}, 31(363):272--276.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Kristensen, H. and Lützen, M. (2012). Prediction of resistance and propulsion power of ships. Technical Report Project No.\ 2010-56, Work Package 2, Report No.\ 04, University of Southern Denmark and Technical University of Denmark.\par}
+
+% =========================================================================
+%  Self Study Problems
+% =========================================================================
+\section*{Soal Belajar Mandiri}
+
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Sebutkan dan jelaskan ketiga parameter interaksi lambung--propeler.
+  \item Bahaslah kontribusi-kontribusi utama dari fraksi arus ikut.
+  \item Bahaslah pengaruh yang ditimbulkan propeler terhadap lambung kapal.
+  \item Apakah yang dimaksud dengan efisiensi rotatif relatif?
+  \item Jelaskan hakikat dari bagian potensial pada fraksi pengurangan gaya dorong.
+  \item Diketahui kecepatan kapal $v_S = 18.2\,\text{kn}$ dan fraksi arus ikut $w = 0.242$, hitunglah kecepatan maju propeler.
+  \item Sebuah kapal berlayar dengan kecepatan $v_S = 18.2\,\text{kn}$. Estimasi tahanan dan propulsi menghasilkan karakteristik berikut untuk kecepatan dinas:
+  \begin{center}
+  \begin{tabular}{lr@{}l}
+  \toprule
+  \multicolumn{3}{c}{\textbf{Data kapal dan mesin}} \\
+  \midrule
+  tahanan total & $R_T = {}$ & $316.00\,\text{kN}$ \\
+  fraksi arus ikut & $w = {}$ & $0.242$ \\
+  fraksi pengurangan gaya dorong & $t = {}$ & $0.175$ \\
+  efisiensi air terbuka & $\eta_O = {}$ & $0.62$ \\
+  laju putaran & $n = {}$ & $124.00\,\text{rpm}$ \\
+  diameter propeler & $D = {}$ & $5.24\,\text{m}$ \\
+  \bottomrule
+  \end{tabular}
+  \end{center}
+  Hitunglah daya efektif, gaya dorong air tenang, kecepatan maju, koefisien maju, efisiensi lambung, dan lakukan estimasi efisiensi kuasi-propulsif, daya yang disalurkan, serta torsi propeler. Asumsikan nilai-nilai konservatif untuk data yang tidak tersedia.
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,1040 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+% ============================================================================
+%  BAB 51 -- HOLLENBACH'S METHOD  (satu file untuk seluruh bab)
+%  Seluruh PDF sumber (hlm. 1--23) sudah disalin: pengantar, 51.1--51.4, Figure 51.1--51.2,
+%  Table 51.1--51.17, References, Self Study Problems.
+%  Dapat dikompilasi sendiri (XeLaTeX) atau lewat ../../main.tex
+% ============================================================================
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{51}   % aktif hanya jika file ini dikompilasi sendiri
+\hollSetup
+
+% =========================================================================
+%  BAB 51 -- HOLLENBACH'S METHOD  (disalin dari 51-659-681.pdf)
+% =========================================================================
+% Nomor bab disamakan dengan PDF sumber (Chapter 51), sehingga \chapter menghasilkan "BAB 51".
+\setcounter{chapter}{50}
+\chapter{Hollenbach’s Method}
+% Header halaman bab ini (makro global, lihat preamble.tex)
+\hdrBab{51}
+
+Hollenbach’s method for resistance and powering estimates of single and twin screw vessels was developed in the 1990s based on test data of the Schiffbau Versuchsanstalt in Vienna, Austria. This method has a narrower range of applicability than Holtrop and Mennen’s method, but seems to provide more reliable results, especially for twin screw vessels. In addition to the equations for a resistance prediction, formulas provide estimates of upper and lower bound of the resistance. An example and comparison with results from Sections 31.3 and 50.3 close out the discussion of resistance and propulsion.
+
+\section*{Learning Objectives}
+
+At the end of this chapter students will be able to:
+\begin{itemize}
+  \item understand applicability and limitations of Hollenbach’s resistance and powering estimate
+  \item implement the method as a computer program or spreadsheet
+  \item apply the method in design projects
+\end{itemize}
+
+% =========================================================================
+%  51.1  Overview of the method
+% =========================================================================
+\section{Overview of the method}
+
+\margintitle{Origin}
+In the 1990s, U. Hollenbach evaluated test data of the Vienna Model Basin (www.sva.at) and developed regression formulas for resistance and propulsion estimates of single and twin screw vessels. The formulas were tested against model test data of the Hamburg Ship Model Basin (www.hsva.de) and, in general, showed less standard deviation than other methods. This is an indication that Hollenbach’s method is more reliable than previous methods (Hollenbach, 1996). The improvement is particularly visible for twin screw vessels.
+
+\margintitle{Underlying data}
+The formulas are based on experiments for 433 displacement type vessels. Since some of the vessels had variants and were tested on different drafts, a total of 793 resistance and 1103 propulsion tests form the basis for Hollenbach’s method. The developed formulas have been published in Hollenbach (1997a) and a series of papers with updates to the method (Hollenbach, 1996, 1997b, 1998a,b, 1999). In addition to the mean resistance at trial conditions, the method provides estimates for the minimum resistance (best case scenario) and for the maximum resistance (worst case scenario). Formulas for the resistance in ballast condition are presented as well. A complete propulsion estimate is possible based on estimates for the hull efficiency, thrust deduction fraction, and relative rotative efficiency, if open water propeller characteristics are known.
+
+\begin{table}[H]
+  \centering
+  \caption{Recommended limits for principal dimensions and form parameters of single screw vessels on design draft}
+  \label{tab:limits}
+  \small
+  \begin{tabular}{@{}l c c c@{}}
+    \hline
+    \multicolumn{4}{c}{\textbf{Permissible range of main dimensions}}\\
+    \hline
+    \textbf{Parameter} & \textbf{Symbol} & \textbf{Unit} & \textbf{Range}\\
+    \hline
+    ship speed & $v_S$ & [m/s] & displacement type vessel\\
+    length between perpendicular & $L_{PP}$ & [m] & 42.0 \dots\ 205.0\\
+    length--beam ratio & $L_{PP}/B$ & [--] & 4.71 \dots\ 7.11\\
+    beam--draft ratio & $B/T$ & [--] & 1.99 \dots\ 4.00\\
+    propeller diameter--draft ratio & $D/T_A$ & [--] & 0.43 \dots\ 0.84\\
+    block coefficient (based on $L_{PP}$) & $C_B$ & [--] & 0.60$^{(*)}$ \dots\ 0.83\\
+    length--displacement ratio & $L_{PP}/\sqrt[3]{V}$ & [--] & 4.49 \dots\ 6.01\\
+    \hline
+  \end{tabular}\\[3pt]
+  {\footnotesize $^{(*)}$ The resistance estimate for vessels on design draft was later expanded to smaller values of the block coefficient (see Equation (\ref{eq:b11}))}
+\end{table}
+
+\subsection{Applicability}
+
+\margintitle{Range of application}
+Based on the dimensions of the vessels used for the regression analysis, Hollenbach recommends staying within the limits for the main dimensions listed in Table~\ref{tab:limits} for single screw vessels. Similar limiting values for single screw ships in ballast condition and twin screw vessels are provided in Hollenbach (1999).
+
+$V = C_B L_{PP} B T$ is the volumetric displacement. All other parameters are explained below in Section 51.1.2. Results are expected to be less reliable for vessels that fall outside these ranges. In addition to the restrictions on geometry, the method cd provides estimates for the range of Froude numbers for which the predictions are considered valid.
+
+\subsection{Required input}
+
+\margintitle{Input data}
+One of the advantages of Hollenbach’s method is that it requires only a few basic hull form parameters. The parameters are listed in Table~\ref{tab:input}.
+
+If the waterline length is not known, it can be set to 1.035\,$L_{PP}$.
+
+\margintitle{Computational length}
+A calculation length $L_c$ is used in some of the formulas. It is determined on the basis of length between perpendiculars $L_{PP}$ and length over wetted surface $L_{OS}$.
+\begin{equation}\label{eq:Lc}
+  L_c \;=\;
+  \begin{cases}
+    L_{OS} & \text{if } L_{OS} < L_{PP}\\[2pt]
+    L_{PP} + \tfrac{2}{3}\bigl(L_{OS} - L_{PP}\bigr) & \text{if } L_{PP} < L_{OS} < 1.1\,L_{PP}\\[2pt]
+    1.0667\,L_{PP} & \text{if } L_{OS} > 1.1\,L_{PP}
+  \end{cases}
+\end{equation}
+
+\begin{table}[H]
+  \centering
+  \caption{Required and optional input parameters for Hollenbach’s method}
+  \label{tab:input}
+  \small
+  \begin{tabularx}{\textwidth}{@{}l c X@{}}
+    \hline
+    \textbf{Parameter} & \textbf{Symbol} & \textbf{Remarks}\\
+    \hline
+    \multicolumn{3}{c}{required parameters}\\
+    \hline
+    length between perpendiculars & $L_{PP}$ & \\
+    length in waterline & $L_{WL}$ & check definition for ballast condition\\
+    length over wetted surface & $L_{OS}$ & check definition for ballast condition\\
+    molded beam & $B$ & \\
+    molded draft at aft perpendicular & $T_A$ & \\
+    molded draft at forward perpendicular & $T_F$ & \\
+    propeller diameter & $D$ & \\
+    block coefficient (based on $L_{PP}$) & $C_B$ & \\
+    transverse vertical area above waterline & $A_V$ & for air resistance\\
+    number of rudders & $N_{\mathrm{rudders}}$ & 1 or 2 (for twin screw vessels)\\
+    number of shaft brackets & $N_{\mathrm{brackets}}$ & 0, 1 or 2 (for twin screw vessels)\\
+    number of shaft bossings & $N_{\mathrm{bossings}}$ & 0, 1 or 2 (for twin screw vessels)\\
+    number of side thrusters & $N_{\mathrm{thrusters}}$ & between 0 and 4\\
+    \hline
+    \multicolumn{3}{c}{optional parameters}\\
+    \hline
+    wetted surface (hull) & $S$ & \\
+    wetted surface of appendages & $S_{APP_i}$ & bilge keels, stabilizer fins, etc.\\
+    diameter(s) of transverse thruster tunnels & $d_{TH}$ & for appendage resistance fins, etc.\\
+    \hline
+  \end{tabularx}
+\end{table}
+
+The draft $T$ of the vessel midships is taken as mean value of the drafts at fore and aft perpendiculars.
+\begin{equation}\label{eq:51-T}
+  T \;=\; \frac{T_A + T_F}{2}
+\end{equation}
+
+\margintitle{Wetted surface}
+In early design stages the wetted surface $S$ is often not yet known. Hollenbach (1997a) estimates $S$ in two steps: First, a shape factor $k$ is computed according to the formula:
+\begin{align}
+  k \;&=\; s_0 + s_1\Bigl(\frac{L_{OS}}{L_{WL}}\Bigr) + s_2\Bigl(\frac{L_{WL}}{L_{PP}}\Bigr) + s_3\,C_B + s_4\Bigl(\frac{L_{PP}}{B}\Bigr) \notag\\
+  &\quad + s_5\Bigl(\frac{B}{T}\Bigr) + s_6\Bigl(\frac{L_{PP}}{T}\Bigr) + s_7\Bigl(\frac{T_A - T_F}{L_{PP}}\Bigr) + s_8\Bigl(\frac{D}{T}\Bigr) \label{eq:k}\\
+  &\quad + k_{\mathrm{rudders}}N_{\mathrm{rudders}} + k_{\mathrm{brackets}}N_{\mathrm{brackets}} + k_{\mathrm{bossings}}N_{\mathrm{bossings}} \notag
+\end{align}
+Then, the actual wetted surface of the hull is approximated by
+\begin{equation}\label{eq:S}
+  S \;=\; k\,L_{PP}\bigl(B + 2T\bigr)
+\end{equation}
+The shape factor should not be confused with the form factor used in the ITTC performance prediction method. Obviously, the factors $k_{\mathrm{rudders}}$, $k_{\mathrm{brackets}}$, and $k_{\mathrm{bossings}}$ are only used for twin screw vessels. Possible values for number of rudders $N_{\mathrm{rudders}}$, brackets $N_{\mathrm{brackets}}$, and bossings $N_{\mathrm{bossings}}$ are listed in Table~\ref{tab:input}. The estimated wetted surface includes rudder and skeg for single screw vessels.
+
+\begin{table}[H]
+  \centering
+  \caption{Coefficients for an estimate of the wetted surface}
+  \label{tab:wetted}
+  \small
+  \setlength{\tabcolsep}{6pt}
+  \begin{tabular}{@{}l r r r r@{}}
+    \hline
+    & \multicolumn{2}{c}{\textbf{single propeller vessels}} & \multicolumn{2}{c}{\textbf{twin propeller vessels}}\\
+    \cline{2-3}\cline{4-5}
+    & \multicolumn{1}{c}{design draft} & \multicolumn{1}{c}{\begin{tabular}[b]{@{}c@{}}ballast\\condition\end{tabular}} & \multicolumn{1}{c}{\begin{tabular}[b]{@{}c@{}}design draft\\with bulb\end{tabular}} & \multicolumn{1}{c}{\begin{tabular}[b]{@{}c@{}}design draft\\w/o bulb\end{tabular}}\\
+    \hline
+    $s_0$ & $-0.6837$ & 0.8037 & $-0.4319$ & $-0.0887$\\
+    $s_1$ & 0.2771 & 0.2726 & 0.1685 & 0.0000\\
+    $s_2$ & 0.6542 & 0.7133 & 0.5637 & 0.5192\\
+    $s_3$ & 0.6422 & 0.6699 & 0.5891 & 0.5839\\
+    $s_4$ & 0.0075 & 0.0243 & 0.0033 & $-0.0130$\\
+    $s_5$ & 0.0275 & 0.0265 & 0.0134 & 0.0050\\
+    $s_6$ & $-0.0045$ & $-0.0061$ & $-0.0005$ & $-0.0007$\\
+    $s_7$ & $-0.4798$ & 0.2349 & $-2.7932$ & $-0.9486$\\
+    $s_8$ & 0.0376 & 0.0131 & 0.0072 & 0.0506\\
+    $k_{\mathrm{rudders}}$ & --- & --- & 0.0131 & 0.0076\\
+    $k_{\mathrm{brackets}}$ & --- & --- & $-0.0030$ & 0.0036\\
+    $k_{\mathrm{bossings}}$ & --- & --- & 0.0061 & 0.0049\\
+    \hline
+  \end{tabular}
+\end{table}
+
+\margintitle{Wetted surface of appendages}
+If other formulas are used for the wetted surface of the hull, the wetted area of appendages $S_{APP}$ for twin screw vessels may be approximated based on the following formula (Hollenbach, 1997a):
+\begin{equation}\label{eq:SAPP}
+  S_{APP} \;=\; S\Bigl(p_1 + p_2\exp\Bigl[-\frac{L_{PP}\,T}{1000\,\mathrm{m}^2}\Bigr]\Bigr)
+\end{equation}
+with the following properties and constants
+\[
+  S = \text{wetted surface of hull without appendages}
+\]
+\[
+  p_1 = \begin{cases} 0.0325 & \text{as upper limit}\\ 0.0280 & \text{as lower limit}\end{cases}
+  \qquad
+  p_2 = \begin{cases} 0.045 & \text{as upper limit}\\ 0.010 & \text{as lower limit}\end{cases}
+\]
+
+% =========================================================================
+%  51.2  Resistance Estimate
+% =========================================================================
+\section{Resistance Estimate}
+
+Hollenbach’s method divides the resistance into five components.
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item frictional resistance $R_F$ without a form factor,
+  \item residuary resistance $R_R$,
+  \item correlation allowance $R_A$,
+  \item appendage resistance $R_{APP}$, and an
+  \item environmental resistance $R_{\mathrm{env}}$.
+\end{enumerate}
+A dimensionless coefficient is computed for each component.
+
+\subsection{Frictional resistance coefficient}
+
+\margintitle{Frictional resistance without form factor}
+The ITTC 1957 model--ship correlation line is used for the frictional resistance coefficient.
+\begin{equation}\label{eq:CF}
+  C_F \;=\; \frac{0.075}{\bigl[\log_{10}(Re) - 2\bigr]^2} \tag{2.18}
+\end{equation}
+The Reynolds number $Re$ is computed based on the computational length $L_c$ (51.1) and the kinematic viscosity of seawater $\nu = 1.1892\cdot 10^{-6}$ m/s$^2$ at a temperature of 15\,$^{\circ}$C.
+\begin{equation}\label{eq:Re}
+  Re \;=\; \frac{v_S\,L_c}{\nu}
+\end{equation}
+
+\subsection{Mean residuary resistance coefficient}
+
+\margintitle{Mean residuary resistance}
+The central part of almost any resistance estimate is the determination of the residuary resistance or wave resistance. Since Hollenbach’s method does not employ a form factor, the residuary resistance will encompass wave resistance and the major part of the viscous pressure resistance.
+
+In his regression analysis, Hollenbach (1997a) found that a better correlation between formula and data could be found if the residuary resistance coefficient is taken to a basis of beam times draft ($B\,T$) instead of the usual wetted surface $S$. Therefore, Hollenbach’s residuary resistance coefficient is defined as
+\begin{equation}\label{eq:CRBT}
+  \CRBT \;=\; \frac{10\,R_R}{\tfrac{1}{2}\,\rho\,v_S^2\,B\,T}
+\end{equation}
+The additional scaling factor 10 adjusts the decimals so that values of $\CRBT$ usually range from 0.05 to 0.3.
+
+Formulas for $\CRBT$ have been provided for several cases:
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item minimum and mean residuary resistance of single screw vessels at design draft
+  \item mean residuary resistance of single screw vessels at ballast draft
+  \item minimum and mean residuary resistance of twin screw vessels at design draft
+\end{enumerate}
+The computation of $\CRBT$ is performed in two steps. First, a standard value $\CRstd$ is determined and then multiplied with several correction factors.
+
+\margintitle{$C_R$ for standard hull form}
+The standard value is computed with a parabolic polynomial.
+\begin{align}
+  \CRstd \;&=\; b_{11} + b_{12}F_N + b_{13}F_N^2 \notag\\
+  &\quad + \bigl(b_{21} + b_{22}F_N + b_{23}F_N^2\bigr)C_B \label{eq:CRstd}\\
+  &\quad + \bigl(b_{31} + b_{32}F_N + b_{33}F_N^2\bigr)C_B^2 \notag
+\end{align}
+
+\begin{table}[H]
+  \centering
+  \caption{Coefficients for computation of the standard residuary resistance coefficient in Hollenbach’s method}
+  \label{tab:cr-b}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}l r r r r r@{}}
+    \hline
+    & \multicolumn{3}{c}{\textbf{mean residuary resistance}} & \multicolumn{2}{c}{\textbf{minimum residuary resistance}}\\
+    \cline{2-4}\cline{5-6}
+    & \multicolumn{2}{c}{single screw} & \multicolumn{1}{c}{twin screw} & \multicolumn{1}{c}{single screw} & \multicolumn{1}{c}{twin screw}\\
+    \cline{2-3}\cline{4-4}\cline{5-5}\cline{6-6}
+    & \multicolumn{1}{c}{design draft} & \multicolumn{1}{c}{ballast draft} & \multicolumn{1}{c}{design draft} & \multicolumn{1}{c}{design draft} & \multicolumn{1}{c}{design draft}\\
+    \hline
+    $b_{11}$ & $-0.57424$ & $-1.50162$ & $-5.3475$ & $-0.91424$ & 3.27279\\
+    $b_{12}$ & 13.3893 & 12.9678 & 55.6532 & 13.3893 & $-44.1138$\\
+    $b_{13}$ & 90.596 & $-36.7985$ & $-114.905$ & 90.596 & 171.692\\
+    $b_{21}$ & 4.6614 & 5.55536 & 19.2714 & 4.6614 & $-11.5012$\\
+    $b_{22}$ & $-39.721$ & $-45.8815$ & $-192.388$ & $-39.721$ & 166.559\\
+    $b_{23}$ & $-351.483$ & 121.82 & 388.333 & $-351.483$ & $-644.456$\\
+    $b_{31}$ & $-1.14215$ & $-4.33571$ & $-14.3571$ & $-1.14215$ & 12.4626\\
+    $b_{32}$ & $-12.3296$ & 36.0782 & 142.738 & $-12.3296$ & $-179.505$\\
+    $b_{33}$ & 459.254 & $-85.3741$ & $-254.762$ & 459.254 & 680.921\\
+    \hline
+  \end{tabular}
+\end{table}
+
+The polynomial uses the block coefficient $C_B$ as a parameter and is a function of the special Froude number
+\begin{equation}\label{eq:FN}
+  F_N \;=\; \frac{v_S}{\sqrt{g\,L_c}}
+\end{equation}
+Note that the ITTC recommended length in waterline has been replaced by the computational length $L_c$ from Equation (\ref{eq:Lc}).
+
+The necessary coefficients $b_{ij}$ in (\ref{eq:CRstd}) are listed in Table~\ref{tab:cr-b} for all cases. In the case of single screw vessels at design draft, the coefficient $b_{11}$ for the mean residuary resistance is corrected for vessels with block coefficients smaller than 0.6 (Hollenbach, 1998a).
+\begin{equation}\label{eq:b11}
+  b_{11} \;=\;
+  \begin{cases}
+    -0.87674 & \text{if } C_B < 0.49\\[2pt]
+    -0.57424 - 25\bigl(0.6 - C_B\bigr)^2 & \text{if } 0.49 \le C_B < 0.6\\[2pt]
+    -0.57424 & \text{see Table~\ref{tab:cr-b}}
+  \end{cases}
+\end{equation}
+Note that this correction applies only to the mean residuary resistance of single screw vessels on design draft. In all other cases, the $b_{11}$ values of Table~\ref{tab:cr-b} apply.
+
+\margintitle{Correction factors}
+The standard value is then multiplied with eight factors representing additional influences on residual resistance.
+\begin{align}
+  \CRBT \;&=\; \CRstd\cdot k_{\Fr}\cdot k_L\cdot k_{BT}\cdot k_{LB}\cdot k_{LL}\cdot k_{AO}\cdot k_{Tr}\cdot k_{Pr} \notag\\
+  &\quad\cdot N_{\mathrm{rudders}}^{a_7}\cdot N_{\mathrm{brackets}}^{a_8}\cdot N_{\mathrm{bossings}}^{a_9}\cdot N_{\mathrm{thrusters}}^{a_{10}} \label{eq:CRBTprod}
+\end{align}
+The correction factors are:
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item High Froude number factor $k_{\Fr}$
+
+  For ship speeds exceeding a critical Froude number $\Fr_{\mathrm{crit}}$, the wave resistance is growing faster than predicted by formula (\ref{eq:CRstd}). With the estimate for the critical Froude number
+  \begin{equation}\label{eq:Frcrit}
+    \Fr_{\mathrm{crit}} \;=\; d_1 + d_2 C_B + d_3 C_B^2
+  \end{equation}
+  the high Froude number factor is defined as
+  \begin{equation}\label{eq:kFr}
+    k_{\Fr} \;=\;
+    \begin{cases}
+      1 & \text{if } F_N < \Fr_{\mathrm{crit}}\\[2pt]
+      \Bigl(\dfrac{F_N}{\Fr_{\mathrm{crit}}}\Bigr)^{c_1} & \text{if } F_N \ge \Fr_{\mathrm{crit}}
+    \end{cases}
+  \end{equation}
+
+  \item Length factor $k_L$
+
+  The residuary resistance is still dependent on length
+  \begin{equation}\label{eq:kL}
+    k_L \;=\; e_1\Bigl(\frac{L_{PP}}{[\mathrm{m}]}\Bigr)^{e_2}
+  \end{equation}
+  $k_L$ obviously has to be dimensionless. Thus, the equation is valid only if the length between perpendiculars is entered in meters.
+
+  \item Beam--draft ratio factor $k_{BT}$
+  \begin{equation}\label{eq:kBT}
+    k_{BT} \;=\;
+    \begin{cases}
+      (1.99)^{a_1} & \text{if } \dfrac{B}{T} < 1.99\\[6pt]
+      \Bigl(\dfrac{B}{T}\Bigr)^{a_1} & \text{if } \dfrac{B}{T} \ge 1.99
+    \end{cases}
+  \end{equation}
+
+  \item Length--beam ratio factor $k_{LB}$
+  \begin{equation}\label{eq:kLB}
+    k_{LB} \;=\;
+    \begin{cases}
+      \Bigl(\dfrac{L_{PP}}{B}\Bigr)^{a_2} & \text{if } \dfrac{L_{PP}}{B} \le 7.11\\[6pt]
+      (7.11)^{a_2} & \text{if } \dfrac{L_{PP}}{B} > 7.11
+    \end{cases}
+  \end{equation}
+
+  \item Wetted length ratio factor $k_{LL}$
+  \begin{equation}\label{eq:kLL}
+    k_{LL} \;=\;
+    \begin{cases}
+      \Bigl(\dfrac{L_{OS}}{L_{WL}}\Bigr)^{a_3} & \text{if } \dfrac{L_{OS}}{L_{WL}} \le 1.05\\[6pt]
+      (1.05)^{a_3} & \text{if } \dfrac{L_{OS}}{L_{WL}} > 1.05
+    \end{cases}
+  \end{equation}
+
+  \item Aft overhang ratio factor $k_{AO}$
+  \begin{equation}\label{eq:kAO}
+    k_{AO} \;=\;
+    \begin{cases}
+      \Bigl(\dfrac{L_{WL}}{L_{PP}}\Bigr)^{a_4} & \text{if } \dfrac{L_{WL}}{L_{PP}} \le 1.06\\[6pt]
+      (1.06)^{a_4} & \text{if } \dfrac{L_{WL}}{L_{PP}} > 1.06
+    \end{cases}
+  \end{equation}
+
+  \item Trim correction factor $k_{Tr}$
+  \begin{equation}\label{eq:kTr}
+    k_{Tr} \;=\; \Bigl[1 + \frac{T_A - T_F}{L_{PP}}\Bigr]^{a_5}
+  \end{equation}
+
+  \item Propeller factor $k_{Pr}$
+  \begin{equation}\label{eq:kPr}
+    k_{Pr} \;=\;
+    \begin{cases}
+      (0.43)^{a_6} & \text{if } \dfrac{D}{T_A} < 0.43\\[6pt]
+      \Bigl(\dfrac{D}{T_A}\Bigr)^{a_6} & \text{if } 0.43 \le \dfrac{D}{T_A} \le 0.84\\[6pt]
+      (0.84)^{a_6} & \text{if } \dfrac{D}{T_A} > 0.84
+    \end{cases}
+  \end{equation}
+\end{enumerate}
+The additional constants $a_1$ through $e_2$ are listed in Table~\ref{tab:cr-a}. Note that the coefficients $a_1$ and $a_2$ have different signs compared with Hollenbach’s papers because the corresponding ratios in Equations (\ref{eq:kBT}) and (\ref{eq:kLB}) have been inverted to simplify notation.
+
+\margintitle{Range of Froude numbers}
+The formulas for the residuary resistance are valid in specific Froude number ranges $\Fr_{\min} \le F_N \le \Fr_{\max}$ (Hollenbach, 1999).
+\begin{align}
+  \text{lower limit}\quad \Fr_{\min} \;&=\; \min\bigl(f_1,\; f_1 + f_2(f_3 - C_B)\bigr) \label{eq:Frmin}\\
+  \text{upper limit}\quad \Fr_{\max} \;&=\; g_1 + g_2 C_B + g_3 C_B^2 \label{eq:Frmax}
+\end{align}
+Predictions for Froude numbers outside of the indicated range should be interpreted with great care and confirmed by other methods.
+
+\begin{table}[H]
+  \centering
+  \caption{Coefficients for correction factors of the standard residuary resistance coefficient in Hollenbach’s method}
+  \label{tab:cr-a}
+  \small
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{@{}l c c c c c@{}}
+    \hline
+    & \multicolumn{3}{c}{\textbf{mean residuary resistance}} & \multicolumn{2}{c}{\textbf{minimum residuary resistance}}\\
+    \cline{2-4}\cline{5-6}
+    & \multicolumn{2}{c}{single screw} & twin screw & single screw & twin screw\\
+    \cline{2-3}\cline{4-4}\cline{5-5}\cline{6-6}
+    & design draft & ballast draft & design draft & design draft & design draft\\
+    \hline
+    $a_1$ & 0.3382 & 0.7139 & 0.2748 & 0.3382 & 0.2748\\
+    $a_2$ & $-0.8086$ & $-0.2558$ & $-0.5747$ & $-0.8086$ & $-0.5747$\\
+    $a_3$ & $-6.0258$ & $-1.1606$ & $-6.761$ & $-6.0258$ & $-6.761$\\
+    $a_4$ & $-3.5632$ & 0.4534 & $-4.3834$ & $-3.5632$ & $-4.3834$\\
+    $a_5$ & 9.4405 & 11.222 & 8.8158 & 0.0 & 0.0\\
+    $a_6$ & 0.0146 & 0.4524 & $-0.1418$ & 0.0 & 0.0\\
+    $a_7$ & 0.0 & 0.0 & $-0.1258$ & 0.0 & 0.0\\
+    $a_8$ & 0.0 & 0.0 & 0.0481 & 0.0 & 0.0\\
+    $a_9$ & 0.0 & 0.0 & 0.1699 & 0.0 & 0.0\\
+    $a_{10}$ & 0.0 & 0.0 & 0.0728 & 0.0 & 0.0\\
+    \hline
+    $c_1$ & $\Bigl(\dfrac{F_N}{\Fr_{\mathrm{crit}}}\Bigr)$ & $10\,C_B\Bigl(\dfrac{F_N}{\Fr_{\mathrm{crit}}} - 1\Bigr)$ & $\Bigl(\dfrac{F_N}{\Fr_{\mathrm{crit}}}\Bigr)$ & 0.0 & 0.0\\[6pt]
+    \hline
+    $d_1$ & 0.854 & 0.032 & 0.897 & 0.0 & 0.0\\
+    $d_2$ & $-1.228$ & 0.803 & $-1.457$ & 0.0 & 0.0\\
+    $d_3$ & 0.497 & 0.739 & 0.767 & 0.0 & 0.0\\
+    $e_1$ & 2.1701 & 1.9994 & 1.8319 & 1.0 & 1.0\\
+    $e_2$ & $-0.1602$ & $-0.1446$ & $-0.1237$ & 0.0 & 0.0\\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Factors for lower and upper limit formulas of the range of Froude numbers in which the $C_R$ formulas are valid}
+  \label{tab:cr-f}
+  \small
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{@{}l c c c c c@{}}
+    \hline
+    & \multicolumn{3}{c}{\textbf{mean residuary resistance}} & \multicolumn{2}{c}{\textbf{minimum residuary resistance}}\\
+    \cline{2-4}\cline{5-6}
+    & \multicolumn{2}{c}{single screw} & twin screw & single screw & twin screw\\
+    \cline{2-3}\cline{4-4}\cline{5-5}\cline{6-6}
+    & design draft & ballast draft & design draft & design draft & design draft\\
+    \hline
+    $f_1$ & 0.17 & 0.15 & 0.16 & 0.17 & 0.15\\
+    $f_2$ & 0.20 & 0.10 & 0.24 & 0.20 & 0.0\\
+    $f_3$ & 0.60 & 0.50 & 0.60 & 0.60 & 0.0\\
+    $g_1$ & 0.642 & 0.42 & 0.83 & 0.614 & 0.952\\
+    $g_2$ & $-0.635$ & $-0.20$ & $-0.66$ & $-0.717$ & $-1.406$\\
+    $g_3$ & 0.150 & 0.0 & 0.0 & 0.261 & 0.643\\
+    \hline
+  \end{tabular}
+\end{table}
+
+\subsection{Minimum residuary resistance coefficient}
+
+\margintitle{Minimum residuary resistance}
+In essence, the best case scenario resistance estimate relies on the same formulas (\ref{eq:CRstd}) and (\ref{eq:CRBTprod}) for $\CRstd$ and $\CRBT$. However, the following modifications to the coefficients are made:
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item The coefficients $b_{ij}$ change; see Table~\ref{tab:cr-b}. In the case of the single screw vessel, only $b_{11}$ changes. All coefficients $b_{ij}$ change for the minimum residuary resistance of twin screw vessels.
+  \item Coefficients $a_5$ and $a_6$ vanish, i.e.\ no corrections for trim and propeller are employed.
+  \item No correction is made for higher Froude numbers, the factor $k_{\Fr}$ is equal to one: $k_{\Fr} = 1$.
+  \item Also the length factor is set to $k_L = 1$ ($e_1 = 1$ and $e_2 = 0$ respectively).
+\end{enumerate}
+The lower and upper limits for the Froude number are calculated with the same formulas but with changed coefficients (see Table~\ref{tab:cr-f}). For Froude numbers $F_N < \Fr_{\min}$ the lower limit $\Fr_{\min}$ should be used in the formula for $\CRstd$.
+
+\subsection{Residuary resistance coefficient}
+
+\margintitle{Residuary resistance coefficient}
+As mentioned above, Hollenbach’s residuary resistance coefficients are based on the unusual reference surface $B\,T/10$. Therefore, the coefficients $\CRBT$ for mean and minimum residuary resistance have to be rescaled based on the wetted surface $S$ before they can be added to the other resistance coefficients:
+\begin{equation}\label{eq:CR}
+  C_R \;=\; \frac{R_R}{\tfrac{1}{2}\,\rho\,v_S^2\,S} \;=\; \CRBT\,\frac{B\,T}{10\,S}
+\end{equation}
+
+\subsection{Correlation allowance}
+
+\margintitle{Correlation allowance}
+A formula developed at the Schiffbautechnische Versuchsanstalt Wien (Vienna Model Basin) is used for the correlation allowance.
+\begin{equation}\label{eq:CA}
+  C_A \;=\;
+  \begin{cases}
+    \bigl(0.35 - 0.002\,L_{PP}\bigr)10^{-3} & \text{if } L_{PP} < 175\ \text{m},\ L_{PP}\ \text{in meter}\\[2pt]
+    0 & \text{if } L_{PP} \ge 175\ \text{m}
+  \end{cases}
+\end{equation}
+The formula yields negative values for ships with a length between perpendiculars larger than 175 m. For these cases, we set the correlation allowance to zero.
+
+\subsection{Appendage resistance}
+
+Hollenbach’s method considers two distinct appendage resistance categories:
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item frictional and form resistance of bilge keels, stabilizer fins, and exposed shafts, shaft brackets and bossings especially for twin screw vessels, and
+  \item the resistance of transverse thrusters if present.
+\end{enumerate}
+The formulas for both resistance components are borrowed from Holtrop and Mennen (1982).
+
+\margintitle{Viscous resistance of appendages}
+The viscous resistance of appendages is estimated to
+\begin{equation}\label{eq:RAPP}
+  R_{APP} \;=\; \tfrac{1}{2}\,\rho\,v_S^2\,S_{APP}\,(1 + k_2)_{eq}\,C_F
+\end{equation}
+The equivalent factor $(1 + k_2)_{eq}$ is derived from the weighted sum of individual appendage contributions and the total wetted area $S_{APP} = \sum_i S_{APP_i}$ of all appendages:
+\begin{equation}\label{eq:k2eq}
+  \bigl(1 + k_2\bigr)_{eq} \;=\; \frac{\sum_i (1 + k_{2i})\,S_{APP_i}}{\sum_i S_{APP_i}}
+\end{equation}
+Suitable form factors $k_{2i}$ for streamlined and flow-oriented appendages are also provided in Holtrop (1988) and repeated in Table 50.2 for completeness. Again, rudder(s) and skegs are included in the hull surface estimate for Hollenbach’s method. Consequently, they are not considered part of the appendage resistance. Equation (\ref{eq:RAPP}) uses the same ITTC 1957 model--ship correlation coefficient $C_F$ (2.18) as the hull frictional resistance.
+
+\margintitle{Resistance due to thruster tunnels}
+The resistance from transverse thrusters may be approximated by Holtrop’s method (Holtrop and Mennen, 1982):
+\begin{equation}\label{eq:RTH}
+  R_{TH} \;=\; \rho\,v_S^2\,\pi\,d_{TH}^2\,C_{D_{TH}} \tag{50.17}
+\end{equation}
+Resistance coefficients for bow thruster openings $C_{D_{TH}}$ are in the range 0.003 to 0.012. Hollenbach suggests the following estimate:
+\begin{equation}\label{eq:CDTH}
+  C_{D_{TH}} \;=\; 0.003 + 0.003\Bigl(\frac{10\,d_{TH}}{T} - 1\Bigr)
+\end{equation}
+Finally, the appendage resistance coefficient is derived from the formula:
+\begin{equation}\label{eq:CAPP}
+  C_{APP} \;=\; \frac{R_{APP} + R_{TH}}{\tfrac{1}{2}\rho\,v_S^2\,S}
+\end{equation}
+
+\subsection{Environmental resistance}
+
+\margintitle{Air resistance}
+For ship trial conditions, the resistance of a ship moving through air at rest is estimated according to ITTC recommended procedures (ITTC, 2017).
+\begin{equation}\label{eq:CAAS}
+  C_{AAS} \;=\; C_{DA}\,\frac{\rho_{\mathrm{air}}\,A_{VS}}{\rho\,S}
+\end{equation}
+A standard value of $C_{DA} = 0.8$ can be used for the air drag coefficient, if wind tunnel test data are unavailable.
+
+Additional resistance contributions from wind and waves may be included here as well for estimates of resistance in service conditions.
+\begin{equation}\label{eq:Cenv}
+  C_{\mathrm{env}} \;=\; C_{AAS}\Bigl[\,+\,C_{\mathrm{wind}} + C_{\mathrm{wave}}\Bigr]
+\end{equation}
+
+\subsection{Total resistance}
+
+\margintitle{Mean, minimum, and maximum resistance}
+The total resistance coefficient for the full scale vessel is given as the sum of the five component coefficients:
+\begin{align}
+  C_{T_{\mathrm{mean}}} \;&=\; C_F + C_{R_{\mathrm{mean}}} + C_A + C_{APP} + C_{\mathrm{env}} \notag\\
+  C_{T_{\min}} \;&=\; C_F + C_{R_{\min}} + C_A + C_{APP} + C_{\mathrm{env}} \label{eq:CT}\\
+  C_{T_{\max}} \;&=\; h_1\,C_{T_{\mathrm{mean}}} \notag
+\end{align}
+Make sure the residuary coefficient has been converted to its standard form based on the wetted surface $S$. Obviously, we employ the mean residuary resistance coefficient to form the mean total resistance and use the minimum residuary resistance coefficient for the minimum total resistance. An estimate for the total maximum resistance coefficient is obtained by multiplying the mean total resistance coefficient with the factor $h_1 = 1.204$ for a single screw vessel on design draft, $h_1 = 1.194$ for a single screw vessel on ballast draft, and $h_1 = 1.206$ for a twin screw vessel.
+
+\begin{table}[H]
+  \centering
+  \caption{Suggested values for the relative rotative efficiency $\eta_R$, if the propulsion estimate is based on Wageningen B-Series propeller data (Hollenbach, 1999)}
+  \label{tab:etaR}
+  \small
+  \begin{tabular}{@{}l l c@{}}
+    \hline
+    \textbf{Vessel type} & \textbf{Draft} & \textbf{Average $\eta_R$}\\
+    \hline
+    single screw & design & 1.009\\
+    single screw & ballast & 1.000\\
+    twin screw & design & 0.981\\
+    \hline
+  \end{tabular}
+\end{table}
+
+The total calm water resistance is computed in the usual way using the respective total resistance coefficient.
+\begin{equation}\label{eq:RT}
+  R_T \;=\; \tfrac{1}{2}\,\rho\,v_S^2\,S\,C_T
+\end{equation}
+The limiting minimum and maximum resistance values will not be exceeded with a probability of 95\%.
+
+% =========================================================================
+%  51.3  Hull--Propeller Interaction Parameters
+% =========================================================================
+\section{Hull--Propeller Interaction Parameters}
+
+Keep in mind that the estimated resistance is for trial conditions and for a vessel without a propulsor. In order to combine the results of the resistance estimate with data from open water tests (propeller without ship), we have to specify the changes in hull and propeller properties if the propeller is working behind the hull. The parameters used to describe this hull--propeller interaction are:
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item relative rotative efficiency $\eta_R$,
+  \item thrust deduction fraction $t$, and
+  \item wake fraction $w$.
+\end{enumerate}
+Hollenbach found that relative rotative efficiency $\eta_R$ and thrust deduction fraction $t$ showed very little correlation to the main dimensions of the vessel. They depend on shape details of the stern of a vessel.
+
+\subsection{Relative rotative efficiency}
+
+\margintitle{Relative rotative efficiency}
+Due to the lack of correlation between relative rotative efficiency and the ship’s principal dimensions, Hollenbach proposed constant values for efficiency $\eta_R$ based on ship type and draft. Hollenbach (1997a) notes that the efficiency of stock propellers used in the propulsion tests influence the result. If the stock propeller has less efficiency than a comparable Wageningen B-Series propeller, relative rotative efficiency becomes larger and vice versa.
+
+In case the propulsion estimate is based on a Wageningen B-Series propeller, the values of Table~\ref{tab:etaR} can be used for the relative rotative efficiency.
+
+% =========================================================================
+%  TAHAP 2 -- halaman 13--23 PDF sumber
+% =========================================================================
+\subsection{Thrust deduction fraction}
+
+\begin{table}[H]
+  \centering
+  \caption{Suggested values for the thrust deduction fraction $t$ (Hollenbach, 1999)}
+  \label{tab:t}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}l l l c r@{}}
+    \hline
+    \textbf{Vessel type} & \textbf{Condition} & \textbf{Appendage arrangement} & $\boldsymbol{t}$ & \textbf{Std. deviation}\\
+    \hline
+    single screw & design & --- & 0.190 & 20.4\%\\
+    single screw & ballast & --- & 0.195 & 26.1\%\\
+    twin screw & design & twin rudder, shaft brackets & 0.150 & 29.1\%\\
+    twin screw & design & twin rudder, twin skegs & 0.186 & 22.4\%\\
+    twin screw & design & single rudder, shaft brackets & 0.130 & 36.0\%\\
+    twin screw & design & single rudder, shaft bossings & 0.113 & 34.5\%\\
+    \hline
+  \end{tabular}
+\end{table}
+
+\margintitle{Thrust deduction fraction}
+Since no correlation between main dimensions and the thrust deduction fraction could be found from the model test results, Hollenbach (1999) suggests using a constant value for $t$ in early design stages according to Table~\ref{tab:t}.
+
+Since the thrust deduction fraction does not appear to show significant viscous effects, the value of $t$ is applied to the full scale vessel without corrections. The stated standard deviations for the thrust deduction fraction indicate that there is considerable uncertainty in the values. However, this by no means indicates that more complex formulas -- like the ones presented by Holtrop (1984) -- are more accurate.
+
+\subsection{Wake fraction}
+
+\margintitle{Hull efficiency of model}
+Hollenbach does not include explicit formulas for the wake fraction $w$. Instead, he developed formulas for the hull efficiency $\eta_{HM}$ at model scale. The hull efficiency combines effects of wake fraction $w_{TM}$ and thrust deduction fraction $t$.
+\begin{equation}\label{eq:etaHM}
+  \eta_{HM} \;=\; \frac{1 - t}{1 - w_{TM}}
+\end{equation}
+According to Hollenbach’s method, hull efficiency of models for single screw vessels on design draft is given by
+\begin{equation}\label{eq:etaHMdesign}
+  \eta_{HM} \;=\; 0.948\,C_B^{0.3977}\Bigl(\frac{R_{T\mathrm{mean}}}{R_T}\Bigr)^{-0.58}\Bigl(\frac{B}{T}\Bigr)^{0.1727}\Bigl(\frac{D^2}{B\,T}\Bigr)^{-0.1334} \qquad\text{(design)}
+\end{equation}
+and on ballast condition by:
+\begin{equation}\label{eq:etaHMballast}
+  \eta_{HM} \;=\; 1.055\,C_B^{1.0099}\Bigl(\frac{L_{PP}}{B}\Bigr)^{0.2991}\Bigl(\frac{L_{WL}}{L_{PP}}\Bigr)^{-3.2806}\Bigl(\frac{D}{T}\Bigr)^{-0.2317} \qquad\text{(ballast)}
+\end{equation}
+For twin screw vessels in design condition, the following formula should be used.
+\begin{equation}\label{eq:etaHMtwin}
+  \eta_{HM} \;=\; C\,C_B^{0.1202}\Bigl(\frac{D}{T}\Bigr)^{-0.0285} \qquad\text{(twin screw)}
+\end{equation}
+In the formulas above, $B$ is the ship molded beam, $D$ the propeller diameter, $L_{PP}$ the length between perpendiculars, $L_{WL}$ the length in the water line, and $T$ the mean molded draft.
+
+\begin{table}[H]
+  \centering
+  \caption{Suggested values for constant $C$ for the hull efficiency of twin screw vessel models (Hollenbach, 1999)}
+  \label{tab:C}
+  \small
+  \begin{tabular}{@{}l l l c@{}}
+    \hline
+    \textbf{Vessel type} & \textbf{Condition} & \textbf{Appendage arrangement} & \textbf{$C$ value}\\
+    \hline
+    twin screw & design & twin rudder, shaft brackets & 1.125\\
+    twin screw & design & twin rudder, twin skegs & 1.224\\
+    twin screw & design & single rudder, shaft brackets & 1.086\\
+    twin screw & design & single rudder, shaft bossings & 1.096\\
+    \hline
+  \end{tabular}
+\end{table}
+
+The factor $R_{T\mathrm{mean}}/R_T$ in the hull efficiency estimate for the single screw vessels is meant to adjust the propulsion prediction for varying confidence in the resistance estimate. If there is an indication (by comparing with similar vessels or other methods) that the actual resistance is closer to $R_{T\mathrm{minimum}}$ rather than the estimate $R_{T\mathrm{mean}}$, the factor becomes $R_{T\mathrm{mean}}/R_{T\mathrm{minimum}} > 1$. If you think $R_{T\mathrm{mean}}$ is too optimistic, the factor could be $R_{T\mathrm{mean}}/R_{T\mathrm{maximum}} < 1$ or anything in between. If no additional data is available, use $R_{T\mathrm{mean}}/R_T = 1$.
+
+The factor $C$ in the $\eta_{HM}$ formula for twin screw vessels should be taken from Table~\ref{tab:C}.
+
+\margintitle{Wake fraction of model}
+Once the hull efficiency of the model has been determined, we compute the wake fraction $w_{TM}$ of the model. Solving Equation (\ref{eq:etaHM}) for the wake fraction yields
+\begin{equation}\label{eq:wTM}
+  w_{TM} \;=\; 1 - \frac{1 - t}{\eta_{HM}}
+\end{equation}
+The additional subscript $T$ for the wake fraction is a reference to thrust identity which is commonly assumed for the assessment of self-propulsion tests.
+
+\margintitle{Wake fraction of full scale ship}
+In contrast to the thrust deduction fraction, wake fraction is affected by the viscous boundary layer of the ship hull. Therefore, the model value has to be adjusted for the full scale vessel. Following the formula provided by the ITTC 1978 Performance Prediction Method, the full scale wake fraction $w_{TS}$ is given as
+\begin{equation}\label{eq:wTS}
+  w_{TS} \;=\; (t + 0.04) + \Bigl(w_{TM} - (t + 0.04)\Bigr)\Bigl[\frac{C_{FS} + C_A}{C_{FM}}\Bigr]
+\end{equation}
+The thrust deduction fraction is used to represent the potential wake fraction $w_p$. The summand 0.04 accounts for the influence of a rudder onto the wake (ITTC suggested value). The difference $\bigl(w_{TM} - (t + 0.04)\bigr)$ is an approximation of the frictional wake $w_f$ which is scaled by the ratio of frictional forces $\dfrac{C_{FS} + C_A}{C_{FM}}$ of full scale vessel and model.
+
+\margintitle{ITTC 1957 model--ship correlation line}
+Obviously, we need a Reynolds number $Re_M$ for the model to compute the ITTC 1957 model--ship correlation coefficient $C_{FM}$ for the model. According to Hollenbach, the Reynolds number is based on length in waterline and kinematic viscosity of fresh water at 15\,$^{\circ}$C temperature.
+\begin{equation}\label{eq:CFM}
+  C_{FM} \;=\; \frac{0.075}{\bigl(\log_{10}(Re_M) - 2\bigr)^2} \qquad\text{with}\quad Re_M \;=\; \frac{v_M\,L_{WL_M}}{\nu_M}
+\end{equation}
+Hollenbach (1999) states that the equations (\ref{eq:etaHMdesign}), (\ref{eq:etaHMballast}), and (\ref{eq:etaHMtwin}) are for models of length $L_{PP_M} = 6.5$ m.
+
+Using the actual length between perpendiculars $L_{PP}$ of our ship project, we derive the scale of our virtual model
+\begin{equation}\label{eq:lambda}
+  \lambda_{\mathrm{virtual}} \;=\; \frac{L_{PP}}{L_{PP_M}} \;=\; \frac{L_{PP}}{6.5\ \mathrm{m}}
+\end{equation}
+Based on the virtual scale, we obtain length in waterline and speed of the virtual model.
+\begin{align}
+  L_{WL_M} \;&=\; L_{WL}/\lambda_{\mathrm{virtual}} \label{eq:LWLM}\\
+  v_M \;&=\; v_S\big/\sqrt{\lambda_{\mathrm{virtual}}} \label{eq:vM}
+\end{align}
+Assuming fresh water at a temperature of 15\,$^{\circ}$C, we take the kinematic viscosity of the ITTC water property tables and compute $Re_M$, $C_{FM}$, and the full scale wake fraction $w_{TS}$ (\ref{eq:wTS}).
+
+\margintitle{Hull efficiency of full scale vessel}
+From the full scale wake fraction follows the full scale hull efficiency.
+\begin{equation}\label{eq:etaHS}
+  \eta_{HS} \;=\; \frac{1 - t}{1 - w_{TS}}
+\end{equation}
+
+% =========================================================================
+%  51.4  Resistance and Propulsion Estimate Example
+% =========================================================================
+\section{Resistance and Propulsion Estimate Example}
+
+Finally, we repeat the resistance and propulsion estimate for the 1000 TEU container ship from Sections 31.3 and 50.3 using the formulas presented in this chapter.
+
+\subsection{Completion of input parameters}
+
+\margintitle{Lengths}
+The principal dimensions for the example are listed in Tables 31.5 and 50.6. As stated in Equation (50.44) in the previous chapter, length over water line is $L_{WL} = 147.7$ m. Length over wetted surface is $L_{OS} = 151.0$ m. The calculation length $L_c$ (\ref{eq:Lc}) is $L_c = 149.0$ m and is used to compute the Froude number $F_N$ (\ref{eq:FN}).
+
+\margintitle{Dimensionless parameters}
+The block coefficient of the vessel based on its length between perpendiculars $L_{PP}$ is
+\begin{equation}\label{eq:CBex}
+  C_B \;=\; \frac{V}{L_{PP}\,B\,T} \;=\; 0.6613
+\end{equation}
+The following dimensionless ratios apply:
+\begin{equation}\label{eq:ratios}
+  \begin{aligned}
+    \frac{L_{PP}}{B} &= 6.0417 & \qquad \frac{B}{T} &= 2.9268\\[4pt]
+    \frac{D}{T_A} &= 0.5972 & \qquad \frac{L_{PP}}{\sqrt[3]{V}} &= 5.5668
+  \end{aligned}
+\end{equation}
+In its design condition the ship floats on even keel; therefore, $T_A = T$. The resulting ratios fall within the limits stated in Table~\ref{tab:limits}.
+
+\begin{table}[H]
+  \centering
+  \caption{Residuary resistance coefficients for minimum and mean resistance cases}
+  \label{tab:cr-ex}
+  \small
+  \setlength{\tabcolsep}{3pt}
+  \textbf{Constant factors}\\[3pt]
+  \begin{tabular}{@{}l c c c c c c c@{}}
+    \hline
+    & $k_L$ & $k_{BT}$ & $k_{BL}$ & $k_{LL}$ & $k_{AO}$ & $k_{Pr}$ & $k_{Tr}$\\
+    \hline
+    Minimum $C_{R_{BT}}$ factors: & 1.0000 & 1.4379 & 0.2335 & 0.8753 & 0.9364 & 1.0000 & 1.0000\\
+    Mean $C_{R_{BT}}$ factors: & 0.9778 & 1.4379 & 0.2335 & 0.8753 & 0.9364 & 0.9925 & 1.0000\\
+    \hline
+  \end{tabular}\\[8pt]
+  \textbf{Speed dependent results}\\[3pt]
+  \begin{tabular}{@{}c c | c c c c | c c c c@{}}
+    \hline
+    & & \multicolumn{4}{c|}{minimum residuary resistance} & \multicolumn{4}{c}{mean residuary resistance}\\
+    $v_S$ & $F_N$ & $C_{R_{\mathrm{std}}}$ & $k_{Fr}$ & $C_{R_{BT}}$ & $C_{R_{\min}}$ & $C_{R_{\mathrm{std}}}$ & $k_{Fr}$ & $C_{R_{BT}}$ & $C_R$\\
+    {[kn]} & {[$-$]} & {[$-$]} & {[$-$]} & {[$-$]} & {[$10^{-3}$]} & {[$-$]} & {[$-$]} & {[$-$]} & {[$10^{-3}$]}\\
+    \hline
+    15.0 & 0.2019 & 0.3851 & 1.0000 & 0.1060 & 0.4741 & 0.7251 & 1.0000 & 0.1937 & 0.8663\\
+    15.5 & 0.2086 & 0.4251 & 1.0000 & 0.1170 & 0.5234 & 0.7651 & 1.0000 & 0.2044 & 0.9141\\
+    16.0 & 0.2153 & 0.4705 & 1.0000 & 0.1295 & 0.5792 & 0.8105 & 1.0000 & 0.2165 & 0.9683\\
+    16.5 & 0.2221 & 0.5212 & 1.0000 & 0.1435 & 0.6417 & 0.8612 & 1.0000 & 0.2300 & 1.0289\\
+    17.0 & 0.2288 & 0.5773 & 1.0000 & 0.1589 & 0.7107 & 0.9173 & 1.0000 & 0.2450 & 1.0959\\
+    17.5 & 0.2355 & 0.6387 & 1.0000 & 0.1758 & 0.7863 & 0.9787 & 1.0000 & 0.2614 & 1.1692\\
+    18.0 & 0.2422 & 0.7055 & 1.0000 & 0.1942 & 0.8685 & 1.0455 & 1.0000 & 0.2792 & 1.2490\\
+    18.5 & 0.2490 & 0.7775 & 1.0000 & 0.2140 & 0.9572 & 1.1175 & 1.0000 & 0.2985 & 1.3351\\
+    19.0 & 0.2557 & 0.8550 & 1.0000 & 0.2353 & 1.0526 & 1.1950 & 1.0000 & 0.3192 & 1.4276\\
+    \hline
+  \end{tabular}
+\end{table}
+
+\margintitle{Surfaces}
+For the calculations we use the given wetted surface of $S = 4400.0$ m$^2$. The wetted surface estimate according to Equations (\ref{eq:k}) and (\ref{eq:S}) yields:
+\begin{equation}\label{eq:Sex}
+  k = 0.75938 \qquad S = 4448.453\ \mathrm{m}^2 \quad\text{(estimate)}
+\end{equation}
+The latter deviates from the actual value by just 1.1\%. For the transverse area above the water line, we use again $A_V = 383.76$ m$^2$.
+
+\subsection{Powering estimate}
+
+\margintitle{Residuary resistance}
+The resistance estimate starts with the computation of residuary resistance coefficients. Unlike other procedures, Hollenbach’s method provides values for a best scenario minimum and a mean residuary resistance coefficient. The necessary formulas and coefficients are stated in Sections 51.2.2, 51.2.3, and 51.2.4. The Froude numbers $F_N$ stay within the limits provided by Equations (\ref{eq:Frmin}) and (\ref{eq:Frmax}) for the mean residuary resistance estimate: $0.1577 < F_N < 0.2877$. In the best case scenario (minimum) $C_R$, the highest Froude number exceeds the respective upper limit by less than 1\%. We will ignore this because it applies only to values above the design speed. Table~\ref{tab:cr-ex} lists the constant and speed dependent factors and final residuary resistance coefficient values for the example ship.
+
+\margintitle{Correlation allowance and environmental resistance}
+Equations (\ref{eq:CA}) and (\ref{eq:CAAS}) are employed to estimate correlation allowance and the air resistance.
+\begin{equation}\label{eq:CAex}
+  C_A = 0.06\cdot 10^{-3} \qquad C_{\mathrm{env}} = C_{AAS} = 0.0833\cdot 10^{-3}
+\end{equation}
+
+\begin{table}[H]
+  \centering
+  \caption{Resistance coefficients for example vessel by Hollenbach’s method}
+  \label{tab:CT-ex}
+  \small
+  \setlength{\tabcolsep}{3pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{c c c c c c c | c c c}
+    \hline
+    $v_S$ & $v_S$ & $Fr$ & $C_{R_{\min}}$ & $C_R$ & $C_F$ & $C_{APP}$ & $C_{T_{\min}}$ & $C_T$ & $C_{T_{\max}}$\\
+    {[kn]} & {[m/s]} & {[$-$]} & {[$10^{-3}$]} & {[$10^{-3}$]} & {[$10^{-3}$]} & {[$10^{-3}$]} & {[$10^{-3}$]} & {[$10^{-3}$]} & {[$10^{-3}$]}\\
+    \hline
+    15.0 & 7.717 & 0.2019 & 0.4741 & 0.8663 & 1.5370 & 0.0254 & 2.1799 & 2.5720 & 3.0967\\
+    15.5 & 7.974 & 0.2086 & 0.5234 & 0.9141 & 1.5308 & 0.0253 & 2.2228 & 2.6135 & 3.1467\\
+    16.0 & 8.231 & 0.2153 & 0.5792 & 0.9683 & 1.5248 & 0.0252 & 2.2725 & 2.6616 & 3.2046\\
+    16.5 & 8.488 & 0.2221 & 0.6417 & 1.0289 & 1.5190 & 0.0251 & 2.3291 & 2.7163 & 3.2704\\
+    17.0 & 8.746 & 0.2288 & 0.7107 & 1.0959 & 1.5134 & 0.0250 & 2.3924 & 2.7776 & 3.3442\\
+    17.5 & 9.003 & 0.2355 & 0.7863 & 1.1692 & 1.5080 & 0.0250 & 2.4625 & 2.8455 & 3.4260\\
+    18.0 & 9.260 & 0.2422 & 0.8685 & 1.2490 & 1.5028 & 0.0249 & 2.5394 & 2.9199 & 3.5156\\
+    18.5 & 9.517 & 0.2490 & 0.9572 & 1.3351 & 1.4977 & 0.0248 & 2.6230 & 3.0009 & 3.6131\\
+    19.0 & 9.774 & 0.2557 & 1.0526 & 1.4276 & 1.4928 & 0.0247 & 2.7134 & 3.0885 & 3.7185\\
+    \hline
+  \end{tabular}}\\[3pt]
+  {\footnotesize Total resistance coefficients include constant $C_{\mathrm{env}} = 0.0833\cdot 10^{-3}$.}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Comparison of total calm water resistance estimates}
+  \label{tab:RT-cmp}
+  \small
+  \setlength{\tabcolsep}{3pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{c c c c c c | c c | c c}
+    \hline
+    & \multicolumn{5}{c|}{Hollenbach} & \multicolumn{2}{c|}{\begin{tabular}[b]{@{}c@{}}Guldhammer\\and Harvald\\Table 31.13\end{tabular}} & \multicolumn{2}{c}{\begin{tabular}[b]{@{}c@{}}Holtrop\\and Mennen\\Table 50.9\end{tabular}}\\
+    $v_S$ & $Fr$ & $Re$ & $R_{T_{\min}}$ & $R_T$ & $R_{T_{\max}}$ & $Fr$ & $R_T$ & $Fr$ & $R_T$\\
+    {[kn]} & {[$-$]} & {[$-$]} & {[kN]} & {[kN]} & {[kN]} & {[$-$]} & {[kN]} & {[$-$]} & {[kN]}\\
+    \hline
+    15.0 & 0.2019 & 966854468.0 & 293.00 & 345.71 & 416.24 & 0.2005 & 335.62 & 0.2028 & 386.98\\
+    15.5 & 0.2086 & 999082950.3 & 319.02 & 375.10 & 451.62 & 0.2072 & 362.25 & 0.2095 & 419.21\\
+    16.0 & 0.2153 & 1031311432.5 & 347.54 & 407.04 & 490.08 & 0.2139 & 391.03 & 0.2163 & 454.37\\
+    16.5 & 0.2221 & 1063539914.8 & 378.80 & 441.78 & 531.90 & 0.2205 & 422.36 & 0.2230 & 492.70\\
+    17.0 & 0.2288 & 1095768397.1 & 413.04 & 479.54 & 577.37 & 0.2272 & 456.82 & 0.2298 & 534.07\\
+    17.5 & 0.2355 & 1127996879.3 & 450.52 & 520.58 & 626.78 & 0.2339 & 495.13 & 0.2366 & 578.14\\
+    18.0 & 0.2422 & 1160225361.6 & 491.51 & 565.16 & 680.45 & 0.2406 & 538.28 & 0.2433 & 625.06\\
+    18.5 & 0.2490 & 1192453843.9 & 536.29 & 613.56 & 738.72 & 0.2473 & 592.72 & 0.2501 & 675.88\\
+    19.0 & 0.2557 & 1224682326.1 & 585.16 & 666.05 & 801.92 & 0.2540 & 662.39 & 0.2568 & 732.51\\
+    \hline
+  \end{tabular}}
+\end{table}
+
+Both are assumed to be independent of ship speed. An appendage resistance component has been added for the bilge keels. For the formula (50.18) provided by Holtrop and Mennen (1982), an area of $S_{APP} = 52.0$ m$^2$ and a form factor of $k_2 = 0.4$ has been used. Subsequently, the dimensional appendage resistance is converted into a dimensionless coefficient with Equation (\ref{eq:CAPP}).
+
+\margintitle{Resistance coefficients}
+The estimated resistance coefficients are listed in Table~\ref{tab:CT-ex}. The maximum total resistance coefficient has been obtained by multiplying the mean total resistance coefficient with the factor $h_1 = 1.204$ (see Section 51.2.8).
+
+\margintitle{Comparison of resistance estimates}
+Table~\ref{tab:RT-cmp} and Figure~\ref{fig:RT} compare the total resistance estimates derived with the three methods presented in this book: Hollenbach, Guldhammer and Harvald (Chapter 31), and Holtrop and Mennen (Chapter 50). The Froude numbers vary slightly because each method uses a different reference length. All estimates fall within the range defined by the minimum and the maximum resistance predicted by Hollenbach’s method. Holtrop and Mennen’s estimate is higher than the mean total resistance by Hollenbach. Guldhammer and Harvald’s estimate is close to Hollenbach’s but features a steeper increase at the end of the Froude number range. At the design speed of 17.5 kn, Guldhammer and Harvald’s estimate is actually 4.9\% lower than Hollenbach’s. However, due to the longer reference length and, consequently, slightly lower Froude numbers, Guldhammer and Harvald’s resistance curve appears to lie above Hollenbach’s mean resistance curve. Holtrop and Mennen’s resistance estimate lies about 11\% above Hollenbach’s for the design speed. These deviations are fairly typical for different methods.
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig51-1-resistance-comparison}}
+  \caption{Comparison of total resistance estimates for the methods by Hollenbach, Guldhammer and Harvald, and Holtrop and Mennen}
+  \label{fig:RT}
+\end{figure}
+
+\margintitle{Thrust deduction fraction, relative rotative efficiency}
+Hollenbach’s method defines constant values for thrust deduction fraction $t$ and relative rotative efficiency $\eta_R$. From Tables~\ref{tab:etaR} and \ref{tab:t} we retrieve
+\[
+  \eta_R = 1.009 \qquad\text{and}\qquad t = 0.19
+\]
+The powering estimate with Holtrop and Mennen’s method resulted in a relative rotative efficiency of $\eta_R = 0.9940$ and a thrust deduction fraction of $t = 0.1983$ (Section 50.3.3). Andersen and Guldhammer (1986) use a relative rotative efficiency of $\eta_R = 1.0$ and with Equation (34.15) follows a thrust deduction fraction of $t = 0.2019$. Although, the values of the thrust deduction vary quite a bit between the three methods, the resulting factor $1/(1 - t)$ for the required thrust varies only by about 1.5\%.
+
+\margintitle{Full scale wake fraction}
+The length of water line of a virtual model is needed for the estimate of the full scale wake fraction. According to Equation (\ref{eq:lambda}), a virtual model scale $\lambda_{\mathrm{virtual}} = 22.3077$ is derived for a length between perpendiculars of $L_{PP} = 145$ m. Then, the waterline length of the virtual model is $L_{WL_M} = 6.6210$ m. Model speeds $v_M$ that correspond to the investigated full scale speeds follow from Equation (\ref{eq:vM}). Based on $L_{WL_M}$ and $v_M$, Reynolds numbers for the model $Re_M$ are computed, followed by the friction coefficient $C_{FM}$ for the model (\ref{eq:CFM}). Once $C_{FM}$ is known, the model wake fraction is corrected for the full scale vessel via Equation (\ref{eq:wTS}).
+
+The hull efficiency of the model is treated as a speed independent constant as long as the factor $R_{T\mathrm{mean}}/R_T$ is constant. Lacking other guidance, we use $R_{T\mathrm{mean}}/R_T = 1$. The estimated hull efficiency and wake fraction at model scale are:
+\[
+  \eta_{HM} = 1.28179 \qquad\qquad w_{TM} = 0.36807
+\]
+
+\begin{table}[H]
+  \centering
+  \caption{Prediction of model and full scale wake fraction}
+  \label{tab:wake}
+  \small
+  \setlength{\tabcolsep}{3pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{c c c c c c c | c}
+    \hline
+    & \multicolumn{6}{c|}{Hollenbach} & \begin{tabular}[b]{@{}c@{}}H and M\\Table\\50.10\end{tabular}\\
+    $v_S$ & $v_S$ & $v_M$ & $Re_M$ & $C_F + C_A$ & $C_{FM}$ & $w_{TS}$ & $w_{TS}$\\
+    {[kn]} & {[m/s]} & {[m/s]} & {[$-$]} & {[$10^{-3}$]} & {[$10^{-3}$]} & {[$-$]} & {[$-$]}\\
+    \hline
+    15.0 & 7.717 & 1.634 & 9500732.4 & 1.59703 & 3.02687 & 0.30285 & 0.26959\\
+    15.5 & 7.974 & 1.688 & 9817423.5 & 1.59079 & 3.00963 & 0.30298 & 0.26942\\
+    16.0 & 8.231 & 1.743 & 10134114.6 & 1.58477 & 2.99307 & 0.30311 & 0.26926\\
+    16.5 & 8.488 & 1.797 & 10450805.7 & 1.57898 & 2.97715 & 0.30323 & 0.26911\\
+    17.0 & 8.746 & 1.852 & 10767496.8 & 1.57339 & 2.96183 & 0.30335 & 0.26896\\
+    17.5 & 9.003 & 1.906 & 11084187.9 & 1.56799 & 2.94707 & 0.30346 & 0.26882\\
+    18.0 & 9.260 & 1.961 & 11400878.9 & 1.56277 & 2.93282 & 0.30357 & 0.26868\\
+    18.5 & 9.517 & 2.015 & 11717570.0 & 1.55772 & 2.91907 & 0.30368 & 0.26854\\
+    19.0 & 9.774 & 2.069 & 12034261.1 & 1.55283 & 2.90578 & 0.30378 & 0.26841\\
+    \hline
+  \end{tabular}}
+\end{table}
+
+Table~\ref{tab:wake} summarizes the remaining values for the full scale wake fraction prediction based on Equation (\ref{eq:wTS}). For comparison, the last column in Table~\ref{tab:wake} repeats the result from Table 50.10 obtained by Holtrop and Mennen’s method. Equation (34.8) by Andersen and Guldhammer (1986) yields a considerably smaller full scale wake fraction of $w_S = 0.21661$ if the model value is converted with the suggested factor of 0.7 which applies to the ship trial condition.
+
+\margintitle{Self propulsion point}
+In Hollenbach’s method the full scale power propulsion analysis of Section 44.2 is repeated three times because the required thrust will be different for minimum, mean, and maximum resistance cases. Detailed results are presented for the mean resistance case only. Table~\ref{tab:selfprop} summarizes the data for the self propulsion point analysis based on the estimated mean total resistance. Characteristics of a Wageningen B-Series propeller are assumed, and its principal dimensions are listed in Table 50.6. The self propulsion points change if the analysis is based on the minimum or maximum total resistance curves.
+
+\margintitle{Delivered power}
+Once the self propulsion points are known, Equations (44.6) through (44.10) yield rate of revolution, torque, delivered power, and efficiencies. Table~\ref{tab:power} shows the values of torque, rate of revolution, and delivered power for the self propulsion points from Table~\ref{tab:selfprop}. Table~\ref{tab:eff} shows the corresponding system efficiencies. A quasi-propulsive efficiency of 63.86\% is achieved at the design speed of 17.5 kn. This could possibly be improved by designing a wake adapted propeller using lifting line theory and other methods.
+
+\begin{table}[H]
+  \centering
+  \caption{Self propulsion point based on mean resistance curve}
+  \label{tab:selfprop}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{c c c c c c c c c}
+    \hline
+    $v_S$ & $v_S$ & $Fr$ & $w_{TS}$ & $v_A$ & $C_S$ & $J_{TS}$ & $K_{TS}$ & $10K_{QTS}$\\
+    {[kn]} & {[m/s]} & {[$-$]} & {[$-$]} & {[m/s]} & {[$-$]} & {[$-$]} & {[$-$]} & {[$-$]}\\
+    \hline
+    15.0 & 7.717 & 0.2019 & 0.3028 & 5.380 & 0.59864 & 0.6163 & 0.2274 & 0.3754\\
+    15.5 & 7.974 & 0.2086 & 0.3030 & 5.558 & 0.60852 & 0.6133 & 0.2289 & 0.3774\\
+    16.0 & 8.231 & 0.2153 & 0.3031 & 5.736 & 0.61995 & 0.6099 & 0.2306 & 0.3796\\
+    16.5 & 8.488 & 0.2221 & 0.3032 & 5.914 & 0.63291 & 0.6061 & 0.2325 & 0.3821\\
+    17.0 & 8.746 & 0.2288 & 0.3033 & 6.093 & 0.64741 & 0.6019 & 0.2345 & 0.3848\\
+    17.5 & 9.003 & 0.2355 & 0.3035 & 6.271 & 0.66345 & 0.5973 & 0.2367 & 0.3878\\
+    18.0 & 9.260 & 0.2422 & 0.3036 & 6.449 & 0.68103 & 0.5925 & 0.2391 & 0.3909\\
+    18.5 & 9.517 & 0.2490 & 0.3037 & 6.627 & 0.70014 & 0.5874 & 0.2416 & 0.3942\\
+    19.0 & 9.774 & 0.2557 & 0.3038 & 6.805 & 0.72078 & 0.5820 & 0.2442 & 0.3976\\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Prediction of rate of revolution and delivered power for trial condition based on mean resistance curve}
+  \label{tab:power}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{c c c c c c c c}
+    \hline
+    $v_S$ & $v_S$ & $Fr$ & $T$ & $Q$ & $n$ & $n$ & $P_D$\\
+    {[kn]} & {[m/s]} & {[$-$]} & {[kN]} & {[kNm]} & {[1/s]} & {[rpm]} & {[kW]}\\
+    \hline
+    15.0 & 7.717 & 0.2019 & 426.80 & 342.15 & 1.781 & 106.877 & 3829.36\\
+    15.5 & 7.974 & 0.2086 & 463.08 & 370.76 & 1.849 & 110.964 & 4308.25\\
+    16.0 & 8.231 & 0.2153 & 502.52 & 401.76 & 1.919 & 115.169 & 4845.40\\
+    16.5 & 8.488 & 0.2221 & 545.40 & 435.36 & 1.992 & 119.497 & 5447.98\\
+    17.0 & 8.746 & 0.2288 & 592.02 & 471.78 & 2.066 & 123.955 & 6123.89\\
+    17.5 & 9.003 & 0.2355 & 642.69 & 511.23 & 2.142 & 128.546 & 6881.85\\
+    18.0 & 9.260 & 0.2422 & 697.73 & 553.96 & 2.221 & 133.276 & 7731.49\\
+    18.5 & 9.517 & 0.2490 & 757.48 & 600.22 & 2.302 & 138.149 & 8683.37\\
+    19.0 & 9.774 & 0.2557 & 822.28 & 650.25 & 2.386 & 143.170 & 9749.06\\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Predicted efficiencies based on mean resistance curve}
+  \label{tab:eff}
+  \small
+  \begin{tabular}{c c c c c c c}
+    \hline
+    $v$ & $v$ & $Fr$ & $\eta_O$ & $\eta_B$ & $\eta_H$ & $\eta_D$\\
+    {[kn]} & {[m/s]} & {[$-$]} & {[$-$]} & {[$-$]} & {[$-$]} & {[$-$]}\\
+    \hline
+    15.0 & 7.717 & 0.2019 & 0.5942 & 0.5996 & 1.1619 & 0.6967\\
+    15.5 & 7.974 & 0.2086 & 0.5921 & 0.5974 & 1.1621 & 0.6942\\
+    16.0 & 8.231 & 0.2153 & 0.5896 & 0.5949 & 1.1623 & 0.6915\\
+    16.5 & 8.488 & 0.2221 & 0.5868 & 0.5921 & 1.1625 & 0.6883\\
+    17.0 & 8.746 & 0.2288 & 0.5837 & 0.5890 & 1.1627 & 0.6848\\
+    17.5 & 9.003 & 0.2355 & 0.5804 & 0.5856 & 1.1629 & 0.6810\\
+    18.0 & 9.260 & 0.2422 & 0.5768 & 0.5820 & 1.1631 & 0.6769\\
+    18.5 & 9.517 & 0.2490 & 0.5729 & 0.5781 & 1.1633 & 0.6725\\
+    19.0 & 9.774 & 0.2557 & 0.5689 & 0.5740 & 1.1634 & 0.6678\\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Comparison of predicted rate of revolution and delivered power}
+  \label{tab:n-PD}
+  \small
+  \setlength{\tabcolsep}{3pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{c c c c c c c | c c | c c}
+    \hline
+    & \multicolumn{6}{c|}{Hollenbach} & \multicolumn{2}{c|}{\begin{tabular}[b]{@{}c@{}}Guldhammer\\and\\Harvald\end{tabular}} & \multicolumn{2}{c}{\begin{tabular}[b]{@{}c@{}}Holtrop\\and Mennen\\Table 50.11\end{tabular}}\\
+    $v_S$ & $n_{\min}$ & $P_{D_{\min}}$ & $n_{\mathrm{mean}}$ & $P_{D_{\mathrm{mean}}}$ & $n_{\max}$ & $P_{D_{\max}}$ & $n$ & $P_D$ & $n$ & $P_D$\\
+    {[kn]} & {[rpm]} & {[kW]} & {[rpm]} & {[kW]} & {[rpm]} & {[kW]} & {[rpm]} & {[kW]} & {[rpm]} & {[kW]}\\
+    \hline
+    15.0 & 101.84 & 3134.85 & 106.88 & 3829.36 & 113.18 & 4816.33 & 111.81 & 4067.26 & 112.99 & 4637.23\\
+    15.5 & 105.81 & 3540.31 & 110.96 & 4308.25 & 117.54 & 5420.96 & 115.88 & 4545.39 & 117.28 & 5208.37\\
+    16.0 & 109.91 & 3998.65 & 115.17 & 4845.40 & 122.03 & 6099.78 & 120.05 & 5077.00 & 121.70 & 5850.65\\
+    16.5 & 114.14 & 4516.78 & 119.50 & 5447.98 & 126.66 & 6861.99 & 124.34 & 5671.91 & 126.27 & 6573.49\\
+    17.0 & 118.52 & 5102.39 & 123.96 & 6123.89 & 131.44 & 7717.78 & 128.79 & 6343.20 & 130.95 & 7378.31\\
+    17.5 & 123.04 & 5764.01 & 128.55 & 6881.85 & 136.36 & 8678.38 & 133.42 & 7108.52 & 135.70 & 8263.98\\
+    18.0 & 127.71 & 6511.05 & 133.28 & 7731.49 & 141.44 & 9756.18 & 138.31 & 7992.05 & 140.54 & 9239.76\\
+    18.5 & 132.53 & 7353.89 & 138.15 & 8683.37 & 146.68 & 10964.81 & 143.86 & 9121.81 & 145.52 & 10328.13\\
+    19.0 & 137.52 & 8303.96 & 143.17 & 9749.06 & 152.08 & 12319.22 & 150.28 & 10598.40 & 150.75 & 11573.40\\
+    \hline
+  \end{tabular}}
+\end{table}
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig51-2-power-comparison}}
+  \caption{Comparison of predicted rate of revolution and delivered power for the methods by Hollenbach, Guldhammer and Harvald, and Holtrop and Mennen}
+  \label{fig:PD}
+\end{figure}
+
+\margintitle{Comparison}
+Table~\ref{tab:n-PD} and Figure~\ref{fig:PD} present a comparison of the estimated rate of revolution and delivered power for the prediction methods discussed in this book. Although the curves are close together there are differences, especially in the predicted rate of revolution for each speed. Circles mark the values predicted for the design speed. Holtrop and Mennen’s method predicts the highest delivered power of $P_D = 9414.4$ kW at a rate of revolution of $n = 170.53$ rpm. Hollenbach’s estimate is the most optimistic with a delivered power of 7747.2 kW at 161.51 rpm.
+
+\margintitle{Engine selection}
+An engine may be selected based on the powering prediction. The delivered power is converted into the engine brake power $P_B$ via Equations (32.16) and (32.15). Proper sea and engine margins have to be added to the brake power predicted for trial conditions. The final combination of rate of revolution and brake power is matched with the engine layout diagram. This is a marine engineering rather than a hydrodynamic problem. The reader can find details in the engine selection guides published by engine manufacturers.
+
+\margintitle{Conclusion}
+The spread of the predicted power values is an indication of the uncertainty intrinsic to resistance and propulsion estimates used in early design phases. Better results can hardly be expected since only a few form parameters are used to describe the hull shape. Too much of the flow patterns depends on details of the hull geometry, which will not be known until the lines plan is completed. Once the lines are faired, a model may be manufactured and tested. The hull geometry may also serve as the starting point for a CFD analysis if computational resources and expertise are available.
+
+\subsection*{References}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Andersen, P. and Guldhammer, H. (1986). A computer-oriented power prediction procedure. In \textit{Proc.\ of Int.\ Conf.\ on Computer Aided Design, Manufacture, and Operation in the Marine and Offshore Industries (CADMO ’86)}, Washington, DC, USA.\par\medskip
+Hollenbach, K. (1996). Verfahren zur Abschätzung von Widerstand und Propulsion von Ein- und Zweischraubenschiffen im Vorentwurf. In \textit{Jahrbuch der Schiffbautechnischen Gesellschaft}, volume 90, pages 119--133. Schiffbautechnische Gesellschaft (STG).\par\medskip
+Hollenbach, K. (1997a). \textit{Beitrag zur Abschätzung von Widerstand und Propulsion von Ein- und Zweischraubenschiffen im Vorentwurf}. PhD thesis, Institut für Schiffbau, Universität Hamburg, Hamburg, Germany.\par\medskip
+Hollenbach, K. (1997b). Beitrag zur Abschätzung von Widerstand und Propulsion von Ein- und Zweischraubenschiffen im Vorentwurf. IfS Report 588, Institut für Schiffbau, Universität Hamburg, Hamburg, Germany.\par\medskip
+Hollenbach, K. (1998a). Estimating resistance and propulsion for single-screw and twin-screw ships. \textit{Schiffstechnik/Ship Technology Research}, 45(2):72--76.\par\medskip
+Hollenbach, K. (1998b). Weiterentwicklung eines verfahrens zur Abschätzung von Widerstand und Propulsion von Ein- und Zweischraubenschiffen im Vorentwurf. In \textit{Jahrbuch der Schiffbautechnischen Gesellschaft}, volume 92, pages 91--104. Berlin.\par\medskip
+Hollenbach, K. (1999). Estimating resistance and propulsion for single-screw and twin-screw ships in the preliminary design. In \textit{Proc.\ of 10$^{th}$ Int.\ Conference on Computer Applications in Shipbuilding (ICCAS ’99)}.\par\medskip
+Holtrop, J. (1984). A statistical re-analysis of resistance and propulsion data. \textit{International Shipbuilding Progress}, 31(363):272--276.\par\medskip
+Holtrop, J. (1988). A statistical resistance prediction method with a speed dependent form factor. In \textit{Scientific and Methodological Seminar on Ship Hydrodynamics (SMSSH ’88)}, Varna, Bulgaria.\par\medskip
+Holtrop, J. and Mennen, G. (1982). An approximate power prediction method. \textit{International Shipbuilding Progress}, 29(335):166--170.\par\medskip
+ITTC (2017). \textit{1978 ITTC performance prediction method}. International Towing Tank Conference, Recommended Procedures and Guidelines 7.5-02-03-01.4. Revision 4.\par}
+
+% =========================================================================
+%  Self Study Problems
+% =========================================================================
+\section*{Self Study Problems}
+
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Discuss the principal differences and similarities between the resistance estimates based on Guldhammer and Harvald’s method, Holtrop and Mennen’s method, and Hollenbach’s method.
+  \item For a ship design project the following data is provided.
+\end{enumerate}
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\hline
+\multicolumn{2}{c}{\textbf{Ship data}}\\
+\hline
+length between perpendiculars & $L_{PP} = 145.00$ m\\
+length in waterline & $L_{WL} = 149.80$ m\\
+molded beam & $B = 22.30$ m\\
+molded draft & $T = 8.26$ m\\
+block coefficient (based on $L_{PP}$) & $C_B = 0.66$\\
+prismatic coefficient (based on $L_{PP}$) & $C_P = 0.68$\\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{enumerate}[label={},leftmargin=1.8em]
+  \item Compute the input values for block coefficient $C_B$ and prismatic coefficient $C_P$ for Hollenbach’s method. Compare the results with the values from the corresponding problem at the end of Chapter 50.
+\end{enumerate}
+
+\begin{enumerate}[label=\arabic*., start=3, leftmargin=1.8em, itemsep=3pt]
+  \item Implement Hollenbach’s resistance and propulsion estimate as a program in Python, Matlab, or similar, and test it with the data presented in the last section.
+\end{enumerate}
+
+\end{document}

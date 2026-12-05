@@ -1,0 +1,758 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+% ============================================================================
+%  BAB 50 -- METODE HOLTROP DAN MENNEN  (satu file untuk seluruh bab)
+%  Isi: judul bab + pengantar + Tujuan Pembelajaran, Subbab 50.1 (Tinjauan Umum),
+%       50.2 (Prosedur), 50.3 (Contoh), Daftar Pustaka, Soal Belajar Mandiri.
+%  Dapat dikompilasi sendiri (XeLaTeX) atau lewat ../../main.tex
+% ============================================================================
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{50}   % aktif hanya jika file ini dikompilasi sendiri
+\renewcommand{\tablename}{\textbf{Tabel}}
+\renewcommand{\thetable}{\thechapter.\arabic{table}}
+
+% =========================================================================
+%  BAB 50 -- METODE HOLTROP DAN MENNEN  (disalin dari 50-642-658.pdf, hlm. 642--658)
+% =========================================================================
+% Nomor bab disamakan dengan PDF sumber (Chapter 50), sehingga \chapter menghasilkan "BAB 50".
+\setcounter{chapter}{49}
+%\chapter{METODE HOLTROP DAN MENNEN}
+\chapter{Metode Holtrop dan Mennen}
+% Header halaman bab ini (makro global, lihat preamble.tex)
+\hdrBab{50}
+
+Pada akhir tahun 1970-an dan awal tahun 1980-an, J. Holtrop dan G.G.J. Mennen mengembangkan sebuah metode prediksi tahanan dan propulsi berdasarkan analisis regresi terhadap uji model dan data uji coba pelayaran (trial) dari MARIN, kolam uji model di Wageningen, Belanda (Holtrop, 1977; Holtrop dan Mennen, 1978, 1982; Holtrop, 1984, 1988). Seluruh persamaan yang diperlukan disajikan dalam bentuk publikasi terbarunya, dan sebuah contoh himpunan data beserta hasil antara disediakan agar pembaca dapat memeriksa implementasi mereka sendiri.
+
+\section*{Tujuan Pembelajaran}
+\addcontentsline{toc}{section}{Tujuan Pembelajaran}
+
+Pada akhir bab ini mahasiswa diharapkan mampu:
+\begin{itemize}
+  \item memahami batasan penerapan dan keterbatasan estimasi tahanan dan propulsi Holtrop dan Mennen
+  \item mengimplementasikan metode ini sebagai program komputer atau lembar kerja (spreadsheet)
+  \item menerapkan metode ini dalam proyek perancangan
+\end{itemize}
+
+% ----------------------------------------------------------------------
+%  Section 50.1: Overview of the Method
+% ----------------------------------------------------------------------
+
+\section{Tinjauan Umum Metode}
+
+Metode Holtrop dan Mennen bisa dikatakan merupakan metode yang paling populer untuk mengestimasi tahanan dan kebutuhan daya kapal tipe displasemen. Metode ini didasarkan pada analisis regresi dari berbagai macam uji model dan data uji coba pelayaran (trial), yang memberinya cakupan penerapan yang luas. Sepengetahuan penulis, metode ini merupakan satu-satunya metode yang mengadopsi penggunaan faktor bentuk ITTC $k$. Tahanan dihitung sebagai gaya berdimensi. Metode ini juga menyediakan rumus untuk mengestimasi parameter interaksi lambung–propeler, yaitu fraksi pengurangan gaya dorong (\textit{thrust deduction}), fraksi arus ikut (\textit{wake fraction}) skala penuh, dan efisiensi rotasi relatif.
+
+\subsection{Batasan Penerapan}
+
+\mh{Rentang penerapan}Tidak banyak informasi yang diberikan dalam publikasi mengenai rentang penerapan metode ini. Holtrop (1977) menyajikan sebuah tabel berisi rentang untuk koefisien prismatik, rasio panjang terhadap lebar, dan bilangan Froude dari jenis-jenis kapal yang dipertimbangkan dalam analisis regresi awal. Dengan merangkum angka-angka tersebut, estimasi yang wajar dapat diharapkan untuk kasus yang memenuhi kondisi berikut:
+\begin{equation}\tag{50.1}
+\begin{split}
+Fr &\le 0.45\\
+0.55 \le C_P &\le 0.85\\
+3.9 \le \frac{L}{B} &\le 9.5
+\end{split}
+\end{equation}
+
+\begin{table*}[!t]
+\setcounter{table}{0}
+\caption{Parameter masukan wajib dan opsional untuk metode Holtrop dan Mennen}
+\centering\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{5.3cm}|c|>{\raggedright\arraybackslash}p{6.0cm}|}
+\hline
+Parameter & Simbol & Keterangan \\
+\hline
+\multicolumn{3}{|c|}{parameter wajib}\\
+\hline
+panjang pada garis air & $L_{WL}$ & \\ \hline
+lebar (molded) & $B$ & \\ \hline
+sarat rata-rata (molded) & $T$ & biasanya $T=\frac12\left(T_A+T_F\right)$\\ \hline
+sarat (molded) pada garis tegak buritan & $T_A$ & \\ \hline
+sarat (molded) pada garis tegak haluan & $T_F$ & \\ \hline
+displasemen volume (molded) & $V$ & sebagai alternatif gunakan koefisien blok $C_B=V/(B\,T\,L_{WL})$\\ \hline
+koefisien prismatik (berdasarkan $L_{WL}$) & $C_P$ & \\ \hline
+koefisien penampang tengah kapal & $C_M$ & atau gunakan $C_M=C_B/C_P$\\ \hline
+koefisien luas bidang garis air & $C_{WP}$ & mungkin perlu diestimasi pada tahap awal perancangan\\ \hline
+pusat apung memanjang & $\ell_{CB}$ & bernilai positif ke depan; diukur terhadap $L_{WL}/2$ dalam persen dari $L_{WL}$\\ \hline
+luas kapal dan muatan di atas garis air & $A_V$ & diproyeksikan searah $v_S$\\ \hline
+luas transom tercelup & $A_T$ & diukur pada kondisi diam\\ \hline
+luas penampang melintang umbi haluan & $A_{BT}$ & diukur pada garis tegak haluan\\ \hline
+tinggi pusat $A_{BT}$ di atas garis dasar & $h_B$ & harus lebih kecil daripada $0.6\,T_F$\\ \hline
+diameter propeler & $D$ & \\ \hline
+rasio luas daun terbentang propeler & $A_E/A_0$ & \\ \hline
+parameter bentuk buritan & $C_{\text{stern}}$ & nilai tipikal diberikan bersama Persamaan (50.14) di bawah\\
+\hline
+\multicolumn{3}{|c|}{parameter opsional}\\
+\hline
+luas permukaan basah (lambung) & $S$ & \\ \hline
+luas permukaan basah anggota badan kapal & $S_{APP_i}$ & lunas bilga, sirip stabilisator, dll.\\ \hline
+setengah sudut masuk garis air & $i_E$ & \\ \hline
+diameter terowongan pendorong haluan & $d_{TH}$ & \\
+\hline
+\end{tabular}
+\end{table*}
+
+\subsection{Masukan yang diperlukan}
+
+Masukan untuk metode Holtrop dan Mennen terdiri atas dimensi utama dan beberapa parameter dasar bentuk lambung. Parameter yang diperlukan tercantum pada Tabel 50.1.
+
+\mh{Panjang karakteristik}Perhatikan bahwa metode ini menggunakan panjang pada garis air $L_{WL}$ sebagai panjang karakteristik kapal. Jangan lupa untuk menghitung ulang koefisien blok $C_B$ dan koefisien prismatik $C_P$ berdasarkan $L_{WL}$.
+\begin{equation}\tag{50.2}
+C_{B(\text{w.r.t } L_{WL})} = \left(\frac{L_{PP}}{L_{WL}}\right) C_{B(\text{w.r.t } L_{PP})}
+\end{equation}
+Lakukan hal yang sama untuk koefisien prismatik, apabila nilainya diberikan berdasarkan panjang antara garis tegak $L_{PP}$.
+
+\mh{Parameter yang belum diketahui}Pada tahap awal perancangan, beberapa parameter masukan mungkin masih belum diketahui. Parameter tersebut dapat diturunkan terlebih dahulu dari rumus-rumus perancangan dan kemudian digantikan dengan nilai aktualnya.
+
+\mh{Pusat apung memanjang}Sebagai contoh, apabila posisi pusat apung memanjang belum diketahui, saran berikut untuk letak $LCB$ optimum oleh Guldhammer dan Harvald (1974) dapat digunakan.
+\begin{equation}\tag{50.3}
+\ell_{CB} = -\bigl(0.44\,Fr_{\text{design}} - 0.094\bigr)
+\end{equation}
+Penting untuk memasukkan $\ell_{CB}$ sebagai persentase. Misalkan sebuah kapal dengan panjang garis air $L_{WL}=182$ m memiliki pusat apung memanjang $L_{CB}=1.5$ m di belakang $L_{WL}/2$. Dengan demikian $\ell_{CB}$ bernilai negatif (di belakang $L_{WL}/2$) dan
+\begin{equation*}
+\ell_{CB} = -\frac{L_{CB}}{L_{WL}}\cdot 100 = -\frac{1.5\text{ m}}{182\text{ m}}\cdot 100\% = -0.8242\%
+\end{equation*}
+Hanya nilai $-0.8242$ yang dimasukkan ke dalam rumus. Apabila $LCB$ diberikan terhadap $L_{PP}/2$, posisinya harus diacukan terlebih dahulu terhadap $L_{WL}/2$.
+
+\mh{Koefisien penampang tengah kapal}Sebuah persamaan regresi yang didasarkan pada grafik oleh Jensen (1994) dapat membantu menentukan koefisien penampang tengah kapal:
+\begin{equation}\tag{50.4}
+C_M = \frac{1}{1+(1-C_B)^{3.5}}
+\end{equation}
+
+\mh{Koefisien luas bidang garis air}Koefisien luas bidang garis air $C_{WP}$ sering kali belum diketahui hingga rencana garis selesai dibuat. Bertram dan Wobig (1999) menawarkan rumus berikut untuk estimasi awal:
+\begin{equation}\tag{50.5}
+C_{WP}=\left\{\begin{array}{@{}l@{}}
+0.763\,(C_P+0.34)\ \text{untuk kapal tanker, kapal curah,}\\
+\hspace{3.2em}\text{kargo umum dengan } 0.56<C_P<0.87\\[3pt]
+3.226\,(C_P-0.36)\ \text{untuk kapal peti kemas dengan}\\
+\hspace{3.2em}0.57<C_P<0.62
+\end{array}\right.
+\end{equation}
+Rumus serupa dapat ditemukan dalam Watson (1998) dan Papanikolaou (2014).
+
+\mh{Luas permukaan basah}Luas permukaan basah lambung pada kondisi diam $S$ dapat diestimasi dengan rumus berikut apabila belum diketahui dari analisis hidrostatik (Holtrop dan Mennen, 1982).
+\begin{equation}\tag{50.6}
+\begin{split}
+S ={}& c_{23}\,L_{WL}\,(2T+B)\sqrt{C_M}+2.38\,\frac{A_{BT}}{C_B}\\
+&\text{lihat juga Persamaan (50.8)}
+\end{split}
+\end{equation}
+dengan faktor
+\begin{equation}\tag{50.7}
+\begin{split}
+c_{23}=\Bigl[&0.453+0.4425\,C_B-0.2862\,C_M\\
+&-0.003467\,\frac{B}{T}+0.3696\,C_{WP}\Bigr]
+\end{split}
+\end{equation}
+Persamaan (50.6) kemudian diperbarui untuk memberikan prediksi yang lebih akurat, khususnya bagi bentuk lambung ramping dengan koefisien penampang tengah kapal yang kecil (Holtrop, 1988).
+\begin{equation}\tag{50.8}
+\begin{split}
+S ={}& L_{WL}\,(2T+B)\sqrt{C_M}\Bigl[0.615989\,c_{23}+0.111439\,C_M^3\\
+&+0.000571111\,C_{\text{stern}}+0.245357\,\frac{c_{23}}{C_M}\Bigr]\\
+&+3.45538\,A_T+\frac{A_{BT}}{C_B}\Bigl(1.4660538+\frac{0.5839497}{C_M}\Bigr)
+\end{split}
+\end{equation}
+
+\mh{Sudut masuk garis air}Untuk setengah sudut masuk garis air, Holtrop dan Mennen (1982) memberikan rumus berikut:
+\begin{equation}\tag{50.9}
+i_E = 1+89\,\mathrm{e}^{a}
+\end{equation}
+Eksponen $a$ yang diperlukan diperoleh dengan mengevaluasi
+\begin{equation}\tag{50.10}
+\begin{split}
+a = -\Biggl[&\Bigl(\frac{L_{WL}}{B}\Bigr)^{0.80856}\bigl(1-C_{WP}\bigr)^{0.30484}\\
+&\bigl[1-C_P-0.0225\,\ell_{CB}\bigr]^{0.6367}\Bigl(\frac{L_R}{B}\Bigr)^{0.34574}\\
+&\Bigl(\frac{100\,V}{L_{WL}^{\,3}}\Bigr)^{0.16302}\Biggr]
+\end{split}
+\end{equation}
+Perhatikan bahwa sudut $i_E$ dihasilkan dalam satuan derajat sebagaimana diperlukan pada rumus-rumus di bawah.
+
+\mh{Panjang bagian buritan}Panjang bagian buritan (\textit{length of run}) $L_R$ diperlukan sebagai masukan tambahan untuk Persamaan (50.10). Besaran ini dapat diestimasi melalui rumus berikut (Holtrop, 1984):
+\begin{equation}\tag{50.11}
+L_R = L_{WL}\left(\frac{1-C_P+0.06\,C_P\,\ell_{CB}}{4\,C_P-1}\right)
+\end{equation}
+
+% ----------------------------------------------------------------------
+%  Section 50.2: Procedure
+% ----------------------------------------------------------------------
+
+\section{Prosedur}
+
+Metode Holtrop (1984) menghitung tahanan total berdimensi yang dipecah menjadi beberapa komponen:
+\begin{itemize}
+  \item tahanan gesek $R_F$,
+  \item tahanan anggota badan kapal (\textit{appendage resistance}) $R_{APP}$,
+  \item tahanan gelombang $R_W$,
+  \item tahanan akibat umbi haluan di dekat permukaan air $R_B$,
+  \item tahanan tekanan akibat transom tercelup $R_{TR}$,
+  \item tahanan korelasi model–kapal $R_A$, dan
+  \item tahanan udara $R_{AA}$.
+\end{itemize}
+
+\mh{Penggunaan faktor bentuk}Sebagaimana telah disebutkan, metode Holtrop dan Mennen adalah satu-satunya estimasi perancangan awal untuk tahanan dan propulsi yang mengadopsi pendekatan faktor bentuk ITTC. Karena penggunaan faktor bentuk memengaruhi estimasi tahanan sisa, atau dalam hal ini tahanan gelombang, metode ini \textit{tidak boleh digunakan tanpa} faktor bentuk.
+
+\mh{Bilangan Froude dan Reynolds}Komponen-komponen tahanan akan dihitung sebagai fungsi bilangan Froude dan bilangan Reynolds untuk rentang kecepatan yang ditinjau.
+\begin{equation}\tag{50.12}
+Fr=\frac{v_S}{\sqrt{g\,L_{WL}}}\qquad Re=\frac{v_S\,L_{WL}}{\nu}
+\end{equation}
+Perhatikan bahwa dalam konteks metode ini keduanya didasarkan pada panjang garis air $L_{WL}$.
+
+\subsection{Komponen tahanan}
+
+\mh{Tahanan gesek}Tahanan gesek $R_F$ dihitung berdasarkan koefisien garis korelasi model–kapal ITTC 1957 $C_F$ (2.18) sebagai tahanan sebuah pelat datar dengan luas permukaan basah $S$.
+\begin{equation}\tag{50.13}
+R_F=\frac12\,\rho\,v_S^2\,S\,C_F
+\end{equation}
+Jangan lupa mengonversi massa jenis $\rho$, kecepatan kapal $v_S$, dan luas permukaan basah $S$ ke dalam sistem satuan yang konsisten.
+
+\mh{Faktor bentuk}Tahanan pelat datar $R_F$ selanjutnya diperbesar dengan faktor bentuk $k$ ketika komponen-komponen tahanan digabungkan menjadi tahanan total. Pertama, suatu konstanta berlabel $c_{14}$ harus dicari yang menangkap pengaruh bentuk bagian belakang lambung.
+\begin{equation}\tag{50.14}
+c_{14}=1.0+0.011\,C_{\text{stern}}
+\end{equation}
+dengan
+\begin{center}
+\small
+\begin{tabular}{|l|c|}
+\hline
+Bentuk bagian belakang lambung & $C_{\text{stern}}$\\
+\hline
+pram dengan gondola & $-25$\\ \hline
+penampang berbentuk V & $-10$\\ \hline
+penampang normal & $0$\\ \hline
+penampang berbentuk U & $+10$\\
+\hline
+\end{tabular}
+\end{center}
+Dengan menggunakan konstanta $c_{14}$, panjang bagian buritan $L_R$ (50.11), serta nilai masukan dari Tabel 50.1, faktor bentuk lambung $k$ dapat diestimasi (disebut $k_1$ dalam Holtrop, 1984).
+\begin{equation}\tag{50.15}
+\begin{split}
+k ={}& -0.07+0.487118\,c_{14}\Bigl[\Bigl(\frac{B}{L_{WL}}\Bigr)^{1.06806}\Bigl(\frac{T}{L_{WL}}\Bigr)^{0.46106}\\
+&\Bigl(\frac{L_{WL}}{L_R}\Bigr)^{0.121563}\Bigl(\frac{L_{WL}^{\,3}}{V}\Bigr)^{0.36486}\\
+&\bigl(1-C_P\bigr)^{-0.604247}\Bigr]
+\end{split}
+\end{equation}
+Rumus asli untuk faktor bentuk yang diberikan oleh Holtrop (1984) menghitung $(1+k)$. Dalam pembaruan selanjutnya, Holtrop (1988) memperkenalkan koreksi yang bergantung pada kecepatan untuk faktor bentuk. Namun, koreksi ini tampaknya hanya memberikan perbaikan bagi kapal berkecepatan sangat tinggi ($Fr>0.5$).
+
+\mh{Tahanan anggota badan kapal}Sebuah metode untuk mengestimasi tahanan anggota badan kapal (\textit{appendage resistance}) $R_{APP}$ disediakan dalam Holtrop dan Mennen (1982). Nilai faktor bentuk untuk anggota badan kapal pada Tabel 50.2 telah diperbarui dalam Holtrop (1988). Anggota badan kapal terutama memengaruhi tahanan viskos. Sebagaimana telah dibahas secara mendalam, bilangan Reynolds jauh lebih kecil pada uji model dibandingkan pada skala penuh. Akibatnya, uji model bukanlah cara terbaik untuk mengkuantifikasi tahanan anggota badan kapal. Sayangnya, uji model sering kali merupakan satu-satunya pilihan. Selain itu, pengaruh anggota badan kapal biasanya tercatat secara keseluruhan dan bukan secara terpisah. Praktik menunjukkan bahwa estimasi yang wajar dapat dibuat berdasarkan faktor bentuk individual yang tercantum pada Tabel 50.2. Sebuah faktor bentuk ekuivalen tunggal ditentukan untuk perhitungan tahanan anggota badan kapal (50.18).
+
+\begin{table}[!t]
+\setcounter{table}{1}
+\caption{Nilai pendekatan untuk faktor bentuk anggota badan kapal $k_{2i}$ menurut Holtrop (1988)}
+\centering\small
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{|l|c|}
+\hline
+Anggota badan kapal & Nilai $k_{2i}$\\
+\hline
+kemudi di belakang skeg & 0.2–0.5\\ \hline
+kemudi di belakang buritan & 0.5\\ \hline
+kemudi propeler ganda (ramping) & 1.5\\ \hline
+kemudi propeler ganda (tebal) & 2.5\\ \hline
+penyangga poros (\textit{shaft brackets}) & 2.0–4.0\\ \hline
+skeg & 0.5–1.0\\ \hline
+bos penyangga (\textit{strut bossing}) & 2.0–3.0\\ \hline
+bos lambung (\textit{hull bossing}) & 1.0\\ \hline
+poros terbuka (sudut terhadap bidang pantat sekitar 10 derajat) & 1.0\\ \hline
+\hspace{6.2em}(sudut terhadap bidang pantat sekitar 20 derajat) & 4.0\\ \hline
+sirip stabilisator & 1.8\\ \hline
+kubah (\textit{dome}) & 1.7\\ \hline
+lunas bilga & 0.4\\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{equation}\tag{50.16}
+\bigl(1+k_2\bigr)_{\mathrm{eq}}=\frac{\sum_i(1+k_{2i})\,S_{APP_i}}{\sum_i S_{APP_i}}
+\end{equation}
+Tahanan akibat bukaan terowongan pendorong haluan (\textit{bow thruster}) dapat dihitung menurut
+\begin{equation}\tag{50.17}
+R_{TH}=\rho\,v_S^2\,\pi\,d_{TH}^2\,C_{D_{TH}}
+\end{equation}
+Koefisien hambat $C_{D_{TH}}$ untuk terowongan pendorong bernilai antara 0.003 dan 0.012. Nilai yang lebih kecil berlaku untuk pendorong yang berada di bagian silindris umbi haluan, yakni tepi bukaannya hampir sejajar dengan bidang tengah kapal. Lihat juga Persamaan (51.27).
+
+Tahanan anggota badan kapal dihitung sebagai penjumlahan tahanan pendorong haluan dan seluruh anggota badan kapal yang ditinjau.
+\begin{equation}\tag{50.18}
+R_{APP}=\frac12\,\rho\,v_S^2\,\bigl(1+k_2\bigr)_{\mathrm{eq}}\,C_F\sum_i S_{APP_i}+\sum R_{TH}
+\end{equation}
+$C_F$ adalah koefisien garis korelasi model–kapal ITTC 1957 yang telah dihitung sebelumnya untuk tahanan gesek $R_F$.
+
+\mh{Tahanan gelombang}Tahanan gelombang merupakan fungsi dari bilangan Froude $Fr$. Untuk mengestimasi $R_W$, Holtrop (1984) membagi rentang bilangan Froude menjadi tiga bagian.
+\begin{equation}\tag{50.19}
+R_W(Fr)=\left\{\begin{array}{@{}l@{\ }l@{}}
+R_{Wa}(Fr)\ \text{Pers. (50.20)} & \text{jika } Fr\le0.4\\[2pt]
+\text{interpolasi, lihat Pers. (50.22)} & \text{jika } 0.4<Fr\le0.55\\[2pt]
+R_{Wb}(Fr)\ \text{Pers. (50.21)} & \text{jika } Fr>0.55
+\end{array}\right.
+\end{equation}
+Tahanan gelombang untuk bilangan Froude $Fr<0.4$ dihitung dari (Holtrop, 1984)
+\begin{equation}\tag{50.20}
+R_{Wa}(Fr)=c_1\,c_2\,c_5\,\rho\,g\,V\exp\Bigl[m_1\,Fr^{d}+m_4\cos\bigl(\lambda\,Fr^{-2}\bigr)\Bigr]
+\end{equation}
+Ekspresi $\exp[x]$ digunakan di sini untuk fungsi $\mathrm{e}^x$ agar rumus lebih mudah dibaca. Persamaan untuk koefisien-koefisien pada Persamaan (50.20) diberikan pada Tabel 50.3.
+
+Tahanan gelombang untuk bilangan Froude $Fr>0.55$ dihitung dari (Holtrop, 1984)
+\begin{equation}\tag{50.21}
+R_{Wb}(Fr)=c_{17}\,c_2\,c_5\,\rho\,g\,V\exp\Bigl[m_3\,Fr^{d}+m_4\cos\bigl(\lambda\,Fr^{-2}\bigr)\Bigr]
+\end{equation}
+Rumus untuk koefisien-koefisien pada Persamaan (50.21) diberikan pada Tabel 50.3 dan 50.4.
+
+Untuk rentang bilangan Froude yang tersisa $0.4>Fr\le0.55$, dilakukan pencampuran linier (\textit{linear blending}) antara Persamaan (50.20) dan (50.21) (Holtrop, 1984). Kapal umumnya tidak beroperasi dalam rentang kecepatan yang tidak ekonomis ini untuk jangka waktu yang lama.
+\begin{equation}\tag{50.22}
+R_W(Fr)=R_{Wa}(0.4)+\frac{(20\,Fr-8)}{3}\Bigl[R_{Wb}(0.55)-R_{Wa}(0.4)\Bigr]
+\end{equation}
+Ekspresi $R_{Wa}(0.4)$ dan $R_{Wb}(0.55)$ berarti tahanan gelombang dievaluasi menggunakan persamaan untuk $R_{Wa}$ atau $R_{Wb}$ masing-masing pada bilangan Froude $Fr=0.4$ atau $Fr=0.55$. Jangan lupa untuk menghitung ulang faktor $m_4$ dengan masing-masing bilangan Froude $Fr=0.4$ atau $Fr=0.55$.
+
+Holtrop (1988) menyajikan faktor reduksi tambahan untuk menangkap pengaruh umbi haluan dan transom terhadap tahanan gelombang kapal. Namun, hanya sedikit himpunan data yang tersedia di mana model diuji dengan dan tanpa umbi haluan atau transom. Untuk keperluan perancangan awal, sebaiknya bersikap hati-hati agar tidak memprediksi tahanan gelombang terlalu rendah.
+
+\mh{Tahanan umbi haluan}Rumus tahanan tekanan dari umbi haluan yang berada dekat dengan permukaan air diperbarui dalam Holtrop (1988) untuk menyertakan pengaruh penurunan muka haluan (\textit{forward sinkage}) $h_F$ dan tinggi gelombang lokal di haluan $h_W$.
+\begin{equation}\tag{50.23}
+\begin{split}
+h_F ={}& C_P\,C_M\,\frac{B\,T}{L_{WL}}\bigl(136-316.3\,Fr\bigr)Fr^3\\
+&\text{tetapi } h_F\ge-0.01\,L_{WL}
+\end{split}
+\end{equation}
+\begin{equation}\tag{50.24}
+h_W=\frac{i_E\,v_S^2}{400\,g}\quad\text{tetapi paling besar } h_W\le0.01\,L_{WL}
+\end{equation}
+Nilai $h_F$ dan $h_W$ digunakan dalam definisi bilangan Froude pencelupan $Fr_i$ untuk umbi haluan.
+\begin{equation}\tag{50.25}
+Fr_i=\frac{v_S}{\sqrt{g\bigl(T_F-h_B-0.25\sqrt{A_{BT}}+h_F+h_W\bigr)}}
+\end{equation}
+
+\begin{table*}[!t]
+\setcounter{table}{2}
+\caption{Koefisien untuk perhitungan tahanan gelombang pada Persamaan (50.20) jika $Fr\le0.4$ (Holtrop, 1984)}
+\centering\small
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|l|}
+\hline
+$c_7$ & $=\;\displaystyle \left\{\begin{array}{@{}ll@{}}
+0.229577\left(\dfrac{B}{L_{WL}}\right)^{(1/3)} & \text{jika } B/L_{WL}\le0.11\\[8pt]
+\dfrac{B}{L_{WL}} & \text{jika } 0.11<B/L_{WL}\le0.25\\[8pt]
+0.5-0.0625\,\dfrac{L_{WL}}{B} & \text{jika } B/L_{WL}>0.25
+\end{array}\right.$ \\ \hline
+$c_1$ & $=\;\displaystyle 2223105\,c_7^{3.78613}\left(\dfrac{T}{B}\right)^{1.07961}\bigl(90-i_E\bigr)^{-1.37565}$ \\ \hline
+$c_3$ & $=\;\displaystyle 0.56\,\dfrac{A_{BT}^{1.5}}{\Bigl[B\,T\bigl(0.31\sqrt{A_{BT}}+T_F-h_B\bigr)\Bigr]}$ \\ \hline
+$c_2$ & $=\;\displaystyle \mathrm{e}^{(-1.89\sqrt{c_3})}$ \\ \hline
+$c_5$ & $=\;\displaystyle 1-0.8\,\dfrac{A_T}{B\,T\,C_M}$ \\ \hline
+$c_{15}$ & $=\;\displaystyle \left\{\begin{array}{@{}ll@{}}
+-1.69385 & \text{jika } \dfrac{L_{WL}^{\,3}}{V}\le512\\[8pt]
+-1.69385+\dfrac{\dfrac{L_{WL}}{V^{(1/3)}}-8}{2.36} & \text{jika } 512<\dfrac{L_{WL}^{\,3}}{V}\le1726.91\\[12pt]
+0 & \text{jika } \dfrac{L_{WL}^{\,3}}{V}>1726.91
+\end{array}\right.$ \\ \hline
+$c_{16}$ & $=\;\displaystyle \left\{\begin{array}{@{}ll@{}}
+8.07981\,C_P-13.8673\,C_P^2+6.984388\,C_P^3 & \text{jika } C_P\le0.8\\[4pt]
+1.73014-0.7067\,C_P & \text{jika } C_P>0.8
+\end{array}\right.$ \\ \hline
+$d$ & $=\;\displaystyle -0.9$ \\ \hline
+$\lambda$ & $=\;\displaystyle \left\{\begin{array}{@{}ll@{}}
+1.446\,C_P-0.03\,\dfrac{L_{WL}}{B} & \text{jika } \dfrac{L_{WL}}{B}\le12\\[8pt]
+1.446\,C_P-0.36 & \text{jika } \dfrac{L_{WL}}{B}>12
+\end{array}\right.$ \\ \hline
+$m_1$ & $=\;\displaystyle 0.0140407\,\dfrac{L_{WL}}{T}-1.75254\,\dfrac{V^{(1/3)}}{L_{WL}}-4.79323\,\dfrac{B}{L_{WL}}-c_{16}$ \\ \hline
+$m_4$ & $=\;\displaystyle 0.4\,c_{15}\,\mathrm{e}^{(-0.034\,Fr^{-3.29})}$ \\ \hline
+\end{tabular}
+\end{table*}
+
+\begin{table}[!t]
+\setcounter{table}{3}
+\caption{Koefisien tambahan untuk perhitungan tahanan gelombang pada Persamaan (50.21) jika $Fr>0.55$ (Holtrop, 1984)}
+\centering\small
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|l|}
+\hline
+$c_5$ & $=\;\displaystyle 1-0.8\,\dfrac{A_T}{B\,T\,C_M}$ \\ \hline
+$c_{17}$ & $=\;\displaystyle 6919.3\,C_M^{-1.3346}\Bigl(\dfrac{V}{L_{WL}^{\,3}}\Bigr)^{2.00977}$ \\ \hline
+$$ & $=\;\displaystyle \Bigl(\dfrac{L_{WL}}{B}-2.0\Bigr)^{1.40692}$ \\ \hline
+$m_3$ & $=\;\displaystyle -7.2035\Bigl(\dfrac{B}{L_{WL}}\Bigr)^{0.326869}\Bigl(\dfrac{T}{B}\Bigr)^{0.605375}$ \\ \hline
+$m_4$ & $=\;\displaystyle 0.4\,c_{15}\,\mathrm{e}^{(-0.034\,Fr^{-3.29})}$ \\ \hline
+\end{tabular}
+\end{table}
+
+Parameter $P_B$ mengkuantifikasi kemunculan umbi haluan dari garis air tenang.
+\begin{equation}\tag{50.26}
+P_B=0.56\,\frac{\sqrt{A_{BT}}}{T_F-1.5\,h_B+h_F}
+\end{equation}
+Tahanan tambahan $R_B$ dihitung dengan (Holtrop, 1984):
+\begin{equation}\tag{50.27}
+R_B=0.11\,\rho\,g\,\bigl(\sqrt{A_{BT}}\bigr)^3\,\frac{Fr_i^3}{1+Fr_i^2}\,\mathrm{e}^{(-3.0\,P_B^{-2})}
+\end{equation}
+Sekali lagi, rumus-rumus ini harus diterapkan dengan hati-hati karena didasarkan pada jumlah titik data yang terbatas (Holtrop, 1984).
+
+Pengaruh umbi haluan hanya ditangkap secara sangat umum. Sebaiknya hindari mengoptimalkan umbi haluan berdasarkan rumus yang disajikan ini. Tugas tersebut harus dilakukan dengan kode tahanan gelombang nonlinier pada tahap perancangan selanjutnya (lihat misalnya Raven, 1996).
+
+\mh{Tahanan transom}Transom yang tercelup dapat menimbulkan tahanan tekanan tambahan $R_{TR}$. Besaran ini merupakan fungsi dari bilangan Froude kedalaman $Fr_T$ yang memperhitungkan pencelupan transom. Apabila luas transom $A_T>0$ diberikan sebagai masukan, $Fr_T$ didefinisikan oleh
+\begin{equation}\tag{50.28}
+Fr_T=\frac{v_S}{\sqrt{\dfrac{2\,g\,A_T}{(B+B\,C_{WP})}}}
+\end{equation}
+Ekspresi $A_T/(B+B\,C_{WP})$ merupakan ukuran untuk sarat rata-rata transom. Apabila sarat rata-rata ini kecil dibandingkan dengan kecepatan, aliran akan terlepas dengan bersih pada tepi transom dan hambatan tambahan transom menghilang. Hal ini dinyatakan dengan koefisien $c_6$.
+\begin{equation}\tag{50.29}
+c_6=\left\{\begin{array}{@{}ll@{}}
+0.2\,\bigl(1-0.2\,Fr_T\bigr) & \text{jika } Fr_T<5\\
+0 & \text{jika } Fr_T>5
+\end{array}\right.
+\end{equation}
+Hambatan transom $R_{TR}$ dianggap dapat diabaikan di atas batas $Fr_T=5$.
+\begin{equation}\tag{50.30}
+R_{TR}=\frac12\,\rho\,v_S^2\,A_T\,c_6
+\end{equation}
+
+\mh{Tahanan kelonggaran korelasi}Kelonggaran korelasi (\textit{correlation allowance}) yang ditinjau di sini mencakup pengaruh kekasaran dan fenomena tambahan yang tidak tertangkap oleh komponen tahanan lainnya. Perhatikan bahwa kelonggaran korelasi dan pengaruh kekasaran telah dipisahkan dalam prosedur prediksi kinerja ITTC terkini (ITTC, 2014). Pertama, kita memerlukan koefisien tambahan $c_4$.
+\begin{equation}\tag{50.31}
+c_4=\left\{\begin{array}{@{}ll@{}}
+\dfrac{T_F}{L_{WL}} & \text{jika } T_F/L_{WL}\le0.04\\[6pt]
+0.04 & \text{jika } T_F/L_{WL}>0.04
+\end{array}\right.
+\end{equation}
+$T_F$ adalah sarat pada garis tegak haluan.
+
+Selanjutnya, koefisien kelonggaran korelasi diperoleh dari Persamaan (50.32) di bawah ini (Holtrop, 1988).
+\begin{equation}\tag{50.32}
+\begin{split}
+C_A ={}& 0.00546\bigl(L_{WL}+100\bigr)^{-0.16}-0.002\\
+&+0.003\sqrt{\frac{L_{WL}}{7.5}}\,C_B^4\,c_2\,(0.04-c_4)
+\end{split}
+\end{equation}
+Koefisien $c_2$ terdapat pada Tabel 50.3. Holtrop (1988) menyatakan bahwa dengan pelapisan lambung modern, nilai $C_A$ dapat dicapai $0.1\cdot10^{-3}$ lebih rendah daripada yang diprediksi. Namun, hal ini tidak akan memberikan perbedaan yang signifikan untuk estimasi perancangan awal. Pengaruh kekasaran permukaan yang lebih tinggi daripada nilai standar $k_S=150\ \mu$m dapat diestimasi melalui penambahan pada $C_A$ (Holtrop dan Mennen, 1982).
+\begin{equation}\tag{50.33}
+\Delta C_A=\left\{\begin{array}{@{}ll@{}}
+0 & \text{jika } k_S=150\ \mu\text{m}\\[4pt]
+\dfrac{0.105\,k_S^{(1/3)}-0.005579}{L_{WL}^{(1/3)}} & \text{jika } k_S>150\ \mu\text{m}
+\end{array}\right.
+\end{equation}
+Berbeda dengan rumus-rumus lain dalam metode Holtrop dan Mennen, Persamaan (50.33) tidak bersifat tak berdimensi. $k_S$ dan $L_{WL}$ harus dimasukkan dalam satuan meter untuk memperoleh hasil yang benar.
+
+Tahanan korelasi kemudian diberikan oleh
+\begin{equation}\tag{50.34}
+R_A=\frac12\,\rho\,v_S^2\,\bigl(C_A+\Delta C_A\bigr)\Bigl[S+\sum S_{APP}\Bigr]
+\end{equation}
+
+\mh{Tahanan udara}Tahanan yang ditimbulkan oleh pergerakan bagian kapal di atas bidang garis air menembus udara yang diam dihitung sesuai dengan prosedur standar ITTC.
+\begin{equation}\tag{50.35}
+R_{AA}=\frac12\,\rho_{\mathrm A}\,v_S^2\,C_{DA}\,A_V
+\end{equation}
+$A_V$ adalah luas proyeksi memanjang lambung dan bangunan atas di atas garis air. Massa jenis udara adalah $\rho_A=1.225$ kg/m$^3$ untuk tekanan atmosfer standar dan suhu 15\,$^\circ$C. Koefisien hambat udara bawaan (\textit{default}) adalah $C_{DA}=0.8$. Perhatikan bahwa $C_{DA}$ sendiri tidak dapat begitu saja ditambahkan ke koefisien tahanan kapal lainnya karena tidak didasarkan pada luas permukaan basah.
+
+\subsection{Tahanan total}
+
+Komponen-komponen tahanan dari subbab sebelumnya digabungkan menjadi tahanan total.
+\begin{equation}\tag{50.36}
+R_T=(1+k)\,R_F+R_{APP}+R_A+R_W+R_B+R_{TR}+R_{AA}
+\end{equation}
+Tahanan air tenang ini harus ditambah dengan margin layanan (\textit{service margin}) sebelum digunakan untuk memilih propeler yang optimum bagi kapal.
+
+\subsection{Parameter interaksi lambung–propeler}
+
+\mh{Kapal propeler tunggal}Holtrop (1984) menyediakan himpunan rumus parameter propulsi yang berbeda untuk kapal propeler tunggal dan kapal propeler ganda. Rumus untuk kapal propeler tunggal lebih kompleks dan dibahas terlebih dahulu.
+
+\mh{Koefisien tahanan viskos}Pada kedua kasus diperlukan koefisien tahanan viskos $C_V$, yang menggabungkan seluruh komponen tahanan yang berkaitan dengan gesekan dan tahanan korelasi dari Persamaan (50.34).
+\begin{equation}\tag{50.37}
+C_V=\frac{(1+k)\,R_F+R_{APP}+R_A}{\dfrac12\,\rho\,v_S^2\Bigl(S+\sum_i S_{APP_i}\Bigr)}
+\end{equation}
+
+\mh{Fraksi arus ikut skala penuh}Pengaruh lambung terhadap aliran masuk ke propeler dinyatakan sebagai fraksi arus ikut (\textit{wake fraction}) $w_S$ untuk kapal skala penuh.
+\begin{equation}\tag{50.38}
+\begin{split}
+w_S ={}& c_9\,c_{20}\,C_V\,\frac{L_{WL}}{T_A}\Bigl[0.050776+0.93405\,\frac{c_{11}\,C_V}{1-C_{P1}}\Bigr]\\
+&+0.27915\,c_{20}\sqrt{\frac{B}{L_{WL}\,(1-C_{P1})}}\\
+&+c_{19}\,c_{20}
+\end{split}
+\end{equation}
+Rumus untuk koefisien-koefisien yang diperlukan tercantum pada Tabel 50.5.
+
+\begin{table}[!t]
+\setcounter{table}{4}
+\caption{Koefisien untuk fraksi arus ikut skala penuh kapal propeler tunggal pada Persamaan (50.38) (Holtrop, 1984)}
+\centering\small
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|l|}
+\hline
+$c_8$ & $=\;\displaystyle \left\{\begin{array}{@{}ll@{}}
+\dfrac{S}{L_{WL}\,D}\Bigl(\dfrac{B}{T_A}\Bigr) & \text{jika } B/T_A\le5\\[10pt]
+\dfrac{S\Bigl(7\dfrac{B}{T_A}-25\Bigr)}{L_{WL}\,D\Bigl(\dfrac{B}{T_A}-3\Bigr)} & \text{jika } B/T_A>5
+\end{array}\right.$ \\ \hline
+$c_9$ & $=\;\displaystyle \left\{\begin{array}{@{}ll@{}}
+c_8 & \text{jika } c_8\le28\\[4pt]
+32-\dfrac{16}{c_8-24} & \text{jika } c_8>28
+\end{array}\right.$ \\ \hline
+$c_{11}$ & $=\;\displaystyle \left\{\begin{array}{@{}ll@{}}
+\dfrac{T_A}{D} & \text{jika } T_A/D\le2\\[6pt]
+0.0833333\Bigl(\dfrac{T_A}{D}\Bigr)^3+1.33333 & \text{jika } T_A/D>2
+\end{array}\right.$ \\ \hline
+$c_{19}$ & $=\;\displaystyle \left\{\begin{array}{@{}l@{}}
+\dfrac{0.12997}{(0.95-C_B)}-\dfrac{0.11056}{(0.95-C_P)}\\ \hline
+\hfill\text{jika } C_P\le0.7\\[6pt]
+\dfrac{0.18567}{(1.3571-C_M)}-0.71276+0.38648\,C_P\\ \hline
+\hfill\text{jika } C_P>0.7
+\end{array}\right.$ \\ \hline
+$c_{20}$ & $=\;\displaystyle 1+0.015\,C_{\text{stern}}$ \\ \hline
+$C_{P1}$ & $=\;\displaystyle 1.45\,C_P-0.315-0.0225\,\ell_{CB}$ \\ \hline
+\end{tabular}
+\end{table}
+
+\mh{Fraksi pengurangan gaya dorong}Fraksi pengurangan gaya dorong (\textit{thrust deduction fraction}) untuk kapal propeler tunggal diestimasi sebagai
+\begin{equation}\tag{50.39}
+t=\frac{0.25014\Bigl(\dfrac{B}{L_{WL}}\Bigr)^{0.28956}\Bigl(\dfrac{\sqrt{B\,T}}{D}\Bigr)^{0.2624}}{\bigl(1-C_P+0.0225\,\ell_{CB}\bigr)^{0.01762}}+0.0015\,C_{\text{stern}}
+\end{equation}
+
+\mh{Efisiensi rotasi relatif}Terakhir, Holtrop (1984) menyatakan rumus berikut untuk efisiensi rotasi relatif kapal propeler tunggal.
+\begin{equation}\tag{50.40}
+\eta_R=0.9922-0.05908\,\frac{A_E}{A_0}+0.07424\,\bigl(C_P-0.0225\,\ell_{CB}\bigr)
+\end{equation}
+
+\mh{Kapal propeler ganda}Rumus masing-masing untuk kapal propeler ganda adalah:
+\begin{equation}\tag{50.41}
+w_S=0.3095\,C_B+10\,C_V\,C_B-0.23\,\frac{D}{\sqrt{B\,T}}
+\end{equation}
+\begin{equation}\tag{50.42}
+t=0.325\,C_B-0.1885\,\frac{D}{\sqrt{B\,T}}\quad\text{kapal propeler ganda}
+\end{equation}
+\begin{equation}\tag{50.43}
+\eta_R=0.9737+0.111\,\bigl(C_P-0.0225\,\ell_{CB}\bigr)-0.06325\,\frac{P}{D}
+\end{equation}
+Dengan estimasi tahanan dan parameter interaksi lambung–propeler yang telah dinyatakan di atas, prediksi daya dapat diselesaikan dengan mengikuti prosedur yang diuraikan pada Subbab 44.2.
+
+% ----------------------------------------------------------------------
+%  Section 50.3: Example
+% ----------------------------------------------------------------------
+
+\section{Contoh}
+
+Sebagai contoh, kita mengulangi estimasi tahanan untuk kapal peti kemas dari Subbab 31.3 dan menambahkan estimasi kebutuhan dayanya.
+
+\subsection{Pelengkapan parameter masukan}
+
+Parameter masukan dasar dari Tabel 31.5 digunakan kembali untuk memudahkan perbandingan. Namun, koefisien blok dan koefisien prismatik harus dihitung ulang terhadap panjang garis air $L_{WL}$ sebagaimana dijelaskan pada Subbab 50.1.2.
+
+\mh{Panjang garis air}Panjang garis air diambil sebagai penjumlahan panjang antara garis tegak dan juluran buritan (\textit{aft overhang}), dengan asumsi bahwa garis air mencapai hingga transom yang tidak terbasahi ($A_T=0$ m$^2$).
+\begin{equation}\tag{50.44}
+L_{WL}=L_{PP}+L_{\text{aft}}=145\text{ m}+2.7\text{ m}=147.7\text{ m}
+\end{equation}
+
+\mh{Koefisien blok dan prismatik}Berdasarkan panjang garis air ini, kita peroleh untuk koefisien blok dan koefisien prismatik:
+\begin{equation}\tag{50.45}
+C_B=\frac{V}{L_{WL}\,B\,T}=0.6492
+\end{equation}
+\begin{equation}\tag{50.46}
+C_P=\frac{V}{L_{WL}\,A_M}=0.6659
+\end{equation}
+
+\mh{Posisi LCB}Posisi pusat apung memanjang juga harus dinyatakan sebagai pecahan dari panjang garis air. Posisi $LCB_0$ yang diberikan sebesar 0.4\% $L_{PP}/2$ di depan tengah kapal diterjemahkan menjadi
+\begin{equation}\tag{50.47}
+\ell_{CB}=1.3067\%\text{ di depan }L_{WL}/2.
+\end{equation}
+
+\mh{Koefisien luas bidang garis air}Selanjutnya, metode Holtrop dan Mennen memerlukan koefisien luas bidang garis air $C_{WP}$. Dengan bantuan kasus pertama pada Persamaan (50.5), kita mengestimasi:
+\begin{equation}\tag{50.48}
+C_{WP}=0.7675
+\end{equation}
+
+\mh{Luas permukaan basah}Demi konsistensi, hasil yang disajikan didasarkan pada luas permukaan basah yang diberikan sebesar $S=4400$ m$^2$. Persamaan (50.8) menghasilkan nilai yang sedikit lebih kecil yaitu $S=4380.5947$ m$^2$, tetapi kita lebih memilih menggunakan data yang telah tersedia.
+
+\mh{Masukan hambatan udara}Untuk estimasi tahanan udara, luas melintang di atas garis air sebesar $A_V=383.76$ m$^2$ telah digunakan. Koefisien hambat udara adalah $C_{DA}=0.8$, dan massa jenis udara adalah 1.225 kg/m$^3$.
+
+\mh{Setengah sudut masuk}Dengan data yang diberikan, Persamaan (50.9) dan (50.11) memprediksi setengah sudut masuk garis air dan panjang bagian buritan sebesar $i_E=19.231$ derajat dan $L_R=53.982$ meter.
+
+\mh{Data propeler}Estimasi propulsi didasarkan pada data propeler dari Tabel 50.6 dan karakteristik perairan terbuka menurut polinomial $K_T$ dan $K_Q$ yang disajikan pada Subbab 47.2.
+
+\subsection{Estimasi tahanan}
+
+\mh{Koefisien komputasi}Estimasi tahanan dan kebutuhan daya dijalankan menggunakan persamaan-persamaan yang disajikan dalam bab ini. Tabel 50.7 mencantumkan nilai untuk seluruh koefisien prosedural yang tidak bergantung pada kecepatan kapal. Tabel 50.8 menyajikan koefisien-koefisien antara yang merupakan fungsi dari kecepatan kapal.
+
+\begin{table}[!t]
+\setcounter{table}{5}
+\caption{Data propeler untuk estimasi kebutuhan daya; lihat juga Tabel 31.5}
+\centering\small
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{|l|c|r|}
+\hline
+\multicolumn{3}{|c|}{Data propeler}\\
+\hline
+jumlah daun & $Z$ & 5\\ \hline
+diameter & $D$ & 4.9000 m\\ \hline
+rasio jarak ulir–diameter & $P/D$ & 0.9924\\ \hline
+rasio luas daun terbentang & $A_E/A_0$ & 0.7692\\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table*}[!t]
+\setcounter{table}{6}
+\caption{Contoh estimasi tahanan dan kebutuhan daya Holtrop dan Mennen; koefisien prosedural yang tidak bergantung pada kecepatan}
+\centering\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|r@{\,=\,}l|r@{\,=\,}l|r@{\,=\,}l|r@{\,=\,}l|}
+\hline
+$c_1$ & 2.045485 & $c_7$ & 0.162492 & $c_{15}$ & $-1.693850$ & $d$ & $-0.900000$\\ \hline
+$c_2$ & 0.707301 & $c_8$ & 17.793996 & $c_{16}$ & 1.293587 & $\lambda$ & 0.778264\\ \hline
+$c_3$ & 0.033572 & $c_9$ & 17.793996 & $c_{17}$ & 1.731558 & $m_1$ & $-2.135451$\\ \hline
+$c_4$ & 0.040000 & $c_{11}$ & 1.673469 & $c_{19}$ & 0.042998 & $m_3$ & $-2.076076$\\ \hline
+$c_5$ & 1.000000 & $c_{14}$ & 1.000000 & $c_{20}$ & 1.000000 & $P_B$ & 2.555278\\ \hline
+\multicolumn{6}{|c|}{} & $C_{P1}$ & 0.621151\\
+\hline
+\end{tabular}
+\end{table*}
+
+\begin{table*}[!t]
+\setcounter{table}{7}
+\caption{Contoh estimasi tahanan dan kebutuhan daya Holtrop dan Mennen; koefisien prosedural yang bergantung pada kecepatan}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{|r|r|r|r|r|r|r|r|r|}
+\hline
+$v_S$ & $Fr$ & $Fr_i$ & $Fr_T$ & $c_6$ & $m_2$ & $m_3Fr^d$ & $m_4$ & $m_4\cos(\lambda/Fr^2)$\\ \hline
+$[kn]$ & $[-]$ & $[-]$ & $[-]$ & $[-]$ & $[-]$ & $[-]$ & $[-]$ & $[-]$\\
+\hline
+15.00 & 0.20275 & 1.36572 & 0.00 & 0.20 & $-0.06596$ & $-8.72909$ & $-0.00104$ & $-0.00104$\\ \hline
+15.50 & 0.20951 & 1.39805 & 0.00 & 0.20 & $-0.07697$ & $-8.47525$ & $-0.00202$ & $-0.00088$\\ \hline
+16.00 & 0.21627 & 1.42948 & 0.00 & 0.20 & $-0.08855$ & $-8.23651$ & $-0.00359$ & $0.00214$\\ \hline
+16.50 & 0.22303 & 1.46001 & 0.00 & 0.20 & $-0.10060$ & $-8.01153$ & $-0.00595$ & $0.00594$\\ \hline
+17.00 & 0.22979 & 1.48968 & 0.00 & 0.20 & $-0.11303$ & $-7.79915$ & $-0.00926$ & $0.00524$\\ \hline
+17.50 & 0.23655 & 1.51848 & 0.00 & 0.20 & $-0.12576$ & $-7.59831$ & $-0.01369$ & $-0.00310$\\ \hline
+18.00 & 0.24331 & 1.54644 & 0.00 & 0.20 & $-0.13869$ & $-7.40808$ & $-0.01933$ & $-0.01617$\\ \hline
+18.50 & 0.25006 & 1.57358 & 0.00 & 0.20 & $-0.15177$ & $-7.22764$ & $-0.02627$ & $-0.02608$\\ \hline
+19.00 & 0.25682 & 1.59991 & 0.00 & 0.20 & $-0.16491$ & $-7.05623$ & $-0.03452$ & $-0.02485$\\
+\hline
+\end{tabular}
+\end{table*}
+
+\mh{Faktor bentuk}Persamaan (50.15) menghasilkan faktor bentuk ITTC sebesar $k_1=0.193743$. Tahanan anggota badan kapal didasarkan pada luas lunas bilga $S_{APP}=52$ m$^2$ dan faktor bentuk sebesar $k_2=0.4$.
+
+\mh{Koefisien korelasi}Estimasi koefisien korelasi model–kapal (50.32) menghasilkan $10^3\,C_A=0.433837$.
+
+\mh{Komponen tahanan}Berdasarkan masukan dan koefisien yang tercantum pada Tabel 50.7 dan 50.8, komponen-komponen tahanan dan tahanan total telah dihitung untuk kondisi uji coba pelayaran (trial). Metode Holtrop dan Mennen menghitung nilai tahanan berdimensi alih-alih koefisien tahanan. Tabel 50.9 mencantumkan nilai tahanan untuk himpunan bilangan Froude yang sama dengan yang digunakan pada Subbab 31.3. Nilai-nilai tersebut berada sekitar 10\% di atas estimasi dari Subbab 31.3, tetapi selisihnya mengecil pada kecepatan yang lebih tinggi.
+
+\begin{table*}[!t]
+\setcounter{table}{8}
+\caption{Contoh estimasi tahanan dan kebutuhan daya Holtrop dan Mennen; komponen tahanan dan tahanan total}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{|r|r|r|r|r|r|r|r|r|}
+\hline
+$v_S$ & $Fr$ & $R_F$ & $R_A$ & $R_W$ & $R_B$ & $R_{\mathrm{APP}}$ & $R_{AA}$ & $R_T$\\ \hline
+$[kn]$ & $[-]$ & $[kN]$ & $[kN]$ & $[kN]$ & $[kN]$ & $[kN]$ & $[kN]$ & $[kN]$\\
+\hline
+15.00 & 0.20275 & 206.82 & 58.31 & 34.60 & 32.56 & 3.42 & 11.20 & 386.98\\ \hline
+15.50 & 0.20951 & 219.94 & 62.27 & 44.93 & 33.87 & 3.64 & 11.96 & 419.21\\ \hline
+16.00 & 0.21627 & 233.44 & 66.35 & 57.61 & 35.15 & 3.86 & 12.74 & 454.37\\ \hline
+16.50 & 0.22303 & 247.31 & 70.56 & 72.88 & 36.39 & 4.09 & 13.55 & 492.70\\ \hline
+17.00 & 0.22979 & 261.56 & 74.90 & 90.61 & 37.61 & 4.33 & 14.38 & 534.07\\ \hline
+17.50 & 0.23655 & 276.18 & 79.37 & 110.48 & 38.79 & 4.57 & 15.24 & 578.14\\ \hline
+18.00 & 0.24331 & 291.18 & 83.97 & 132.61 & 39.93 & 4.82 & 16.12 & 625.06\\ \hline
+18.50 & 0.25006 & 306.55 & 88.70 & 158.08 & 41.05 & 5.07 & 17.03 & 675.88\\ \hline
+19.00 & 0.25682 & 322.29 & 93.56 & 188.80 & 42.13 & 5.33 & 17.97 & 732.51\\
+\hline
+\end{tabular}
+\end{table*}
+
+\begin{table*}[!t]
+\setcounter{table}{9}
+\caption{Contoh estimasi tahanan dan kebutuhan daya Holtrop dan Mennen; fraksi arus ikut dan analisis titik swadorong (\textit{self propulsion point})}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{|r|r|r|r|r|r|r|r|r|r|}
+\hline
+$v_S$ & $v_S$ & $Fr$ & $w_{TS}$ & $v_A$ & $T_{\mathrm{req}}$ & $C_S$ & $J_{TS}$ & $K_{TS}$ & $10K_{QTS}$\\ \hline
+$[kn]$ & $[m/s]$ & $[-]$ & $[-]$ & $[m/s]$ & $[kN]$ & $[-]$ & $[-]$ & $[-]$ & $[-]$\\
+\hline
+15.0 & 7.717 & 0.2028 & 0.2696 & 5.636 & 482.69 & 0.61677 & 0.6108 & 0.2301 & 0.3790\\ \hline
+15.5 & 7.974 & 0.2095 & 0.2694 & 5.826 & 522.89 & 0.62544 & 0.6082 & 0.2314 & 0.3807\\ \hline
+16.0 & 8.231 & 0.2163 & 0.2693 & 6.015 & 566.75 & 0.63591 & 0.6052 & 0.2329 & 0.3827\\ \hline
+16.5 & 8.488 & 0.2230 & 0.2691 & 6.204 & 614.56 & 0.64813 & 0.6016 & 0.2346 & 0.3850\\ \hline
+17.0 & 8.746 & 0.2298 & 0.2690 & 6.393 & 666.15 & 0.66156 & 0.5978 & 0.2365 & 0.3874\\ \hline
+17.5 & 9.003 & 0.2365 & 0.2688 & 6.583 & 721.13 & 0.67555 & 0.5940 & 0.2383 & 0.3899\\ \hline
+18.0 & 9.260 & 0.2433 & 0.2687 & 6.772 & 779.64 & 0.69009 & 0.5900 & 0.2403 & 0.3924\\ \hline
+18.5 & 9.517 & 0.2501 & 0.2685 & 6.961 & 843.04 & 0.70616 & 0.5858 & 0.2423 & 0.3952\\ \hline
+19.0 & 9.774 & 0.2568 & 0.2684 & 7.151 & 913.68 & 0.72532 & 0.5808 & 0.2447 & 0.3983\\
+\hline
+\end{tabular}
+\end{table*}
+
+\subsection{Estimasi kebutuhan daya}
+
+\mh{Parameter interaksi lambung–propeler konstan}Estimasi kebutuhan daya dimulai dengan perhitungan fraksi pengurangan gaya dorong dan efisiensi rotasi relatif. Keduanya diperlakukan sebagai konstanta dalam metode ini.
+\begin{center}
+\begin{tabular}{|l|r@{\;=\;}l|}
+fraksi pengurangan gaya dorong & $t$ & 0.1983\\ \hline
+efisiensi rotasi relatif & $\eta_R$ & 0.9940
+\end{tabular}
+\end{center}
+Dengan fraksi pengurangan gaya dorong tersebut, gaya dorong (\textit{thrust}) yang diperlukan dapat dihitung melalui Persamaan (44.1). Setelah estimasi untuk fraksi arus ikut selesai dilakukan, prosedur pada Subbab 44.2 diikuti untuk memprediksi daya hantar (\textit{delivered power}) yang diperlukan pada kondisi uji coba pelayaran (trial).
+
+\mh{Daya hantar}Tabel 50.10 menunjukkan hasil estimasi fraksi arus ikut dan analisis titik swadorong berdasarkan karakteristik propeler yang diberikan pada Tabel 50.6. Tabel 50.11 merangkum efisiensi propulsif, laju putaran propeler, dan daya hantar $P_D$ yang diperlukan.
+
+\begin{table*}[!t]
+\setcounter{table}{10}
+\caption{Contoh estimasi tahanan dan kebutuhan daya Holtrop dan Mennen; efisiensi, laju putaran propeler, dan daya hantar}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{|r|r|r|r|r|r|r|r|r|}
+\hline
+$v_S$ & $v_S$ & $Fr$ & $\eta_H$ & $\eta_O$ & $\eta_D$ & $n$ & $n$ & $P_D$\\ \hline
+$[kn]$ & $[m/s]$ & $[-]$ & $[-]$ & $[-]$ & $[-]$ & $[1/s]$ & $[rpm]$ & $[kW]$\\
+\hline
+15.0 & 7.717 & 0.2028 & 1.0976 & 0.5902 & 0.6440 & 1.883 & 112.990 & 4637.23\\ \hline
+15.5 & 7.974 & 0.2095 & 1.0974 & 0.5884 & 0.6418 & 1.955 & 117.277 & 5208.37\\ \hline
+16.0 & 8.231 & 0.2163 & 1.0971 & 0.5861 & 0.6392 & 2.028 & 121.700 & 5850.65\\ \hline
+16.5 & 8.488 & 0.2230 & 1.0969 & 0.5835 & 0.6363 & 2.104 & 126.269 & 6573.49\\ \hline
+17.0 & 8.746 & 0.2298 & 1.0967 & 0.5808 & 0.6331 & 2.182 & 130.949 & 7378.31\\ \hline
+17.5 & 9.003 & 0.2365 & 1.0965 & 0.5780 & 0.6299 & 2.262 & 135.703 & 8263.98\\ \hline
+18.0 & 9.260 & 0.2433 & 1.0963 & 0.5750 & 0.6265 & 2.342 & 140.542 & 9239.76\\ \hline
+18.5 & 9.517 & 0.2501 & 1.0961 & 0.5717 & 0.6229 & 2.425 & 145.520 & 10328.13\\ \hline
+19.0 & 9.774 & 0.2568 & 1.0959 & 0.5680 & 0.6187 & 2.512 & 150.747 & 11573.40\\
+\hline
+\end{tabular}
+\end{table*}
+
+% ----------------------------------------------------------------------
+%  References
+% ----------------------------------------------------------------------
+\section*{Daftar Pustaka}
+\addcontentsline{toc}{section}{Daftar Pustaka}
+
+\begin{list}{}{\setlength{\leftmargin}{1.27cm}\setlength{\itemindent}{-1.27cm}\setlength{\labelwidth}{0pt}\setlength{\labelsep}{0pt}\setlength{\itemsep}{6pt}\setlength{\parsep}{0pt}}
+\item Bertram, V. and Wobig, M. (1999). Simple empirical formulae to estimate main form parameters of ships. \textit{Schiff \& Hafen}, (11):118–121.
+\item Guldhammer, H. and Harvald, S. (1974). \textit{Ship resistance – effect of form and principal dimensions (revised)}. Akademisk Forlag, Copenhagen.
+\item Holtrop, J. (1977). A statistical analysis of performance test results. \textit{International Shipbuilding Progress}, 24(270):23–28.
+\item Holtrop, J. (1984). A statistical re-analysis of resistance and propulsion data. \textit{International Shipbuilding Progress}, 31(363):272–276.
+\item Holtrop, J. (1988). A statistical resistance prediction method with a speed dependent form factor. In \textit{Scientific and Methodological Seminar on Ship Hydrodynamics (SMSSH ’88)}, Varna, Bulgaria.
+\item Holtrop, J. and Mennen, G. (1978). A statistical power prediction method. \textit{International Shipbuilding Progress}, 25(290):253–256.
+\item Holtrop, J. and Mennen, G. (1982). An approximate power prediction method. \textit{International Shipbuilding Progress}, 29(335):166–170.
+\item ITTC (2014). \textit{1978 ITTC performance prediction method}. International Towing Tank Conference, Recommended Procedures and Guidelines 7.5-02-03-01.4. Revision 3.
+\item Jensen, G. (1994). Moderne Schiffslinien. In Keil, H., editor, \textit{Handbuch der Werften}, volume XXII, pages 93–110. Schiffahrts-Verlag Hansa.
+\item Papanikolaou, A. (2014). \textit{Ship design – Methodologies of preliminary design}. Springer, Dordrecht, The Netherlands.
+\item Raven, H. (1996). \textit{A solution method for the nonlinear ship wave resistance problem}. PhD thesis, Technical University Delft, Delft, The Netherlands.
+\item Watson, D. (1998). \textit{Practical ship design}. Elsevier Ocean Engineering Book Series. Elsevier Science, Oxford, United Kingdom.
+\end{list}
+
+% ----------------------------------------------------------------------
+%  Self Study Problems
+% ----------------------------------------------------------------------
+\section*{Soal Belajar Mandiri}
+\addcontentsline{toc}{section}{Soal Belajar Mandiri}
+
+\begin{enumerate}
+\item Diskusikan perbedaan utama antara metode Guldhammer dan Harvald untuk estimasi tahanan dan metode Holtrop dan Mennen.
+
+\item Untuk suatu proyek perancangan kapal, diberikan data sebagai berikut:
+\begin{center}
+\small
+\begin{tabular}{|l|r@{\;=\;}l|}
+\hline
+\multicolumn{3}{|c|}{Data kapal}\\
+\hline
+panjang antara garis tegak & $L_{PP}$ & 145.00 m\\ \hline
+panjang pada garis air & $L_{WL}$ & 149.80 m\\ \hline
+lebar (molded) & $B$ & 22.30 m\\ \hline
+sarat (molded) & $T$ & 8.26 m\\ \hline
+koefisien blok (berdasarkan $L_{PP}$) & $C_B$ & 0.66\\ \hline
+koefisien prismatik (berdasarkan $L_{PP}$) & $C_P$ & 0.68\\
+\hline
+\end{tabular}
+\end{center}
+Hitunglah nilai masukan untuk koefisien blok $C_B$ dan koefisien prismatik $C_P$ bagi metode Holtrop dan Mennen.
+
+\item Implementasikan metode Holtrop dan Mennen sebagai program dalam Python, Matlab, atau perangkat lunak serupa, dan ujilah dengan data yang disajikan pada subbab terakhir.
+\end{enumerate}
+
+\end{document}

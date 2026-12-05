@@ -1,0 +1,600 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+% ============================================================================
+%  BAB 3 -- FLUID AND FLOW PROPERTIES  (satu file untuk seluruh bab)
+%  Isi: judul bab + pengantar + Learning Objectives, Section 3.1 (A Word on
+%       Notation), 3.2 (Fluid Properties), 3.3 (Modeling and Visualizing Flow),
+%       3.4 (Pressure) + References, Self Study Problems.
+%  Dapat dikompilasi sendiri (XeLaTeX) atau lewat ../../main.tex
+% ============================================================================
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{3}   % aktif hanya jika file ini dikompilasi sendiri
+\babSetup
+
+% =========================================================================
+%  BAB 3 -- FLUID AND FLOW PROPERTIES  (disalin dari 3-57-71.pdf)
+% =========================================================================
+\setcounter{chapter}{2}
+\chapter{Fluid and Flow Properties}
+\hdrBab{3}
+
+Ship hydrodynamics is concerned with the flow of water and air around hull and superstructure. In this chapter we formulate basic concepts about fluids and summarize those physical properties important to ship hydrodynamics. Fluid mechanics employs different methods of observation and mathematical formulation to find the physical properties in a fluid flow: velocity, pressure, density, and temperature. The difference between Lagrange's and Euler's formulation of fluid motion is explained, and a brief review of hydrostatics reinforces the concepts of pressure and pressure forces.
+
+\section*{Learning Objectives}
+
+At the end of this chapter students will be able to:
+\begin{itemize}
+  \item explain the difference between solids and fluids
+  \item know basic properties of water and air
+  \item distinguish between Lagrangian and Eulerian mechanics
+  \item understand and apply the concept of fluid pressure
+\end{itemize}
+
+% =========================================================================
+%  3.1 A Word on Notation
+% =========================================================================
+\section{A Word on Notation}
+
+\margintitle{Vectors}
+In this book, equations are represented in vector form wherever possible. Whether a quantity is a scalar or a vector should be obvious from the notation and not just from the context. In many textbooks vectors are represented by symbols in bold print or little arrows stacked on top of the symbol. I find both methods impractical. Bold symbols cannot be reproduced on a blackboard and are sometimes hard to distinguish from normal weighted letters. Arrows simply take too much time. For convenience, I adopted the notation I use in my handwritten notes. Vectors are identified by a single underscore, e.g.\ a velocity vector in space is
+\begin{equation}\label{eq:3-1}
+  \underline{v} \;=\; \begin{pmatrix} u \\ v \\ w \end{pmatrix}
+\end{equation}
+
+Note that the vector $\underline{v}$ stands for the velocity, which has a magnitude and a direction, whereas the scalar $v$ denotes the transverse velocity component or in some cases the magnitude of velocity. The vector components $u$, $v$, and $w$ indicate how much a basis vector contributes to the total. For the Cartesian coordinate system we use the basis vectors
+\begin{equation}\label{eq:3-2}
+  \underline{i} \;=\; \begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix} \qquad\qquad
+  \underline{j} \;=\; \begin{pmatrix} 0 \\ 1 \\ 0 \end{pmatrix} \qquad\qquad
+  \underline{k} \;=\; \begin{pmatrix} 0 \\ 0 \\ 1 \end{pmatrix}
+\end{equation}
+The basis vectors are of unit length and are orthogonal to each other. Obviously, the velocity vector is equal to $\underline{v} = u\underline{i} + v\underline{j} + w\underline{k}$. The magnitude or length of a vector is defined as the square root of the sum of its squared components. For example, the magnitude of a velocity vector is
+\begin{equation}\label{eq:3-3}
+  |\underline{v}| \;=\; \sqrt{u^2 + v^2 + w^2}
+\end{equation}
+
+\margintitle{Matrices}
+Matrices are marked by double underscores as an extension of the vector notation.
+\begin{equation}\label{eq:3-4}
+  \underline{\underline{A}} \;=\; \begin{pmatrix}
+    a_{11} & a_{12} & a_{13} \\
+    a_{21} & a_{22} & a_{23} \\
+    a_{31} & a_{32} & a_{33}
+  \end{pmatrix}
+\end{equation}
+
+Equation~(\ref{eq:3-4}) shows a square matrix $\underline{\underline{A}}$ with dimension $[3 \times 3]$, i.e.\ with three rows and three columns. A vector is equivalent to a matrix with a single column.
+
+\margintitle{Transposition}
+The superscript operator $^{T}$ transposes a column vector into a row vector. Appropriate use of transposition $^{T}$ allows us to employ the rules of matrix multiplication for the dot product.
+
+\margintitle{Dot product}
+The dot product of two vectors is also called the inner product. It results in a scalar and is one of the most important vector operations. You will encounter it frequently in this book. A dot product is executed like a matrix multiplication:
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Two matrices of size $[m \times n]$ and $[n \times l]$ can be multiplied only if the number of columns of the first matrix $n$ is equal to the number of rows $n$ of the second matrix. The resulting matrix has as many rows as the first matrix and as many columns as the second matrix, i.e.\ $[m \times n] \cdot [n \times l] \rightarrow [m \times l]$. For the dot product of two three-dimensional vectors, we multiply a row matrix of size $[1 \times 3]$ (hence the transposition of the column vector) with a $[3 \times 1]$ matrix. The result is a trivial matrix of size $[1 \times 1]$ which is equivalent to a scalar.
+  \item A matrix multiplication is executed by multiplying a row of the first matrix with a column of the second matrix element by element and then summing up the products. In a dot product, each operand has only one row or column to multiply. Therefore, the result is a scalar.
+\end{enumerate}
+
+\margintitle{Cross product}
+In contrast to the dot product, which results in a scalar, a cross product of two vectors yields a vector. The cross product is properly defined only in three-dimensional space.
+\begin{equation}\label{eq:3-5}
+  \underline{a} \times \underline{b} \;=\; \underline{c}
+\end{equation}
+
+The resulting vector $\underline{c}$ is perpendicular to the plane defined by the vectors $\underline{a}$ and $\underline{b}$. If $\underline{a}$ and $\underline{b}$ are parallel, their cross product will result in the null vector $\underline{c} = (0, 0, 0)^{T}$, i.e.\ it has neither a direction nor a length.
+
+\margintitle{Dot product examples}
+Given are two vectors $\underline{p}^{T} = (x, y, z)$ and $\underline{q}^{T} = (\xi, \eta, \zeta)$. Assuming the basis vectors form an orthogonal set, the dot product is:
+\begin{equation}\label{eq:3-6}
+  \underline{p}^{T} \underline{q} \;=\; (x, y, z) \begin{pmatrix} \xi \\ \eta \\ \zeta \end{pmatrix} \;=\; x\,\xi + y\,\eta + z\,\zeta
+\end{equation}
+
+With actual numbers for the vector components, it looks like this
+\begin{equation}\label{eq:3-7}
+  \underline{p}^{T} \underline{q} \;=\; (1, 2, 3) \begin{pmatrix} 4 \\ 5 \\ 6 \end{pmatrix} \;=\; 1 \cdot 4 + 2 \cdot 5 + 3 \cdot 6 \;=\; 32
+\end{equation}
+
+Geometrically the dot product represents the projected length of one vector onto the direction of another.
+
+\margintitle{Dot product properties}
+The dot product is commutative, i.e.\ the order of operands may be reversed without affecting the result.
+\begin{equation}\label{eq:3-8}
+  \underline{p}^{T} \underline{q} \;=\; \underline{q}^{T} \underline{p}
+\end{equation}
+
+The dot product is zero if $\underline{p}$ and $\underline{q}$ are perpendicular to each other. If you take the dot product of a vector $\underline{v}^{T} = (u, v, w)$ with itself, the result is equal to the squared magnitude of $\underline{v}$.
+\begin{equation}\label{eq:3-9}
+  \underline{v}^{T} \underline{v} \;=\; |\underline{v}|^2 \;=\; u^2 + v^2 + w^2
+\end{equation}
+
+\margintitle{Cross product examples}
+Using the vectors $\underline{p}$ and $\underline{q}$ from above in a cross product yields
+\begin{align}
+  \underline{p} \times \underline{q} &= \begin{pmatrix} x \\ y \\ z \end{pmatrix} \times \begin{pmatrix} \xi \\ \eta \\ \zeta \end{pmatrix} = \begin{vmatrix} \underline{i} & \underline{j} & \underline{k} \\ x & y & z \\ \xi & \eta & \zeta \end{vmatrix} \nonumber \\
+  &= \underline{i}(y\zeta - z\eta) + \underline{j}(z\xi - x\zeta) + \underline{k}(x\eta - y\xi) = \begin{pmatrix} y\zeta - z\eta \\ z\xi - x\zeta \\ x\eta - y\xi \end{pmatrix} \label{eq:3-10}
+\end{align}
+
+With the numbers from above:
+\begin{align}
+  \underline{c} = \underline{p} \times \underline{q} &= \begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix} \times \begin{pmatrix} 4 \\ 5 \\ 6 \end{pmatrix} = \begin{vmatrix} \underline{i} & \underline{j} & \underline{k} \\ 1 & 2 & 3 \\ 4 & 5 & 6 \end{vmatrix} \nonumber \\
+  &= \underline{i}(2 \cdot 6 - 3 \cdot 5) + \underline{j}(3 \cdot 4 - 1 \cdot 6) + \underline{k}(1 \cdot 5 - 2 \cdot 4) = \begin{pmatrix} -3 \\ 6 \\ -3 \end{pmatrix} \label{eq:3-11}
+\end{align}
+
+Check the result by confirming that $\underline{c}$ is perpendicular to $\underline{a}$ and $\underline{b}$ by showing that the dot products are zero, i.e.\ $\underline{c}^{T}\underline{a} = 0$ and $\underline{c}^{T}\underline{b} = 0$.
+
+% =========================================================================
+%  3.2 Fluid Properties
+% =========================================================================
+\section{Fluid Properties}
+
+\margintitle{What is a fluid?}
+Ships travel in an environment formed by the fluids water and air. Although we all have a notion about fluids, it is not easily put into words. In contrast to solids, a fluid at rest cannot bear external shear stresses. A solid loaded with external shear stresses will deform until its internal stresses balance the external ones. The deformation of a solid stops once equilibrium is reached. A fluid will continue to move until the external shear stresses have vanished.
+
+\margintitle{Liquid versus gas}
+Fluids comprise liquids and gases. A mass of gas has neither a unique shape nor a definite volume. It will completely fill any container, due to the small forces of attraction between its molecules. If the container is not closed, gas will escape. Liquids do not have a unique shape either, but they have a distinct volume. Due to moderate forces of attraction between its molecules, a liquid will take the shape of its storage container, but maintain its volume rather than fill the whole container. In the presence of gravity, liquids typically form a clearly defined surface. Some materials, e.g.\ glass, have fluid properties but flow so slowly that we rather treat them as solids.
+
+\margintitle{Fresh water}
+The liquid considered in ship hydrodynamics is water. Chemically it is a combination of hydrogen and oxygen (H$_2$O). Depending on the combination of temperature and pressure, water exists in three phases: solid as ice, liquid as water, and gaseous as vapor. Varying levels of salt, air, and microscopic particles are dissolved in naturally occurring water. To bring order into chaos, the international community organized the International Association for the Properties of Water and Steam (IAPWS, \url{www.iapws.org}), which is tasked with the definition of the standard properties for pure water. The ITTC has adopted the IAPWS guidelines and incorporated them into its own set of recommended procedures (IAPWS, 2011; ITTC, 2011).
+
+\margintitle{Seawater}
+The essential difference between fresh water and seawater is the salt content or short salinity. Salinity varies quite a bit across the Earth's oceans. The Intergovernmental Oceanographic Commission (IOC) has set a standard absolute salinity of 35.16504\,g salt per one kilogram of seawater. In ITTC's recommended procedures, seawater properties are taken from IOC et al.\ (2010) and complemented with correlations from Sharqawy et al.\ (2010).
+
+\subsection{Properties of water}
+
+Only a few of the water properties defined in the cited documents are relevant for our discussion of ship hydrodynamics:
+\begin{itemize}
+  \item density,
+  \item viscosity, and
+  \item vapor pressure.
+\end{itemize}
+
+All three quantities are a function of fluid temperature.
+
+\margintitle{Density}
+Density measures the compactness of matter and is given as mass unit per volume unit, e.g.\ kg/m$^3$. As mentioned before, for any given temperature, density is treated as a constant in most applications of ship hydrodynamics.
+
+\margintitle{Viscosity}
+Viscosity is a measure for the internal friction and expresses how sticky a fluid is. The viscosity of a fluid is either provided as:
+\begin{itemize}
+  \item dynamic viscosity $\mu$, measured in units of force times time per area, i.e.\ Ns/m$^2$ or kg/(ms), or as
+  \item kinematic viscosity $\nu$, which is defined as the ratio of dynamic viscosity and density.
+  \begin{equation}\label{eq:3-12}
+    \nu \;=\; \frac{\mu}{\rho}
+  \end{equation}
+  Kinematic viscosity $\nu$ is stated in units of m$^2$/s.
+\end{itemize}
+
+In ship hydrodynamics, kinematic viscosity $\nu$ is used more often because it is more convenient for fluids with constant density.
+
+\margintitle{Vapor pressure}
+Sometimes molecules of a liquid escape and form a vapor (gas) above the liquid. Vapor pressure is a measure for the tendency of molecules to transfer from liquid into vapor stage. The higher the vapor pressure of a liquid, the more likely are transfers. Vapor pressure is low for water at room temperature. Only when you heat water to its boiling point (around 100\,$^{\circ}$C) does its vapor pressure reach atmospheric pressure levels. Transfers from liquid to vapor phase happen not only at the surface of a liquid but also within a liquid. Just observe the bubbles that appear at the bottom of a pan filled with boiling water next time you prepare pasta. High temperatures are unlikely in ship hydrodynamics. However, sometimes the pressure in a flow falls below the vapor pressure and bubbles filled with vapor form in the fluid. This is called cavitation, which has many detrimental effects. Details on this phenomenon and how to prevent it are presented in Chapters~45 and~46.
+
+\margintitle{Fresh water properties}
+Most model tests are conducted in tanks filled with fresh water to avoid exposing sensitive sensors and electronic equipment to the corrosive force of seawater. Table~\ref{tab:3-1} provides fresh water properties for a range of water temperatures typical for experimental facilities. ITTC's recommended procedure should be consulted for values at other temperatures (ITTC, 2011).
+
+\margintitle{Standard seawater properties}
+Water temperature varies considerably in the world's oceans: from a balmy 30\,$^{\circ}$C in the Caribbean to just below freezing in arctic waters. However, resistance predictions for ship designs are typically conducted for seawater of 15\,$^{\circ}$C temperature. The relevant quantities from the ITTC Recommended Procedure for fresh water and seawater properties (ITTC, 2011) are:
+\begin{itemize}
+  \item density: \hspace{4.5em} $\rho_S = 1026.021\text{ kg/m}^3$
+  \item kinematic viscosity: \hspace{0.5em} $\nu_S = 1.1892 \cdot 10^{-6}\text{ m}^2\text{/s}$ \hspace{2em} seawater
+  \item vapor pressure: \hspace{2.1em} $p_{vs} = 1670.82\text{ Pa}$
+\end{itemize}
+
+Figure~\ref{fig:3-1} compares density, kinematic viscosity, and vapor pressure of fresh and seawater for the common range of water temperatures. The values in Table~\ref{tab:3-1} and Figure~\ref{fig:3-1} have been computed for a standard atmospheric pressure of 101\,325\,Pa. The standards should be consulted if the properties are needed for substantially different pressure levels as may occur in deep sea diving.
+
+\setcounter{table}{0}
+{\footnotesize
+\renewcommand{\arraystretch}{0.95}
+\begin{longtable}{c c c c}
+\caption{Fresh water properties}\label{tab:3-1} \\
+\hline
+$t_W$ & $\rho$ & $\nu$ & $p_v$ \\
+$[^{\circ}\text{C}]$ & $[\text{kg/m}^3]$ & $[10^{-6}\text{ m}^2\text{/s}]$ & $[\text{Pa}]$ \\
+\hline
+\endfirsthead
+\multicolumn{4}{c}{\tablename\ \thetable\ (continued)} \\
+\hline
+$t_W$ & $\rho$ & $\nu$ & $p_v$ \\
+$[^{\circ}\text{C}]$ & $[\text{kg/m}^3]$ & $[10^{-6}\text{ m}^2\text{/s}]$ & $[\text{Pa}]$ \\
+\hline
+\endhead
+\hline
+\endfoot
+15.0 & 999.103 & 1.1386 & 1705.74 \\
+15.1 & 999.088 & 1.1356 & 1716.76 \\
+15.2 & 999.072 & 1.1326 & 1727.84 \\
+15.3 & 999.057 & 1.1296 & 1738.98 \\
+15.4 & 999.041 & 1.1267 & 1750.19 \\
+15.5 & 999.026 & 1.1237 & 1761.46 \\
+15.6 & 999.010 & 1.1208 & 1772.79 \\
+15.7 & 998.994 & 1.1179 & 1784.18 \\
+15.8 & 998.978 & 1.1150 & 1795.64 \\
+15.9 & 998.962 & 1.1121 & 1807.17 \\
+16.0 & 998.946 & 1.1092 & 1818.76 \\
+16.1 & 998.930 & 1.1064 & 1830.41 \\
+16.2 & 998.913 & 1.1035 & 1842.13 \\
+16.3 & 998.897 & 1.1007 & 1853.92 \\
+16.4 & 998.880 & 1.0978 & 1865.77 \\
+16.5 & 998.863 & 1.0950 & 1877.69 \\
+16.6 & 998.847 & 1.0922 & 1889.68 \\
+16.7 & 998.830 & 1.0894 & 1901.73 \\
+16.8 & 998.813 & 1.0866 & 1913.85 \\
+16.9 & 998.795 & 1.0839 & 1926.04 \\
+17.0 & 998.778 & 1.0811 & 1938.29 \\
+17.1 & 998.761 & 1.0784 & 1950.61 \\
+17.2 & 998.743 & 1.0756 & 1963.01 \\
+17.3 & 998.725 & 1.0729 & 1975.47 \\
+17.4 & 998.708 & 1.0702 & 1988.00 \\
+17.5 & 998.690 & 1.0675 & 2000.60 \\
+17.6 & 998.672 & 1.0648 & 2013.27 \\
+17.7 & 998.654 & 1.0621 & 2026.01 \\
+17.8 & 998.635 & 1.0594 & 2038.82 \\
+17.9 & 998.617 & 1.0568 & 2051.70 \\
+18.0 & 998.599 & 1.0541 & 2064.66 \\
+18.1 & 998.580 & 1.0515 & 2077.68 \\
+18.2 & 998.561 & 1.0489 & 2090.78 \\
+18.3 & 998.543 & 1.0462 & 2103.95 \\
+18.4 & 998.524 & 1.0436 & 2117.19 \\
+18.5 & 998.505 & 1.0410 & 2130.50 \\
+18.6 & 998.486 & 1.0385 & 2143.89 \\
+18.7 & 998.467 & 1.0359 & 2157.35 \\
+18.8 & 998.447 & 1.0333 & 2170.89 \\
+18.9 & 998.428 & 1.0308 & 2184.50 \\
+19.0 & 998.408 & 1.0282 & 2198.18 \\
+19.1 & 998.389 & 1.0257 & 2211.94 \\
+19.2 & 998.369 & 1.0232 & 2225.78 \\
+19.3 & 998.349 & 1.0207 & 2239.69 \\
+19.4 & 998.329 & 1.0182 & 2253.68 \\
+19.5 & 998.309 & 1.0157 & 2267.74 \\
+19.6 & 998.289 & 1.0132 & 2281.88 \\
+19.7 & 998.269 & 1.0107 & 2296.10 \\
+19.8 & 998.248 & 1.0083 & 2310.39 \\
+19.9 & 998.228 & 1.0058 & 2324.76 \\
+20.0 & 998.207 & 1.0034 & 2339.21 \\
+\end{longtable}
+}
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\columnwidth]{\subfix{figure/fig3-1-water-properties}}
+  \caption{Fresh and seawater properties as a function of temperature}
+  \label{fig:3-1}
+\end{figure}
+
+\subsection{Properties of air}
+
+\margintitle{Density of air}
+The properties of air are somewhat neglected in ship hydrodynamics. The density of air is about 800 times smaller than that of water. Hence, the forces on a ship's hull are of greater importance for ship resistance and propulsion in calm water conditions than the forces on its superstructure. We only make use of the air density in the context of resistance predictions for ships. The density of air depends on temperature, height above sea level, and moisture content. For dry air of temperature 15\,$^{\circ}$C, the International Standard Atmosphere (ISA) model states an air density of $\rho_A = 1.225\text{ kg/m}^3$ (ISO, 1975).
+
+\margintitle{Kinematic viscosity of air}
+Simulations of the flow around a ship superstructure also need a value for the kinematic viscosity. For dry air of temperature 15\,$^{\circ}$C at sea level, kinematic viscosity is $\nu_A = 1.4657 \cdot 10^{-5}\text{ m}^2\text{/s}$. This is an order of magnitude higher than the kinematic viscosity of water, which seems counterintuitive. Air is actually less viscous than water. However, you have to compare the dynamic viscosities to make this obvious. The dynamic viscosity for dry air is $\mu_S = 1.7955 \cdot 10^{-5}\text{ Ns/m}^2$ and for seawater it is $\mu_S = 122.0144 \cdot 10^{-5}\text{ Ns/m}^2$. Only because of its considerably lower density does the kinematic viscosity of air become larger than that of seawater (see Equation~(\ref{eq:3-12})).
+
+\subsection{Acceleration of free fall}
+
+\margintitle{Standard gravitational acceleration}
+The gravitational acceleration $g$ or acceleration of free fall is obviously not particular to any fluid but is nonetheless important for fluid flows. The international community set a standard value for the gravitational acceleration (BIPM, 1901):
+\begin{equation}\label{eq:3-13}
+  g \;=\; 9.80665\,\frac{\text{m}}{\text{s}^2} \qquad \text{standard acceleration of gravity}
+\end{equation}
+For engineering applications we often employ a rounded value of $g = 9.807\text{ m/s}^2$.
+
+\margintitle{Effect of latitude}
+However, gravitational acceleration varies with geographical latitude and height above sea level. Therefore, the standard value may not be accurate enough for the calibration of model testing equipment. The maximum gravitational acceleration occurs at the poles with $g_p = 9.8321849378\text{ m/s}^2$. Due to the elliptical cross section of the globe, locations toward the Equator are farther away from the Earth's center. As a result, they experience lower $g$ values. The gravitational acceleration is $g_e = 9.7803253359\text{ m/s}^2$ at the Equator. For a location at latitude $\theta$, the gravitational acceleration may be computed from the following formula:
+\begin{equation}\label{eq:3-14}
+  g(\theta) \;=\; g_e\,\frac{[1 + k\sin^2(\theta)]}{\sqrt{1 - e^2\sin^2(\theta)}}
+\end{equation}
+\begin{center}
+  with constants $k = 0.00193185265$ and $e^2 = 0.00669437999$
+\end{center}
+
+Data and formula have been stated according to the World Geodetic System 1984 (WGS 84, see e.g.\ NIMA, 2000).
+
+\margintitle{Local gravitational acceleration}
+Gravitational acceleration is also affected by various mineral deposits and changes in thickness of the Earth's crust. The Physikalisch-Technische Bundesanstalt in Germany maintains a web page at \url{https://www.ptb.de/cartoweb3/SISproject.php}, which allows the user to enter longitude, latitude, and height above sea level to retrieve the gravitational acceleration for a specific location.
+
+% =========================================================================
+%  3.3 Modeling and Visualizing Flow
+% =========================================================================
+\section{Modeling and Visualizing Flow}
+
+\margintitle{Kinematics and kinetics}
+Basic courses in dynamics introduce the kinematics and kinetics of moving bodies. Kinematic describes the movement of matter and kinetic connects the motion with its causes, i.e.\ the forces acting on the objects. In particular, you studied Newton's second law stating that the inertia force $m\,\underline{a}$ is equal to the resultant external force acting on the body.
+\[
+  m\,\underline{a} \;=\; \underline{F}_{\text{external}} \;=\; \sum_{i} \underline{F}_i
+\]
+
+\margintitle{Lagrangian mechanics}
+Following individual bodies and describing their motions is the Lagrangian formulation of mechanics. It is named after Joseph-Louis Lagrange ($*$1733 -- $\dagger$1813), an Italian mathematician who succeeded Leonard Euler as the director of mathematics at the Prussian Academy of Sciences in Berlin. You can find details in your textbook on dynamics or, for starters, read the article on Langrangian mechanics on Wikipedia (\url{http://en.wikipedia.org/wiki/Lagrangian_mechanics}).\footnote{There are two old but very instructive videos which explain the differences between Lagrangian and Eulerian description of fluid flows. Part~1: \url{http://www.youtube.com/watch?v=Xg6L-dnUZ8c} and Part~2: \url{http://www.youtube.com/watch?v=BRj3BptzhnA}}
+
+The Lagrangian description states physical quantities (velocity, momentum, etc.) as properties of a piece of matter with mass $m$. This is necessary to formulate Newton's second law of motion. However, the Lagrangian approach does not lend itself well to describe the motion of fluids because we would have to track an infinite number of fluid particles to entirely describe a flow.
+
+\margintitle{Eulerian mechanics}
+It is more practical to study the development of physical properties over time at various positions in the fluid domain. Jean-Baptiste le Rond d'Alembert, a French mathematician, physicist, philosopher, and music theorist, introduced this type of mathematical modeling of continua. However, we now call it the Eulerian description. It is named after Swiss mathematician and physicist Leonard Euler (pronounced `Oiler', $*$1707 -- $\dagger$1783), who used this method to formulate the basic equations of motions for an inviscid fluid. We will study these later in Chapters~7 and~14. In the Eulerian formulation, physical properties of the flow are described as functions of space $\underline{x}^{T} = (x, y, z)$ and time $t$. For example, the pressure function is $p = p(x, y, z, t)$. This is also known as field theory. Chapter~4 reviews the substantial derivative, which converts flow properties from Eulerian into Lagrangian coordinates.
+
+The description of a flow field in Eulerian coordinates has two advantages:
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=3pt]
+  \item For many flow patterns, a coordinate system exists in which the Eulerian description becomes independent of time. For example, describing the flow around a body moving forward with constant speed in a coordinate system which is fixed to the body (moves with the same speed), makes the flow field steady. When you are a passenger on a ship moving steadily in calm water, the wave pattern you observe behind the vessel will not change over time.
+  \item The Eulerian description concurs with our instruments measuring flow properties. We do not have pressure sensors which can be attached to a fluid particle and track the changes in velocity along the particle's path. However, we stick Pitot-static tubes into the fluid to measure velocity over time at selected locations. Pitot-static tubes are named after French hydraulic engineer Henri Pitot ($*$1695--$\dagger$1771). They actually measure dynamic pressure which is proportional to the squared flow velocity.
+\end{enumerate}
+
+\margintitle{Flow properties}
+Since density and temperature are considered constants in ship hydrodynamics, the objective is to find the spatial and time dependent distribution of velocity and pressure.
+\begin{align}
+  &\text{velocity vector} & \underline{v} &= \begin{pmatrix} u(x, y, z, t) \\ v(x, y, z, t) \\ w(x, y, z, t) \end{pmatrix} \label{eq:3-15} \\
+  &\text{pressure} & p &= p(x, y, z, t) \label{eq:3-16}
+\end{align}
+Knowledge of these flow properties enables us to compute forces acting on a vessel.
+
+\margintitle{Basic principles}
+Three basic principles of continuum mechanics are available to formulate a mathematical model of the flow:
+\begin{itemize}
+  \item conservation of mass,
+  \item conservation of momentum, and
+  \item conservation of energy.
+\end{itemize}
+
+We will concentrate on the first two of these principles. Conservation of mass leads to the continuity equation. Conservation of momentum is equivalent to Newton's second law and results in the Navier-Stokes equations. For applications in ship hydrodynamics, the equation for the conservation of energy is often not directly used because the remaining two are sufficient to describe flows with constant temperature, viscosity, and density. However, conservation of energy is often employed to model turbulence.
+
+\margintitle{Pathline}
+Flow patterns can be visualized in different ways. If you follow an object and record its path, you see its pathline. Just observe the flight of a bird or watch a leaf floating down a stream. Of course, observing the pathline of a fluid particle in a flow is almost impossible, because we cannot easily identify individual particles. For visualization purposes, however, small, highly reflective particles may be used.
+
+\margintitle{Streaklines}
+Flow can also be visualized by inserting a constant stream of colored fluid or smoke into the flow. The smoke enters the flow at a fixed point. The visible lines of smoke emanating from that point are called streaklines. For instance, the smoke rising from a candle which has just been extinguished forms a streakline.
+
+\margintitle{Streamlines}
+Most widely known are streamlines. These are lines which are tangent to the velocity vector at all points they include. Since the flow is tangent to the velocity vector, fluid does not cross streamlines. Therefore, streamlines divide the flow into regions. Streamlines may be computed from the Eulerian formulation. Visualizing streamlines, however, is not quite as simple. You may seed a flow with reflective particles and take a photo with a suitable long exposure time. Particles will appear as short dashes on the picture which may be interpreted as velocity vectors. Drawing curves tangent to the vectors reconstructs the streamlines. In an unsteady flow, streamlines will constantly change. For time independent flows (steady flows), pathlines, streaklines, and streamlines are identical, which makes their visualization a lot easier.
+
+% =========================================================================
+%  3.4 Pressure
+% =========================================================================
+\section{Pressure}
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.72\columnwidth]{\subfix{figure/fig3-2-pressure-force-surface-element}}
+  \caption{The pressure force $\mathrm{d}\underline{F}_p$ acting on a small surface element}
+  \label{fig:3-2}
+\end{figure}
+
+\margintitle{Pressure and pressure forces}
+Pressure is the magnitude of a force per unit area exerted by one object onto another. It is comparable to the distributed load in beam theory. Pressure is a scalar. The direction of the resultant force is defined by the normal vector $\underline{n}$ of the surface a pressure acts upon. Thus, a pressure $p$ exerts the force $\mathrm{d}\underline{F}_p$ on an infinitesimally small surface area $\mathrm{d}S$ with normal vector $\underline{n}$ (Figure~\ref{fig:3-2}).
+\begin{equation}\label{eq:3-17}
+  \mathrm{d}\underline{F}_p \;=\; p\,\underline{n}\,\mathrm{d}S
+\end{equation}
+
+Depending on the orientation of the normal vector $\underline{n}$, the equation may feature a preceding minus sign. In this text, the normal vector points into the body, i.e.\ out of the fluid domain. Thus, a positive pressure is generating a force in the direction of the normal vector.
+
+Integration over the entire body surface $S_b$ yields the total pressure force $\underline{F}_p$.
+\begin{equation}\label{eq:3-18}
+  \underline{F}_p \;=\; \iint_{S_b} p\,\underline{n}\,\mathrm{d}S
+\end{equation}
+
+For complex geometries like a ship hull, the integral has to be solved by numerical methods. In ship hydrodynamics, finding the pressure $p$ is the more challenging problem though.
+
+\margintitle{Hydrostatics}
+A simpler case is a body in fluid at rest. Consider the small cube shown in Figure~\ref{fig:3-3} submerged in water. Its sides are aligned with the coordinate system axes and the $z$-axis points upward. The volume of the cube is $\Delta V = \Delta x \Delta y \Delta z$. It is not moving, hence it is in hydrostatic equilibrium. The external forces acting on the cube are its weight $\underline{F}_g$ and pressure forces on its six faces. Archimedes' principle dictates that the weight of the body is equal to the weight of the displaced water.
+\begin{equation}\label{eq:3-19}
+  \underline{F}_g \;=\; \rho \begin{pmatrix} 0 \\ 0 \\ -g \end{pmatrix} \Delta V
+\end{equation}
+
+For convenience, we assume that the cube is so small that the pressure may be considered constant over each face of the cube. In that case, the pressure force integral~(\ref{eq:3-18}) simplifies to pressure times area, since the normal vectors are constant on each face as well. The components of the pressure force acting on the cube are:
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.72\columnwidth]{\subfix{figure/fig3-3-cube-hydrostatic-equilibrium}}
+  \caption{Forces on a small cube in hydrostatic equilibrium}
+  \label{fig:3-3}
+\end{figure}
+
+\begin{equation}\label{eq:3-20}
+  \begin{aligned}
+    &x\text{-direction:} &\qquad F_{px} &= -(p_{x2} - p_{x1})\,\Delta y \Delta z \\
+    &y\text{-direction:} &\qquad F_{py} &= -(p_{y2} - p_{y1})\,\Delta x \Delta z \\
+    &z\text{-direction:} &\qquad F_{pz} &= -(p_{z2} - p_{z1})\,\Delta x \Delta y
+  \end{aligned}
+\end{equation}
+
+\margintitle{Hydrostatic equilibrium}
+Since the cube is not moving, all forces must be in equilibrium:
+\begin{equation}\label{eq:3-21}
+  -\begin{pmatrix}
+    (p_{x2} - p_{x1})\,\Delta y \Delta z \\
+    (p_{y2} - p_{y1})\,\Delta x \Delta z \\
+    (p_{z2} - p_{z1})\,\Delta x \Delta y
+  \end{pmatrix}
+  + \rho \begin{pmatrix} 0 \\ 0 \\ -g \end{pmatrix} \Delta V \;=\; 0
+\end{equation}
+
+We divide the equation by the cube volume $\Delta V = \Delta x \Delta y \Delta z$.
+\begin{equation}\label{eq:3-22}
+  -\begin{pmatrix}
+    \dfrac{(p_{x2} - p_{x1})}{\Delta x} \\[8pt]
+    \dfrac{(p_{y2} - p_{y1})}{\Delta y} \\[8pt]
+    \dfrac{(p_{z2} - p_{z1})}{\Delta z}
+  \end{pmatrix}
+  + \rho \begin{pmatrix} 0 \\ 0 \\ -g \end{pmatrix} \;=\; 0
+\end{equation}
+
+\margintitle{Infinitesimally small cube}
+Letting the cube shrink to infinitesimal size, i.e.\ $\Delta x \rightarrow \mathrm{d}x$, $\Delta y \rightarrow \mathrm{d}y$, and $\Delta z \rightarrow \mathrm{d}z$, converts the first vector into the gradient of pressure $\mathrm{grad}\,p$.
+\begin{equation}\label{eq:3-23}
+  -\begin{pmatrix}
+    \dfrac{\partial p}{\partial x} \\[8pt]
+    \dfrac{\partial p}{\partial y} \\[8pt]
+    \dfrac{\partial p}{\partial z}
+  \end{pmatrix}
+  + \rho \begin{pmatrix} 0 \\ 0 \\ -g \end{pmatrix} \;=\; 0
+\end{equation}
+
+Several important conclusions follow from this analysis:
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=4pt]
+  \item The $x$- and $y$-components of the equation state that the hydrostatic pressure is constant in horizontal directions because the derivatives vanish.
+  \begin{equation}\label{eq:3-24}
+    \frac{\partial p}{\partial x} \;=\; \frac{\partial p}{\partial y} \;=\; 0 \quad \longrightarrow \quad p \text{ is constant in } x \text{ and } y \text{ when fluid at rest}
+  \end{equation}
+
+  \item \margintitle{Basic theorem of hydrostatics}
+  From the $z$-component of the equation we conclude:
+  \[
+    -\frac{\partial p}{\partial z} - \rho\,g \;=\; 0
+  \]
+  Since, according to conclusion~(i), the pressure $p$ only depends on $z$, we may write:
+  \begin{equation}\label{eq:3-25}
+    \mathrm{d}p + \rho g\,\mathrm{d}z \;=\; 0
+  \end{equation}
+  The latter is known as the basic theorem of hydrostatics. Formal integration with respect to $z$ results in:
+  \begin{equation}\label{eq:3-26}
+    p + \rho g z \;=\; \text{const.}
+  \end{equation}
+
+  \item Less obvious is a result for the pressure force on the infinitesimal cube: the first vector in Equation~(\ref{eq:3-23}) represents the resultant pressure force on the fluid element $\mathrm{d}V$ per unit volume. Thus, it yields the same result as Equation~(\ref{eq:3-17}):
+  \begin{equation}\label{eq:3-27}
+    \mathrm{d}\underline{F}_p \;=\; p\,\underline{n}\,\mathrm{d}S \;=\; -\mathrm{grad}\,p\,\mathrm{d}V
+  \end{equation}
+  The gradient of a scalar is a vector of its spatial derivatives
+  \begin{equation}\label{eq:3-28}
+    \mathrm{grad}\,p \;=\; \begin{pmatrix}
+      \dfrac{\partial p}{\partial x} \\[8pt]
+      \dfrac{\partial p}{\partial y} \\[8pt]
+      \dfrac{\partial p}{\partial z}
+    \end{pmatrix}
+  \end{equation}
+  Formal integration of Equation~(\ref{eq:3-27}) yields Gauss' integral theorem:
+  \begin{equation}\label{eq:3-29}
+    \iint_{S} p\,\underline{n}\,\mathrm{d}S \;=\; -\iiint_{V} \mathrm{grad}\,p\,\mathrm{d}V
+  \end{equation}
+\end{enumerate}
+
+\margintitle{Hydrostatic pressure}
+Figure~\ref{fig:3-4} depicts a water column in hydrostatic equilibrium. The column reaches from the water surface at $z_0$ down to the level $z = -h < 0$. An atmospheric pressure $p_A$ is recorded above the water surface. According to conclusion~(i), no forces act in the horizontal plane. Therefore, we may limit our static equilibrium condition to the $z$-direction.
+\begin{equation}\label{eq:3-30}
+  0 \;=\; -p_A\,\mathrm{d}S + p(z)\,\mathrm{d}S - \rho g\,\mathrm{d}V
+\end{equation}
+Division by the cross section area $\mathrm{d}S$ and reshuffling the terms yields the well known equation for the distribution of static pressure in a fluid.
+\begin{equation}\label{eq:3-31}
+  p(z) \;=\; p_A + \rho g\,h
+\end{equation}
+If we place the origin of the coordinate system at the water surface $z_0 = 0$, the equation simplifies to:
+\begin{equation}\label{eq:3-32}
+  p(z) \;=\; p_A - \rho g\,z
+\end{equation}
+Note that $z$ is negative for locations underwater.
+
+\setcounter{figure}{3}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.58\columnwidth]{\subfix{figure/fig3-4-water-column}}
+  \caption{Hydrostatic pressure in a water column}
+  \label{fig:3-4}
+\end{figure}
+
+\setcounter{figure}{4}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.68\columnwidth]{\subfix{figure/fig3-5-pressure-distribution-ship}}
+  \caption{Pressure distribution around a ship}
+  \label{fig:3-5}
+\end{figure}
+
+\margintitle{Pressure force on a floating ship}
+The relationship~(\ref{eq:3-29}) can be used to prove Archimedes' principle. We compute the pressure force acting on a floating ship. As indicated in Figure~\ref{fig:3-5}, a constant atmospheric pressure $p_A$ is acting on all surfaces $S_d$ above the waterline, i.e.\ we ignore the small changes in atmospheric pressure over the air draft of the vessel. The wetted surface $S$ below the waterline is subject to the pressure $p(z)$ from Equation~(\ref{eq:3-32}), which varies over the draft.
+
+Solving the integral~(\ref{eq:3-18}) for these complex surfaces would be a formidable task. Luckily, Equation~(\ref{eq:3-29}) provides a much simpler solution. It allows us to convert the surface integral into a volume integral.
+\begin{align}
+  \underline{F}_p &= \iint_{S+S_d} p\,\underline{n}\,\mathrm{d}S \nonumber \\
+  &= -\iiint_{V+V_d} \mathrm{grad}\,p\,\mathrm{d}V \label{eq:3-33}
+\end{align}
+
+$V$ and $V_d$ are the volumes associated with the underwater and above water surfaces $S$ and $S_d$.
+
+The pressure $p$ is a function in two parts.
+\begin{equation}\label{eq:3-34}
+  p \;=\; \begin{cases}
+    p_A & \text{for } z > 0 \\
+    p_A - \rho g z & \text{for } z \leq 0
+  \end{cases}
+\end{equation}
+
+For the first case, $z > 0$, above the water surface, the gradient is a zero vector, because the derivatives of a constant vanish.
+\begin{equation}\label{eq:3-35}
+  \mathrm{grad}\,p \;=\; \mathrm{grad}\,p_A \;=\; \begin{pmatrix} 0 \\ 0 \\ 0 \end{pmatrix} \qquad \text{for } z > 0
+\end{equation}
+
+Below the water line, the pressure gradient turns into
+\begin{equation}\label{eq:3-36}
+  \mathrm{grad}\,p \;=\; \mathrm{grad}\,(p_A - \rho g z) \;=\; \begin{pmatrix} 0 \\ 0 \\ -\rho g \end{pmatrix} \qquad \text{for } z \leq 0
+\end{equation}
+
+As a result, the constant part of the pressure will not yield a resultant force. Since we did not restrict ourselves to a specific shape, this result is general: a constant pressure \emph{acting on all sides} of a body does not yield a resultant force.
+
+\margintitle{Buoyancy force}
+As expected, the nonzero part of the pressure force points in vertical direction. Since the gradient of $p$ is zero above the waterline, the volume integral can be restricted to the submerged volume $V$.
+\[
+  F_{pz} \;=\; -\iiint_{V} (-\rho g)\,\mathrm{d}V
+\]
+
+The integrand is constant across the volume and can be extracted from the integral.
+\[
+  F_{pz} \;=\; -(-\rho g)\iiint_{V} \mathrm{d}V
+\]
+
+The two minus signs cancel and the remaining integral yields the volumetric displacement $V$ of the vessel.
+\begin{equation}\label{eq:3-37}
+  F_{pz} \;=\; \rho g\,V
+\end{equation}
+
+The result states that the buoyancy force points upwards and is equal to the weight of the displaced water, which is Archimedes' principle.
+
+% =========================================================================
+%  References
+% =========================================================================
+\subsection*{References}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+BIPM (1901). Resolution of the 3rd CGPM. \url{https://www1.bipm.org/en/CGPM/db/3/2/}. Online; accessed 10-July-2018.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+IAPWS (2011). Revised supplementary release on properties of liquid water at 0.1 MPa. IAPWS SR6-08(2011), The International Association for the Properties of Water and Steam, Plzen, Czech Republic.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+IOC, SCOR, and IAPSO (2010). The international thermodynamic equation of seawater -- 2010: Calculation and use of thermodynamic properties. Manuals and Guides No.~56, Intergovernmental Oceanographic Commission. UNESCO (English), 196 pp.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+ISO (1975). Standard atmosphere. ISO 2533:1975, International Organization for Standardization, Geneva, Switzerland.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+ITTC (2011). \emph{Fresh water and seawater properties}. International Towing Tank Conference, Recommended Procedures and Guidelines 7.5-02-01-03. Revision~2.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+NIMA (2000). Department of Defense World Geodetic System 1984. Technical Report NIMA TR8350.2, third edition, Amendment~1, National Imagery and Mapping Agency.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Sharqawy, M., Lienhard~V, J., and Zubair, S. (2010). Thermophysical properties of seawater: A review of existing correlations and data. \emph{Desalination and Water Treatment}, 16:354--380.\par}
+
+% =========================================================================
+%  Self Study Problems
+% =========================================================================
+\section*{Self Study Problems}
+
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=4pt]
+  \item Compute the dot products of the resulting vector $\underline{c}$ of Equation~(\ref{eq:3-11}) with the arguments $\underline{p}$ and $\underline{q}$ of the cross product. Both should be zero as $\underline{c}$ must be perpendicular to $\underline{p}$ and $\underline{q}$.
+
+  \item Download the latest version of the fresh water and seawater properties document from ITTC's website at \url{www.ittc.info} (ITTC, 2011).
+
+  \item Read the Wikipedia pages about L.~Euler and J.-L.~Lagrange.
+
+  \item A sunken ship is to be raised by a SSCV (semisubmersible crane vessel) with a lifting capacity of 12\,000 metric tons. The ship's displacement afloat was $V = 6\,000\text{ m}^3$.
+
+  \begin{center}
+    \includegraphics[width=0.52\columnwidth]{\subfix{figure/fig3-p4-sscv-sunken-ship}}
+  \end{center}
+
+  It is now completely filled with water and sitting on the ground in water of depth $h = 45\text{ m}$. The contact area with the ground is $A_{\text{bottom}} = 160\text{ m}^2$. There is no water between ship bottom and sand. The density of seawater is $\rho = 1026.021\text{ kg/m}^3$ and the atmospheric pressure is $p_A = 101\,325\text{ Pa}$. Gravitational acceleration in SI units is $g = 9.807\text{ m/s}^2$.
+
+  Is the crane capable of lifting the sunken ship? Support your answer with a calculation of the required lifting force.
+\end{enumerate}
+
+\end{document}

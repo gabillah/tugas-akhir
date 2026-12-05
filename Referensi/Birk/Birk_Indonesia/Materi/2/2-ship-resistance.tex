@@ -1,0 +1,532 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+% ============================================================================
+%  BAB 2 -- SHIP RESISTANCE  (satu file untuk seluruh bab)
+%  Isi: judul bab + pengantar + Learning Objectives, Section 2.1 (Total
+%       Resistance), 2.2 (Phenomenological Subdivision), 2.3 (Practical
+%       Subdivision), 2.4 (Physical Subdivision), 2.5 (Major Resistance
+%       Components) + References, Self Study Problems.
+%  Dapat dikompilasi sendiri (XeLaTeX) atau lewat ../../main.tex
+% ============================================================================
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{2}
+\babSetup
+
+\setcounter{chapter}{1}
+\chapter{Tahanan Kapal}
+\hdrBab{2}
+
+Tahanan, atau gaya hambat (\textit{drag}), adalah gaya yang bekerja melawan gerak suatu kapal. Bab ini mendefinisikan tahanan dalam konteks hidrodinamika kapal serta mengeksplorasi berbagai pembagian yang mungkin dilakukan untuk lebih memahami bagaimana karakteristik kapal dan fluida berkontribusi terhadap gaya resultan. Semua pembagian tahanan memberikan wawasan yang bermanfaat, namun juga bersifat ambigu karena tidak terdapat batas yang tegas di antara komponen-komponennya. Pembaca harus selalu mengingat bahwa tahanan total adalah satu-satunya gaya yang dapat diukur secara langsung.
+
+Kita akan membahas tiga pembagian tahanan yang berbeda: pertama, kita mengamati fenomena aliran yang berkaitan dengan kapal yang bergerak dan menjelaskan secara kualitatif bagaimana fenomena tersebut berkontribusi terhadap tahanan. Berikutnya, pembagian yang lebih pragmatis diperkenalkan sebagai dasar bagi pengujian model yang bermakna. Terakhir, kita akan beralih ke aspek fisik mengenai bagaimana fluida berinteraksi dengan lambung kapal yang dimanfaatkan dalam perangkat komputasi.
+
+\section*{Tujuan Pembelajaran}
+
+Pada akhir bab ini mahasiswa diharapkan mampu:
+\begin{itemize}
+  \item membahas konsep tahanan total di air tenang
+  \item membedakan fenomena aliran di sekitar lambung kapal
+  \item mendefinisikan komponen-komponen tahanan kapal
+  \item merangkum bagaimana air dan udara berinteraksi dengan kapal
+\end{itemize}
+
+% =========================================================================
+%  2.1 Total Resistance
+% =========================================================================
+\section{Tahanan Total}
+
+\margintitle{Tahanan total}
+Para arsitek perkapalan mengaitkan tahanan kapal atau, lebih tepatnya, tahanan total $R_T$ dengan tiga kondisi khusus:
+\begin{itemize}
+  \item Tahanan total adalah gaya horizontal yang bekerja pada lambung kapal. Pengaruh propulsor sengaja tidak disertakan.
+  \item Kapal bergerak dengan kecepatan konstan pada lintasan lurus.
+  \item Kondisi air tenang, yaitu tanpa arus dan tanpa angin ataupun gelombang yang dibangkitkan oleh angin. Selain itu, kita mengasumsikan perairan cukup dalam sehingga dasar laut tidak memengaruhi gelombang yang dibangkitkan oleh kapal yang bergerak.
+\end{itemize}
+
+Tahanan total $R_T$ suatu lambung kapal dapat diukur sebagai gaya tarik (\textit{towing force}).
+
+\margintitle{Koefisien tahanan total}
+Tahanan total untuk kapal bertipe benaman (\textit{displacement}) biasanya dinyatakan sebagai koefisien tahanan total tak berdimensi $C_T$.
+\begin{equation}
+  C_T = \frac{R_T}{\dfrac{\rho}{2}\, v_S^2\, S}
+  \label{eq:2-1}
+\end{equation}
+Tahanan dinormalisasi terhadap hasil kali massa jenis fluida $\rho$, kuadrat kecepatan kapal konstan $v_S$, dan luas permukaan basah $S$. Luas permukaan basah $S$ diambil untuk kapal dalam keadaan diam pada benaman dan trim yang dipilih. Kita mengabaikan perubahan luas permukaan basah yang disebabkan oleh gelombang yang dibangkitkan kapal saat kapal berlayar. Umumnya, nilai koefisien tahanan total berkisar antara $0.001$ hingga $0.005$.
+
+% =========================================================================
+%  2.2 Phenomenological Subdivision
+% =========================================================================
+\section{Pembagian Fenomenologis}
+
+Baik saat Anda menyaksikan sebuah kapal berlayar maupun mengamati seekor bebek berenang melintasi kolam, Anda akan menjumpai fenomena aliran yang serupa. Sebagian tampak jelas, sebagian lainnya kurang tampak.
+
+\begin{itemize}
+  \item \margintitle{Gelombang kapal}Semua benda yang bergerak di permukaan atau dekat permukaan air akan menimbulkan gelombang. Siapa pun yang pernah berlayar menembus badai di laut atau melihat kerusakan instalasi pantai akibat ombak besar dapat memastikan bahwa gelombang mengandung energi yang sangat besar. Angin kencang akan membangun gelombang tinggi apabila berkesempatan bekerja dalam jangka waktu yang lama. Kapal yang berlayar di air tenang secara tidak langsung menghabiskan sebagian energi kinetiknya untuk membangkitkan gelombang. Gelombang kapal muncul dalam pola tertentu dan pembentukannya berkaitan dengan tahanan gelombang. Semakin tinggi gelombang yang terbentuk, semakin besar pula tahanan gelombangnya.
+
+  \item \margintitle{Pusaran (eddies)}Semua citra kapal yang bergerak menunjukkan daerah aliran terganggu di sepanjang lambung dan di belakangnya pada daerah arus ikut (\textit{wake}). Yang paling tampak adalah jalur buih putih di samping dan di belakang kapal yang sebagian besar berasal dari pecahnya gelombang haluan. Di bawah buih tersebut, pusaran-pusaran (\textit{eddies}) besar dan kecil terbentuk dalam aliran. Seperti pembangkitan gelombang kapal, pembentukan pusaran menyedot energi kinetik dari kapal. Dengan kata lain, lambung melakukan kerja tambahan per satuan waktu. Untuk gerak lurus yang tunak (\textit{steady}), kerja per satuan waktu atau daya sama dengan hasil kali kecepatan dan gaya. Karena kecepatannya konstan dan kerja meningkat akibat energi yang berpindah ke pusaran, tahanan pun akan meningkat. Pusaran disebabkan oleh gesekan di dalam fluida serta gesekan antara lambung dan fluida. Tahanan pusaran (\textit{eddy resistance}) dianggap sebagai bagian dari kategori yang lebih luas, yaitu tahanan viskos. Energi kinetik yang tersimpan dalam pusaran pada akhirnya berubah menjadi bentuk energi lain dan pusaran pun meluruh.
+
+  \item \margintitle{Lapisan batas}Yang kurang tampak adalah pengaruh gesekan antara lambung kapal dan air. Tegangan geser dinding yang menyertainya membentuk tahanan gesek yang umumnya menjadi penyumbang terbesar terhadap tahanan total. Gesekan antara permukaan lambung dan fluida serta di dalam fluida hanya signifikan di dalam lapisan batas. Lapisan batas adalah lapisan aliran tipis di sekitar permukaan benda di mana viskositas air memegang peranan dominan. Tahanan gesek umumnya merupakan bagian terbesar dari tahanan.
+
+  \item Sebagaimana lambung yang tercelup bergerak menembus air, segala sesuatu di atas garis air bergerak menembus udara. Akibatnya, terdapat komponen tahanan gesek dan tahanan pusaran tambahan yang dirangkum sebagai tahanan udara. Namun demikian, nilainya jauh lebih kecil daripada tahanan bagian yang tercelup karena massa jenis udara 800 kali lebih kecil dibandingkan massa jenis air. Perlu dicatat bahwa udara, seperti halnya air, diasumsikan mula-mula dalam keadaan diam.
+\end{itemize}
+
+\margintitle{Komponen tahanan tambahan}
+Komponen tahanan tambahan dapat berkaitan dengan fenomena aliran yang hanya terjadi pada kasus-kasus khusus. Beberapa contohnya adalah:
+\begin{itemize}
+  \item Tahanan semburan (\textit{spray resistance}): perahu dan kapal cepat menimbulkan pola semburan air di haluan. Air terdorong ke atas dan ke samping, yang menghasilkan komponen tahanan tambahan.
+  \item Tahanan terinduksi (\textit{induced resistance}): permukaan pengangkat seperti sirip stabilisator dan daun kemudi menghasilkan pola aliran dengan vorteks yang khas. Vorteks menciptakan pola aliran dengan distribusi tekanan yang asimetris. Gaya resultan utama bekerja tegak lurus terhadap aliran datang (gaya angkat). Namun, gaya angkat selalu disertai komponen gaya yang bekerja melawan arah gerak. Komponen ini disebut tahanan terinduksi.
+\end{itemize}
+
+Sebagian komponen tahanan berkaitan dengan bagian-bagian tertentu dari lambung kapal. Contohnya adalah
+\begin{itemize}
+  \item tahanan transom,
+  \item tahanan terowongan pendorong haluan (\textit{bow thruster tunnel}), dan
+  \item tahanan apendiks (\textit{appendage}).
+\end{itemize}
+
+Pada bab-bab berikutnya kita akan mempelajari fenomena aliran utama secara lebih mendalam dan membahas cara memperkirakan kontribusinya terhadap tahanan total.
+
+% =========================================================================
+%  2.3 Practical Subdivision
+% =========================================================================
+\section{Pembagian Praktis}
+
+\margintitle{Masalah skala}
+Sejak abad ke-17, para ilmuwan telah menyelidiki tahanan kapal dengan menarik model berskala melintasi kolam (Calero, 2008). Pada tahun 1794, laksamana sekaligus pembuat kapal Swedia Fredrik Henrik af Chapman (*1721 -- \dag 1808) bahkan membangun tangki tarik (\textit{towing tank}) dan menguji variasi geometri secara sistematis serta model-model lambung kapal (Harris, 1989). Namun, hasil dari seluruh upaya tersebut belum meyakinkan karena dua pertanyaan penting belum terjawab pada saat itu.
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=2pt]
+  \item Ketika sebuah model berskala ditarik pada kecepatan $v_M$, berapakah kecepatan $v_S$ yang bersesuaian untuk kapal skala penuh?
+  \item Bagaimana cara mengonversi tahanan model terukur $R_{TM}$ menjadi tahanan $R_{TS}$ kapal skala penuh?
+\end{enumerate}
+
+William Froude (*1810 -- \dag 1879), insinyur dan arsitek perkapalan asal Inggris, adalah orang pertama yang mempostulatkan dan berhasil menerapkan jawaban atas kedua pertanyaan mendasar ini (Froude, 1868). Kita akan menjelaskan gagasan-gagasannya pada uraian berikut.
+
+\margintitle{Skala panjang}
+Model lambung kapal dibuat dengan skala geometris tetap
+\begin{equation}
+  \lambda = \frac{L_S}{L_M}
+  \label{eq:2-2}
+\end{equation}
+Subskrip $_S$ menunjukkan karakteristik kapal skala penuh dan subskrip $_M$ menyatakan model. Seluruh dimensi linear $L_S$ kapal sebenarnya diperkecil dengan faktor $\lambda$ untuk membuat model. Akibatnya, luas permukaan $S$ dan volume $V$ kapal skala penuh dan model dihubungkan melalui hubungan berikut:
+\begin{equation}
+  \lambda^2 = \frac{S_S}{S_M} \qquad \text{dan} \qquad \lambda^3 = \frac{V_S}{V_M}.
+  \label{eq:2-3}
+\end{equation}
+
+\margintitle{Skala waktu}
+Hubungan yang bersesuaian untuk kecepatan memerlukan skala waktu konstan tambahan $\tau$.
+\begin{equation}
+  \tau = \frac{T_S}{T_M}
+  \label{eq:2-4}
+\end{equation}
+$T_S$ adalah durasi suatu proses pada skala penuh dan $T_M$ adalah waktu padanannya pada skala model. Kecepatan rata-rata didefinisikan sebagai perbandingan jarak tempuh $L$ terhadap waktu $T$ yang diperlukan untuk menempuh jarak $L$.
+\begin{equation}
+  \frac{v_S}{v_M} = \frac{\dfrac{L_S}{T_S}}{\dfrac{L_M}{T_M}} = \frac{\dfrac{L_S}{L_M}}{\dfrac{T_S}{T_M}} = \frac{\lambda}{\tau}
+  \label{eq:2-5}
+\end{equation}
+Jika diberikan skala geometris $\lambda$, berapakah skala waktu $\tau$ yang tepat? Dapatkah $\tau$ dipilih secara bebas terlepas dari $\lambda$? Kita akan segera menjawab pertanyaan-pertanyaan ini.
+
+\margintitle{Skala gaya}
+Pada dasarnya, diperlukan suatu skala $\kappa$ bagi gaya-gaya $F$ yang bekerja pada kapal dan model.
+\begin{equation}
+  \kappa = \frac{F_S}{F_M}
+  \label{eq:2-6}
+\end{equation}
+Gaya berat sebuah model berskala geometris $\lambda$, misalnya, dapat diturunkan dengan menerapkan prinsip Archimedes:\footnote{Dinamai menurut ilmuwan dan insinyur Yunani Archimedes (*287 SM -- \dag 212 SM), yang pertama kali merumuskannya.} suatu benda terapung memindahkan air seberat benda itu sendiri. Oleh karena itu, skala $\kappa_w$ bagi gaya berat adalah
+\begin{equation}
+  \kappa_w = \frac{W_S}{W_M} = \frac{\rho_S g_S V_S}{\rho_M g_M V_M} = \frac{\rho_S g_S}{\rho_M g_M}\,\lambda^3
+  \label{eq:2-7}
+\end{equation}
+Apabila kita melakukan pengujian model di Bumi, percepatan gravitasi seharusnya sama bagi kapal skala penuh maupun model: $g_S = g_M = g$. Massa jenis air laut dan air tawar berbeda sekitar 2.6\%. Jika hal ini diabaikan untuk sementara, dapat dinyatakan bahwa gaya berat diskalakan seperti volume dengan pangkat tiga dari skala panjang.
+\begin{equation}
+  \kappa_w \approx \lambda^3
+  \label{eq:2-8}
+\end{equation}
+Sayangnya, skala gaya yang sederhana ini tidak berlaku untuk tahanan kapal.
+
+\subsection{Hipotesis Froude}
+
+\margintitle{Kecepatan bersesuaian}
+Froude menjawab pertanyaan pertama (i) dengan usulan `kecepatan bersesuaian (\textit{corresponding speeds}):'
+\begin{equation}
+  \frac{v_S}{v_M} = \sqrt{\lambda}
+  \label{eq:2-9}
+\end{equation}
+Dengan membandingkannya terhadap Persamaan~(\ref{eq:2-5}), tampak bahwa hal ini setara dengan skala waktu $\tau = \sqrt{\lambda}$. Hubungan ini sebelumnya telah dikemukakan oleh insinyur perkapalan Prancis Ferdinand Reech (*1805 -- \dag 1884). Namun, hubungan tersebut belum pernah diterapkan pada pengujian model. Kini, hubungan kecepatan bersesuaian disebut hukum kesebangunan Froude (\textit{Froude's law of similarity}) sebagai penghormatan atas kontribusi luar biasa Froude dalam pengujian model kapal. Agar pengujian model bermakna, kita mensyaratkan bahwa kecepatan model yang dipilih memenuhi kesamaan bilangan Froude.
+\begin{equation}
+  Fr = \frac{v}{\sqrt{g\,L_{WL}}} = Fr_S = Fr_M
+  \label{eq:2-10}
+\end{equation}
+$L_{WL}$ adalah panjang kapal atau model pada garis air. Dengan mengasumsikan percepatan gravitasi $g$ sama bagi model dan kapal, kita dapat memperoleh kembali ungkapan Froude untuk kecepatan bersesuaian.
+\begin{equation}
+  \begin{aligned}
+    Fr_S &= Fr_M \\
+    \frac{v_S}{\sqrt{g\,L_{WL_S}}} &= \frac{v_M}{\sqrt{g\,L_{WL_M}}} \\
+    \frac{v_S}{v_M} &= \frac{\sqrt{g\,L_{WL_S}}}{\sqrt{g\,L_{WL_M}}} = \sqrt{\frac{L_{WL_S}}{L_{WL_M}}} = \sqrt{\lambda}
+  \end{aligned}
+  \label{eq:2-11}
+\end{equation}
+Pembenaran formal untuk skala waktu khusus ini disajikan pada Bab~28.
+
+Terkait skala gaya $\kappa$, Froude menyadari bahwa satu skala tunggal tidaklah memadai. Bagian tahanan gelombang memerlukan faktor skala yang berbeda daripada tahanan viskos. Hal ini disebabkan oleh kenyataan bahwa kita tidak dapat mencapai kesebangunan dinamis penuh bagi aliran fluida di sekitar model jika kita menguji model tersebut di dalam air. Untuk mencapai kesebangunan dinamis penuh, air harus ikut diskalakan sebagaimana model itu sendiri. Hal ini mustahil dilakukan dan, pada kenyataannya, fluida yang memiliki viskositas kinematik terskala secara tepat tidaklah ada.
+
+\margintitle{Hipotesis Froude}
+Sebagai pengganti fluida dengan viskositas terskala yang tepat, Froude mengusulkan untuk memisahkan tahanan total menjadi dua bagian:
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=2pt]
+  \item tahanan gesek $R_F$ dari sebuah pelat datar dengan luas permukaan basah $S$ yang sama dengan lambung kapal, dan
+  \item tahanan sisa $R_R$, yang terutama terdiri atas tahanan gelombang.
+\end{enumerate}
+
+Tahanan total merupakan jumlah dari kedua bagian tersebut:
+\begin{equation}
+  R_T(Re, Fr) = R_F(Re) + R_R(Fr)
+  \label{eq:2-12}
+\end{equation}
+Hal ini dikenal sebagai hipotesis Froude atau metode Froude. Hipotesis ini mencakup dua asumsi:
+\begin{itemize}
+  \item Tahanan gesek $R_F$ merupakan fungsi dari bilangan Reynolds $Re$. Bilangan Reynolds $Re$ untuk kapal didefinisikan sebagai perbandingan tak berdimensi antara hasil kali kecepatan kapal $v_S$ dan panjang sepanjang permukaan basah $L_{OS}$ dibagi dengan viskositas kinematik fluida $\nu$.
+  \begin{equation}
+    Re = \frac{v_S L_{OS}}{\nu}
+    \label{eq:2-13}
+  \end{equation}
+  Bilangan ini dinamai sebagai penghormatan kepada ilmuwan Inggris Osborne Reynolds (*1842 -- \dag 1912), yang menyelidiki fenomena aliran laminar dan turbulen.
+
+  \item Tahanan sisa $R_R$ semata-mata merupakan fungsi dari bilangan Froude $Fr$. Meski demikian, Froude tidak menyebutnya bilangan Froude; ia menyebutnya kecepatan bersesuaian.
+\end{itemize}
+
+Froude menyadari sepenuhnya bahwa hipotesisnya tidak sepenuhnya tepat. Tahanan sisa masih mengandung sebagian tahanan viskos yang bergantung pada bilangan Reynolds. Namun demikian, hipotesis Froude terbukti dapat diterapkan dan membuka jalan bagi pengujian model yang bermakna.
+
+\margintitle{Metode Froude}
+Froude (1872) melakukan pengujian model menggunakan pelat-pelat datar dengan variasi panjang dan kekasaran permukaan. Dari hasil pengujian tersebut ia mengembangkan rumus untuk menghitung komponen tahanan gesek $R_F$. Rumus tersebut dapat dituliskan dalam bentuk
+\begin{equation}
+  R_F = c\, v_S^m\, S \qquad \text{(tidak lagi digunakan)}
+  \label{eq:2-14}
+\end{equation}
+Pangkat $m$ dari kecepatan kapal $v_S$ berubah seiring panjang pelat, tetapi tampak mendatar pada nilai $m = 1.83$ untuk pelat yang panjang.
+
+Dengan mengetahui komponen tahanan gesek $R_F$, William Froude dapat memisahkan tahanan sisa dari tahanan total model yang terukur.
+\begin{equation}
+  R_R(Fr) = R_{TM}(Re, Fr) - R_{FM}(Re) \qquad \text{untuk model}
+  \label{eq:2-15}
+\end{equation}
+Koefisien tahanan sisa tak berdimensi
+\begin{equation}
+  C_R = \frac{R_R}{\dfrac{\rho}{2}\, v_M^2\, S_M} = C_{TM} - C_{FM}
+  \label{eq:2-16}
+\end{equation}
+berlaku baik untuk model maupun kapal skala penuh pada bilangan Froude saat pengujian model dilakukan.
+\begin{equation}
+  R_R(Fr) = \frac{\rho}{2}\, v_S^2\, S_S\, C_R \qquad \text{untuk kapal skala penuh}
+  \label{eq:2-17}
+\end{equation}
+Tahanan total kapal skala penuh diperoleh dengan menambahkan tahanan gesek terhitung $R_F$ serta koreksi-koreksi kecil yang akan dibahas pada Bab~30.
+
+\subsection{Metode ITTC}
+
+\margintitle{Garis korelasi model--kapal ITTC 1957}
+Prosedur awal Froude terus disempurnakan dan ditingkatkan selama 150 tahun terakhir. International Towing Tank Conference (ITTC) menerbitkan prosedur rekomendasi untuk pengujian model dan perhitungan CFD pada situs webnya di \url{http://www.ittc.info}. Dalam kumpulan prosedur rekomendasinya saat ini, ITTC menggunakan garis korelasi model--kapal 1957 sebagai koefisien gesek $C_F$.
+\begin{equation}
+  C_F = \frac{0.075}{\big[\log_{10}(Re) - 2\big]^2}
+  \label{eq:2-18}
+\end{equation}
+Meskipun tidak sepenuhnya bersifat fisik, rumus ini digunakan secara luas hingga saat ini. Bab~13 membahas topik ini secara lebih rinci. Persamaan~(\ref{eq:2-18}) hanya berlaku untuk permukaan licin, seperti permukaan model kapal yang telah diamplas dengan kertas ampelas sangat halus. Untuk lambung kapal skala penuh, ditambahkan suatu koreksi yang bergantung pada kekasaran permukaan lambung. Tahanan gesek berdimensi dihitung dengan cara standar:
+\begin{equation}
+  R_F = \frac{\rho}{2}\, v_S^2\, S\, C_F
+  \label{eq:2-19}
+\end{equation}
+
+\margintitle{Faktor bentuk}
+Hughes (1954) mengusulkan penggunaan faktor bentuk $k$ untuk memperbesar tahanan gesek pelat datar. ITTC mengadopsi pendekatan ini dalam upaya mengeluarkan komponen viskos dari tahanan sisa Froude. Tahanan total kini dipisahkan menjadi tahanan viskos
+\begin{equation}
+  R_V = (1 + k) R_F
+  \label{eq:2-20}
+\end{equation}
+dan tahanan gelombang yang tersisa $R_W$.
+\begin{equation}
+  R_T = (1 + k) R_F + R_W
+  \label{eq:2-21}
+\end{equation}
+Faktor bentuk $k$ dari model juga diterapkan pada kapal skala penuh. Penentuan faktor bentuk melalui eksperimen cukup menantang karena melibatkan pengukuran tahanan pada kecepatan rendah di mana gaya-gayanya kecil dan rentan terhadap ketidakpastian yang cukup besar.
+
+\margintitle{Koefisien tahanan sisa ITTC}
+ITTC mempertahankan istilah tahanan sisa hingga beberapa waktu lalu. Baru pada revisi prosedur rekomendasinya tahun 2017, namanya diubah dari tahanan sisa menjadi tahanan gelombang. Oleh karena itu, Anda akan menjumpai banyak publikasi yang menuliskan Persamaan~(\ref{eq:2-21}) dengan $R_R$ alih-alih $R_W$.
+
+\margintitle{Koefisien tahanan gelombang}
+Dalam prosedur rekomendasi ITTC, koefisien tahanan gelombang $C_W$ diperoleh dari pengujian model dengan mengurangkan tahanan viskos dari tahanan total (ITTC, 2017b).
+\begin{equation}
+  C_W = C_{TM} - (1 + k) C_{FM}
+  \label{eq:2-22}
+\end{equation}
+
+\margintitle{Koefisien tahanan total skala penuh}
+Tahanan total skala penuh diperoleh dengan menambahkan tahanan gesek yang telah diperbesar dan koreksi terhadap tahanan gelombang (ITTC, 2017a). Dalam bentuk koefisien tak berdimensi, hal ini ditulis sebagai
+\begin{equation}
+  C_{TS} = (1 + k) C_{FS} + C_W + \text{koreksi}
+  \label{eq:2-23}
+\end{equation}
+Bab~29 dan 30 membahas metode ITTC secara terperinci.
+
+Meskipun tahanan gelombang merupakan komponen utama dari tahanan sisa Froude, penting untuk disadari bahwa koefisien tahanan gelombang $C_W$ yang diperoleh dengan metode ITTC (\ref{eq:2-22}) berbeda secara substansial dari koefisien tahanan sisa $C_R$ yang dihasilkan oleh metode Froude (\ref{eq:2-16}). Gambar~\ref{fig:2-1} mengilustrasikan pengaruh faktor bentuk terhadap besarnya komponen tahanan tersisa $C_R$ dan $C_W$ masing-masing. Untuk tahanan total yang sama, koefisien tahanan gelombang jauh lebih kecil daripada koefisien tahanan sisa. Akibatnya, harus sangat berhati-hati agar tidak mencampuradukkan kedua metode tersebut.
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig2-1-froude-vs-ittc}}
+  \caption{Perbandingan antara metode Froude dan metode ITTC terkini dalam menurunkan koefisien tahanan sisa $C_R$ dan koefisien tahanan gelombang $C_W$}
+  \label{fig:2-1}
+\end{figure}
+
+% =========================================================================
+%  2.4 Physical Subdivision
+% =========================================================================
+\section{Pembagian Fisik}
+
+Pembagian tahanan secara fenomenologis dan praktis tidak cocok untuk evaluasi tahanan secara numerik. Untuk keperluan tersebut kita memerlukan pembagian yang mengikuti secara erat fisika mekanika fluida serta model matematika yang digunakan untuk menangkap hubungan kinematik dan dinamik dari sifat-sifat aliran.
+
+\margintitle{Gaya-gaya yang bekerja pada kapal}
+Secara umum, tiga jenis gaya dasar bekerja pada setiap benda yang bergerak:
+\begin{itemize}
+  \item gaya inersia,
+  \item gaya badan (\textit{body forces}), dan
+  \item gaya permukaan (\textit{surface forces}).
+\end{itemize}
+
+Inersia adalah sifat semua benda untuk mempertahankan keadaan geraknya. Gaya inersia bekerja melawan gerak dan muncul ketika benda mengalami percepatan atau perlambatan. Hukum kedua Newton menyatakan bahwa gaya inersia berada dalam kesetimbangan dengan resultan seluruh gaya luar. Gaya luar berinteraksi dengan kapal sebagai gaya badan atau gaya permukaan. Gaya badan bekerja pada kapal secara keseluruhan dan hadir dalam medan gaya seperti gravitasi atau magnetisme. Gaya permukaan bekerja pada permukaan benda, umumnya melalui tekanan dan tegangan geser.
+
+Benda yang bergerak dengan kecepatan konstan dan tanpa perubahan arah tidak mengalami percepatan. Akibatnya, gaya inersia bernilai nol dan resultan seluruh gaya luar juga harus lenyap. Kita meninjau kapal dalam jenis gerak tunak seperti ini, yaitu berlayar dengan kecepatan konstan pada lintasan lurus.
+
+\subsection{Gaya badan}
+
+\margintitle{Gaya badan}
+Satu-satunya gaya badan yang berarti yang bekerja pada kapal kita yang bermassa $\Delta$ adalah gaya gravitasi.
+\begin{equation}
+  \underline{W} = \begin{pmatrix} 0 \\ 0 \\ -g\,\Delta \end{pmatrix}
+  \label{eq:2-24}
+\end{equation}
+Sistem koordinat Kartesius kita $<x, y, z>$ memiliki sumbu-$x$ positif mengarah ke depan (searah gerak), sumbu-$y$ mengarah ke sisi kiri (\textit{port}), dan sumbu-$z$ mengarah ke atas. Gaya gravitasi atau berat (\ref{eq:2-24}) mengarah ke arah-$z$ negatif. Oleh karena itu, gaya ini bekerja tegak lurus terhadap gaya tahanan (arah-$x$).
+
+Menurut prinsip Archimedes, berat suatu kapal sama dengan berat air yang dipindahkan saat diam.
+\begin{equation}
+  g\,\Delta = \rho\, g\, V
+  \label{eq:2-25}
+\end{equation}
+$\Delta$ adalah massa kapal dan $V$ adalah volume benamannya (\textit{volumetric displacement}). Untuk kapal bertipe benaman, berat diseimbangkan oleh gaya tekan hidrostatis resultan. Namun, distribusi tekanan total berubah ketika kapal bergerak, sehingga menimbulkan perubahan kecil pada posisi vertikal, yang disebut benaman dinamis (\textit{dynamic sinkage}), dan trim.
+
+\subsection{Gaya permukaan}
+
+\margintitle{Gaya permukaan}
+Fluida berinteraksi dengan lambung kapal melalui dua cara:
+\begin{itemize}
+  \item tegangan normal $\sigma$, yang bekerja tegak lurus terhadap permukaan, dan
+  \item tegangan geser $\tau$, yang bekerja menyinggung permukaan.
+\end{itemize}
+
+Tegangan tiga dimensi dalam fluida dideskripsikan oleh tensor tegangan dengan tiga tegangan normal dan enam tegangan geser.
+\begin{equation}
+  \text{Tensor tegangan:} \quad
+  \underline{\underline{\hat{\sigma}}} =
+  \begin{pmatrix}
+    \hat{\sigma}_{xx} & \tau_{xy} & \tau_{xz} \\
+    \tau_{yx} & \hat{\sigma}_{yy} & \tau_{yz} \\
+    \tau_{zx} & \tau_{zy} & \hat{\sigma}_{zz}
+  \end{pmatrix}
+  \label{eq:2-26}
+\end{equation}
+Tensor ini simetris, yaitu $\tau_{xy} = \tau_{yx}$, $\tau_{xz} = \tau_{zx}$, dan $\tau_{yz} = \tau_{zy}$. Secara keseluruhan, kita harus mencari enam tegangan untuk mendeskripsikan tegangan di suatu titik dalam fluida secara lengkap.
+
+Dalam mekanika fluida, tekanan $p$ menyatakan rata-rata tegangan normal:
+\begin{equation}
+  p = \frac{1}{3}\Big(\hat{\sigma}_{xx} + \hat{\sigma}_{yy} + \hat{\sigma}_{zz}\Big)
+  \label{eq:2-27}
+\end{equation}
+Tekanan bekerja sama besar ke segala arah. Memisahkan tekanan dari tegangan normal memungkinkan kita menggunakan persamaan dasar yang sama untuk fluida yang diam maupun yang bergerak.
+\[
+  \underline{\underline{\hat{\sigma}}} = -p + \underline{\underline{\sigma}}
+\]
+Tensor tegangan sisanya $\underline{\underline{\sigma}}$ bergantung pada viskositas fluida.
+
+\margintitle{Kapal luncur (planing)}
+Berbeda dengan kapal bertipe benaman, lambung kapal luncur (\textit{planing boat}) membangkitkan gaya tekanan berarah ke atas pada kecepatan tinggi, yang menopang sebagian beratnya. Pengurangan benaman dan tahanan yang menyertainya memungkinkan kapal ini mencapai kecepatan yang jauh lebih tinggi dibandingkan kapal bertipe benaman.
+
+\margintitle{Tahanan kapal}
+Gaya permukaan total $\underline{F}_S$ yang bekerja pada lambung diperoleh dengan mengintegrasikan tekanan dan tegangan pada seluruh permukaan basah aktual $S_{\text{actual}}$ kapal saat berlayar.
+\begin{equation}
+  \underline{F}_S = \iint\limits_{S_{\text{actual}}} p\,\underline{n}\,\mathrm{d}S + \iint\limits_{S_{\text{actual}}} \underline{\underline{\sigma}}\,\underline{n}\,\mathrm{d}S
+  \label{eq:2-28}
+\end{equation}
+Komponen-$x$ dari $\underline{F}_S$ merupakan gaya yang lazim disebut sebagai tahanan.
+
+\margintitle{Tahanan gelombang}
+Integral pertama menangkap perubahan tekanan yang disebabkan oleh pembentukan pola gelombang kapal dan berkaitan dengan tahanan gelombang.
+
+\margintitle{Paradoks D'Alembert}
+Tahanan gelombang dapat dihilangkan dengan menenggelamkan benda secara mendalam. Namun, benda bergerak yang tercelup penuh tetap akan mengalami gaya tahanan karena air adalah fluida viskos. Untungnya, viskositas air sangat kecil. Bahkan, saking kecilnya sehingga para ilmuwan pada abad ke-19 secara luas menganggap bahwa gaya gesek pasti dapat diabaikan. Ilmuwan Prancis Jean-Baptiste le Rond d'Alembert (*1717 -- \dag 1783) mencoba menghitung tahanan benda tercelup dengan mengasumsikan fluida tanpa gesekan (invisid). Ternyata, gaya tekanan resultannya lenyap untuk fluida invisid. Hal ini jelas tidak sesuai dengan pengamatan eksperimental dan oleh karenanya dikenal sebagai paradoks d'Alembert. Pertanyaan mengenai bagaimana fluida dengan viskositas serendah itu dapat menghasilkan gaya gesek yang signifikan dijelaskan sebagian oleh teori lapisan batas. Kita akan membahas teori aliran viskos dan invisid secara lebih rinci pada bab-bab selanjutnya.
+
+\margintitle{Propulsi}
+Gaya tekanan juga merupakan sumber utama gaya dorong (\textit{thrust}) propeler, yang diperlukan untuk mengatasi tahanan.
+
+\margintitle{Teori lapisan batas Prandtl}
+Integral kedua dalam Persamaan~(\ref{eq:2-28}) memperhitungkan pengaruh lapisan batas dan berkaitan dengan tahanan viskos. Konsep lapisan batas diperkenalkan oleh insinyur Jerman Ludwig Prandtl (*1875 -- \dag 1953) pada tahun 1904. Untuk saat ini cukuplah dipahami bahwa lapisan batas adalah daerah aliran di dekat permukaan benda di mana tegangan geser di dalam fluida serta antara fluida dan permukaan lambung memegang peranan penting.
+
+Gambar~\ref{fig:2-2} mengilustrasikan daerah-daerah aliran tersebut. Lapisan batas menyelimuti seluruh permukaan dan menebal dari haluan menuju buritan. Ketebalan tersebut dilebih-lebihkan pada Gambar~\ref{fig:2-2}. Umumnya, ketebalan lapisan batas di buritan kira-kira 1\% dari panjang kapal.
+
+\margintitle{Gesekan antara fluida dan lambung}
+Sebagaimana ditunjukkan pada bagian yang diperbesar dalam Gambar~\ref{fig:2-2}, partikel-partikel fluida sesungguhnya menempel pada permukaan benda seperti lambung kapal. Kecepatannya meningkat dengan cepat seiring bertambahnya jarak dari lambung hingga mencapai kecepatan aliran luar. Ketebalan lapisan batas umumnya didefinisikan sebagai jarak dari permukaan hingga tempat di mana kecepatan lokal telah mencapai kecepatan aliran luar. Gambar~\ref{fig:2-3} memperlihatkan hasil uji aliran cat (\textit{paint flow test}). Cat khusus dioleskan berupa garis-garis pada lambung kering sebuah model kapal. Garis-garis cat tersebut kira-kira mengikuti gading-gading (\textit{stations}) kapal. Selagi cat masih basah, model dimasukkan kembali ke air dan ditarik pada kecepatan yang diinginkan. Air yang mengalir deras melewati permukaan lambung menyapu cat searah aliran, sehingga menampakkan pola aliran di sepanjang lambung.
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig2-2-boundary-layer}}
+  \caption{Viskositas fluida berpengaruh signifikan terhadap aliran di dalam lapisan batas di sekitar lambung kapal}
+  \label{fig:2-2}
+\end{figure}
+
+\margintitle{Tahanan gesek}
+Uji aliran cat sangat bermanfaat untuk penempatan apendiks secara tepat seperti lunas bilga (\textit{bilge keels}), penyangga poros (\textit{struts}), dan kisi-kisi penutup terowongan pendorong. Dalam pembahasan kita mengenai komponen tahanan, uji aliran cat menarik karena menegaskan hal yang kita ketahui dari pengalaman: gesekan terjadi antara fluida dan permukaan lambung. Tegangan geser yang menyertainya menyeret cat di atas permukaan. Tegangan geser tersebut menghasilkan tahanan gesek, yang merupakan komponen tahanan terbesar bagi kapal-kapal berkecepatan rendah.
+
+\margintitle{Tahanan tekanan viskos}
+Lapisan batas juga berpengaruh terhadap distribusi tekanan di sekitar lambung. Dibandingkan dengan pola aliran invisid, tekanan tetap lebih rendah di sisi hilir (buritan) kapal ketika lapisan batas hadir. Gabungan tekanan tinggi di haluan dan tekanan yang lebih rendah di buritan menimbulkan tahanan tekanan viskos.
+
+% =========================================================================
+%  2.5 Major Resistance Components
+% =========================================================================
+\section{Komponen Utama Tahanan}
+
+\margintitle{Komponen utama tahanan}
+Tiga komponen tahanan menonjol dari pembahasan kita mengenai berbagai pembagian tahanan kapal:
+\begin{itemize}
+  \item tahanan gesek ($R_F$, $C_F$) yang disebabkan oleh tegangan geser antara fluida dan lambung,
+  \item tahanan tekanan viskos ($R_{VP}$, $C_{VP}$), yang mencerminkan perubahan tekanan pada lambung akibat efek aliran viskos, dan
+  \item tahanan gelombang ($R_W$, $C_W$) yang berkaitan dengan pembangkitan sistem gelombang kapal.
+\end{itemize}
+
+\margintitle{Superposisi}
+Tahanan total diperoleh dengan menjumlahkan komponen-komponen tersebut:
+\begin{equation}
+  R_T = R_F + R_{VP} + R_W
+  \label{eq:2-29}
+\end{equation}
+Jumlah tahanan gesek dan tahanan tekanan viskos merupakan tahanan viskos.
+\begin{equation}
+  R_V = R_F + R_{VP} \qquad \text{(tahanan viskos, licin)}
+  \label{eq:2-30}
+\end{equation}
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig2-3-paint-flow-test}}
+  \caption{Hasil uji aliran cat (\textit{paint flow test}). Foto atas izin Dr. Alfred Kracht, Versuchsanstalt f\"{u}r Wasserbau und Schiffbau (VWS), Berlin, Jerman}
+  \label{fig:2-3}
+\end{figure}
+
+Penjumlahan seperti Persamaan~(\ref{eq:2-29}) dan (\ref{eq:2-30}) menyiratkan bahwa suku-suku penjumlahnya saling bebas satu sama lain. Bagi komponen tahanan, hal ini umumnya tidak berlaku. Kita tidak dapat mengukur komponen-komponen tahanan secara terpisah maupun menghitung semuanya secara terpisah dari prinsip dasar. Persamaan~(\ref{eq:2-29}) tidak digunakan secara praktis karena tahanan tekanan viskos tidak dapat ditentukan secara cukup akurat, apabila memang dapat ditentukan.
+
+\margintitle{Kurva tahanan}
+Gambar~\ref{fig:2-4} menunjukkan kurva tahanan total tipikal untuk sebuah kapal peti kemas beserta pembagian umumnya dalam bentuk tak berdimensi dan berdimensi sebagai fungsi bilangan Froude $Fr$. Untuk kecepatan rendah ($Fr < 0.2$), koefisien tahanan total $C_{TS}$ sedikit menurun seiring meningkatnya bilangan Froude. Namun, tahanan $R_{TS}$ tetap meningkat pada laju yang agak lebih rendah daripada kuadrat kecepatan $v_S^2$. Untuk bilangan Froude yang lebih tinggi, kemiringan kurva koefisien tahanan total terus membesar, yang menandakan bahwa tahanan meningkat pada laju yang lebih tinggi daripada $v_S^2$.
+
+\setcounter{figure}{3}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig2-4-resistance-curves}}
+  \caption{Koefisien tahanan dan tahanan untuk kapal peti kemas sebagai fungsi bilangan Froude (kecepatan)}
+  \label{fig:2-4}
+\end{figure}
+
+\margintitle{Puncak dan lembah (humps and hollows)}
+Kurva tahanan total ($C_{TS}$, $R_{TS}$) memperlihatkan puncak (\textit{humps}) dan lembah (\textit{hollows}) kecil, berbeda dengan kurva tahanan gesek ($C_{FS}$, $R_{FS}$) yang mulus. Lembah, dengan tahanan yang relatif rendah, tercapai ketika gelombang-gelombang yang dibangkitkan oleh lambung kapal bersuperposisi menjadi pola gelombang dengan tinggi gelombang rendah akibat saling meniadakan. Puncak menyatakan daerah superposisi gelombang yang kurang menguntungkan dengan tinggi gelombang yang besar. Puncak cenderung muncul di sekitar bilangan Froude 0.23, 0.3, dan 0.48, sedangkan lembah yang menguntungkan muncul di dekat 0.21, 0.25, dan 0.34. Rinciannya akan bergantung pada bentuk lambung aktual. Hal ini akan kita bahas lebih mendalam pada Bab~25 mengenai tahanan gelombang kapal.
+
+Garis-garis untuk tahanan gesek ($C_{FS}$, $R_{FS}$), tahanan viskos ($C_{VS}$, $R_{VS}$), dan tahanan gelombang ($C_W$, $R_W$) menunjukkan bahwa pada kecepatan tipikal, tahanan gesek adalah komponen tahanan yang terbesar. Untuk bilangan Froude rendah ($Fr < 0.12$), tahanan total hampir sama dengan tahanan viskos. Tahanan gelombang dapat diabaikan pada kecepatan rendah, tetapi seiring meningkatnya kecepatan, tahanan gelombang tumbuh lebih cepat daripada tahanan viskos. Pada bilangan Froude di atas 0.35, tahanan gelombang akan melampaui tahanan gesek bagi sebagian besar kapal.
+
+\margintitle{Komponen tahanan tambahan}
+Komponen tahanan lain yang ditunjukkan pada Gambar~\ref{fig:2-4} meliputi:
+\begin{itemize}
+  \item Kelonggaran kekasaran (\textit{roughness allowance}) $\Delta C_F$: tahanan gesek meningkat apabila permukaan tidak licin secara hidraulis, yaitu permukaannya kasar. Hal ini hanya berlaku bagi kapal skala penuh (lihat Bab~13).
+  \item Kelonggaran korelasi (\textit{correlation allowance}) $C_A$: untuk nilai yang diturunkan dari pengujian model, kelonggaran korelasi dapat disertakan sebagai penampung bagi efek skala yang tidak diperhitungkan di bagian lain dalam prosedur prediksi performa (lihat Bab~30).
+  \item Tahanan apendiks $C_{APP}$: tahanan viskos atau tahanan terinduksi tambahan dari apendiks (daun kemudi, penyangga poros, bos poros/\textit{bossings}, dan sebagainya) yang belum diperhitungkan dalam tahanan viskos.
+\end{itemize}
+
+\margintitle{Kecepatan bersifat relatif}
+Pada Gambar~\ref{fig:2-4} kecepatan kapal dinyatakan oleh bilangan Froude $Fr$. Pilihan ini disengaja. Meskipun kurva tidak akan berubah jika kecepatan kapal aktual disubstitusikan untuk bilangan Froude, penting untuk dicatat bahwa kecepatan kapal merupakan besaran yang bersifat relatif. Bagi kapal pendek seperti kapal pukat (\textit{trawler}), kecepatan $v_S = 10~\text{kn}$ tergolong cepat, sedangkan bagi kapal peti kemas berkapasitas 18\,000~TEU\footnote{TEU merupakan singkatan dari \textit{Twenty-foot Equivalent Unit}, yaitu peti kemas sepanjang 20 kaki} sepanjang 400~m, $v_S = 10~\text{kn}$ dianggap berlayar lambat (\textit{slow steaming}). Bilangan Froude, bukan kecepatan absolut, yang memberikan dampak besar terhadap pembagian tahanan kapal.
+
+\margintitle{Ukuran relatif komponen tahanan}
+Gambar~\ref{fig:2-5} menunjukkan pembagian tahanan untuk tiga jenis kapal bertipe benaman yang berbeda. Data diambil dari rujukan unggulan oleh Larsson dan Raven (2010). Dekomposisi koefisien tahanan total aktual di sebelah kiri (Gambar~\ref{fig:2-5}(a)) mencerminkan kecenderungan yang sama seperti pada Gambar~\ref{fig:2-4}. Meskipun kapal penangkap ikan merupakan yang paling lambat di antara ketiganya dalam kecepatan absolut, kapal tersebut berlayar pada bilangan Froude tertinggi. Karena bilangan Froude yang tinggi tersebut, tahanan gelombang menjadi komponen terbesar dari tahanannya. Koefisien tahanan total yang tinggi sebesar $C_T = 8.1 \cdot 10^{-3}$ untuk kapal penangkap ikan menunjukkan bahwa kapal ini memerlukan mesin yang lebih besar secara relatif terhadap ukuran kapalnya dibandingkan kapal peti kemas atau kapal tanker. Namun, nilai absolut tahanan serta daya mesin terpasangnya tetap menjadi yang terkecil di antara ketiganya.
+
+Kapal tanker berlayar pada bilangan Froude terendah, dan akibatnya tahanan viskosnya menyumbang 92.5\% dari tahanan total (Gambar~\ref{fig:2-5}(b)). Kapal tanker biasanya memiliki koefisien blok $C_B \approx 0.8$ yang tinggi. Perhatikan bahwa bagian pecah gelombang (\textit{wave breaking}) dari tahanan gelombang besarnya dua kali lebih besar daripada tahanan pola gelombang (\textit{wave pattern}). Haluan tumpul menimbulkan gelombang haluan yang tinggi yang mendisipasikan sejumlah besar energi melalui pecahnya gelombang. Garis-garis lambung yang ramping pada kapal peti kemas menimbulkan gelombang haluan yang lebih rendah dan sebagian besar tahanan gelombangnya berkaitan dengan energi yang terkandung dalam pola gelombang yang membuntuti kapal. Kapal yang ramping juga cenderung memiliki tahanan tekanan viskos yang lebih kecil.
+
+\margintitle{Hanya tahanan total yang dapat diukur secara langsung}
+Sebagaimana telah disebutkan, pembagian tahanan memberikan wawasan tentang bagaimana kecepatan dan bentuk kapal berkontribusi terhadap tahanan keseluruhan. Para arsitek perkapalan harus memperhatikan kontribusi-kontribusi terhadap tahanan agar upaya perancangan dapat diprioritaskan secara tepat. Namun, perlu diingat pula bahwa semua pembagian tahanan didasarkan pada asumsi dan batas di antara komponen-komponennya bersifat kabur. Pengaruh satu komponen tahanan terhadap komponen lainnya biasanya diabaikan. Sekali lagi, hanya tahanan total yang dapat diukur secara langsung.
+
+\setcounter{figure}{4}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig2-5-resistance-components-comparison}}
+  \caption{Perbandingan ukuran absolut dan relatif komponen-komponen tahanan untuk tiga jenis kapal bertipe benaman yang berbeda pada kecepatan rancangan. Data diambil dari Larsson dan Raven (2010, halaman 13,14)}
+  \label{fig:2-5}
+\end{figure}
+
+% =========================================================================
+%  References
+% =========================================================================
+\subsection*{Daftar Pustaka}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Calero, J. (2008). \textit{The genesis of fluid mechanics 1640--1780}. Springer, Dordrecht, The Netherlands.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Froude, W. (1868). Observations and suggestions on the subject of determining by experiment the resistance of ships. Correspondence with the British Admiralty. Published in \textit{The Papers of William Froude}, A.D. Duckworth, The Institution of Naval Architects, London, United Kingdom, pp. 120--128, 1955.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Froude, W. (1872). Experiments on surface-friction experienced by a plane moving through water. Read before the British Association for the Advancement of Science at Brighton. Published in \textit{The Papers of William Froude}, A.D. Duckworth, The Institution of Naval Architects, London, United Kingdom, pp. 138--147, 1955.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Harris, D. (1989). \textit{FH Chapman -- The first naval architect and his work}. Naval Institute Press, Annapolis, Maryland.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent\sloppy
+Hughes, G. (1954). Friction and form resistance in turbulent flow, and a proposed formulation for use in model and ship correlation. \textit{RINA Transactions and Annual Report}, 96(4):314--376. \url{doi:10.3940/rina.trans.1954.16}.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+ITTC (2017a). \textit{1978 ITTC performance prediction method}. International Towing Tank Conference, Recommended Procedures and Guidelines 7.5-02-03-01.4. Revision 4.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+ITTC (2017b). \textit{Resistance test}. International Towing Tank Conference, Recommended Procedures and Guidelines 7.5-02-02-01. Revision 4.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Larsson, L. and Raven, H. (2010). \textit{Ship resistance and flow}. The Principles of Naval Architecture Series. Society of Naval Architects and Marine Engineers (SNAME), Jersey City, New Jersey.\par}
+
+% =========================================================================
+%  Self Study Problems
+% =========================================================================
+\section*{Soal Belajar Mandiri}
+
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Lain kali Anda berada di dekat kolam, amati sistem gelombang yang ditimbulkan oleh unggas air yang bergerak di permukaan air.
+  \item Lemparkan dua buah kerikil ke dalam kolam sehingga mengenai air berjarak beberapa kaki satu sama lain. Amati gelombang yang memancar keluar. Perhatikan saat kedua sistem gelombang saling berpotongan dan apa yang terjadi pada amplitudo gelombang ketika gelombang menyebar.
+  \item Sebuah model kapal dibuat dengan skala $\lambda = 30$. Jika kapal skala penuh memiliki ukuran utama berikut, berapakah nilai-nilai yang bersesuaian untuk model?
+
+  \begin{center}
+  \begin{tabular}{lc|c}
+    \hline
+    \multicolumn{2}{c|}{\textbf{kapal skala penuh}} & \textbf{model} \\
+    \textbf{dimensi} & \textbf{nilai} & \textbf{nilai} \\
+    \hline
+    panjang antara garis tegak $L_{PP}$ & $179.3\text{ m}$ & \\
+    panjang pada garis air $L_{WL}$          & $182.2\text{ m}$ & \\
+    panjang sepanjang permukaan basah $L_{OS}$    & $186.1\text{ m}$ & \\
+    lebar tercetak $B$                        & $29.2\text{ m}$  & \\
+    sarat tercetak $T$                       & $11.2\text{ m}$  & \\
+    luas permukaan basah $S$                     & $6627.2\text{ m}^2$ & \\
+    volume benaman $V$                       & $36355.7\text{ m}^3$ & \\
+    koefisien blok $C_B$                & $0.62$           & \\
+    \hline
+  \end{tabular}
+  \end{center}
+
+  \item Jika kecepatan kapal pada soal sebelumnya adalah $v_S = 18~\text{kn}$, berapakah bilangan Froude dan bilangan Reynolds-nya? Dengan mengasumsikan bilangan Froude yang sama, berapakah kecepatan tarik model pada skala $\lambda = 30$?
+  \item Gunakan garis korelasi model--kapal ITTC 1957 Persamaan~(\ref{eq:2-18}) dan data utama kapal dari Soal~3 untuk menghitung tahanan gesek kapal tersebut. Asumsikan kapal berlayar pada bilangan Froude $Fr = 0.231$.
+  \item Komponen tahanan manakah yang dicakup oleh faktor bentuk $k$?
+  \item Apakah perbedaan antara tahanan sisa Froude dan tahanan gelombang ITTC?
+  \item Jelaskan kepada seorang teman mengenai tiga komponen utama tahanan.
+\end{enumerate}
+
+\end{document}

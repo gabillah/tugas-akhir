@@ -1,0 +1,417 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{43}
+\babSetup
+
+\setcounter{chapter}{42}
+\chapter{Propulsion Test}
+\hdrBab{43}
+
+After discussion of resistance, propeller open water characteristics, and hull--propeller interaction in general, it is time to explain how the hull--propeller interaction parameters are determined for a given ship. Deriving values for thrust deduction fraction, wake fraction, and relative rotative efficiency is the purpose of the propulsion test. In a propulsion test, propeller thrust, torque, and rate of revolution are measured with a self-propelled model. This chapter explains the setup of models, methods to conduct the actual propulsion test, data reduction, and evaluation of hull--propeller interaction parameters for model and full scale vessel. The chapter closes with an alternative form of the propulsion test called the load variation test.
+
+\section*{Learning Objectives}
+At the end of this chapter students will be able to:
+\begin{itemize}[leftmargin=1.8em, itemsep=3pt]
+  \item understand the purpose of propulsion tests
+  \item prepare and set up propulsion tests
+  \item process and interpret test results
+  \item determine hull--propeller interaction parameters for the model
+\end{itemize}
+
+\section{Testing Procedure}
+
+The propulsion test setup and procedure should follow the guidelines of the International Towing Tank Conference (ITTC, 2011).
+
+\margintitle{Model setup}
+First, the model used in the resistance test is equipped with a complete drive system of propeller, shaft, and motor. A propeller dynamometer capable of measuring propeller thrust, torque, and rate of revolution is integrated into the shaft line. The ship model will feature the same turbulence generator as during the resistance test. Again, self-propelled models will be free in surge, heave, roll, and pitch, but sway and yaw motion are prevented by guides at bow and stern. Typically, sinkage fore and aft is also recorded in the propulsion test. Figure~\ref{fig:43-1} shows the typical setup of a model.
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig43-1-continental-setup}}
+  \caption{Setup of model for propulsion test with single skin friction correction force (continental method)}
+  \label{fig:43-1}
+\end{figure}
+
+Even when conducted with great care, differences occur in dynamic trim between resistance and propulsion test. Although displacement and velocity are the same, the propeller will change flow field and pressure distribution especially at the stern. This introduces considerable uncertainties in thrust deduction fraction and wake fraction which are determined from a combination of resistance and propulsion test data.
+
+\margintitle{Stock propeller}
+The propeller is often not an exact replica of the actual ship propeller. Model propellers are quite expensive due to the complicated shape and required tight manufacturing tolerances. Therefore it is common practice to use a `stock propeller', i.e. a propeller with the correct general characteristics but not necessarily the exact blade shape and section profiles. Most importantly, it must have the correct diameter $D$ according to the geometric scale $\lambda$ of the hull. In fact, the availability of a stock propeller often dictates the scale $\lambda$ of the model. Furthermore, the stock propeller's pitch--diameter ratio should match the pitch--diameter ratio of the actual propeller design. Typically number of blades $Z$ and expanded area ratio $A_E / A_0$ are of lesser concern but should be matched whenever possible. If the actual propeller has special features, like for example a highly varying pitch distribution to reduce tip and hub cavitation or high skew blades, for which a suitable stock propeller is not readily available, manufacturing a suitable model should be strongly considered.
+
+\margintitle{Effect of propeller loading}
+We conduct the propulsion test to find the hull--propeller interaction parameters wake fraction $w$, thrust deduction fraction $t$, and relative rotative efficiency $\eta_R$. Besides other parameters these quantities depend on the propeller loading (Harvald, 1983).
+\begin{equation}
+  C_{Th} = \frac{T}{\frac{1}{2} \rho \, v_A \, \frac{\pi D^2}{4}}
+\end{equation}
+
+A smaller propeller diameter $D$ for the same ship will increase the thrust loading coefficient $C_{Th}$ (43.1). Experiments have shown that a larger thrust loading will result in a higher wake fraction $w$. This is somewhat confusing because we introduced the wake fraction as the influence of a hull onto the propeller. You have to remind yourself that the hull--propeller interaction parameters are just a model to explain and to quantify the effects. However, they are not fundamental laws of physics and have to be interpreted with care.
+
+\margintitle{Partial dynamic similarity}
+Ideally, we would conduct model tests under full dynamic similarity. This is, unfortunately, not possible as was explained in Chapter~28. Like resistance tests, propulsion tests are performed satisfying Froude's law. For practical reasons the same Froude numbers are run as in the resistance test. Consequently, the Reynolds numbers in the model test are lower than at full scale. Due to the lower Reynolds numbers at model scale, viscous effects in the resistance are disproportionately larger compared to the full scale vessel. Thus, the model propeller would have a higher thrust loading than the full scale propeller because it has to overcome a comparatively higher resistance.
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig43-2-resistance-difference}}
+  \caption{The relative difference of resistance for model and full scale vessel}
+  \label{fig:43-2}
+\end{figure}
+
+\margintitle{Thrust loading difference}
+Figure~\ref{fig:43-2} illustrates the difference in thrust loading between model and full scale vessel. It shows resistance coefficients of model and full scale vessel as a function of the Reynolds number $Re$. Model and ship are connected by the ITTC 1957 model--ship correlation line coefficient $C_F$ and the form factor $k$. They share the same wave resistance coefficient $C_W$. Compared to the full scale propeller, a model propeller has to overcome an additional frictional resistance of $(1+k)(C_{FM} - C_{FS}) - \Delta C_F$. Note that the roughness allowance $\Delta C_F$ increases the loading only for the full scale propeller. As a result, the roughness allowance lowers the difference in frictional resistance between model and full scale vessel.
+
+\margintitle{Skin friction correction force}
+The difference in loading condition is compensated in the propulsion test by applying an additional towing force $F_D$. It corrects the otherwise excessive loading of the model propeller during the propulsion test. The computation of this skin friction correction force $F_D$ is documented in Section~29.5.
+\begin{equation*}
+  F_D = \frac{1}{2} \rho \, v_M^2 \, S_M \Big[ (1+k)(C_{FM} - C_{FS}) - \Delta C_F \Big] \tag{29.28}
+\end{equation*}
+
+$F_D$ has to be precomputed for each model speed $v_M$. This is known as the constant loading method. In Europe this is also called the continental method. Alternatively, a series of tests may be conducted with the same model speed but varying external tow force $F_D$. This load variation method is described in Section~43.4.
+
+\margintitle{Correction for appendage drag}
+For models with extensive appendages like exposed shafts and struts, it is recommended to augment the skin friction correction by an appendage drag correction (ITTC, 2011).
+\begin{equation}
+  F_D = \frac{1}{2} \rho \, v_M^2 \, S_M \Big[ (1+k)(C_{FM} - C_{FS}) - \Delta C_F \Big] + (1-\beta) \big[ R_{TMA} - R_{TM} \big]
+\end{equation}
+
+$R_{TMA}$ is the total resistance of the model with appendages and $R_{TM}$ the total resistance without appendages. The correction factor $\beta$ for the appendage drag takes values between 0.6 and 1.0 with a typical value of 0.75 for conventional twin screw vessels with bossings, shafts, and brackets.
+
+\margintitle{Model test}
+During testing the model is propelled by its propeller (or propellers). For each test speed the rate of revolution of the propeller is adjusted so that the model maintains the same speed as the towing carriage. Only when any initial difference in speed has vanished is the recording of thrust $T_M$, torque $Q_M$, and rate of revolution $n_M$ started. In the past, the skin friction correction force was applied via a pulley and calibrated weights. Nowadays, the towing staff of the resistance test is used to measure the remaining tow force and the propeller rate of revolution is adjusted until the remaining tow force (resistance) is equal to $F_D$. This has the additional advantage that the model speed is accurately defined by the carriage speed.
+
+\section{Data Reduction}
+
+At the end of a test series, model thrust $T_M$, torque $Q_M$, and rate of revolution $n_M$ have been measured for given sets of model speed $v_M$ and skin friction correction values $F_D$. The model speed has been derived from the carriage speed by applying appropriate blockage corrections (see Section~29.2).
+
+\margintitle{Thrust and torque coefficients}
+Thrust and torque are rendered dimensionless like the results of an open water test.
+\begin{equation}
+  K_{TM} = \frac{T_M}{\rho_M \, n_M^2 \, D_M^4} \qquad\qquad K_{QM} = \frac{Q_M}{\rho_M \, n_M^2 \, D_M^5}
+\end{equation}
+
+The difference here is that thrust and torque coefficient in Equation~(43.3) have been measured in the behind condition.
+
+\margintitle{Behind condition}
+The open water characteristics of the propeller employed in the propulsion test have been plotted in an open water diagram which shows $K_{T_O}$ and $10\,K_{Q_O}$ as a function of the advance coefficient $J = v_A / (n D)$ (see Chapter~41). Although we measured thrust, torque, and rate of revolution in the propulsion test, we are missing a crucial piece of information. During an open water test the speed of advance is equal to the carriage speed. Obviously, we cannot make the same determination for the propeller working in the wake of a hull (behind condition). However, combining results of open water and propulsion test will allow us to determine the advance ratio and thus speed of advance of the propeller in the behind condition.
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig43-3-thrust-identity}}
+  \caption{Self propulsion point of model propeller under the assumption of thrust identity}
+  \label{fig:43-3}
+\end{figure}
+
+\section{Hull--Propeller Interaction Parameters}
+
+\margintitle{Self propulsion point}
+From the results of the propulsion test and from the open water test of the stock propeller we have to determine the operating condition of the propeller behind the ship model, the self propulsion point. Further progress requires us to make an assumption:
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=3pt]
+  \item We could assume that the model propeller is producing the same thrust in behind and open water condition for the same advance coefficient: $K_{TM} = K_{TMO}$. This is called thrust identity.
+  \item Alternatively, we could assume that the model propeller requires the same torque in behind and open water condition for the same advance coefficient $J$: $K_{QM} = K_{QMO}$. This is called torque identity.
+\end{enumerate}
+
+Probably both, thrust and torque, differ between open water and behind condition but we do not know exactly by how much. In practice, the assumption of thrust identity is preferred as it tends to provide more accurate performance predictions for the full scale vessel. For one, thrust is less affected by different model scales and its measurement is less susceptible to errors caused by friction in bearings and on propeller blades. Working under the assumption of torque identity has the advantage that torque is more easily determined during ship trials to confirm the powering prediction.
+
+\margintitle{Thrust identity}
+Working under the assumption of thrust identity, we take the thrust coefficient $K_{TM}$ (43.3) from the propulsion test and search for the corresponding thrust coefficient $K_{TMO}$ determined under open water condition. Figure~\ref{fig:43-3} explains the process. We employ the open water diagram of the model propeller. It represents the capabilities of a propeller in uniform flow, i.e. open water condition. The intersection of open water thrust coefficient curve $K_{TMO}$ and a horizontal line drawn through the thrust coefficient $K_{TM}$ of the propulsion test (43.3) marks the self propulsion point. A vertical line drawn through the self propulsion point defines advance coefficient $J_{TM}$ and open water torque coefficient $10\,K_{QTM}$. The additional subscript $_T$ refers to the assumption of thrust identity.
+
+Note that the self propulsion point changes with model speed!
+
+\setcounter{figure}{3}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig43-4-torque-identity}}
+  \caption{Self propulsion point of model propeller under the assumption of torque identity}
+  \label{fig:43-4}
+\end{figure}
+
+\margintitle{Torque identity}
+For the sake of completeness, Figure~\ref{fig:43-4} shows the equivalent process under the assumption of torque identity. The self propulsion point is defined by the intersection of the open water torque coefficient curve $10\,K_{QMO}$ and the horizontal line drawn through ten times the torque coefficient $10\,K_{QM}$ in the behind condition from Equation~(43.3). Advance coefficient $J_{QM}$ and thrust coefficient $K_{TQM}$ for the open water condition are read off the open water diagram. Obviously, the additional subscript $_Q$ refers to the assumption of torque identity.
+
+\subsection{Model wake fraction}
+
+We continue our data analysis assuming thrust identity. The self propulsion point is defined by the combination of advance coefficient $J_{TM}$, thrust coefficient $K_{TM}$, and torque coefficient $K_{QTM}$.
+
+\margintitle{Speed of advance}
+Wake fraction for the model is defined as the difference between model speed $v_M$ and the speed of advance $v_{AM}$. The latter may now be derived from the advance coefficient of the self propulsion point. From $J_{TM} = v_{AM} / (n_M D_M)$ follows
+\begin{equation}
+  v_{AM} = J_{TM} \, n_M \, D_M
+\end{equation}
+
+The diameter $D_M$ of the propeller is of course known and $n_M$ is the rate of revolution recorded in the propulsion test for the thrust coefficient x value measured for the model velocity $v_M$.
+
+\margintitle{Wake fraction}
+The definition of the wake fraction (34.1) provides the path to compute it for the self-propelled model:
+\begin{equation}
+  w_{TM} = 1 - \frac{J_{TM} \, n_M \, D_M}{v_M}
+\end{equation}
+
+The subscript $_T$ is again used to emphasize the assumption of thrust identity. The wake fraction $w_{QM}$ based on torque identity is obtained by exchanging $J_{TM}$ with $J_{QM}$.
+
+The wake fraction is subject to significant viscous effects (see Chapter~34). Since the Reynolds number is too small at model scale, the model wake fraction has to be corrected before it is applied to the full scale vessel. The full scale wake fraction is expected to be smaller than the model wake fraction because viscous effects are proportionally larger at model scale. The necessary correction of the model wake fraction for the full scale vessel is explained in Section~43.3.4.
+
+\subsection{Thrust deduction fraction}
+
+\margintitle{Definition}
+In Chapter~34 thrust deduction fraction $t$ was defined as the portion of thrust that must be spent to overcome the difference in resistance of the vessel with and without a propeller.
+\begin{equation*}
+  t = \frac{T - R_T}{T} \tag{34.11}
+\end{equation*}
+
+\margintitle{Adaption of test results}
+We have to adapt this formula to the specific conditions of the propulsion test.
+\begin{itemize}[leftmargin=1.8em, itemsep=3pt]
+  \item During the propulsion test, we reduced the actual model resistance by the skin friction correction $F_D$ (29.28) in order to correct the propeller loading.
+  \item The resistance from the resistance test $R_{TM}$ may have to be corrected for changes in water temperature between the dates of the resistance and propulsion tests. The correction procedure is documented in the ITTC 1978 Performance Prediction Method (ITTC, 2014).
+  \begin{equation}
+    R_C = \left[ \frac{(1+k)C_{FMC} + C_R}{(1+k)C_{FM} + C_R} \right] R_{TM}
+  \end{equation}
+  $C_{FM}$ is the ITTC 1957 model--ship correlation coefficient from the resistance test. $C_{FMC}$ is the equivalent friction coefficient for the water temperature of the propulsion test. A change in water temperature results in a different kinematic viscosity $\nu_M$. Thus, the Reynolds number changes despite equal model speeds.
+\end{itemize}
+
+\margintitle{Prediction}
+With the corrections above, the thrust deduction fraction is computed as
+\begin{equation}
+  t = \frac{T_M - (R_{TM} - F_D)}{T_M}
+\end{equation}
+
+You may have noticed that the symbol for the thrust deduction fraction $t$ does not feature a subscript $_M$ for the model. In contrast to the wake fraction, viscous effects on the thrust deduction fraction are small. In lieu of a better prediction, the thrust deduction fraction (43.7) of the model is also used for the full scale ship.
+
+\subsection{Relative rotative efficiency}
+
+\margintitle{Change in propeller efficiency}
+Relative rotative efficiency $\eta_R$ is defined as the ratio of propeller efficiency in the behind condition $\eta_B$ to the open water efficiency $\eta_O$ (uniform flow) at the same advance coefficient $J$.
+\begin{equation*}
+  \eta_R = \frac{\eta_B}{\eta_O} \tag{34.19}
+\end{equation*}
+
+Propeller efficiency is equal to the ratio of thrust power to delivered power. For the behind and open water condition we have
+\begin{equation}
+  \eta_B = \frac{P_T}{P_D} = \frac{T \, v_A}{2\pi \, n \, Q} \qquad\qquad \eta_O = \frac{P_{To}}{P_{Do}} = \frac{T_O \, v_A}{2\pi \, n \, Q_O}
+\end{equation}
+
+Noting that speed of advance $v_A$ and rate of revolution $n$ are the same in both cases (equal $J$), relative rotative efficiency is equal to
+\begin{equation}
+  \eta_R = \frac{\dfrac{T \, v_A}{2\pi \, n \, Q}}{\dfrac{T_O \, v_A}{2\pi \, n \, Q_O}} = \frac{T \, Q_O}{T_O \, Q} = \frac{K_T \, K_{Q_O}}{K_{T_O} \, K_Q}
+\end{equation}
+
+\margintitle{Assuming thrust identity}
+We apply this to the results of the propulsion test. Consistent with the selection of the self propulsion point, we use either thrust identity (assuming $T = T_O$) or torque identity (assuming $Q = Q_O$). Under the assumption of thrust identity, we determined the open water torque $K_{QTM}$. In the propulsion test we measured the torque $K_{QM}$ for the behind condition. We substitute both into Equation~(43.9), and with thrust identity $T = T_O$ we obtain the relative rotative efficiency.
+\begin{equation}
+  \eta_R = \frac{K_{QTM}}{K_{QM}}
+\end{equation}
+
+\margintitle{Assuming torque identity}
+If the propulsion test would be analyzed using torque identity the relative rotative efficiency would be $\eta_R = K_{TM} / K_{TQM}$.
+
+\subsection{Full scale hull--propeller interaction parameters}
+
+\margintitle{Thrust deduction fraction, relative rotative efficiency}
+Results of a propulsion test are wake fraction $w_{TM}$, thrust deduction fraction $t$, and relative rotative efficiency $\eta_R$ of the model. The latter two show no significant scale effects and the values found at model scale are also applied to the full scale vessel.
+\begin{equation}
+  t = t_M = t_S \qquad\qquad \text{and} \qquad\qquad \eta_R = \eta_{RM} = \eta_{RS}
+\end{equation}
+
+\margintitle{Full scale wake fraction}
+The wake fraction, however, is heavily influenced by viscous effects. As stated before, viscous effects are more pronounced at model scale than at full scale due to the lower Reynolds number. Therefore, the model wake fraction $w_{TM}$ ($w_{QM}$) found under thrust (torque) identity is typically larger than the full scale wake fraction $w_{TS}$.
+
+The ITTC recommended procedures supply the following formula to predict the full scale wake fraction (ITTC, 2014).
+\begin{equation}
+  \begin{aligned}
+    w_{TS} &= (t + w_r) + \big[ w_{TM} - (t + w_r) \big] \frac{(1+k)C_{FS} + \Delta C_F}{(1+k)C_{FM}} \\
+           &\qquad\qquad\qquad\qquad \text{if } w_{TS} > w_{TM} \text{ use } w_{TS} = w_{TM}
+  \end{aligned}
+\end{equation}
+
+This equation needs some explaining.
+
+\margintitle{Components of wake fraction}
+Chapter~34 (page~34.1) described the wake fraction as the sum of three parts: potential wake $w_p$, frictional wake $w_f$, and wave wake $w_w$.
+\begin{equation*}
+  w = w_p + w_f + w_w \tag{34.5}
+\end{equation*}
+
+The wave wake fraction is small compared to the other two parts. Since Froude number for model and ship are equal, we expect the wave systems of model and ship to be geometrically similar. Omitting the wave wake fraction, we are left with two parts:
+\begin{equation}
+  w = w_p + w_f
+\end{equation}
+
+This is also the form of Equation~(43.12). The first part is the potential wake fraction of the ship and the second part is its frictional wake fraction.
+\begin{align}
+  w_{pS} &= t + w_r \\
+  w_{fS} &= \big[ w_{TM} - (t + w_r) \big] \frac{(1+k)C_{FS} + \Delta C_F}{(1+k)C_{FM}}
+\end{align}
+
+\margintitle{Potential wake fraction}
+Now, what has the thrust deduction fraction $t$ to do with the potential wake fraction? This is best explained with a thought experiment taken from Harvald (1983). Imagine a flow around the ship without any energy losses. We may model this condition as potential flow. In this hypothetical case, the energy $P_E = R_T \, v$ spent moving the vessel through the fluid must be equal to the work $P_T = T \, v_A$ done by the propulsor.
+\[
+  R_T \, v = T \, v_A
+\]
+
+Resistance may be replaced by $R_T = (1 - t_p) T$. The thrust deduction fraction is reduced to its potential part $t = t_p$ because there is no friction in potential flow, and the effect of the ship wave pattern on the thrust deduction fraction is negligible. Ship speed multiplied by $(1 - w_p)$ may replace the speed of advance $v_A$. The wake fraction is also equal to its potential part $w = w_p$ because there is no frictional wake in potential flow, and we ignored the small wave wake. We substitute both into the energy balance above.
+\[
+  (1 - t_p) \, T \, v = T \, (1 - w_p) v
+\]
+
+Dividing by $T v$ yields
+\[
+  (1 - t_p) = (1 - w_p)
+\]
+
+For this equation to hold true, it is necessary that wake fraction and potential thrust deduction fraction are of the same size.
+\[
+  t_p = w_p
+\]
+
+As outlined in Chapter~34, the potential part is the largest contribution to the overall thrust deduction fraction even in viscous flows. Thus, $t_p \approx t$ and it is reasonable to substitute the thrust deduction fraction for the potential wake fraction $w_p$.
+\begin{equation}
+  w_p = t
+\end{equation}
+
+The additional term $w_r$ in Equation~(43.14) represents the wake effect of the rudder.
+\begin{equation*}
+  w_{pS} = w_{pM} = t + w_r \tag{43.14}
+\end{equation*}
+
+If it is not determined separately, a value of $w_r = 0.04$ may be assumed (ITTC, 2014).
+
+\margintitle{Frictional wake}
+In Equation~(43.15) for the frictional wake fraction of the ship, the first term in brackets is equal to the difference of model wake fraction $w_{TM}$ and $(t + w_r)$. The latter, we just determined, is the potential wake fraction which applies to model and ship alike (no scale effects). The difference $w_{TM} - (t + w_r)$ is therefore the frictional wake fraction of the model.
+\begin{equation}
+  w_{fM} = w_{TM} - w_{pM} = w_{TM} - (t + w_r)
+\end{equation}
+
+The frictional wake of the model cannot be applied to the full scale vessel without correction. A suitable correction factor is represented by the final fraction in Equation~(43.15). It represents the ratio of frictional resistances of ship and model including the form effect. Since $C_{FS}$ is considerably smaller than $C_{FM}$ for most scale models, the ratio should be smaller than one.
+\begin{equation}
+  \frac{(1+k)C_{FS} + \Delta C_F}{(1+k)C_{FM}} < 1
+\end{equation}
+
+\margintitle{Note: $w_{TS} \leq w_{TM}$}
+The full scale wake fraction must be smaller than the model wake fraction. In some rare cases, Equation~(43.12) produces a $w_{TS}$ larger than $w_{TM}$. This makes no sense physically since the frictional effects should always be smaller on the full scale vessel. Therefore, if the result of Equation~(43.12) is larger than $w_{TM}$, the model wake fraction should be applied to the full scale vessel instead.
+
+\section{Load Variation Test}
+
+\margintitle{Problems with continental method}
+In the continental method described above, a single pre-calculated skin friction correction force is employed to ensure a propeller loading which is dynamically similar to the loading of the full scale propeller (continental method). Values of the hull propeller interaction parameters are quite sensitive to propeller loading. Harvald and Hee (1988) tested a single hull with different model propellers. Significant scatter was found in the resulting thrust deduction fraction. Thus, uncertainties in the estimate of the skin friction correction $F_D$ will produce uncertainties in the prediction of the hull--propeller interaction parameters.
+
+\margintitle{British method}
+Alternatively, propulsion tests may be repeated at a specific speed each time varying the pulling forces $F_P$ which replaces the skin friction correction force. This varies the propeller loading and is also known as a load variation test or for short the British method.
+
+\setcounter{figure}{4}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig43-5-british-setup}}
+  \caption{Setup of model for propulsion test with load variation (British method)}
+  \label{fig:43-5}
+\end{figure}
+
+\margintitle{Setup of load variation test}
+Figure~\ref{fig:43-5} shows the required measurement setup. Essentially, the model equipped for propulsion is hooked up to the resistance dynamometer. For a selected velocity multiple runs are made with the self-propelled model each time increasing the propeller rate of revolution $n_M$. In the first run, the propeller might be standing still ($n_M = 0\,\text{rpm}$). The resistance dynamometer will register a pulling (tow) force $F_P$ which will be larger than the resistance $R_{TM}$ of the hull alone. The propeller with its blades perpendicular to the flow generates an additional drag. The propeller dynamometer will measure a negative thrust because the drag force on the propeller is pulling at the shaft.
+
+In a second run, the propeller RPM is set to a small positive value. Let us say it turns just fast enough to produce the necessary thrust to compensate for the additional resistance caused by the propeller. The measured thrust is zero ($T_M = 0\,\text{N}$). The propeller is turning but not yet pushing the model. The resistance dynamometer measures a towing force which may be interpreted as the total resistance of the complete hull--propeller system.
+\begin{equation}
+  R_{PM0} = F_P(T_M = 0\,\text{N})
+\end{equation}
+
+This point is marked by \textcircled{\scriptsize 1} in Figure~\ref{fig:43-6}. The propeller is essentially idling along. Since no thrust is produced, the propeller loading is zero.
+
+Kracht (1991) reports that the ratio of total resistance with running propeller $R_{PM0}$ and total resistance $R_{TM}$ of hull alone is slightly larger than one for single screw vessels and slightly smaller than one for slender twin screw vessels. Holtrop (1990) states that for single screw vessels $R_{PM0} / R_{TM} \in [1.01, 1.04]$ in 95\% of the investigated cases.
+
+In third and subsequent runs, the rate of revolution is increased until the remaining pulling force $F_P$ becomes negative. The model starts pushing the towing carriage. What is astonishing at first is that the relationship between the towing force $F_P$ and the thrust $T_M$ is fairly linear. This is true over a wide range of speeds and ship hull forms. Slight nonlinearities seem only to occur for very full vessels with small propellers and in the range of negative $F_P$ forces (Kracht, 1991; Holtrop, 2001).
+
+\setcounter{figure}{5}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig43-6-load-variation-results}}
+  \caption{Typical results of a load variation test (British method)}
+  \label{fig:43-6}
+\end{figure}
+
+\margintitle{Model self propulsion point}
+When the pulling force vanishes ($F_p = 0\,\text{N}$), the model is completely self-propelled. It produces the thrust $T_{M0} = T_M(F_P = 0\,\text{N})$ necessary to overcome the resistance of the model hull--propeller system at the given speed. \textcircled{\scriptsize 2} marks this point in Figure~\ref{fig:43-6}. The thrust $T_{M0}$ must be equal to the resistance of the hull without effects due to the propeller $R_{PM0}$ plus the increase in resistance caused by the propeller. The latter we defined as the thrust deduction $t \, T_{M0}$ (see Section~34.2).
+\begin{equation}
+  T_{M0} = R_{PM0} + t \, T_{M0} \qquad\qquad \text{or} \qquad\qquad T_{M0} = \frac{R_{PM0}}{1 - t}
+\end{equation}
+
+The corresponding self propulsion point from the continental method with fixed skin friction correction force $F_D$ is marked with \textcircled{\scriptsize 3}.
+
+The slope of the $F_p$--$T_M$ line shows no or only insignificant variation across the range of ship speeds (Holtrop, 2001). Lines for two smaller Froude numbers have been added into Figure~\ref{fig:43-6} at \textcircled{\scriptsize 4}.
+
+\margintitle{Balance of longitudinal forces}
+How can we determine the thrust deduction fraction $t$ based on the result of the load variation test? Considering the forces acting in longitudinal direction on the self-propelled model, we have
+\begin{itemize}[leftmargin=1.8em, itemsep=3pt]
+  \item thrust $T_M$ and pulling force $F_P$ acting in the direction of motion, and
+  \item resistance of vessel with running propeller $R_{PM0}$ and the thrust deduction $t \, T_M$ acting against the forward movement of the model.
+\end{itemize}
+
+The thrust deduction $t T_M$ captures the effects on flow pattern and pressure distribution at the stern.
+
+For a model running at constant velocity these forces must be in equilibrium.
+\begin{equation}
+  \sum F_x = 0 = T_M + F_P - R_{PM0} - t \, T_M
+\end{equation}
+
+We solve Equation~(43.21) for the thrust $T_M$ of the propeller.
+\begin{equation}
+  T_M = \frac{R_{PM0} - F_P}{1 - t}
+\end{equation}
+
+This is the equation that describes the line in Figure~\ref{fig:43-6}. Substituting $F_P = 0\,\text{N}$ into Equation~(43.22) yields the self propulsion point:
+\begin{equation}
+  T_M(F_P = 0\,\text{N}) = T_{M0} = \frac{R_{PM0}}{1 - t} \quad \text{(see Equation~(43.20))}
+\end{equation}
+
+For vanishing thrust $T_M = 0\,\text{N}$ Equation~(43.22) resolves into $F_P = R_{PM0}$ as expected.
+
+\margintitle{Thrust deduction fraction}
+Taking the derivative of the thrust $T_M$ (Equation~(43.22)) with respect to the pulling force $F_P$ results in the expression shown at \textcircled{\scriptsize 5} in Figure~\ref{fig:43-6}.
+\begin{equation}
+  \frac{\mathrm{d}T_M}{\mathrm{d}F_P} = \frac{-1}{1 - t}
+\end{equation}
+
+The thrust deduction fraction defines the slope of the line between the self propulsion point \textcircled{\scriptsize 2} and the point of vanishing thrust \textcircled{\scriptsize 1}. The fact that the slope does not change for different Froude numbers indicates that the thrust deduction fraction $t$ is independent of speed which is confirmed by practical experience (Holtrop, 2001). In fact, one pair of $(R_{PM0}, T_{M0})$ values from a load variation test for a single speed is sufficient to compute the thrust deduction fraction. Rearrangement of Equation~(43.20) results in:
+\begin{equation}
+  t = 1 - \frac{R_{PM0}}{T_{M0}}
+\end{equation}
+
+Unlike the continental method, load variation tests do not require results from a resistance test. Both, $R_{PM0}$ and $T_{M0}$ are results from the same series of tests. Uncertainties from differences in dynamic trim are eliminated. Thrust deduction fractions derived via Equation~(43.25) show less spread and are considered more physically sound.
+
+The wake fraction is typically increasing with decreasing propeller loading (higher pulling force $F_P$). Based on the results of the load variation tests, effects of propeller loading on the wake fraction may be investigated. Again, the concept of thrust identity will be employed to derive the advance coefficient from the propeller open water data. The process is described in Section~43.3 above.
+
+The following chapter summarizes the ITTC 1978 performance prediction method which combines results of resistance test, open water test, and propulsion test to predict the necessary delivered power for trial conditions.
+
+\subsection*{References}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Harvald, S. (1983). \textit{Resistance and propulsion of ships}. John Wiley \& Sons, New York, NY.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Harvald, S. and Hee, J. (1988). The components of the propulsive efficiency of ships in relation to the design procedure. In \textit{13$^{\text{th}}$ Ship Technology and Research Symposium (STAR)}, Pittsburgh, PA.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Holtrop, J. (1990). Are model resistance tests indispensable? In \textit{19$^{\text{th}}$ International Towing Tank Conference (ITTC)}, volume~2, pages 450--454, Madrid, Spain.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Holtrop, J. (2001). Extrapolation of propulsion tests for ships with appendages and complex propulsors. \textit{Marine Technology}, 38(3):145--157.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+ITTC (2011). \textit{Propulsion/bollard pull test}. International Towing Tank Conference, Recommended Procedures and Guidelines 7.5-02-03-01.1. Revision~4.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+ITTC (2014). \textit{1978 ITTC performance prediction method}. International Towing Tank Conference, Recommended Procedures and Guidelines 7.5-02-03-01.4. Revision~3.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Kracht, A. (1991). Load variation tests improve the reliability of ship power predictions based on model test results. \textit{Schiffstechnik / Ship Technology Research}, 38(4):181--190.\par}
+
+\section*{Self Study Problems}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Explain why a skin friction correction force is needed in the propulsion test.
+  \item Discuss the difference between thrust identity and torque identity.
+  \item Why can the thrust deduction fraction of the model be applied to the full scale vessel but not the model wake fraction.
+  \item In your own words, state the difference between the continental and the British method.
+  \item Why is the thrust deduction fraction derived from load variation tests considered more reliable than the thrust deduction derived from resistance and propulsion test using the continental method?
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,514 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{28}
+\babSetup
+
+\setcounter{chapter}{27}
+\chapter{Laws of Similitude}
+\hdrBab{28}
+
+\margintitle{Need for model testing}
+Even with cutting-edge CFD tools naval architects cannot reliably compute the resistance of a ship for daily design purposes. Although accuracy and reliability of CFD results have steadily improved, model tests will be used to confirm results for the foreseeable future. Since most ships are one-of-a-kind designs, prototypes cannot be used to improve the design which further increases the importance of model tests.
+
+However, model tests are useful only if they are accompanied by methods which transfer physical quantities measured at model scale to the full scale design. This chapter explains the fundamental concepts of similarity and points out the difficulties that arise if only partial dynamic similarity is possible.
+
+\section*{Learning Objectives}
+At the end of this chapter students will be able to:
+\begin{itemize}[leftmargin=1.8em, itemsep=3pt]
+  \item understand the concepts of geometric, kinematic, and dynamic similarity
+  \item interpret Froude number, Reynolds number, and Euler number in the context of dynamic similarity
+  \item identify the limitations of similarity in ship model tests
+  \item discuss Froude's hypothesis and the ITTC form factor method
+\end{itemize}
+
+\section{Similarities}
+
+\margintitle{Required similarities}
+Three basic conditions regulate the conversion of model test results into full scale results:
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item geometric similarity,
+  \item kinematic similarity, and
+  \item dynamic similarity.
+\end{enumerate}
+
+The individual similarities will be discussed below. Unfortunately, we often cannot maintain all three similarities. Reliable approximations have to be introduced which provide corrections for the condition of partial similarity in the model test.
+
+\subsection{Geometric similarity}
+
+\margintitle{Geometric similarity}
+The necessity for geometric similarity is the most obvious. If you want to know the resistance of a sphere, you most likely will not get usable results by testing a box. We require that our ship is converted into a model by applying a fixed scale factor $\lambda$ to all linear dimensions. \margintitle{Scale of length, area and volume}Any length $L_S$ at the ship will be $\lambda$ times the corresponding length on the model $L_M$ or
+\begin{equation}
+  \lambda = \frac{L_S}{L_M} \qquad \text{scaling of lengths}
+  \label{eq:28-1}
+\end{equation}
+
+Areas are of dimension $(\text{length unit}) \times (\text{length unit})$ and volumes are of dimension $(\text{length unit})^3$. Consequently, areas and volumes will scale according to
+\begin{align}
+  \lambda^2 &= \frac{S_S}{S_M} \qquad \text{scaling of areas} \label{eq:28-2} \\
+  \lambda^3 &= \frac{V_S}{V_M} \qquad \text{scaling of volumes} \label{eq:28-3}
+\end{align}
+
+As a result of the constant scale in length, angles are the same for full scale ship and model.
+
+The recommended ITTC procedure on model ships (ITTC, 2011) states that the model should be accurate within $\pm 1\text{ mm}$ in linear dimensions for all surfaces that get in contact with the water. The surfaces should be smoothly sanded with 300 to 400 grit sand paper. Small appendages, like struts or bilge keels, may not be reproduced in many cases, because members may become too thin at model scale. Details of the surface like weld seems or rivets are not reproduced at model scale.
+
+\margintitle{Tank dimensions}
+In the context of geometric similarity, it is easily forgotten that we should scale the ocean environment as well. Due to space limitations, however, depth and especially width of our model oceans are limited. A careful assessment has to be performed to determine whether restricted water depth and tank width influence the model test results or not. If you are a stickler for detail, water particles should be scaled too, but let us file this under impossible.
+
+\subsection{Kinematic similarity}
+
+\margintitle{Time scale}
+Kinematic similarity in fluid mechanics is often referred to as the similarity of streamline patterns. Fluid particles should not only take geometric similar paths, but, in addition, should maintain a constant time scale $\tau$ at full scale and model scale.
+\begin{equation}
+  \tau = \frac{\Delta T_S}{\Delta T_M}
+  \label{eq:28-4}
+\end{equation}
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig28-1-propeller-blade-flow}}
+  \caption{Simplified flow pattern at a propeller blade section. Kinematic similarity requires that the angle of attack remains the same for full scale and model propeller blade section}
+  \label{fig:28-1}
+\end{figure}
+
+As a consequence, ratios of velocities are constant between full and model scale.
+
+\margintitle{Similarity of velocities}
+A section of a rotating propeller blade may serve as an example (Figure~\ref{fig:28-1}). In order to have the same flow pattern, the angle of attack $\alpha$ between blade section and inflow must be equal in full scale and model scale. This is achieved if the ratio of axial flow velocity (speed of advance $v_A$) and tangential velocity (transverse speed due to propeller rotation, $1/2\,\pi\, n\, D$ for blade tip) is constant. For convenience we omit the factor $\pi$.
+\begin{equation}
+  \left( \frac{v_{AM}}{n_M\, D_M} \right) = \left( \frac{v_{AS}}{n_S\, D_S} \right) = J
+  \label{eq:28-5}
+\end{equation}
+
+The fraction $v_A / (n\, D)$ is called advance coefficient $J$. Obviously, kinematic similarity cannot be achieved without geometric similarity.
+
+\margintitle{Scale of velocities and acceleration}
+Together the scales for geometry $\lambda$ and time $\tau$ define the scales of velocities and accelerations.
+\begin{align}
+  \text{velocity scale} \qquad \frac{v_S}{v_M} &= \frac{\dfrac{L_S}{\Delta T_S}}{\dfrac{L_M}{\Delta T_M}} = \frac{\dfrac{L_S}{L_M}}{\dfrac{\Delta T_S}{\Delta T_M}} = \frac{\lambda}{\tau} \label{eq:28-6} \\[6pt]
+  \text{acceleration scale} \qquad \frac{a_S}{a_M} &= \frac{\dfrac{L_S}{\Delta T_S^2}}{\dfrac{L_M}{\Delta T_M^2}} = \frac{\dfrac{L_S}{L_M}}{\dfrac{\Delta T_S^2}{\Delta T_M^2}} = \frac{\lambda}{\tau^2} \label{eq:28-7}
+\end{align}
+
+\subsection{Dynamic similarity}
+
+\margintitle{Types of forces}
+Dynamic similarity requires that forces in full and model scale have the same direction and the ratio $\kappa$ of magnitudes full scale to model scale is constant. According to the Navier-Stokes equations for incompressible flow, four classes of forces act on our ship:
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item inertia force
+  \item gravity force (volume force)
+  \item friction force (surface force, shear stress)
+  \item pressure force (surface force, normal stress)
+\end{enumerate}
+
+Below we determine the force ratios and the requirements for dynamic similarity.
+
+\subsubsection*{Inertia forces}
+
+\margintitle{Inertia forces}
+Inertia forces may be expressed as mass times acceleration: $F_i = m\, a$. Mass is usually replaced by volume and density $m = \rho\, V$. As a first part of dynamic similarity, the ratio of inertia forces must be constant.
+\begin{equation}
+  \kappa_i = \frac{F_{iS}}{F_{iM}} = \frac{\rho_S\, V_S\, a_S}{\rho_M\, V_M\, a_M} = \frac{\rho_S}{\rho_M}\,\lambda^3\,\frac{\lambda}{\tau^2} = \frac{\rho_S}{\rho_M}\,\frac{\lambda^4}{\tau^2}
+  \label{eq:28-8}
+\end{equation}
+
+Whatever geometric scale and time scale have been chosen, if only inertia forces would act on a system, they would scale by the ratio of the fluid densities times $\lambda^4 / \tau^2$. Of course, whenever there are inertia forces, at least one other class of force will act too. Otherwise no accelerations could occur according to Newton's second law.
+
+\subsubsection*{Inertia and gravity forces}
+
+\margintitle{Gravity forces}
+The ratio of gravity forces $F_g = m\, g$ would be
+\begin{equation}
+  \kappa_g = \frac{F_{gS}}{F_{gM}} = \frac{\rho_S\, V_S\, g_S}{\rho_M\, V_M\, g_M} = \frac{\rho_S}{\rho_M}\,\frac{g_S}{g_M}\,\lambda^3
+  \label{eq:28-9}
+\end{equation}
+
+In most practical cases, gravitational acceleration at full and model scale will be the same: $g = g_S = g_M$. However, if you some day conduct experiments on the moon \dots
+
+\margintitle{Inertia and gravity forces}
+If \emph{both} inertia and gravity forces act, dynamic similarity requires that the force ratios $\kappa_i$ and $\kappa_g$ are equal. There can be only one force ratio. If $\kappa_i = \kappa_g$ then
+\[
+  \frac{\rho_S}{\rho_M}\,\frac{\lambda^4}{\tau^2} = \frac{\rho_S}{\rho_M}\,\frac{g_S}{g_M}\,\lambda^3
+\]
+or
+\begin{equation}
+  \tau^2 = \frac{g_M}{g_S}\,\lambda.
+  \label{eq:28-10}
+\end{equation}
+
+If $g = g_S = g_M$, time scale must be equal to the square root of the geometric scale
+\begin{equation}
+  \tau = \sqrt{\lambda}
+  \label{eq:28-11}
+\end{equation}
+
+Enforcing dynamic similarity of both inertia and gravity forces makes the time scale dependent on the geometric scale.
+
+The scale of velocities~(\ref{eq:28-6}) changes to
+\begin{equation}
+  \frac{v_S}{v_M} = \frac{\lambda}{\tau} = \frac{\lambda}{\sqrt{\lambda}} = \sqrt{\lambda} = \sqrt{\frac{L_S}{L_M}}
+  \label{eq:28-12}
+\end{equation}
+
+Considering the first and last terms in Equation~(\ref{eq:28-12}), we find the relation of \emph{corresponding velocities}
+\begin{equation}
+  \frac{v_S}{\sqrt{L_S}} = \frac{v_M}{\sqrt{L_M}}
+  \label{eq:28-13}
+\end{equation}
+
+\margintitle{Froude number}
+This relation was published by the French marine engineer Ferdinand Reech. However, Froude (1868) was the first to put it to practical use in ship model testing. If we include the ratio of gravitational acceleration in Equation~(\ref{eq:28-10}), we get
+\begin{equation}
+  \frac{v_S}{v_M} = \frac{\lambda}{\tau} = \frac{\lambda}{\sqrt{\dfrac{g_M}{g_S}\,\lambda}} = \sqrt{\frac{g_S\, L_S}{g_M\, L_M}}
+  \label{eq:28-14}
+\end{equation}
+or again combining the first and last terms
+\begin{equation}
+  \frac{v_S}{\sqrt{g_S\, L_S}} = \frac{v_M}{\sqrt{g_M\, L_M}}
+  \label{eq:28-15}
+\end{equation}
+
+This is obviously the definition of the Froude number $Fr$. Consequently, conducting model tests where the Froude number is equal for full scale ship and model ensures dynamic similarity of inertia and gravity forces (Froude similarity).
+
+In the case of Froude similarity, the velocity at model scale is obtained by dividing full scale velocity by the square root of the geometric scale (assuming equal $g = g_S = g_M$).
+\begin{equation}
+  v_M = \frac{v_S}{\sqrt{\lambda}} \qquad \text{and} \qquad v_S = v_M\sqrt{\lambda}
+  \label{eq:28-16}
+\end{equation}
+
+This velocity ratio is very practical. For example, with a typical geometric scale of $\lambda = 25$, a full scale ship speed of $10\text{ m/s}$ (almost $20\text{ kn}$) translates into a model speed of $2\text{ m/s}$. \emph{In cases where only inertia and gravity forces are relevant}, full scale forces $F_S$ are obtained from model scale forces $F_M$ by the following simple conversion:
+\begin{equation}
+  F_S = \frac{\rho_S}{\rho_M}\,\frac{g_S}{g_M}\,\lambda^3\, F_M \qquad \text{for purely inertia and gravity forces}
+  \label{eq:28-17}
+\end{equation}
+
+\subsubsection*{Inertia and friction forces}
+
+\margintitle{Friction forces}
+In real fluids a more or less noticeable friction force exists. Friction forces can be modeled as shear stress times wetted surface: $F_\nu = \mu\,\frac{\partial u}{\partial y}\, S$. Here, $\mu$ is the dynamic viscosity of the fluid and $\frac{\partial u}{\partial y}$ is the change in velocity perpendicular to the flow direction. Thus, the friction forces for ship and model form the ratio
+\begin{equation}
+  \kappa_\nu = \frac{F_{\nu S}}{F_{\nu M}} = \frac{\mu_S\,\dfrac{\partial u_S}{\partial y_S}\, S_S}{\mu_M\,\dfrac{\partial u_M}{\partial y_M}\, S_M} = \frac{\mu_S}{\mu_M}\,\frac{\dfrac{\lambda}{\tau}}{\lambda}\,\lambda^2 = \frac{\mu_S}{\mu_M}\,\frac{\lambda^2}{\tau}
+  \label{eq:28-18}
+\end{equation}
+
+\margintitle{Inertia and friction forces}
+Assuming inertia and friction forces are present, their respective force ratios must be equal to maintain dynamic similarity. For $\kappa_i = \kappa_\nu$ we get
+\begin{equation}
+  \frac{\rho_S}{\rho_M}\,\frac{\lambda^4}{\tau^2} = \frac{\mu_S}{\mu_M}\,\frac{\lambda^2}{\tau}
+  \label{eq:28-19}
+\end{equation}
+or by introducing the kinematic viscosity $\nu = \mu / \rho$
+\[
+  \frac{\lambda^2}{\tau} = \frac{\mu_S}{\rho_S}\,\frac{\rho_M}{\mu_M} = \frac{\dfrac{\mu_S}{\rho_S}}{\dfrac{\mu_M}{\rho_M}} = \frac{\nu_S}{\nu_M}
+\]
+
+Thus the necessary time scale is equal to
+\begin{equation}
+  \tau = \frac{\nu_M}{\nu_S}\,\lambda^2
+  \label{eq:28-20}
+\end{equation}
+
+In contrast to the similarity of combined inertia and gravity forces, the time scale is now proportional to the squared geometric scale.
+\begin{equation}
+  \frac{v_S}{v_M} = \frac{\lambda}{\tau} = \frac{\lambda}{\dfrac{\nu_M}{\nu_S}\,\lambda^2} = \frac{\nu_S}{\nu_M}\,\frac{1}{\lambda} = \frac{\nu_S}{\nu_M}\,\frac{L_M}{L_S}
+  \label{eq:28-21}
+\end{equation}
+
+This yields
+\begin{equation}
+  \frac{v_M\, L_M}{\nu_M} = \frac{v_S\, L_S}{\nu_S}
+  \label{eq:28-22}
+\end{equation}
+
+The Reynolds number $Re = v L / \nu$ governs the dynamic similarity of inertia and friction forces. Equal Reynolds number results in a very impractical velocity ratio. If model tests are conducted in the same fluid, i.e. $\nu_S = \nu_M$, model speed is equal to full scale speed times geometric scale
+\begin{equation}
+  v_M = \lambda\, v_S
+  \label{eq:28-23}
+\end{equation}
+
+For a geometric scale of $\lambda = 25$ and a ship speed of $10\text{ m/s}$, a model speed of $v_M = 250\text{ m/s}$ would be necessary to maintain dynamic similarity of inertia and friction forces. This is in the range of the cruising speed of a commercial airliner and very unlikely to be realized in a towing tank!
+
+\subsubsection*{Inertia, gravity, and friction forces}
+
+\margintitle{Inertia, gravitational and friction forces}
+Our ship resistance problem includes inertia, gravity, \emph{and} friction forces. In order to maintain dynamic similarity, the scales of all three classes of forces have to be equal:
+\begin{equation}
+  \kappa_i = \kappa_g = \kappa_\nu
+  \label{eq:28-24}
+\end{equation}
+
+The second part yields with $\kappa_g = \kappa_\nu$
+\begin{align}
+  \frac{\rho_S}{\rho_M}\,\frac{g_S}{g_M}\,\lambda^3 &= \frac{\mu_S}{\mu_M}\,\frac{\lambda^2}{\tau} \nonumber \\
+  \frac{g_S}{g_M}\,\lambda &= \frac{\nu_S}{\nu_M}\,\frac{1}{\tau} \label{eq:28-25}
+\end{align}
+
+We enforce similarity of inertia and gravitational forces by selecting the time scale proportional to the square root of the geometric scale -- see Equation~(\ref{eq:28-10}). This also leads to more practical model speeds. Substituting $\tau = \sqrt{\lambda\, g_M / g_S}$ in~(\ref{eq:28-25}) yields the condition
+\begin{equation}
+  \lambda\sqrt{\lambda} = \frac{\nu_S}{\nu_M}\,\frac{g_S}{g_M}
+  \label{eq:28-26}
+\end{equation}
+
+With $g_S = g_M$, kinematic viscosity of the model fluid must be
+\begin{equation}
+  \nu_M = \frac{\nu_S}{\lambda^{3/2}}
+  \label{eq:28-27}
+\end{equation}
+in order to maintain similarity of inertia, gravity, and friction forces. For a model scale of $\lambda = 25$, kinematic viscosity $\nu_M$ in the model test would have to be as small as $0.008\,\nu_S$, i.e. eight thousandths of the kinematic viscosity of seawater.
+
+A fluid with a significant smaller kinematic viscosity than water is mercury. Not that anyone would seriously consider filling a towing tank with this extremely dangerous substance, but let us play with some numbers. The ratio of kinematic viscosities of water $\text{H}_2\text{O}$ and mercury $\text{Hg}$ is $\dfrac{\nu_S}{\nu_M} = \dfrac{\nu_{\text{H}_2\text{O}}}{\nu_{\text{Hg}}} \approx 8$. The resultant model scale would be as small as $\sqrt{\lambda^3} = 8$ or $\lambda = 4$. Unfortunately, the models would still be way too large for common ship sizes and available test facilities.
+
+\margintitle{Partial dynamic similarity}
+In summary, we will not be able to conduct our ship resistance model test with complete dynamic similarity. We will have only \emph{partial dynamic similarity} for inertia and gravity forces. All friction force components measured in the model test will have to be carefully corrected for scale effects before they can be applied to the full scale ship. For this we make use of the ITTC 1957 model--ship correlation line, which allows as to \emph{compute} the frictional part of ship resistance.
+\begin{equation}
+  C_F = \frac{0.075}{\big[\log_{10}(Re) - 2\big]^2}
+  \tag{2.18}
+  \label{eq:2-18-b28}
+\end{equation}
+
+We apply this equation to the model as well as to the ship. Of course, the Reynolds numbers will be quite different.
+
+\subsubsection*{Inertia and pressure forces}
+
+\margintitle{Pressure forces}
+Remaining are the pressure forces which can be modeled as pressure times area $F_p = p\, S$. The ratio of pressure forces is
+\begin{equation}
+  \kappa_p = \frac{p_S\, S_S}{p_M\, S_M} = \frac{p_S}{p_M}\,\lambda^2
+  \label{eq:28-28}
+\end{equation}
+
+\margintitle{Inertia and pressure forces}
+Enforcing dynamic similarity for inertia and pressure forces requires $\kappa_i = \kappa_p$. Then
+\begin{align}
+  \frac{\rho_S}{\rho_M}\,\frac{\lambda^4}{\tau^2} &= \frac{p_S}{p_M}\,\lambda^2 \nonumber \\
+  \frac{p_S}{p_M} &= \frac{\rho_S}{\rho_M}\left(\frac{\lambda}{\tau}\right)^2 \label{eq:28-29}
+\end{align}
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig28-2-total-static-pressures}}
+  \caption{Relationship of total static pressures for model and full scale ship}
+  \label{fig:28-2}
+\end{figure}
+
+The ratio $\lambda / \tau$ is the the scale of velocities, i.e.
+\begin{align}
+  \frac{p_S}{p_M} &= \frac{\rho_S}{\rho_M}\,\frac{v_S^2}{v_M^2} \label{eq:28-30} \\[6pt]
+  \frac{p_S}{\frac{1}{2}\rho_S\, v_S^2} &= \frac{p_M}{\frac{1}{2}\rho_M\, v_M^2} \label{eq:28-31}
+\end{align}
+
+An Euler number or a dimensionless pressure coefficient $\overline{C}_P = 2p/(\rho v^2)$ can be used to characterize dynamic similarity for systems subject to inertia and pressure forces.
+
+\margintitle{Inertia, gravity and pressure forces}
+We already concluded that we cannot simultaneously attain dynamic similarity for inertia, gravity, and friction forces. What about the combination of inertia, gravity, and pressure forces? Again we choose the time scale according to Froude's law of similarity, i.e. $\tau = \sqrt{\lambda\, g_M / g_S}$. The required ratio of pressures becomes
+\begin{equation}
+  \frac{p_S}{p_M} = \frac{\rho_S}{\rho_M}\,\lambda
+  \label{eq:28-32}
+\end{equation}
+
+Is this possible? Figure~\ref{fig:28-2} compares the total static pressure for a depth $z_M$ related to a model and the corresponding depth $z_S$ of the full scale ship. Certainly $z_S / z_M = \lambda$. In this case the ratio of total static pressures yields
+\begin{equation}
+  \frac{p_S}{p_M} = \frac{p_A - \rho_S\, g\, z_S}{p_A - \rho_M\, g\, z_M} \neq \frac{\rho_S}{\rho_M}\,\lambda
+  \label{eq:28-33}
+\end{equation}
+
+Since the atmospheric pressure is equal for full scale ship and model, we do \emph{not} have the required dynamic similarity for the total pressures.
+
+However, pressure forces are the result of pressure differences. The atmospheric pressure acts equally on all parts of the ship surface above and below the waterline. Hence, its resultant force vanishes. Comparing only the hydrostatic pressures for model and full scale reveals that the necessary similarity for pressure differences is satisfied.
+\begin{equation}
+  \frac{\Delta p_S}{\Delta p_M} = \frac{-\rho_S\, g\, z_S}{-\rho_M\, g\, z_M} = \frac{\rho_S}{\rho_M}\,\lambda
+  \label{eq:28-34}
+\end{equation}
+
+As a consequence, we are able to maintain simultaneous dynamic similarity for inertia, gravity, and pressure forces.
+
+\margintitle{Cavitation}
+For some flow problems, similarity of absolute pressure is needed. \emph{Cavitation} is one of these flow phenomena. Cavitation occurs when the pressure in the fluid reaches the vapor pressure level. Water changes from liquid into gaseous phase forming bubbles with low pressure gas in the flow. The bubbles are transported with the flow and collapse when they reach areas of higher pressure. This process can destroy propellers, rudders, or any other material surface nearby.
+
+The inception of cavitation depends on the absolute pressure level. It is usually higher in the model than it is in the full scale ship, because we do not normally scale back the atmospheric pressure (equal for both). Therefore models appear cavitation free whereas the full scale vessel will show cavitation which can have significant effects on performance. To investigate this phenomenon, special towing tanks or circulating water tunnels are used that allow the atmospheric pressure above the water surface to be changed.
+
+\subsection{Summary}
+
+\margintitle{Summary}
+The discussion of the requirements for dynamic similarity discloses one of the greatest difficulties of marine model testing: \emph{We are unable to conduct our model tests under complete dynamic similarity.} Given the available conditions, we are not able to maintain similarity of friction forces. Elaborate procedures have been developed over the past 140 years to account for this deficiency. Although practical solutions have been found, you should always be aware of their limitations. Inertia, gravity, and pressure forces are modeled correctly -- within the limitations regarding geometric and kinematic similarity -- if the time scale is selected based on equal Froude numbers for full scale ship and model $Fr_M = Fr_S$.
+
+\section{Partial Dynamic Similarity}
+
+As we have learned in the previous section, full dynamic similarity is \emph{not} achievable in practical ship model testing. We are unable to satisfy the requirements of equal Froude number and equal Reynolds number at the same time. The lack of full dynamic similarity has severe consequences on our model testing procedures. To emphasize the problem we first look at the \emph{hypothetical} case of full dynamic similarity.
+
+\subsection{Hypothetical case: full dynamic similarity}
+
+\margintitle{Hypothetical full dynamic similarity}
+Assuming the requirements of geometric similarity and kinematic similarity are satisfied, a hypothetical full dynamic similarity is achieved when all force scales are equal:
+\begin{equation}
+  \kappa_i = \kappa_g = \kappa_f = \kappa_p
+  \label{eq:28-35}
+\end{equation}
+
+Putting Equation~(\ref{eq:28-35}) into words, the ratios of full scale to model scale forces have to be the same for all type of forces important to the problem at hand.
+\begin{equation}
+  \frac{F_{iS}}{F_{iM}} = \frac{F_{gS}}{F_{gM}} = \frac{F_{fS}}{F_{fM}} = \frac{F_{pS}}{F_{pM}}
+  \label{eq:28-36}
+\end{equation}
+
+Here, scales would have to be equal for inertia, gravity (representing body forces), frictional (representing surface forces due to viscous stress), and pressure force (representing surface forces due to normal pressure).
+
+\margintitle{Hypothetical full scale predictions}
+Making full scale predictions from model test results would be easy, \emph{if} we could have full dynamic similarity. Since all forces would scale the same way, the actual force scale could be derived from the physical force unit.
+\begin{equation}
+  \text{N} = \text{kg}\frac{\text{m}}{\text{s}^2} \qquad \longrightarrow \qquad \kappa = \frac{\rho_S}{\rho_M}\,\lambda^3\,\frac{\lambda}{\tau^2}
+  \label{eq:28-37}
+\end{equation}
+
+Applying -- for practical reasons -- the time scale that follows from similarity of inertia and gravity forces $\tau = \sqrt{\lambda}$ (follows from $Fr_S = Fr_M$) yields:
+\begin{equation}
+  \kappa = \frac{\rho_S}{\rho_M}\,\lambda^3
+  \label{eq:28-38}
+\end{equation}
+
+Therefore, all model scale forces would scale up to full scale like volumes ($\lambda^3$) multiplied by the scale of densities.
+\begin{equation}
+  \kappa_i = \kappa_g = \kappa_f = \kappa_p = \frac{\rho_S}{\rho_M}\,\lambda^3 \qquad \text{hypothetical}
+  \label{eq:28-39}
+\end{equation}
+
+\margintitle{Hypothetical full dynamic similarity example}
+Assume that we are testing a model of geometric scale $\lambda = 40$ in fresh water of density $\rho_M = 1000.0\text{ kg/m}^3$ under the condition that $Fr_M = Fr_S$. In the hypothetical case of full dynamics similarity, a drag force of $F_{DM} = 25.21\text{ N}$ measured at model scale would be equivalent to a full scale drag force of
+\begin{align*}
+  \frac{F_{DS}}{F_{DM}} &= \frac{\rho_S}{\rho_M}\,\lambda^3 \\
+  F_{DS} &= \frac{\rho_S}{\rho_M}\,\lambda^3 \cdot F_{DM} \\
+  F_{DS} &= \frac{1026.0}{1000.0}\,40^3 \cdot 25.21\text{ N} \\
+  &= 1\,655\,389.44\text{ N} = 1655.4\text{ kN}
+\end{align*}
+in salt water of density $\rho_S = 1026.0\text{ kg/m}^3$.
+
+\margintitle{Dimensionless coefficients}
+It is common practice to make experimental results dimensionless. The selection of an appropriate normalizing force is up to the user. In ship hydrodynamics forces are mostly normalized by dynamic pressure $1/2\rho v^2$ multiplied with the wetted surface at rest $S$. The result is a dimensionless drag coefficient:
+\begin{equation}
+  C_D = \frac{F_{DM}}{\frac{1}{2}\rho_M\, v_M^2\, S_M}
+  \label{eq:28-40}
+\end{equation}
+
+The coefficient would be the same for model and full scale vessel because with
+\begin{equation}
+  F_{DM} = C_D\,\frac{1}{2}\rho_M\, v_M^2\, S_M \qquad \text{and} \qquad F_{DS} = C_D\,\frac{1}{2}\rho_S\, v_S^2\, S_S
+  \label{eq:28-41}
+\end{equation}
+we get
+\begin{align}
+  \frac{F_{DS}}{F_{DM}} &= \frac{C_D\,\frac{1}{2}\rho_S\, v_S^2\, S_S}{C_D\,\frac{1}{2}\rho_M\, v_M^2\, S_M} \nonumber \\[4pt]
+  &= \frac{\rho_S}{\rho_M}\,\frac{v_S^2}{v_M^2}\,\frac{S_S}{S_M} \nonumber \\[4pt]
+  &= \frac{\rho_S}{\rho_M}\,\frac{\lambda^4}{\tau^2} \label{eq:28-42}
+\end{align}
+
+Again, assuming we performed the model tests under the condition of equal Froude number, the time scale is fixed to $\tau = \sqrt{\lambda}$. Substituting the time scale $\tau$ into Equation~(\ref{eq:28-42}) results in
+\begin{equation}
+  \frac{F_{DS}}{F_{DM}} = \frac{\rho_S}{\rho_M}\,\lambda^3
+  \label{eq:28-43}
+\end{equation}
+which is the force scale factor~(\ref{eq:28-39}) we derived above.
+
+Consequently, dimensionless coefficients would apply to both model and full scale, if the quantities (forces) could satisfy the conditions of full dynamic similarity.
+
+\subsection{Real world: partial dynamic similarity}
+
+As we have pointed out in the previous section, we cannot achieve full dynamic similarity. Conducting experiments under the requirement of equal Froude number achieves dynamic similarity for inertia, gravity, and pressure forces, but not for friction forces.
+\begin{align}
+  \kappa &= \kappa_i = \kappa_g = \kappa_p \label{eq:28-44} \\
+  \kappa &\neq \kappa_f \label{eq:28-45}
+\end{align}
+
+This complicates ship model testing tremendously. The dimensionless total calm water resistance coefficient
+\begin{equation}
+  C_{TM} = \frac{R_{TM}}{\frac{1}{2}\rho_M\, v_M^2\, S_M}
+  \label{eq:28-46}
+\end{equation}
+cannot be applied to the full scale vessel without further corrections.
+\begin{equation}
+  C_{TS} \neq C_{TM}
+  \label{eq:28-47}
+\end{equation}
+
+\subsection{Froude's hypothesis revisited}
+
+\margintitle{Froude's hypothesis}
+William Froude was the first to come up with a practical solution to the scaling problem (Froude, 1872). He postulated that the resistance has to be divided into two parts:
+\begin{equation}
+  R_T = R_R + R_F
+  \label{eq:28-48}
+\end{equation}
+or in dimensionless form
+\begin{equation}
+  C_T = C_R + C_F
+  \label{eq:28-49}
+\end{equation}
+
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=6pt]
+  \item \margintitle{Residuary resistance}The first part contains the forces with full dynamic similarity if the tests are carried out for corresponding speeds which is equivalent to equal Froude number with $g_S = g_M$.
+  \begin{equation}
+    \frac{v_S}{\sqrt{L_S}} = \frac{v_M}{\sqrt{L_M}}
+    \label{eq:28-50}
+  \end{equation}
+  This resistance part became known as the residuary resistance $R_R$. Its dimensionless coefficient applies to both model and full scale vessel:
+  \begin{equation}
+    C_R = \frac{R_{RM}}{\frac{1}{2}\rho_M\, v_M^2\, S_M} = C_{RM} = C_{RS}
+    \label{eq:28-51}
+  \end{equation}
+
+  \item \margintitle{Frictional resistance}The second part is the frictional resistance $R_F$ which is a function of the Reynolds number. Since Reynolds numbers for ship and model are different $Re_S \neq Re_M$, viscous forces are not dynamically similar. The frictional resistance coefficient will differ for model and full scale vessel. Consequently, a method is needed to scale the model test results.
+\end{enumerate}
+
+At model scale the total resistance $R_{TM}$ is measured and used to find the residuary resistance coefficient $C_R$ which applies to both the model and the full scale vessel:
+\begin{equation}
+  C_R = C_{TM} - C_{FM}
+  \label{eq:28-52}
+\end{equation}
+
+The full scale resistance coefficient is derived by summing up the residuary resistance, the frictional resistance (full scale), and some more or less empirical corrections:
+\begin{equation}
+  C_{TS} = C_R + C_{FS} + \text{corrections}
+  \label{eq:28-53}
+\end{equation}
+
+For this procedure to work, we need a method to derive frictional resistance coefficients $C_F$ for the model and the full scale vessel. They cannot be directly measured with the ship model. Froude determined a curve for $C_F$ experimentally by testing flat plates of different sizes and roughness. Nowadays we employ the ITTC 1957 model--ship correlation line~(\ref{eq:2-18-b28}).
+
+\margintitle{Improving dynamic similarity}
+Froude knew that his hypothesis was flawed because the residuary resistance still contains the viscous pressure resistance $R_{VP}$. Since $R_{VP}$ is influenced by the viscosity of the fluid it depends at least somewhat on the Reynolds number. Therefore, the residuary resistance $C_R$ coefficient does not reflect full dynamic similarity.
+
+The ITTC introduced the form factor $k$ to eliminate most of the viscous effects from the force determined under Froude similarity. The dynamically similar force is the wave resistance.
+\begin{equation}
+  C_W = C_{TM} - (1 + k)C_{FM}
+  \label{eq:28-54}
+\end{equation}
+
+This is better in theory but still hard to accomplish in practice, because accurate determination of the form factor is difficult. We will study the procedures recommended by the ITTC in the following chapter.
+
+\subsection*{References}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Froude, W. (1868). Observations and suggestions on the subject of determining by experiment the resistance of ships. Correspondence with the British Admiralty. Published in \emph{The Papers of William Froude}, A.D. Duckworth, The Institution of Naval Architects, London, United Kingdom, pp.~120--128, 1955.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Froude, W. (1872). Experiments on surface-friction experienced by a plane moving through water. Read before the British Association for the Advancement of Science at Brighton. Published in \emph{The Papers of William Froude}, A.D. Duckworth, The Institution of Naval Architects, London, United Kingdom, pp.~138--147, 1955.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+ITTC (2011). \emph{Ship models}. International Towing Tank Conference, Recommended Procedures and Guidelines 7.5-01-01-01. Revision~3.\par}
+
+\section*{Self Study Problems}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Provide definitions of Froude and Reynolds number (according to the ITTC).
+  \item What is the greatest difficulty in marine model testing?
+  \item Under the assumption of equal Froude number for model and full scale vessel, how do the following quantities scale if the scale of the model is $\lambda = L_S / L_M = 50$?
+  \begin{enumerate}[label=(\alph*), leftmargin=1.8em, itemsep=2pt]
+    \item velocity $v_S / v_M = ?$
+    \item acceleration $a_S / a_M = ?$
+    \item force $F_S / F_M = ?$
+    \item torque $Q_S / Q_M = ?$
+    \item wave period $T_S / T_M = ?$
+    \item wave frequency $\omega_S / \omega_M = ?$
+  \end{enumerate}
+\end{enumerate}
+
+\end{document}

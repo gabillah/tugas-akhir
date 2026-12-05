@@ -1,0 +1,184 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{18}
+\babSetup
+
+\setcounter{chapter}{17}
+\chapter{Viscous Pressure Resistance}
+\hdrBab{18}
+
+The ideal flow assumption used in potential theory is useful in a number of cases. However, as d'Alembert's paradox (Section 17.4) expresses, potential theory is incapable of predicting the total resistance of a body. Even if we include the frictional resistance caused by the shear stresses in the boundary layer (Chapter 13), the result will not match experimental drag data. What is missing is the displacement effect of the boundary layer onto the exterior flow. The displacement effect changes the pressure distribution around a hull, which results in the viscous pressure resistance. In some cases, especially for blunt bodies, flow separation may amplify the effect.
+
+\section*{Learning Objectives}
+At the end of this chapter students will be able to:
+\begin{itemize}
+  \item illustrate the effects of a boundary layer on the external flow
+  \item discuss viscous pressure resistance
+  \item recognize flow separation
+\end{itemize}
+
+\section{Displacement Effect of Boundary Layer}
+\margintitle{Displacement effect}
+The viscosity of the fluid results in the frictional resistance. In addition, the resulting boundary layer also affects the exterior flow. Since the fluid in the boundary layer is slowed down by friction, less mass is flowing through the boundary layer per unit time compared to a hypothetical inviscid fluid flow. The displacement thickness $\delta_1$, introduced in Chapter 11, quantifies this effect.
+
+The flow outside of the boundary layer is pushed away from the hull (Figure~\ref{fig:18-1}). Due to this displacement effect, the body appears to be thicker for the exterior flow than its actual structural dimensions. Since the boundary layer thickness grows from bow to stern, the aft ship is more affected than the bow.
+
+The outer limit of the boundary layer is defined as the position off the hull surface, where local velocity reaches the undisturbed exterior (inviscid) flow speed. As noted before, the curve marking the boundary layer thickness (dashed line in Figure~\ref{fig:18-1}) is not a streamline of the flow, and neither is the solid line marking the displacement effect. However, the displacement effect boundary may be interpreted as a streamline for a hypothetical, inviscid flow which would have the same mass flow properties as the actual viscous flow. This imaginary streamline extends the hull aft beyond the actual physical surface with significant effects on the pressure distribution around the hull.
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\columnwidth]{\subfix{figure/fig18-1-displacement-effect}}
+  \caption{The displacement effect of a boundary layer changes the effective hull shape}
+  \label{fig:18-1}
+\end{figure}
+
+\margintitle{Change in pressure distribution}
+In our studies of potential (inviscid) flow around a cylinder, we found stagnation points at the front and back side of the body. This applies to other geometries submerged in an ideal fluid. The pressure coefficient takes the value $C_p = 1$ at stagnation points. The pressure forces on front and back side are equal but act in opposite directions. As a consequence, the resulting pressure force vanishes in the flow direction if the fluid is considered inviscid (d'Alembert's paradox). This hypothetical case is depicted at the top of Figure~\ref{fig:18-2}.
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\columnwidth]{\subfix{figure/fig18-2-viscous-pressure-distribution}}
+  \caption{The effect of viscous flow on the pressure distribution}
+  \label{fig:18-2}
+\end{figure}
+
+\margintitle{Viscous pressure resistance}
+In a real fluid, only the stagnation point at the bow remains. The aft stagnation point has vanished due to the displacement effect of the boundary layer. Therefore, the pressure remains lower there compared to the ideal flow case. High pressure at the bow (stagnation point) and lower pressure at the stern create a net force which acts against the body's forward motion. We call this force the viscous pressure resistance. Like other resistance components, the viscous pressure resistance cannot be measured directly. In theory, the pressure distribution over the hull may be measured, but we still would be unable to separate the contribution of the displacement effect from other flow features like, for instance, the ship generated waves.
+
+\margintitle{Function of Reynolds number}
+As the name suggests, viscous pressure resistance $R_{VP}$ is a consequence of the viscosity of fluid. Therefore, it must be dependent on the Reynolds number $Re$. Despite this fact, William Froude knowingly included $R_{VP}$ in the residuary resistance which we assume to be independent of the Reynolds number and to be solely a function of the Froude number $C_R(Fr)$. Without a practical means of determining $R_{VP}$, Froude had little choice.
+
+\margintitle{Form factor}
+The recommended procedures of the International Towing Tank Conference (ITTC, \url{http://www.ittc.info}) encapsulate the viscous pressure resistance in the form factor $k$ (Gross, 1975). The major component of viscous resistance for model and full scale vessel is the flat plate equivalent frictional resistance, represented by the ITTC 1957 model--ship correlation coefficient $C_F$.
+\begin{align}
+  C_{VM} &= (1 + k)\, C_{FM} & &\text{model} \label{eq:18-1} \\
+  C_{VS} &= (1 + k)\, C_{FS} + \Delta C_F & &\text{ship} \label{eq:18-2}
+\end{align}
+
+The portion $k C_F$ captures the viscous pressure resistance and other three-dimensional effects. The same form factor is used for model and ship. $\Delta C_F$ is the roughness correction which is applied only to the full scale vessel because models are considered hydrodynamically smooth.
+
+Prohaska (1966) proposed a method to determine the form factor from model tests (see Section 29.3 for details). It is considered the most reliable procedure available. However, the uncertainty of results is still high. Several formulas have been proposed to estimate the form factor $k$. Unfortunately, neither of them is universal nor does their use significantly improve the resistance prediction from model tests (Gross, 1975). One of the simpler formula has been presented by Watanabe (1973):
+\begin{equation}
+  k = -0.095 + \frac{25.6\, C_B}{\left(\dfrac{L_{WL}}{B}\right)^2 \sqrt{\dfrac{B}{T}}}
+  \label{eq:18-3}
+\end{equation}
+
+$C_B$ is the block coefficient, $B$ the molded beam, $T$ the molded draft, and $L_{WL}$ the length in the waterline. Granville (1974) derived a formula based on Schoenherr's friction line. The following version of Granville's formula has been corrected for use with the ITTC 1957 model--ship correlation line (Gross, 1975).
+\begin{equation}
+  k = -0.03 + 32.8\, \frac{C_B^2}{\left(\dfrac{L_{WL}}{B}\right)^2 \left(\dfrac{B}{T}\right)}
+  \label{eq:18-4}
+\end{equation}
+
+Unfortunately, the correlation of form factors derived from Equations~\eqref{eq:18-3} and \eqref{eq:18-4} with results from model tests is poor (Gross, 1975).
+
+Grigson (2000) defines a regression formula specifically for usage with his friction line Equation (13.30).
+\begin{align}
+  k &= 0.028 + 3.30 \left[ \frac{S}{(L_{WL})^2} \sqrt{C_B \frac{B}{L_{WL}}} \right] \label{eq:18-5} \\
+    &\qquad \text{use only in conjunction with Equation (13.30)} \nonumber
+\end{align}
+
+Additional formulas are available in more recent methods for resistance estimates which use a form factor (see e.g. Chapter 50).
+
+\section{Flow Separation}
+\margintitle{Separation point}
+Friction within the fluid, especially at the wall, causes a continuous loss of momentum. The fluid particles slow down in the boundary layer and the boundary layer grows in thickness. Except for turbulent fluctuations, the flow maintains the direction of the external flow and follows the body contour. The velocity profile across the boundary layer has a positive gradient $\partial u / \partial y > 0$ at the wall (Figure~\ref{fig:18-3}). However, the gradient diminishes due to the continuous loss of momentum. Eventually, the velocity profile has a zero gradient perpendicular to the wall: $\partial u / \partial y = 0$. This condition marks the separation point. Just downstream of the separation point the fluid flows in the opposite direction (back flow). Further downstream we encounter a confused flow field with large and small eddies.
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\columnwidth]{\subfix{figure/fig18-3-velocity-profiles-separation}}
+  \caption{Velocity profiles within the boundary layer near a separation point}
+  \label{fig:18-3}
+\end{figure}
+
+Ludwig Prandtl's boundary layer theory provided the first theory capable of explaining the phenomenon of separation and a method to estimate the location of the separation point. However, the estimates are not necessarily accurate because the boundary layer is no longer thin at the separation point, which violates the basic assumption of Prandtl's boundary layer theory.
+
+It should be emphasized that flow separation does not occur on a well designed ship hull. If at all, ships with high block coefficients, like tankers and bulk carriers, may encounter small areas of flow separation at the stern. Blunt objects like spheres, cylinders, or foils at high angles of attack will suffer from flow separation.
+
+\margintitle{Pressure distribution in ideal and viscous flow}
+We study the effect of the boundary layer and flow separation on the pressure distribution around a cylinder. Figure~\ref{fig:18-4}(a) compares the pressure coefficient derived for inviscid flow
+\begin{equation}
+  C_p = 1 - 4 \sin^2(\varphi) \qquad (r = R) \tag{17.33}
+\end{equation}
+with typical experimental results for laminar viscous flow and turbulent viscous flow. $\varphi$ is the position angle with respect to the positive $x$-axis. The results for turbulent flow ($Re = 10^7$, marked with $\blacksquare$) match the ideal flow results pretty well, except for the backside of the cylinder where the pressure coefficient does not rise back to the level $+1$ of a stagnation point. Instead, it levels off at a roughly constant value. The root cause is the displacement effect of the boundary layer, augmented by flow separation.
+
+\setcounter{figure}{3}
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[b]{0.55\columnwidth}
+    \centering
+    \includegraphics[width=\textwidth]{\subfix{figure/fig18-4a-pressure-distribution}}
+    \caption{Typical pressure distributions over one side of a cylinder for inviscid flow as well as laminar and turbulent viscous flow}
+    \label{fig:18-4a}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.42\columnwidth}
+    \centering
+    \includegraphics[width=\textwidth]{\subfix{figure/fig18-4b-pressure-forces}}
+    \caption{Resulting pressure forces for inviscid flow and turbulent viscous flow}
+    \label{fig:18-4b}
+  \end{subfigure}
+  \caption{Comparison of pressure and forces acting on a cylinder in inviscid and viscous flow}
+  \label{fig:18-4}
+\end{figure}
+
+\margintitle{Viscous pressure resistance of cylinder}
+Figure~\ref{fig:18-4}(b) compares the pressure force distributions on the cylinder surface for ideal flow and turbulent viscous flow. For the latter, the pressure force distribution is no longer symmetric with respect to the $y$-axis. Both, front and back, feature differential pressure forces $\mathrm{d}\underline{F}_p$ which point in flow direction (against the movement of the cylinder) and result in the viscous pressure resistance $R_{VP}$.
+
+\margintitle{Turbulent flow separation}
+The pressure distribution for laminar flow in Figure~\ref{fig:18-4}(a) ($Re = 10^5$, marked with $\star$) shows little resemblance to the potential flow pressure coefficient (solid line). This is the result of early flow separation and typically results in a higher drag coefficient compared with the turbulent flow case. At first glance, this is surprising because wall friction is higher for turbulent flow. However, momentum in the turbulent boundary layer is replenished through energy exchange with the exterior flow, allowing it to stay attached longer and recover more of the pressure compared with the laminar boundary layer. This is depicted in Figure~\ref{fig:18-5}(a). The separation points are on the back side of the cylinder and the region of separated flow is comparatively small. The exact locations of the separation points depend on a number of factors: Reynolds number, preturbulence of the flow, surface roughness, and others.
+
+\setcounter{figure}{4}
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[b]{0.48\columnwidth}
+    \centering
+    \includegraphics[width=\textwidth]{\subfix{figure/fig18-5a-turbulent-separation}}
+    \caption{Turbulent boundary layer flow around a cylinder with delayed separation}
+    \label{fig:18-5a}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.48\columnwidth}
+    \centering
+    \includegraphics[width=\textwidth]{\subfix{figure/fig18-5b-laminar-separation}}
+    \caption{Laminar boundary layer flow around a cylinder with early separation}
+    \label{fig:18-5b}
+  \end{subfigure}
+  \caption{Comparison of turbulent and laminar boundary layer flow around a cylinder}
+  \label{fig:18-5}
+\end{figure}
+
+\margintitle{Laminar flow separation}
+The laminar flow case is shown in Figure~\ref{fig:18-5}(b). It lacks energy exchange with the exterior flow. Thus, laminar flow reaches the condition $\partial u / \partial y = 0$ for separation earlier. In Figure~\ref{fig:18-5}(b) separation occurs even before the maximum width of the body. A large area of separated flow is created and, as a consequence, even less of the pressure is recovered, causing a high viscous pressure resistance (Figure~\ref{fig:18-4}(a)).
+
+As discussed in Chapter 13, boundary layers of ships are turbulent due to the high Reynolds numbers. Ship models use a trip wire, studs, or a strip of sand to trigger the laminar--turbulent transition of the boundary layer. This not only ensures that the boundary layer of the model is mostly turbulent, it also prevents the unwanted effects of possible laminar flow separation.
+
+\subsection*{References}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Granville, P. (1974). Progress in the analysis of the viscous resistance of surface ships. Technical Report SPD 581-01, Naval Ship Research and Development Center (NSRDC).\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Grigson, C. (2000). A planar friction algorithm and its use in analysing hull resistance. In \textit{Transactions of The Royal Institution of Naval Architects (RINA)}, volume 142, pages 76--115. The Royal Institution of Naval Architects.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Gross, A. (1975). Form factor. In \textit{Proceedings of the 14\textsuperscript{th} ITTC}, pages 576--590, Ottawa, Canada. International Towing Tank Conference. Report of the Performance Committee, Appendix 4.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Prohaska, C. (1966). A simple method for the evaluation of the form factor and the low speed wave resistance. In \textit{Proceedings of the 11\textsuperscript{th} ITTC}, pages 65--66, Tokyo, Japan. International Towing Tank Conference. Resistance Session, Written Contributions.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Watanabe, K. (1973). Note to the Performance Committee. International Towing Tank Conference.\par}
+
+\section*{Self Study Problems}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item What is the main cause of the viscous pressure resistance of a ship?
+  \item Sketch how the pressure distribution around a cylinder in a viscous fluid deviates from the ideal flow case.
+  \item Golf balls with dimples fly about 30\% farther than experimental smooth golf balls. Based on your knowledge of laminar and turbulent flow separation, discuss why a golf ball with dimples flies farther than a perfectly smooth golf ball.
+  \item How does flow separation increase the resistance of a blunt body?
+\end{enumerate}
+
+\end{document}

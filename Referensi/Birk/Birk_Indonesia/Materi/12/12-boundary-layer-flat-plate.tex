@@ -1,0 +1,548 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{12}
+\babSetup
+
+\setcounter{chapter}{11}
+\chapter{Lapisan Batas pada Pelat Datar}
+\hdrBab{12}
+
+Pada bab-bab sebelumnya telah diturunkan persamaan kekekalan massa dan momentum yang disederhanakan untuk menggambarkan aliran di dalam lapisan batas yang tipis. Di sini, persamaan-persamaan tersebut diselesaikan untuk kasus khusus pelat datar. Penyelesaian pendekatan ini memberikan taksiran untuk ketebalan lapisan batas, ketebalan perpindahan (displacement thickness), ketebalan momentum, serta tegangan geser dinding yang sangat penting. Kita juga menurunkan koefisien gesek pelat datar untuk aliran laminar. Penyelesaian untuk aliran turbulen akan disajikan pada bab berikutnya.
+
+\section*{Tujuan Pembelajaran}
+Pada akhir bab ini mahasiswa diharapkan mampu:
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item menyelesaikan persoalan aliran lapisan batas
+  \item menafsirkan hasil-hasil dari teori lapisan batas
+  \item memahami asal-usul koefisien gesek pelat datar
+\end{itemize}
+
+\section{Persamaan Lapisan Batas untuk Pelat Datar}
+
+\margintitle{Pelat datar}
+Tinjau aliran yang melalui sebuah pelat datar dengan panjang $L$ dan lebar $b$ (Gambar~\ref{fig:12-1}), dengan lebar pelat diukur pada arah-$z$ yang tidak tampak pada gambar. Aliran datang bersifat seragam pada arah-$x$ positif dengan kecepatan konstan $u_0$ (aliran sejajar). Seperti biasa, ketebalan lapisan batas pada Gambar~\ref{fig:12-1} digambarkan jauh lebih besar dari ukuran sebenarnya.
+
+\margintitle{Kecepatan luar konstan}
+Pelat datar tidak memaksa fluida untuk mengubah arah lintasannya. Oleh karena itu, laju aliran luar $u_e = u_0$ akan tetap dipertahankan di seluruh daerah di luar lapisan batas.
+\begin{equation}
+  u_e = u_0 = \text{konst.} \qquad \text{atau} \qquad \frac{\partial u_e}{\partial x} = 0 \qquad \text{untuk } y > \delta(x)
+  \label{eq:12-1}
+\end{equation}
+
+Asumsi ini tidak sepenuhnya tepat. Pada bab sebelumnya kita telah mempelajari bahwa lapisan batas memiliki efek perpindahan. Hal ini juga terjadi pada pelat sehingga aliran luar seolah-olah menghadapi suatu `benda' dengan ketebalan berhingga yang akan meningkatkan laju aliran luar. Namun, karena lapisan batas sangat tipis dan jauh lebih kecil dibandingkan panjang pelat, peningkatan kecepatan luar ini sangat kecil sehingga asumsi $u_0 = \text{konst.}$ dapat dibenarkan.
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig12-1-laminar-boundary-layer}}
+  \caption{Lapisan batas laminar sepanjang pelat datar}
+  \label{fig:12-1}
+\end{figure}
+
+\margintitle{Tekanan konstan sepanjang pelat}
+Dengan hilangnya turunan terhadap $x$ dari kecepatan aliran luar, turunan tekanan juga harus bernilai nol sebagai konsekuensi dari persamaan Bernoulli (11.41).
+\[
+  \frac{\partial p}{\partial x} = -\rho\,u_e\,\frac{\partial u_e}{\partial x} = 0 \qquad \text{untuk pelat datar}
+\]
+
+Dengan demikian, untuk pelat datar, tekanan bernilai konstan sepanjang maupun melintasi lapisan batas ($\partial p/\partial x = 0 \wedge \partial p/\partial y = 0$), dengan kondisi yang kedua merupakan salah satu kesimpulan dari persamaan lapisan batas (10.28).
+
+\margintitle{Persamaan tegangan geser dinding}
+Pemanfaatan penyederhanaan ini memungkinkan kita menghilangkan suku terakhir pada Persamaan (11.53) untuk tegangan geser dinding. Dengan $u_e(x) = u_0 = \text{konst.}$ dan $\partial u_0/\partial x = 0$, diperoleh:
+\[
+  \tau_w(x) = \frac{\partial}{\partial x}\!\left(\rho\,u_0^2\,\Theta\right) + \rho\,u_0\,\underbrace{\frac{\partial u_0}{\partial x}}_{=\,0}\,\delta_1
+\]
+
+Dengan mengeluarkan rapat massa konstan $\rho$ dan kuadrat kecepatan aliran $u_0$ dari suku pertama di ruas kanan, diperoleh hubungan antara tegangan geser dinding $\tau_w$ dan ketebalan momentum $\Theta$.
+\begin{equation}
+  \tau_w(x) = \rho\,u_0^2\,\frac{\partial \Theta}{\partial x}
+  \label{eq:12-2}
+\end{equation}
+
+Kita mengganti $\Theta$ dengan integral definisinya.
+\begin{equation}
+  \tau_w(x) = \rho\,u_0^2\,\frac{\partial}{\partial x}\int_{0}^{\delta(x)} \frac{u}{u_0}\left(1 - \frac{u}{u_0}\right)\mathrm{d}y
+  \label{eq:12-3}
+\end{equation}
+
+Penyelesaian Persamaan~(\ref{eq:12-3}) ditentukan oleh distribusi kecepatan tak berdimensi $u/u_0$ sepanjang ketebalan lapisan batas. Bahkan, kita dapat menetapkan distribusi kecepatan terlebih dahulu dan menggunakannya untuk memperoleh ungkapan bagi ketebalan lapisan batas $\delta$ yang belum diketahui, yang menjadi batas atas integral tersebut. Distribusi kecepatan yang sesuai dapat diperoleh dari hasil pengukuran.
+
+\section{Profil Kecepatan Tak Berdimensi}
+
+\margintitle{Bentuk profil kecepatan diasumsikan tetap sebangun}
+Berdasarkan pengamatannya, Prandtl mengemukakan bahwa bentuk dasar distribusi kecepatan secara hampiran tetap sama untuk posisi $x$ yang semakin besar di sepanjang lapisan batas. Profil tersebut hanya mengalami peregangan pada arah-$y$ sebagaimana ditunjukkan pada Gambar~\ref{fig:12-1}. Apabila suatu persamaan sederhana untuk distribusi kecepatan dapat diturunkan dari hasil pengukuran, Persamaan~(\ref{eq:12-3}) dapat diselesaikan untuk memperoleh tegangan geser dinding. Sebuah contoh akan memperjelas hal ini.
+
+\margintitle{Profil kecepatan parabolik}
+Misalkan distribusi kecepatan dapat digambarkan dengan cukup baik oleh sebuah parabola. Bentuk ini merupakan salah satu dari beberapa bentuk yang dapat digunakan.
+\begin{equation}
+  \frac{u}{u_0} = \bar{a} + \bar{b}\,y + \bar{c}\,y^2
+  \label{eq:12-4}
+\end{equation}
+
+Perlu diperhatikan bahwa rumus sederhana seperti Persamaan~(\ref{eq:12-4}) hanya berlaku untuk lapisan batas dengan aliran laminar. Distribusi kecepatan dalam lapisan batas turbulen jauh lebih rumit (lihat bab berikutnya).
+
+\margintitle{Koordinat tak berdimensi}
+Selanjutnya, perlu ditentukan nilai yang tepat untuk koefisien $\bar{a}$, $\bar{b}$, dan $\bar{c}$ dalam Persamaan~(\ref{eq:12-4}). Untuk menyederhanakan langkah ini, kita perkenalkan koordinat-$y$ tak berdimensi $\eta$.
+\begin{equation}
+  \eta = \frac{y}{\delta(x)} \qquad \text{atau} \qquad y = \eta\,\delta(x)
+  \label{eq:12-5}
+\end{equation}
+
+Nilai $\eta$ bertambah dari nol di dinding hingga bernilai satu di tepi lapisan batas (Gambar~\ref{fig:12-1}). Kita mengganti koordinat-$y$ pada Persamaan~(\ref{eq:12-4}) dengan $\eta$.
+\begin{align}
+  \frac{u}{u_0} &= \bar{a} + \bar{b}\,y + \bar{c}\,y^2 \nonumber\\
+                &= a + \bar{b}\,\eta\,\delta + \bar{c}\,\eta^2\,\delta^2 \nonumber\\
+                &= a + b\,\eta + c\,\eta^2
+  \label{eq:12-6}
+\end{align}
+
+Koefisien-koefisien baru $a$, $b$, dan $c$ adalah
+\[
+  a = \bar{a} \qquad\qquad b = \bar{b}\,\delta \qquad\qquad c = \bar{c}\,\delta^2
+\]
+
+\margintitle{Pencocokan profil dengan kondisi batas}
+Dengan koefisien $a$, $b$, dan $c$, profil kecepatan yang diasumsikan dapat disesuaikan terhadap kondisi batas spesifik dari persoalan aliran yang dihadapi. Diperlukan tiga syarat untuk menentukan ketiga koefisien tersebut:
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=2pt]
+  \item Berdasarkan asumsi dasar lapisan batas (lihat halaman 114), fluida melekat pada permukaan pelat.
+  \item Selain itu, kecepatan aliran $u$ meningkat dari nol hingga mencapai laju aliran luar melintasi lapisan batas.
+  \item Di tepi lapisan batas, turunan melintang dari $u$ bernilai nol, artinya kecepatan tetap konstan di luar lapisan batas.
+\end{enumerate}
+
+Secara matematis, hal ini menghasilkan sistem persamaan berikut. Kondisi batas tanpa slip (no-slip) di dinding mensyaratkan:
+\begin{equation}
+  \text{untuk } y = 0 : \quad u = 0 \qquad \text{atau untuk } \eta = 0 : \quad \frac{u}{u_0} = 0
+  \label{eq:12-7}
+\end{equation}
+
+Pada tepi luar lapisan batas kita terapkan:
+\begin{align}
+  \text{untuk } y = \delta &: \quad u = u_0 \qquad \text{atau untuk } \eta = 1 : \quad \frac{u}{u_0} = 1 \label{eq:12-8}\\
+  \text{juga untuk } y = \delta &: \quad \frac{\partial u}{\partial y} = 0 \qquad \text{atau untuk } \eta = 1 : \quad \frac{\partial}{\partial \eta}\!\left(\frac{u}{u_0}\right) = 0 \label{eq:12-9}
+\end{align}
+
+\margintitle{Koefisien $a$}
+Dari Persamaan~(\ref{eq:12-6}) dan kondisi batas pertama~(\ref{eq:12-7}), diperoleh nilai untuk koefisien $a$:
+\begin{equation}
+  \text{dari} \quad \left.\frac{u}{u_0}\right|_{\eta=0} = 0 \quad \text{diperoleh} \quad a + b\cdot 0 + c\cdot 0^2 = 0 \quad \text{dan} \quad a = 0
+  \label{eq:12-10}
+\end{equation}
+
+Jelas bahwa bagian sumbu-$y$ dari distribusi kecepatan harus bernilai nol, karena jika tidak, kondisi tanpa slip akan dilanggar.
+
+\margintitle{Koefisien $b$ dan $c$}
+Kondisi batas kedua, Persamaan~(\ref{eq:12-8}), memberikan hubungan antara koefisien $b$ dan $c$.
+\begin{equation}
+  \text{dari} \quad \left.\frac{u}{u_0}\right|_{\eta=1} = 1 \quad \text{diperoleh} \quad \not{a} + b\cdot 1 + c\cdot 1^2 = 1 \quad \text{dan} \quad b + c = 1
+  \label{eq:12-11}
+\end{equation}
+
+Tentu saja, di sini kita memanfaatkan fakta bahwa koefisien $a$ sama dengan nol.
+
+Dari kondisi batas ketiga, Persamaan~(\ref{eq:12-9}), kita menurunkan ungkapan kedua yang menghubungkan $b$ dan $c$. Turunan profil kecepatan terhadap $\eta$ adalah
+\begin{equation}
+  \frac{\partial}{\partial \eta}\!\left(\frac{u}{u_0}\right) = \frac{\partial}{\partial \eta}\!\left(a + b\eta + c\eta^2\right) = b + 2c\,\eta
+  \label{eq:12-12}
+\end{equation}
+
+Menyamakannya dengan nol di tepi lapisan batas menghasilkan:
+\begin{equation}
+  \left.\frac{\partial}{\partial \eta}\!\left(\frac{u}{u_0}\right)\right|_{\eta=1} = 0 \qquad \text{atau} \qquad b + 2c\cdot 1 = 0
+  \label{eq:12-13}
+\end{equation}
+
+Kita memperoleh bahwa
+\begin{equation}
+  b = -2c
+  \label{eq:12-14}
+\end{equation}
+
+Menyubstitusikan hasil~(\ref{eq:12-14}) ke dalam syarat~(\ref{eq:12-11}) menghasilkan
+\[
+  c = -1 \qquad \text{dan} \qquad b = 2
+\]
+
+\margintitle{Profil kecepatan tak berdimensi}
+Dengan demikian, profil kecepatan tak berdimensi di dalam lapisan batas didefinisikan sebagai
+\begin{equation}
+  \frac{u}{u_0} = 2\eta - \eta^2
+  \label{eq:12-15}
+\end{equation}
+
+Penting untuk dicatat bahwa meskipun Persamaan~(\ref{eq:12-15}) memenuhi kondisi-kondisi batas teori lapisan batas, kita hanya mengasumsikan bahwa persamaan tersebut merepresentasikan pendekatan yang realistis terhadap distribusi kecepatan sesungguhnya. Pendekatan-pendekatan lain yang berguna diberikan sebagai soal belajar mandiri. Dengan memiliki ungkapan untuk distribusi kecepatan melintasi lapisan batas, kita dapat menghitung ketebalan lapisan batas.
+
+\section{Ketebalan Lapisan Batas}
+
+\margintitle{Integral ketebalan momentum}
+Pertama, kita terapkan profil kecepatan tersebut pada definisi ketebalan momentum (11.52).
+\begin{equation}
+  \Theta = \int_{0}^{\delta(x)} \frac{u}{u_0}\left(1 - \frac{u}{u_0}\right)\mathrm{d}y
+  \label{eq:12-16}
+\end{equation}
+
+Variabel integrasi dan batas-batas integrasi diganti dengan padanannya yang tak berdimensi.
+\[
+  y = \eta\,\delta \qquad\quad \mathrm{d}y = \delta\,\mathrm{d}\eta \qquad\quad y = 0 \longrightarrow \eta = 0 \qquad\quad y = \delta \longrightarrow \eta = 1
+\]
+
+Dengan mempertimbangkan bahwa ketebalan lapisan batas $\delta$ dapat dikeluarkan dari dalam integral karena hanya merupakan fungsi dari $x$ dan bukan fungsi dari $y$, diperoleh:
+\begin{equation}
+  \int_{0}^{\delta(x)} \frac{u}{u_0}\left(1 - \frac{u}{u_0}\right)\mathrm{d}y = \delta \int_{0}^{1} \frac{u}{u_0}\left(1 - \frac{u}{u_0}\right)\mathrm{d}\eta
+  \label{eq:12-17}
+\end{equation}
+
+Selanjutnya, profil kecepatan yang diasumsikan $2\eta - \eta^2$ disubstitusikan untuk $u/u_0$.
+\begin{align}
+  \Theta(x) &= \delta \int_{0}^{1} \left(2\eta - \eta^2\right)\left(1 - 2\eta + \eta^2\right)\mathrm{d}\eta = \delta \int_{0}^{1} \left(2\eta - 5\eta^2 + 4\eta^3 - \eta^4\right)\mathrm{d}\eta \nonumber\\
+            &= \delta \left[\eta^2 - \frac{5}{3}\eta^3 + \eta^4 - \frac{1}{5}\eta^5\right]_{0}^{1} = \frac{2}{15}\,\delta(x)
+  \label{eq:12-18}
+\end{align}
+
+Untuk profil kecepatan yang kita asumsikan $u/u_0 = 2\eta - \eta^2$, ketebalan momentum adalah $2/15$ dari ketebalan lapisan batas geometris. Perhatikan bahwa baik ketebalan lapisan batas $\delta(x)$ maupun ketebalan momentum $\Theta(x)$ merupakan fungsi dari posisi $x$ sepanjang pelat. Hanya rasio $\Theta(x)/\delta(x)$ yang konstan, yang merupakan konsekuensi dari asumsi bahwa bentuk profil kecepatan $u/u_0$ tidak bergantung pada $x$.
+
+\margintitle{Tegangan geser dinding (persamaan pertama)}
+Kita masukkan hasil ketebalan momentum~(\ref{eq:12-18}) ke dalam persamaan tegangan geser dinding~(\ref{eq:12-3})
+\begin{equation}
+  \tau_w = \rho\,u_0^2\,\frac{\partial}{\partial x}\!\left(\frac{2}{15}\,\delta\right) = \frac{2}{15}\,\rho\,u_0^2\,\frac{\partial \delta}{\partial x} \qquad \text{untuk } u/u_0 = 2\eta - \eta^2
+  \label{eq:12-19}
+\end{equation}
+
+Persamaan ini memiliki dua besaran yang tidak diketahui: ketebalan lapisan batas $\delta(x)$ dan tegangan geser dinding $\tau_w(x)$. Jelas bahwa kita memerlukan persamaan kedua untuk menyelesaikannya.
+
+\margintitle{Tegangan geser Newton (persamaan kedua)}
+Pembaca yang jeli mungkin masih ingat bahwa kita pernah menjumpai persoalan serupa ketika menurunkan persamaan Navier-Stokes. Di sana, tegangan-tegangan yang tidak diketahui di dalam fluida dihubungkan dengan laju perubahan kecepatan terhadap ruang. Dalam konteks tersebut, kita menyatakan bentuk paling sederhana dari hubungan ini sebagaimana diturunkan oleh Newton (lihat Persamaan (6.27) pada halaman 66). Newton menurunkan hubungan ini untuk aliran geser sederhana di antara dua pelat. Pada kasus kita, pelat kedua berada sangat jauh, tetapi kondisi alirannya serupa (aliran 2D di atas permukaan datar). Jika kita menggunakan hubungan Newton untuk tegangan geser dan memakai turunan kecepatan di dinding ($y = 0$), diperoleh
+\begin{equation}
+  \tau_w = \left.\mu\,\frac{\partial u}{\partial y}\right|_{y=0}
+  \tag{6.27}
+\end{equation}
+
+Sekali lagi, kita perkenalkan profil kecepatan tak berdimensi $u/u_0$ dan koordinat $\eta = y/\delta$ dengan masing-masing mengalikan pembilang dengan $1 = u_0/u_0$ dan penyebut dengan $1 = \delta/\delta$.
+\begin{equation}
+  \tau_w = \left.\mu\,\frac{\partial u \left(\dfrac{u_0}{u_0}\right)}{\partial y \left(\dfrac{\delta}{\delta}\right)}\right|_{y=0} = \left.\mu\,\frac{u_0}{\delta}\,\frac{\partial \left(\dfrac{u}{u_0}\right)}{\partial \left(\dfrac{y}{\delta}\right)}\right|_{y=0} = \mu\,\frac{u_0}{\delta}\left[\frac{\partial}{\partial \eta}\!\left(\frac{u}{u_0}\right)\right]_{\eta=0}
+  \label{eq:12-20}
+\end{equation}
+
+Pengeluaran laju aliran luar $u_0$ dan ketebalan lapisan batas $\delta$ dari operator diferensial dimungkinkan karena keduanya tidak bergantung pada variabel $y$ maupun $\eta$.
+
+Persamaan tambahan yang diperlukan untuk tegangan geser dinding dan ketebalan lapisan batas diperoleh dengan memasukkan turunan dari profil kecepatan yang diasumsikan~(\ref{eq:12-15}) ke dalam Persamaan~(\ref{eq:12-20}).
+\begin{equation}
+  \tau_w = \mu\,\frac{u_0}{\delta}\Big[2 - 2\eta\Big]_{\eta=0} = 2\mu\,\frac{u_0}{\delta} \qquad \text{untuk } u/u_0 = 2\eta - \eta^2
+  \label{eq:12-21}
+\end{equation}
+
+\margintitle{PDB untuk ketebalan lapisan batas}
+Selanjutnya, kita samakan ruas kanan dari Persamaan~(\ref{eq:12-19}) dan~(\ref{eq:12-21}) untuk tegangan geser dinding.
+\[
+  \frac{2}{15}\,\rho\,u_0^2\,\frac{\partial \delta}{\partial x} = 2\mu\,\frac{u_0}{\delta}
+\]
+
+Pembagian dengan $2/15$ dan $\rho u_0^2$ serta pengenalan kembali viskositas kinematis $\nu = \mu/\rho$ menghasilkan
+\begin{equation}
+  \frac{\partial \delta}{\partial x} - \frac{15\nu}{u_0}\,\frac{1}{\delta} = 0
+  \label{eq:12-22}
+\end{equation}
+
+Akhirnya, kita telah menurunkan sebuah persamaan yang hanya memuat ketebalan lapisan batas sebagai satu-satunya besaran yang tidak diketahui.
+
+Sebenarnya, Persamaan~(\ref{eq:12-22}) adalah suatu persamaan diferensial biasa (PDB/ODE) untuk ketebalan lapisan batas. $\delta$ hanya merupakan fungsi dari koordinat-$x$. Persamaan ini berbentuk $\delta' - \alpha\delta^{-1} = 0$. Artinya, kita sedang mencari suatu fungsi yang turunannya sama dengan kebalikan dari fungsi itu sendiri. Anda tentu mengenal fungsi dengan sifat seperti ini! Fungsi tersebut adalah fungsi akar kuadrat. Kita nyatakan ketebalan lapisan batas sebagai fungsi akar kuadrat umum:
+\begin{equation}
+  \delta = C_1\sqrt{x} + C_2 \qquad\quad \text{dan turunannya:} \quad \frac{\partial \delta}{\partial x} = \frac{C_1}{2}\,x^{-\frac{1}{2}}
+  \label{eq:12-23}
+\end{equation}
+
+\margintitle{Konstanta integrasi}
+Konstanta $C_2 = 0$ pada Persamaan~(\ref{eq:12-23}) harus bernilai nol karena ketebalan lapisan batas sama dengan nol di tepi depan pelat $\delta(x = 0) = 0$, sebagaimana dinyatakan dalam salah satu asumsi dasar teori lapisan batas.
+
+Menyubstitusikan fungsi tersebut beserta turunannya dari Persamaan~(\ref{eq:12-23}) ke dalam persamaan diferensial biasa~(\ref{eq:12-22}) menghasilkan:
+\[
+  \frac{C_1}{2}\,x^{-\frac{1}{2}} - \frac{15\nu}{u_0}\,\frac{1}{C_1 x^{\frac{1}{2}}} = 0
+\]
+atau
+\[
+  x^{-\frac{1}{2}}\left(\frac{C_1}{2} - \frac{15\nu}{u_0}\,\frac{1}{C_1}\right) = 0
+\]
+
+Persamaan ini harus berlaku untuk semua nilai $x$, sehingga suku di dalam tanda kurung harus bernilai nol:
+\[
+  C_1 - \frac{30\nu}{u_0}\,\frac{1}{C_1} = 0
+\]
+
+Persamaan terakhir ini menghasilkan nilai konstanta $C_1$:
+\begin{equation}
+  C_1 = \sqrt{\frac{30\nu}{u_0}} \qquad \text{untuk } u/u_0 = 2\eta - \eta^2
+  \label{eq:12-24}
+\end{equation}
+
+\margintitle{Pendekatan ketebalan lapisan batas laminar}
+Dengan konstanta $C_1$ tersebut, ungkapan kita untuk ketebalan lapisan batas pelat datar menjadi lengkap.
+\begin{equation}
+  \delta(x) = \sqrt{\frac{30\nu}{u_0}}\,\sqrt{x}
+  \label{eq:12-25}
+\end{equation}
+
+Lapisan batas tumbuh sebanding dengan akar kuadrat posisi $x$ sepanjang pelat. Apabila Anda mengamati sketsa dan gambar lapisan batas, Anda akan mengenali bentuk dasar fungsi akar kuadrat tersebut.
+
+Akhirnya, kita perkenalkan bilangan Reynolds lokal $Re_x$ dengan
+\begin{equation}
+  Re_x = \frac{u_0\,x}{\nu}
+  \tag{10.1}
+\end{equation}
+
+Perhatikan bahwa $Re_x$ berbeda dari definisi bilangan Reynolds yang biasa kita gunakan. $Re_x$ menggunakan posisi variabel $x$ sebagai panjang acuan. Akibatnya, bilangan Reynolds lokal berubah dari $Re_x = 0$ di awal pelat ($x = 0$) menjadi $Re_x = u_0 L/\nu$ di ujung pelat ($x = L$). Memasukkan $Re_x$ ke dalam Persamaan~(\ref{eq:12-25}) menghasilkan persamaan berikut untuk ketebalan lapisan batas berdasarkan profil kecepatan parabolik:
+\begin{equation}
+  \delta(x) = \sqrt{30}\,\frac{x}{\sqrt{Re_x}} \approx 5.48\,\frac{x}{\sqrt{Re_x}} \qquad \text{untuk } u/u_0 = 2\eta - \eta^2
+  \label{eq:12-26}
+\end{equation}
+
+Sebagaimana diharapkan, ketebalan lapisan batas berbanding lurus dengan kebalikan akar kuadrat bilangan Reynolds lokal seperti yang telah kita bahas pada Subbab 10.2.
+
+Penting untuk diingat bahwa kita memperoleh hasil ini di bawah asumsi bahwa profil kecepatan dalam lapisan batas terwakili dengan baik oleh fungsi parabolik pada Persamaan~(\ref{eq:12-15}): $u/u_0 = 2\eta - \eta^2$. Ternyata, asumsi ini cukup masuk akal namun kurang akurat untuk lapisan batas laminar. Lapisan batas pada pelat datar yang licin tanpa gangguan berlebih pada aliran datang bersifat laminar hingga posisi $x$ dengan $Re_x = 200\,000$ (Fox dan McDonald, 1998).
+
+\margintitle{Penyelesaian ketebalan lapisan batas laminar Blasius}
+Blasius menggunakan pendekatan yang lebih ketat secara matematis. Pertama-tama ia mengubah Persamaan lapisan batas (10.26)--(10.28) menjadi sebuah PDB orde ketiga dengan memperkenalkan fungsi arus (stream function). Kemudian ia menyelesaikan PDB nonlinear orde ketiga untuk fungsi arus tersebut melalui ekspansi deret yang memungkinkan pengendalian ketelitian sesuai keinginan (Blasius, 1907).
+
+Hasil Blasius untuk ketebalan lapisan batas aliran laminar di atas pelat datar adalah (Schlichting dan Gersten, 2003)
+\begin{equation}
+  \delta(x) \approx 5.0\,\frac{x}{\sqrt{Re_x}} \qquad \text{hasil Blasius}
+  \label{eq:12-27}
+\end{equation}
+
+Menurut hasil Blasius yang lebih akurat, pendekatan kita~(\ref{eq:12-26}) menaksir ketebalan terlalu tinggi sekitar 10\%.
+
+\margintitle{Contoh ketebalan lapisan batas}
+Untuk sebuah pelat datar sepanjang $L = 0.2\text{ m}$ dalam aliran sejajar berkecepatan $u_0 = 1.0\text{ m/s}$ di air tawar bersuhu $15\,^{\circ}\text{C}$, kita dapat memperkirakan ketebalan lapisan batas sebagai berikut:
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Viskositas kinematis air tawar ($15\,^{\circ}\text{C}$) adalah $\nu = 1.1386\cdot 10^{-6}\text{ m}^2/\text{s}$, menurut tabel sifat-sifat air ITTC (ITTC, 2011).
+  \item Bilangan Reynolds lokal yang dihasilkan di ujung pelat adalah
+  \[
+    Re_x = \left.\frac{u_0\,x}{\nu}\right|_{x=L} = \frac{1.0\text{ m/s}\cdot 0.2\text{ m}}{1.1386\cdot 10^{-6}\text{ m}^2/\text{s}} = 175654.3 < 200000
+  \]
+  Hasil tersebut memang tak berdimensi sebagaimana mestinya, dan nilai $Re_x = 175654.3$ menunjukkan bahwa asumsi aliran laminar dapat diterima.
+  \item Terakhir, kita menghitung ketebalan lapisan batas maksimum untuk profil kecepatan parabolik yang diasumsikan~(\ref{eq:12-15}):
+  \[
+    \delta(x = L) = 5.48\left.\frac{x}{\sqrt{Re_x}}\right|_{x=0.2\text{ m}} = 5.48\,\frac{0.2\text{ m}}{\sqrt{175654.3}} = 0.0026\text{ m}
+  \]
+  Dengan nilai $2.6\text{ mm}$, ketebalan lapisan batas telah mencapai 1.25\% dari panjang pelat. Meskipun tergolong cukup tipis, kita harus memperkirakan bahwa setiap prediksi yang didasarkan pada persamaan lapisan batas akan semakin menyimpang dari aliran sesungguhnya seiring bertambah tebalnya lapisan batas.
+\end{enumerate}
+
+\margintitle{Hasil lapisan batas laminar tidak berlaku untuk kapal}
+Untungnya, lapisan batas pada kapal juga tipis. Bilangan Reynolds untuk kapal berada pada kisaran $10^9$ yang menghasilkan rasio $\delta/L$ yang rendah karena ketebalan lapisan batas berbanding lurus dengan kebalikan $\sqrt{Re_x}$. Namun demikian, lapisan batas kapal bersifat turbulen sehingga rumus-rumus yang disajikan dalam bab ini tidak berlaku. Ketebalan lapisan batas turbulen tumbuh lebih cepat sepanjang pelat dibandingkan ketebalan lapisan batas laminar. Kita akan membahas penyelesaian yang lebih relevan untuk lapisan batas turbulen pada Bab 13.
+
+Setelah akhirnya memperoleh ungkapan bagi ketebalan lapisan batas laminar, kita dapat menghitung karakteristik lapisan batas lainnya dan membandingkannya dengan hasil Blasius yang lebih akurat.
+
+\section{Tegangan Geser Dinding}
+
+\margintitle{Pendekatan tegangan geser}
+Kita memiliki dua persamaan untuk menyelesaikan tegangan geser dinding: Persamaan~(\ref{eq:12-19}) dan~(\ref{eq:12-21}). Tentu saja keduanya memberikan hasil yang sama. Demi kemudahan, kita menggunakan Persamaan~(\ref{eq:12-21}) dan menyubstitusikan hasil ketebalan lapisan batas~(\ref{eq:12-26}) ke dalamnya:
+\begin{equation}
+  \tau_w = 2\mu\,\frac{u_0}{\delta} = 2\mu\,\frac{u_0}{\sqrt{30}\,\dfrac{x}{\sqrt{Re_x}}} \qquad \text{untuk } u/u_0 = 2\eta - \eta^2
+  \label{eq:12-28}
+\end{equation}
+
+Menyusun ulang suku terakhir dan mengalikannya dengan faktor $1 = \rho u_0 / \rho u_0$ menghasilkan:
+\begin{equation}
+  \tau_w = 2\,\frac{\sqrt{Re_x}}{\sqrt{30}}\,\frac{\mu\,u_0}{x}\cdot\frac{\rho\,u_0}{\rho\,u_0} = 2\,\frac{\sqrt{Re_x}}{\sqrt{30}}\,\rho\,u_0^2\left(\frac{\mu}{\rho\,u_0\,x}\right)
+  \label{eq:12-29}
+\end{equation}
+
+Faktor terakhir di dalam tanda kurung adalah kebalikan dari bilangan Reynolds lokal $Re_x$.
+\begin{equation}
+  \tau_w = \frac{2}{\sqrt{30}}\,\rho\,u_0^2\,\frac{1}{\sqrt{Re_x}} \qquad \text{untuk } u/u_0 = 2\eta - \eta^2
+  \label{eq:12-30}
+\end{equation}
+
+\margintitle{Pendekatan koefisien gesek kulit}
+Untuk membandingkan hasil ini dengan pengukuran dan pendekatan lainnya, lazimnya tegangan geser dinding disajikan sebagai koefisien gesek kulit tak berdimensi $C_{f_x}$.
+\begin{equation}
+  C_{f_x}(x) = \frac{\tau_w}{\frac{1}{2}\,\rho\,u_0^2}
+  \label{eq:12-31}
+\end{equation}
+
+Untuk kasus profil kecepatan kuadratik dengan tegangan geser dinding dari Persamaan~(\ref{eq:12-30}), koefisien gesek kulit lokal sama dengan
+\begin{equation}
+  C_{f_x}(x) = \frac{4}{\sqrt{30}}\,\frac{1}{\sqrt{Re_x}} \approx 0.730\,\frac{1}{\sqrt{Re_x}} \qquad \text{untuk } u/u_0 = 2\eta - \eta^2
+  \label{eq:12-32}
+\end{equation}
+
+\margintitle{Penyelesaian Blasius yang lebih akurat}
+Dengan penyelesaian Blasius untuk ketebalan lapisan batas, diperoleh koefisien gesek kulit lokal sebesar
+\begin{equation}
+  C_{f_x}(x) = 0.665\,\frac{1}{\sqrt{Re_x}} \qquad \text{hasil Blasius}
+  \label{eq:12-33}
+\end{equation}
+
+Gambar~\ref{fig:12-2} membandingkan pendekatan kita dengan hasil Blasius. Menarik untuk dicatat bahwa kedua penyelesaian memprediksi tegangan geser yang bernilai tak hingga di awal pelat pada $x = 0$. Hal ini merupakan singularitas dari model matematis teori lapisan batas, bukan fenomena fisik yang nyata. Dengan menelaah PDB~(\ref{eq:12-22}), kita melihat bahwa kita tidak dapat memperoleh penyelesaian yang sah untuk $\delta(x = 0) = 0$ akibat adanya suku $1/\delta$.
+
+Kita telah mencatat pada Gambar~\ref{fig:12-1} bahwa profil-profil kecepatan sebangun secara geometris sepanjang pelat tetapi mengalami peregangan pada arah-$y$. Peregangan ini mengakibatkan penurunan yang tampak jelas pada turunan melintang kecepatan
+\begin{equation}
+  \left.\frac{\partial u}{\partial y}\right|_{x=x_1} > \left.\frac{\partial u}{\partial y}\right|_{x=x_2} > \left.\frac{\partial u}{\partial y}\right|_{x=x_3} \qquad \text{untuk } x_1 > x_2 > x_3
+  \label{eq:12-34}
+\end{equation}
+
+Penurunan kemiringan profil kecepatan ini juga tercermin dalam berkurangnya tegangan geser di sepanjang pelat.
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig12-2-skin-friction-coefficient}}
+  \caption{Tegangan geser lapisan batas untuk aliran laminar di atas pelat datar sebagai koefisien gesek kulit tak berdimensi yang bergantung pada posisi $C_{f_x}$}
+  \label{fig:12-2}
+\end{figure}
+
+\section{Ketebalan Perpindahan}
+
+\margintitle{Pendekatan ketebalan perpindahan}
+Ketebalan perpindahan didefinisikan sebagai integral
+\begin{equation}
+  \delta_1 = \int_{0}^{\delta(x)} \left(1 - \frac{u}{u_0}\right)\mathrm{d}y
+  \tag{11.51}
+\end{equation}
+
+Perhitungannya berlangsung langsung untuk profil kecepatan yang kita asumsikan dari Persamaan~(\ref{eq:12-15}) $u/u_0 = 2\eta - \eta^2$:
+\begin{align}
+  \delta_1 &= \delta \int_{0}^{1} \left(1 - 2\eta + \eta^2\right)\mathrm{d}\eta = \delta\left[\eta - \eta^2 + \frac{1}{3}\eta^3\right]_{0}^{1} = \frac{1}{3}\,\delta \nonumber\\
+           &= \frac{\sqrt{30}}{3}\,\frac{x}{\sqrt{Re_x}} \approx 1.826\,\frac{x}{\sqrt{Re_x}} \qquad \text{untuk } u/u_0 = 2\eta - \eta^2
+  \label{eq:12-35}
+\end{align}
+
+\margintitle{Hasil Blasius yang lebih akurat}
+Berdasarkan hasil Blasius untuk lapisan batas laminar, ketebalan perpindahan seharusnya sebesar
+\begin{equation}
+  \delta_1(x) = 1.72\,\frac{x}{\sqrt{Re_x}} \qquad \text{hasil Blasius}
+  \label{eq:12-36}
+\end{equation}
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig12-3-boundary-layer-thicknesses}}
+  \caption{Ketebalan lapisan batas $\delta$, ketebalan perpindahan $\delta_1$, dan ketebalan momentum $\Theta$ untuk aliran laminar di atas pelat datar}
+  \label{fig:12-3}
+\end{figure}
+
+\section{Ketebalan Momentum}
+
+\margintitle{Pendekatan ketebalan momentum}
+Integral untuk ketebalan momentum lapisan batas pelat datar telah diselesaikan sebagai bagian dari upaya kita mencari ketebalan lapisan batas (lihat halaman 136).
+\begin{equation}
+  \Theta = \frac{2}{15}\,\delta = \frac{2\sqrt{30}}{15}\,\frac{x}{\sqrt{Re_x}} \approx 0.730\,\frac{x}{\sqrt{Re_x}} \qquad \text{untuk } u/u_0 = 2\eta - \eta^2
+  \label{eq:12-37}
+\end{equation}
+
+\margintitle{Hasil Blasius yang lebih akurat}
+Penyelesaian Blasius untuk ketebalan momentum lapisan batas laminar adalah
+\begin{equation}
+  \Theta(x) = 0.665\,\frac{x}{\sqrt{Re_x}} \qquad \text{hasil Blasius}
+  \label{eq:12-38}
+\end{equation}
+
+Gambar~\ref{fig:12-3} membandingkan hasil ketebalan lapisan batas, ketebalan perpindahan, dan ketebalan momentum dari Blasius dengan pendekatan kita yang didasarkan pada profil kecepatan $u/u_0 = 2\eta - \eta^2$. Penyelesaian pendekatan ini sedikit menaksir lebih tinggi dibandingkan nilai Blasius yang lebih akurat. Pada soal belajar mandiri, pembaca dapat mengeksplorasi pendekatan lainnya. Dalam keadaan apa pun, berlaku hubungan berikut di antara ketiga ketebalan karakteristik lapisan batas:
+\begin{equation}
+  \Theta < \delta_1 < \delta
+  \label{eq:12-39}
+\end{equation}
+
+Dengan hasil Blasius untuk lapisan batas laminar, diperoleh rasio-rasio berikut:
+\begin{equation}
+  \frac{\delta_1}{\delta} = \frac{1.72}{5.0} \approx 0.344 \qquad\qquad \frac{\Theta}{\delta} = \frac{0.665}{5.0} \approx 0.133
+  \label{eq:12-40}
+\end{equation}
+
+\section{Gaya dan Koefisien Gesek}
+
+\margintitle{Gaya gesek}
+Integrasi distribusi tegangan geser~(\ref{eq:12-2}) di seluruh pelat menghasilkan gaya gesek total $F_{F_x}$ pada satu sisi pelat.
+\begin{align}
+  F_{F_x} &= \iint \tau_w\,\mathrm{d}S = b\int_{0}^{L} \tau_w\,\mathrm{d}x = \rho\,u_0^2\,b\int_{0}^{L} \frac{\partial \Theta}{\partial x}\,\mathrm{d}x = \rho\,u_0^2\,b\int_{0}^{L} \mathrm{d}\Theta \nonumber\\
+          &= \rho\,u_0^2\,b\Big[\Theta\Big]_{0}^{L} = \rho\,u_0^2\,b\,\Theta_L
+  \label{eq:12-41}
+\end{align}
+
+$\Theta_L$ menyatakan nilai ketebalan momentum di ujung pelat pada $x = L$. Sebagaimana diharapkan, gaya gesek total sama dengan momentum yang hilang sepanjang panjang pelat.
+
+Untuk profil kecepatan parabolik~(\ref{eq:12-15}), ketebalan momentum~(\ref{eq:12-37}) adalah $\Theta(x) = 0.730 x/\sqrt{Re_x}$. Ketebalan momentum di ujung pelat adalah
+\begin{equation}
+  \Theta(x = L) = 0.730\,\frac{L}{\sqrt{Re_L}} \qquad \text{untuk } u/u_0 = 2\eta - \eta^2
+  \label{eq:12-42}
+\end{equation}
+
+Menyubstitusikan hasil ini ke dalam rumus gaya gesek serta menggunakan bilangan Reynolds standar $Re = Re_L = u_0 L/\nu$ menghasilkan:
+\begin{equation}
+  F_{F_x} = 0.730\,\rho\,u_0^2\,b\,L\,\frac{1}{\sqrt{Re}} \qquad \text{untuk } u/u_0 = 2\eta - \eta^2
+  \label{eq:12-43}
+\end{equation}
+
+Hasil kali lebar $b$ dan panjang pelat $L$ merepresentasikan luas permukaan basah pelat.
+
+Berdasarkan data dari contoh pada halaman 139 ($L = 0.2\text{ m}$, $u_0 = 1.1\text{ m/s}$, $\nu = 1.1386\cdot 10^{-6}\text{ m}^2/\text{s}$, dan rapat massa $\rho = 999.1026\text{ kg/m}^3$), gaya gesek per satuan lebar pelat adalah
+\begin{align*}
+  \frac{F_{F_x}}{b} &= 0.730\cdot 999.1026\text{ kg/m}^3\,(1.1\text{ m/s})^2\,0.2\text{ m}\,\frac{1}{\sqrt{193168.8}} \\
+                    &= 0.402\text{ N/m}
+\end{align*}
+
+Gaya ini tergolong cukup kecil dan mengisyaratkan betapa sulitnya melakukan pengukuran yang cukup akurat untuk memvalidasi asumsi serta teori.
+
+\margintitle{Koefisien gesek aliran laminar}
+Sejalan dengan koefisien-koefisien yang diperkenalkan untuk komponen-komponen tahanan kapal, kita memperkenalkan koefisien gesek tak berdimensi untuk pelat datar dalam aliran laminar.
+\begin{equation}
+  C_F = \frac{F_{F_x}}{\frac{1}{2}\,\rho\,u_0^2\,b\,L} = \frac{1.46}{\sqrt{Re}} \qquad \text{untuk } u/u_0 = 2\eta - \eta^2
+  \label{eq:12-44}
+\end{equation}
+
+Dengan hasil Blasius untuk ketebalan momentum, koefisien gesek menjadi
+\begin{equation}
+  C_F = \frac{1.33}{\sqrt{Re}} \qquad \text{hasil Blasius, berlaku untuk } Re < 200\,000
+  \label{eq:12-45}
+\end{equation}
+
+Berbeda dengan koefisien gesek kulit lokal $C_{f_x}$, koefisien gesek pelat datar tidak bergantung pada posisi. $C_F$ berlaku untuk pelat secara keseluruhan.
+
+Sayangnya, koefisien gesek untuk lapisan batas laminar~(\ref{eq:12-45}) tidak dapat diterapkan pada kapal. Bilangan Reynolds untuk kapal jauh lebih tinggi daripada batas atas untuk aliran laminar. Koefisien gesek yang sesuai untuk aliran turbulen akan dibahas pada bab berikutnya.
+
+\subsection*{Daftar Pustaka}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Blasius, H. (1907). \textit{Grenzschichten in Fl\"{u}ssigkeiten mit kleiner Reibung}. PhD thesis, Universit\"{a}t G\"{o}ttingen.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Fox, R. and McDonald, A. (1998). \textit{Introduction to Fluid Mechanics}. John Wiley \& Sons, New York, NY.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+ITTC (2011). \textit{Fresh water and seawater properties}. International Towing Tank Conference, Recommended Procedures and Guidelines 7.5-02-01-03. Revision 2.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Schlichting, H. and Gersten, K. (2003). \textit{Boundary-layer theory}. Springer-Verlag, Berlin, Heidelberg, New York, eigth edition. Corrected printing.\par}
+
+\section*{Soal Belajar Mandiri}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Urutkan berdasarkan besarannya dari yang terkecil hingga terbesar: ketebalan lapisan batas $\delta$, ketebalan perpindahan $\delta_1$, dan ketebalan momentum $\Theta$.
+
+  \item Tunjukkan bahwa integral untuk rasio ketebalan momentum terhadap ketebalan lapisan batas
+  \[
+    \frac{\Theta}{\delta} = \int_{0}^{1} \frac{u}{u_0}\left(1 - \frac{u}{u_0}\right)\mathrm{d}\eta
+  \]
+  sama dengan
+  \[
+    \int_{0}^{1} \frac{u}{u_0}\left(1 - \frac{u}{u_0}\right)\mathrm{d}\eta = \frac{4 - \pi}{2\pi}
+  \]
+  untuk profil kecepatan yang diasumsikan sebagai berikut
+  \[
+    \frac{u}{u_0} = \sin\!\left(\frac{\pi}{2}\,\eta\right) \qquad \text{untuk} \quad 0 \le \eta \le 1
+  \]
+
+  \item Dengan mengikuti prosedur yang dijelaskan pada Subbab 12.3, hitunglah ketebalan lapisan batas $\delta$, ketebalan perpindahan $\delta_1$, ketebalan momentum $\Theta$, dan tegangan geser dinding $\tau_w$ dengan mengasumsikan profil kecepatan diberikan oleh
+  \[
+    \frac{u}{u_0} = \sin\!\left(\frac{\pi}{2}\,\frac{y}{\delta}\right) \qquad \text{untuk} \quad 0 \le y \le \delta
+  \]
+
+  \item Dengan mengikuti prosedur yang dijelaskan pada Subbab 12.3, hitunglah ketebalan lapisan batas $\delta$, ketebalan perpindahan $\delta_1$, ketebalan momentum $\Theta$, dan tegangan geser dinding $\tau_w$ dengan mengasumsikan profil kecepatan diberikan oleh
+  \[
+    \frac{u}{u_0} = \frac{3}{2}\eta - \frac{1}{2}\eta^3 \qquad \text{untuk} \quad 0 \le \eta \le 1
+  \]
+  Ingatlah bahwa $\eta = y/\delta$.
+
+  \item Mengapa persamaan berikut \textit{bukan} merupakan profil kecepatan yang sesuai untuk aliran lapisan batas?
+  \[
+    \frac{u}{u_0} = \frac{2}{3}\eta - \frac{1}{2}\eta^3 \qquad \text{untuk} \quad 0 \le \eta \le 1
+  \]
+\end{enumerate}
+
+\end{document}

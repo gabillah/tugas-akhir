@@ -1,0 +1,368 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+% ============================================================================
+%  BAB 6 -- NAVIER-STOKES EQUATIONS  (satu file untuk seluruh bab)
+%  Disalin dari 6-90-101.pdf
+%  Dapat dikompilasi sendiri (XeLaTeX) atau lewat ../../main.tex
+% ============================================================================
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{6}
+\babSetup
+
+\setcounter{chapter}{5}
+\chapter{Navier-Stokes Equations}
+\hdrBab{6}
+
+The Navier-Stokes equations were independently derived in the first half of the 19th century by the French engineer and physicist Claude Louis Marie Henri Navier ($^{\ast}$1785 -- $\dagger$1836) and the Irish born scientist Sir George Gabriel Stokes ($^{\ast}$1819 -- $\dagger$1903). Although we have known the equations for almost 200 years, we do not know much about them except that they are incredibly hard to solve. Currently, we can solve only simplified versions of the equations by means of sophisticated numerical algorithms and substantial computer power. These algorithms are discussed in books about CFD.
+
+We will derive the equations here because they are so fundamental to fluid mechanics. Afterwards, we will simplify the equations and study some cases that are relevant to ship hydrodynamics. The Navier-Stokes equations express the conservation of momentum principle and represent Newton's second law (simplified $F = m\,a$) applied to a continuum. Newton's second law states that the momentum of a body will change only if an external force acts on it. If no resultant external force exists, a body will continue to move with constant speed on a straight path.
+
+\section*{Learning Objectives}
+
+At the end of this chapter students will be able to:
+\begin{itemize}
+  \item discuss momentum in the context of fluid mechanics
+  \item set up the equilibrium of forces for a control volume
+  \item follow the derivation of the Navier-Stokes equations
+  \item identify terms contained in the Navier-Stokes equations
+\end{itemize}
+
+% =========================================================================
+%  6.1 Momentum
+% =========================================================================
+\section{Momentum}
+
+\margintitle{Momentum}
+Momentum is the product of mass $m$ and velocity vector $\underline{v}$. Consequently, momentum $m\,\underline{v}$ is a vector quantity with magnitude and direction. It follows from Newton's second law that the time rate of change in momentum is equal to the vector sum of all external forces acting on the mass.
+\begin{equation}\label{eq:6-1}
+  \frac{\mathrm{d}(m\underline{v})}{\mathrm{d}t} \;=\; \sum \underline{F}_{\text{external}}
+\end{equation}
+In solid mechanics we commonly assume that the mass is constant and independent of time, which leads to the widely known form $m\frac{\mathrm{d}\underline{v}}{\mathrm{d}t} = \sum \underline{F}_{\text{external}}$ of Newton's second law. In addition, we concentrate the mass into a single point. Then $\frac{\mathrm{d}\underline{v}}{\mathrm{d}t}$ is the acceleration of a mass point caused by the external forces. A similar equation can be stated for the rotational motion of a mass point.
+
+In fluid mechanics we need a more general approach because we cannot track every water molecule individually. In our discussion of the continuity equation, we employed four mathematical models based on four different control volumes which resulted in varying forms of the continuity equation. Derivation of the Navier-Stokes equations may be done using either of these models. However, since it is a lengthier process, only the derivation for an infinitesimally small control volume fixed in space is presented here. It is arguably the easiest to follow. Other forms are presented by Anderson, Jr. (1995).
+
+% =========================================================================
+%  6.2 Conservation of Momentum
+% =========================================================================
+\section{Conservation of Momentum}
+
+Like mass, momentum is a conserved quantity. Changes in momentum may be caused by the flow of particles across the boundaries of a control volume (momentum transport) or by external forces acting on the control volume, which cause the fluid particles to accelerate, decelerate, or change direction. In a closed system, momentum will change only if there is a resultant external force. We will first define the rate of change of momentum before we consider the transport of momentum across the boundary of a control volume and the external forces acting on a control volume.
+
+\subsection{Time rate of change of momentum}
+
+The total amount of mass in a fluid element $\mathrm{d}V$ is $\mathrm{d}m = \rho\mathrm{d}V$ with momentum $\rho\mathrm{d}V\,\underline{v}$. Since the fluid element is fixed, the change of momentum per unit time is equal to the local time derivative.
+\begin{equation}\label{eq:6-2}
+  \text{time rate of change of momentum:} \quad \frac{\partial}{\partial t}\Bigl(\rho\mathrm{d}V\,\underline{v}\Bigr)
+\end{equation}
+
+\margintitle{Time rate of change of momentum}
+By definition, a fixed control volume $\mathrm{d}V$ may not change. Thus, $\mathrm{d}V$ represents a constant factor for the time derivative.
+\begin{equation}\label{eq:6-3}
+  \text{time rate of change of momentum:} \quad \frac{\partial(\rho\underline{v})}{\partial t}\mathrm{d}V
+\end{equation}
+Like the momentum itself, the time rate of change of momentum (\ref{eq:6-3}) is a vector too.
+
+\subsection{Momentum flux over boundary}
+
+We now compute the momentum flux across the boundaries of the fluid element. It expresses the change of momentum a mass experiences because it moves in the flow field. Figure~\ref{fig:6-1} shows the fluid element with only the $x$-component of the momentum flux across all six faces. For clarity, we omitted the $y$-component and $z$-component. Arrows indicate the sign associated with a specific momentum flux.
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig6-1-momentum-flux}}
+  \caption{Momentum flux in $x$-direction through the surface of an infinitesimal, fixed fluid element $\mathrm{d}V$}
+  \label{fig:6-1}
+\end{figure}
+
+The mass flow rate (or mass flux) over an infinitesimal surface area $\mathrm{d}S$ is equal to $\rho\underline{v}^T\underline{n}\mathrm{d}S$. The mass flux depends on density, the velocity $\underline{v}^T\underline{n}$ normal to the surface element, and the area $\mathrm{d}S$ of the surface element. Note that the mass flux through $\mathrm{d}S$ is a scalar. As before, we let the normal vector $\underline{n}$ point out of the fluid domain (here the control volume $\mathrm{d}V$). The velocity vector has the components $\underline{v} = (u, v, w)^T$.
+
+\margintitle{Transport of momentum}
+Momentum is tied to mass. As mass moves, it carries momentum with it. The amount of momentum transported per time unit through a surface element $\mathrm{d}S$ is
+\begin{equation}\label{eq:6-4}
+  \text{momentum flux across } \mathrm{d}S \;=\; \bigl(\rho\,\underline{v}^T\underline{n}\bigr)\,\underline{v}\,\mathrm{d}S
+\end{equation}
+The momentum flux has the dimension of a force measured in Newtons:
+\[
+  \left[\left(\frac{\mathrm{kg}}{\mathrm{m}^3}\cdot\frac{\mathrm{m}}{\mathrm{s}}\cdot 1\right)\frac{\mathrm{m}}{\mathrm{s}}\cdot\mathrm{m}^2\right] \;=\; \left[\frac{\mathrm{kg}\cdot\mathrm{m}}{\mathrm{s}^2}\right] \;=\; [\mathrm{N}]
+\]
+The dot product $(\underline{v}^T\underline{n})$ is a scalar. Therefore, the components of Equation~(\ref{eq:6-4}) are given by
+\begin{align}
+  \text{$x$-component of momentum flux across } \mathrm{d}S &\;=\; \bigl(\rho\underline{v}^T\underline{n}\bigr)\,u\,\mathrm{d}S \label{eq:6-5}\\
+  \text{$y$-component of momentum flux across } \mathrm{d}S &\;=\; \bigl(\rho\underline{v}^T\underline{n}\bigr)\,v\,\mathrm{d}S \label{eq:6-6}\\
+  \text{$z$-component of momentum flux across } \mathrm{d}S &\;=\; \bigl(\rho\underline{v}^T\underline{n}\bigr)\,w\,\mathrm{d}S \label{eq:6-7}
+\end{align}
+
+We now apply this to the infinitesimal control volume $\mathrm{d}V$, which we consider fixed in space as indicated by the supports (Figure~\ref{fig:6-1}). This control volume has eight corners A, B, C, D, E, F, G, and H, as well as six quadrilateral faces which we identify by their corner points:
+\begin{itemize}
+  \item with a normal vector parallel to the $x$-axis faces ABCD and EFGH
+  \item with a normal vector parallel to the $y$-axis faces AEHB and CGFD
+  \item with a normal vector parallel to the $z$-axis faces ADFE and BHGC
+\end{itemize}
+
+\margintitle{Flux of the $x$-component of momentum}
+We explicitly consider the flux of the $x$-component of momentum across all faces of the fluid element $\mathrm{d}V$.
+
+\margintitle{Individual faces}
+The normal vector of the face ABCD points in the direction of the negative $x$-axis, i.e.\ $\underline{n}_{\text{ABCD}} = (-1, 0, 0)^T = -\underline{i}$ (Figure~\ref{fig:6-1}). Substituting $\underline{n}_{\text{ABCD}}$ and $\mathrm{d}S = \mathrm{d}y\mathrm{d}z$ into Equation~(\ref{eq:6-5}) yields
+\begin{align}
+  \text{ABCD: $x$-component of momentum flux} &\;=\; \bigl(\rho\,\underline{v}^T\underline{n}_{\text{ABCD}}\bigr)u\,\mathrm{d}y\mathrm{d}z \nonumber\\
+  &\;=\; \rho\,(u, v, w)\begin{pmatrix} -1 \\ 0 \\ 0 \end{pmatrix} u\,\mathrm{d}y\mathrm{d}z \nonumber\\
+  &\;=\; -(\rho\,u\,u)\,\mathrm{d}y\mathrm{d}z \label{eq:6-8}
+\end{align}
+In Figure~\ref{fig:6-1} the minus sign of the right-hand side term in Equation~(\ref{eq:6-8}) is represented by the arrow which points in negative $x$-direction.
+
+Over the length $\mathrm{d}x$ of a fluid element, the momentum flux per unit surface area $(\rho u u)$ may change. As for the conservation of mass, we express the change as a Taylor series expansion that we truncate after the linear term. The normal vector for the face EFGH points in positive $x$-direction $\underline{n}_{\text{EFGH}} = (1, 0, 0)^T = \underline{i}$.
+\begin{equation}\label{eq:6-9}
+  \text{EFGH: $x$-component of momentum flux} \;=\; \left[\rho\,u\,u + \frac{\partial(\rho\,u\,u)}{\partial x}\mathrm{d}x\right]\,\mathrm{d}y\mathrm{d}z
+\end{equation}
+
+The momentum flux contributions for the remaining four faces of the fluid element are obtained in a similar manner by substituting the respective normal vectors and surface edge lengths into Equation~(\ref{eq:6-5}).
+\begin{align}
+  \text{AEHB: $x$-component of momentum flux} &\;=\; -(\rho\,v\,u)\,\mathrm{d}x\mathrm{d}z \label{eq:6-10}\\
+  \text{CGFD: $x$-component of momentum flux} &\;=\; \left[\rho\,v\,u + \frac{\partial(\rho\,v\,u)}{\partial y}\mathrm{d}y\right]\,\mathrm{d}x\mathrm{d}z \label{eq:6-11}\\[6pt]
+  \text{ADFE: $x$-component of momentum flux} &\;=\; -(\rho\,w\,u)\,\mathrm{d}x\mathrm{d}y \label{eq:6-12}\\
+  \text{BHGC: $x$-component of momentum flux} &\;=\; \left[\rho\,w\,u + \frac{\partial(\rho\,w\,u)}{\partial z}\mathrm{d}z\right]\,\mathrm{d}x\mathrm{d}y \label{eq:6-13}
+\end{align}
+
+What may be confusing at first is the fact that we have a flow of $x$-momentum over faces which are oriented in $y$- and $z$-directions. You have to remind yourself that the mass flux across a surface is ultimately a scalar. Momentum, however, is a vectorial quantity. Therefore, the mass flux over, for example, the top face BHGC, which is oriented in positive $z$-direction, can carry momentum in $x$-direction.
+
+\margintitle{Total $x$-component of momentum flux}
+Summing up all parts of the $x$-component of the momentum flux (\ref{eq:6-8}) through (\ref{eq:6-13}) yields:
+\begin{equation}\label{eq:6-14}
+\begin{aligned}
+  \bigl(\rho\,\underline{v}^T\underline{n}\,u\bigr)\,\mathrm{d}S \;=\; & -(\rho\,u\,u)\,\mathrm{d}y\mathrm{d}z + \left[\rho\,u\,u + \frac{\partial(\rho\,u\,u)}{\partial x}\mathrm{d}x\right]\,\mathrm{d}y\mathrm{d}z \\
+  & - (\rho\,v\,u)\,\mathrm{d}x\mathrm{d}z + \left[\rho\,v\,u + \frac{\partial(\rho\,v\,u)}{\partial y}\mathrm{d}y\right]\,\mathrm{d}x\mathrm{d}z \\
+  & - (\rho\,w\,u)\,\mathrm{d}x\mathrm{d}y + \left[\rho\,w\,u + \frac{\partial(\rho\,w\,u)}{\partial z}\mathrm{d}z\right]\,\mathrm{d}x\mathrm{d}y
+\end{aligned}
+\end{equation}
+
+After simplifying Equation~(\ref{eq:6-14}), only the differential terms remain on the right-hand side. They represent the total flux of the $x$-component of momentum across the boundary of $\mathrm{d}V$. Each term is proportional to the volume $\mathrm{d}V = \mathrm{d}x\mathrm{d}y\mathrm{d}z$ of the fluid element.
+\begin{equation}\label{eq:6-15}
+  \text{$x$-component:} \quad \bigl(\rho\,\underline{v}^T\underline{n}\,u\bigr)\,\mathrm{d}S \;=\; \left[\frac{\partial(\rho\,u\,u)}{\partial x} + \frac{\partial(\rho\,v\,u)}{\partial y} + \frac{\partial(\rho\,w\,u)}{\partial z}\right]\mathrm{d}V
+\end{equation}
+
+\margintitle{Fluxes of the $y$- and $z$-component of momentum}
+The $y$- and $z$-components of the momentum flux follow in similar fashion using Equations~(\ref{eq:6-6}) and (\ref{eq:6-7}) instead of Equation~(\ref{eq:6-5}):
+\begin{align}
+  \text{$y$-component:} \quad \bigl(\rho\,\underline{v}^T\underline{n}\,v\bigr)\,\mathrm{d}S &\;=\; \left[\frac{\partial(\rho\,u\,v)}{\partial x} + \frac{\partial(\rho\,v\,v)}{\partial y} + \frac{\partial(\rho\,w\,v)}{\partial z}\right]\mathrm{d}V \label{eq:6-16}\\
+  \text{$z$-component:} \quad \bigl(\rho\,\underline{v}^T\underline{n}\,w\bigr)\,\mathrm{d}S &\;=\; \left[\frac{\partial(\rho\,u\,w)}{\partial x} + \frac{\partial(\rho\,v\,w)}{\partial y} + \frac{\partial(\rho\,w\,w)}{\partial z}\right]\mathrm{d}V \label{eq:6-17}
+\end{align}
+
+\subsection{External forces}
+
+Two types of external forces may act on a fluid element:
+\begin{itemize}
+  \item body forces and
+  \item surface forces
+\end{itemize}
+Figure~\ref{fig:6-2} shows only the $x$-components of the external forces for clarity.
+
+\margintitle{Body forces}
+Body forces are also called volume forces. They act on the mass element as a whole. Gravity and electromagnetic forces are of this type. The only body force we will consider is the gravity force $\underline{F}_g$, which we model as mass $\rho\mathrm{d}V$ times gravitational acceleration vector $\underline{f} = (f_x, f_y, f_z)^T = (0, 0, -g)^T$.
+\begin{equation}\label{eq:6-18}
+  \underline{F}_g \;=\; \rho\underline{f}\mathrm{d}V
+\end{equation}
+The $x$- and $y$-components of the weight force (\ref{eq:6-18}), $\rho f_x\mathrm{d}V$, actually vanish in Earth's gravity field. However, we keep them for the sake of completeness.
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig6-2-surface-body-forces}}
+  \caption{$x$-components of surface and body forces acting on the fixed, infinitesimal fluid element $\mathrm{d}V$}
+  \label{fig:6-2}
+\end{figure}
+
+\margintitle{Surface forces}
+Surface forces are a result of normal and shear stresses acting on the fluid element. Collecting the stress related forces in $x$-direction for all six faces yields:
+\begin{equation}\label{eq:6-19}
+\begin{aligned}
+  \text{$x$-comp.\ of surface force:} \quad & -\hat{\sigma}_{xx}\,\mathrm{d}y\mathrm{d}z + \left[\hat{\sigma}_{xx} + \frac{\partial\hat{\sigma}_{xx}}{\partial x}\mathrm{d}x\right]\,\mathrm{d}y\mathrm{d}z \\
+  & - \tau_{yx}\mathrm{d}x\mathrm{d}z + \left[\tau_{yx} + \frac{\partial\tau_{yx}}{\partial y}\mathrm{d}y\right]\mathrm{d}x\mathrm{d}z \\
+  & - \tau_{zx}\,\mathrm{d}x\mathrm{d}y + \left[\tau_{zx} + \frac{\partial\tau_{zx}}{\partial z}\mathrm{d}z\right]\mathrm{d}x\mathrm{d}y
+\end{aligned}
+\end{equation}
+Combining the terms and substituting $\mathrm{d}V = \mathrm{d}x\mathrm{d}y\mathrm{d}z$ results in
+\begin{equation}\label{eq:6-20}
+  \text{$x$-component of surface force:} \quad \left[\frac{\partial\hat{\sigma}_{xx}}{\partial x} + \frac{\partial\tau_{yx}}{\partial y} + \frac{\partial\tau_{zx}}{\partial z}\right]\mathrm{d}V
+\end{equation}
+Repeating the surface force collection for the other two coordinate directions reveals:
+\begin{align}
+  \text{$y$-component of surface force:} \quad &\left[\frac{\partial\tau_{xy}}{\partial x} + \frac{\partial\hat{\sigma}_{yy}}{\partial y} + \frac{\partial\tau_{zy}}{\partial z}\right]\mathrm{d}V \label{eq:6-21}\\
+  \text{$z$-component of surface force:} \quad &\left[\frac{\partial\tau_{xz}}{\partial x} + \frac{\partial\tau_{yz}}{\partial y} + \frac{\partial\hat{\sigma}_{zz}}{\partial z}\right]\mathrm{d}V \label{eq:6-22}
+\end{align}
+There are nine stresses, but they are symmetric, i.e.\ $\tau_{xy} = \tau_{yx}$, $\tau_{xz} = \tau_{zx}$, and $\tau_{yz} = \tau_{zy}$. This leaves us with six stresses which have to be determined in addition to the velocity components and the pressure.
+
+\subsection{Conservation of momentum equations}
+
+\margintitle{Conservation of momentum in $x$-direction}
+In the three previous subsections 6.2.1, 6.2.2, and 6.2.3 we derived all parts needed to assemble the actual conservation of momentum equations. The $x$-component of the momentum time rate of change (\ref{eq:6-3}) and the momentum flux across the fluid element boundary (\ref{eq:6-15}) form the left-hand side of the conservation of momentum equation. It represents the total rate of change in $x$-momentum for the fluid element $\mathrm{d}V$. According to Newton's second law, this must be equal to the sum of external forces, which consists of the $x$-components of body force (\ref{eq:6-18}) and surface force (\ref{eq:6-20}). Together, we get the conservation equation for the $x$-component of the momentum:
+\begin{equation}\label{eq:6-23}
+\begin{aligned}
+  \frac{\partial(\rho u)}{\partial t}\mathrm{d}V + \left[\frac{\partial(\rho\,u\,u)}{\partial x} + \frac{\partial(\rho\,v\,u)}{\partial y} + \frac{\partial(\rho\,w\,u)}{\partial z}\right]\mathrm{d}V \\
+  \;=\; \rho f_x\mathrm{d}V + \left[\frac{\partial\hat{\sigma}_{xx}}{\partial x} + \frac{\partial\tau_{yx}}{\partial y} + \frac{\partial\tau_{zx}}{\partial z}\right]\mathrm{d}V
+\end{aligned}
+\end{equation}
+Obviously, all terms are proportional to the small but finite volume $\mathrm{d}V$, which allows us to divide Equation~(\ref{eq:6-23}) by $\mathrm{d}V$:
+\begin{equation}\label{eq:6-24}
+  \frac{\partial(\rho u)}{\partial t} + \left[\frac{\partial(\rho\,u\,u)}{\partial x} + \frac{\partial(\rho\,v\,u)}{\partial y} + \frac{\partial(\rho\,w\,u)}{\partial z}\right] \;=\; \rho f_x + \left[\frac{\partial\hat{\sigma}_{xx}}{\partial x} + \frac{\partial\tau_{yx}}{\partial y} + \frac{\partial\tau_{zx}}{\partial z}\right]
+\end{equation}
+
+\margintitle{Conservation of momentum in $y$- and $z$- direction}
+The corresponding $y$- and $z$-components of the conservation of momentum equations are:
+\begin{align}
+  \frac{\partial(\rho v)}{\partial t} + \left[\frac{\partial(\rho\,u\,v)}{\partial x} + \frac{\partial(\rho\,v\,v)}{\partial y} + \frac{\partial(\rho\,w\,v)}{\partial z}\right] &\;=\; \rho f_y + \left[\frac{\partial\tau_{xy}}{\partial x} + \frac{\partial\hat{\sigma}_{yy}}{\partial y} + \frac{\partial\tau_{zy}}{\partial z}\right] \label{eq:6-25}\\
+  \frac{\partial(\rho w)}{\partial t} + \left[\frac{\partial(\rho\,u\,w)}{\partial x} + \frac{\partial(\rho\,v\,w)}{\partial y} + \frac{\partial(\rho\,w\,w)}{\partial z}\right] &\;=\; \rho f_z + \left[\frac{\partial\tau_{xz}}{\partial x} + \frac{\partial\tau_{yz}}{\partial y} + \frac{\partial\hat{\sigma}_{zz}}{\partial z}\right] \label{eq:6-26}
+\end{align}
+
+\margintitle{Closure problem}
+The three components of the conservation of momentum equations describe the relationships between ten yet unknown flow properties:
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item density $\rho$
+  \item three velocity components $u, v, w$
+  \item six stresses $\hat{\sigma}_{xx}$ $\hat{\sigma}_{yy}$, $\hat{\sigma}_{zz}$, $\tau_{xy}$, $\tau_{xz}$, and $\tau_{yz}$
+\end{enumerate}
+Together with the continuity equation, we have four equations to solve for ten unknowns. Obviously, we have to gather more equations to properly model the problem and to ultimately obtain a solution.
+
+% =========================================================================
+%  6.3 Stokes' Hypothesis
+% =========================================================================
+\section{Stokes' Hypothesis}
+
+\margintitle{Hooke's Law}
+The same problem occurs in mechanics of materials with the equilibrium of elastic material: more unknowns than equations. The missing equations are derived from observations and material properties. Robert Hooke ($^{\ast}$1635 -- $\dagger$1703), a 17th century English natural philosopher and architect, stated that the normal stress $\sigma$ in elastic bodies is proportional to the change in length as a fraction of total length called strain $\varepsilon$: $\sigma = E\varepsilon$, the material property being the modulus of elasticity $E$.
+
+\margintitle{Newtonian fluids}
+Newton was the first to show that the shear stress in some fluids is a function of the rate of change of strain, i.e.\ the shear stress depends on how fast the fluid is deformed.
+\begin{equation}\label{eq:6-27}
+  \tau \;=\; \mu\frac{\partial u}{\partial y}
+\end{equation}
+He derived this theoretically, based on flow observations and basic assumptions. However, experiments later confirmed this approach. In honor of his discovery, fluids are called Newtonian fluids if they have a linear relationship between the stresses and the rates of change of strain. The constant of proportionality is the dynamic viscosity $\mu$ which is measured in $[\mathrm{Pa\,s}]$ or $[(\mathrm{N\,s})/\mathrm{m}^2]$. For flow conditions typically encountered in ship hydrodynamics, water and air are considered Newtonian fluids. We further assume that the fluid is isotropic, i.e.\ the dynamic viscosity does not depend on the direction in which it is measured.
+
+In analogy to the general stress--strain relationship for elastic bodies, a relationship is derived for fluids which links stresses with the rate of change of strain. Note the difference!
+\begin{itemize}
+  \item Elastic body: stress is proportional to the deformation (strain).
+  \item Fluid: stress is a function of \textit{how fast} (rate of change of strain) the fluid is deformed.
+\end{itemize}
+This exploits physical observations and mathematical properties of tensors.
+
+The Irish mathematician and physicist Sir George Gabriel Stokes ($^{\ast}$1819 -- $\dagger$1903) introduced the necessary equations for normal and shear stresses (\ref{eq:6-28}) during a lecture in 1845 (Stokes, 1849).
+\begin{equation}\label{eq:6-28}
+\begin{aligned}
+  \hat{\sigma}_{xx} &\;=\; -p + \lambda\underline{\nabla}^T\underline{v} + 2\mu\frac{\partial u}{\partial x} & \qquad \tau_{xy} = \tau_{yx} &\;=\; \mu\left[\frac{\partial v}{\partial x} + \frac{\partial u}{\partial y}\right] \\
+  \hat{\sigma}_{yy} &\;=\; -p + \lambda\underline{\nabla}^T\underline{v} + 2\mu\frac{\partial v}{\partial y} & \qquad \tau_{xz} = \tau_{zx} &\;=\; \mu\left[\frac{\partial u}{\partial z} + \frac{\partial w}{\partial x}\right] \\
+  \hat{\sigma}_{zz} &\;=\; -p + \lambda\underline{\nabla}^T\underline{v} + 2\mu\frac{\partial w}{\partial z} & \qquad \tau_{yz} = \tau_{zy} &\;=\; \mu\left[\frac{\partial w}{\partial y} + \frac{\partial v}{\partial z}\right]
+\end{aligned}
+\end{equation}
+
+For convenience, normal stresses are split into three parts:
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item The pressure $p$, which is the negative mean of the three normal stresses:
+  \begin{equation}\label{eq:6-29}
+    p \;=\; -\frac{1}{3}\bigl(\hat{\sigma}_{xx} + \hat{\sigma}_{yy} + \hat{\sigma}_{zz}\bigr)
+  \end{equation}
+  It is common to all coordinate directions.
+  \item A term which is proportional to the volume dilation $\underline{\nabla}^T\underline{v}$, i.e.\ the divergence of velocity.
+  \item The part which is proportional to the rate of change of strain in the respective coordinate direction, e.g.\ $\partial u/\partial x$.
+\end{enumerate}
+
+By separating the pressure from the remaining normal stress, the limiting case for vanishing velocity lets the equations collapse to the hydrostatic case.
+
+A more elaborate discussion about the analogy of the stress--rate of change of strain relationship for fluids and the stress--strain relationship of elastic bodies can be found in Schlichting and Gersten (2003, Chapter 3).
+
+\margintitle{Stokes' hypothesis}
+Two material properties appear in the Equations~(\ref{eq:6-28}) for the stresses:
+\begin{itemize}
+  \item the dynamic viscosity $\mu$ and
+  \item the second viscosity $\lambda$.
+\end{itemize}
+Determining these properties is a task of the scientific field of rheology.
+
+In principle, the viscosity can depend on time, position, as well as the state of a flow field itself (temperature, stress, velocity, etc.). Luckily for us, air and water belong to the class of Newtonian fluids. For Newtonian fluids, the material properties $\mu$ and $\lambda$ are independent of the actual stress and velocity values.
+
+Dynamic viscosity differs from fluid to fluid. Viscosities of water and air are a function of temperature (see Section 3.2.1). Very little is known about the second viscosity $\lambda$. Since it is associated with changes in volume, it cannot be observed with incompressible fluids. Remember that the divergence of the velocity vanishes for fluids with constant density: $\underline{\nabla}^T\underline{v} = 0$.
+
+Stokes solved the difficulty posed by the unknown second viscosity by drawing an analogy to elastic bodies. He postulated the relationship $3\lambda + 2\mu = 0$ between dynamic and second viscosity, which has been named in his honor:
+\begin{equation}\label{eq:6-30}
+  \text{Stokes' hypothesis for second viscosity} \quad \lambda \;=\; -\frac{2}{3}\mu
+\end{equation}
+Our experience shows that the resulting Navier-Stokes equations describe viscous fluid flow correctly over a wide range of applications. However, the validity of Stokes' hypothesis is still debated among experts. See for instance Gad-el Hak (1995).
+
+% =========================================================================
+%  6.4 Navier-Stokes Equations for a Newtonian Fluid
+% =========================================================================
+\section{Navier-Stokes Equations for a Newtonian Fluid}
+
+\margintitle{Navier-Stokes equations}
+Finally, substituting the stress--rate of change of strain relationships (\ref{eq:6-28}) together with Stokes' hypothesis (\ref{eq:6-30}) into the conservation of momentum equations (\ref{eq:6-24}), (\ref{eq:6-25}), and (\ref{eq:6-26}) yields the Navier-Stokes equations (NSE) for an isotropic Newtonian fluid in their conservative, differential form, which describe viscous flows.
+\begin{equation}\label{eq:6-31}
+\begin{aligned}
+  &\frac{\partial(\rho u)}{\partial t} + \left[\frac{\partial(\rho\,u\,u)}{\partial x} + \frac{\partial(\rho\,v\,u)}{\partial y} + \frac{\partial(\rho\,w\,u)}{\partial z}\right] \;=\; \rho f_x - \frac{\partial p}{\partial x} \\
+  &\quad - \frac{\partial}{\partial x}\left[\frac{2}{3}\mu\underline{\nabla}^T\underline{v} - 2\mu\frac{\partial u}{\partial x}\right] + \frac{\partial}{\partial y}\left[\mu\left(\frac{\partial v}{\partial x} + \frac{\partial u}{\partial y}\right)\right] + \frac{\partial}{\partial z}\left[\mu\left(\frac{\partial u}{\partial z} + \frac{\partial w}{\partial x}\right)\right]
+\end{aligned}
+\end{equation}
+\begin{equation}\label{eq:6-32}
+\begin{aligned}
+  &\frac{\partial(\rho v)}{\partial t} + \left[\frac{\partial(\rho\,u\,v)}{\partial x} + \frac{\partial(\rho\,v\,v)}{\partial y} + \frac{\partial(\rho\,w\,v)}{\partial z}\right] \;=\; \rho f_y - \frac{\partial p}{\partial y} \\
+  &\quad + \frac{\partial}{\partial x}\left[\mu\left(\frac{\partial v}{\partial x} + \frac{\partial u}{\partial y}\right)\right] - \frac{\partial}{\partial y}\left[\frac{2}{3}\mu\underline{\nabla}^T\underline{v} - 2\mu\frac{\partial v}{\partial y}\right] + \frac{\partial}{\partial z}\left[\mu\left(\frac{\partial w}{\partial y} + \frac{\partial v}{\partial z}\right)\right]
+\end{aligned}
+\end{equation}
+\begin{equation}\label{eq:6-33}
+\begin{aligned}
+  &\frac{\partial(\rho w)}{\partial t} + \left[\frac{\partial(\rho\,u\,w)}{\partial x} + \frac{\partial(\rho\,v\,w)}{\partial y} + \frac{\partial(\rho\,w\,w)}{\partial z}\right] \;=\; \rho f_z - \frac{\partial p}{\partial z} \\
+  &\quad + \frac{\partial}{\partial x}\left[\mu\left(\frac{\partial u}{\partial z} + \frac{\partial w}{\partial x}\right)\right] + \frac{\partial}{\partial y}\left[\mu\left(\frac{\partial w}{\partial y} + \frac{\partial v}{\partial z}\right)\right] - \frac{\partial}{\partial z}\left[\frac{2}{3}\mu\underline{\nabla}^T\underline{v} - 2\mu\frac{\partial w}{\partial z}\right]
+\end{aligned}
+\end{equation}
+
+All terms in equations (\ref{eq:6-31}), (\ref{eq:6-32}), and (\ref{eq:6-33}) represent forces per unit fluid volume. Figure~\ref{fig:6-3} identifies the force components in the NSE. On the left-hand side we have the inertia force and on the right-hand side we see the sum of external forces which comprises body and surface forces.
+
+\margintitle{C.L. Navier, G.G. Stokes}
+The Navier-Stokes equations are named after Stokes and Navier, who published a form of the NSE earlier than Stokes (Navier, 1822). However, Navier had no physical concept for the material parameter we now know as viscosity (Navier, 1822).
+
+\margintitle{Mathematical classification}
+The Navier-Stokes equations are a set of coupled, nonlinear partial differential equations. They are nonlinear because of the convection terms in brackets on the left side of (\ref{eq:6-31}), (\ref{eq:6-32}), and (\ref{eq:6-33}), which contain products of the unknown velocity components. If you also consider the density and viscosity distributions as unknown, then more terms are nonlinear. Luckily, we may assume that kinematic viscosity and density are constant for most problems in ship hydrodynamics. We will exploit this in the next chapter to simplify the equations.
+
+Even today we know very little about the existence and uniqueness of solutions to the Navier-Stokes equations. The Clay Mathematical Institute (CMI) in Cambridge, MA made the Navier-Stokes equations one of their famous Millenium Problems. A contribution which represents \textit{substantial progress toward a mathematical theory which will unlock the secrets hidden in the Navier-Stokes equations} can earn you a \$1 million award (see \url{http://www.claymath.org/millennium-problems/navier-stokes-equation}).
+
+\margintitle{NSE solvers}
+All modern approaches of CFD in ship hydrodynamics actually do not solve the equations above but a simplified version of them called the Reynolds averaged Navier-Stokes equations or short RANSE (see Chapter 8). The key is that the time dependent flow velocity is subdivided into a time dependent average velocity and a highly fluctuating turbulence. This leads to an additional term in the equations. It has the form of a stress tensor and in honor of Osborne Reynolds is named the Reynolds stress tensor. For the newly introduced unknowns additional equations are needed, which are known as turbulence models.
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig6-3-nse-forces}}
+  \caption{Forces comprising the Navier-Stokes equations for an isotropic Newtonian fluid}
+  \label{fig:6-3}
+\end{figure}
+
+% =========================================================================
+%  References
+% =========================================================================
+\subsection*{References}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Anderson, Jr., J. (1995). \textit{Solutions manual to accompany computational fluid dynamics -- The basics with applications}. McGraw-Hill, Inc., New York, NY.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Gad-el Hak, M. (1995). Stokes' hypothesis for a Newtonian, isotropic fluid. \textit{Journal of Fluids Engineering}, 117(1):3--5.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Navier, C. (1822). M\'emoire sur les lois du mouvement des fluides. \textit{M\'em. Acad. Sci. Inst. France}, 6:389--440.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Schlichting, H. and Gersten, K. (2003). \textit{Boundary-layer theory}. Springer-Verlag, Berlin, Heidelberg, New York, eigth edition. Corrected printing.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Stokes, G. (1849). On the theories of the internal friction of fluids in motion, and of the equilibrium and motion of elastic solids. \textit{Transactions of the Cambridge Philosophical Society}, 8:287--319.\par}
+
+% =========================================================================
+%  Self Study Problems
+% =========================================================================
+\section*{Self Study Problems}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Draw duplicates of the fluid element $\mathrm{d}V$ in Figure~\ref{fig:6-1} and sketch in momentum fluxes for $y$ and $z$ directions. Follow the steps of Equations~(\ref{eq:6-4}) through (\ref{eq:6-15}) and derive the momentum flux in $y$- and $z$-direction. You should arrive at the result shown in Equations~(\ref{eq:6-16}) and (\ref{eq:6-17}).
+  \item Summarize in your own words Stokes' hypothesis.
+  \item Why are we not able to determine the second viscosity $\lambda$ for water?
+\end{enumerate}
+
+\end{document}

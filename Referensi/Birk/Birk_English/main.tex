@@ -1,0 +1,175 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+% ============================================================================
+%  main.tex  --  berkas utama BUKU BIRK (Bab 1 s.d. 51). Menyatukan semua bab lewat \subfile.
+%  Kompilasi: XeLaTeX -> XeLaTeX  (TeXworks / MiKTeX).
+%  Preamble ada di preamble.tex.  Tiap bab ada di Materi/<nomor>/ dan juga dapat
+%  dikompilasi sendiri lewat Materi/<nomor>/<nomor>-dan-daftar_isi.tex
+% ============================================================================
+\documentclass[12pt,a4paper,oneside,openright,onecolumn]{book}
+\usepackage{subfiles}
+\input{\subfix{preamble}}   % \subfix membuat path ini benar juga saat sub-file dikompilasi sendiri
+
+\begin{document}
+\hdrBabDaftarIsi   % header halaman Daftar Isi
+\frontmatter
+\clearpage
+\tableofcontents
+\clearpage
+
+\mainmatter
+
+% ---------------------------------------------------------------- BAB 1 -- SHIP HYDRODYNAMICS
+\subfile{Materi/1/1-ship-hydrodynamics}
+
+% ---------------------------------------------------------------- BAB 2 -- SHIP RESISTANCE
+\subfile{Materi/2/2-ship-resistance}
+
+% ---------------------------------------------------------------- BAB 3 -- FLUID AND FLOW PROPERTIES
+\subfile{Materi/3/3-fluid-and-flow-properties}
+
+% ---------------------------------------------------------------- BAB 4 -- FLUID MECHANICS AND CALCULUS
+\subfile{Materi/4/4-fluid-mechanics-and-calculus}
+
+% ---------------------------------------------------------------- BAB 5 -- CONTINUITY EQUATION
+\subfile{Materi/5/5-continuity-equation}
+
+% ---------------------------------------------------------------- BAB 6 -- NAVIER-STOKES EQUATIONS
+\subfile{Materi/6/6-navier-stokes-equations}
+
+% ---------------------------------------------------------------- BAB 7 -- SPECIAL CASES OF THE NAVIER-STOKES EQUATIONS
+\subfile{Materi/7/7-special-cases-of-the-navier-stokes-equations}
+
+% ---------------------------------------------------------------- BAB 8 -- REYNOLDS AVERAGED NAVIER-STOKES EQUATIONS (RANSE)
+\subfile{Materi/8/8-reynolds-averaged-navier-stokes-equations}
+
+% ---------------------------------------------------------------- BAB 9 -- APPLICATION OF THE CONSERVATION PRINCIPLES
+\subfile{Materi/9/9-application-of-the-conservation-principles}
+
+% ---------------------------------------------------------------- BAB 10 -- BOUNDARY LAYER THEORY
+\subfile{Materi/10/10-boundary-layer-theory}
+
+% ---------------------------------------------------------------- BAB 11 -- WALL SHEAR STRESS IN THE BOUNDARY LAYER
+\subfile{Materi/11/11-wall-shear-stress-in-the-boundary-layer}
+
+% ---------------------------------------------------------------- BAB 12 -- BOUNDARY LAYER OF A FLAT PLATE
+\subfile{Materi/12/12-boundary-layer-flat-plate}
+
+% ---------------------------------------------------------------- BAB 13 -- FRICTIONAL RESISTANCE
+\subfile{Materi/13/13-frictional-resistance}
+
+% ---------------------------------------------------------------- BAB 14 -- INVISCID FLOW
+\subfile{Materi/14/14-inviscid-flow}
+
+% ---------------------------------------------------------------- BAB 15 -- POTENTIAL FLOW
+\subfile{Materi/15/15-potential-flow}
+
+% ---------------------------------------------------------------- BAB 16 -- BASIC SOLUTIONS OF THE LAPLACE EQUATION
+\subfile{Materi/16/16-basic-solutions-of-the-laplace-equation}
+
+% ---------------------------------------------------------------- BAB 17 -- IDEAL FLOW AROUND A LONG CYLINDER
+\subfile{Materi/17/17-ideal-flow-around-a-long-cylinder}
+
+% ---------------------------------------------------------------- BAB 18 -- VISCOUS PRESSURE RESISTANCE
+\subfile{Materi/18/18-viscous-pressure-resistance}
+
+% ---------------------------------------------------------------- BAB 19 -- WAVES AND SHIP WAVE PATTERNS
+\subfile{Materi/19/19-waves-and-ship-wave-patterns}
+
+% ---------------------------------------------------------------- BAB 20 -- WAVE THEORY
+\subfile{Materi/20/20-wave-theory}
+
+% ---------------------------------------------------------------- BAB 21 -- LINEARIZATION OF FREE SURFACE BOUNDARY CONDITIONS
+\subfile{Materi/21/21-linearization-of-free-surface-boundary-conditions}
+
+% ---------------------------------------------------------------- BAB 22 -- LINEAR WAVE THEORY
+\subfile{Materi/22/22-linear-wave-theory}
+
+% ---------------------------------------------------------------- BAB 23 -- WAVE PROPERTIES
+\subfile{Materi/23/23-wave-properties}
+
+% ---------------------------------------------------------------- BAB 24 -- WAVE ENERGY AND WAVE PROPAGATION
+\subfile{Materi/24/24-wave-energy-and-wave-propagation}
+
+% ---------------------------------------------------------------- BAB 25 -- WAVE RESISTANCE
+\subfile{Materi/25/25-wave-resistance}
+
+% ---------------------------------------------------------------- BAB 26 -- SHIP MODEL TESTING
+\subfile{Materi/26/26-ship-model-testing}
+
+% ---------------------------------------------------------------- BAB 27 -- DIMENSIONAL ANALYSIS
+\subfile{Materi/27/27-dimensional-analysis}
+
+% ---------------------------------------------------------------- BAB 28 -- LAWS OF SIMILITUDE
+\subfile{Materi/28/28-laws-of-similitude}
+
+% ---------------------------------------------------------------- BAB 29 -- RESISTANCE TEST
+\subfile{Materi/29/29-resistance-test}
+
+% ---------------------------------------------------------------- BAB 30 -- FULL SCALE RESISTANCE PREDICTION
+\subfile{Materi/30/30-full-scale-resistance-prediction}
+
+% ---------------------------------------------------------------- BAB 31 -- RESISTANCE ESTIMATES -- GULDHAMMER AND HARVALD'S METHOD
+\subfile{Materi/31/31-resistance-estimates-guldhammer-harvald}
+
+% ---------------------------------------------------------------- BAB 32 -- INTRODUCTION TO SHIP PROPULSION
+\subfile{Materi/32/32-introduction-to-ship-propulsion}
+
+% ---------------------------------------------------------------- BAB 33 -- MOMENTUM THEORY OF THE PROPELLER
+\subfile{Materi/33/33-momentum-theory-of-the-propeller}
+
+% ---------------------------------------------------------------- BAB 34 -- HULL--PROPELLER INTERACTION
+\subfile{Materi/34/34-hull-propeller-interaction}
+
+% ---------------------------------------------------------------- BAB 35 -- PROPELLER GEOMETRY
+\subfile{Materi/35/35-propeller-geometry}
+
+% ---------------------------------------------------------------- BAB 36 -- LIFTING FOILS
+\subfile{Materi/36/36-lifting-foils}
+
+% ---------------------------------------------------------------- BAB 37 -- THIN FOIL THEORY -- DISPLACEMENT FLOW
+\subfile{Materi/37/37-thin-foil-theory-displacement-flow}
+
+% ---------------------------------------------------------------- BAB 38 -- THIN FOIL THEORY -- LIFTING FLOW
+\subfile{Materi/38/38-thin-foil-theory-lifting-flow}
+
+% ---------------------------------------------------------------- BAB 39 -- LIFT FORCE AND LIFT COEFFICIENT
+\subfile{Materi/39/39-lift-force-and-lift-coefficient}
+
+% ---------------------------------------------------------------- BAB 40 -- LIFTING WINGS
+\subfile{Materi/40/40-lifting-wings}
+
+% ---------------------------------------------------------------- BAB 41 -- OPEN WATER TEST
+\subfile{Materi/41/41-open-water-test}
+
+% ---------------------------------------------------------------- BAB 42 -- FULL SCALE PROPELLER PERFORMANCE
+\subfile{Materi/42/42-full-scale-propeller-performance}
+
+% ---------------------------------------------------------------- BAB 43 -- PROPULSION TEST
+\subfile{Materi/43/43-propulsion-test}
+
+% ---------------------------------------------------------------- BAB 44 -- ITTC 1978 PERFORMANCE PREDICTION METHOD
+\subfile{Materi/44/44-ittc-1978-performance-prediction-method}
+
+% ---------------------------------------------------------------- BAB 45 -- CAVITATION
+\subfile{Materi/45/45-cavitation}
+
+% ---------------------------------------------------------------- BAB 46 -- CAVITATION PREVENTION
+\subfile{Materi/46/46-cavitation-prevention}
+
+% ---------------------------------------------------------------- BAB 47 -- PROPELLER SERIES
+\subfile{Materi/47/47-propeller-series}
+
+% ---------------------------------------------------------------- BAB 48 -- PROPELLER SELECTION
+\subfile{Materi/48/48-propeller-selection}
+
+% ---------------------------------------------------------------- BAB 49 -- PROPELLER DESIGN
+\subfile{Materi/49/49-propeller-design}
+
+% ---------------------------------------------------------------- BAB 50 -- HOLTROP AND MENNEN
+\subfile{Materi/50/50-holtrop-mennen}
+
+% ---------------------------------------------------------------- BAB 51 -- HOLLENBACH'S METHOD
+\subfile{Materi/51/51-hollenbach}
+
+\end{document}

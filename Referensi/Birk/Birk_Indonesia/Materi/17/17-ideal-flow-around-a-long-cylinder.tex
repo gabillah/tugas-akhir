@@ -1,0 +1,528 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{17}
+\babSetup
+
+\setcounter{chapter}{16}
+\chapter{Aliran Ideal di Sekitar Silinder Panjang}
+\hdrBab{17}
+
+Sebagai contoh aliran potensial, kita menyelesaikan persamaan-persamaan dasar yang menggambarkan aliran fluida di sekitar silinder yang panjangnya tak berhingga dengan sumbu yang berorientasi tegak lurus terhadap arah aliran. Karena sifat-sifat aliran tidak berubah sepanjang arah sumbu silinder, kita dapat memilih bidang mana saja yang melintang terhadap sumbu silinder untuk menyusun persamaan-persamaan yang diperlukan.
+
+Aliran potensial mengasumsikan bahwa aliran bersifat tak-termampatkan (incompressible), tak-viskos (inviscid), dan irotasional (irrotational). Dengan batasan-batasan ini, persamaan yang harus diselesaikan adalah persamaan Laplace (17.1) dan persamaan Bernoulli (17.2). Dari persamaan pertama diperoleh potensial kecepatan $\Phi$. Gradiennya menghasilkan vektor kecepatan $\underline{v}$. Persamaan Bernoulli menghasilkan distribusi tekanan.
+\begin{align}
+  \boldsymbol{\Delta}\Phi(\underline{x}, t) &= 0 \qquad \text{untuk semua } \underline{x} \in V \label{eq:17-1} \\
+  \rho\frac{\partial \Phi}{\partial t} + \frac{1}{2}\rho|\underline{v}|^2 + p + \rho g z &= C(t) \qquad \text{untuk semua } \underline{x} \in V \label{eq:17-2}
+\end{align}
+Kita akan melihat bahwa solusi tersebut memberikan wawasan yang bermanfaat dan menjadi dasar bagi penyelesaian masalah aliran lainnya, meskipun efek viskositas diabaikan sejak awal.
+
+\section*{Tujuan Pembelajaran}
+Pada akhir bab ini mahasiswa diharapkan mampu:
+\begin{itemize}
+  \item menyusun dan menyelesaikan masalah nilai batas
+  \item menghitung kecepatan, tekanan, dan gaya untuk aliran potensial di sekitar silinder
+  \item memahami paradoks d'Alembert
+  \item memahami konsep massa tambah (added mass)
+\end{itemize}
+
+\section{Masalah Nilai Batas}
+\margintitle{Perumusan masalah}
+Sebagaimana telah dijelaskan sebelumnya, persamaan Laplace (17.1) adalah persamaan diferensial parsial linear orde kedua. Karena persamaan ini juga homogen, persamaan ini memiliki jumlah solusi yang tak berhingga. Serupa dengan permasalahan dalam teori elastisitas di mana lendutan balok yang dibebani gaya atau beban terdistribusi bergantung pada jenis tumpuannya (jepit, sendi, rol, dan sebagainya), kita memerlukan syarat batas agar solusi menjadi unik untuk permasalahan yang diberikan.
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig17-1-moving-cylinder}}
+  \caption{Silinder panjang tak berhingga yang bergerak dengan kecepatan $U_{\infty}$ pada arah $x$ positif di dalam fluida yang diam}
+  \label{fig:17-1}
+\end{figure}
+
+\margintitle{Sudut pandang}
+Masalah ini dapat dirumuskan dalam dua cara berbeda yang pada akhirnya sepenuhnya ekuivalen.
+\begin{itemize}
+  \item Kita dapat membangun model matematika yang mencerminkan sudut pandang pengamat luar, yang akan melihat sebuah benda bergerak melalui fluida. Fluida pada awalnya diam dan bergerak hanya untuk memberi jalan bagi silinder.
+  \item Atau, kita membangun model yang merepresentasikan sudut pandang pengamat yang ikut bergerak bersama benda. Bagi pengamat di atas silinder, benda tersebut diam dan hanya fluida yang bergerak.
+\end{itemize}
+
+Kita akan merumuskan keduanya di bawah ini, tetapi hanya menunjukkan penyelesaian terperinci untuk kasus kedua. Kasus kedua jauh lebih praktis karena alirannya menjadi tunak (tidak berubah terhadap waktu) dalam sistem koordinat yang bergerak. Hal ini menyederhanakan perhitungan distribusi kecepatan dan tekanan.
+
+\subsection{Silinder bergerak dalam fluida diam}
+\margintitle{Silinder bergerak}
+Gambar 17.1 menunjukkan sebuah silinder yang bergerak dengan kecepatan $U_{\infty}$ ke arah $x$ positif. Fluida berada dalam keadaan diam kecuali partikel-partikel yang harus bergerak untuk memberi ruang bagi silinder. Volume kontrol hingga yang tetap $V$ memiliki dua permukaan batas: permukaan benda $S_b$ dan permukaan $S_{\infty}$ di medan jauh. Kita mengasumsikan permukaan $S_{\infty}$ berada cukup jauh dari benda sehingga setiap gangguan akibat silinder yang bergerak telah mereda. Perhatikan bahwa vektor normal $\underline{n}$ pada permukaan-permukaan tersebut mengarah keluar dari domain fluida $V$. Akibatnya, vektor normal pada permukaan benda mengarah \emph{ke dalam} silinder. Bagian dalam silinder bukan merupakan bagian dari domain fluida.
+
+\margintitle{Jenis-jenis syarat batas}
+Agar masalah terdefinisi dengan baik, kita harus menetapkan syarat batas pada seluruh permukaan volume kontrol. Untuk \emph{masalah nilai batas} dipertimbangkan tiga jenis syarat batas:
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Syarat batas Dirichlet menetapkan nilai pada fungsi yang tidak diketahui itu sendiri. Dalam kasus kita, fungsi yang tidak diketahui adalah potensial kecepatan.
+  \item Syarat batas Neumann menetapkan nilai turunan dari fungsi yang tidak diketahui, misalnya komponen-komponen kecepatan yang merupakan turunan spasial dari potensial kecepatan.
+  \item Syarat batas campuran yang melibatkan fungsi yang tidak diketahui beserta turunannya secara bersamaan.
+\end{enumerate}
+
+\margintitle{Syarat batas fisik}
+Untuk memperoleh solusi yang unik, kita harus mendefinisikan syarat batas pada semua permukaan volume kontrol. Terdapat dua permukaan batas, dan kita harus menetapkan syarat batas untuk masing-masing permukaan tersebut.
+\begin{itemize}
+  \item Sebagaimana dinyatakan di atas, gangguan akibat silinder yang bergerak telah mereda di medan jauh. Oleh karena itu, kecepatan fluida (yang diinduksi oleh silinder yang bergerak) harus lenyap di medan jauh.
+  \[
+    \underline{\nabla}\,\Phi \longrightarrow \underline{0} \qquad \text{untuk } r \longrightarrow \infty
+  \]
+  Ini adalah syarat batas Neumann, karena kita memberlakukan persyaratan terhadap turunan dari potensial $\Phi$ yang tidak diketahui.
+  \item Kita menginginkan fluida tetap berada di luar silinder, yaitu tidak ada partikel fluida yang diperbolehkan mengalir melintasi permukaan benda $S_b$. Dalam fluida viskos, kita mengharapkan molekul-molekul menempel pada permukaan. Namun, di sini kita mengabaikan gesekan, sehingga molekul-molekul dapat bergerak secara tangensial di sepanjang permukaan. Untuk mencegah fluida menembus permukaan benda, kita harus mensyaratkan bahwa komponen normal dari kecepatan relatif antara fluida dan benda bernilai nol pada $S_b$.
+  \[
+    \underline{n}^T \underline{v}_{\text{relative}} = 0 \qquad \text{untuk titik-titik pada } S_b
+  \]
+  Kecepatan relatif adalah selisih antara kecepatan aliran fluida $\underline{v} = \underline{\nabla}\,\Phi$ dan kecepatan lokal $\underline{v}_b$ dari permukaan benda.
+\end{itemize}
+
+\margintitle{Masalah nilai batas untuk aliran tak-tunak}
+Singkatnya, pada setiap waktu $t$ kita harus memenuhi himpunan persamaan berikut yang membentuk masalah nilai batas untuk aliran tak-tunak (unsteady).
+\begin{equation}
+  \begin{aligned}
+    \boldsymbol{\Delta}\Phi(\underline{x}, t) &= 0 && \qquad \text{untuk } \underline{x} \in V \\
+    \frac{\partial \Phi}{\partial n} - \underline{n}^T \underline{v}_b &= 0 && \qquad \text{untuk } \underline{x} \in S_b,\ \text{untuk semua } t \\
+    \lim_{|\underline{x}|\to\infty} \underline{\nabla}\,\Phi(\underline{x}, t) &= \underline{0} && \qquad \text{untuk } \underline{x} \in S_{\infty}
+  \end{aligned}
+  \label{eq:17-3}
+\end{equation}
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig17-2-cylinder-parallel-flow}}
+  \caption{Silinder panjang tak berhingga yang diam dalam aliran paralel}
+  \label{fig:17-2}
+\end{figure}
+
+\subsection{Silinder diam dalam aliran paralel}
+\margintitle{Fluida bergerak}
+Masalah nilai batas (17.3) yang dirumuskan di atas berguna apabila silinder bergerak dengan kecepatan maju yang berubah-ubah. Namun, untuk silinder yang bergerak dengan kecepatan konstan, lebih baik merumuskan masalah dalam sistem koordinat yang ikut bergerak bersama silinder. Alirannya menjadi tunak, dan kita harus memenuhi himpunan persamaan berikut yang membentuk masalah nilai batas.
+
+Gambar 17.2 memperlihatkan silinder dalam aliran paralel yang mengarah ke sumbu-$x$ negatif dengan kecepatan konstan $U_{\infty}$. Kecepatan aliran paralel ini berkorespondensi dengan kecepatan maju silinder sebagaimana dilihat oleh pengamat luar.
+
+\margintitle{Potensial aliran paralel}
+Kelinearan persamaan Laplace memungkinkan kita menggabungkan solusi-solusinya menjadi solusi baru. Potensial kecepatan dari aliran paralel pada arah $x$ negatif adalah
+\begin{equation}
+  \phi_{\infty} = -U_{\infty}\,x
+  \label{eq:17-4}
+\end{equation}
+Gradiennya adalah
+\begin{equation}
+  \underline{\nabla}\,\phi_{\infty} = \begin{pmatrix} \dfrac{\partial \phi_{\infty}}{\partial x} \\[10pt] \dfrac{\partial \phi_{\infty}}{\partial y} \end{pmatrix} = \begin{pmatrix} -U_{\infty} \\[4pt] 0 \end{pmatrix}
+  \label{eq:17-5}
+\end{equation}
+Jelas terlihat bahwa semua turunan orde kedua dari $\phi_{\infty}$ bernilai nol, sehingga potensial kecepatan aliran paralel memenuhi persamaan Laplace.
+
+Dalam koordinat polar, potensial kecepatan aliran paralel adalah
+\begin{equation}
+  \phi_{\infty}(r, \varphi) = -U_{\infty}\,r\cos\varphi
+  \label{eq:17-6}
+\end{equation}
+
+\margintitle{Prinsip superposisi}
+Pengenalan potensial aliran paralel memisahkan potensial kecepatan $\phi$ dari aliran di sekitar silinder yang belum diketahui menjadi dua bagian: potensial aliran paralel $\phi_{\infty}$ yang sudah diketahui dan potensial gangguan $\phi_d$ yang belum diketahui. Potensial yang kedua dinamai demikian karena merepresentasikan gangguan terhadap aliran paralel yang disebabkan oleh silinder.
+\begin{equation}
+  \phi = \phi_{\infty} + \phi_d
+  \label{eq:17-7}
+\end{equation}
+
+\margintitle{Syarat batas}
+Sekarang kita merumuskan kembali syarat-syarat batas kita. Terdapat dua batas: medan jauh $S_{\infty}$ dan permukaan benda $S_b$.
+\begin{itemize}
+  \item Di medan jauh, kita mengharapkan gangguan yang ditimbulkan oleh silinder telah mereda. Kapal selam yang melintas jauh di tengah laut tidak akan mengubah pola aliran di pelabuhan. Secara matematis, kita mensyaratkan bahwa $\underline{\nabla}\,\phi \to \underline{\nabla}\,\phi_{\infty}$ untuk $r \to \infty$, yakni kita memiliki kondisi aliran paralel di medan jauh. Hal ini ekuivalen dengan
+  \[
+    \underline{\nabla}\,\phi_d \to \begin{pmatrix} 0 \\ 0 \end{pmatrix} \qquad \text{untuk } r \to \infty
+  \]
+  \item Pada permukaan benda $S_b$, kita sekarang mensyaratkan bahwa komponen kecepatan partikel fluida yang tegak lurus terhadap permukaan benda bernilai nol.
+  \[
+    \underline{n}^T \underline{\nabla}\,\phi = 0 \qquad \text{untuk } \underline{x} \in S_b
+  \]
+  Ingat bahwa benda tidak bergerak relatif terhadap sistem koordinat yang dipilih. Sekali lagi, ini merupakan syarat batas Neumann. Untuk hasil kali titik antara vektor normal $\underline{n}$ dan gradien potensial $\underline{\nabla}\,\phi$, kita biasanya menulis $\partial\phi/\partial n$ (turunan normal).
+\end{itemize}
+
+\margintitle{Masalah nilai batas untuk aliran silinder tunak}
+Singkatnya, masalah nilai batas untuk silinder dalam aliran paralel didefinisikan oleh
+\begin{equation}
+  \begin{aligned}
+    \boldsymbol{\Delta}\phi(\underline{x}) &= 0 && \qquad \text{untuk } \underline{x} \in V \\
+    \frac{\partial \phi}{\partial n} &= 0 && \qquad \text{untuk } \underline{x} \in S_b \\
+    \lim_{|\underline{x}|\to\infty} \underline{\nabla}\,\phi(\underline{x}) &= \underline{\nabla}\,\phi_{\infty}(\underline{x}) && \qquad \text{untuk } \underline{x} \in S_{\infty}
+  \end{aligned}
+  \label{eq:17-8}
+\end{equation}
+
+\section{Solusi dan Potensial Kecepatan}
+\margintitle{Solusi dengan pemisahan variabel}
+Penyelesaian masalah nilai batas (17.8) lebih mudah jika dilakukan dalam koordinat polar $<r, \varphi>$ daripada koordinat Kartesius $<x, y>$. Persamaan Laplace dalam koordinat polar diberikan oleh Persamaan (15.29) dan diulang di sini demi kemudahan.
+\begin{equation}
+  \frac{\partial^2 \phi}{\partial r^2} + \frac{1}{r}\frac{\partial \phi}{\partial r} + \frac{1}{r^2}\frac{\partial^2 \phi}{\partial \varphi^2} = 0
+  \tag{15.29}
+\end{equation}
+Persamaan berikut mentransformasikan koordinat dari sistem koordinat polar ke dalam sistem koordinat Kartesius:
+\begin{equation}
+  x = r\cos(\varphi) \qquad\qquad y = r\sin(\varphi)
+  \label{eq:17-9}
+\end{equation}
+Transformasi sebaliknya diberikan oleh
+\begin{equation}
+  r = \sqrt{x^2 + y^2} \qquad\qquad \varphi = \arctan\!\left(\frac{y}{x}\right)
+  \label{eq:17-10}
+\end{equation}
+
+Potensial gangguan yang tidak diketahui akan menjadi fungsi dari $(r, \varphi)$. Kita mencari solusi melalui pemisahan variabel:
+\begin{equation}
+  \phi_d(r, \varphi) = P(r)\,Q(\varphi)
+  \label{eq:17-11}
+\end{equation}
+Alih-alih mencari $\phi_d(r, \varphi)$, kita harus menemukan dua fungsi $P(r)$ dan $Q(\varphi)$. $P$ dan $Q$ adalah fungsi univariat (satu variabel).
+
+Kita mensubstitusikan $\phi = \phi_{\infty} + P\,Q$ ke dalam persamaan Laplace (15.29). Karena prinsip superposisi dan fakta bahwa $\phi_{\infty}$ memenuhi persamaan Laplace, kita hanya perlu meninjau hasil kali $P\,Q$. Setiap turunan terhadap $r$ hanya memengaruhi fungsi $P$, sedangkan $Q$ bertindak sebagai faktor konstan. Turunan terhadap $\varphi$ hanya memengaruhi $Q$, dengan $P$ diperlakukan sebagai faktor konstan.
+\begin{equation}
+  \frac{\partial^2 P}{\partial r^2} Q + \frac{1}{r}\frac{\partial P}{\partial r} Q + \frac{1}{r^2} P \frac{\partial^2 Q}{\partial \varphi^2} = 0
+  \label{eq:17-12}
+\end{equation}
+Membagi persamaan tersebut dengan hasil kali $P\,Q$ menghasilkan
+\begin{equation}
+  \frac{\partial^2 P}{\partial r^2}\frac{1}{P} + \frac{1}{r}\frac{\partial P}{\partial r}\frac{1}{P} + \frac{1}{r^2}\frac{\partial^2 Q}{\partial \varphi^2}\frac{1}{Q} = 0
+  \label{eq:17-13}
+\end{equation}
+Tentu saja, kita mengecualikan solusi trivial $P\,Q \equiv 0$.
+
+Perkalian dengan $r^2$ memisahkan persamaan menjadi suku-suku yang hanya bergantung pada $r$ atau hanya pada $\varphi$, tetapi tidak keduanya.
+\begin{equation}
+  r^2 \frac{\partial^2 P}{\partial r^2}\frac{1}{P} + r\frac{\partial P}{\partial r}\frac{1}{P} + \frac{\partial^2 Q}{\partial \varphi^2}\frac{1}{Q} = 0
+  \label{eq:17-14}
+\end{equation}
+Kita pindahkan suku terakhir ke ruas kanan:
+\begin{equation}
+  r^2 \frac{\partial^2 P}{\partial r^2}\frac{1}{P} + r\frac{\partial P}{\partial r}\frac{1}{P} = -\frac{\partial^2 Q}{\partial \varphi^2}\frac{1}{Q} = C
+  \label{eq:17-15}
+\end{equation}
+Agar persamaan ini berlaku untuk semua kemungkinan kombinasi $r$ dan $\varphi$, kedua ruas harus sama dengan suatu konstanta $C$; jika tidak, akan ada titik-titik di mana selisih antara ruas kiri dan ruas kanan tidak menghasilkan nol. $C$ harus tidak bergantung pada variabel $(r, \varphi)$.
+
+\margintitle{PDP diubah menjadi sistem PDB}
+Persamaan diferensial parsial (17.15) kini terpecah menjadi dua persamaan diferensial biasa (PDB). Dengan menggunakan subskrip untuk menyatakan diferensiasi, kita memperoleh:
+\begin{align}
+  r^2 P_{rr} + r P_r - P\,C &= 0 \label{eq:17-16} \\
+  Q_{\varphi\varphi} + Q\,C &= 0 \label{eq:17-17}
+\end{align}
+Perhatikan bahwa konstanta $C$ harus sama pada kedua persamaan. Konstanta tersebut merepresentasikan kopling antara kedua PDB. Persamaan diferensial (17.16) dan (17.17) memiliki bentuk standar. Solusinya dapat ditemukan di buku persamaan diferensial mana pun.
+
+\margintitle{Solusi dasar untuk $P(r)$}
+Kita menyelesaikan fungsi $P$ terlebih dahulu dan mengasumsikan bahwa fungsi tersebut berbentuk fungsi resiprokal.
+\begin{equation}
+  \begin{aligned}
+    P &= C_1 \frac{1}{r} \\
+    P_r &= C_1 \frac{\partial P}{\partial r} = -C_1 \frac{1}{r^2} \\
+    P_{rr} &= C_1 \frac{\partial^2 P}{\partial r^2} = 2 C_1 \frac{1}{r^3}
+  \end{aligned}
+  \label{eq:17-18}
+\end{equation}
+Substitusi persamaan ini ke dalam persamaan (17.16) menghasilkan hasil yang diinginkan.
+\begin{align}
+  0 &= r^2\, 2 C_1 \frac{1}{r^3} - r\, C_1 \frac{1}{r^2} - C_1 \frac{1}{r} C \nonumber \\
+  0 &= \frac{C_1}{r}\bigl(1 - C\bigr) \label{eq:17-19}
+\end{align}
+Persamaan terakhir dipenuhi untuk $C = 1$. Konstanta $C_1$ masih harus ditentukan.
+
+\margintitle{Solusi dasar untuk $Q(\varphi)$}
+Dengan mensubstitusikan $C = 1$ ke dalam (17.17), kita memerlukan suatu fungsi $Q$ yang merupakan negatif dari turunan orde keduanya. Fungsi sinus dan kosinus termasuk dalam jenis ini. Karena aliran kita diharapkan simetris terhadap sumbu-$y$, kita memilih fungsi kosinus.
+\begin{align}
+  Q &= C_2 \cos\varphi \nonumber \\
+  Q_{\varphi\varphi} &= -C_2 \cos\varphi \label{eq:17-20}
+\end{align}
+Menggabungkan solusi dasar $P = C_1/r$ dan $Q = C_2 \cos\varphi$ menghasilkan konstanta baru $C_3 = C_1\,C_2$. Kita memperoleh potensial gangguan $\phi_d$:
+\begin{equation}
+  \begin{aligned}
+    \phi_d(r, \varphi) &= C_1\,C_2 \frac{1}{r}\cos\varphi \\
+    &= C_3 \frac{1}{r}\cos\varphi
+  \end{aligned}
+  \label{eq:17-21}
+\end{equation}
+
+\margintitle{Identifikasi konstanta}
+Syarat batas dimanfaatkan untuk mencari konstanta $C_3$. Mari kita mulai dengan syarat batas benda. Pada permukaan benda $S_b$ kita harus memberlakukan bahwa
+\begin{equation}
+  \frac{\partial \phi}{\partial n} = 0 \qquad \text{untuk } r = R
+  \label{eq:17-22}
+\end{equation}
+Vektor normal pada permukaan silinder selalu mengarah ke pusat atau, yang lebih penting, berlawanan arah dengan $\underline{e}_r$. Dengan demikian, turunan normal sama dengan negatif dari turunan radial.
+\begin{equation}
+  \frac{\partial}{\partial n} = -\frac{\partial}{\partial r} \qquad \text{pada } S_b \text{ dengan } r = R
+  \label{eq:17-23}
+\end{equation}
+Mengganti turunan normal dengan $-\partial/\partial r$
+\[
+  -\left.\frac{\partial \phi}{\partial r}\right|_{r=R} = 0
+\]
+dan memisahkan potensial menjadi bagian aliran paralel dan bagian gangguan menghasilkan:
+\begin{align*}
+  -\left.\frac{\partial \phi_{\infty}}{\partial r}\right|_{r=R} - \left.\frac{\partial \phi_d}{\partial r}\right|_{r=R} &= 0 \\
+  -\left.\frac{\partial \phi_d}{\partial r}\right|_{r=R} &= \left.\frac{\partial \phi_{\infty}}{\partial r}\right|_{r=R}
+\end{align*}
+Akhirnya, dengan menggunakan Persamaan (17.6) pada ruas kanan dan Persamaan (17.21) pada ruas kiri diperoleh konstanta $C_3$:
+\begin{align}
+  -\left.\frac{\partial \phi}{\partial r}\right|_{r=R} &= -U_{\infty}\cos\varphi \nonumber \\
+  C_3 \left.\frac{\cos\varphi}{r^2}\right|_{r=R} &= -U_{\infty}\cos\varphi \nonumber \\
+  C_3 \frac{\cos\varphi}{R^2} &= -U_{\infty}\cos\varphi \nonumber \\
+  C_3 &= -U_{\infty} R^2 \label{eq:17-24}
+\end{align}
+Konstanta ini bergantung pada parameter-parameter dasar yang mendefinisikan masalah aliran: kecepatan aliran paralel dan jari-jari $R$ silinder, yang mana sangat masuk akal. Satuan potensial yang dihasilkan adalah $\text{m}^2/\text{s}$, yang juga sudah benar.
+
+\margintitle{Potensial gangguan}
+Mensubstitusikan konstanta $C_3$ ke dalam Persamaan (17.21) untuk potensial gangguan memberikan
+\begin{equation}
+  \phi_d(r, \varphi) = \frac{-U_{\infty} R^2}{r}\cos\varphi
+  \label{eq:17-25}
+\end{equation}
+Ini adalah potensial dipol atau dublet, yang sudah kita temui pada bab sebelumnya (lihat Persamaan (16.38)).
+
+\margintitle{Potensial kecepatan untuk aliran silinder}
+Akhirnya, potensial kecepatan untuk aliran di sekitar silinder dalam fluida tak terbatas diberikan oleh jumlah dari aliran paralel dan sebuah dipol dengan sumbunya mengarah berlawanan terhadap aliran paralel.
+\begin{equation}
+  \phi(r, \varphi) = -U_{\infty}\,r\cos\varphi - \frac{U_{\infty} R^2}{r}\cos\varphi
+  \label{eq:17-26}
+\end{equation}
+Dalam koordinat Kartesius, potensial kecepatan untuk aliran silinder diberikan oleh
+\begin{equation}
+  \phi(x, y) = -U_{\infty} x - U_{\infty} R^2 \frac{x}{\bigl(x^2 + y^2\bigr)}
+  \label{eq:17-27}
+\end{equation}
+
+\margintitle{Syarat batas medan jauh}
+Mudah-mudahan Anda belum melupakan syarat batas untuk permukaan medan jauh $S_{\infty}$. Kita belum menggunakannya secara eksplisit, tetapi jika Anda periksa, Anda dapat melihat bahwa gradien dari suku kedua potensial lenyap untuk $r \longrightarrow \infty$ dan bagian aliran paralel tetap tersisa. Lihat juga medan kecepatan yang dibahas pada subbab berikutnya.
+
+\section{Medan Kecepatan dan Tekanan}
+\margintitle{Sifat-sifat aliran silinder}
+Pada subbab sebelumnya kita telah menyelesaikan masalah nilai batas untuk silinder dalam aliran paralel, dan menurunkan potensial kecepatan (17.26). Sekarang kita akan mempelajari distribusi kecepatan dan tekanan yang dihasilkan.
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig17-3-streamlines-velocity-field}}
+  \caption{Garis arus dan medan kecepatan untuk silinder dalam aliran paralel}
+  \label{fig:17-3}
+\end{figure}
+
+\subsection{Medan kecepatan}
+\margintitle{Vektor kecepatan}
+Gradien dari potensial merepresentasikan vektor kecepatan untuk titik-titik $(r, \varphi)$ di dalam domain fluida. Gradien dinyatakan terhadap basis vektor yang dibentuk oleh vektor satuan $\underline{e}_r$ dan $\underline{e}_{\varphi}$.
+\begin{equation}
+  \underline{\nabla}\,\phi_{<r,\varphi>} = \begin{pmatrix} \dfrac{\partial \phi}{\partial r} \\[10pt] \dfrac{1}{r}\dfrac{\partial \phi}{\partial \varphi} \end{pmatrix}_{<r,\varphi>} = \begin{pmatrix} -U_{\infty}\cos\varphi + \dfrac{U_{\infty} R^2}{r^2}\cos\varphi \\[10pt] U_{\infty}\sin\varphi + \dfrac{U_{\infty} R^2}{r^2}\sin\varphi \end{pmatrix}_{<r,\varphi>}
+  \label{eq:17-28}
+\end{equation}
+
+Gambar 17.3 menampilkan garis arus dan panah kecepatan untuk silinder dalam aliran paralel. Karena fluida tidak dapat bergerak melintasi garis arus, jarak antargaris arus dapat berfungsi sebagai tolok ukur bagi besarnya kecepatan. Di tempat garis arus melebar, aliran akan melambat, dan di tempat garis arus menyempit, fluida akan bergerak lebih cepat. Panjang panah sebanding dengan laju aliran. Jelas terlihat bahwa kita memiliki daerah dengan laju aliran lambat di depan ($x = +1\text{ m}$, $y = 0$) dan di belakang titik ($x = -1\text{ m}$, $y = 0$) pada silinder. Laju aliran yang tinggi terjadi di sisi atas dan sisi bawah silinder. Sebagaimana diharapkan, aliran sepenuhnya simetris terhadap sumbu-$x$. Kecepatan minimum bernilai nol, dan kecepatan maksimum tampaknya dua kali kecepatan aliran datang (onflow).
+
+\margintitle{Vektor kecepatan}
+Mari kita selidiki distribusi kecepatan pada permukaan benda itu sendiri. Pada $S_b$ jari-jarinya adalah $r = R$, dan sudut mengambil nilai dari selang $\varphi \in [0, 2\pi]$. Mensubstitusikan $r = R$ ke dalam Persamaan (17.28) menghasilkan:
+\begin{equation}
+  \underline{v}(r = R) = \begin{pmatrix} v_r \\[4pt] v_{\varphi} \end{pmatrix}_{<r,\varphi>} = \begin{pmatrix} 0 \\[4pt] 2 U_{\infty}\sin\varphi \end{pmatrix}_{<r,\varphi>}
+  \label{eq:17-29}
+\end{equation}
+Hal ini tampak mengejutkan pada awalnya, tetapi ingatlah bahwa vektor kecepatan dinyatakan dalam basis $<\underline{e}_r, \underline{e}_{\varphi}>$. Kecepatan radial yang lenyap $v_r = 0$ semata-mata mencerminkan syarat batas benda dari Persamaan (17.8).
+
+Komponen $v_{\varphi} = 2 U_{\infty}\sin\varphi$ selalu menyinggung permukaan silinder. Karena nilai sinus terbatas pada rentang $-1$ hingga $+1$, kecepatan maksimum sebesar $2 U_{\infty}$ terjadi pada $\varphi = 90$ derajat dan $\varphi = 270$ derajat yang merupakan titik-titik tempat silinder paling lebar terhadap aliran datang. Titik-titik stagnasi dengan $\underline{v} = \underline{0}$ ditemukan pada $\varphi = 0$ derajat dan $\varphi = 180$ derajat, yakni di bagian depan dan belakang silinder.
+
+\subsection{Medan tekanan}
+\margintitle{Distribusi tekanan}
+Medan tekanan diturunkan dari persamaan Bernoulli. Sekali lagi, untuk aliran tak-viskos, tak-termampatkan, dan irotasional persamaannya adalah
+\begin{equation}
+  \rho\frac{\partial \phi}{\partial t} + \frac{1}{2}\rho\bigl(\underline{\nabla}\,\phi\bigr)^T \underline{\nabla}\,\phi + p + \rho g z = C(t)
+  \tag{15.41}
+\end{equation}
+Persamaan ini diturunkan dari persamaan kekekalan momentum per satuan volume, pada dasarnya melalui integrasi dalam ruang. Akibatnya, suku-suku dalam persamaan tersebut merepresentasikan energi per satuan volume fluida. Kita meninjau aliran silinder untuk laju aliran yang tunak. Oleh karena itu, suku tekanan tak-tunak $\rho\partial\phi/\partial t$ lenyap. Sekarang konstanta $C$ tidak bergantung pada lokasi dan juga tidak bergantung pada waktu. Kita bebas memilih nilai yang sesuai untuk $C$ karena potensial hanya unik hingga suatu konstanta.
+
+Untuk aliran silinder, nilai yang sesuai adalah
+\begin{equation}
+  C = \frac{1}{2}\rho U_{\infty}^2 + p_{\infty}
+  \label{eq:17-30}
+\end{equation}
+Karena gaya berasal dari perbedaan tekanan, kita membentuk:
+\begin{equation}
+  p - p_{\infty} = \underbrace{\frac{1}{2}\rho\Bigl(U_{\infty}^2 - \bigl(\underline{\nabla}\,\phi\bigr)^T \underline{\nabla}\,\phi\Bigr)}_{\text{tekanan hidrodinamika}} - \underbrace{\rho g z}_{\text{tekanan hidrostatika}}
+  \label{eq:17-31}
+\end{equation}
+
+\margintitle{Tekanan hidrostatika}
+Kita mengasumsikan bahwa silinder memiliki daya apung netral. Dalam kasus tersebut, gaya resultan dari komponen tekanan hidrostatika $\rho g z_0$ mengompensasi berat silinder.\footnote{Untuk silinder vertikal, kita dapat menyatakan bahwa tekanan statis sama di seluruh keliling. Oleh karena itu, komponen ini tidak memiliki gaya resultan.}
+
+\setcounter{figure}{3}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig17-4-pressure-coefficient-contours}}
+  \caption{Kontur koefisien tekanan konstan $C_p$ untuk silinder dalam aliran paralel}
+  \label{fig:17-4}
+\end{figure}
+
+Kita membagi Persamaan (17.31) dengan tekanan dinamik, yang menghasilkan koefisien tekanan tak berdimensi $C_p$.
+\begin{equation}
+  C_p = \frac{p - p_{\infty}}{\frac{1}{2}\rho U_{\infty}^2} = 1 - \frac{|\underline{v}|^2}{U_{\infty}^2}
+  \label{eq:17-32}
+\end{equation}
+
+Distribusi tekanan jelas bergantung pada besarnya kecepatan $|\underline{v}|$. Karena besarnya kecepatan simetris terhadap kedua sumbu, distribusi tekanan juga akan bersifat simetris (Gambar 17.4).
+
+\margintitle{Tekanan pada permukaan silinder}
+Pada permukaan silinder, dengan $|\underline{v}|^2 = v_{\varphi}^2 = 4 U_{\infty}^2 \sin^2\varphi$, kita memperoleh bahwa koefisien tekanan sama dengan
+\begin{equation}
+  C_p = 1 - 4\sin^2\varphi
+  \label{eq:17-33}
+\end{equation}
+Nilainya berkisar dari $+1$ pada titik-titik stagnasi ($\varphi = 0$ dan $180$ derajat) hingga $-3$ pada bagian bahu silinder tempat kecepatan tertinggi terjadi ($\varphi = 90$ dan $270$ derajat).
+
+\setcounter{figure}{4}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig17-5-pressure-coefficient-surface}}
+  \caption{Distribusi koefisien tekanan $C_p$ pada permukaan silinder ($r = R$) untuk silinder dalam aliran paralel}
+  \label{fig:17-5}
+\end{figure}
+
+\section{Paradoks D'Alembert}
+\margintitle{Gaya tekanan}
+Sekarang kita akan menggunakan distribusi tekanan pada permukaan silinder untuk menghitung gaya tekanan resultan. Masalah ini juga dikenal sebagai paradoks d'Alembert karena, bertentangan dengan semua pengalaman praktis, perhitungan kita akan menghasilkan gaya bersih sebesar nol ke segala arah.
+
+Gaya tekanan pada suatu benda diperoleh dengan mengintegrasikan tekanan di seluruh permukaan benda:
+\begin{equation}
+  \underline{F}_p = \begin{pmatrix} F_{px} \\[4pt] F_{py} \end{pmatrix} = \iint_{S_b} p\underline{n}\,\mathrm{d}S
+  \label{eq:17-34}
+\end{equation}
+
+Persamaan ini akan menunjukkan tanda minus di depan integral apabila vektor normal mengarah ke dalam fluida. Dalam kasus kita, tekanan positif (lebih tinggi daripada tekanan referensi tertentu) akan menimbulkan gaya yang mengarah ke arah normal positif. Sebagaimana disebutkan sebelumnya, kita tidak tertarik pada gaya hidrostatika. Kita hanya akan mengintegrasikan komponen tekanan hidrodinamika dari Persamaan (17.31).
+
+\margintitle{Elemen permukaan}
+Kita mengasumsikan silinder kita memiliki panjang $\ell$ pada arah-$z$. Elemen permukaan dari permukaan silinder kemudian diberikan sebagai
+\begin{equation}
+  \mathrm{d}S = \ell R\,\mathrm{d}\varphi
+  \label{eq:17-35}
+\end{equation}
+$R\mathrm{d}\varphi$ merepresentasikan potongan kecil busur lingkaran dari kontur silinder. Integral lipat dua kita atas $S_b$ tereduksi menjadi integral tunggal terhadap sudut $\varphi \in [0, 2\pi]$ karena aliran tidak berubah pada arah-$z$.
+
+\margintitle{Integrasi tekanan}
+Mensubstitusikan tekanan hidrodinamika menghasilkan gaya tekanan
+\begin{equation}
+  \underline{F}_p = \begin{pmatrix} F_{px} \\[4pt] F_{py} \end{pmatrix} = \int_0^{2\pi} \frac{1}{2}\rho U_{\infty}^2 \bigl(1 - 4\sin^2(\varphi)\bigr) \begin{pmatrix} -\cos(\varphi) \\[4pt] -\sin(\varphi) \end{pmatrix} \ell\,R\mathrm{d}\varphi
+  \label{eq:17-36}
+\end{equation}
+
+Mengeluarkan semua suku yang tidak bergantung pada variabel integrasi $\varphi$ menghasilkan ekspresi berikut:
+\[
+  \underline{F}_p = \frac{1}{2}\rho U_{\infty}^2 \ell\,R \int_0^{2\pi} \begin{pmatrix} -\cos(\varphi) + 4\sin^2(\varphi)\cos(\varphi) \\[4pt] -\sin(\varphi) + 4\sin^3(\varphi) \end{pmatrix} \mathrm{d}\varphi
+\]
+Setelah memecah integral pada tanda tambah, kita memperoleh
+\[
+  \underline{F}_p = \frac{1}{2}\rho U_{\infty}^2 \ell\,R \left[ \int_0^{2\pi} \begin{pmatrix} -\cos(\varphi) \\[4pt] -\sin(\varphi) \end{pmatrix} \mathrm{d}\varphi + 4 \int_0^{2\pi} \begin{pmatrix} \sin^2(\varphi)\cos(\varphi) \\[4pt] \sin^3(\varphi) \end{pmatrix} \mathrm{d}\varphi \right]
+\]
+dan dengan antiturunan dari tabel integral diperoleh
+\begin{equation}
+  \underline{F}_p = \frac{1}{2}\rho U_{\infty}^2 \ell\,R \left( \left[ \begin{pmatrix} -\sin(\varphi) \\[4pt] +\cos(\varphi) \end{pmatrix} \right]_0^{2\pi} + 4 \left[ \begin{pmatrix} \frac{1}{3}\sin^3(\varphi) \\[4pt] \cos(\varphi) - \frac{1}{3}\cos^3(\varphi) \end{pmatrix} \right]_0^{2\pi} \right)
+  \label{eq:17-37}
+\end{equation}
+
+\margintitle{Paradoks d'Alembert}
+Mensubstitusikan batas-batas integral akhirnya memberikan kepada kita
+\begin{equation}
+  \underline{F}_p = \begin{pmatrix} F_{px} \\[4pt] F_{py} \end{pmatrix} = \begin{pmatrix} 0 \\[4pt] 0 \end{pmatrix}
+  \label{eq:17-38}
+\end{equation}
+
+Baik komponen-$x$ maupun komponen-$y$ dari gaya bernilai nol. Karena benda simetris terhadap sumbu-$x$, kita memang memperkirakan tidak adanya gaya melintang $F_{py}$. Namun, $F_{px} = 0$ jelas bertentangan dengan segala pengamatan praktis dan eksperimen. Jika kita menempatkan sebuah silinder di dalam aliran, silinder tersebut akan mengalami gaya hambat (drag), dan kita harus menahannya atau silinder itu akan hanyut ke hilir. Teori ini mengarah pada kontradiksi dengan eksperimen, yakni sebuah paradoks. Kesimpulan bahwa ada sesuatu yang keliru dalam teori ini ditarik oleh Jean-Baptiste le Rond d'Alembert pada tahun 1752 dan oleh karena itu dinamai paradoks d'Alembert. Saat ini kita mengetahui bahwa pengabaian gaya-gaya viskos (menyelesaikan persamaan Euler alih-alih persamaan Navier-Stokes) merupakan penyebab prediksi gaya tekanan yang tidak realistis tersebut.
+
+\section{Massa Tambah (Added Mass)}
+Tentu saja, gaya tekanan tidak lenyap untuk semua aliran potensial. Gambarannya sudah berubah ketika kita meninjau, misalnya, aliran potensial tak-tunak di sekitar silinder yang bergerak melalui fluida diam. Meskipun secara tematis hal ini termasuk dalam bidang olah gerak kapal (seakeeping) dan manuver, di bawah ini ditunjukkan bahwa gaya tekanan resultan memunculkan apa yang disebut massa tambah (added mass). Gaya ini merupakan gaya tekanan hidrodinamika yang sebanding dengan percepatan relatif antara benda dan fluida.
+
+\margintitle{Potensial aliran silinder tak-tunak}
+Penyelesaian masalah nilai batas (17.3) untuk silinder yang bergerak melalui fluida diam menghasilkan potensial kecepatan dari sebuah dipol.
+\begin{equation}
+  \phi(r, \varphi, t) = \frac{-U(t) R^2}{r}\cos(\varphi)
+  \label{eq:17-39}
+\end{equation}
+Namun, di sini kecepatan $U(t)$ silinder (pada arah-$x$) dipandang sebagai fungsi waktu. Gradien dari suatu potensial memberikan vektor kecepatan bagi fluida. Terhadap basis vektor koordinat polar kita memiliki
+\begin{equation}
+  \underline{v}(r, \varphi, t) = \nabla\phi(r, \varphi, t) = \begin{pmatrix} \dfrac{U(t) R^2}{r^2}\cos(\varphi) \\[10pt] \dfrac{U(t) R^2}{r^2}\sin(\varphi) \end{pmatrix}
+  \label{eq:17-40}
+\end{equation}
+Besarnya vektor kecepatan adalah
+\begin{equation}
+  |\underline{v}| = \left|\frac{U(t) R^2}{r^2}\right|
+  \label{eq:17-41}
+\end{equation}
+
+\margintitle{Medan tekanan tak-tunak}
+Distribusi tekanan tak-tunak yang bersesuaian diperoleh dari persamaan Bernoulli tak-tunak (15.41).
+\begin{equation}
+  \rho\frac{\partial \phi}{\partial t} + \frac{1}{2}\rho\bigl(\underline{\nabla}\,\phi\bigr)^T \underline{\nabla}\,\phi + \rho g z + p = C(t)
+  \tag{15.41}
+\end{equation}
+Seperti sebelumnya, kita mengasumsikan bahwa gaya tekanan hidrostatika resultan dan berat benda berada dalam kesetimbangan. Sebagai konstanta $C(t)$, kita memilih tekanan konstan $p_{\infty}$ di medan jauh. Tekanan dinamik yang tersisa yang bekerja pada permukaan silinder adalah
+\begin{equation}
+  p_{\text{dyn}}(r, \varphi, t) = p - p_{\infty} = -\rho\frac{\partial \phi}{\partial t} - \frac{1}{2}\rho\bigl(\underline{\nabla}\,\phi\bigr)^T \underline{\nabla}\,\phi
+  \label{eq:17-42}
+\end{equation}
+Hanya kecepatan benda yang bergantung pada waktu dalam potensial kecepatan (17.39). Oleh karena itu, turunan waktu dari potensial tersebut adalah
+\begin{equation}
+  \frac{\partial \phi}{\partial t} = \frac{\partial}{\partial t}\!\left(\frac{-U(t) R^2}{r}\cos(\varphi)\right) = -\frac{\partial U(t)}{\partial t}\frac{R^2}{r}\cos(\varphi)
+  \label{eq:17-43}
+\end{equation}
+Mensubstitusikan Persamaan (17.41) dan (17.43) ke dalam (17.42) serta mengevaluasi ekspresi untuk $r = R$ menghasilkan tekanan pada permukaan silinder.
+\begin{equation}
+  p_{\text{dyn}}(r = R, \varphi, t) = \rho\,R\frac{\partial U(t)}{\partial t}\cos(\varphi) - \frac{1}{2}\rho\,|U(t)|^2
+  \label{eq:17-44}
+\end{equation}
+
+\margintitle{Gaya tekanan tak-tunak}
+Untuk gaya tekanan yang dihasilkan, kita menggunakan definisi (17.34) dan elemen permukaan $\mathrm{d}S$ dari Persamaan (17.35).
+\begin{equation}
+  \underline{F}_p(t) = \begin{pmatrix} F_{px}(t) \\[4pt] F_{py}(t) \end{pmatrix} = \int_0^{2\pi} \left(\rho\,R\frac{\partial U(t)}{\partial t}\cos(\varphi) - \frac{1}{2}\rho\,|U(t)|^2\right) \begin{pmatrix} -\cos(\varphi) \\[4pt] -\sin(\varphi) \end{pmatrix} \ell\,R\mathrm{d}\varphi
+  \label{eq:17-45}
+\end{equation}
+
+Seperti sebelumnya, kita memecah integral menjadi suku-suku dan mengeluarkan semua faktor yang tidak bergantung pada variabel integrasi $\varphi$.
+\begin{align}
+  \underline{F}_p(t) &= \rho\,\ell\,R^2 \frac{\partial U(t)}{\partial t} \int_0^{2\pi} \begin{pmatrix} -\cos^2(\varphi) \\[4pt] -\sin(\varphi)\cos(\varphi) \end{pmatrix} \mathrm{d}\varphi \nonumber \\
+  &\qquad\qquad\qquad - \frac{1}{2}\rho\ell\,R\,|U(t)|^2 \int_0^{2\pi} \begin{pmatrix} -\cos(\varphi) \\[4pt] -\sin(\varphi) \end{pmatrix} \mathrm{d}\varphi \label{eq:17-46}
+\end{align}
+
+Integral kedua pada Persamaan (17.46) telah muncul pada kasus aliran paralel tunak (17.37) dan tidak menghasilkan gaya.
+
+Integral yang tersisa mudah diselesaikan.
+\begin{align}
+  \underline{F}_p(t) &= \rho\,\ell\,R^2 \frac{\partial U(t)}{\partial t} \int_0^{2\pi} \begin{pmatrix} -\cos^2(\varphi) \\[4pt] -\sin(\varphi)\cos(\varphi) \end{pmatrix} \mathrm{d}\varphi \nonumber \\
+  &= -\rho\,\ell\,R^2 \frac{\partial U(t)}{\partial t} \left[ \begin{pmatrix} \frac{1}{2}\varphi + \frac{1}{4}\sin(2\varphi) \\[4pt] \frac{1}{2}\sin(2\varphi) \end{pmatrix} \right]_0^{2\pi} \nonumber \\
+  &= -\rho\,\ell\,R^2 \frac{\partial U(t)}{\partial t} \left[ \begin{pmatrix} \pi + 0 - 0 - 0 \\[4pt] 0 - 0 \end{pmatrix} \right]_0^{2\pi} \label{eq:17-47}
+\end{align}
+
+Sekali lagi, akibat simetri terhadap sumbu-$x$, gaya pada arah melintang lenyap sebagaimana diharapkan.
+
+\margintitle{Gaya massa tambah}
+Namun, berbeda dengan kasus aliran tunak, sekarang kita memiliki gaya resultan pada arah-$x$: gaya massa tambah
+\begin{equation}
+  F_{p_x} = -\rho\,\ell\,\pi R^2 \frac{\partial U(t)}{\partial t}
+  \label{eq:17-48}
+\end{equation}
+Tanda minus menunjukkan bahwa gaya ini bekerja berlawanan dengan arah gerak. Gaya tersebut sebanding dengan percepatan $\partial U/\partial t$ dari silinder. Jelas bahwa jika silinder bergerak dengan kecepatan konstan dan $\partial U/\partial t = 0$, kita kembali ke kasus paradoks d'Alembert. Secara umum, gaya massa tambah sebanding dengan percepatan relatif antara fluida dan benda.
+
+\margintitle{Massa tambah}
+Faktor di depan percepatan harus memiliki dimensi massa. Memang benar, $\rho\,\ell\,\pi R^2$ ekuivalen dengan massa air yang dipindahkan oleh silinder dan disebut massa tambah. Untuk bentuk yang tidak silindris, massa tambah umumnya berbeda dari massa air yang dipindahkan. Istilah `massa tambah' agak sedikit menyesatkan. Berbeda dengan air balas yang dipompakan ke dalam kapal, tidak ada massa aktual yang ditambahkan ke silinder. Namun, gaya tekanan tak-tunak menciptakan peningkatan semu pada inersia silinder karena sebanding dengan percepatan relatif antara benda dan fluida. Massa tambah penting untuk penilaian yang tepat terhadap dinamika kapal di gelombang dan selama manuver di air tenang.
+
+\section*{Soal Belajar Mandiri}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Turunkan vektor kecepatan dalam koordinat Kartesius untuk potensial aliran (17.27) bagi silinder dalam aliran paralel.
+  \item Potensial kecepatan untuk aliran di sekitar silinder yang berputar diberikan oleh
+  \[
+    \phi(x, y) = -U_{\infty} x - U_{\infty} R^2 \frac{x}{x^2 + y^2} + \frac{\Gamma}{2\pi}\arctan\!\left(\frac{y}{x}\right) \qquad \text{koordinat Kartesius}
+  \]
+  \[
+    \phi(r, \varphi) = -U_{\infty} r\cos(\varphi) - \frac{U_{\infty} R^2}{r}\cos(\varphi) + \frac{\Gamma}{2\pi}\varphi \qquad \text{koordinat polar}
+  \]
+  $\Gamma$ adalah kuat sirkulasi, $R$ jari-jari silinder, dan $U_{\infty}$ kecepatan aliran paralel.
+  \begin{enumerate}[label=(\alph*), leftmargin=1.8em, itemsep=2pt]
+    \item Turunkan persamaan untuk vektor kecepatan dalam koordinat Kartesius dan polar.
+    \item Hitung lokasi titik-titik stagnasi sebagai fungsi dari sudut posisi $\varphi$ untuk nilai kuat sirkulasi $\Gamma \leq 4\pi U_{\infty} R$.
+    \item Apa yang terjadi pada titik stagnasi jika $\Gamma > 4\pi U_{\infty} R$?
+    \item Hitung gaya tekanan resultan yang bekerja pada silinder sebagai fungsi dari $U_{\infty}$, $R$, dan $\Gamma$. Perhitungan ini paling baik dilakukan dalam koordinat polar.
+  \end{enumerate}
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,848 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+% ============================================================================
+%  BAB 49 -- PROPELLER DESIGN EXAMPLES  (satu file untuk seluruh bab)
+%  TAHAP 1: disalin dari 49-618-641.pdf halaman 1--12 (separuh pertama).
+%  Isi: pengantar + Learning Objectives, 49.1 Optimum Rate of Revolution Problem
+%       (49.1.1 -- 49.1.6 + Summary), awal 49.2 Optimum Diameter Problem
+%       (sampai "Owner specifies engine").
+%  Dapat dikompilasi sendiri (XeLaTeX) atau lewat ../../main.tex
+% ============================================================================
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{49}   % aktif hanya jika file ini dikompilasi sendiri
+\propSetupDesign
+
+% =========================================================================
+%  BAB 49
+% =========================================================================
+% Nomor bab disamakan dengan PDF sumber (Chapter 49), sehingga \chapter menghasilkan "BAB 49".
+\setcounter{chapter}{48}
+% CATATAN: judul bab TIDAK ada pada PDF 49-618-641.pdf (halaman pertama dimulai dari paragraf
+% pengantar). Judul di bawah ini sementara; ganti sesuai judul asli bukunya.
+\chapter{Contoh Pencocokan Lambung--Propeler}
+% Header halaman bab ini (makro global, lihat preamble.tex)
+\hdrBab{49}
+
+Pada bab ini kita menentukan karakteristik dasar propeler menggunakan diagram perancangan propeler dan kriteria kavitasi. Dua contoh disajikan:
+\begin{itemize}
+  \item penyelesaian masalah laju putaran optimum untuk kapal peti kemas (tugas perancangan propeler keempat)
+  \item penyelesaian masalah diameter optimum untuk kapal pengangkut curah (tugas perancangan propeler pertama)
+\end{itemize}
+Contoh-contoh tersebut menggunakan diagram perancangan propeler yang digambar ulang berdasarkan polinomial seri-B Wageningen (47.1) dan (47.2) oleh Oosterveld dan van Oossanen (1975). Batas kavitasi punggung 5\% (\textit{5\% back cavitation}) digunakan sebagai kriteria kavitasi.
+
+\section*{Tujuan Pembelajaran}
+
+Di akhir bab ini mahasiswa diharapkan mampu:
+\begin{itemize}
+  \item menyusun dan menyelesaikan tugas perancangan propeler
+  \item menerapkan kriteria untuk pencegahan kavitasi
+  \item menemukan propeler optimum untuk suatu kapal
+  \item memprediksi kebutuhan daya propulsif
+\end{itemize}
+
+% =========================================================================
+%  49.1
+% =========================================================================
+\section{Masalah Laju Putaran Optimum}
+
+Estimasi kinerja untuk sebuah kapal peti kemas menghasilkan data dasar yang tercantum pada Tabel~\ref{tab:containerdata}. Kita mengincar mesin diesel putaran rendah sebagai penggerak utama. Sebuah rumus perancangan awal untuk kapal peti kemas oleh Kristensen dan L\"utzen (2012) digunakan untuk memperkirakan diameter propeler maksimum.
+\begin{equation}\label{eq:49-1}
+  D \;=\; 0.623\, T_{\max} - 0.16\ \text{m}
+\end{equation}
+Dengan data dari Tabel~\ref{tab:containerdata}, hal ini menghasilkan diameter propeler sebesar
+\begin{equation}\label{eq:49-2}
+  D \;=\; 0.623 \cdot 12.5\,\text{m} - 0.16\ \text{m} \;=\; 7.6275\ \text{m}
+\end{equation}
+
+\begin{table}[H]
+  \centering
+  \caption{Masalah laju putaran optimum -- contoh data masukan untuk kapal peti kemas}
+  \label{tab:containerdata}
+  \begin{tabular}{@{}lr@{}}
+  \hline
+  \multicolumn{2}{c}{\textbf{Data untuk tugas perancangan 4}}\\
+  \hline
+  panjang garis air & $L_{WL} = 211.08$ m\\
+  lebar kapal & $B = 32.20$ m\\
+  sarat air & $T = 11.00$ m\\
+  sarat air maksimum & $T_{\max} = 12.50$ m\\
+  luas permukaan basah & $S = 8560.83$ m$^2$\\
+  kecepatan rancangan & $v_S = 20.50$ kn\\
+  tahanan air tenang (kecepatan rancangan) & $R_T = 1149.06$ kN\\[4pt]
+  margin layanan yang diminta & $\Delta s = 15\%$\\
+  penyesuaian arus ikut (wake) tak seragam & $\Delta\delta = 5\%$\\[4pt]
+  efisiensi rotatif relatif & $\eta_R = 1.009$\\
+  fraksi arus ikut (wake) & $w = 0.2865$\\
+  fraksi pengurangan gaya dorong & $t = 0.190$\\[4pt]
+  jumlah daun propeler & $Z = 5$\\
+  diameter propeler & $D = 7.6275$ m\\
+  kedalaman benam poros & $h_0 = 6.60$ m\\
+  tekanan udara & $p_A = 101325.00$ Pa\\
+  tekanan uap (air laut, 15\,$^{\circ}$C) & $p_v = 1671.00$ Pa\\
+  massa jenis (air laut, 15\,$^{\circ}$C) & $\rho_S = 1026.021$ kg/m$^3$\\
+  percepatan gravitasi & $g = 9.807$ m/s$^2$\\
+  \hline
+  \end{tabular}
+\end{table}
+
+Diameter ini harus diperiksa terhadap rencana garis awal (\textit{preliminary lines plan}) untuk memastikan bahwa ruang bebas propeler (\textit{propeller clearances}) dan kedalaman benam poros sudah mencukupi.
+
+\subsection{Konstanta perancangan}
+
+\margintitle{Mengidentifikasi tugas perancangan}
+Langkah pertama kita adalah mendefinisikan tugas perancangan dengan menganalisis data yang diberikan. Kita diberikan kecepatan kapal, tahanan, parameter interaksi lambung--propeler, dan diameter propeler maksimum. Tahanan pada kecepatan rancangan, margin layanan, dan fraksi pengurangan gaya dorong memungkinkan kita menghitung gaya dorong (thrust) yang dibutuhkan. Dari kecepatan kapal dan fraksi arus ikut (wake) diperoleh kecepatan maju (\textit{speed of advance}) propeler. Sebagai ringkasan, kita mengetahui:
+\begin{itemize}
+  \item gaya dorong yang dibutuhkan $T_{\text{req}} = \dfrac{R_{T_{\text{service}}}}{(1-t)}$
+  \item kecepatan maju $v_A = (1-w)\,v_S$, dan
+  \item diameter propeler $D$.
+\end{itemize}
+Hal ini menunjukkan bahwa kita harus menyelesaikan tugas perancangan propeler 4. Kita harus memilih rasio luas daun terbentang (\textit{expanded blade area ratio}) $A_E/A_0$ yang cukup tinggi untuk menghindari kavitasi serta menemukan nilai optimum untuk laju putaran $n$, rasio langkah--diameter $P/D$, dan efisiensi di air terbuka $\eta_O$.
+
+\margintitle{Kondisi layanan}
+Untuk setiap tugas perancangan, penting untuk dicatat bahwa propeler harus dioptimalkan untuk kondisi layanan yang realistis dan \textit{bukan} untuk kondisi air tenang yang ideal saat uji coba pelayaran (trial) kapal. Kontrak kapal biasanya menetapkan suatu margin layanan. Nilai ini bergantung pada wilayah operasi yang diinginkan. Margin kecil ($\sim 5\%$) digunakan untuk perairan terlindung, sedangkan margin besar digunakan untuk samudra dengan cuaca buruk, misalnya Atlantik Utara pada musim dingin (margin yang disarankan $\sim 35\%$; Harvald, 1983).
+
+\margintitle{Tahanan pada kondisi layanan}
+Dengan margin layanan yang diberikan pada Tabel~\ref{tab:containerdata}, tahanan untuk kondisi layanan adalah
+\begin{equation}\label{eq:49-3}
+  \begin{aligned}
+  R_{T_{\text{service}}} &= \bigl(1+\Delta s\bigr)\,R_T \;=\; \bigl(1+0.15\bigr)\,1149.06\ \text{kN}\\
+  &= 1321.419\ \text{kN}
+  \end{aligned}
+\end{equation}
+Berdasarkan tahanan dalam kondisi layanan ini, kita menentukan gaya dorong (thrust) yang dibutuhkan:
+\begin{equation}\label{eq:49-4}
+  \begin{aligned}
+  T_{\text{req}} &= \frac{R_{T_{\text{service}}}}{(1-t)} \;=\; \frac{1321.419\ \text{kN}}{\bigl(1-0.190\bigr)}\\
+  &= 1631.3815\ \text{kN}
+  \end{aligned}
+\end{equation}
+Untuk kecepatan maju, kita memperoleh
+\begin{equation}\label{eq:49-5}
+  \begin{aligned}
+  v_A &= (1-w)\,v_S \;=\; \bigl(1-0.2865\bigr)\,20.5\ \text{kn}\cdot\frac{1852\ \frac{\text{m}}{\text{M}}}{3600\ \frac{\text{s}}{\text{h}}}\\
+  &= 0.7135 \cdot 10.5461\ \frac{\text{m}}{\text{s}}\\
+  &= 7.5247\ \frac{\text{m}}{\text{s}}
+  \end{aligned}
+\end{equation}
+
+\margintitle{Konstanta perancangan}
+Konstanta perancangan untuk tugas 4 adalah koefisien beban gaya dorong terpendek (\textit{shortened thrust loading coefficient}) yang sebelumnya kita gunakan dalam metode prediksi kinerja ITTC 1978.
+\begin{equation}\label{eq:49-6}
+  \begin{aligned}
+  C_S \;=\; \frac{K_T}{J^2} \;=\; \frac{T_{\text{req}}}{\rho\, v_A^2\, D^2}
+  &= \frac{1631381.5\ \text{N}}{1026.021\,\frac{\text{kg}}{\text{m}^3}\cdot 7.6275^2\,\text{m}^2\,\bigl(7.5247\,\frac{\text{m}}{\text{s}}\bigr)^2}\\
+  &= 0.482683
+  \end{aligned}
+\end{equation}
+Jangan lupa mengonversi semua besaran ke dalam sistem satuan yang konsisten. Dalam kasus ini, gaya dorong (thrust) harus dikonversi dari kilonewton [kN] menjadi newton dan kecepatan maju harus dinyatakan dalam m/s.
+
+\subsection{Rasio luas terbentang awal}
+
+\margintitle{Rumus Keller}
+Untuk memilih diagram perancangan yang sesuai, kita harus memperkirakan nilai awal rasio luas terbentang yang dibutuhkan. Rumus Keller dapat digunakan untuk keperluan ini.
+\begin{equation}\label{eq:46-1-b49}
+  \left(\frac{A_E}{A_0}\right)_{\text{req}} \;=\; \frac{(1.3 + 0.3\,Z)\,T_{\text{req}}}{(p_0 - p_v)\,D^2} + K
+  \qquad \text{rumus Keller}
+  \tag{46.1}
+\end{equation}
+Parameter $K$ dalam rumus Keller (\ref{eq:46-1-b49}) bukanlah faktor bentuk, melainkan konstanta yang dipilih berdasarkan jenis kapal. Nilai $K = 0.2$ digunakan untuk kapal niaga berbaling-baling tunggal. Tekanan statis total $p_0$ diambil pada ketinggian poros propeler. Tekanan ini terdiri atas tekanan atmosfer dan tekanan hidrostatik.
+\begin{equation}\label{eq:49-7}
+  \begin{aligned}
+  p_0 &= p_A + \rho\, g\, h_0\\
+  &= 101325\ \text{Pa} + 1026.021\cdot 9.807\cdot 6.6\ \text{Pa}\\
+  &= 167735.44\ \text{Pa}
+  \end{aligned}
+\end{equation}
+Perhatikan bahwa tekanan atmosfer merupakan porsi yang lebih besar dari tekanan statis total dan tidak boleh diabaikan.
+
+Substitusi seluruh nilai ke dalam rumus Keller (\ref{eq:46-1-b49}) menghasilkan
+\begin{equation}\label{eq:49-8}
+  \begin{aligned}
+  \left(\frac{A_E}{A_0}\right)_{\text{req}}
+  &= \frac{(1.3 + 0.3\cdot 5)\,1631381.5\ \text{N}}{(167735.44\ \text{Pa} - 1671\ \text{Pa})\,7.6275^2\ \text{m}^2} + 0.2\\
+  &= 0.6729
+  \end{aligned}
+\end{equation}
+Kita akan memulai dengan diagram perancangan untuk rasio luas daun terbentang $A_E/A_0 = 0.60$ (lihat Gambar~\ref{fig:chart60}).
+
+\subsection{Iterasi pertama}
+
+\margintitle{Pemilihan diagram perancangan}
+Diagram $B_{u2}$ (Gambar~\ref{fig:chart60}) yang digunakan di sini telah dihitung dan digambar ulang berdasarkan polinomial Seri-B Wageningen oleh Oosterveld dan van Oossanen (1975). Diagram asli dapat diperoleh dari MARIN (\url{http://www.marin.nl}).
+
+\margintitle{Penerapan diagram perancangan}
+Kita tarik garis vertikal untuk nilai akar pangkat empat dari konstanta perancangan $C_S$ pada Persamaan~(\ref{eq:49-6}).
+\begin{equation}\label{eq:49-9}
+  \sqrt[4]{C_S} \;=\; \left[\frac{K_T}{J^2}\right]^{\frac14} \;=\; 0.833519
+\end{equation}
+Perpotongan antara garis vertikal tersebut dan kurva efisiensi optimum $\eta_{O_{\text{opt}}}$ menandai titik swagerak (\textit{self propulsion point}) terbaik yang dapat dicapai untuk kondisi air terbuka. Kita membaca nilai-nilai berikut:
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+efisiensi air terbuka & $\eta_O = 0.6244$\\
+rasio langkah--diameter & $(P/D)_O = 1.0314$\\
+kebalikan koefisien maju & $\delta_O = \dfrac{1}{J_O} = 1.4809$
+\end{tabular}
+\end{center}
+
+Nilai $\delta_O = 1/J_O = 1.4809$ setara dengan koefisien maju sebesar
+\begin{equation}\label{eq:49-10}
+  J_O \;=\; \frac{1}{\delta_O} \;=\; 0.6753
+\end{equation}
+Hal ini selanjutnya memberikan laju putaran optimum pada kondisi air terbuka (arus ikut seragam):
+\begin{equation}\label{eq:49-11}
+  n_O \;=\; \frac{v_A}{D\,J_O} \;=\; \frac{7.5247\ \frac{\text{m}}{\text{s}}}{7.6275\ \text{m}\cdot 0.6753} \;=\; 1.4609\ \text{s}^{-1}
+\end{equation}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig49-1-bu2-chart-b5-60}}
+  \caption{Diagram perancangan propeler $B_{u2}$ untuk propeler seri-B Wageningen B5-60. Dihitung dan diplot berdasarkan polinomial $K_T$, $K_Q$ oleh Oosterveld dan van Oossanen (1975)}
+  \label{fig:chart60}
+\end{figure}
+
+Koefisien gaya dorong untuk propeler air terbuka adalah
+\begin{equation}\label{eq:49-12}
+  K_T \;=\; C_S\, J_O^2 \;=\; 0.482683\cdot 0.6753^2 \;=\; 0.2201
+\end{equation}
+Tentu saja, nilai ini menghasilkan gaya dorong yang dibutuhkan sebagai masukan. Namun, kita belum sepenuhnya selesai.
+
+\margintitle{Penyesuaian untuk kondisi di belakang lambung}
+Pengalaman menunjukkan bahwa propeler optimum untuk kondisi di belakang lambung (\textit{behind condition}) dengan arus ikut (wake) tak seragam bekerja pada koefisien maju yang sedikit lebih tinggi. Nilai $\delta = 1/J$ umumnya \textit{dikurangi} sebesar 1\% hingga 5\% (Lewis, 1988). Kapal dengan bentuk garis halus atau pembebanan propeler kecil memiliki pengurangan kecil, sedangkan kapal dengan koefisien blok tinggi atau pembebanan propeler besar memiliki pengurangan $1/J$ yang lebih besar. Untuk tugas perancangan di mana laju putaran $n$ diketahui, pengurangan $1/J$ menghasilkan diameter $D$ yang lebih kecil. Dalam kasus kita, diameter $D$ diketahui. Oleh karena itu, laju putaran $n$ yang dikurangi.
+
+\margintitle{Koefisien maju untuk arus ikut tak seragam}
+Kapal peti kemas yang sedang ditinjau berlayar cukup cepat dan memiliki bentuk garis yang normal. Pengurangan sedang sebesar $\Delta\delta = 3\%$ dipilih untuk contoh ini. Nilai $1/J$ yang baru untuk kondisi di belakang lambung adalah
+\begin{equation}\label{eq:49-13}
+  \delta \;=\; (1-\Delta\delta)\,\frac{1}{J_O} \;=\; 0.97\cdot 1.4809 \;=\; 1.4364
+\end{equation}
+Hal ini setara dengan penurunan laju putaran untuk kondisi di belakang lambung menjadi
+\begin{equation}\label{eq:49-14}
+  n \;=\; \bigl(1-\Delta\delta\bigr)\,n_O \;=\; 1.4171\ \text{s}^{-1}
+\end{equation}
+Mengurangi laju putaran untuk kecepatan maju yang konstan dan diameter yang konstan setara dengan peningkatan koefisien maju $J$.
+\begin{equation}\label{eq:49-15}
+  J \;=\; \frac{v_A}{n\,D} \;=\; \frac{7.5247\ \frac{\text{m}}{\text{s}}}{1.4171\ \text{s}^{-1}\cdot 7.6275\ \text{m}} \;=\; 0.6962
+\end{equation}
+
+\margintitle{Penyesuaian rasio langkah--diameter}
+Namun, gaya dorong (thrust) sebuah propeler berkurang seiring bertambahnya koefisien maju $J$. Faktanya, perhitungan koefisien gaya dorong $K_T$ untuk propeler seri-B dengan $Z=5$, $P/D = 1.0314$, $A_E/A_0 = 0.60$, dan $J = 0.6962$ hanya menghasilkan $K_T = 0.2103$, yang lebih rendah daripada nilai yang dibutuhkan sebesar 0.2201. Bersama dengan laju putaran yang lebih rendah, hal ini akan menyebabkan kehilangan gaya dorong yang signifikan ($T = 1466.75$ kN). Akibatnya, kapal tidak akan mencapai kecepatan yang diinginkan.
+
+Untuk mengompensasi kehilangan gaya dorong yang disebabkan oleh penurunan laju putaran, langkah (\textit{pitch}) propeler harus ditingkatkan. Rasio langkah--diameter optimum untuk titik swagerak terbaik pada kondisi di belakang lambung dapat dibaca dari diagram $B_{u2}$ pada perpotongan garis $\sqrt[4]{C_S}$ dan kurva $(-3\%)\ 1/J_{\text{opt}}$ yang diplot di atas kurva efisiensi air terbuka optimum. Untuk contoh ini kita memperoleh (lihat Gambar~\ref{fig:chart60}):
+\begin{equation}\label{eq:49-16}
+  \frac{P}{D} \;=\; 1.0777 \qquad \text{diadaptasi untuk arus ikut tak seragam}
+\end{equation}
+Dengan memeriksa menggunakan data air terbuka untuk propeler baru tersebut, kita mendapatkan koefisien gaya dorong sebesar $K_T = 0.2339$ dengan gaya dorong propeler $T_{\text{prop}} = 1631.382$ kN, yang sama dengan gaya dorong yang dibutuhkan.
+
+\margintitle{Penyesuaian efisiensi air terbuka}
+Dengan memplot data propeler saat ini ke dalam diagram $B_{u2}$, kita bergerak ke atas sepanjang garis vertikal $\sqrt[4]{C_S} = 0.833519$ dan menjauhi efisiensi optimum. Namun, kemiringan kurva efisiensi relatif kecil terhadap garis $\sqrt{K_T/J^2}$ konstan. Akibatnya, penurunan efisiensi air terbuka akan kecil dibandingkan dengan kasus tanpa pengurangan $1/J$:
+\[
+  \eta_O = 0.6239 \quad\text{untuk}\quad \frac{P}{D} = 1.0777 \ \text{dan}\ J = 0.6962 \quad \bigl(\delta = 1.4364\bigr)
+\]
+Selain itu, hal ini mengurangi risiko kehilangan efisiensi secara sangat cepat apabila kecepatan maju berkurang lebih jauh akibat pengotoran lambung (\textit{fouling}) dan titik operasi jatuh di bawah garis efisiensi optimum.
+
+\margintitle{Hasil iterasi pertama}
+Sebagai ringkasan, iterasi pertama kita menghasilkan propeler optimum dengan karakteristik sebagai berikut:
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\hline
+\multicolumn{2}{c}{\textbf{Hasil iterasi ke-1}}\\
+\hline
+laju putaran & $n = 1.4171$ s$^{-1}$\\
+efisiensi air terbuka & $\eta_O = 0.6239$\\
+diameter & $D = 7.6275$ m\\
+rasio langkah--diameter & $P/D = 1.0777$\\
+koefisien maju & $J = 0.6962$\\
+rasio luas terbentang & $A_E/A_0 = 0.60$\\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{Pemeriksaan kavitasi untuk iterasi pertama}
+
+\margintitle{Diagram kavitasi Burrill}
+Kita sekarang harus memeriksa apakah tebakan awal rasio luas daun terbentang $A_E/A_0 = 0.60$ cukup untuk menjaga propeler bebas dari kavitasi yang berlebihan. Untuk tugas ini kita menggunakan diagram kavitasi empiris dari Burrill dan Emerson (1963). Gambar 46.1 menunjukkan replikasi diagram ini berdasarkan kurva regresi (lihat Bab 46). Kurva-kurva tersebut merepresentasikan koefisien beban gaya dorong maksimum $\tau_c$ untuk berbagai tingkat kavitasi pada daun propeler. Kita akan menggunakan kurva berlabel \textit{5\% back cavitation} yang serupa dengan batas atas yang disarankan untuk propeler kapal niaga (lihat Tabel 46.1). Untuk keperluan pemrograman dan perhitungan, kurva tersebut dapat dinyatakan sebagai kurva regresi berikut.
+\begin{equation}\label{eq:49-17}
+  \tau_c \;=\; 0.715\,\sigma_b^{0.184} - 0.437 \qquad \text{kurva batas kavitasi punggung 5\%}
+\end{equation}
+
+\margintitle{Tekanan statis dan kecepatan aliran}
+Bilangan kavitasi propeler $\sigma_b$ dihitung menggunakan tekanan statis total pada kedalaman poros propeler dan kecepatan aliran terdisederhanakan $v_1$ untuk penampang daun pada jari-jari $r = 0.7R$. Tekanan statis total sama dengan tekanan atmosfer $p_A$ ditambah tekanan hidrostatik pada poros propeler.
+\begin{equation}\label{eq:49-18}
+  p_0 \;=\; p_A + \rho\, g\, h_0
+\end{equation}
+Dengan tekanan atmosfer standar $p_A = 101325$ Pa dan kedalaman benam poros $h_0 = 6.6$ m, kita peroleh
+\[
+  \begin{aligned}
+  p_0 &= 101325\ \text{Pa} + 1026.021\ \text{kg/m}^3\ 9.807\ \text{m/s}^2\ 6.6\ \text{m}\\
+  &= 167735.44\ \text{Pa}
+  \end{aligned}
+\]
+Kecepatan aliran terdisederhanakan $v_1$ adalah
+\begin{equation}\label{eq:49-19}
+  \begin{aligned}
+  v_1 &= \sqrt{v_A^2 + (0.7\,\pi\, n\, D)^2}\\
+  &= \sqrt{7.5247^2\,(\text{m/s})^2 + \bigl(0.7\,\pi\ 1.4171\ \text{s}^{-1}\ 7.6275\ \text{m}\bigr)^2}\\
+  &= 24.9322\ \text{m/s}
+  \end{aligned}
+\end{equation}
+
+\margintitle{Bilangan kavitasi propeler}
+Dengan masukan ini kita dapat menghitung bilangan kavitasi propeler
+\begin{equation}\label{eq:49-20}
+  \sigma_b \;=\; \frac{p_0 - p_v}{\tfrac12\,\rho\, v_1^2}
+\end{equation}
+Tekanan uap untuk air laut pada 15\,$^{\circ}$C adalah $p_v = 1671$ Pa (ITTC, 2011). Oleh karena itu, kita peroleh
+\begin{equation}\label{eq:49-21}
+  \sigma_b \;=\; \frac{167735.44\ \text{Pa} - 1671\ \text{Pa}}{\tfrac12\,1026.021\ \text{kg/m}^3\ 24.9322^2\ (\text{m/s})^2} \;=\; 0.5207
+\end{equation}
+
+\margintitle{Luas proyeksi yang dibutuhkan}
+Berdasarkan bilangan kavitasi $\sigma_b = 0.5207$, diperoleh koefisien beban gaya dorong $\tau_c = 0.1971$ dari Persamaan~(\ref{eq:49-17}). Koefisien beban gaya dorong berhubungan dengan luas proyeksi minimum yang dibutuhkan $A_P$ dari propeler melalui
+\begin{equation}\label{eq:46-7-b49}
+  A_{P_{\text{req}}} \;=\; \frac{T_{\text{prop}}}{\tfrac12\,\rho\, v_1^2\, \tau_c}
+  \tag{46.7}
+\end{equation}
+Luas proyeksi dapat dikonversi menjadi luas terkembang (\textit{developed area}) $A_D$ menggunakan rumus dari Laksamana David W. Taylor.
+\begin{equation}\label{eq:49-22}
+  A_D \;=\; \frac{A_P}{\bigl(1.067 - 0.229\,\frac{P}{D}\bigr)}
+\end{equation}
+atau
+\begin{equation}\label{eq:49-23}
+  A_P \;=\; \bigl(1.067 - 0.229\,\tfrac{P}{D}\bigr)\,A_D
+\end{equation}
+Untuk propeler dengan sudut kemiringan daun (\textit{rake}) nol atau sedang, luas daun terbentang sama dengan luas terkembang.
+\begin{equation}\label{eq:49-24}
+  A_E \;\approx\; A_D
+\end{equation}
+
+\margintitle{Rasio luas terbentang yang dibutuhkan}
+Substitusi kedua hasil ini ke dalam Persamaan~(\ref{eq:46-7-b49}) dan membagi kedua ruas dengan luas cakram propeler $A_0 = \pi D^2/4$ menghasilkan
+\begin{equation}\label{eq:46-10-b49}
+  \left(\frac{A_E}{A_0}\right)_{\text{req}} \;=\; \frac{T_{\text{prop}}}{\tfrac12\,\rho\, v_1^2\, \tau_c\,\bigl(1.067 - 0.229\,\frac{P}{D}\bigr)\,\frac{\pi D^2}{4}}
+  \tag{46.10}
+\end{equation}
+Dengan data propeler yang diperoleh pada iterasi pertama, kriteria Burrill mensyaratkan rasio luas terbentang minimum sebesar
+\begin{equation}\label{eq:49-25}
+  \left(\frac{A_E}{A_0}\right)_{\text{req}} \;=\; 0.6926
+\end{equation}
+untuk mencegah kavitasi berlebih. Nilai ini lebih besar daripada nilai dari diagram perancangan pertama kita ($A_E/A_0 = 0.6$). Kita harus melakukan iterasi kedua menggunakan rasio luas terbentang yang lebih tinggi.
+
+\subsection{Iterasi kedua}
+
+\margintitle{Penerapan diagram perancangan}
+Pada iterasi kedua, kita menggunakan diagram $B_{u2}$ untuk rasio luas daun terbentang $A_E/A_0 = 0.75$. Konstanta perancangan $C_S$ tetap tidak berubah karena kebutuhan gaya dorong (thrust) kapal belum berubah. Dengan melakukan langkah-langkah yang sama seperti di atas:
+\begin{itemize}
+  \item membaca nilai $\eta_O$, $(P/D)_O$, dan $1/J_O$
+  \item menghitung diameter
+  \item mengurangi diameter dan menurunkan nilai langkah (\textit{pitch}) yang baru
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig49-2-bu2-chart-b5-75}}
+  \caption{Diagram perancangan propeler $B_{u2}$ untuk propeler seri-B Wageningen B5-75. Dihitung dan diplot berdasarkan polinomial $K_T$, $K_Q$ oleh Oosterveld dan van Oossanen (1975)}
+  \label{fig:chart75}
+\end{figure}
+
+menghasilkan himpunan parameter propeler sebagai berikut:
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+efisiensi air terbuka & $\eta_O = 0.6224$\\
+rasio langkah--diameter & $(P/D)_O = 1.0348$\\
+kebalikan koefisien maju & $\delta_O = \dfrac{1}{J_O} = 1.4787$
+\end{tabular}
+\end{center}
+
+\margintitle{Hasil iterasi kedua}
+Pengurangan $1/J$ sebesar 3\% menghasilkan data propeler optimum berikut untuk kondisi di belakang lambung:
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\hline
+\multicolumn{2}{c}{\textbf{Hasil iterasi ke-2}}\\
+\hline
+laju putaran & $n = 1.4150$ s$^{-1}$\\
+efisiensi air terbuka & $\eta_O = 0.6219$\\
+diameter & $D = 7.6275$ m\\
+rasio langkah--diameter & $P/D = 1.0801$\\
+koefisien maju & $J = 0.6972$\\
+rasio luas terbentang & $A_E/A_0 = 0.75$\\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\columnwidth]{\subfix{figure/fig49-3-aux-expanded-area-ratio}}
+  \caption{Plot bantu untuk menentukan rasio luas terbentang dari propeler optimum akhir}
+  \label{fig:auxratio}
+\end{figure}
+
+Propeler ini menghasilkan gaya dorong yang dibutuhkan sebesar $T_{\text{prop}} = 1631.3815$ kN. Pemeriksaan kavitasi ulang dengan diagram Burrill, yaitu Persamaan~(\ref{eq:49-17}), menghasilkan rasio luas terbentang yang dibutuhkan sebesar
+\begin{equation}\label{eq:49-26}
+  \left(\frac{A_E}{A_0}\right)_{\text{req}} \;=\; 0.6938
+\end{equation}
+Nilai ini lebih kecil daripada nilai diagram $A_E/A_0 = 0.75$ yang kita gunakan. Rasio luas terbentang yang lebih rendah umumnya menghasilkan efisiensi yang lebih tinggi karena permukaan daun yang lebih kecil memiliki kerugian gesek yang lebih kecil.
+
+\subsection{Pemilihan akhir melalui interpolasi}
+
+Kita menentukan karakteristik propeler akhir dengan menginterpolasi antara hasil iterasi pertama dan iterasi kedua.
+
+\margintitle{Rasio luas terbentang}
+Pertama, rasio luas terbentang diperoleh dengan membandingkan rasio luas terbentang yang kita gunakan (dari diagram) dan rasio luas terbentang yang dibutuhkan menurut Persamaan~(\ref{eq:46-10-b49}). Kita menggambar diagram bantu yang memplot rasio luas terbentang yang benar-benar digunakan dan rasio luas terbentang yang dibutuhkan untuk kedua iterasi tersebut (Gambar~\ref{fig:auxratio}). Rasio luas daun terbentang aktual dan yang dibutuhkan bernilai sama pada titik perpotongan kedua garis.
+\begin{equation}\label{eq:49-27}
+  \left(\frac{A_E}{A_0}\right)_{\text{chart}} \;=\; \left(\frac{A_E}{A_0}\right)_{\text{req}}
+\end{equation}
+Dalam contoh kita, titik perpotongan menghasilkan
+\begin{equation}\label{eq:49-28}
+  \left(\frac{A_E}{A_0}\right) \;=\; 0.6933
+\end{equation}
+
+\margintitle{Langkah--diameter dan koefisien maju}
+Untuk karakteristik propeler optimum akhir, kita memplot garis lurus yang menghubungkan hasil iterasi pertama dan kedua untuk rasio langkah--diameter $P/D$, koefisien maju $J$, efisiensi air terbuka $\eta_O$, dan laju putaran $n$ sebagai fungsi dari rasio luas daun terbentang (Gambar~\ref{fig:auxfinal}). Grafik untuk laju putaran sebenarnya tidak mutlak diperlukan karena $n$ dapat dihitung ulang dari koefisien maju akhir $J$ melalui Persamaan~(\ref{eq:49-11}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig49-4-aux-final-characteristics}}
+  \caption{Plot bantu untuk menentukan karakteristik propeler optimum akhir. Tanda $\star$ menunjukkan hasil iterasi pertama dan kedua}
+  \label{fig:auxfinal}
+\end{figure}
+
+\margintitle{Pemilihan akhir}
+Nilai akhir dibaca dari plot atau diperoleh dengan menghitung perpotongan terhadap garis vertikal untuk $A_E/A_0 = 0.6933$.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\hline
+\multicolumn{2}{c}{\textbf{Hasil pemilihan akhir}}\\
+\hline
+laju putaran & $n = 1.4158$ s$^{-1}$\\
+efisiensi air terbuka & $\eta_O = 0.6226$\\
+diameter & $D = 7.6275$ m\\
+rasio langkah--diameter & $P/D = 1.0792$\\
+koefisien maju & $J = 0.6968$\\
+rasio luas terbentang & $A_E/A_0 = 0.6933$\\
+\hline
+\end{tabular}
+\end{center}
+
+Propeler ini menyediakan gaya dorong yang dibutuhkan. Pemeriksaan dengan diagram Burrill untuk ketiga kalinya menghasilkan rasio luas terbentang yang dibutuhkan sebesar $A_E/A_0 = 0.6937$ yang mengonfirmasi pemilihan akhir kita.
+
+\begin{table}[H]
+  \centering
+  \caption{Masalah diameter optimum -- contoh data masukan untuk kapal pengangkut curah}
+  \label{tab:bulkdata}
+  \begin{tabular}{@{}lr@{}}
+  \hline
+  \multicolumn{2}{c}{\textbf{Data untuk tugas perancangan 1}}\\
+  \hline
+  panjang garis air & $L_{WL} = 172.700$ m\\
+  lebar kapal & $B = 28.000$ m\\
+  sarat air & $T = 10.200$ m\\
+  sarat air maksimum & $T_{\max} = 10.650$ m\\
+  luas permukaan basah & $S = 7079.440$ m$^2$\\
+  kecepatan rancangan & $v_S = 14.500$ kn\\
+  margin layanan yang diminta & $\Delta s = 20\%$\\
+  penyesuaian arus ikut (wake) tak seragam & $\Delta\delta = 5\%$\\[4pt]
+  daya rem mesin & $P_B = 7650.000$ kW\\
+  target laju putaran & $n = 116.000$ rpm\\
+  efisiensi poros & $\eta_S = 0.980$\\
+  efisiensi rotatif relatif & $\eta_R = 1.000$\\
+  fraksi arus ikut (wake) & $w = 0.3414$\\
+  fraksi pengurangan gaya dorong & $t = 0.2541$\\[4pt]
+  jumlah daun propeler & $Z = 4$\\
+  kedalaman benam poros & $h_0 = 7.000$ m\\
+  tekanan udara & $p_A = 101325.000$ Pa\\
+  tekanan uap & $p_v = 1671.000$ Pa\\
+  massa jenis air laut pada 15\,$^{\circ}$C & $\rho_S = 1026.021$ kg/m$^3$\\
+  percepatan gravitasi & $g = 9.807$ m/s$^2$\\
+  \hline
+  \end{tabular}
+\end{table}
+
+\margintitle{Ringkasan}
+Berdasarkan pemilihan propeler awal ini, estimasi daya propulsif dapat diselesaikan. Umumnya, fraksi arus ikut (wake) dan fraksi pengurangan gaya dorong bergantung pada beberapa karakteristik propeler. Apabila estimasi akhir menyimpang dari data yang digunakan untuk pemilihan propeler (lihat Tabel~\ref{tab:containerdata}), proses pemilihan propeler harus diulang hingga diperoleh solusi yang konvergen dan konsisten. Pada tahap perancangan berikutnya, pemilihan propeler sebaiknya disempurnakan dengan menggunakan metode komputasi berketelitian lebih tinggi, misalnya perhitungan garis angkat (\textit{lifting line calculation}) yang memungkinkan penyesuaian distribusi langkah (\textit{pitch}) terhadap medan arus ikut lambung yang diperkirakan, diukur, atau dihitung. Pada tahap tersebut pengaruh bilangan Reynolds juga dapat dipertimbangkan.
+
+% =========================================================================
+%  49.2
+% =========================================================================
+\section{Masalah Diameter Optimum}
+
+Dengan menggunakan metode Guldhammer dan Harvald, estimasi kinerja telah diselesaikan untuk sebuah kapal pengangkut curah ukuran sedang (\textit{handy size bulk carrier}). Tabel~\ref{tab:bulkdata} mencantumkan data dasar kapal dan Tabel 49.3 merangkum estimasi tahanan pada rentang kecepatan rancangan.
+
+\margintitle{Pemilik menentukan mesin}
+Calon pemilik kapal pengangkut curah tersebut sudah memiliki kapal serupa di armadanya dan menginginkan rancangan baru menggunakan mesin induk yang sama. Oleh karena itu, daya rem (\textit{brake power}) dan laju putaran digunakan sebagai masukan.
+
+\subsection{Konstanta perancangan}
+\margintitle{Mengidentifikasi tugas perancangan}
+Langkah pertama kita adalah mendefinisikan tugas perancangan dengan menganalisis data yang diberikan. Kita diberikan kecepatan, daya rem, laju putaran, serta parameter interaksi lambung--propeler. Berdasarkan daya rem dan efisiensi poros, kita dapat langsung menghitung daya yang tersalurkan (\textit{delivered power}) yang tersedia. Tahanan, margin layanan, dan fraksi pengurangan gaya dorong memungkinkan kita menghitung gaya dorong (thrust) yang dibutuhkan. Dari kecepatan kapal dan fraksi arus ikut (wake) diperoleh kecepatan maju propeler. Sebagai ringkasan, kita mengetahui:
+\begin{itemize}
+  \item daya yang tersalurkan $P_D = P_B\,\eta_S$
+  \item kecepatan maju $v_A = (1-w)\,v_S$, dan
+  \item laju putaran $n$.
+\end{itemize}
+Hal ini menunjukkan bahwa kita harus menyelesaikan tugas perancangan propeler 1. Kita harus memilih rasio luas daun terbentang $A_E/A_0$ yang cukup tinggi untuk menghindari kavitasi dan menemukan nilai optimum untuk diameter propeler $D$, rasio langkah--diameter $P/D$, serta efisiensi air terbuka $\eta_O$.
+
+Untuk setiap tugas perancangan, penting untuk dicatat bahwa propeler harus dioptimalkan untuk kondisi layanan yang realistis dan bukan untuk kondisi air tenang yang ideal saat uji coba pelayaran (trial) kapal. Margin layanan yang ditetapkan untuk rancangan ini adalah $\Delta s = 20\%$.
+
+Dengan data yang diberikan pada Tabel~\ref{tab:bulkdata}, kita memperoleh daya yang tersalurkan yang tersedia
+\begin{equation}\label{eq:49-29}
+  P_D \;=\; P_B\,\eta_S \;=\; 7650\ \text{kW}\cdot 0.98 \;=\; 7497.00\ \text{kW}
+\end{equation}
+Kecepatan majunya adalah:
+\begin{equation}\label{eq:49-30}
+  \begin{aligned}
+    v_A &= (1-w)\,v_S \\
+        &= (1-0.3413)\; 14.5\ \text{kn}\cdot\frac{1852\ \frac{\text{m}}{\text{M}}}{3600\ \frac{\text{s}}{\text{h}}}\\
+        &= 0.6587\cdot 7.4594\ \tfrac{\text{m}}{\text{s}} \;=\; 4.9135\ \tfrac{\text{m}}{\text{s}}
+  \end{aligned}
+\end{equation}
+Konstanta perancangan untuk tugas 1 adalah
+\margintitle{Konstanta perancangan}
+\begin{equation}\label{eq:49-31}
+  \left[\frac{K_Q}{J^5}\right] = \frac{P_D\, n^2\,\eta_R}{2\pi\,\rho\, v_A^5}
+  = \frac{7497000\ \text{W}\cdot 1.9333^2\ \text{s}^{-2}\cdot 1.0}{2\pi\; 1026.021\ \frac{\text{kg}}{\text{m}^3}\,\bigl(4.9135\ \frac{\text{m}}{\text{s}}\bigr)^5}
+  = 1.517729
+\end{equation}
+Jangan lupa mengonversi semua besaran ke dalam sistem satuan yang konsisten. Dalam kasus ini, daya yang tersalurkan harus dikonversi dari kilowatt (kW) menjadi watt dan laju putaran harus dinyatakan dalam 1/s.
+
+\setcounter{table}{2}
+\begin{table}[H]
+  \centering
+  \caption{Estimasi tahanan untuk kapal pengangkut curah dari Tabel~\ref{tab:bulkdata}}
+  \label{tab:bulkres}
+  \begin{tabular}{@{}cc@{}}
+    \hline
+    \multicolumn{2}{c}{\textbf{Estimasi tahanan}}\\
+    $v_S$ [kn] & $R_T$ (uji coba) [kN]\\
+    \hline
+    13.5 & 427.54\\
+    14.0 & 468.92\\
+    14.5 & 514.62\\
+    15.0 & 565.36\\
+    15.5 & 623.51\\
+    \hline
+  \end{tabular}
+\end{table}
+
+\subsection{Rasio luas terbentang awal}
+\margintitle{Rumus Keller}
+Untuk memilih diagram perancangan yang sesuai, kita harus memperkirakan nilai awal rasio luas daun terbentang minimum. Rumus Keller dapat digunakan untuk keperluan ini. Parameter $K$ dalam rumus Keller Persamaan~(46.1) bukanlah faktor bentuk, melainkan konstanta yang dipilih berdasarkan jenis kapal. Nilai $K = 0.2$ digunakan untuk kapal niaga berbaling-baling tunggal. Tekanan statis total $p_0$ diambil pada ketinggian poros propeler. Tekanan ini terdiri atas tekanan atmosfer dan tekanan hidrostatik.
+\begin{equation}\label{eq:49-32}
+  p_0 \;=\; p_A + \rho\, g\, h_0 \;=\; 101325\ \text{Pa} + 1026.021\cdot 9.807\cdot 7.0\ \text{Pa} \;=\; 171760.32\ \text{Pa}
+\end{equation}
+Gaya dorong yang dibutuhkan $T$ pada kecepatan rancangan diperkirakan menggunakan tahanan total untuk kondisi uji coba pelayaran (trial) $R_T$, margin layanan $\Delta s$, dan fraksi pengurangan gaya dorong $t$.
+\begin{equation}\label{eq:49-33}
+  T_{\text{req}} \;=\; \frac{(1+\Delta s)\,R_T}{1-t} \;=\; \frac{(1+0.2)\;514620\ \text{N}}{1-0.2541} \;=\; 827.92\ \text{kN}
+\end{equation}
+Tahanan total untuk kecepatan rancangan $v_S = 14.5$ kn diambil dari Tabel~\ref{tab:bulkres}. Dalam kasus ketika estimasi tahanan untuk kecepatan rancangan belum tersedia, mula-mula dapat diasumsikan suatu efisiensi kuasi-propulsif $\eta_D$ (misalnya $\eta_D = 0.6$) dan kemudian menghitung daya efektif dari daya yang tersalurkan.
+\begin{equation}\label{eq:49-34}
+  P_E \;=\; P_D\,\eta_D
+\end{equation}
+Dari daya efektif diperoleh tahanan total.
+\begin{equation}\label{eq:49-35}
+  R_{T_{\text{service}}} \;=\; \frac{P_E}{v_S}
+\end{equation}
+Tahanan tersebut dianggap sebagai tahanan untuk kondisi layanan karena kita memulai dengan menggunakan seluruh daya yang tersalurkan yang tersedia. Di akhir proses pemilihan, kita akan memeriksa apakah propeler memberikan gaya dorong yang mencukupi.
+
+\margintitle{Diameter propeler awal}
+Rumus perancangan awal untuk kapal pengangkut curah oleh Kristensen dan L\"utzen (2012) digunakan untuk memperkirakan diameter propeler awal.
+\begin{equation}\label{eq:49-36}
+  D \;=\; 0.395\, T_{\max} + 1.3\ \text{m}
+\end{equation}
+Dengan data dari Tabel~\ref{tab:bulkdata}, hal ini menghasilkan diameter propeler sebesar
+\begin{equation}\label{eq:49-37}
+  D \;=\; 0.395\cdot 10.65\ \text{m} + 1.3\ \text{m} \;=\; 5.5068\ \text{m}
+\end{equation}
+Sekali lagi, pemeriksaan estimasi ini terhadap rencana garis awal perlu dilakukan untuk memastikan ruang bebas propeler yang memadai. Substitusi seluruh nilai ke dalam rumus Keller (46.1) menghasilkan
+\begin{equation}\label{eq:49-38}
+  \left(\frac{A_E}{A_0}\right)_{\text{req}}
+  = \frac{(1.3 + 0.3\cdot 4)\;827918\ \text{N}}{(171735.32\ \text{Pa} - 1671\ \text{Pa})\;5.5068^2\ \text{m}^2} + 0.2
+  \;=\; 0.6013
+\end{equation}
+Kita akan memulai dengan diagram perancangan untuk rasio luas daun terbentang $A_E/A_0 = 0.55$ (lihat Gambar~\ref{fig:chart55}).
+
+\subsection{Iterasi pertama}
+\margintitle{Memilih diagram perancangan}
+Diagram $B_{p1}$ (Gambar~\ref{fig:chart55}) yang digunakan di sini telah dihitung dan digambar ulang berdasarkan polinomial Seri-B Wageningen oleh Oosterveld dan van Oossanen (1975). Diagram asli dapat diperoleh dari MARIN (\url{http://www.marin.nl}).
+\margintitle{Membaca nilai dari diagram perancangan}
+Kita tarik garis vertikal untuk nilai akar pangkat empat dari konstanta perancangan $C_n$ pada Persamaan~\eqref{eq:49-31}.
+\begin{equation}\label{eq:49-39}
+  \sqrt[4]{C} \;=\; \left[\frac{K_Q}{J^5}\right]^{\frac14} \;=\; 1.109938
+\end{equation}
+Untuk perpotongan garis vertikal tersebut dan kurva efisiensi optimum $\eta_{O\text{opt}}$, kita membaca nilai-nilai berikut:
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+efisiensi air terbuka & $\eta_O = 0.5330$\\
+rasio langkah--diameter & $(P/D)_O = 0.6876$\\
+kebalikan koefisien maju & $\delta = \dfrac{1}{J_O} = 2.4053$
+\end{tabular}
+\end{center}
+Kebalikan koefisien maju tersebut setara dengan koefisien maju sebesar
+\begin{equation}\label{eq:49-40}
+  J_O \;=\; 0.4158
+\end{equation}
+Hal ini selanjutnya memberikan diameter optimum untuk kondisi air terbuka (arus ikut seragam):
+\begin{equation}\label{eq:49-41}
+  D_O \;=\; \frac{v_A}{n\, J_O} \;=\; \frac{4.9135\ \frac{\text{m}}{\text{s}}}{1.9333\ \text{s}^{-1}\cdot 0.4158} \;=\; 6.1130\ \text{m}
+\end{equation}
+
+\setcounter{figure}{4}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig49-5-bp1-chart-b4-55}}
+  \caption{Diagram perancangan propeler $B_{p1}$ untuk propeler seri-B Wageningen B4-55. Dihitung dan diplot berdasarkan polinomial $K_T$, $K_Q$ oleh Oosterveld dan van Oossanen (1975)}
+  \label{fig:chart55}
+\end{figure}
+
+\margintitle{Pemilihan penyesuaian arus ikut tak seragam}
+Sebagaimana dinyatakan sebelumnya, pengalaman menunjukkan bahwa propeler optimum untuk kondisi di belakang lambung dengan arus ikut (wake) tak seragam bekerja pada koefisien maju yang sedikit lebih tinggi. Nilai $\delta = 1/J$ umumnya dikurangi sebesar 1\% -- 5\% (Lewis, 1988). Kapal dengan bentuk garis halus atau pembebanan propeler kecil memiliki pengurangan kecil, sedangkan kapal dengan koefisien blok tinggi atau pembebanan propeler besar memiliki pengurangan $1/J$ yang lebih besar. Untuk tugas perancangan di mana laju putaran $n$ diketahui, pengurangan $1/J$ menghasilkan diameter $D$ yang lebih kecil. Dalam kasus kita, laju putaran $n$ diketahui sehingga diameter $D$ dikurangi. Kapal pengangkut curah adalah kapal yang cukup gemuk (\textit{full vessel}) yang biasanya menimbulkan variasi lebih besar pada arus ikut (wake). Oleh karena itu, pengurangan sebesar 5\% dipilih untuk contoh ini.
+\margintitle{Penyesuaian arus ikut tak seragam}
+Nilai $1/J$ yang baru untuk kondisi di belakang lambung adalah
+\begin{equation}\label{eq:49-42}
+  \delta_B \;=\; (1-\Delta\delta)\,\frac{1}{J_O} \;=\; 0.95\cdot 2.4053 \;=\; 2.2850
+\end{equation}
+Hal ini menghasilkan pengurangan diameter propeler yang setara untuk kondisi di belakang lambung sebesar
+\begin{equation}\label{eq:49-43}
+  D \;=\; (1-\Delta\delta)\,D_O \;=\; 5.8073\ \text{m}
+\end{equation}
+Mengurangi diameter untuk kecepatan maju dan laju putaran yang konstan setara dengan peningkatan koefisien maju.
+\begin{equation}\label{eq:49-44}
+  J \;=\; \frac{v_A}{n\, D} \;=\; \frac{4.9135\ \frac{\text{m}}{\text{s}}}{1.9333\ \text{s}^{-1}\cdot 5.8073\ \text{m}} \;=\; 0.4376
+\end{equation}
+Dengan bertambahnya koefisien maju $J$, torsi yang diserap oleh propeler berkurang. Akibatnya, putaran mesin akan meningkat hingga torsi yang diserap oleh propeler dan torsi yang disalurkan oleh mesin kembali setimbang. Untuk mengompensasi kehilangan torsi akibat pengurangan diameter, langkah (\textit{pitch}) harus dinaikkan. Rasio langkah--diameter optimum untuk kondisi di belakang lambung dapat dibaca dari diagram $B_{p1}$ pada perpotongan garis $\sqrt[4]{C}$ dan kurva $(-5\%)\, 1/J_{\text{opt}}$ yang diplot di atas kurva efisiensi air terbuka optimum. Di sini
+\begin{equation}\label{eq:49-45}
+  \frac{P}{D} \;=\; 0.7752 \qquad \text{diadaptasi untuk kondisi di belakang lambung}
+\end{equation}
+\margintitle{Aturan praktis}
+Apabila Anda memiliki diagram perancangan propeler tanpa kurva-kurva tersebut, aturan praktis berikut dapat diterapkan: Saat mengubah diameter atau langkah, jagalah jumlah langkah dan diameter tetap konstan untuk mencapai gaya dorong yang sama:
+\begin{equation}\label{eq:49-46}
+  P + D \;=\; P_O + D_O
+\end{equation}
+Kita selesaikan persamaan ini untuk langkah yang baru pada kondisi di belakang lambung.
+\begin{align}
+  P \;&=\; \Bigl[1 + \Bigl(\frac{P}{D}\Bigr)_O\Bigr] D_O - D \label{eq:49-47}\\
+      &=\; [1 + 0.6876]\cdot 6.1130\ \text{m} - 5.8073\ \text{m} \nonumber\\
+      &=\; 4.5090\ \text{m} \label{eq:49-48}
+\end{align}
+Hal ini selanjutnya menghasilkan rasio langkah--diameter yang baru (meningkat) untuk propeler sebesar $P/D = 0.7764$ pada kondisi di belakang lambung. Nilai ini mendekati nilai yang kita baca dari diagram dengan kurva $(-5\%)\, 1/J_{\text{opt}}$.
+
+Dengan menyesuaikan $1/J$ untuk arus ikut tak seragam dan kemudian menaikkan rasio langkah--diameter, kita bergerak menjauhi efisiensi optimum. Efisiensi air terbuka yang baru akan sedikit lebih kecil:
+\[
+  \eta_O = 0.5283 \quad \text{untuk} \quad \frac{P}{D} = 0.7752 \ \text{dan}\ J = 0.4376 \ (\delta_B = 2.2850)
+\]
+{\sloppy
+Sebagai ringkasan, iterasi pertama menghasilkan karakteristik propeler optimum sebagai berikut:\par}
+\margintitle{Hasil iterasi pertama}
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\hline
+\multicolumn{2}{c}{\textbf{Hasil iterasi ke-1}}\\
+\hline
+laju putaran & $n = 1.9333$ s$^{-1}$\\
+efisiensi air terbuka & $\eta_O = 0.5283$\\
+diameter & $D = 5.8073$ m\\
+rasio langkah--diameter & $P/D = 0.7752$\\
+koefisien maju & $J = 0.4376$\\
+rasio luas terbentang & $A_E/A_0 = 0.55$\\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{Pemeriksaan kavitasi untuk iterasi pertama}
+\margintitle{Batas kavitasi}
+Diameter optimum yang diperoleh selama iterasi pertama cukup jauh lebih besar daripada estimasi awal kita untuk rumus Keller. Oleh karena itu, rasio luas daun terbentang yang dipilih di awal $A_E/A_0 = 0.55$ mungkin terlalu pesimistis. Kembali kita menggunakan diagram kavitasi empiris oleh Burrill dan Emerson (1963) dan memakai kurva berlabel 5\% \textit{back cavitation} sebagai kriteria batas (lihat Tabel~46.1). Untuk keperluan pemrograman dan perhitungan, kurva ini dapat dinyatakan sebagai kurva regresi (lihat Persamaan~\eqref{eq:49-17}).
+\margintitle{Tekanan statis dan kecepatan aliran}
+Bilangan kavitasi lokal $\sigma_b$ dihitung menggunakan tekanan statis total pada kedalaman poros propeler dan kecepatan aliran terdisederhanakan $v_1$ untuk penampang daun pada jari-jari $r = 0.7R$. Tekanan statis total sama dengan tekanan atmosfer $p_A$ ditambah tekanan hidrostatik pada poros propeler.
+\begin{equation}\label{eq:49-49}
+  p_0 \;=\; p_A + \rho\, g\, h_0
+\end{equation}
+Dengan tekanan atmosfer standar $p_A = 101325$ Pa dan kedalaman benam poros $h_0 = 7.0$ m, kita peroleh:
+\begin{align*}
+  p_0 \;&=\; 101325\ \text{Pa} + 1026.021\ \text{kg/m}^3\; 9.807\ \text{m/s}^2\; 7.0\ \text{m} \\
+        &=\; 171\,760.32\ \text{Pa}
+\end{align*}
+Kecepatan aliran terdisederhanakan $v_1$ adalah
+\begin{align}
+  v_1 \;&=\; \sqrt{v_A^2 + (0.7\,\pi\, n\, D)^2} \label{eq:49-50}\\
+        &=\; \sqrt{4.9135^2\ (\text{m/s})^2 + \bigl(0.7\,\pi\; 1.9333\ \text{s}^{-1}\; 5.8073\ \text{m}\bigr)^2} \nonumber\\
+        &=\; 25.1748\ \text{m/s} \nonumber
+\end{align}
+\margintitle{Bilangan kavitasi lokal}
+Dengan masukan ini kita menghitung bilangan kavitasi lokal:
+\begin{equation}\label{eq:49-51}
+  \sigma_b \;=\; \frac{p_0 - p_v}{\frac12\,\rho\, v_1^2}
+\end{equation}
+Dengan tekanan uap $p_v = 1671$ Pa (ITTC, 2011) kita peroleh
+\begin{align*}
+  \sigma_b \;&=\; \frac{171760.32\ \text{Pa} - 1671\ \text{Pa}}{\frac12\; 1026.021\ \text{kg/m}^3\; 25.1748^2\ (\text{m/s})^2} \\
+             &=\; 0.5231
+\end{align*}
+\margintitle{Luas proyeksi yang dibutuhkan}
+Berdasarkan bilangan kavitasi $\sigma_b = 0.5231$, kita memperoleh koefisien beban gaya dorong $\tau_c = 0.1976$ dari Persamaan~\eqref{eq:49-17}. Koefisien beban gaya dorong berhubungan dengan luas proyeksi minimum yang dibutuhkan $A_P$ dari propeler melalui
+\begin{equation}\label{eq:49-52}
+  A_{P_{\text{req}}} \;=\; \frac{T_{\text{prop}}}{\frac12\,\rho\, v_1^2\,\tau_c}
+\end{equation}
+Untuk melanjutkan, kita memerlukan estimasi yang akurat mengenai gaya dorong yang dihasilkan oleh propeler yang didefinisikan pada iterasi pertama. Dengan mengetahui $J$, $P/D$, $A_E/A_0$, dan $Z$, polinomial seri-B Wageningen dari Bab~47.2 dapat digunakan untuk menghitung koefisien gaya dorong $K_T$ dan dengan demikian gaya dorong propeler. Menggunakan polinomial (47.1), kita memperoleh
+\begin{align*}
+  K_T &= 0.1848 \\
+  T_{\text{prop}} &= 806.10\ \text{kN}
+\end{align*}
+Apabila polinomial tidak tersedia, metode komputasi langsung seperti teori elemen daun (\textit{blade element theory}) atau teori garis angkat (\textit{lifting line theory}) dapat digunakan.
+
+Seperti sebelumnya, kita menggunakan Persamaan~(46.10) untuk menghitung rasio luas terbentang yang dibutuhkan
+\margintitle{Rasio luas terbentang yang dibutuhkan}
+\begin{equation}\label{eq:49-53}
+  \left(\frac{A_E}{A_0}\right)_{\text{req}} \;=\; \frac{T_{\text{prop}}}{\frac12\,\rho\, v_1^2\,\tau_c\left(1.067 - 0.229\,\frac{P}{D}\right)\frac{\pi D^2}{4}}
+\end{equation}
+Dengan data propeler yang diperoleh pada iterasi pertama, kriteria kavitasi punggung 5\% mensyaratkan rasio luas terbentang minimum sebesar
+\begin{equation}\label{eq:49-54}
+  \left(\frac{A_E}{A_0}\right)_{\text{req}} \;=\; 0.5325
+\end{equation}
+untuk mencegah kavitasi berlebih. Nilai ini lebih kecil daripada nilai dari diagram perancangan pertama kita ($A_E/A_0 = 0.55$). Rasio luas terbentang yang lebih rendah umumnya menghasilkan efisiensi yang lebih tinggi karena permukaan daun yang lebih kecil memiliki kerugian gesek yang lebih kecil. Kita harus melakukan iterasi kedua menggunakan rasio luas terbentang yang lebih rendah.
+
+\subsection{Iterasi kedua}
+\margintitle{Penerapan diagram perancangan}
+Pada iterasi kedua, kita menggunakan diagram $B_{p1}$ untuk rasio luas daun terbentang $A_E/A_0 = 0.40$. Konstanta perancangan $C$ tetap tidak berubah karena daya yang tersalurkan yang tersedia bagi kapal tidak berubah. Dengan melakukan langkah-langkah yang sama seperti di atas, yaitu
+\begin{itemize}
+  \item membaca nilai $\eta_O$, $(P/D)_O$, dan $1/J_O$,
+  \item menghitung diameter, dan
+  \item mengurangi diameter serta menurunkan langkah (\textit{pitch}) yang baru
+\end{itemize}
+menghasilkan himpunan parameter propeler sebagai berikut:
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+efisiensi air terbuka & $\eta_O = 0.5363$\\
+rasio langkah--diameter & $(P/D)_O = 0.6912$\\
+kebalikan koefisien maju & $\delta = \dfrac{1}{J_O} = 2.3950$
+\end{tabular}
+\end{center}
+
+\setcounter{figure}{5}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig49-6-bp1-chart-b4-40}}
+  \caption{Diagram perancangan propeler $B_{p1}$ untuk propeler seri-B Wageningen B4-40. Dihitung dan diplot berdasarkan polinomial $K_T$, $K_Q$ oleh Oosterveld dan van Oossanen (1975)}
+  \label{fig:chart40}
+\end{figure}
+
+\margintitle{Penyesuaian untuk arus ikut tak seragam}
+Pengurangan $1/J$ sebesar $\Delta\delta = 5\%$ menghasilkan:
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\hline
+\multicolumn{2}{c}{\textbf{Hasil iterasi ke-2}}\\
+\hline
+laju putaran & $n = 1.9333$ s$^{-1}$\\
+efisiensi air terbuka & $\eta_O = 0.5316$\\
+diameter & $D = 5.7825$ m\\
+rasio langkah--diameter & $P/D = 0.7866$\\
+koefisien maju & $J = 0.4395$\\
+rasio luas terbentang & $A_E/A_0 = 0.40$\\
+\hline
+\end{tabular}
+\end{center}
+\margintitle{Pemeriksaan kavitasi}
+Propeler ini menghasilkan gaya dorong sebesar $T_{\text{prop}} = 811.14$ kN. Pemeriksaan kavitasi dengan diagram Burrill, yaitu Persamaan~\eqref{eq:49-17}, menghasilkan rasio luas terbentang yang dibutuhkan sebesar
+\begin{equation}\label{eq:49-55}
+  \left(\frac{A_E}{A_0}\right)_{\text{req}} \;=\; 0.5438
+\end{equation}
+Nilai ini lebih besar daripada $A_E/A_0 = 0.40$ dari diagram yang kita gunakan.
+
+\subsection{Pemilihan akhir melalui interpolasi}
+Kita menentukan karakteristik propeler akhir dengan menginterpolasi antara hasil iterasi pertama dan iterasi kedua.
+
+\margintitle{Rasio luas terbentang}
+Pertama, rasio luas terbentang diperoleh dengan membandingkan rasio luas terbentang yang kita gunakan (dari diagram) dan rasio luas terbentang yang dibutuhkan menurut Persamaan~\eqref{eq:49-53}. Plot bantu untuk rasio luas daun terbentang (Gambar~\ref{fig:auxratio2}) membandingkan rasio luas daun terbentang yang benar-benar digunakan dan rasio luas daun terbentang yang dibutuhkan untuk kedua iterasi. Di tempat kedua garis berpotongan, kita menemukan:
+\begin{equation}\label{eq:49-56}
+  \left(\frac{A_E}{A_0}\right) \;=\; 0.5337
+\end{equation}
+
+\setcounter{figure}{6}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\columnwidth]{\subfix{figure/fig49-7-aux-expanded-area-ratio}}
+  \caption{Plot bantu untuk menentukan rasio luas daun terbentang dari propeler optimum akhir}
+  \label{fig:auxratio2}
+\end{figure}
+
+\margintitle{Rasio langkah--diameter, koefisien maju}
+Untuk karakteristik propeler optimum akhir, kita memplot garis lurus yang menghubungkan hasil iterasi pertama dan kedua untuk rasio langkah--diameter $P/D$, koefisien maju $J$, efisiensi air terbuka $\eta_O$, dan diameter $D$ sebagai fungsi dari rasio luas terbentang (Gambar~\ref{fig:auxfinal2}). Grafik keempat untuk diameter dapat diabaikan dan diameter dihitung ulang dari koefisien maju akhir $J$ melalui Persamaan~\eqref{eq:49-41}.
+
+Nilai akhir dibaca dari plot atau diperoleh dengan menghitung perpotongan terhadap garis vertikal untuk $A_E/A_0 = 0.5337$.
+\margintitle{Pemilihan akhir}
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\hline
+\multicolumn{2}{c}{\textbf{Hasil pemilihan akhir}}\\
+\hline
+laju putaran & $n = 1.9333$ s$^{-1}$\\
+efisiensi air terbuka & $\eta_O = 0.5287$\\
+diameter & $D = 5.8046$ m\\
+rasio langkah--diameter & $P/D = 0.7764$\\
+koefisien maju & $J = 0.4378$\\
+rasio luas terbentang & $A_E/A_0 = 0.5337$\\
+\hline
+\end{tabular}
+\end{center}
+
+\setcounter{figure}{7}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig49-8-aux-final-characteristics}}
+  \caption{Plot bantu untuk menentukan karakteristik propeler optimum akhir. Tanda $\star$ menunjukkan hasil iterasi pertama dan kedua}
+  \label{fig:auxfinal2}
+\end{figure}
+
+Propeler ini menghasilkan gaya dorong sebesar 807.09 kN. Pemeriksaan dengan diagram Burrill untuk ketiga kalinya menghasilkan rasio luas terbentang yang dibutuhkan sebesar $A_E/A_0 = 0.5340$, yang mengonfirmasi pemilihan akhir kita.
+
+\subsection{Pemeriksaan kecepatan yang dapat dicapai}
+\margintitle{Pemeriksaan kecepatan yang dapat dicapai}
+Tugas perancangan propeler 2 dan 4 menggunakan gaya dorong yang dibutuhkan sebagai masukan. Hal ini memastikan bahwa propeler mampu membawa kapal mencapai kecepatan rancangannya, dengan asumsi mesin menghasilkan torsi yang diperlukan. Namun, tugas perancangan propeler 1 dan 3 menggunakan daya yang tersalurkan (atau torsi) yang tersedia sebagai masukan. Kita memilih propeler yang menyerap torsi yang tersedia dengan efisiensi tinggi. Sayangnya, hal ini tidak menjamin bahwa propeler menghasilkan gaya dorong yang cukup untuk mencapai kecepatan rancangan yang diinginkan. Oleh karena itu, pemeriksaan kecepatan yang dapat dicapai diperlukan untuk tugas perancangan 1 dan 3. Pada tahap ini, estimasi tahanan diperlukan seperti yang ditunjukkan pada Tabel~\ref{tab:bulkres}.
+
+\margintitle{Gaya dorong tersedia vs.\ dibutuhkan}
+Gambar~\ref{fig:attain} menunjukkan kecepatan kapal sebagai fungsi dari gaya dorong yang dibutuhkan dalam layanan. $T_{\text{req}}$ telah dihitung dari data tahanan pada Tabel~\ref{tab:bulkres} dan Persamaan~\eqref{eq:49-33}. Sebagai pembanding, kurva gaya dorong untuk kondisi uji coba pelayaran (trial) juga ditampilkan. Untuk menemukan kecepatan yang dapat dicapai, kita menandai gaya dorong propeler yang tersedia $T_{\text{prop}} = 807.09$ kN pada grafik dengan garis vertikal. Perpotongannya dengan kurva gaya dorong yang dibutuhkan menunjukkan kecepatan kapal aktual yang dapat dicapai.
+
+\setcounter{figure}{8}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\columnwidth]{\subfix{figure/fig49-9-attainable-speed}}
+  \caption{Plot bantu untuk menentukan kecepatan kapal yang dapat dicapai}
+  \label{fig:attain}
+\end{figure}
+
+\margintitle{Kecepatan yang dapat dicapai}
+Pada contoh ini, tercapai kecepatan $v_S = 7.387$ m/s atau 14.36 kn, yang merupakan 99\% dari target kecepatan rancangan 14.5 kn. Perhatikan bahwa gaya dorong yang sama sudah cukup untuk mencapai kecepatan sekitar 15.3 kn saat uji coba pelayaran (trial). Apabila kecepatan yang lebih rendah tersebut tidak dapat diterima oleh pemilik kapal, langkah perbaikan berikut dapat ditempuh:
+\begin{itemize}
+  \item Nilai pengenal (\textit{rating}) atau keluaran daya mesin diesel dapat disesuaikan dalam batas-batas tertentu. Jika daya rem yang ditetapkan sebesar $P_B = 7650$ kW belum merupakan rentang maksimum dari model mesin tersebut, nilai pengenalnya dapat ditingkatkan. Dalam contoh ini, peningkatan daya rem sekitar 3\% pada laju putaran yang sama sudah cukup untuk mencapai kecepatan rancangan yang diinginkan.
+  \item Dalam beberapa kasus, dimungkinkan untuk mencapai keluaran daya yang sama pada laju putaran yang lebih rendah. Pada contoh di atas, propeler yang dioptimalkan untuk $n = 104$ rpm akan menggerakkan kapal pada kecepatan rancangan dengan daya rem yang dinyatakan sebesar 7650 kW. Kombinasi peningkatan daya dan penurunan laju putaran dapat digunakan apabila diagram tata letak mesin (\textit{engine layout diagram}) mengizinkannya.
+  \item Apabila penyesuaian nilai pengenal mesin tidak memungkinkan, langkah-langkah perancangan harus diambil untuk meningkatkan efisiensi propulsif keseluruhan. Optimasi haluan berumbi (\textit{bulbous bow}) dan bentuk lambung pada bagian buritan (\textit{run}) dapat menurunkan tahanan dan/atau meningkatkan efisiensi lambung.
+\end{itemize}
+Proses pemilihan propeler harus diulang kembali setelah daya rem yang lebih tinggi, laju putaran yang lebih rendah, tahanan yang lebih rendah, atau parameter interaksi lambung--propeler yang lebih baik telah diketahui.
+
+\margintitle{Otomasi proses}
+Tentu saja, seluruh proses pemilihan propeler dapat diimplementasikan sebagai program komputer, sehingga meniadakan kebutuhan untuk membaca nilai secara manual dari diagram. Faktanya, kedua contoh di sini diselesaikan oleh program komputer yang juga membuat plot datanya. Memplot atau menggunakan diagram merupakan cara yang baik untuk memeriksa kesalahan pada data masukan serta mencari cara untuk menyempurnakan rancangan.
+
+% =========================================================================
+%  Daftar Pustaka
+% =========================================================================
+\section*{Daftar Pustaka}
+\addcontentsline{toc}{section}{Daftar Pustaka}
+\begin{list}{}{\setlength{\leftmargin}{1.5em}\setlength{\itemindent}{-1.5em}\setlength{\parsep}{4pt}}\item[]
+Burrill, L. and Emerson, A. (1963). Propeller cavitation: further tests on 16in propeller models in the King's College cavitation tunnel. \textit{Transactions of the North East Coast Institution of Engineers and Shipbuilders (NECIES)}, 79:295--320.
+
+Harvald, S. (1983). \textit{Resistance and propulsion of ships}. John Wiley \& Sons, New York, NY.
+
+ITTC (2011). \textit{Fresh water and seawater properties}. International Towing Tank Conference, Recommended Procedures and Guidelines 7.5-02-01-03. Revision 2.
+
+Kristensen, H. and L\"utzen, M. (2012). Prediction of resistance and propulsion power of ships. Technical Report Project No. 2010-56, Work Package 2, Report No. 04, University of Southern Denmark and Technical University of Denmark.
+
+Lewis, E., editor (1988). \textit{Principles of naval architecture, volume II -- Resistance, propulsion and vibration}. The Society of Naval Architects and Marine Engineers, Jersey City, NJ, second edition.
+
+Oosterveld, M. and van Oossanen, P. (1975). Further computer-analyzed data of the Wageningen B-screw series. \textit{International Shipbuilding Progress}, 22:251--261.
+\end{list}
+
+\end{document}

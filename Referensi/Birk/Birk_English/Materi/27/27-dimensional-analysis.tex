@@ -1,0 +1,177 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+% ============================================================================
+%  BAB 27 -- DIMENSIONAL ANALYSIS  (satu file untuk seluruh bab)
+%  Isi: judul bab + pengantar + Learning Objectives, Section 27.1 (Purpose of
+%       Dimensional Analysis), 27.2 (Buckingham pi-Theorem), 27.3 (Dimensional
+%       Analysis of Ship Resistance) + References, Self Study Problems.
+%  Dapat dikompilasi sendiri (XeLaTeX) atau lewat ../../main.tex
+% ============================================================================
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{27}
+\babSetup
+
+\setcounter{chapter}{26}
+\chapter{Dimensional Analysis}
+\hdrBab{27}
+
+Dimensional analysis is an important tool in the search for functional relationships in experimental as well as theoretical models. Typically, this topic is part of courses in fluid mechanics. However, for the sake of completeness this chapter provides a short summary, explaining the purpose and application of dimensional analysis. The Buckingham $\pi$-theorem is recaptured and applied to the ship resistance problem. We rediscover the characteristic numbers already found by making the Navier-Stokes equations dimensionless.
+
+\section*{Learning Objectives}
+
+At the end of this chapter students will be able to:
+\begin{itemize}
+  \item apply dimensional analysis
+  \item define dimensionless characteristic numbers
+\end{itemize}
+
+% =========================================================================
+%  [01-purpose-of-dimensional-analysis]
+% =========================================================================
+\section{Purpose of Dimensional Analysis}
+
+Experiments represent an obvious means to obtain more insight into the flow processes around a ship hull and the resultant resistance. However, before we conduct any experiments, two important questions need to be answered:
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=2pt]
+  \item which parameters influence the resistance, and
+  \item how can we obtain the most information from the smallest set of experiments?
+\end{enumerate}
+
+\margintitle{Need for dimensional analysis (DA)}
+Let us assume that the flow around a submerged sphere is governed by four variables:
+\begin{enumerate}[label=(\alph*), leftmargin=2.2em, itemsep=2pt]
+  \item water density $\rho$ (type of fluid),
+  \item speed $v$ (operation),
+  \item diameter $D$ (geometry), and
+  \item dynamic viscosity $\mu$ (another fluid property).
+\end{enumerate}
+
+Then the sphere’s resistance $R$ will be a yet unknown function $\mathcal{F}$ of $\rho$, $v$, $D$, and $\mu$.
+\begin{equation}\label{eq:27-1}
+  R \;=\; \mathcal{F}(\rho, v, D, \mu)
+\end{equation}
+To determine the function $\mathcal{F}$, we may select 10 different values for each variable. The total number of experiments to cover all combinations of variable values would be $\text{N} = 10^4 = 10\,000$ experiments. Even if we manage to perform 50 experiments per day, it would take 200 days, or more than half a year, to assemble the results. We rarely have this much time.
+
+% =========================================================================
+%  [02-buckingham-pi-theorem]
+% =========================================================================
+\section{Buckingham \texorpdfstring{$\pi$}{pi}-Theorem}
+
+\margintitle{Buckingham $\pi$-theorem}
+Dimensional analysis helps to reduce the number of relevant variables by combining them into dimensionless parameters. The theory is based on the Buckingham $\pi$-theorem, named after the American physicist Edgar Buckingham ($^\ast$1867 -- $\dagger$1940), although it was first proved by the French mathematician Joseph Bertrand ($^\ast$1867 -- $\dagger$1940) (Bertrand, 1878). Assume we have a physically correct formula that involves $n$ physical variables. The variables may be expressed in terms of $k$ independent fundamental physical quantities, e.g.\ time, length, and force. Then the Buckingham $\pi$-theorem postulates that the physically correct formula is equivalent to an equation involving a set of $m = n - k$ dimensionless parameters, so-called $\pi$-terms. The dimensionless parameters are constructed from the original variables.
+
+Considering the example in the previous section, the formula for the resistance of a sphere has $n = 4$ variables. Independent physical quantities are force measured in Newtons [N], length [m], and time [s] or simply $k = 3$. Therefore, a single dimensionless parameter $m = n - k = 4 - 3 = 1$ can be used to describe the relationship $\mathcal{F}$ resulting in a significant reduction in the number of necessary experiments. We go from $\mathcal{F}(\rho, v, D, \mu)$ to $\mathcal{F}(Re)$. Thus, 10 instead of 10\,000 experiments would yield the same information about the drag of spheres.
+
+% =========================================================================
+%  [03-dimensional-analysis-of-ship-resistance]
+% =========================================================================
+\section{Dimensional Analysis of Ship Resistance}
+
+The resistance $R_T$ of a ship may serve as an illustration of the steps involved in a dimensional analysis (DA).
+
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=4pt]
+  \item \margintitle{Collection of relevant variables}First, we collect all variables known (or believed) to affect ship resistance. This is the most difficult task of DA, often supported by observation, experience, and trial and error.
+
+  Let us assume $R_T$ depends on density of water $\rho$, velocity $v$ of the ship, dimension of the ship represented by its length $L$, dynamic viscosity $\mu$ of the water, acceleration of gravity $g$, and pressure $p$:
+  \begin{equation}\label{eq:27-2}
+    R_T \;=\; \mathcal{F}(\rho, v, L, \mu, g, p)
+  \end{equation}
+  There is a total of six variables ($n = 6$) which involve the following fundamental units:
+  \begin{enumerate}[label=(\alph*), leftmargin=2.2em, itemsep=4pt]
+    \item $\rho$ water density $\left[\dfrac{\text{kg}}{\text{m}^3}\right]$ or $\left[\dfrac{\text{Ns}^2}{\text{m}^4}\right]$ using $\text{N} = \dfrac{\text{kg\,m}}{\text{s}^2}$
+    \item $v$ ship speed $\left[\dfrac{\text{m}}{\text{s}}\right]$
+    \item $L$ ship length $[\text{m}]$
+    \item $\mu$ dynamic viscosity $\left[\dfrac{\text{Ns}}{\text{m}^2}\right]$ relevant to viscous forces
+    \item $g$ acceleration of gravity $\left[\dfrac{\text{m}}{\text{s}^2}\right]$ relevant to gravity forces
+    \item $p$ pressure $\left[\dfrac{\text{N}}{\text{m}^2}\right]$ relevant to pressure forces
+  \end{enumerate}
+
+  Therefore, the fundamental physical quantities involved are force, length, and time with the independent units Newton [N], meter [m], and seconds [s], i.e.\ $k = 3$. Mass [kg] could be used instead of force, but the former is more convenient in this case. The Buckingham $\pi$-Theorem tells us that the number of dimensionless parameters $m$ is equal to the number of variables minus the number of independent units
+  \[
+    m \;=\; n - k \;=\; 6 - 3 \;=\; 3
+  \]
+
+  \item \margintitle{Product of variables}The unknown resistance function $R_T = \mathcal{F}(\rho, v, L, \mu, g, p)$ will contain products of the variables, possibly raised to yet unknown powers $a$ through $f$, and a constant factor $C$.
+  \begin{equation}\label{eq:27-3}
+    R_T \;=\; C\,\rho^a v^b L^c \mu^d g^e p^f
+  \end{equation}
+  In physical units the equation requests $[\text{N}] = [\text{N}]$. We will derive the values of the powers in subsequent steps.
+
+  \item \margintitle{Comparison of coefficients}The equation above can only be satisfied if the product on the right-hand side yields the independent unit of a force [N]. We substitute the variables with their corresponding independent units in Equation~(\ref{eq:27-3}).
+  \begin{equation}\label{eq:27-4}
+    \bigl[\text{N}\bigr]^1 \;=\; \left[\frac{\text{Ns}^2}{\text{m}^4}\right]^a \cdot \left[\frac{\text{m}}{\text{s}}\right]^b \cdot \bigl[\text{m}\bigr]^c \cdot \left[\frac{\text{Ns}}{\text{m}^2}\right]^d \cdot \left[\frac{\text{m}}{\text{s}^2}\right]^e \cdot \left[\frac{\text{N}}{\text{m}^2}\right]^f
+  \end{equation}
+  From Equation~(\ref{eq:27-4}) follow three conditions, one for each physical quantity. The sum of powers on the left- and right-hand side have to be equal for each unit separately, because they are independent of each other.
+  \begin{align}
+    \text{for force}\quad [\text{N}]\colon &\qquad 1 \;=\; a + d + f \label{eq:27-5}\\
+    \text{for length}\quad [\text{m}]\colon &\qquad 0 \;=\; -4a + b + c - 2d + e - 2f \label{eq:27-6}\\
+    \text{for time}\quad [\text{s}]\colon &\qquad 0 \;=\; 2a - b + d - 2e \label{eq:27-7}
+  \end{align}
+  The equations are derived by collecting corresponding terms from Equation~(\ref{eq:27-4}). On the left-hand side of Equation~(\ref{eq:27-4}) only $\text{N}^1$ appears. The power is equal to 1 for the force unit [N] (\ref{eq:27-5}) and zero for unit length [m] (\ref{eq:27-6}) and time [s] (\ref{eq:27-7}). On the right-hand side we collect powers of all appearances of the independent unit. Powers which are part of a denominator are preceded with minus signs.
+
+  \item \margintitle{Reduction}In total, we derive three equations for six unknown powers $a$, $b$, $c$, $d$, $e$, and $f$. Although we cannot solve for all of them, we are able to reduce the number of unknown powers to three by expressing powers $a$, $b$, and $c$ in terms of powers $d$, $e$, and $f$. From Equation~(\ref{eq:27-5}) follows
+  \begin{equation}\label{eq:27-8}
+    a \;=\; 1 - d - f
+  \end{equation}
+  and from Equation~(\ref{eq:27-7}) we get
+  \[
+    b \;=\; 2a + d - 2e
+  \]
+  Substituting the result for $a$ into the latter yields
+  \begin{align}
+    b &\;=\; +2 - 2d - 2f + d - 2e \nonumber\\
+      &\;=\; 2 - d - 2e - 2f \label{eq:27-9}
+  \end{align}
+  Using Equations~(\ref{eq:27-8}) and (\ref{eq:27-9}) allows us to derive $c$ from Equation~(\ref{eq:27-6}):
+  \begin{align}
+    0 &\;=\; -4 + 4d + 4f + 2 - d - 2e - 2f + c - 2d + e - 2f \nonumber\\
+    -c &\;=\; -2 + d - e \nonumber\\
+    c &\;=\; 2 - d + e \label{eq:27-10}
+  \end{align}
+
+  \item \margintitle{Dimensionless parameters}We replace $a$, $b$, and $c$ in (\ref{eq:27-3}) with the results from Equations~(\ref{eq:27-8}), (\ref{eq:27-9}), and (\ref{eq:27-10}). Subsequently, we sort the terms with respect to equal power coefficients.
+  \begin{align}
+    R_T &\;\sim\; \rho^{1-d-f} \cdot v^{2-d-2e-2f} \cdot L^{2-d+e} \cdot \mu^d \cdot g^e \cdot p^f \nonumber\\
+        &\;\sim\; \rho\, v^2\, L^2 \cdot \left[\frac{\mu^d}{\rho^d v^d L^d}\right] \cdot \left[\frac{g^e L^e}{v^{2e}}\right] \cdot \left[\frac{p^f}{\rho^f v^{2f}}\right] \nonumber\\
+        &\;\sim\; \frac{1}{2}\rho\, v^2\, L^2 \cdot \left[\frac{\mu}{\rho v L}\right]^d \cdot \left[\frac{g L}{v^2}\right]^e \cdot \left[\frac{p}{\tfrac{1}{2}\rho v^2}\right]^f \label{eq:27-11}
+  \end{align}
+  The terms in brackets are indeed dimensionless. Introducing the kinematic viscosity $\nu = \mu/\rho$, the first pair of square brackets (power $d$) is the reciprocal value of the Reynolds number $Re$.
+  \begin{equation}\label{eq:27-12}
+    \text{Reynolds number}\qquad Re \;=\; \frac{v L}{\nu}
+  \end{equation}
+  The second pair of brackets (power $e$) contains the reciprocal value of the squared Froude number $Fr$.
+  \begin{equation}\label{eq:27-13}
+    \text{Froude number}\qquad Fr \;=\; \frac{v}{\sqrt{g L}}
+  \end{equation}
+  The third set of brackets yields a form of the Euler number or pressure coefficient.
+  \begin{equation}\label{eq:27-14}
+    \text{Euler number}\qquad Eu \;=\; \frac{p}{\tfrac{1}{2}\rho v^2}
+  \end{equation}
+\end{enumerate}
+
+Dimensional analysis reveals that the calm water resistance of a ship depends on the type of fluid (density $\rho$), ship speed $v$, ship geometry (represented by length $L$ or wetted surface $S$), and the three dimensionless parameters: Reynolds number $Re$, Froude number $Fr$, and Euler number $Eu$.
+\begin{equation}\label{eq:27-15}
+  R_T \;=\; \frac{1}{2}\rho\, v^2\, S \cdot \mathcal{F}(Re, Fr, Eu)
+\end{equation}
+We often express this in the form of a dimensionless resistance coefficient $C_T$
+\begin{equation}\label{eq:27-16}
+  C_T \;=\; \frac{2 R_T}{\rho\, v^2\, S} \;=\; \mathcal{F}(Re, Fr, Eu)
+\end{equation}
+The actual function $\mathcal{F}$ will have to be determined by experiments.
+
+\subsection*{References}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Bertrand, J.\ (1878). Sur l’homogénéité dans les formules de physique. \textit{Comptes rendus}, 86(15):916--920.\par}
+
+% =========================================================================
+%  [04-self-study-problems]
+% =========================================================================
+\section*{Self Study Problems}
+
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Assume that thrust $T$ of a propeller depends on the seven physical variables density $\rho$, kinematic viscosity $\nu$, gravitational acceleration $g$, diameter $D$, speed of advance $v_A$, pressure $p$, and rate of revolution $n$. How many dimensionless characteristic numbers will govern the similarity of model tests measuring thrust?
+  \item Thrust $T$ of a propeller is assumed to depend on water density $\rho$, dynamic viscosity of the water $\mu$, acceleration of gravity $g$, diameter $D$, speed of advance $v_A$, pressure in the fluid $p$, and rate of revolution $n$. Perform a dimensional analysis to derive the dimensionless coefficients governing propeller thrust. Look-up and name the dimensionless coefficients.
+\end{enumerate}
+
+\end{document}

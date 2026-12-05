@@ -1,0 +1,580 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{13}
+\babSetup
+
+\setcounter{chapter}{12}
+\chapter{Tahanan Gesek}
+\hdrBab{13}
+
+\margintitle{Komponen tahanan utama}
+Bagi sebagian besar kapal, tahanan gesek merupakan komponen utama dari tahanan air tenangnya. Tahanan gelombang baru melebihi komponen gesek pada bilangan Froude di atas 0,3. Jelas bahwa prediksi tahanan gesek $R_F$ yang akurat sangat penting dalam penilaian performa kapal. Meskipun penelitian telah berlangsung lebih dari satu abad dan terjadi kemajuan besar dalam mekanika fluida, kita masih belum memiliki teori terpadu mengenai aliran turbulen serta gesekan permukaan dan kehilangan momentum yang ditimbulkannya. Akibatnya, prediksi tahanan gesek kita bergantung pada pendekatan yang diekstrak dari pengamatan eksperimental yang dipadukan dengan pemahaman fisis dari prinsip kekekalan massa, momentum, dan energi.
+
+\margintitle{Penelitian yang terus berlanjut}
+Tahanan gesek kapal berasal dari lapisan batas turbulennya, yang menjadi topik penelitian berkelanjutan di seluruh dunia. Perkembangannya diterbitkan secara berkala melalui berbagai konferensi dan jurnal khusus. Bab ini hanya menyajikan ringkasan singkat mengenai sifat-sifat lapisan batas turbulen. Untuk kajian lebih lanjut, buku teks karya Young (1989) dan White (2006) dapat membantu. Pembahasan mendalam mengenai topik ini diberikan oleh Schlichting dan Gersten (2003).
+
+\section*{Tujuan Pembelajaran}
+Pada akhir bab ini mahasiswa diharapkan mampu:
+\begin{itemize}
+  \item membahas sifat-sifat dasar lapisan batas turbulen
+  \item memilih koefisien gesek pelat datar
+  \item menerapkan koefisien korelasi model--kapal ITTC 1957
+  \item mengestimasi pengaruh kekasaran permukaan
+\end{itemize}
+
+\section{Lapisan Batas Turbulen}
+
+\margintitle{Kapal memiliki lapisan batas turbulen}
+Pada bab-bab sebelumnya, kita telah membahas dasar-dasar teori lapisan batas dan menurunkan koefisien gesek pelat datar yang berlaku untuk aliran laminer. Bilangan Reynolds untuk perahu dan kapal berada jauh melampaui batas aliran laminer. Akibatnya, lapisan batas kapal akan bersifat turbulen kecuali pada bagian panjang yang sangat kecil dan dapat diabaikan di haluan. Lalu mengapa kita membahas lapisan batas laminer sama sekali? Secara sederhana, kita telah menurunkan hubungan-hubungan penting yang juga berlaku untuk lapisan batas turbulen.
+
+\margintitle{Gaya hambat}
+Tahanan gesek atau gaya hambat pada pelat datar sepanjang $x$ diperoleh dari kehilangan momentum total sepanjang pelat sebagaimana dinyatakan oleh Persamaan~(12.41). Momentum yang hilang hingga posisi $x$ dikuantifikasi oleh ketebalan momentum $\Theta(x)$.
+\begin{equation}
+  F_{F_x} = \iint \tau_w\,\mathrm{d}S = b \int_0^x \tau_w(\xi)\,\mathrm{d}\xi = \rho u_0^2 b\,\Theta(x)
+  \label{eq:13-1}
+\end{equation}
+
+Dengan demikian, koefisien tahanan gesek $C_F$ untuk pelat datar dengan lebar $b$ dan panjang $x$ sama dengan
+\begin{equation}
+  C_F = \frac{F_{F_x}}{\frac{1}{2}\rho u_0^2 b\,x} = 2\frac{\Theta(x)}{x}
+  \label{eq:13-2}
+\end{equation}
+
+\margintitle{Tegangan geser}
+Lapisan batas pelat datar dicirikan oleh gradien tekanan yang menghilang pada aliran luar. Dengan tekanan konstan sepanjang lapisan batas, tegangan geser sebanding dengan perubahan ketebalan momentum arah memanjang. Lihat Persamaan~(12.2). Oleh karena itu, koefisien gesek kulit lokal adalah
+\begin{equation}
+  C_{f_x}(x) = \frac{\tau_w}{\frac{1}{2}\rho u_0^2} = 2\frac{\mathrm{d}\Theta(x)}{\mathrm{d}x}
+  \label{eq:13-3}
+\end{equation}
+
+Persamaan~\eqref{eq:13-2} dan~\eqref{eq:13-3} diturunkan dengan asumsi teori lapisan batas pelat datar, yaitu lapisan batas diasumsikan tipis dan gradien tekanan searah aliran $\partial p/\partial x$ bernilai nol. Namun, keduanya berlaku baik untuk aliran laminer maupun aliran turbulen. Faktor kritis pada kedua persamaan tersebut adalah ketebalan momentum $\Theta$ sebagai fungsi posisi memanjang $x$. Ketebalan momentum tersebut pada gilirannya merupakan fungsi dari profil kecepatan $u/u_0$ di dalam lapisan batas (Persamaan~(11.52)). Sejumlah besar penelitian didedikasikan untuk mengembangkan model matematis yang sesuai bagi distribusi kecepatan dalam lapisan batas turbulen.
+
+\margintitle{Turbulensi}
+Sifat dasar turbulensi telah dijelaskan pada Subbab~8.1. Pada dasarnya, turbulensi menghasilkan fluktuasi kecepatan yang cepat dan tidak teratur, yang dapat direkam dengan instrumen bereaksi cepat seperti anemometer kawat panas. Sebagaimana diperkenalkan oleh Reynolds (1895), kecepatan di dalam lapisan batas turbulen dapat dipecah menjadi kecepatan rata-rata yang tidak bergantung waktu $\bar{u}$ dan turbulensi yang bergantung waktu $u'$.
+\begin{equation}
+  u(t) = \bar{u} + u'(t) \qquad \text{dekomposisi Reynolds}
+  \label{eq:13-4}
+\end{equation}
+
+\margintitle{Ketebalan lapisan batas}
+Serupa dengan lapisan batas pelat datar laminer, ketebalan lapisan batas turbulen didefinisikan pada titik di mana kecepatan aliran $u$ mendekati kecepatan aliran luar $u_0$. Akibat turbulensi yang tak tunak, jarak titik ini dari dinding berfluktuasi terhadap waktu di setiap posisi $x$ sepanjang pelat. Potret sesaat untuk waktu terpilih $t = t_0$ ditunjukkan di bagian kanan atas pada Gambar~\ref{fig:13-1}. Sebagian besar peneliti mendefinisikan ketebalan lapisan batas $\delta$ sebagai jarak di mana kecepatan rata-rata $\bar{u}$ mencapai kecepatan aliran luar. Hal ini ditunjukkan oleh garis putus-putus pada potret sesaat tersebut dan digunakan sebagai definisi $\delta$ dalam bab ini. Namun, beberapa penulis mendefinisikan ketebalan lapisan batas sebagai selubung seluruh fluktuasi turbulen. Sebagai contoh, lihat Grigson (1993).
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig13-1-turbulent-boundary-layer}}
+  \caption{Ciri-ciri lapisan batas turbulen di atas pelat datar (gradien tekanan nol)}
+  \label{fig:13-1}
+\end{figure}
+
+\margintitle{Intermitensi}
+Aliran di luar lapisan batas bebas dari turbulensi dan biasanya diperlakukan sebagai aliran inviscid. Saat mendekati batas lapisan batas dari arah aliran luar, terjadi semburan singkat turbulensi di mana lapisan batas melampaui batas $y = \delta(x)$ untuk sementara. Klebanoff (1955) menemukan bahwa semburan ini dapat terdeteksi hingga jarak 120\% dari $\delta$ dari dinding. Durasi semburan turbulensi meningkat dengan cepat di dalam lapisan batas. Rasio periode dengan turbulensi terhadap total waktu pengamatan dinyatakan dalam faktor intermitensi $\gamma$ (Klebanoff, 1955). Faktor intermitensi bernilai nol ($\gamma = 0$) menunjukkan bahwa aliran bebas dari turbulensi. Sebagaimana ditunjukkan pada Gambar~\ref{fig:13-1}, faktor intermitensi tumbuh cepat ke arah dinding dan mencapai 100\% pada sekitar 40\% dari ketebalan lapisan batas.
+
+\margintitle{Penskalaan luar}
+Ketika profil kecepatan untuk lapisan batas turbulen diplot dengan cara biasa sebagai rasio tak berdimensi $u/u_0$ terhadap jarak dinding tak berdimensi $\eta = y/\delta$, sangat sedikit informasi yang dapat disimpulkan mengenai aliran di dekat dinding. Cara ini dikenal sebagai penskalaan luar karena menggunakan kecepatan aliran luar $u_0$ dan ketebalan lapisan batas $\delta$ sebagai skala acuan. Contohnya ditunjukkan pada sisi kiri Gambar~\ref{fig:13-2}.
+
+\margintitle{Kecepatan gesek dinding dan satuan dinding}
+Prandtl (1961b) menyarankan bahwa akan lebih menguntungkan jika menggunakan kecepatan gesek dinding $u_\tau$ dan satuan dinding $y^+$ sebagai besaran acuan. Kedua parameter ini digunakan secara luas dalam teori lapisan batas turbulen.
+\begin{equation}
+  u_\tau = \sqrt{\frac{\tau_w}{\rho}} \qquad\qquad y^+ = \frac{y u_\tau}{\nu}
+  \label{eq:13-5}
+\end{equation}
+Kecepatan gesek dinding $u_\tau$ menskalakan profil kecepatan berdasarkan besarnya tegangan geser yang ditimbulkannya. Pembaca yang cermat dapat melihat bahwa satuan dinding $y^+$ merupakan suatu bentuk bilangan Reynolds lokal yang menggunakan jarak dari dinding $y$ sebagai panjang acuan dan kecepatan gesek $u_\tau$ sebagai kecepatan acuan.
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig13-2-velocity-profile-scaling}}
+  \caption{Profil kecepatan lapisan batas turbulen tipikal yang digambarkan dalam penskalaan luar dan dalam}
+  \label{fig:13-2}
+\end{figure}
+
+\margintitle{Penskalaan dalam}
+Profil kecepatan untuk lapisan batas turbulen biasanya disajikan dalam penskalaan dalam. Kecepatan tak berdimensi $u^+ = u/u_\tau$ diplot dengan sumbu logaritmik dari satuan dinding $y^+$ seperti ditunjukkan pada sisi kanan Gambar~\ref{fig:13-2}. Penskalaan logaritmik pada sumbu satuan dinding merentangkan jarak-jarak yang dekat dengan dinding sehingga daerah dalam mencakup sebagian besar grafik.
+
+\margintitle{Struktur lapisan batas turbulen}
+Lapisan batas turbulen memiliki struktur yang lebih kompleks daripada lapisan batas laminer. Secara garis besar, lapisan batas turbulen dibagi menjadi daerah dalam dan daerah luar. Daerah dalam mencakup sekitar 15\% dari ketebalan lapisan batas pada contoh yang ditunjukkan di Gambar~\ref{fig:13-2}. Daerah dalam dan daerah luar berbagi suatu lapisan tumpang tindih.
+
+\margintitle{Daerah luar}
+Untuk daerah luar, von Kármán (1931) menyatakan bahwa profil kecepatan tak berdimensi seharusnya hanya merupakan fungsi dari kecepatan aliran luar $u_0$ dan jarak dari dinding $\eta$. Hal ini dirumuskan sebagai hukum defek kecepatan.
+\begin{equation}
+  \frac{u_0 - \bar{u}}{u_\tau} = f(\eta) \qquad \text{hukum defek kecepatan}
+  \label{eq:13-6}
+\end{equation}
+Selisih $u_0 - \bar{u}$ menyatakan seberapa besar fluida telah melambat di dalam lapisan batas akibat gesekan. Pada aliran dengan gradien tekanan tak nol ($\partial p/\partial x \neq 0$), distribusi kecepatan pada lapisan luar juga akan bergantung pada $\partial p/\partial x$.
+
+\margintitle{Daerah dalam}
+Prandtl (1961a) berpendapat bahwa distribusi kecepatan rata-rata di dekat dinding harus ditentukan oleh gesekan dinding, sifat-sifat fluida, dan jarak dari dinding
+\begin{equation}
+  \bar{u} = G(\tau_w, \rho, \mu, y)
+  \label{eq:13-7}
+\end{equation}
+Analisis dimensi, yang akan kita bahas pada bab berikutnya, mengungkapkan bahwa profil kecepatan tak berdimensi pada lapisan dalam harus berbentuk
+\begin{equation}
+  u^+ = \frac{\bar{u}}{u_\tau} = g(y^+) \qquad \text{hukum dalam}
+  \label{eq:13-8}
+\end{equation}
+Daerah dalam dibagi lagi menjadi tiga bagian: sublapisan viskos, lapisan penyangga, dan lapisan tumpang tindih, yang juga dapat dianggap sebagai bagian dari daerah luar (Gambar~\ref{fig:13-2}).
+
+\margintitle{Sublapisan viskos}
+Berbatasan langsung dengan dinding terdapat sublapisan viskos. Keberadaan dinding meredam turbulensi melintang dan aliran memperoleh karakteristik laminer. Oleh sebab itu, beberapa publikasi lama menamakan lapisan ini sebagai sublapisan laminer. Sublapisan viskos hanya membentang hingga sekitar $y^+ = 5$. Schlichting dan Gersten (2003, Bab~17, hlm.~523) melaporkan hukum dinding universal yang berlaku untuk pelat datar. Sebagaimana ditunjukkan pada Gambar~\ref{fig:13-2}, $u^+ = y^+$ dapat digunakan sebagai pendekatan pertama.
+
+\margintitle{Lapisan penyangga}
+Penghubung antara sublapisan viskos dan lapisan tumpang tindih dibentuk oleh lapisan penyangga. Pada Gambar~\ref{fig:13-2}, profil kecepatan dilengkapi dengan pendekatan Spalding untuk profil kecepatan daerah dalam (White, 2006, Bab~6). Pendekatan ini diberikan dalam bentuk implisit.
+\begin{equation}
+  y^+ = u^+ + \mathrm{e}^{-\kappa B} \left[ \mathrm{e}^{\kappa u^+} - 1 - \kappa u^+ - \frac{(\kappa u^+)^2}{2} - \frac{(\kappa u^+)^3}{6} \right] \qquad \text{daerah dalam}
+  \label{eq:13-9}
+\end{equation}
+Spalding (1961) menggunakan nilai 0,4 untuk konstanta von Kármán $\kappa$ dan nilai $B = 4{,}1$. Pendekatan Spalding mencocokkan profil kecepatan yang diukur pada bilangan Reynolds tinggi dengan cukup baik di daerah dalam (lihat Gambar~\ref{fig:13-3}).
+
+\margintitle{Lapisan dinding}
+Gabungan dari sublapisan viskos dan lapisan penyangga terkadang disebut sebagai lapisan dinding. Lapisan dinding sangat tipis dan hanya mengambil sekitar 1\% dari ketebalan lapisan batas, sebagaimana ditunjukkan pada profil kecepatan dalam penskalaan luar di Gambar~\ref{fig:13-2}.
+
+\margintitle{Lapisan tumpang tindih}
+Profil kecepatan harus kontinu di seluruh lapisan batas. Oleh karena itu, daerah dalam dan daerah luar harus berbagi lapisan tumpang tindih di mana hukum defek kecepatan maupun hukum dalam sama-sama berlaku. Dengan menyamakan Persamaan~\eqref{eq:13-6} dan~\eqref{eq:13-8}, diperoleh:
+\begin{equation}
+  \frac{\bar{u}}{u_\tau} = g(y^+) = \frac{u_0}{u_\tau} - f(\eta)
+  \label{eq:13-10}
+\end{equation}
+Bentuk umum profil kecepatan pada lapisan tumpang tindih diberikan oleh hukum tumpang tindih logaritmik.
+\begin{equation}
+  u^+ = \frac{1}{\kappa}\ln(y^+) + B \qquad \text{hukum tumpang tindih logaritmik}
+  \label{eq:13-11}
+\end{equation}
+Beberapa publikasi menyebut persamaan ini sebagai `hukum dinding logaritmik' (\textit{logarithmic law of the wall}), yang agak menyesatkan karena tidak berlaku tepat di dinding. Hukum tumpang tindih logaritmik sesuai dengan data eksperimental dengan cukup baik pada rentang $70 < y^+ < 1000$ untuk aliran berbilangan Reynolds tinggi.
+
+Konstanta $\kappa$ dan $B$ harus ditentukan dari eksperimen. $\kappa$ dikenal sebagai konstanta von Kármán dan biasanya diberi nilai $\kappa = 0{,}41$. Namun, nilai yang dilaporkan berkisar antara 0,38 hingga 0,461. Terdapat indikasi dari eksperimen terbaru bahwa konstanta von Kármán memiliki ketergantungan tertentu terhadap bilangan Reynolds (Österlund et al., 1999). Nilai yang dilaporkan untuk konstanta $B$ bervariasi dari 4,0 hingga 7,15, tetapi nilai $B = 5{,}0$ paling sering digunakan (Grigson, 2000).
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig13-3-modified-log-wake-law}}
+  \caption{Perbandingan hukum log--wake termodifikasi dengan data eksperimental dari Österlund (1999) (Profil SW981113F)}
+  \label{fig:13-3}
+\end{figure}
+
+\margintitle{Hukum log--wake untuk daerah luar}
+Di dekat batas lapisan batas pelat datar, kecepatan terukur melampaui nilai yang diprediksi oleh hukum tumpang tindih logaritmik. Coles (1956) menambahkan fungsi arus ikut (wake) $W(\eta)$ ke dalam hukum logaritmik untuk memperluas penggunaannya hingga tepi luar lapisan batas. Sejauh ini, fungsi wake belum memiliki teori fisis yang ringkas; bentuk persamaannya diturunkan melalui pencocokan data. Bentuk sinus kuadrat dari fungsi wake yang umum digunakan dinisbatkan kepada Hinze (1975). Bersama hukum logaritmik, kita memperoleh hukum log--wake.
+\begin{equation}
+  u^+ = \frac{1}{\kappa}\ln(y^+) + B + \frac{2\Pi}{\kappa}\sin^2\left(\frac{\pi\eta}{2}\right) \qquad \text{hukum log--wake}
+  \label{eq:13-12}
+\end{equation}
+Konstanta $\Pi$ adalah parameter kekuatan arus ikut (wake) Coles. Nilainya bergantung pada gradien tekanan di sepanjang benda. Untuk aliran berbilangan Reynolds tinggi pada pelat datar, digunakan nilai $\Pi = 0{,}7577$ (Guo et al., 2005). Kelemahan persamaan ini adalah pelanggaran terhadap syarat batas kemiringan nol $\partial u/\partial y = 0$ pada batas lapisan batas $y = \delta$. Guo (1998) menambahkan suku koreksi dan memperkenalkan hukum log--wake termodifikasi yang memiliki turunan nol $\partial u/\partial y = 0$ pada $y = \delta$.
+\begin{equation}
+  u^+ = \frac{1}{\kappa}\ln(y^+) + B + \frac{2\Pi}{\kappa}\sin^2\left(\frac{\pi\eta}{2}\right) - \frac{\eta^3}{3\kappa} \qquad \text{hukum log--wake termodifikasi}
+  \label{eq:13-13}
+\end{equation}
+Hukum log--wake termodifikasi mencocokkan data eksperimental dengan sangat baik di seluruh daerah luar lapisan batas. Gambar~\ref{fig:13-3} membandingkan hukum log--wake termodifikasi~\eqref{eq:13-13} dengan data eksperimental yang disediakan oleh Österlund (1999). Per Mei 2018, kumpulan data Österlund tersedia di \url{http://www.mech.kth.se/~jens/zpg/}.
+
+\margintitle{Hukum pangkat}
+Grafik sisi kiri pada Gambar~\ref{fig:13-3} yang menampilkan profil kecepatan dalam penskalaan luar juga memuat pendekatan profil kecepatan yang diperkenalkan oleh Prandtl (1961a).
+\begin{equation}
+  \frac{\bar{u}}{u_0} = \eta^{1/7} \qquad \text{hukum pangkat}
+  \label{eq:13-14}
+\end{equation}
+Persamaan ini mencocokkan data dengan sangat baik secara mengejutkan, namun tidak memenuhi syarat kemiringan nol di tepi luar lapisan batas maupun memberikan kemiringan berhingga di dinding. Untuk aliran dengan bilangan Reynolds yang lebih tinggi, eksponennya dapat diturunkan menjadi $1/9$.
+
+\margintitle{Penelitian saat ini dan masa depan}
+Masih terdapat banyak pertanyaan yang belum terjawab yang menghambat kemampuan kita memprediksi perilaku lapisan batas turbulen. Sayangnya, kita belum mampu menyelesaikan persamaan Navier-Stokes untuk aliran berbilangan Reynolds tinggi, bahkan untuk kasus yang tampak sederhana seperti pelat datar. Solusi numerik langsung yang tersedia sejauh ini masih terbatas pada bilangan Reynolds rendah. Investigasi eksperimental untuk bilangan Reynolds tinggi juga masih langka. Meski demikian, beberapa kelompok peneliti aktif mengerjakan topik ini (lihat misalnya Monkewitz et al., 2007; Marusic et al., 2009). Pengukuran tegangan geser dinding dan kecepatan fluida yang akurat sangat sulit dilakukan pada lapisan batas turbulen tak tunak. Bahkan anemometer kawat panas terkecil pun memiliki diameter berhingga dan mengganggu aliran secara lokal. Lubang sadap tekanan harus dibor secara akurat dan tepinya dihaluskan dengan cermat agar tidak memengaruhi aliran. Setiap terowongan angin atau terowongan air sirkulasi dibatasi bilangan Reynolds yang dapat dicapainya oleh dimensi serta kecepatan aliran yang dapat diraih. Sebuah laboratorium luar ruang di danau garam datar dekat Salt Lake City, Utah, merupakan upaya untuk menyingkirkan batasan dimensi tersebut. Namun, pengaruh cuaca dan geografis membuat pengendalian kondisi pengujian menjadi lebih sulit (Metzger et al., 2007).
+
+\section{Tegangan Geser dalam Aliran Turbulen}
+
+\margintitle{Tegangan geser dinding}
+Berbeda dengan aliran laminer viskos, lapisan batas turbulen memiliki dua mekanisme pembangkitan tegangan geser. Keduanya sama-sama memiliki tegangan geser akibat viskositas seperti pada lapisan batas laminer, namun lapisan batas turbulen juga membangkitkan tegangan geser melalui disipasi energi oleh pusaran turbulen. Dengan menggunakan dekomposisi Reynolds untuk kecepatan aliran~\eqref{eq:13-4}, tegangan geser dinding dapat dinyatakan sebagai penjumlahan tegangan geser viskos dan tegangan geser turbulen.
+\begin{equation}
+  \tau_w = \tau_v + \tau_t
+  \label{eq:13-15}
+\end{equation}
+
+\margintitle{Tegangan geser viskos}
+Di dekat dinding, viskositas fluida dan tegangan viskos yang menyertainya akan mendominasi. Tegangan viskos dihitung seperti pada kasus lapisan batas laminer:
+\begin{equation}
+  \tau_v = \mu\frac{\partial \bar{u}}{\partial y} = \rho\nu\frac{\partial \bar{u}}{\partial y} \qquad \text{tegangan geser viskos}
+  \label{eq:13-16}
+\end{equation}
+
+\margintitle{Tegangan geser turbulen}
+Pada daerah luar aliran lapisan batas, tegangan turbulen akan menjadi komponen yang dominan. Energi didisipasikan dalam pusaran-pusaran kecil dan besar yang terbentuk di dalam lapisan batas. Tegangan turbulen dapat dikaitkan dengan nilai rata-rata dari hasil kali kecepatan turbulensi. Untuk pelat datar, komponen yang dominan adalah
+\begin{equation}
+  \tau_t = \rho\overline{u'v'} = \rho\nu_t\frac{\partial \bar{u}}{\partial y} \qquad \text{tegangan geser turbulen}
+  \label{eq:13-17}
+\end{equation}
+Viskositas pusaran (\textit{eddy viscosity}) $\nu_t$ diperkenalkan untuk menyatukan notasi. Model turbulensi digunakan untuk menghitung viskositas pusaran (lihat Subbab~8.4).
+
+Menggabungkan Persamaan~\eqref{eq:13-16} dan~\eqref{eq:13-17} untuk tegangan geser viskos dan turbulen serta membagi Persamaan~\eqref{eq:13-15} dengan massa jenis menghasilkan
+\begin{equation}
+  \frac{\tau_w}{\rho} = (\nu + \nu_t)\frac{\partial \bar{u}}{\partial y}
+  \label{eq:13-18}
+\end{equation}
+Persamaan ini tidak terlalu membantu dalam menentukan tegangan geser karena baik viskositas pusaran maupun turunan kecepatan rata-rata tidak mudah ditentukan. Lebih praktis untuk mengandalkan hubungan antara ketebalan momentum dan tegangan geser yang dinyatakan dalam Persamaan~\eqref{eq:13-2} dan~\eqref{eq:13-3} guna menurunkan rumus koefisien gesek.
+
+\section{Koefisien Gesek untuk Aliran Turbulen}
+
+\margintitle{Rumus semi-empiris Prandtl}
+Sebagian rumus teoretis pertama untuk koefisien gesek dikembangkan oleh Ludwig Prandtl dan kelompok penelitiannya di Göttingen, Jerman. Sejumlah rumus ini didasarkan pada profil kecepatan hukum pangkat~\eqref{eq:13-14}, dan prosedurnya diuraikan di bawah ini.
+
+\margintitle{Ketebalan momentum}
+Pada awalnya, kita mengikuti prosedur dari Subbab~12.3 dan membangun hubungan antara ketebalan lapisan batas $\delta$ dan ketebalan momentum $\Theta$. Untuk itu, hukum pangkat $u/u_0 = \eta^{1/7}$ disubstitusikan ke dalam definisi ketebalan momentum~(12.16)
+\begin{align}
+  \Theta &= \delta \int_0^1 \frac{u}{u_0}\left(1 - \frac{u}{u_0}\right)\mathrm{d}\eta = \delta \int_0^1 \eta^{1/7}\left[1 - \eta^{1/7}\right]\mathrm{d}\eta \nonumber \\
+  &= \delta \int_0^1 \left[\eta^{1/7} - \eta^{2/7}\right]\mathrm{d}\eta = \delta\left[\frac{7}{8}\eta^{8/7} - \frac{7}{9}\eta^{9/7}\right]_0^1 = \frac{7}{72}\delta
+  \label{eq:13-19}
+\end{align}
+
+Dengan demikian, koefisien gesek kulit lokal dari Persamaan~\eqref{eq:13-3} menjadi:
+\begin{equation}
+  C_{f_x} = \frac{7}{36}\frac{\partial\delta}{\partial x}
+  \label{eq:13-20}
+\end{equation}
+
+Dengan profil kecepatan yang dipilih tersebut, kita tidak dapat memanfaatkan rumus tegangan geser Newton, Persamaan~(6.27), karena turunan terhadap $y$ dari $\eta^{1/7}$ tidak ada di dinding ($y = \eta = 0$). Prandtl (1961a) mengatasi masalah ini dengan memanfaatkan rumus tegangan geser yang sebelumnya telah diturunkan oleh Blasius (1913) untuk aliran turbulen di dalam pipa.
+\begin{equation}
+  C_{f_x} = \frac{0.045}{Re_\delta^{1/4}}
+  \label{eq:13-21}
+\end{equation}
+
+Menggabungkan Persamaan~\eqref{eq:13-20} dan~\eqref{eq:13-21} serta menguraikan bilangan Reynolds berdasarkan ketebalan lapisan batas $Re_\delta = u_0\delta/\nu$ menghasilkan kembali persamaan diferensial biasa untuk ketebalan lapisan batas:
+\begin{equation}
+  0.045\left(\frac{\nu}{u_0\delta}\right)^{1/4} - \frac{7}{36}\frac{\partial\delta}{\partial x} = 0
+  \label{eq:13-22}
+\end{equation}
+
+Dengan pendekatan $\delta = C x^{4/5}$, diperoleh konstanta $C = 0{,}3707$, sehingga ketebalan lapisan batas turbulen dan ketebalan momentum diberikan oleh
+\begin{equation}
+  \delta = 0.3707\frac{x}{Re_x^{1/5}} \qquad \text{dan} \qquad \Theta = 0.036\frac{x}{Re_x^{1/5}}
+  \label{eq:13-23}
+\end{equation}
+
+Perhatikan bahwa lapisan batas turbulen tumbuh jauh lebih cepat daripada lapisan batas laminer: $x^{0.8}$ dibandingkan dengan $x^{0.5}$.
+
+Koefisien gesek pelat datar yang diinginkan diturunkan dari Persamaan~\eqref{eq:13-2} dengan $x = L$:
+\begin{equation}
+  C_F = \frac{0.0721}{Re^{1/5}} \qquad \text{(jangan gunakan untuk kapal)}
+  \label{eq:13-24}
+\end{equation}
+
+Rumus ini tidak berlaku untuk kapal karena Persamaan~\eqref{eq:13-21} yang mendasarinya untuk tegangan geser di dalam pipa tidak cukup akurat pada bilangan Reynolds tinggi.
+
+\margintitle{Rumus Prandtl--Schlichting}
+Dalam makalah berikutnya, Prandtl (1961b) melaporkan rumus gesek pelat datar yang didasarkan pada profil kecepatan hukum tumpang tindih logaritmik~\eqref{eq:13-11}. Ketebalan momentum dihitung secara numerik untuk sekumpulan bilangan Reynolds dan dikonversi menjadi rumus regresi yang praktis.
+\begin{equation}
+  C_F = \frac{0.455}{\left[\log_{10}(Re)\right]^{2.58}} \qquad \text{Prandtl--Schlichting, } Re \le 10^9
+  \label{eq:13-25}
+\end{equation}
+Persamaan~\eqref{eq:13-25} dikenal sebagai rumus Prandtl--Schlichting dan digunakan secara luas dalam mekanika fluida untuk kasus dengan $Re \le 10^9$.
+
+\margintitle{Koefisien gesek berdasarkan variabel dalam}
+White (2006) merekomendasikan rumus gesek pelat datar berikut untuk penggunaan umum:
+\begin{equation}
+  C_F = \frac{0.523}{\left[\ln(0.06Re)\right]^2} \qquad \text{pelat datar, aliran turbulen}
+  \label{eq:13-26}
+\end{equation}
+Rumus ini didasarkan pada analisis rumus Spalding untuk daerah dalam~\eqref{eq:13-9} oleh Kestin dan Persen (1962).
+
+\margintitle{Ringkasan}
+Puluhan rumus koefisien gesek semacam ini telah dikembangkan selama 100 tahun terakhir. Pilihan kurva koefisien gesek dibandingkan pada Gambar~\ref{fig:13-4}. Semuanya berada di dalam pita data eksperimental yang tersedia, dan tidak ada satu pun yang benar-benar dapat diklaim lebih baik daripada yang lain. Insinyur bertanggung jawab memilih rumus yang sesuai dengan masalah yang dihadapi dan rentang bilangan Reynolds.
+
+Tidak satu pun rumus yang disebutkan dalam subbab ini digunakan untuk evaluasi hasil uji model. Gambar~\ref{fig:13-4} juga menyertakan garis korelasi model--kapal, yang dibahas pada subbab berikut.
+
+\setcounter{figure}{3}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig13-4-smooth-friction-coefficients}}
+  \caption{Koefisien gesek pelat datar untuk permukaan halus}
+  \label{fig:13-4}
+\end{figure}
+
+\section{Garis Korelasi Model--Kapal}
+
+\margintitle{Pentingnya koefisien gesek}
+Metode William Froude yang berhasil memprediksi tahanan skala penuh dari uji model memerlukan metode yang akurat untuk menghitung tahanan gesek bagi model dan kapal skala penuh (lihat Subbab~2.3.1). Tahanan gesek dikurangkan dari tahanan total terukur untuk menentukan koefisien tahanan sisa $C_R$.
+\begin{equation}
+  C_R = C_{TM} - C_{FM} \qquad \text{(Froude)}
+  \label{eq:13-27}
+\end{equation}
+Dalam prosedur rekomendasi ITTC saat ini, tahanan gesek diperbesar dengan faktor bentuk $k$ untuk menangkap pengaruh bentuk lambung tiga dimensi. Metode ini awalnya diusulkan oleh Hughes (1954). Mengurangkan gesekan pelat datar yang telah diperbesar dari tahanan total menghasilkan tahanan gelombang $C_W$.
+\begin{equation}
+  C_W = C_{TM} - (1 + k)C_{FM} \qquad \text{(ITTC)}
+  \label{eq:13-28}
+\end{equation}
+ITTC sebelumnya menyebut hasil tersebut sebagai tahanan sisa, hingga edisi terbaru tahun 2017 dari prosedur rekomendasinya. Konvensi terbaru ini mencerminkan fisika secara lebih tepat, karena faktor bentuk yang akurat akan menangkap seluruh efek viskos di luar tahanan pelat datar.
+
+\margintitle{Metode prediksi performa ITTC 1978}
+Koefisien tahanan gelombang $C_W$ dianggap sebagai fungsi dari bilangan Froude saja. Akibatnya, nilainya identik untuk model dan kapal skala penuh. Tahanan skala penuh kemudian disusun kembali menggunakan koefisien tahanan gelombang $C_W$, koefisien tahanan gesek yang diperbesar $(1 + k)C_{FS}$ untuk kapal skala penuh, ditambah beberapa koreksi kecil. Hal ini merupakan bagian dari metode prediksi performa ITTC 1978 (ITTC, 2017). Rinciannya disajikan pada Bab~30 dan~44.
+
+\margintitle{Kolam uji model}
+Untuk membuat prediksi tahanan skala penuh dari uji model, Froude memperoleh hibah dari Angkatan Laut Kerajaan Inggris untuk membangun kolam tarik, yaitu kolam air panjang untuk menguji model kapal (Brown, 2006). Ia menarik papan-papan datar hingga panjang 15,24~m dan memplot tahanannya sebagai fungsi kecepatan (Froude, 1872). Karena pelat datar pada dasarnya tidak memiliki displasemen, tahanan yang terukur diambil sebagai tahanan gesek. Pengukuran Froude kemudian dirumuskan dalam bentuk dasar $R_F = c v_S^m S$. $S$ adalah luas permukaan basah dan $c$ adalah konstanta yang bergantung pada panjang serta kekasaran permukaan. Eksponen $m$ mendekati nilai 1,83 untuk bilangan Reynolds yang lebih tinggi (Schoenherr, 1932).
+
+\margintitle{Schoenherr, garis ATTC}
+Karya Froude memicu berdirinya kolam uji model di seluruh dunia, dan banyak peneliti melakukan pengujian serupa pada akhir abad ke-19 dan awal abad ke-20. Schoenherr (1932) mengumpulkan hasil-hasil tersebut dan menambahkan eksperimennya sendiri. Selanjutnya, Schoenherr membuat pencocokan kurva mengikuti model fungsi implisit yang awalnya disarankan oleh von Kármán.
+\begin{equation}
+  0 = \frac{0.242}{\sqrt{Re}} - \log_{10}\left(Re\,C_{F_{ATTC}}\right) \qquad \text{Schoenherr, 1932}
+  \label{eq:13-29}
+\end{equation}
+Pada tahun 1947, garis gesek ini diadopsi oleh American Towing Tank Conference (ATTC) untuk digunakan bersama metode Froude dalam evaluasi uji model kapal dan selanjutnya disebut garis ATTC. Meskipun data yang mendasarinya hanya mencakup bilangan Reynolds hingga sekitar $Re < 5 \cdot 10^8$, garis ini diterapkan baik pada model maupun kapal skala penuh.
+
+\margintitle{Garis korelasi model--kapal ITTC 1957}
+Persamaan~\eqref{eq:13-29} canggung digunakan karena bersifat implisit dan tak linear. Perbandingan hasil pada model-model yang sebangun secara geometris dengan skala berbeda menunjukkan bahwa kemiringan yang lebih curam pada rentang bilangan Reynolds model akan lebih diinginkan. Setelah pembahasan yang panjang dan terkadang penuh perdebatan mengenai berbagai garis gesek yang diusulkan, ITTC mengadopsi garis korelasi model--kapal berikut (ITTC, 1957).
+\begin{equation}
+  C_F = C_{F_{ITTC}} = \frac{0.075}{\left[\log_{10}(Re) - 2\right]^2} \qquad \text{ITTC, 1957}
+  \tag{2.18}
+  \label{eq:2-18-b13}
+\end{equation}
+Garis ITTC 1957 merupakan suatu kompromi untuk tujuan khusus membuat prediksi skala penuh dari hasil uji model, dan landasan fisisnya lemah. Mengutip dari keputusan ITTC (Saunders et al., 1957):
+\begin{quote}
+Mengingat hal-hal di atas, Konferensi memutuskan bahwa garis yang diberikan oleh rumus [Persamaan~\eqref{eq:2-18-b13}] diadopsi sebagai `garis korelasi model--kapal ITTC 1957,' dengan pemahaman yang jelas bahwa hal ini hanya dipandang sebagai solusi sementara terhadap masalah tersebut untuk keperluan rekayasa praktis.
+\end{quote}
+
+\margintitle{Penggunaan dalam uji model}
+Bab~29 dan~30 menjelaskan secara rinci bagaimana garis ITTC 1957 digunakan dalam evaluasi uji model dan prediksi tahanan skala penuh.
+
+\margintitle{Kemungkinan penyempurnaan}
+Persamaan~\eqref{eq:2-18-b13} adalah solusi yang sangat sederhana bagi suatu masalah yang sangat rumit. `Solusi sementara' tersebut kini telah digunakan selama lebih dari 60 tahun. Penelitian mengenai lapisan batas turbulen telah berkembang pesat, sebagaimana diringkas pada Subbab~13.1. Beberapa usulan untuk garis korelasi model--kapal yang lebih baik telah diajukan, namun belum ada satu pun yang diterima secara universal. Grigson (2000) mengembangkan sebuah algoritma untuk koefisien gesek pelat datar dengan mempertimbangkan bentuk wake--log dari distribusi kecepatan dalam lapisan batas. Algoritma tersebut cukup kompleks, tetapi Grigson menyediakan modifikasi sederhana terhadap garis ITTC 1957 yang merepresentasikan hasil algoritmanya dengan sangat baik.
+\begin{equation}
+  C_F =
+  \begin{cases}
+    G_1(x_1)\,C_{F_{ITTC}} & \text{untuk } 1.5 \cdot 10^6 < Re < 2 \cdot 10^7 \\
+    G_2(x_2)\,C_{F_{ITTC}} & \text{untuk } 2 \cdot 10^7 \le Re < 6 \cdot 10^9
+  \end{cases}
+  \label{eq:13-30}
+\end{equation}
+Faktor $G_1(x_1)$ dan $G_2(x_2)$ diberikan sebagai
+\begin{align}
+  G_1(x_1) &= 0.9335 + 0.147\,x_1^2 - 0.071\,x_1^3 \label{eq:13-31} \\
+           &\quad \text{dengan } x_1 = \log_{10}(Re) - 6.3 \nonumber \\
+  G_2(x_2) &= 1.0096 + 0.0456\,x_2 - 0.013944\,x_2^2 + 0.0019444\,x_2^3 \label{eq:13-32} \\
+           &\quad \text{dengan } x_2 = \log_{10}(Re) - 7.3 \nonumber
+\end{align}
+Garis gesek Grigson juga ditunjukkan pada Gambar~\ref{fig:13-4}. Garis ini sangat mirip dengan Persamaan~\eqref{eq:13-26} karya White (2006), yang meyakinkan karena keduanya didasarkan pada formulasi profil kecepatan lapisan batas dalam variabel dalam. Namun sejauh ini, garis korelasi model--kapal ITTC 1957 Persamaan~\eqref{eq:2-18-b13} tetap menjadi rumus yang direkomendasikan untuk evaluasi hasil uji model.
+
+\section{Pengaruh Kekasaran Permukaan}
+
+\margintitle{Pengaruh kekasaran permukaan}
+Garis korelasi model--kapal ITTC 1957 dan rumus $C_F$ lainnya yang disajikan di atas dirancang untuk pelat yang halus secara hidraulis. Halus secara hidraulis berarti kekasaran permukaan tidak memiliki pengaruh terhadap aliran di dalam lapisan batas. Kondisi ini terpenuhi selama ketidaksempurnaan permukaan tidak menembus sublapisan viskos sebagaimana diilustrasikan pada Gambar~\ref{fig:13-5}(a). Tinggi tak berdimensi tonjolan lebih kecil daripada $y^+ = y u_\tau/\nu = 5$. Untuk ketidaksempurnaan permukaan yang menembus sublapisan viskos hingga masuk ke lapisan penyangga, yaitu tonjolan yang lebih tinggi daripada $y^+ > 5$, koefisien gesek meningkat melebihi nilai untuk permukaan halus. Kondisi ini dikenal sebagai rezim transisi yang digambarkan pada Gambar~\ref{fig:13-5}(b). Dalam kasus ketika ketidaksempurnaan permukaan mencapai melampaui lapisan dinding hingga ke lapisan tumpang tindih, koefisien gesek menjadi tidak bergantung pada bilangan Reynolds $Re$. Pada rezim kasar penuh ini, koefisien gesek hanya merupakan fungsi dari tinggi relatif kekasaran permukaan (Gambar~\ref{fig:13-5}(c)).
+
+\margintitle{Kekasaran pasir ekuivalen}
+Mendefinisikan kekasaran suatu permukaan sebenarnya cukup rumit. Ketidaksempurnaan permukaan dapat bervariasi dalam ukuran, bentuk, dan distribusinya. Berbagai parameter statistik dapat digunakan untuk mendefinisikan kekasaran teknis $k_{\text{tech}}$. Sering kali profil permukaan yang diukur dibagi menjadi sampel-sampel yang lebih kecil dan diambil nilai rata-rata dari tinggi ketidaksempurnaan permukaan maksimum pada setiap sampel. Konsep kekasaran pasir ekuivalen $k_S$ diperkenalkan untuk mengukur pengaruh kekasaran permukaan secara independen terhadap bentuk dan distribusinya. Bayangkan suatu permukaan yang seluruhnya tertutup oleh bola-bola berdiameter $k_S$, seperti ditunjukkan di sebelah kanan pada Gambar~\ref{fig:13-6}. Hal ini dapat dicapai dengan melapisi permukaan menggunakan butiran seragam, seperti yang dijumpai pada kertas ampelas.
+
+\setcounter{figure}{4}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig13-5-surface-roughness-types}}
+  \caption{Jenis-jenis kekasaran permukaan teknis dan pengaruhnya terhadap gesekan}
+  \label{fig:13-5}
+\end{figure}
+
+\setcounter{figure}{5}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\columnwidth]{\subfix{figure/fig13-6-equivalent-sand-roughness}}
+  \caption{Definisi kekasaran pasir ekuivalen $k_S$}
+  \label{fig:13-6}
+\end{figure}
+
+Untuk setiap kekasaran teknis, nilai kekasaran pasir ekuivalen ditemukan dengan membandingkan koefisien gesek pada bilangan Reynolds tinggi. Lebih tepatnya, nilai $k_S^+$ harus lebih besar daripada 70 agar berada pada rezim kasar penuh.
+\begin{equation}
+  k_S^+ = \frac{k_S u_\tau}{\nu} > 70 \qquad \text{rezim kasar penuh}
+  \label{eq:13-33}
+\end{equation}
+Sekali lagi, kecepatan gesek $u_\tau$ dari Persamaan~\eqref{eq:13-5} digunakan untuk mendefinisikan bilangan Reynolds $k_S^+$ berdasarkan kekasaran pasir ekuivalen sebagai panjang acuan.
+
+Pengaruh kekasaran permukaan dipelajari secara ekstensif oleh kelompok penelitian Prandtl di Göttingen. Nikuradse (1950) mempelajari aliran dalam pipa dengan kekasaran pasir yang bervariasi. Berdasarkan hasilnya, Prandtl dan Schlichting (1961) mengembangkan model teoretis untuk aliran di atas pelat halus dan pelat kasar. Rinciannya berada di luar cakupan buku ini, namun pembaca yang berminat dapat mempelajari Bab~17 dan~18 dari Schlichting dan Gersten (2003) untuk versi mutakhirnya. Model teoretis tersebut menghasilkan sekumpulan persamaan implisit untuk koefisien gesek $C_F$ suatu pelat sebagai fungsi bilangan Reynolds $Re$ dan kekasaran permukaan relatif $k_S/L$.
+
+\setcounter{figure}{6}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig13-7-rough-plate-friction}}
+  \caption{Koefisien gesek pelat datar untuk aliran turbulen dan ketergantungannya pada bilangan Reynolds serta kekasaran permukaan relatif $k_S/L$}
+  \label{fig:13-7}
+\end{figure}
+
+\margintitle{Koefisien gesek untuk pelat kasar}
+Gambar~\ref{fig:13-7} menggambarkan kurva koefisien gesek yang dihasilkan. Sebagian pembaca mungkin mengenali kemiripannya dengan diagram Moody yang digunakan dalam perancangan sistem perpipaan. Untuk prediksi tahanan, ITTC merekomendasikan penggunaan kekasaran pasir ekuivalen bagi lambung kapal baja las sebesar $k_S = 150 \cdot 10^{-6}\,\text{m}$. Dengan demikian, untuk kapal sepanjang $L = 300\,\text{m}$, kekasaran permukaan relatifnya adalah $k_S/L = 2 \cdot 10^{-6}$. Jika kita mengambil kurva $C_F$ untuk $k_S/L = 2 \cdot 10^{-6}$ di sisi kanan diagram dan menelusurinya ke arah bilangan Reynolds yang lebih rendah (ke kiri), terlihat bahwa koefisien gesek pada mulanya konstan sebesar $C_F = 2.3858 \cdot 10^{-3}$. Di sekitar $Re = 2 \cdot 10^9$ kurva $C_F$ mulai menurun, dan kita memasuki rezim transisi di mana kekasaran permukaan memengaruhi aliran viskos pada lapisan dinding. Mendekati $Re = 10^8$ kurva tersebut menyatu dengan kurva untuk pelat halus.
+
+Dua kesimpulan penting dapat ditarik dari kurva-kurva $C_F$ pada Gambar~\ref{fig:13-7}:
+\begin{itemize}
+  \item Pada rezim kasar penuh, koefisien tahanan gesek menjadi tidak bergantung pada bilangan Reynolds. Akibatnya, tahanan gesek tumbuh secara kuadratis terhadap kecepatan untuk bilangan Reynolds tinggi dan semakin tinggi kekasaran permukaan relatif $k_S/L$, semakin tinggi pula nilai akhir $C_F$.
+  \item Permukaan yang halus secara hidraulis pada bilangan Reynolds rendah dapat menunjukkan pengaruh kekasaran permukaan pada bilangan Reynolds tinggi. Pelat dengan kekasaran relatif $k_S/L = 2 \cdot 10^{-5}$ hampir tidak menunjukkan pengaruh kekasaran pada bilangan Reynolds $Re = 10^7$ (skala model), sedangkan pada $Re = 10^9$ (skala penuh) koefisien geseknya lebih dari dua kali lipat koefisien gesek pelat halus.
+\end{itemize}
+
+\margintitle{Kekasaran teknis versus kekasaran pasir ekuivalen}
+Gambar~\ref{fig:13-7} juga menampilkan serangkaian kurva putus-putus yang menyimpang dari kurva utuh pada rezim transisi. Kurva putus-putus merepresentasikan koefisien gesek untuk pelat dengan kekasaran teknis, yaitu pelat yang dikasarkan oleh ketidaksempurnaan permukaan yang terdistribusi secara acak. Berbeda dengan pelat berkeadaan kekasaran seragam, penurunan pada kurva $C_F$ sepanjang rezim transisi tampak jelas menghilang pada eksperimen dengan pelat berkekasaran teknis $k_{\text{tech}}$. Oleh karena itu, estimasi tahanan yang lebih konservatif diperoleh untuk sistem teknis apabila nilai $C_F$ diambil dari kurva putus-putus pada rezim transisi.
+
+\margintitle{Pendekatan $C_F$ kasar penuh}
+Pada edisi-edisi terdahulu buku Schlichting tentang teori lapisan batas, diberikan suatu pendekatan untuk koefisien gesek pelat datar pada rezim kasar penuh. Persamaan ini tampaknya dihilangkan dalam Schlichting dan Gersten (2003), tetapi dimuat kembali dalam White (2006).
+\begin{equation}
+  C_{F\,\text{rough}} = \left[1.89 + 1.62\log_{10}\left(\frac{L}{k_S}\right)\right]^{-2.5}
+  \label{eq:13-34}
+\end{equation}
+Nilai-nilainya ditunjukkan sebagai persegi di sisi kanan Gambar~\ref{fig:13-7}. Estimasi ini cukup akurat untuk kekasaran relatif lambung kapal $k_S/L \approx 10^{-6}$.
+
+Sebagai perbandingan, garis korelasi model--kapal ITTC 1957~\eqref{eq:2-18-b13} telah ditambahkan ke Gambar~\ref{fig:13-7}. Hal ini menegaskan bahwa garis ITTC 1957 memprediksi koefisien gesek yang lebih rendah pada skala penuh dibandingkan yang ditunjukkan oleh teori modern dan eksperimen.
+
+\margintitle{Kelonggaran kekasaran}
+Model di kolam tarik dibuat agar halus secara hidraulis, tetapi lambung kapal sesungguhnya tidak memenuhi kriteria ini. Oleh karena itu, kita akan menambahkan suatu kelonggaran kekasaran (\textit{roughness allowance}) $\Delta C_F$ pada kurva tahanan untuk kapal skala penuh (lihat Bab~30, halaman~358).
+
+\margintitle{Jaga agar haluan/tepi depan tetap halus}
+Tinjau kembali distribusi tegangan geser dinding sepanjang pelat pada Gambar~12.2. Meskipun grafik tersebut khusus untuk aliran laminer, fakta bahwa tegangan geser dinding paling tinggi berada di awal pelat atau benda lalu menurun juga berlaku untuk lapisan batas turbulen. Tegangan geser dinding $\tau_w$ yang tinggi pada gilirannya menyiratkan kecepatan gesek $u_\tau = \sqrt{\tau_w/\rho}$ yang tinggi. Dengan kecepatan gesek yang lebih tinggi, bilangan Reynolds $k_S^+ = k_S u_\tau/\nu$ lebih mungkin melampaui batas rezim kasar penuh ($k_S^+ = 70$) di bagian awal dibandingkan di bagian akhir pelat, yaitu bagian awal pelat dapat masuk ke rezim kasar penuh meskipun pelat secara keseluruhan tidak demikian. Oleh sebab itu, menghaluskan dan membersihkan haluan kapal atau tepi depan (\textit{leading edge}) foil jauh lebih penting daripada bagian hilirnya.
+
+\section{Pengaruh Bentuk}
+
+\margintitle{Pelat tipis versus kapal}
+Jelas bahwa lambung kapal bukanlah pelat datar. Pelat yang sangat tipis hingga tak berhingga tidak akan menghasilkan gelombang dan tidak akan memiliki tahanan gelombang. Namun, pelat datar yang sangat tipis tidak memiliki volume dan, akibatnya, tidak memiliki daya apung. Dengan demikian, kapal tipis khayalan kita akan memiliki tahanan yang rendah, tetapi tidak dapat mengangkut muatan maupun beratnya sendiri.
+
+\margintitle{Tekanan eksternal yang bervariasi}
+Untuk pelat datar kita mengasumsikan bahwa tekanan aliran luar konstan di sepanjang pelat. Maka, kecepatan aliran luar $u_e$ bernilai konstan menurut persamaan Bernoulli. Dalam literatur hal ini disebut aliran bergradien tekanan nol. Asumsi $p = \text{const.}$ memungkinkan kita mengeliminasi suku kedua pada Persamaan~(11.53) untuk tegangan geser dinding. Tekanan bervariasi di atas benda tiga dimensi yang bervolume, sehingga suku kedua pada Persamaan~(11.53) harus dipertahankan. Akibatnya, perhitungan tegangan geser dan ketebalan lapisan batas menjadi jauh lebih rumit. Perubahan tekanan aliran luar memengaruhi pertumbuhan ketebalan lapisan batas serta distribusi tegangan geser aktualnya. Selain itu, lapisan batas mendorong aliran luar menjauh dari benda: suatu fenomena yang disebut efek perpindahan (\textit{displacement effect}). Kita akan kembali membahas masalah ini pada Bab~18, setelah kita mempelajari lebih lanjut mengenai distribusi tekanan pada aliran luar.
+
+\section{Mengestimasi Tahanan Gesek}
+
+\margintitle{Tahanan gesek}
+Tahanan gesek $R_F$ merupakan integral dari vektor tegangan geser di seluruh permukaan basah lambung kapal. Terutama bagi kapal pada kecepatan yang lebih rendah, $R_F$ merupakan komponen tahanan yang jauh paling besar. Meskipun garis korelasi model--kapal ITTC 1957~\eqref{eq:2-18-b13} secara teknis bukan merupakan garis gesek yang akurat, rumus ini digunakan secara luas dalam estimasi tahanan gesek kapal.
+
+\margintitle{Bilangan Reynolds}
+Pertama, bilangan Reynolds $Re$ perlu dihitung:
+\begin{equation}
+  Re = \frac{v_S\,L_{OS}}{\nu}
+  \label{eq:13-35}
+\end{equation}
+Sebagai masukan, kita memerlukan kecepatan kapal $v_S$, panjang permukaan basah $L_{OS}$, dan viskositas kinematik $\nu$. Viskositas kinematik $\nu$ adalah rasio antara viskositas dinamik dan massa jenis. Sebagai contoh, mari kita hitung tahanan gesek untuk sebuah kapal dengan panjang permukaan basah $212\,\text{m}$ yang berlayar pada kecepatan $20\,\text{knot}$. Merupakan praktik standar untuk melakukan prediksi tahanan bagi air laut pada suhu $15\,^{\circ}\text{C}$.
+
+\margintitle{Konversi satuan}
+Tentu saja kecepatan harus dikonversi terlebih dahulu ke dalam satuan SI yang sesuai. $1\,\text{knot}$ setara dengan kecepatan $1\text{ mil laut internasional}$ per jam. Satuan `knot' bukan merupakan satuan resmi SI tetapi penggunaannya diperbolehkan (BIPM, 2006). Konversi ke meter per detik diperoleh dengan faktor berikut:
+\begin{equation}
+  1\,\text{kn} = \frac{1\text{ mil laut internasional}}{1\text{ jam}} = \frac{1852.0\,\text{m}}{3600.0\,\text{s}} = 0.5144\bar{4}\,\frac{\text{m}}{\text{s}}
+  \label{eq:13-36}
+\end{equation}
+Penggunaan nilai singkat sebesar $0{,}51444$ sudah cukup akurat. Oleh karena itu, kecepatan kapal kita sebesar $20\,\text{kn}$ setara dengan
+\[
+  20\,\text{kn} = 20 \cdot 0.51444\,\text{m/s} = 10.289\,\text{m/s}
+\]
+Dengan menggunakan nilai viskositas kinematik sebesar $1.1892 \cdot 10^{-6}\,\text{m}^2/\text{s}$ untuk air laut pada suhu 15 derajat Celsius (ITTC, 2011), bilangan Reynolds pada contoh kita adalah
+\[
+  Re = \frac{10.289\,\text{m/s} \cdot 212\,\text{m}}{1.1892 \cdot 10^{-6}\,\text{m}^2/\text{s}} = 1\,834\,231\,416.1
+\]
+Bilangan Reynolds untuk kapal skala penuh sangat tinggi, umumnya berada pada rentang $10^8$ hingga $10^{10}$. Ketika menghitung koefisien tahanan gesek menurut garis korelasi model--kapal 1957~\eqref{eq:2-18-b13}, pastikan Anda menggunakan fungsi logaritma biasa berbasis 10 dan \emph{bukan} logaritma natural.\footnote{Sayangnya, logaritma natural dinamai \texttt{log()} dalam banyak bahasa pemrograman. Fungsi logaritma berbasis 10 sering kali diakses sebagai \texttt{log10()}.}
+\[
+  C_F = \frac{0.075}{\big(\log_{10}(1834231416.1) - 2\big)^2} = 1.4216 \cdot 10^{-3}
+\]
+Nilai ini hanya berlaku untuk permukaan yang halus secara hidraulis.
+
+Tahanan geseknya sendiri adalah
+\begin{align*}
+  R_F &= \frac{\rho}{2} v_S^2\,S\,C_F \\
+      &= \frac{1026.021\,\text{kg}\,\text{m}^{-3}}{2} \left(10.289\,\text{m}\,\text{s}^{-1}\right)^2 5000\,\text{m}^2 \cdot 1.4216 \cdot 10^{-3} \\
+      &= 386\,026\,\frac{\text{kg}\,\text{m}}{\text{s}^2} = 386\,026\,\text{N} = 386.03\,\text{kN}
+\end{align*}
+Komponen tahanan gesek merupakan satu-satunya bagian tahanan yang memiliki prosedur sesederhana ini. Komponen lain, seperti tahanan tekanan viskos dan tahanan gelombang, memerlukan hasil uji model atau penyelesaian numerik dari persamaan-persamaan dasar. Kita akan kembali membahas komponen-komponen tahanan tersebut berturut-turut pada Bab~18 dan~25.
+
+\subsection*{Daftar Pustaka}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+BIPM (2006). \emph{The international system of units (SI)}. The International Bureau of Weights and Measures (BIPM), Sèvres, France, eigth edition.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Blasius, H. (1913). \emph{Das Ähnlichkeitsgesetz bei Reibungsvorgängen in Flüssigkeiten: über den Gültigkeitsbereich der beiden Ähnlichkeitsgesetze in der Hydraulik, volume 131 of Mitteilungen über Forschungsarbeiten auf dem Gebiete des Ingenieurwesens, insbesondere der Technischen Hochschulen}. VDI-Verlag Berlin.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Brown, D. (2006). \emph{The way of a ship in the midst of the sea -- The life and work of William Froude}. Periscope Publishing Ltd.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Coles, D. (1956). The law of the wake in turbulent boundary layer. \emph{Journal of Fluid Mechanics}, 1(2):191--226.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Froude, W. (1872). Experiments on surface-friction experienced by a plane moving through water. Read before the British Association for the Advancement of Science at Brighton. Published in \emph{The Papers of William Froude}, A.D. Duckworth, The Institution of Naval Architects, London, United Kingdom, pp. 138--147, 1955.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Grigson, C. (1993). An accurate smooth friction line for use in performance prediction. In \emph{Transactions of The Royal Institution of Naval Architects (RINA)}, volume 135, pages 149--162. The Royal Institution of Naval Architects.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Grigson, C. (2000). A planar friction algorithm and its use in analysing hull resistance. In \emph{Transactions of The Royal Institution of Naval Architects (RINA)}, volume 142, pages 76--115. The Royal Institution of Naval Architects.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Guo, J. (1998). \emph{Turbulent velocity profiles in clear water and sediment-laden flows}. PhD thesis, Colorado State University, Department of Civil Engineering, Fort Collins, CO.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Guo, J., Julien, P., and Meroney, R. (2005). Modified log--wake law for zero-pressure-gradient turbulent boundary layers. \emph{Journal of Hydraulic Research}, 43(4):421--430.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Hinze, J. (1975). \emph{Turbulence}. McGraw-Hill, New York, NY.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent\sloppy
+Hughes, G. (1954). Friction and form resistance in turbulent flow, and a proposed formulation for use in model and ship correlation. \emph{RINA Transactions and Annual Report}, 96(4):314--376. \url{doi:10.3940/rina.trans.1954.16}.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+ITTC (1957). \emph{8\textsuperscript{th} International Towing Tank Conference}, Madrid Spain. ITTC. Available at www.ittc.info.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+ITTC (2011). \emph{Fresh water and seawater properties}. International Towing Tank Conference, Recommended Procedures and Guidelines 7.5-02-01-03. Revision 2.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+ITTC (2017). \emph{1978 ITTC performance prediction method}. International Towing Tank Conference, Recommended Procedures and Guidelines 7.5-02-03-01.4. Revision 4.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Kestin, J. and Persen, L. (1962). Application of Schmidt's, method to the calculation of Spalding's function and of the skin-friction coefficient in turbulent flow. \emph{Int. Journal of Heat and Mass Transfer}, 5(3--4):143--152.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Klebanoff, P. (1955). Characteristics of turbulence in a boundary layer with zero pressure gradient. NACA Technical Report 1247, National Advisory Committee for Aeronautics.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Marusic, I., Hutchins, N., and Mathis, R. (2009). High Reynolds number effects in wall turbulence. In \emph{Sixth International Symposium on Turbulence and Shear Flow Phenomena}, pages 993--1002, Seoul, Korea.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Metzger, M., McKeon, J., and Holmes, H. (2007). The near-neutral atmospheric surface layer: turbulence and non-stationarity. \emph{Philosophical Transactions of the Royal Society of London A}, 365:859--876.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Monkewitz, P., Chauhan, K., and Nagib, H. (2007). Self-consistent high-Reynolds-number asymptotics for zero-pressure-gradient turbulent boundary layers. \emph{Physics of Fluids}, 19(115101).\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Nikuradse, J. (1950). Laws of flow in rough pipes. Technical Memorandum TM 1292, National Advisory Committee for Aeronautics (NACA). Translation of Strömungsgesetze in rauhen Rohren, published in 1933 as VDI Forschungsheft 361, Beilage zu Forschung auf dem Gebiet des Ingenieurwesens, Ausgabe B, Band 4, Juli/August.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent\sloppy
+Österlund, J. (1999). \emph{Experimental studies of zero pressure-gradient turbulent boundary layer flow}. PhD thesis, Royal Institute of Technology, Department of Mechanics, Stockholm, Sweden. ISRN KTH\slash MEK\slash TR--99\slash 16--SE.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Österlund, J., Johansson, A., Nagib, H., and Hites, M. (1999). Wall shear stress measurements in high Reynolds number boundary layers from two facilities. In \emph{30\textsuperscript{th} AIAA Fluid Dynamics Conference}, Norfolk, VA. American Institute of Aeronautics and Astronautics. AIAA 99-3814.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Prandtl, L. (1961a). Über den Reibungswiderstand strömender Luft. In Tollmien, W., Schlichting, H., and Görtler, H., editors, \emph{Gesammelte Abhandlungen zur angewandten Hydro- und Aerodynamik}, volume 2, pages 620--626. Springer Verlag, Berlin, Heidelberg. Original published in 1927 as Ergebnisse der Aerodynamischen Versuchsanstalt zu Göttingen, Oldenbourg München-Berlin, III. Lief., S.1--5.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Prandtl, L. (1961b). Zur turbulenten Strömung in Rohren und längs Platten. In Tollmien, W., Schlichting, H., and Görtler, H., editors, \emph{Gesammelte Abhandlungen zur angewandten Hydro- und Aerodynamik}, volume 2, pages 632--648. Springer Verlag, Berlin, Heidelberg. Original published in 1932 as Ergebnisse der Aerodynamischen Versuchsanstalt zu Göttingen, Oldenbourg München-Berlin, IV. Lief., S.18--29.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Prandtl, L. and Schlichting, H. (1961). Das Widerstandsgesetz rauher Platten. In Tollmien, W., Schlichting, H., and Görtler, H., editors, \emph{Gesammelte Abhandlungen zur angewandten Hydro- und Aerodynamik}, volume 2, pages 649--662. Springer Verlag, Berlin, Heidelberg. Original published 1934 in Werft, Reederei, Hafen 15. Jg., S.1--4.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Reynolds, O. (1895). On the dynamical theory of incompressible, viscous fluids and the determination of the criterion. \emph{Philosophical Transactions of the Royal Society London. A}, 186:123--164.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Saunders, H., Walker, W., and Mazarredo, I. (1957). Concluding technical session. In \emph{8\textsuperscript{th} International Towing Tank Conference}, pages 323--332, Madrid Spain. ITTC.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Schlichting, H. and Gersten, K. (2003). \emph{Boundary-layer theory}. Springer-Verlag, Berlin, Heidelberg, New York, eigth edition. Corrected printing.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Schoenherr, K. (1932). Resistance of flat surfaces moving through a fluid. \emph{SNAME Transactions}, 40:279--313.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Spalding, D. (1961). A single formula for the law of the wall. \emph{Journal of Applied Mechanics}, 28(3):455--458. doi:10.1115/1.3641728.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+von Kármán, T. (1931). Mechanical similitude and turbulence. Technical Memorandum 611, National Advisory Committee for Aeronautics.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+White, F. (2006). \emph{Viscous fluid flow}. McGraw-Hill, New York, NY, third edition.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Young, A. (1989). \emph{Boundary layers}. AIAA Education Series. American Institute of Aeronautics and Astronautics (AIAA), Washington, DC.\par}
+
+\section*{Soal Belajar Mandiri}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Sebutkan dan uraikan daerah serta lapisan yang terdapat dalam lapisan batas turbulen.
+  \item Unduhlah satu profil kecepatan dari kumpulan data Österlund, yang tersedia di \url{http://www.mech.kth.se/~jens/zpg/}. Plot data tersebut dalam penskalaan luar dan dalam (lihat Gambar~\ref{fig:13-2}). Tambahkan profil hukum pangkat Persamaan~\eqref{eq:13-14} dan bandingkan!
+  \item Jelaskan mengapa kekasaran permukaan di haluan lebih merugikan terhadap gaya hambat kapal dibandingkan kekasaran di buritan.
+  \item Ulangi estimasi tahanan gesek dari Subbab~13.7 untuk kecepatan $10\,\text{kn}$ dan $15\,\text{kn}$.
+  \item Ulangi estimasi tahanan gesek dari Subbab~13.7 untuk kecepatan $10\,\text{kn}$, $15\,\text{kn}$, dan $20\,\text{kn}$ dengan rumus gesek~\eqref{eq:13-26}. Bandingkan hasilnya dengan hasil pada teks dan soal sebelumnya.
+\end{enumerate}
+
+\end{document}

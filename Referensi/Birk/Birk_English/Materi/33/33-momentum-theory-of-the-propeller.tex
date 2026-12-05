@@ -1,0 +1,316 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{33}
+\babSetup
+
+\setcounter{chapter}{32}
+\chapter{Momentum Theory of the Propeller}
+\hdrBab{33}
+
+Propellers are by far the most common mechanically driven propulsors. Before we take a closer look at their geometry and hydrodynamic performance, we apply the fundamental principles of conservation of mass and momentum to an idealized model of the propulsion system.
+
+When a swimmer leaves the starting block, he generates forward momentum by pressing the block backwards. The block does not move and provides a reaction force equal to the force exerted by the swimmer's feet. A propulsor presses against the water to generate the required forward momentum for the ship. However, unlike the starting block for the swimmer, water will not stay in place. Therefore, some of the energy employed to create the forward momentum is lost by accelerating water in the opposite direction. This physical principle can be shown in the momentum theory for a propeller (Glauert, 1947). This basic mathematical model of a propulsor ignores actual geometry and flow details, but nonetheless yields valuable insight into the workings of a propeller and what is necessary to generate thrust with high efficiency.
+
+\section*{Learning Objectives}
+At the end of this chapter students will be able to:
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item apply conservation of mass and momentum principles
+  \item understand the basic workings of a propulsor
+  \item relate thrust loading and propulsor efficiency
+\end{itemize}
+
+\section{Thrust, Axial Momentum, and Mass Flow}
+\margintitle{Actuator disk}
+In the model a propulsor is represented as a thin disk of area $A_0$ (see Figure~33.1). The disk is oriented perpendicular to the flow and located at position \textcircled{2} between inlet \textcircled{1} and outlet \textcircled{3}. The coordinate system is fixed to the disk. Its positive $x$-axis points in the direction of the ship's forward movement. Fluid flows through the disk without interruption. However, the disk `magically' creates a pressure difference $\Delta p$ between its inflow and outflow side.
+\begin{equation}
+  \Delta p = p'_2 - p_2
+\end{equation}
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig33-1-actuator-disk}}
+  \caption{Fixed control volume around an idealized propeller (actuator disk)}
+  \label{fig:33-1}
+\end{figure}
+
+For the time being, we ignore how this is actually accomplished. The pressure $p'_2$ on the outflow side will be higher than the pressure $p_2$ on the inflow side. As a result, a thrust $T$ acts on the disk, which is also known as an actuator disk.
+
+\margintitle{Propulsor thrust}
+If we assume that the jump in pressure is constant across the disk area, the thrust is given as the product of area times pressure difference.
+\begin{equation}
+  T = A_0 \, \Delta p
+\end{equation}
+
+Next, conservation of momentum and conservation of mass principles are applied to the control volume, which will reveal the relationship between flow properties and thrust.
+
+\margintitle{Input and assumptions}
+The propeller disk area $A_0$ and the mean inflow velocity at \textcircled{1} $v_1 = v_A$ are given as input to the problem. A known pressure $p_1$ acts all around the control volume. To proceed, we make the following additional assumptions:
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=3pt]
+  \item The fluid is inviscid (ideal), incompressible, and steady, i.e.\ independent of time.
+  \item The race boundary is a stream surface, i.e.\ no fluid enters or escapes the control volume $V$ through the race boundary.
+  \item The flow velocity is perpendicular to the actuator disk and is treated as constant across $A_0$.
+  \item The flow is purely axial in $x$-direction throughout the control volume.
+\end{enumerate}
+
+\margintitle{Lightly loaded propeller}
+The assumptions (ii) and (iii) above generate something of a conflict. As mentioned in the introduction, a propulsor -- represented by the actuator disk -- pushes the fluid in negative $x$-direction. Consequently, one must expect that the flow velocity will be higher at the outlet \textcircled{3} than at the inlet \textcircled{1}. In Figure~33.1 this is indicated by expressing the velocity increase by a yet unknown fraction $b$.
+\begin{equation}
+  v_3 = v_A (1 + b)
+\end{equation}
+
+If the race boundary is a stream surface, conservation of mass requires that the race contracts as indicated in Figure~33.1. The cross section $A_3$ at the outlet is smaller than the cross section area $A_1$ at the inlet. Due to the contraction, velocity at the outer ranges of the actuator disk will be at an angle to the $x$-axis rather than normal to the actuator disk. However, if the contraction is small, flow will be approximately normal to the actuator disk.
+
+Contraction will be small if the ratio of cross section areas is only slightly smaller than one ($A_3 / A_1 \approx 1$) or, equivalently, the increase in velocity is small ($b \ll 1$). In addition, a small $b$-value is essential for high propulsor efficiency, as will be shown later. However, smaller $b$-values also mean less thrust if all other parameters remain the same. A propeller that produces low thrust compared with its disk size is lightly loaded. For now, we will assume that our propulsor satisfies this.
+
+\margintitle{Application of conservation of momentum}
+From the conservation of momentum Equation~(9.1) equation follows that the rate of change of momentum is equal to the forces acting on the control volume $V$.
+\begin{equation}
+  \frac{\partial \underline{M}}{\partial t} = \sum_{\text{external}} \underline{F}
+\end{equation}
+
+The only external force acting on the fluid in $V$ is the reaction $T_f$ to the propulsor thrust $T$.
+\begin{equation}
+  \sum_{\text{external}} \underline{F} = T_f \underline{i} = -T \underline{i}
+\end{equation}
+The vector $\underline{i} = (1, 0, 0)^T$ is the unit length vector in positive $x$-direction.
+
+The rate of change of momentum in $V$ is given by
+\begin{equation}
+  \frac{\partial \underline{M}}{\partial t} = \iiint_V \frac{\partial (\rho \underline{v})}{\partial t}\,\mathrm{d}V + \iint_S \rho \underline{v} \left(\underline{v}^T \underline{n}\right) \mathrm{d}S
+\end{equation}
+
+The local time derivative of the density is zero since the flow is steady. As a consequence, the volume integral vanishes. Momentum changes in the control volume only by momentum transport across its boundaries. Momentum transport only happens on inlet and outlet disks, respectively, and we therefore may restrict the integration to the cross sections $A_1$ and $A_3$.
+\begin{equation}
+  \frac{\partial \underline{M}}{\partial t} = \iint_{A_1} \rho \underline{v}_1 \left(\underline{v}_1^T \underline{n}_1\right) \mathrm{d}S + \iint_{A_3} \rho \underline{v}_3 \left(\underline{v}_3^T \underline{n}_3\right) \mathrm{d}S
+\end{equation}
+
+Using the normal and velocity vectors pictured in Figure~33.1 and considering that the velocities are assumed to be constant over the cross sections, we have:
+\begin{align}
+  \frac{\partial \underline{M}}{\partial t} &= -\rho v_A \underline{v}_1 \iint_{A_1} \mathrm{d}S + \rho v_A (1 + b) \underline{v}_3 \iint_{A_3} \mathrm{d}S \nonumber \\
+  &= -\rho v_A A_1 \underline{v}_1 + \rho v_A (1 + b) A_3 \underline{v}_3
+\end{align}
+
+\margintitle{Application of conservation of mass}
+The quantity $Q_1 = \rho v_A A_1$ represents the mass flow in [kg/s] through the inlet and $Q_3 = \rho v_A (1 + b) A_3$ the mass flow through the outlet.
+\begin{equation}
+  \frac{\partial \underline{M}}{\partial t} = -Q_1 \underline{v}_1 + Q_3 \underline{v}_3
+\end{equation}
+
+The continuity equation requires that
+\begin{equation}
+  \iiint_V \frac{\partial \rho}{\partial t}\,\mathrm{d}V = -\iint_S \rho \, \underline{v}^T \underline{n}\,\mathrm{d}S \tag{5.18}
+\end{equation}
+
+Again, the volume integral vanishes for steady flow. Since we postulated no flow through the race boundary, the surface integral reduces to the fact that inflow and outflow must be equal. No fluid can be lost in between.
+\begin{equation}
+  Q_1 = Q_3 \quad \longrightarrow \quad \rho v_A A_1 = \rho v_A (1 + b) A_3
+\end{equation}
+
+The mass flows of inlet or outlet also apply to the actuator disk:
+\begin{equation}
+  Q_2 = \rho v_A (1 + a) A_0 = Q_1 = Q_3
+\end{equation}
+In this expression only the factor $a$ is unknown.
+
+\margintitle{Combine conservation of mass and momentum}
+Next, the result for the mass flow Equation~(33.11) is substituted into the rate of change of momentum Equation~(33.9).
+\begin{equation}
+  \frac{\partial \underline{M}}{\partial t} = -Q_2 \begin{pmatrix} -v_A \\ 0 \\ 0 \end{pmatrix} + Q_2 \begin{pmatrix} -v_A (1 + b) \\ 0 \\ 0 \end{pmatrix} = -b \, Q_2 \begin{pmatrix} v_A \\ 0 \\ 0 \end{pmatrix}
+\end{equation}
+
+Together with the result for the external force (33.5), we get:
+\begin{gather}
+  \frac{\partial \underline{M}}{\partial t} = -T \underline{i} \nonumber \\
+  -b \, Q_2 \begin{pmatrix} v_A \\ 0 \\ 0 \end{pmatrix} = -T \begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix} \quad \longrightarrow \quad T = b \, Q_2 \, v_A
+\end{gather}
+
+From this expression it becomes clear that a propulsor produces forward thrust ($T > 0$) only if the factor $b$ is positive. In other words, thrust is generated only if fluid is accelerated aft.
+
+\margintitle{Apply Bernoulli equation}
+The Bernoulli equation provides a relationship between the velocities $v_2$ and $v_3$. For that we apply Bernoulli's equation between stations \textcircled{1} and \textcircled{2} right in front of the actuator disk and from right behind the disk \textcircled{2'} to the outlet \textcircled{3}.
+\begin{subequations}
+\begin{align}
+  \text{\textcircled{1}} \longrightarrow \text{\textcircled{2}} &: & \frac{1}{2} \rho \, v_A^2 + p_1 &= \frac{1}{2} \rho \left(v_A (1 + a)\right)^2 + p_2 \\
+  \text{\textcircled{2'}} \longrightarrow \text{\textcircled{3}} &: & \frac{1}{2} \rho \left(v_A (1 + a)\right)^2 + p'_2 &= \frac{1}{2} \rho \left(v_A (1 + b)\right)^2 + p_1
+\end{align}
+\end{subequations}
+
+Note that the velocity through the actuator disk must be continuous, i.e.\ $v_2 = v'_2$ in order to satisfy the conservation of mass principle.
+
+Adding Equations~(33.14a) and (33.14b) eliminates $1/2\,\rho\,(1 + a)^2 v_A^2 + p_1$ on both sides:
+\begin{equation}
+  \frac{1}{2} \rho \, v_A^2 + p'_2 = \frac{1}{2} \rho \left(v_A (1 + b)\right)^2 + p_2
+\end{equation}
+
+By expansion and rearrangement of the terms we find:
+\begin{equation}
+  \Delta p = p'_2 - p_2 = \rho \, b \, v_A^2 \left(1 + \frac{b}{2}\right)
+\end{equation}
+
+From Equation~(33.2) follows with Equations~(33.13) and (33.11) a relationship for the jump in pressure and the increase of velocity in the slipstream.
+\begin{equation}
+  \Delta p = \frac{T}{A_0} = \frac{b \, Q_2 \, v_A}{A_0} = \frac{b \left[\rho \, v_A (1 + a) A_0\right] v_A}{A_0} = b \, \rho (1 + a) v_A^2
+\end{equation}
+
+Finally, comparing the right-hand sides of Equations~(33.17) and (33.16) reveals
+\begin{equation}
+  (1 + a) = \left(1 + \frac{b}{2}\right) \qquad \text{or} \qquad a = \frac{b}{2}
+\end{equation}
+
+\margintitle{Axially induced velocity}
+Some authors prefer to use an axially induced velocity $u_A$ instead of the factors $a$ and $b$. The velocities at propeller and outlet are then given as
+\begin{equation}
+\begin{aligned}
+  v_2 &= \left(1 + \frac{b}{2}\right) v_A = v_A + u_A \\
+  v_3 &= (1 + b) v_A = v_A + 2 u_A
+\end{aligned}
+\end{equation}
+Therefore $2 u_A = b v_A$. In some references you may also find that the axial induced velocity has been defined as the whole axially induced velocity $u_A = b v_A$.
+
+\margintitle{Pressure distribution}
+The propulsor accelerates fluid aft. Half of the acceleration takes already place in front of the actuator disk (Figure~33.2). As the flow velocity increases in front of the actuator disk, pressure is decreasing to the pressure $p_2$:
+\begin{equation}
+  p_2 = p_1 - \frac{1}{2} \rho \, v_A^2 \left(b + \frac{b^2}{4}\right)
+\end{equation}
+
+Surprisingly, the acceleration continues behind the disk as more potential energy (high pressure) is converted into kinetic energy until the pressure returns to the pressure level $p_1$ of the undisturbed flow. The propulsor raises the pressure by $\Delta p$. This eliminates the pressure drop in front of the disk and adds
+\begin{equation}
+  p'_2 - p_1 = \frac{1}{2} \rho \, v_A^2 \left(b + \frac{3 b^2}{4}\right)
+\end{equation}
+to the pressure level. Note that the pressure difference $p_1 - p_2$ in front of the actuator disk is smaller than the pressure difference $p'_2 - p_1$ behind the disk. Thus, the pressure curve shown in Figure~33.2 does not feature point symmetry with respect to the $p_1$ level at position \textcircled{2}.
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig33-2-velocity-pressure-distribution}}
+  \caption{Velocity and pressure distribution according to momentum theory}
+  \label{fig:33-2}
+\end{figure}
+
+\margintitle{Mass flow and thrust}
+Mass flow $Q_2$ and thrust $T$ may now be written as functions of the advance velocity $v_A$ and the factor $b$ which expresses the fraction by which the velocity is increased in the slipstream.
+\begin{align}
+  \text{mass flow} \qquad Q_2 &= \rho \, v_A \left(1 + \frac{b}{2}\right) A_0 \\
+  \text{thrust} \qquad T &= \frac{1}{2} \rho \, v_A^2 \left(2b + b^2\right) A_0
+\end{align}
+
+Equation~(33.23) shows that there are two ways to increase thrust $T$ for a given constant speed of advance $v_A$.
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=3pt]
+  \item increase the fluid flow velocity at the outlet, i.e.\ increase the factor $b$, or
+  \item increase the propeller disk area $A_0$ by selecting a larger propeller diameter.
+\end{enumerate}
+
+The question arises: which of the two methods yields a higher efficiency?
+
+\section{Ideal Efficiency and Thrust Loading Coefficient}
+Answering the question above requires a closer look at the energy balances in the momentum theory model. As usual, efficiency is defined as the ratio of useful power to total power spent. Since we neglect viscous losses, it is called ideal efficiency $\eta_{\text{id}}$. It is also known as jet efficiency $\eta_{\text{TJ}}$ in the ITTC's nomenclature.
+
+\margintitle{Useful power}
+The useful work per unit time obtained from the actuator is the thrust power $P_T$ (see Section~32.3).
+\begin{equation}
+  P_T = T \, v_A \tag{32.5}
+\end{equation}
+
+For an outside observer the fluid is at rest outside of the propeller slipstream and the disk is moving with the speed of advance $v_A$ relative to the observer. Since our coordinate system is fixed to the moving disk, water is streaming toward it.
+
+\margintitle{Total power spent}
+The actuator disk adds kinetic energy to the flow. For rigid bodies, kinetic energy is equal to one half times mass times velocity squared. In case of continua, an integration over the control volume is required. However, since the flow is incompressible, mass flow is the same in every cross section. Within a time interval $\Delta t$, the mass $m = Q_2 \, \Delta t$ flows through any given cross section. Since the velocity is assumed to be constant across each cross section, we find that a kinetic energy of
+\begin{equation}
+  E_{\text{kin}_1} = \frac{1}{2} Q_2 \, \Delta t \, v_1^2
+\end{equation}
+is streaming into the control volume. At the outlet, kinetic energy $E_{\text{kin}_3}$ is leaving $V$:
+\begin{equation}
+  E_{\text{kin}_3} = \frac{1}{2} Q_2 \, \Delta t \, v_3^2
+\end{equation}
+
+Consequently, the total increase in kinetic energy between inlet and outlet per time period $\Delta t$ is
+\begin{align*}
+  \frac{E_{\text{total}}}{\Delta t} = \frac{\Delta E_{\text{kin}}}{\Delta t} &= \frac{E_{\text{kin}_3} - E_{\text{kin}_1}}{\Delta t} \\
+  &= \frac{1}{2} Q_2 \left[ v_3^2 - v_1^2 \right]
+\end{align*}
+
+Substituting the definitions for velocities $v_1$ and $v_3$
+\[
+  \frac{E_{\text{total}}}{\Delta t} = \frac{1}{2} Q_2 \left[ v_A^2 (1 + b)^2 - v_A^2 \right]
+\]
+and replacing the mass flow $Q_2$ with the right-hand side of Equation~(33.22) yields:
+\[
+  \frac{E_{\text{total}}}{\Delta t} = \frac{1}{2} \rho \, v_A \left(1 + \frac{b}{2}\right) A_0 \, v_A^2 \left(2b + b^2\right)
+\]
+
+Finally, we utilize Equation~(33.23) and collect some factors into the thrust $T$.
+\begin{equation}
+  \frac{E_{\text{total}}}{\Delta t} = T \, v_A \left(1 + \frac{b}{2}\right)
+\end{equation}
+
+\margintitle{Ideal efficiency}
+The ideal efficiency of an actuator disk is equal to the ratio of thrust power and the total energy transferred into the flow.
+\begin{align}
+  \eta_{TJ} &= \frac{\text{useful energy per unit time}}{\text{total energy spent per unit time}} \nonumber \\
+  &= \frac{P_T}{\dfrac{E_{\text{total}}}{\Delta t}} \nonumber \\
+  &= \frac{T \, v_A}{T \, v_A \left(1 + \dfrac{b}{2}\right)} \nonumber \\
+  &= \frac{1}{1 + \dfrac{b}{2}} = \frac{2}{2 + b}
+\end{align}
+
+Equation~(33.27) provides an answer to the initial question. Clearly, the denominator of the fraction in Equation~(33.27) is larger than the numerator for all $b > 0$. Therefore, ideal efficiency reaches its maximum value for $b = 0$. Unfortunately, this would be a useless propulsor because thrust will vanish too (check Equation~(33.23)). For a given thrust, the best efficiency is obtained if as much fluid as possible (high $Q_2$) is accelerated aft by as little as possible (low $b$). Thus increasing the propeller disk area $A_0$ results in better efficiency than increasing $b$.
+
+From this follows a general propeller design rule: for a given thrust, a larger propeller yields better efficiency. In practice, however, propeller diameters are limited due to ever present viscous losses, which we ignored in our simple propulsor model. If the propeller diameter is increased beyond its optimum value, expected gains in efficiency are eaten up by increased frictional losses.
+
+\margintitle{Axial and radial losses}
+The propeller generates thrust by transferring energy into the fluid which is subsequently lost to the system. It exits the slipstream. Besides adding kinetic energy in axial direction, propellers also induce a rotational motion in the fluid, which causes an additional drop in efficiency.
+
+\margintitle{Thrust loading coefficient}
+Another important number with respect to propeller efficiency is the thrust loading coefficient.
+\begin{equation}
+  C_{Th} = \frac{T}{\frac{1}{2} \rho \, v_A^2 A_0}
+\end{equation}
+It expresses how much thrust is generated per unit pressure and propeller disk area. Most ship propellers are lightly to moderately loaded with thrust loading coefficients in the order of magnitude one. In heavy weather or bollard pull conditions, where high thrust is generated at low speeds of advance $v_A$, propellers are highly loaded with high $C_{Th}$ values.
+
+\margintitle{Effect of thrust loading on efficiency}
+Next, we investigate the effect of thrust loading on the ideal efficiency. As a first step, we establish a relationship between thrust loading and the increase in velocity $b$. Substituting the result for the thrust (33.23) into the definition of the thrust loading coefficient (33.28) yields:
+\begin{equation}
+  C_{Th} = \frac{T}{\frac{1}{2} \rho \, v_A^2 A_0} = \frac{\frac{1}{2} \rho \, v_A^2 \left(2b + b^2\right) A_0}{\frac{1}{2} \rho \, v_A^2 A_0} = 2b + b^2
+\end{equation}
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\columnwidth]{\subfix{figure/fig33-3-ideal-efficiency-thrust-loading}}
+  \caption{Ideal efficiency (jet efficiency) of propulsor momentum theory as a function of thrust loading coefficient}
+  \label{fig:33-3}
+\end{figure}
+
+Equation~(33.29) may be rewritten as a quadratic equation to express the factor $b$ as a function of the thrust loading coefficient.
+\begin{equation}
+  0 = b^2 + 2b - C_{Th}
+\end{equation}
+This equation has the solutions
+\begin{equation}
+  b_{1,2} = -1 \pm \sqrt{1 + C_{Th}}
+\end{equation}
+The negative solution does not provide positive thrust. Therefore we only keep case 1.
+\begin{equation}
+  b = -1 + \sqrt{1 + C_{Th}}
+\end{equation}
+Substituting this relationship into the equation for the ideal efficiency (33.27) results in
+\begin{align}
+  \eta_{TJ} &= \frac{2}{2 + b} \nonumber \\
+  &= \frac{2}{1 + \sqrt{1 + C_{Th}}}
+\end{align}
+
+Figure~33.3 pictures the relationship between thrust loading coefficient and ideal efficiency. The curve may be considered as the theoretical limit of attainable efficiency for a propulsor. Values above the line are not feasible. Considering the neglected radial and frictional losses, the actual attainable efficiency will fall short of the ideal efficiency. For that reason any propulsion system should be sceptically scrutinized if it promises efficiencies close or even above the ideal efficiency.
+
+\subsection*{References}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Glauert, H. (1947). \textit{The elements of airofoil and airscrew theory}. Cambridge University Press, Cambridge, United Kingdom, second edition.\par}
+
+\section*{Self Study Problems}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Compute the ratio of the pressure drop $p'_2 - p_1$ (33.21) behind the actuator disk to the pressure drop $p_1 - p_2$ (33.20) in front of the actuator disk as a function of the factor $b$ which represents the increase in fluid velocity far behind the propulsor.
+  \item Compute the slipstream contraction ratio $A_3 / A_1$ as a function of propeller disk area $A_0$ and the ideal efficiency $\eta_{\text{TJ}}$.
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,25 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+% ============================================================================
+%  48-dan-daftar_isi.tex
+%  "main mini" Bab 48 (Propeller Selection): Daftar Isi + seluruh bab 48.
+%  Berkas  : 48-propeller-selection.tex  (di folder yang sama dengan berkas ini)
+%
+%  Kompilasi (buka berkas ini di TeXworks, mesin XeLaTeX):  XeLaTeX -> XeLaTeX
+% ============================================================================
+\documentclass[12pt,a4paper,oneside,openright,onecolumn]{book}
+\usepackage{subfiles}
+\input{../../preamble}
+
+\begin{document}
+\hdrBab{48}   % header halaman Daftar Isi = PROPELLER DESIGN PROCESS
+\frontmatter
+\clearpage
+\tableofcontents
+\clearpage
+
+\mainmatter
+
+\subfile{48-propeller-selection}
+
+\end{document}

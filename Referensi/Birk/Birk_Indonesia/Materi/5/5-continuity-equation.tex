@@ -1,0 +1,333 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+% ============================================================================
+%  BAB 5 -- PERSAMAAN KONTINUITAS  (satu file untuk seluruh bab)
+%  Isi: judul bab + pengantar + Tujuan Pembelajaran,
+%       Subbab 5.1 (Model Matematis Aliran),
+%       5.2 (Elemen Fluida Infinitesimal Tetap dalam Ruang),
+%       5.3 (Volume Atur Berhingga Tetap dalam Ruang),
+%       5.4 (Elemen Infinitesimal Bergerak Bersama Fluida),
+%       5.5 (Volume Atur Berhingga Bergerak Bersama Fluida),
+%       5.6 (Ringkasan) + Daftar Pustaka, Soal Belajar Mandiri.
+%  Dapat dikompilasi sendiri (XeLaTeX) atau lewat ../../main.tex
+% ============================================================================
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{5}
+\babSetup
+
+\setcounter{chapter}{4}
+\chapter{Persamaan Kontinuitas}
+\hdrBab{5}
+
+Dalam mekanika fluida Eulerian, hukum-hukum kekekalan dapat disusun untuk empat jenis volume atur yang berbeda. Suatu volume atur dapat berukuran sangat kecil (infinitesimal) atau berhingga. Terlepas dari ukurannya, suatu volume atur dapat tetap dalam ruang atau bergerak mengikuti aliran. Pada bab ini, kita membahas penerapan keempat jenis volume atur tersebut pada prinsip kekekalan massa. Sebagai hasilnya, kita memperoleh empat model matematis yang setara untuk prinsip kekekalan massa yang dikenal sebagai persamaan kontinuitas.
+
+\section*{Tujuan Pembelajaran}
+
+Pada akhir bab ini mahasiswa diharapkan mampu:
+\begin{itemize}
+  \item mendefinisikan dan menerapkan berbagai jenis volume atur
+  \item menjelaskan prinsip kekekalan massa
+  \item menurunkan dan menerapkan persamaan kontinuitas
+\end{itemize}
+
+% =========================================================================
+%  5.1 Model Matematis Aliran
+% =========================================================================
+\section{Model Matematis Aliran}
+
+\margintitle{Volume atur berhingga, infinitesimal, tetap atau bergerak}
+Model matematis yang berbeda dapat diturunkan untuk prinsip kekekalan yang sama. Model-model tersebut berbeda berdasarkan ukuran volume atur (CV) dan apakah volume atur tersebut tetap atau bergerak. Secara keseluruhan, terdapat empat jenis volume atur:
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=2pt]
+  \item elemen fluida sangat kecil (infinitesimal) tetap dalam ruang
+  \item elemen fluida berhingga tetap dalam ruang
+  \item elemen fluida sangat kecil (infinitesimal) bergerak bersama fluida
+  \item elemen fluida berhingga bergerak bersama fluida
+\end{enumerate}
+
+Gambar~\ref{fig:5-1} menunjukkan kombinasi volume atur tetap atau bergerak dan berhingga atau infinitesimal mana yang menghasilkan bentuk hukum kekekalan tertentu. Volume atur berhingga menghasilkan bentuk integral, sedangkan volume atur sangat kecil (infinitesimal) menghasilkan bentuk diferensial dari hukum kekekalan. Volume atur bergerak selalu berisi massa fluida yang sama tetapi dapat berubah bentuk. Volume atur ini menghasilkan persamaan dalam bentuk yang disebut nonkonservatif. Volume atur tetap tidak dapat berubah bentuk maupun lokasi. Fluida mengalir melewati CV dan dapat terakumulasi atau berkurang di dalamnya. Persamaan yang dihasilkan berada dalam bentuk konservatif.
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig5-1-mathematical-models}}
+  \caption{Empat jenis model matematis untuk aliran fluida dan bentuk hukum kekekalan yang dihasilkan}
+  \label{fig:5-1}
+\end{figure}
+
+\margintitle{Konservatif versus nonkonservatif}
+Pembedaan antara konservatif dan nonkonservatif memang cukup membingungkan. Istilah ini merujuk pada sifat-sifat versi terdiskretisasi dari persamaan sebagaimana muncul dalam pemecah numerik (numerical solver). Meskipun persamaan yang dihasilkan mungkin tampak berbeda, semua bentuk tersebut merepresentasikan prinsip fisika kekekalan massa, momentum, atau energi. Untuk rincian lebih lanjut lihat Anderson, Jr. (1995, Bab 2).
+
+Sebagai contoh, kita akan menurunkan model matematis untuk prinsip kekekalan massa bagi seluruh kasus (i) hingga (iv).
+
+% =========================================================================
+%  5.2 Elemen Fluida Infinitesimal Tetap dalam Ruang
+% =========================================================================
+\section{Elemen Fluida Infinitesimal Tetap dalam Ruang}
+
+Sketsa pada Gambar~\ref{fig:5-2} menunjukkan volume atur tetap yang sangat kecil (infinitesimal) $\mathrm{d}V$. Kubus tersebut sedemikian kecil sehingga kecepatan aliran diasumsikan konstan di seluruh keenam sisinya. Sebuah panah pada setiap sisi menunjukkan fluks massa yang masuk ke dalam dan keluar dari elemen fluida tetap tersebut. Panah-panah pada Gambar~\ref{fig:5-2} menunjuk ke arah koordinat positif jika berada pada sisi positif elemen, dan sebaliknya untuk sisi negatif elemen. Akibatnya, aliran keluar dianggap positif dan aliran masuk dianggap sebagai laju aliran massa negatif. Kekekalan massa mensyaratkan bahwa
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig5-2-mass-flux-fluid-element}}
+  \caption{Fluks massa melalui permukaan suatu elemen fluida}
+  \label{fig:5-2}
+\end{figure}
+
+\begin{align}
+  \text{laju \textit{penurunan} massa terhadap waktu di dalam }\mathrm{d}V &= \text{laju aliran massa \textit{keluar} dari }\mathrm{d}V\text{ melalui }\mathrm{d}S \nonumber \\
+  \text{atau singkatnya}\qquad -C &= B \label{eq:5-1}
+\end{align}
+
+Dengan kata lain, laju perubahan negatif massa $C$ di dalam $\mathrm{d}V$ sama dengan aliran keluar massa neto per satuan waktu $B$ melewati batas $\mathrm{d}S$ dari volume atur $\mathrm{d}V$.
+
+\margintitle{Fluks massa neto melalui permukaan}
+Laju aliran massa atau fluks massa diukur dalam kilogram per detik. Fluks massa yang melintasi elemen permukaan $\mathrm{d}S$ sama dengan hasil kali massa jenis, kecepatan yang tegak lurus terhadap $\mathrm{d}S$, dan luas permukaan. Pada sisi ABCD dari kubus, vektor normal menunjuk ke arah-$x$ negatif, yaitu $\underline{n} = -\underline{i}$. Kita memperoleh fluks massa:
+\begin{equation}\label{eq:5-2}
+  \text{fluks massa melalui sisi ABCD:}\quad -(\rho\,\underline{v}^T \underline{i})\,\mathrm{d}S = -(\rho u)\,\mathrm{d}y\mathrm{d}z
+\end{equation}
+
+Pada sisi yang berhadapan EFGH dengan vektor normal $\underline{n} = +\underline{i}$, laju aliran massa per satuan luas dinyatakan sebagai deret Taylor terpotong dari $\rho\underline{v}$. Dengan demikian, fluks massa melalui sisi EFGH diberikan oleh:
+\begin{align}
+  &\text{fluks massa melalui sisi EFGH:} \nonumber \\
+  &\qquad \left[(\rho\underline{v}) + \frac{\partial(\rho\underline{v})}{\partial x}\,\mathrm{d}x\right]^T \underline{i}\,\mathrm{d}S = \left[(\rho u) + \frac{\partial(\rho u)}{\partial x}\,\mathrm{d}x\right]\mathrm{d}y\mathrm{d}z \label{eq:5-3}
+\end{align}
+
+Penerapan deret Taylor menghindarkan kita dari munculnya besaran tak diketahui tambahan.
+
+Penjumlahan laju aliran massa pada arah-$x$, (\ref{eq:5-2}) dan (\ref{eq:5-3}), menghasilkan:
+\begin{align}
+  -(\rho u)\,\mathrm{d}y\mathrm{d}z + \left[(\rho u) + \frac{\partial(\rho u)}{\partial x}\,\mathrm{d}x\right]\mathrm{d}y\mathrm{d}z &= \left(-\rho u + \rho u + \frac{\partial(\rho u)}{\partial x}\mathrm{d}x\right)\mathrm{d}y\mathrm{d}z \nonumber \\
+  &= \frac{\partial(\rho u)}{\partial x}\,\mathrm{d}x\mathrm{d}y\mathrm{d}z \nonumber \\
+  &= \frac{\partial(\rho u)}{\partial x}\,\mathrm{d}V \label{eq:5-4}
+\end{align}
+
+Fluks massa yang dihasilkan untuk keempat sisi lainnya adalah:
+\begin{align}
+  \text{arah-}y\text{, sisi AEHB dan CGFD:}\quad &\frac{\partial(\rho v)}{\partial y}\,\mathrm{d}V \label{eq:5-5} \\
+  \text{arah-}z\text{, sisi ADFE dan BHGC:}\quad &\frac{\partial(\rho w)}{\partial z}\,\mathrm{d}V \label{eq:5-6}
+\end{align}
+
+Jumlah dari Persamaan~(\ref{eq:5-4}), (\ref{eq:5-5}), dan (\ref{eq:5-6}) sama dengan laju aliran massa total melalui permukaan $\mathrm{d}S$:
+\begin{equation}\label{eq:5-7}
+  B = \left[\frac{\partial(\rho u)}{\partial x} + \frac{\partial(\rho v)}{\partial y} + \frac{\partial(\rho w)}{\partial z}\right]\mathrm{d}V
+\end{equation}
+
+\margintitle{Laju perubahan massa}
+Untuk laju perubahan massa di dalam $\mathrm{d}V$ pada ruas kiri Persamaan~(\ref{eq:5-1}), pertama-tama kita tentukan massa total yang terkandung di dalam $\mathrm{d}V$:
+\begin{equation}\label{eq:5-8}
+  \mathrm{d}m = \rho\,\mathrm{d}V = \rho\,\mathrm{d}x\mathrm{d}y\mathrm{d}z
+\end{equation}
+
+Kita memilih elemen fluida $\mathrm{d}V$ sedemikian kecil sehingga massa jenis $\rho$ dapat diasumsikan konstan di seluruh $\mathrm{d}V$.
+
+Volume atur $\mathrm{d}V$ tetap dalam ruang. Akibatnya, $\mathrm{d}V$ tidak berubah terhadap waktu dan laju perubahan massanya adalah
+\begin{equation}\label{eq:5-9}
+  C = \frac{\partial m}{\partial t} = \frac{\partial \rho}{\partial t}\mathrm{d}V
+\end{equation}
+
+Sekarang kita nyatakan kekekalan massa dengan menyamakan $-C$ dan $B$:
+\begin{equation}\label{eq:5-10}
+  -\frac{\partial \rho}{\partial t}\mathrm{d}V = \left[\frac{\partial(\rho u)}{\partial x} + \frac{\partial(\rho v)}{\partial y} + \frac{\partial(\rho w)}{\partial z}\right]\mathrm{d}V
+\end{equation}
+atau setelah dibagi dengan volume $\mathrm{d}V$
+\begin{equation}\label{eq:5-11}
+  \frac{\partial \rho}{\partial t} + \frac{\partial(\rho u)}{\partial x} + \frac{\partial(\rho v)}{\partial y} + \frac{\partial(\rho w)}{\partial z} = 0
+\end{equation}
+
+\margintitle{Persamaan kontinuitas (diferensial, konservatif)}
+Memperkenalkan operator Nabla menghasilkan
+\begin{equation}\label{eq:5-12}
+  \frac{\partial \rho}{\partial t} + \underline{\nabla}^T(\rho\underline{v}) = 0
+\end{equation}
+Persamaan~(\ref{eq:5-12}) merupakan bentuk diferensial konservatif dari persamaan kontinuitas.
+
+% =========================================================================
+%  5.3 Volume Atur Berhingga Tetap dalam Ruang
+% =========================================================================
+\section{Volume Atur Berhingga Tetap dalam Ruang}
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig5-3-finite-volume-flux}}
+  \caption{Fluks melalui permukaan $S$ dari volume berhingga $V$ yang tetap dalam ruang}
+  \label{fig:5-3}
+\end{figure}
+
+Selanjutnya, kita meninjau volume atur berhingga $V$ yang tetap dalam ruang (Gambar~\ref{fig:5-3}). $S$ menyatakan permukaan yang melingkupi volume atur $V$. Jika tidak ada massa yang dihasilkan maupun dimusnahkan di dalam volume atur $V$, kekekalan massa mensyaratkan bahwa
+\begin{align}
+  \text{laju \textit{penurunan} massa terhadap waktu di dalam }V &= \text{laju aliran massa neto \textit{keluar} dari }V\text{ melalui }S \nonumber \\
+  \text{atau singkatnya}\qquad -C &= B \label{eq:5-13}
+\end{align}
+
+\margintitle{Fluks massa neto melalui permukaan}
+Kita mulai kembali dengan fluks massa $B$ melintasi permukaan atur $S$. Orientasi permukaan didefinisikan oleh vektor normalnya $\underline{n}$. Berdasarkan definisi, vektor normal memiliki panjang satuan $|\underline{n}| = 1$ dan mengarah keluar dari domain fluida. Laju aliran massa melalui bagian sangat kecil $\mathrm{d}S$ dari permukaan merupakan fungsi dari luasnya dan kecepatan fluida yang tegak lurus terhadap elemen permukaan tersebut:
+\begin{equation}\label{eq:5-14}
+  \rho\,v_n\mathrm{d}S = \rho\,\underline{v}^T \mathrm{d}\underline{S} = \rho\,\underline{v}^T \underline{n}\,\mathrm{d}S
+\end{equation}
+Perkalian titik $v_n = \underline{v}^T \underline{n}$ menghasilkan komponen vektor kecepatan yang menunjuk ke arah vektor normal.
+
+Laju aliran massa neto melalui seluruh permukaan $S$ diperoleh dengan mengintegralkan Persamaan~(\ref{eq:5-14}):
+\begin{equation}\label{eq:5-15}
+  B = \iint\limits_{S} \rho\,\underline{v}^T \underline{n}\,\mathrm{d}S
+\end{equation}
+Jika integran bernilai positif, massa meninggalkan volume atur $V$.
+
+\margintitle{Laju perubahan massa}
+Massa yang terkandung di dalam elemen fluida adalah $\mathrm{d}m = \rho\,\mathrm{d}V$. Massa total di dalam $V$ menjadi
+\begin{equation}\label{eq:5-16}
+  \int \mathrm{d}m = \iiint\limits_{V} \rho\,\mathrm{d}V
+\end{equation}
+Laju perubahannya terhadap waktu adalah:
+\begin{equation}\label{eq:5-17}
+  C = \frac{\partial}{\partial t}\iiint\limits_{V} \rho\,\mathrm{d}V = \iiint\limits_{V} \frac{\partial \rho}{\partial t}\,\mathrm{d}V
+\end{equation}
+Karena volume $V$ tetap dalam ruang, yaitu batas-batasnya tidak berubah terhadap waktu, pertukaran urutan integrasi dan diferensiasi terhadap waktu diperbolehkan.
+
+\margintitle{Persamaan kontinuitas (integral, konservatif)}
+Secara ringkas, kita memiliki $-C = B$ atau
+\begin{equation}\label{eq:5-18}
+  -\iiint\limits_{V} \frac{\partial \rho}{\partial t}\,\mathrm{d}V = \iint\limits_{S} \rho\,\underline{v}^T \underline{n}\,\mathrm{d}S
+\end{equation}
+Ini merupakan bentuk integral konservatif dari persamaan kontinuitas.
+
+% =========================================================================
+%  5.4 Elemen Infinitesimal Bergerak Bersama Fluida
+% =========================================================================
+\section{Elemen Infinitesimal Bergerak Bersama Fluida}
+
+Berikutnya, kita meninjau elemen fluida sangat kecil (infinitesimal) $\mathrm{d}V$ yang bergerak bersama aliran. Berdasarkan definisi, elemen ini selalu berisi jumlah fluida yang sama. Namun, bentuknya dapat berubah seiring waktu. Karena massa di dalam $\mathrm{d}V$ konstan, turunan substansialnya harus bernilai nol.
+\begin{equation}\label{eq:5-19}
+  \frac{\mathrm{D}(\mathrm{d}m)}{\mathrm{D}t} = 0
+\end{equation}
+
+Kita uraikan turunan substansial dari $\mathrm{d}m = \rho\mathrm{d}V$ dengan menerapkan aturan hasil kali:
+\begin{equation}\label{eq:5-20}
+  \frac{\mathrm{D}(\rho\,\mathrm{d}V)}{\mathrm{D}t} = \mathrm{d}V\frac{\mathrm{D}\rho}{\mathrm{D}t} + \rho\,\frac{\mathrm{D}(\mathrm{d}V)}{\mathrm{D}t} = 0
+\end{equation}
+
+Pembagian dengan $\mathrm{d}V$ menghasilkan:
+\begin{equation}\label{eq:5-21}
+  \frac{\mathrm{D}\rho}{\mathrm{D}t} + \rho\left[\frac{1}{\mathrm{d}V}\frac{\mathrm{D}(\mathrm{d}V)}{\mathrm{D}t}\right] = 0
+\end{equation}
+
+\margintitle{Persamaan kontinuitas (diferensial, nonkonservatif)}
+Suku di dalam tanda kurung siku adalah divergensi dari medan kecepatan (4.23): $\operatorname{div}\underline{v} = \underline{\nabla}^T \underline{v}$
+\begin{equation}\label{eq:5-22}
+  \frac{\mathrm{D}\rho}{\mathrm{D}t} + \rho\underline{\nabla}^T \underline{v} = 0
+\end{equation}
+Kita memperoleh bentuk diferensial nonkonservatif dari persamaan kontinuitas.
+
+% =========================================================================
+%  5.5 Volume Atur Berhingga Bergerak Bersama Fluida
+% =========================================================================
+\section{Volume Atur Berhingga Bergerak Bersama Fluida}
+
+\margintitle{Persamaan kontinuitas (integral, nonkonservatif)}
+Akhirnya, sebuah kasus yang sangat sederhana! Berdasarkan definisi, massa di dalam volume atur berhingga yang bergerak $V$ tidak berubah. Bayangkan sebuah balon cuaca yang dilepaskan ke atmosfer. Balon tersebut berisi sejumlah tetap gas helium, yang memuai saat tekanan di luar menurun seiring bertambahnya ketinggian. Saat lepas landas balon tampak kendur dan pada akhirnya akan pecah pada ketinggian tinggi ketika selisih tekanannya menjadi terlalu besar.
+
+Massa total di dalam volume atur $V$ adalah
+\begin{equation}\label{eq:5-23}
+  m = \iiint\limits_{V} \rho\,\mathrm{d}V
+\end{equation}
+
+Jika massa tidak berubah terhadap waktu, turunan totalnya harus bernilai nol.
+\begin{equation}\label{eq:5-24}
+  \frac{\mathrm{D}m}{\mathrm{D}t} = \frac{\mathrm{D}}{\mathrm{D}t}\iiint\limits_{V} \rho\,\mathrm{d}V = 0
+\end{equation}
+Ini adalah persamaan kontinuitas dalam bentuk integral nonkonservatifnya.
+
+% =========================================================================
+%  5.6 Ringkasan
+% =========================================================================
+\section{Ringkasan}
+
+Meskipun tampilannya berbeda-beda, keempat bentuk persamaan kontinuitas tersebut mengungkapkan prinsip fisika yang sama: kekekalan massa. Dengan transformasi matematis yang ketat, masing-masing bentuk dapat dikonversi menjadi bentuk lainnya.
+
+\margintitle{Konversi}
+Sebagai contoh, bentuk integral konservatif pada Persamaan~(\ref{eq:5-18}) dapat dikonversi menjadi bentuk diferensial konservatif pada persamaan kontinuitas~(\ref{eq:5-12}). Sebagai langkah pertama, kita pindahkan integral-integral pada Persamaan~(\ref{eq:5-18}) ke sisi yang sama.
+\[
+  \iiint\limits_{V} \frac{\partial \rho}{\partial t}\,\mathrm{d}V + \iint\limits_{S} \rho\,\underline{v}^T \underline{n}\,\mathrm{d}S = 0
+\]
+
+Dengan bantuan teorema divergensi (4.20), integral permukaan dapat dikonversi menjadi integral volume.
+\[
+  \iiint\limits_{V} \frac{\partial \rho}{\partial t}\,\mathrm{d}V + \iiint\limits_{V} \underline{\nabla}^T(\rho\,\underline{v})\,\mathrm{d}V = 0
+\]
+
+Kedua integral volume memiliki batas-batas yang sama. Oleh karena itu, keduanya dapat digabungkan.
+\begin{equation}\label{eq:5-25}
+  \iiint\limits_{V} \left[\frac{\partial \rho}{\partial t} + \underline{\nabla}^T(\rho\,\underline{v})\right]\mathrm{d}V = 0
+\end{equation}
+
+Secara umum, sebuah integral yang bernilai nol tidak serta-merta berarti integrannya juga harus nol. Periksa saja fungsi sinus $\sin(x)$ dan integral tentunya dengan batas $0$ dan $2\pi$. Namun, kita mengetahui bahwa prinsip kekekalan massa harus berlaku di dalam volume atur mana pun, artinya prinsip tersebut harus berlaku tidak hanya di dalam $V$ tetapi juga di dalam setiap subbagian dari $V$. Akibatnya, integran harus bernilai nol di dalam bagian sangat kecil mana pun dari $V$, sehingga integran harus bernilai nol di mana-mana:
+\begin{equation*}
+  \frac{\partial \rho}{\partial t} + \underline{\nabla}^T(\rho\,\underline{v}) = 0 \tag{\ref{eq:5-12}}
+\end{equation*}
+Tentu saja, ini adalah bentuk diferensial konservatif dari persamaan kontinuitas dari halaman~53. Anderson, Jr. (1995) menyajikan konversi-konversi tambahan lainnya.
+
+\margintitle{Penerapan}
+Persamaan kontinuitas memiliki penerapan keteknikan secara langsung. Pelajari aliran air yang melalui nosel kontraksi seperti ditunjukkan pada Gambar~\ref{fig:5-4}.
+
+Sebagai penyederhanaan, kita asumsikan bahwa vektor-vektor kecepatan aliran konstan di seluruh sisi masuk \tikz[baseline=(char.base)]{\node[shape=circle,draw,inner sep=0.8pt,font=\scriptsize] (char) {1};} dan sisi keluar \tikz[baseline=(char.base)]{\node[shape=circle,draw,inner sep=0.8pt,font=\scriptsize] (char) {2};}. Tugasnya adalah mencari kecepatan keluar sebagai fungsi dari geometri dan kecepatan masuk. Jelas bahwa nosel merupakan volume atur berhingga yang tetap. Oleh karena itu, persamaan kontinuitas~(\ref{eq:5-18}) dalam bentuk integral konservatifnya berlaku.
+
+\setcounter{figure}{3}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig5-4-contraction-nozzle}}
+  \caption{Aliran melalui sebuah nosel kontraksi}
+  \label{fig:5-4}
+\end{figure}
+
+Air dianggap tak-termampatkan (incompressible), artinya jika temperatur tidak berubah, massa jenisnya konstan dan turunan waktunya bernilai nol.
+\[
+  \text{karena}\quad \frac{\partial \rho}{\partial t} = 0 \quad \text{integral volume menjadi nol:}\quad \iiint\limits_{V} \frac{\partial \rho}{\partial t}\,\mathrm{d}V = 0
+\]
+
+Persamaan kontinuitas~(\ref{eq:5-18}) berubah menjadi
+\[
+  0 = \iint\limits_{S} \rho\,\underline{v}^T \underline{n}\,\mathrm{d}S
+\]
+Hal ini berarti laju aliran neto yang melintasi batas $S$ dari volume atur bernilai nol. Dengan kata lain, karena tidak ada fluida yang dapat lolos menembus dinding nosel, aliran masuk harus sama dengan aliran keluar.
+\[
+  0 = \iint\limits_{A_1} \rho\,\underline{v}_1^T \underline{n}_1\,\mathrm{d}S + \iint\limits_{A_2} \rho\,\underline{v}_2^T \underline{n}_2\,\mathrm{d}S
+\]
+
+Kita substitusikan vektor-vektor dari Gambar~\ref{fig:5-4} ke dalam persamaan ini dan melakukan perkalian titiknya.
+\[
+  0 = \iint\limits_{A_1} -\rho\,\bar{u}_1\,\mathrm{d}S + \iint\limits_{A_2} \rho\,\bar{u}_2\,\mathrm{d}S
+\]
+
+Sebagaimana dinyatakan di atas, kecepatan $\bar{u}_1$ dan $\bar{u}_2$ masing-masing diasumsikan konstan di seluruh sisi masuk dan sisi keluar. Akibatnya, kecepatan dapat dikeluarkan dari integral dan integral permukaannya menghasilkan luas penampang sisi masuk dan sisi keluar.
+\[
+  0 = -\rho\,\bar{u}_1\,A_1 + \rho\,\bar{u}_2\,A_2
+\]
+Oleh karena itu,
+\[
+  A_1\,\bar{u}_1 = A_2\,\bar{u}_2
+\]
+dan kita mendapati bahwa kecepatan keluar berbanding lurus dengan rasio luas penampang sisi masuk terhadap sisi keluar.
+\[
+  \bar{u}_2 = \frac{A_1}{A_2}\,\bar{u}_1
+\]
+Jika $A_1 > A_2$, kecepatan akan meningkat, yaitu $\bar{u}_2 > \bar{u}_1$. Untuk $A_1/A_2 = 2.5$ dan $\bar{u}_1 = 5.0\text{ m/s}$, kita peroleh $\bar{u}_2 = 12.5\text{ m/s}$.
+
+% =========================================================================
+%  Daftar Pustaka & Soal Belajar Mandiri
+% =========================================================================
+\subsection*{Daftar Pustaka}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Anderson, Jr., J. (1995). \textit{Computational fluid dynamics -- The basics with applications}. McGraw-Hill, Inc., New York, NY.\par}
+
+\section*{Soal Belajar Mandiri}
+
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Sebuah balon diisi penuh dengan air dan dilemparkan ke sungai. Jenis volume atur apakah yang direpresentasikannya?
+  \item Konversikan bentuk diferensial nonkonservatif dari persamaan kontinuitas~(\ref{eq:5-22}) menjadi bentuk diferensial konservatifnya~(\ref{eq:5-12}). Berikan alasan matematis untuk setiap langkahnya.
+  \item Konversikan bentuk integral nonkonservatif dari persamaan kontinuitas~(\ref{eq:5-24}) menjadi bentuk integral konservatifnya~(\ref{eq:5-18}). Berikan alasan matematis untuk setiap langkahnya. \textit{Petunjuk: gunakan teorema divergensi.}
+\end{enumerate}
+
+\end{document}

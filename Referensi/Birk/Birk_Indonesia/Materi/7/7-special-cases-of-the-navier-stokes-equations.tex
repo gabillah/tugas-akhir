@@ -1,0 +1,396 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{7}
+\babSetup
+
+\setcounter{chapter}{6}
+\chapter{Kasus Khusus Persamaan Navier-Stokes}
+\hdrBab{7}
+
+Persamaan Navier-Stokes yang dikembangkan pada bab sebelumnya memuat sifat-sifat fluida berupa massa jenis $\rho$ dan viskositas dinamik $\mu$. Massa jenis juga merupakan bagian dari persamaan kontinuitas (5.12). Kita akan menyederhanakan baik persamaan kontinuitas maupun NSE untuk permasalahan tahanan dan propulsi kapal dengan membuat asumsi yang wajar mengenai massa jenis dan viskositas. Bentuk tak berdimensi dari NSE akan memberikan wawasan mengenai berbagai skala gaya yang menggerakkan aliran.
+
+\section*{Tujuan Pembelajaran}
+Pada akhir bab ini mahasiswa diharapkan mampu:
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item menemukan pengaruh massa jenis konstan terhadap kekekalan massa dan momentum
+  \item mengidentifikasi suku-suku dalam NSE sebagai gaya per satuan massa
+  \item merumuskan versi tak berdimensi dari NSE
+  \item memperkenalkan parameter-parameter karakteristik tak berdimensi
+  \item menjelaskan tantangan bilangan Reynolds yang tinggi
+\end{itemize}
+
+\section{Fluida Tak Termampatkan dengan Temperatur Konstan}
+
+\margintitle{Temperatur konstan}
+Kapal berlayar pada batas fasa antara air dan udara. Kita telah membahas sifat-sifat penting dari kedua fluida ini pada Bab 3. Selain salinitas, massa jenis dan viskositas dinamik air terutama merupakan fungsi dari temperatur fluida. Pada kecepatan yang dapat dicapai oleh kapal, gesekan terlalu rendah untuk menyebabkan perubahan temperatur air yang terukur. Oleh karena itu, sangat tepat untuk memperlakukan temperatur fluida sebagai konstan.
+
+\margintitle{Viskositas dan massa jenis konstan}
+Salinitas cenderung seragam di suatu bentangan lautan atau perairan. Dengan demikian, apabila temperatur juga tidak berubah, kita dapat mengasumsikan bahwa viskositas dinamik adalah konstan untuk suatu permasalahan aliran tertentu. Kita juga mengamati bahwa volume air hanya berubah sangat sedikit bahkan di bawah tekanan tinggi. Dengan ketergantungan yang kecil terhadap tekanan dan temperatur yang konstan, kita memperlakukan massa jenis air sebagai konstanta pula. Secara khusus, kita mengasumsikan bahwa massa jenis tidak bergantung pada ruang dan waktu dan umumnya menyatakan bahwa air bersifat tak termampatkan (inkompresibel).
+
+Udara mengubah volumenya jauh lebih mudah di bawah tekanan. Bayangkan saja pompa tangan yang Anda gunakan untuk memompa bola. Bahkan jika Anda menyumbat noselnya, Anda masih dapat menggerakkan piston cukup jauh, sehingga memampatkan udara di dalam pompa. Namun, untuk kecepatan kapal yang relatif sedang, variasi tekanan tidak cukup besar untuk menyebabkan perubahan massa jenis udara yang berarti. Oleh karena itu, udara juga diperlakukan sebagai fluida tak termampatkan.
+
+\margintitle{Persamaan kontinuitas untuk fluida tak termampatkan}
+Dengan massa jenis $\rho$ dan viskositas dinamik $\mu$ yang tetap, persamaan kontinuitas dan Navier-Stokes dapat disederhanakan. Kita mulai dari bentuk diferensial konservatif dari persamaan kontinuitas (5.12):
+\begin{equation}
+  \frac{\partial \rho}{\partial t} + \underline{\nabla}^{T}(\rho\underline{v}) = 0 \tag{5.12}
+\end{equation}
+Jelas bahwa turunan waktu dari massa jenis (suku pertama) akan lenyap jika massa jenis tidak berubah terhadap waktu. Dari suku kedua kita mengeluarkan massa jenis $\rho$ yang tidak bergantung pada ruang:
+\[
+  \underbrace{\frac{\partial \rho}{\partial t}}_{= 0} + \rho\,\underline{\nabla}^{T}\underline{v} = 0
+\]
+Akhirnya, kita membagi dengan massa jenis, yang selalu bernilai tak nol. Jika tidak demikian, akan terjadi ruang hampa dan kita tidak akan membahas mekanika fluida.
+\begin{equation}
+  \underline{\nabla}^{T}\underline{v} = 0 \label{eq:7-1}
+\end{equation}
+Bentuk akhir (\ref{eq:7-1}) merupakan persamaan kontinuitas untuk fluida tak termampatkan. Ruas kiri adalah divergensi kecepatan yang telah kita perkenalkan sebelumnya. Pada Subbab 4.2.2, kita mendapati bahwa divergensi kecepatan berkaitan dengan perubahan volume. Jika divergensi kecepatan lenyap, suatu massa tertentu akan selalu menempati volume yang sama. Bayangkan sebuah balon yang diisi air. Anda dapat mengubah bentuknya tetapi tidak volumenya, artinya fluida tersebut tak termampatkan.
+
+\margintitle{NSE untuk massa jenis dan viskositas konstan}
+Sekarang marilah kita tinjau komponen-komponen persamaan Navier-Stokes (6.31), (6.32), dan (6.33). Massa jenis $\rho$ dan viskositas dinamik $\mu$ yang konstan dapat dikeluarkan dari turunan pada ruas kiri dan ruas kanan:
+\begin{align}
+  &\rho\frac{\partial u}{\partial t} + \rho\left[\frac{\partial(u\,u)}{\partial x} + \frac{\partial(v\,u)}{\partial y} + \frac{\partial(w\,u)}{\partial z}\right] \nonumber \\
+  &\quad = \rho f_{x} - \frac{\partial p}{\partial x} - \mu\frac{\partial}{\partial x}\left[\frac{2}{3}\underline{\nabla}^{T}\underline{v} - 2\frac{\partial u}{\partial x}\right] + \mu\frac{\partial}{\partial y}\left[\frac{\partial v}{\partial x} + \frac{\partial u}{\partial y}\right] \nonumber \\
+  &\qquad + \mu\frac{\partial}{\partial z}\left[\frac{\partial u}{\partial z} + \frac{\partial w}{\partial x}\right] \nonumber \\[6pt]
+  &\rho\frac{\partial v}{\partial t} + \rho\left[\frac{\partial(u\,v)}{\partial x} + \frac{\partial(v\,v)}{\partial y} + \frac{\partial(w\,v)}{\partial z}\right] \nonumber \\
+  &\quad = \rho f_{y} - \frac{\partial p}{\partial y} + \mu\frac{\partial}{\partial x}\left[\frac{\partial v}{\partial x} + \frac{\partial u}{\partial y}\right] - \mu\frac{\partial}{\partial y}\left[\frac{2}{3}\underline{\nabla}^{T}\underline{v} - 2\frac{\partial v}{\partial y}\right] \nonumber \\
+  &\qquad + \mu\frac{\partial}{\partial z}\left[\frac{\partial w}{\partial y} + \frac{\partial v}{\partial z}\right] \label{eq:7-2} \\[6pt]
+  &\rho\frac{\partial w}{\partial t} + \rho\left[\frac{\partial(u\,w)}{\partial x} + \frac{\partial(v\,w)}{\partial y} + \frac{\partial(w\,w)}{\partial z}\right] \nonumber \\
+  &\quad = \rho f_{z} - \frac{\partial p}{\partial z} + \mu\frac{\partial}{\partial x}\left[\frac{\partial u}{\partial z} + \frac{\partial w}{\partial x}\right] + \mu\frac{\partial}{\partial y}\left[\frac{\partial w}{\partial y} + \frac{\partial v}{\partial z}\right] \nonumber \\
+  &\qquad - \mu\frac{\partial}{\partial z}\left[\frac{2}{3}\underline{\nabla}^{T}\underline{v} - 2\frac{\partial w}{\partial z}\right] \nonumber
+\end{align}
+
+Gaya-gaya viskos pada ruas kanan mengandung suku dengan divergensi kecepatan. Berdasarkan persamaan kontinuitas untuk fluida tak termampatkan, suku ini lenyap seperti yang ditunjukkan di sini untuk komponen-$x$ dari Persamaan (\ref{eq:7-2}).
+\begin{align}
+  &\rho\frac{\partial u}{\partial t} + \rho\left[\frac{\partial(u\,u)}{\partial x} + \frac{\partial(v\,u)}{\partial y} + \frac{\partial(w\,u)}{\partial z}\right] \nonumber \\
+  &\quad = \rho f_{x} - \frac{\partial p}{\partial x} - \mu\frac{\partial}{\partial x}\left[\frac{2}{3}\underbrace{\underline{\nabla}^{T}\underline{v}}_{= 0} - 2\frac{\partial u}{\partial x}\right] + \mu\frac{\partial}{\partial y}\left[\frac{\partial v}{\partial x} + \frac{\partial u}{\partial y}\right] \nonumber \\
+  &\qquad + \mu\frac{\partial}{\partial z}\left[\frac{\partial u}{\partial z} + \frac{\partial w}{\partial x}\right] \label{eq:7-3}
+\end{align}
+
+Semua komponen dibagi dengan massa jenis $\rho$, dan kita memperkenalkan viskositas kinematik $\nu = \mu/\rho$.
+\begin{align}
+  \frac{\partial u}{\partial t} + \frac{\partial(u\,u)}{\partial x} + \frac{\partial(v\,u)}{\partial y} + \frac{\partial(w\,u)}{\partial z} &= f_{x} - \frac{1}{\rho}\frac{\partial p}{\partial x} - \nu\frac{\partial}{\partial x}\left[-2\frac{\partial u}{\partial x}\right] \nonumber \\
+  &\quad + \nu\frac{\partial}{\partial y}\left[\frac{\partial v}{\partial x} + \frac{\partial u}{\partial y}\right] + \nu\frac{\partial}{\partial z}\left[\frac{\partial u}{\partial z} + \frac{\partial w}{\partial x}\right] \nonumber \\[6pt]
+  \frac{\partial v}{\partial t} + \frac{\partial(u\,v)}{\partial x} + \frac{\partial(v\,v)}{\partial y} + \frac{\partial(w\,v)}{\partial z} &= f_{y} - \frac{1}{\rho}\frac{\partial p}{\partial y} + \nu\frac{\partial}{\partial x}\left[\frac{\partial v}{\partial x} + \frac{\partial u}{\partial y}\right] \nonumber \\
+  &\quad - \nu\frac{\partial}{\partial y}\left[-2\frac{\partial v}{\partial y}\right] + \nu\frac{\partial}{\partial z}\left[\frac{\partial w}{\partial y} + \frac{\partial v}{\partial z}\right] \label{eq:7-4} \\[6pt]
+  \frac{\partial w}{\partial t} + \frac{\partial(u\,w)}{\partial x} + \frac{\partial(v\,w)}{\partial y} + \frac{\partial(w\,w)}{\partial z} &= f_{z} - \frac{1}{\rho}\frac{\partial p}{\partial z} + \nu\frac{\partial}{\partial x}\left[\frac{\partial u}{\partial z} + \frac{\partial w}{\partial x}\right] \nonumber \\
+  &\quad + \nu\frac{\partial}{\partial y}\left[\frac{\partial w}{\partial y} + \frac{\partial v}{\partial z}\right] - \nu\frac{\partial}{\partial z}\left[-2\frac{\partial w}{\partial z}\right] \nonumber
+\end{align}
+
+Selanjutnya, kita menurunkan lebih lanjut turunan-turunan kecepatan pada ruas kanan terhadap arah koordinat $x$, $y$, dan $z$ serta menyusun ulang turunan orde kedua yang dihasilkan. Untuk singkatnya, kita hanya menunjukkan transformasi ini untuk komponen-$x$ dari NSE.
+\begin{align}
+  &\frac{\partial u}{\partial t} + \frac{\partial(u\,u)}{\partial x} + \frac{\partial(v\,u)}{\partial y} + \frac{\partial(w\,u)}{\partial z} \nonumber \\
+  &= f_{x} - \frac{1}{\rho}\frac{\partial p}{\partial x} + 2\nu\frac{\partial^{2} u}{\partial x^{2}} + \nu\left[\frac{\partial^{2} v}{\partial x\partial y} + \frac{\partial^{2} u}{\partial y^{2}}\right] + \nu\left[\frac{\partial^{2} u}{\partial z^{2}} + \frac{\partial^{2} w}{\partial x\partial z}\right] \nonumber \\
+  &= f_{x} - \frac{1}{\rho}\frac{\partial p}{\partial x} + \nu\left(\frac{\partial^{2} u}{\partial x^{2}} + \frac{\partial^{2} u}{\partial y^{2}} + \frac{\partial^{2} u}{\partial z^{2}}\right) + \nu\left(\frac{\partial^{2} u}{\partial x^{2}} + \frac{\partial^{2} v}{\partial x\partial y} + \frac{\partial^{2} w}{\partial x\partial z}\right) \label{eq:7-5}
+\end{align}
+
+Pasangan tanda kurung pertama di ruas kanan (\ref{eq:7-5}) berisi penjumlahan turunan orde kedua dari komponen kecepatan horizontal $u$. Kita meringkas suku ini menggunakan operator Laplace skalar $\mathbf{\Delta} = \frac{\partial^{2}}{\partial x^{2}} + \frac{\partial^{2}}{\partial y^{2}} + \frac{\partial^{2}}{\partial z^{2}}$
+\begin{equation}
+  \mathbf{\Delta} u = \frac{\partial^{2} u}{\partial x^{2}} + \frac{\partial^{2} u}{\partial y^{2}} + \frac{\partial^{2} u}{\partial z^{2}} \label{eq:7-6}
+\end{equation}
+
+Pasangan tanda kurung kedua di ruas kanan Persamaan (\ref{eq:7-5}) adalah turunan-$x$ dari divergensi kecepatan yang -- sebagaimana dapat Anda duga dengan tepat -- lenyap untuk fluida tak termampatkan (\ref{eq:7-1}):
+\begin{align}
+  \left(\frac{\partial^{2} u}{\partial x^{2}} + \frac{\partial^{2} v}{\partial x\partial y} + \frac{\partial^{2} w}{\partial x\partial z}\right) &= \frac{\partial}{\partial x}\underbrace{\left(\frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} + \frac{\partial w}{\partial z}\right)}_{= \underline{\nabla}^{T}\underline{v}} \nonumber \\
+  &= \frac{\partial}{\partial x}\underbrace{\left(\underline{\nabla}^{T}\underline{v}\right)}_{= 0} \label{eq:7-7} \\
+  &= 0 \nonumber
+\end{align}
+
+Persamaan kontinuitas memungkinkan kita menyederhanakan ruas kiri pula. Pertama-tama kita menerapkan aturan perkalian turunan pada turunan konvektif:
+\[
+  \frac{\partial(u\,u)}{\partial x} + \frac{\partial(v\,u)}{\partial y} + \frac{\partial(w\,u)}{\partial z} = u\frac{\partial u}{\partial x} + u\frac{\partial u}{\partial x} + v\frac{\partial u}{\partial y} + u\frac{\partial v}{\partial y} + w\frac{\partial u}{\partial z} + u\frac{\partial w}{\partial z}
+\]
+Menyusun ulang suku-suku penjumlahannya menghasilkan
+\[
+  \frac{\partial(u\,u)}{\partial x} + \frac{\partial(v\,u)}{\partial y} + \frac{\partial(w\,u)}{\partial z} = u\frac{\partial u}{\partial x} + v\frac{\partial u}{\partial y} + w\frac{\partial u}{\partial z} + u\underbrace{\left(\frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} + \frac{\partial w}{\partial z}\right)}_{= 0}
+\]
+Suku terakhir di dalam tanda kurung sekali lagi merupakan divergensi kecepatan dan lenyap untuk massa jenis konstan $\rho$.
+\[
+  \frac{\partial(u\,u)}{\partial x} + \frac{\partial(v\,u)}{\partial y} + \frac{\partial(w\,u)}{\partial z} = u\frac{\partial u}{\partial x} + v\frac{\partial u}{\partial y} + w\frac{\partial u}{\partial z}
+\]
+Ruas kanan kini dapat ditulis ulang dalam bentuk vektor yang ringkas:
+\begin{equation}
+  \frac{\partial(u\,u)}{\partial x} + \frac{\partial(v\,u)}{\partial y} + \frac{\partial(w\,u)}{\partial z} = \left(\underline{v}^{T}\underline{\nabla}\right)u \label{eq:7-8}
+\end{equation}
+Perhatikan bahwa ungkapan $\left(\underline{v}^{T}\underline{\nabla}\right)$ adalah operator diferensial skalar dan \emph{bukan} divergensi kecepatan.
+
+Menyubstitusikan hasil dari Persamaan (\ref{eq:7-6}), (\ref{eq:7-7}), dan (\ref{eq:7-8}) kembali ke Persamaan (\ref{eq:7-5}) menghasilkan komponen-$x$ dari NSE untuk fluida tak termampatkan.
+\begin{equation}
+  \frac{\partial u}{\partial t} + \left(\underline{v}^{T}\underline{\nabla}\right)u = f_{x} - \frac{1}{\rho}\frac{\partial p}{\partial x} + \nu\mathbf{\Delta} u \label{eq:7-9}
+\end{equation}
+
+Kita melakukan transformasi yang sama untuk komponen-$y$ dan komponen-$z$ dari NSE:
+\begin{align}
+  \frac{\partial v}{\partial t} + \left(\underline{v}^{T}\underline{\nabla}\right)v &= f_{y} - \frac{1}{\rho}\frac{\partial p}{\partial y} + \nu\mathbf{\Delta} v \label{eq:7-10} \\
+  \frac{\partial w}{\partial t} + \left(\underline{v}^{T}\underline{\nabla}\right)w &= f_{z} - \frac{1}{\rho}\frac{\partial p}{\partial z} + \nu\mathbf{\Delta} w \label{eq:7-11}
+\end{align}
+
+\margintitle{Bentuk vektor NSE ($\rho, \nu = \text{konstan}$)}
+Ketiga komponen NSE kini dapat dirangkai menjadi sebuah persamaan vektor yang ringkas:
+\begin{equation}
+  \underbrace{\frac{\partial \underline{v}}{\partial t} + \left(\underline{v}^{T}\underline{\nabla}\right)\underline{v}}_{\text{\textcircled{\scriptsize 1}}} = \underbrace{\underline{f}}_{\text{\textcircled{\scriptsize 2}}} - \underbrace{\frac{1}{\rho}\underline{\nabla}\,p}_{\text{\textcircled{\scriptsize 3}}} + \underbrace{\nu\mathbf{\Delta}\underline{v}}_{\text{\textcircled{\scriptsize 4}}} \label{eq:7-12}
+\end{equation}
+Bentuk ini terlihat jauh lebih ringkas dibandingkan persamaan Navier-Stokes yang pertama kali kita kembangkan pada Bab 6. Masing-masing suku tetap merepresentasikan gaya-gaya yang sama seperti pada Gambar 6.3. Namun kali ini, semua gaya dinyatakan sebagai percepatan, yaitu gaya per satuan massa.
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=2pt]
+  \item Gaya inersia di ruas kiri.
+  \item Vektor gaya badan (body forces) $\underline{f}$.
+  \item Gaya tekanan $\frac{1}{\rho}\underline{\nabla}\,p$.
+  \item Gaya viskos $\nu\mathbf{\Delta}\underline{v}$.
+\end{enumerate}
+
+{\sloppy
+Persamaan (\ref{eq:7-12}) menyatakan kekekalan momentum untuk fluida Newtonian tak termampatkan pada temperatur konstan. Bersama dengan persamaan kontinuitas (\ref{eq:7-1}), persamaan ini menggambarkan gerakan air di sekitar kapal. Kita sekarang memiliki empat persamaan -- persamaan kontinuitas dan tiga komponen NSE -- yang pada prinsipnya memungkinkan kita menemukan empat besaran yang tidak diketahui: tekanan $p$ serta komponen $u$, $v$, dan $w$ dari vektor kecepatan.\par}
+
+Dalam praktiknya, sebagian besar sistem CFD yang tersedia tidak berupaya menyelesaikan Persamaan (\ref{eq:7-12}) secara langsung. Untuk bilangan Reynolds yang tinggi, simulasi numerik langsung (direct numerical simulation, DNS) ini masih berada di luar kemampuan komputasi kita. Sebagai gantinya, kita menyelesaikan RANSE, yang diturunkan dengan memisahkan kecepatan sesaat yang bergantung waktu menjadi kecepatan rata-rata (yang masih bergantung waktu) dan kecepatan turbulen. Hal ini memunculkan tensor tegangan Reynolds yang pada awalnya tidak diketahui. Besaran tak diketahui tambahan tersebut memerlukan persamaan tambahan untuk merepresentasikan turbulensi, yang disebut model-model turbulensi. Topik yang terakhir ini masih menjadi fokus penelitian yang terus berlangsung dan beberapa model turbulensi dengan tingkat kompleksitas yang bervariasi digunakan dalam perhitungan tahanan kapal. Pembaca yang berminat dapat menemukan penurunan bentuk RANSE dari persamaan Navier-Stokes untuk aliran tak termampatkan pada Bab 8.
+
+\section{Persamaan Navier-Stokes Tak Berdimensi}
+
+Wawasan tambahan mengenai persamaan Navier-Stokes dapat diperoleh dengan menuliskannya kembali dalam bentuk tak berdimensi. Ini merupakan praktik umum dalam penerapan metode penyelesaian numerik. Oleh karena itu, contoh ini kiranya cukup untuk menunjukkan teknik yang bermanfaat tersebut.
+
+Kita meninjau kembali NSE (\ref{eq:7-12}):
+\begin{equation}
+  \frac{\partial \underline{v}}{\partial t} + \left(\underline{v}^{T}\underline{\nabla}\right)\underline{v} = \underline{f} - \frac{1}{\rho}\underline{\nabla}\,p + \nu\mathbf{\Delta}\underline{v} \tag{7.12}
+\end{equation}
+Sebagaimana telah disebutkan, kedua ruas menyatakan percepatan dan diukur dalam satuan fisis m/s$^{2}$.
+
+\margintitle{Panjang tak berdimensi dan $\underline{\nabla}$}
+Kita membuat besaran-besaran menjadi tak berdimensi dengan membaginya terhadap suatu nilai acuan yang sesuai. Sebagai contoh, semua variabel ruang dibagi dengan suatu panjang acuan $L$:
+\begin{equation}
+  x^{*} = \frac{x}{L} \qquad\qquad y^{*} = \frac{y}{L} \qquad\qquad z^{*} = \frac{z}{L} \label{eq:7-13}
+\end{equation}
+Hal ini tampak cukup jelas. Yang kurang kentara adalah bahwa operator Nabla juga memiliki dimensi. Operator Nabla tak berdimensi $\underline{\nabla}^{*}$ sama dengan
+\begin{equation}
+  \underline{\nabla}^{*} = \begin{pmatrix}
+    \dfrac{\partial}{\partial x^{*}} \\[10pt]
+    \dfrac{\partial}{\partial y^{*}} \\[10pt]
+    \dfrac{\partial}{\partial z^{*}}
+  \end{pmatrix}
+  = \begin{pmatrix}
+    \dfrac{\partial}{\partial\left(\dfrac{x}{L}\right)} \\[16pt]
+    \dfrac{\partial}{\partial\left(\dfrac{y}{L}\right)} \\[16pt]
+    \dfrac{\partial}{\partial\left(\dfrac{z}{L}\right)}
+  \end{pmatrix}
+  = \begin{pmatrix}
+    L\dfrac{\partial}{\partial x} \\[10pt]
+    L\dfrac{\partial}{\partial y} \\[10pt]
+    L\dfrac{\partial}{\partial z}
+  \end{pmatrix}
+  = L\underline{\nabla} \label{eq:7-14}
+\end{equation}
+
+\margintitle{Operator Laplace tak berdimensi $\mathbf{\Delta}$}
+Operator Laplace tak berdimensi diturunkan dari identitas $\mathbf{\Delta} = \underline{\nabla}^{T}\underline{\nabla}$:
+\begin{equation}
+  \mathbf{\Delta}^{*} = \left(\underline{\nabla}^{*}\right)^{T}\underline{\nabla}^{*} = \left(L\underline{\nabla}\right)^{T} L\underline{\nabla} = L^{2}\mathbf{\Delta} \label{eq:7-15}
+\end{equation}
+Setiap karakteristik geometris dari permasalahan aliran dapat berfungsi sebagai panjang acuan $L$, misalnya panjang atau lebar kapal, diameter propeler, kedalaman air, dan lainnya.
+
+\margintitle{Waktu tak berdimensi}
+Kita juga memperkenalkan suatu periode acuan $T$. Pilihan yang memungkinkan adalah durasi suatu proses atau periode dari suatu kejadian yang berulang. Waktu tak berdimensi $t^{*}$ dan turunan parsial kita akan menjadi
+\begin{equation}
+  t^{*} = \frac{t}{T} \qquad\qquad\qquad \frac{\partial}{\partial t^{*}} = T\frac{\partial}{\partial t} \label{eq:7-16}
+\end{equation}
+
+\margintitle{Kecepatan tak berdimensi}
+Untuk kemudahan, kita akan memilih kecepatan acuan sebesar $U_{\infty}$, misalnya kecepatan kapal atau kecepatan aliran. Dalam praktiknya, panjang acuan dan periode acuan dapat digunakan untuk mendefinisikan kecepatan acuan, atau panjang dan kecepatan membentuk waktu acuan. Vektor kecepatan tak berdimensi menjadi
+\begin{equation}
+  \underline{v}^{*} = \begin{pmatrix}
+    u^{*} \\[6pt]
+    v^{*} \\[6pt]
+    w^{*}
+  \end{pmatrix}
+  = \begin{pmatrix}
+    \dfrac{u}{U_{\infty}} \\[10pt]
+    \dfrac{v}{U_{\infty}} \\[10pt]
+    \dfrac{w}{U_{\infty}}
+  \end{pmatrix}
+  = \frac{1}{U_{\infty}}\begin{pmatrix}
+    u \\[6pt]
+    v \\[6pt]
+    w
+  \end{pmatrix}
+  = \frac{\underline{v}}{U_{\infty}} \label{eq:7-17}
+\end{equation}
+
+\margintitle{Gravitasi dan tekanan tak berdimensi}
+Akhirnya, kita memilih suatu percepatan acuan untuk vektor gaya badan (per satuan massa) $\underline{f}$. Gaya gravitasi merupakan satu-satunya gaya badan yang penting yang akan kita tinjau. Oleh karena itu, kita menggunakan percepatan gravitasi $g = 9.807\text{ m/s}^{2}$ sebagai nilai acuan. Untuk tekanan, kita memilih $p_{\infty}$, yang sering kali menyatakan tekanan jauh dari benda.
+\begin{equation}
+  \underline{f}^{*} = \frac{\underline{f}}{g} \qquad\qquad\qquad p^{*} = \frac{p}{p_{\infty}} \label{eq:7-18}
+\end{equation}
+
+\margintitle{NSE tak berdimensi}
+NSE (\ref{eq:7-12}) menjadi tak berdimensi dengan mengganti besaran-besaran berdimensi dengan padanan tak berdimensi beserta besaran-besaran acuannya, yaitu $x = L x^{*}$, $\underline{v} = U_{\infty}\underline{v}^{*}$, $p = p_{\infty}p^{*}$, dan seterusnya.
+\begin{align}
+  &\frac{1}{T}\frac{\partial(U_{\infty}\underline{v}^{*})}{\partial t^{*}} + \left[\left(U_{\infty}\underline{v}^{*}\right)^{T}\left(\frac{\underline{\nabla}^{*}}{L}\right)\right]\left(U_{\infty}\underline{v}^{*}\right) \nonumber \\
+  &\qquad\qquad = g\underline{f}^{*} - \frac{\underline{\nabla}^{*}}{\rho L}(p_{\infty}p^{*}) + \nu\left(\frac{\mathbf{\Delta}^{*}}{L^{2}}\right)\left(U_{\infty}\underline{v}^{*}\right) \label{eq:7-19}
+\end{align}
+Kita mengeluarkan besaran-besaran acuan pada masing-masing suku:
+\begin{equation}
+  \frac{U_{\infty}}{T}\frac{\partial \underline{v}^{*}}{\partial t^{*}} + \frac{U_{\infty}^{2}}{L}\left(\underline{v}^{*T}\underline{\nabla}^{*}\right)\underline{v}^{*} = g\underline{f}^{*} - \frac{p_{\infty}}{\rho L}\left(\underline{\nabla}^{*}p^{*}\right) + \frac{\nu U_{\infty}}{L^{2}}\left(\mathbf{\Delta}^{*}\underline{v}^{*}\right) \label{eq:7-20}
+\end{equation}
+Akhirnya, persamaan ini dikalikan dengan $L/U_{\infty}^{2}$ dan kita memperoleh:
+\begin{equation}
+  \left[\frac{L}{T U_{\infty}}\right]\frac{\partial \underline{v}^{*}}{\partial t^{*}} + \left(\underline{v}^{*T}\underline{\nabla}^{*}\right)\underline{v}^{*} = \left[\frac{g L}{U_{\infty}^{2}}\right]\underline{f}^{*} - \left[\frac{p_{\infty}}{\rho U_{\infty}^{2}}\right]\underline{\nabla}^{*}p^{*} + \left[\frac{\nu}{L U_{\infty}}\right]\mathbf{\Delta}^{*}\underline{v}^{*} \label{eq:7-21}
+\end{equation}
+
+\margintitle{Bilangan-bilangan karakteristik aliran}
+Semua faktor dalam (\ref{eq:7-21}) kini tak berdimensi, termasuk keempat suku di dalam kurung siku yang merupakan bilangan-bilangan penting untuk mencirikan aliran di sekitar lambung kapal.
+
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=4pt]
+  \item \margintitle{Bilangan Strouhal}
+  Pada ruas kiri terdapat suatu bentuk bilangan Strouhal
+  \begin{equation}
+    St = \frac{L}{T U_{\infty}} \qquad \text{bilangan Strouhal} \label{eq:7-22}
+  \end{equation}
+  Vincenz Strouhal (*1850--\dag 1922) adalah seorang fisikawan Ceko yang memperkenalkan bilangan tak berdimensi ini pada tahun 1878 (Strouhal, 1878).
+
+  Anda mungkin pernah mendengar kawat yang tegang (tali-temali kapal, kawat penahan menara pemancar) berdengung saat angin kencang. Bunyi tersebut tercipta ketika pelepasan pusaran secara periodik di dalam aliran menyebabkan kawat bergetar. Bilangan Strouhal $St$ digunakan untuk menggambarkan frekuensi proses tak tunak (unsteady) seperti pelepasan pusaran (vortex shedding). Oleh karena itu, bilangan ini mendahului turunan waktu lokal dari kecepatan $\partial \underline{v}^{*}/\partial t^{*}$, yang menyatakan percepatan dalam persamaan Navier-Stokes tak berdimensi (\ref{eq:7-21}).
+
+  \item \margintitle{Bilangan Froude}
+  Bilangan tak berdimensi pertama di ruas kanan berkaitan dengan bilangan Froude $Fr$.
+  \begin{align}
+    \left[\frac{g L}{U_{\infty}^{2}}\right] &= \frac{1}{Fr^{2}} \qquad \text{dengan} \nonumber \\
+    Fr &= \frac{U_{\infty}}{\sqrt{g L}} \qquad \text{bilangan Froude} \label{eq:7-23}
+  \end{align}
+  Bilangan Froude $Fr$ dinamai menurut William Froude, bapak pengujian model kapal modern. Para arsitek perkapalan menggunakan bilangan Froude sebagai kecepatan tak berdimensi. Bilangan ini berkaitan dengan gaya gravitasi dan penting bagi keserupaan pola gelombang.
+
+  \item \margintitle{Bilangan Euler}
+  Pasangan kurung siku berikutnya melingkupi suatu bentuk bilangan Euler yang dinamai menurut Leonard Euler.
+  \begin{equation}
+    Eu = \left[\frac{p_{\infty}}{\rho U_{\infty}^{2}}\right] \qquad \text{bilangan Euler mekanika fluida} \label{eq:7-24}
+  \end{equation}
+  Euler memberikan banyak kontribusi penting dalam matematika, mekanika struktur, dan mekanika fluida, di antara bidang lainnya, dan berbagai teori, persamaan, serta bilangan menyandang namanya. Dalam praktiknya, kita lebih sering menjumpai koefisien tekanan tak berdimensi $C_{p}$ yang membandingkan selisih tekanan dengan tekanan dinamik $(1/2)\rho U_{\infty}^{2}$:
+  \begin{equation}
+    C_{p} = \frac{p - p_{\infty}}{\frac{1}{2}\rho U_{\infty}^{2}} \qquad \text{koefisien tekanan} \label{eq:7-25}
+  \end{equation}
+
+  \item \margintitle{Bilangan Reynolds}
+  Bilangan tak berdimensi terakhir di dalam kurung siku adalah kebalikan dari bilangan Reynolds $Re$:
+  \begin{align}
+    \left[\frac{\nu}{L U_{\infty}}\right] &= \frac{1}{Re} \qquad \text{dengan} \nonumber \\
+    Re &= \frac{L U_{\infty}}{\nu} \qquad \text{bilangan Reynolds} \label{eq:7-26}
+  \end{align}
+  Bilangan Reynolds dinamai menurut Osborne Reynolds, yang mempelajari, antara lain, aliran di dalam pipa dan kondisi saat aliran bertransisi dari laminar ke turbulen. Bilangan Reynolds yang tak berdimensi jelas berkaitan dengan gaya-gaya viskos yang disebabkan oleh viskositas air.
+\end{enumerate}
+
+Bilangan Froude dan bilangan Reynolds dapat dikatakan merupakan penciri kondisi aliran yang paling penting dalam hidrodinamika kapal. Kita akan menjumpai bilangan-bilangan ini berkali-kali pada bab-bab berikutnya.
+
+\margintitle{NSE tak berdimensi}
+Kita sekarang menyubstitusikan bilangan-bilangan tak berdimensi $St$, $Fr$, $Eu$, dan $Re$ untuk menggantikan tanda kurung siku ke dalam persamaan Navier-Stokes:
+\begin{equation}
+  St\frac{\partial \underline{v}^{*}}{\partial t^{*}} + \left(\underline{v}^{*T}\underline{\nabla}^{*}\right)\underline{v}^{*} = \frac{1}{Fr^{2}}\underline{f}^{*} - Eu\,\underline{\nabla}^{*}p^{*} + \frac{1}{Re}\mathbf{\Delta}^{*}\underline{v}^{*} \label{eq:7-27}
+\end{equation}
+
+\margintitle{Contoh}
+Sebuah contoh akan mengajarkan kepada kita sesuatu mengenai suku-suku dalam persamaan Navier-Stokes. Tinjau himpunan data berikut:
+
+\begin{center}
+\begin{tabular}{l r r l}
+  \hline
+  panjang kapal & $L_{WL} =$ & $120.00$ & m \\
+  kecepatan kapal & $v_{s} =$ & $20.00$ & kn \\
+  periode & $T =$ & $6.59$ & s \\
+  percepatan gravitasi & $g =$ & $9.81$ & m/s$^{2}$ \\
+  massa jenis air asin pada $15\,^{\circ}\text{C}$ & $\rho_{s} =$ & $1026.021$ & kg/m$^{3}$ \\
+  tekanan atmosfer standar & $p_{\infty} =$ & $101325.00$ & Pa \\
+  viskositas kinematik air laut pada $15\,^{\circ}\text{C}$ & $\nu =$ & $1.1892 \cdot 10^{-6}$ & m$^{2}$/s \\
+  \hline
+\end{tabular}
+\end{center}
+
+Kita akan menggunakan angka-angka tersebut untuk menghitung keempat konstanta tak berdimensi pada persamaan Navier-Stokes.
+
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=4pt]
+  \item Bilangan Strouhal -- Sebelum menyubstitusikan nilai-nilai di atas ke dalam Persamaan (\ref{eq:7-22}), kita harus mengonversi kecepatan kapal ke dalam satuan SI. Satu knot sama dengan satu mil laut per jam, yaitu $\text{kn} = \text{M/h}$ dan
+  \begin{equation}
+    1\text{ kn} = \frac{1852\text{ m/M}}{3600\text{ s/h}} = 0.5144\overline{4}\text{ m h/(s M)} \label{eq:7-28}
+  \end{equation}
+  Oleh karena itu, kecepatan kapal yang ingin kita gunakan sebagai kecepatan acuan adalah
+  \[
+    v_{s} = 20\text{ kn} = 10.289\text{ m/s} = U_{\infty}
+  \]
+  Sebagai periode acuan, kita menggunakan periode gelombang melintang (transverse waves) yang dibangkitkan oleh kapal. Kita akan membahas hal ini secara mendalam nanti. Dengan panjang acuan $L = 120\text{ m}$, periode acuan $T = 6.59\text{ s}$, dan kecepatan acuan $U_{\infty} = 10.289\text{ m/s}$, kita memperoleh bilangan Strouhal sebesar
+  \[
+    St = \frac{L}{T U_{\infty}} = \frac{120\text{ m}}{6.59\text{ s}\;10.289\text{ m/s}} = 1.76984
+  \]
+  Merupakan kebiasaan yang baik untuk memeriksa bahwa hasilnya benar-benar tak berdimensi.
+
+  \item Bilangan Froude -- Dengan persiapan di atas, bilangan Froude tidak menimbulkan kesulitan:
+  \[
+    Fr = \frac{U_{\infty}}{\sqrt{g L}} = \frac{10.289\text{ m/s}}{\sqrt{9.81\text{ m/s}^{2} \cdot 120\text{ m}}} = 0.29988
+  \]
+  Harap dicatat bahwa bilangan Froude biasanya dihitung berdasarkan panjang garis air (length in waterline) $L_{WL}$.
+
+  Koefisien untuk persamaan Navier-Stokes adalah
+  \[
+    \frac{1}{Fr^{2}} = 0.29988^{-2} = 11.12
+  \]
+
+  \item Bilangan Euler -- Pada contoh ini kita mendapatkan bilangan Euler sebesar
+  \[
+    Eu = \frac{p_{\infty}}{\rho U_{\infty}^{2}} = \frac{101325\text{ kg/(ms}^{2}\text{)}}{1026.021\text{ kg/m}^{3} \cdot 10.289^{2}\text{ (m/s)}^{2}} = 0.93288
+  \]
+
+  \item Bilangan Reynolds -- Bilangan Reynolds-nya adalah:
+  \[
+    Re = \frac{L U_{\infty}}{\nu} = \frac{120\text{ m} \cdot 10.289\text{ m/s}}{1.1892 \cdot 10^{-6}\text{ m}^{2}\text{/s}} = 1.03823 \cdot 10^{9}
+  \]
+  Perhatikan bahwa bilangan Reynolds biasanya didasarkan pada panjang permukaan basah (length over wetted surface) $L_{OS}$.
+
+  Koefisien untuk persamaan Navier-Stokes adalah kebalikan dari bilangan Reynolds
+  \[
+    \frac{1}{Re} = \frac{1}{1.03823 \cdot 10^{9}} = 9.632 \cdot 10^{-10}
+  \]
+\end{enumerate}
+
+Kita menuliskan ulang persamaan Navier-Stokes menggunakan koefisien-koefisien yang telah kita hitung untuk contoh ini:
+\begin{align}
+  &1.76984\frac{\partial \underline{v}^{*}}{\partial t^{*}} + \left(\underline{v}^{*T}\underline{\nabla}^{*}\right)\underline{v}^{*} \nonumber \\
+  &\qquad\qquad = 11.12\,\underline{f}^{*} - 0.93288\,\underline{\nabla}^{*}p^{*} + 9.632 \cdot 10^{-10}\,\mathbf{\Delta}^{*}\underline{v}^{*} \label{eq:7-29}
+\end{align}
+
+Tiga dari koefisien tersebut berada pada kisaran 1, tetapi koefisien untuk gaya badan bernilai sekitar 10, dan koefisien untuk gaya viskos sangat kecil, kira-kira $10^{-9}$. Dengan demikian, faktor untuk gaya badan bernilai $10\,000\,000\,000$ kali lebih besar daripada faktor untuk gaya viskos! Hal ini seolah-olah menunjukkan bahwa gaya viskos dapat diabaikan.
+
+Memang, terdapat fenomena aliran yang mendukung gagasan ini. Kita mengetahui dari pengamatan terperinci bahwa gelombang yang diciptakan oleh badai di sekitar Lingkar Antarktika menempuh perjalanan separuh keliling dunia untuk menghantam pesisir Pasifik Amerika Utara. Ketinggiannya agak berkurang sepanjang perjalanan, tetapi lebih banyak disebabkan oleh angin berlawanan arah dibandingkan oleh gesekan.
+
+Di sisi lain, merupakan fakta yang diketahui secara luas bahwa jika Anda mendorong sebuah perahu, perahu itu akan kembali berhenti setelah beberapa saat. Bahkan jika kita menghindari pembangkitan gelombang dengan meninjau benda terendam yang ramping (streamlined), benda tersebut akan berhenti cukup cepat tanpa adanya gaya dorong yang terus-menerus.
+
+\margintitle{Teori lapisan batas}
+Ketidaksesuaian yang tampak antara teori, dalam bentuk koefisien pada persamaan Navier-Stokes, dan kenyataan pengamatan ini membingungkan para ilmuwan dan insinyur pada akhir abad ke-19. Adalah Ludwig Prandtl yang pada tahun 1904 mengusulkan untuk membagi aliran di sekitar benda menjadi dua daerah: suatu lapisan fluida tipis di dekat permukaan benda, yang disebut lapisan batas, di mana efek viskos hadir, dan aliran luar di luar lapisan batas di mana efek viskos sebagian besar dapat diabaikan. Prandtl memperkenalkan konsep molekul fluida yang menempel pada permukaan serta memberikan penjelasan bagi fenomena pemisahan aliran (flow separation). Pembahasan lebih lanjut mengenai hal ini akan disajikan kemudian. Pembaca dianjurkan untuk membaca makalah Anderson, Jr. (2005) mengenai teori lapisan batas Prandtl dan dampaknya terhadap aerodinamika dan mekanika fluida.
+
+Gagasan Prandtl memungkinkan penyederhanaan persamaan Navier-Stokes menjadi persamaan lapisan batas. Meskipun persamaan lapisan batas merupakan kasus khusus dari persamaan Navier-Stokes, kita akan membahasnya pada bab-bab selanjutnya. Persamaan tersebut membentuk dasar perhitungan gesekan kulit (skin friction) dan memberikan wawasan penting mengenai aliran di sekitar lambung kapal.
+
+\subsection*{Daftar Pustaka}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Anderson, Jr., J. (2005). Ludwig Prandtl's boundary layer. \emph{Physics Today}, 58(12):42--48.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent\sloppy
+Strouhal, V. (1878). \"Uber eine besondere Art der Tonerregung. NF. Bd. V(10):216--251. Deutsches Textarchiv \url{http://www.deutschestextarchiv.de/strouhal_tonerregung_1878}, terakhir dikunjungi 12 Juli 2014.\par}
+
+\section*{Soal Belajar Mandiri}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=4pt]
+  \item Perhatikan persamaan mekanika fluida berikut ini:
+  \[
+    \underbrace{\frac{\partial \underline{v}}{\partial t} + \left(\underline{v}^{T}\underline{\nabla}\right)\underline{v}}_{\text{\textcircled{\scriptsize 1}}} = \underbrace{\underline{f}}_{\text{\textcircled{\scriptsize 2}}} - \underbrace{\frac{1}{\rho}\underline{\nabla}\,p}_{\text{\textcircled{\scriptsize 3}}} + \underbrace{\nu\mathbf{\Delta}\underline{v}}_{\text{\textcircled{\scriptsize 4}}}
+  \]
+  Jawablah pertanyaan-pertanyaan berikut:
+  \begin{enumerate}[label=(\alph*), leftmargin=1.8em, itemsep=2pt]
+    \item Termasuk jenis persamaan apakah ini secara matematis?
+    \item Apa nama persamaan tersebut?
+    \item Sebutkan apa yang direpresentasikan oleh masing-masing suku \textcircled{\scriptsize 1} hingga \textcircled{\scriptsize 4}.
+    \item Apa dimensi dari suku-suku dalam persamaan tersebut?
+  \end{enumerate}
+
+  \item Berikan definisi untuk masing-masing dari keempat bilangan tak berdimensi berikut: $Re$, $Fr$, $Eu$, $St$.
+
+  \item Tinjau bentuk persamaan kontinuitas berikut ini.
+  \[
+    \frac{\partial \rho}{\partial t} + \underline{\nabla}^{T}(\rho\underline{v}) = 0
+  \]
+  \begin{enumerate}[label=(\alph*), leftmargin=1.8em, itemsep=2pt]
+    \item Nyatakan apakah persamaan tersebut berada dalam bentuk diferensial atau integral dan apakah termasuk bentuk konservatif atau nonkonservatif.
+    \item Ubahlah persamaan tersebut ke dalam bentuk tak berdimensi berdasarkan besaran acuan $L$ untuk panjang, $T$ untuk waktu, $U_{\infty}$ untuk kecepatan, dan $\rho_{\infty}$ untuk massa jenis.
+    \item Manakah dari keempat bilangan tak berdimensi yang muncul dalam persamaan kontinuitas tak berdimensi yang dihasilkan?
+  \end{enumerate}
+\end{enumerate}
+
+\end{document}

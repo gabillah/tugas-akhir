@@ -1,0 +1,865 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{31}
+\babSetup
+
+\setcounter{chapter}{30}
+\chapter{Estimasi Tahanan -- Metode Guldhammer dan Harvald}
+\hdrBab{31}
+
+Data mengenai tahanan dan kebutuhan daya diperlukan dalam proses perancangan kapal jauh sebelum uji model dapat dilakukan. Oleh karena itu, telah dikembangkan berbagai metode yang memungkinkan perancang kapal mengestimasi tahanan dan kebutuhan daya berdasarkan kecepatan kapal serta beberapa karakteristik geometris utama. Secara tradisional, data hasil uji model dengan variasi bentuk lambung yang sistematis serta grafik perancangan yang dihasilkan telah digunakan. Namun, hadirnya komputer pribadi sebagian besar telah menggantikan grafik tersebut dengan rumus-rumus yang diturunkan dari analisis regresi atas kumpulan besar data uji model dan data uji coba pelayaran (trial). Sebagai contoh metode tersebut, bab ini mengilustrasikan estimasi tahanan yang awalnya dikembangkan oleh Guldhammer dan Harvald (1974) dan kemudian disempurnakan melalui kolaborasi dengan peneliti lain (Andersen dan Guldhammer, 1986; Kristensen dan Lützen, 2012).
+
+\section*{Tujuan Pembelajaran}
+
+Pada akhir bab ini mahasiswa diharapkan mampu:
+\begin{itemize}
+  \item memahami dasar-dasar estimasi tahanan
+  \item memprogram dan menerapkan metode Guldhammer dan Harvald
+  \item mempelajari hubungan antara ukuran utama dan tahanan air tenang
+\end{itemize}
+
+\section{Perkembangan Sejarah}
+
+Salah satu upaya paling awal untuk membandingkan dan memprediksi kinerja kapal didasarkan pada koefisien admiralti:
+\margintitle{Koefisien admiralti}
+\begin{equation}
+  A_C = \frac{\Delta^{2/3} v_S^3}{P}
+\end{equation}
+Untuk mengestimasi daya efektif $P_E = R_T v_S$ bagi rancangan kapal baru, koefisien admiralti dari kapal yang \emph{sangat} mirip dikalikan dengan akar pangkat tiga dari kuadrat displasemen $\Delta$ dan pangkat tiga kecepatan rancangan $v_S$, yaitu $P_E = \sqrt[3]{\Delta^2}\, v_S^3\, A_C$.
+
+Sayangnya, koefisien admiralti $A_C$ bersifat berdimensi dan nilainya bergantung pada satuan yang digunakan. Harvald (1983) menyarankan rumus berikut untuk perancangan awal:
+\begin{equation}
+  A_C = 3.7 \left(\sqrt{L} + \frac{75}{v_S}\right)
+\end{equation}
+Di sini, panjang kapal $L$ dimasukkan dalam meter dan kecepatan $v_S$ dalam meter per detik. Daya diperoleh dalam kilowatt apabila displasemen $\Delta$ dimasukkan dalam ton metrik, yaitu $1\text{ t} = 1000\text{ kg}$. Sebagai panjang kapal $L$, panjang garis air $L_{WL}$ digunakan untuk kapal tanpa haluan berumbi (bulbous bow), dan panjang permukaan basah $L_{OS}$ digunakan untuk kapal dengan haluan berumbi.
+
+Koefisien admiralti menangkap hubungan mendasar antara kecepatan, ukuran kapal, dan daya yang diperlukan untuk menggerakkannya. Karena kesederhanaan rumus (31.1), estimasi daya hanya baik untuk kapal dengan geometri dan kecepatan yang serupa serta hasilnya memiliki ketidakpastian yang tinggi. Jika pun digunakan, metode ini sebaiknya hanya dipakai sebagai estimasi awal yang kasar.
+
+Dengan hipotesis Froude dan tersedianya fasilitas pengujian model, perancang kapal dapat menganalisis tahanan dari suatu bentuk lambung yang sudah ada. Tentu saja, sangat diinginkan untuk memprediksi tahanan terlebih dahulu guna menyingkirkan bentuk lambung yang tidak praktis sebelum uji model yang memakan waktu dilakukan. Pada awal abad ke-20, kolam uji model mengembangkan rancangan lambung dasar dan kemudian memvariasikan secara sistematis karakteristik geometris penting seperti koefisien prismatik $C_P$, posisi pusat apung memanjang $LCB$, rasio lebar--sarat, dan lainnya.
+\margintitle{Seri sistematis}
+
+Sejak tahun 1906, Experimental Model Basin, yang kemudian dikenal sebagai David Taylor Model Basin, mengembangkan model lambung induk dari rencana garis kapal penjelajah Inggris Leviathan. Sebanyak 38 model diturunkan dari lambung ini dan diuji untuk meneliti pengaruh koefisien prismatik terhadap tahanan. Selama lima dekade berikutnya, lebih banyak lambung induk dan secara keseluruhan lebih dari 200 model ditambahkan ke basis data yang disebut Taylor Standard Series. Sebagaimana kolam uji model yang didirikannya, Taylor Standard Series dinamai menurut Laksamana David W. Taylor (*1864 -- \dag 1920), perancang kapal, insinyur, dan Chief Constructor Angkatan Laut Amerika Serikat selama Perang Dunia I. Seiring penyempurnaan berkelanjutan pada prosedur pengujian model, data tersebut dianalisis ulang dan diterbitkan oleh Gertler (1954) sebagai kurva tahanan sisa berdasarkan garis gesek Schoenherr Persamaan (13.29).
+\margintitle{Taylor standard series}
+
+Pada tahun 1950-an, suatu seri baru dikembangkan untuk kapal dagang yang mencakup rentang koefisien blok yang luas. Seri ini dikenal sebagai Series 60, dan datanya telah digunakan secara luas dalam perancangan kapal (Todd, 1963). Beberapa seri sistematis lainnya juga ada, sebagian di antaranya ditujukan bagi jenis kapal tertentu seperti kapal pukat (trawler) dan kapal luncur berkecepatan tinggi (Lewis, 1988). Semua seri tersebut memberikan wawasan yang berguna mengenai hubungan antara tahanan dan karakteristik geometris utama. Namun, sebagian besar seri tersebut sudah berusia puluhan tahun dan tidak mencerminkan rancangan lambung modern.
+\margintitle{Series 60}
+
+Sebagian data seri tersedia dalam bentuk rumus regresi, tetapi sebagian besar hanya tersedia sebagai grafik yang kurang sesuai dengan alur kerja rekayasa terkomputerisasi saat ini. Selama 40 tahun terakhir, beberapa peneliti telah mengembangkan metode estimasi tahanan yang merangkum hasil uji model dan data uji coba pelayaran kapal yang tersedia ke dalam rumus yang relatif sederhana dan mudah diprogram. Tiga di antara metode tersebut yang dapat diterapkan pada kapal tipe displasemen dibahas dalam buku ini. Sebagai contoh pertama, subbab berikut menyajikan metode Guldhammer dan Harvald (1974) dalam bentuk terbarunya. Metode oleh Holtrop dan Mennen (1982) serta Hollenbach (1999) dijelaskan secara lebih rinci setelah kita membahas propulsi kapal dan pemilihan propeler.
+\margintitle{Estimasi berbasis regresi}
+
+\begin{table}[H]
+  \centering
+  \caption{Rentang parameter yang sesuai untuk metode Guldhammer dan Harvald}
+  \begin{tabular}{lccc}
+    \toprule
+    \multicolumn{4}{c}{\textbf{Rentang dimensi utama yang diizinkan}} \\
+    \multicolumn{1}{c}{\textbf{Parameter}} & \textbf{Simbol} & \textbf{Satuan} & \textbf{Rentang} \\
+    \midrule
+    kecepatan kapal & $v$ & [m/s] & $Fr < 0.33$ \\
+    rasio panjang--lebar & $L/B$ & [--] & $5.0 \dots 8.0$ \\
+    koefisien blok & $C_B$ & [--] & $0.55 \dots 0.85$ \\
+    rasio panjang--displasemen & $M = L/\sqrt[3]{V}$ & [--] & $4.0 \dots 6.0$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Metode Guldhammer dan Harvald}
+
+Metode ini dikembangkan pada akhir tahun 1960-an dan awal 1970-an ketika sebagian besar kapal belum memiliki haluan berumbi. Dalam publikasi berikutnya, Harvald (1983) serta Andersen dan Guldhammer (1986) memperbarui prosedur tersebut dan memperkenalkan \emph{panjang komputasi} $L$ yang menjadikan metode ini dapat diterapkan pada kapal dengan haluan berumbi. Andersen dan Guldhammer (1986) menyediakan rumus-rumus regresi untuk menggantikan grafik $C_R$ tradisional dan memperluas metode ini hingga mencakup estimasi daya. Rumus regresi tersebut menjadi dasar bagi bagian ini, karena lebih sesuai untuk alur kerja terkomputerisasi masa kini dibandingkan grafik perancangan asli karya H.E. Guldhammer dan S.A. Harvald. Meskipun demikian, grafik perancangan tetap menjadi alat penting untuk melakukan pemeriksaan kesalahan dasar selama implementasi.
+\margintitle{Asal usul dan komputerisasi}
+
+Selain itu, pembaruan yang lebih mutakhir yang dilaporkan oleh Kristensen dan Lützen (2012) juga dirujuk. Laporan tersebut menyediakan rumus untuk luas permukaan basah bagi jenis kapal yang umum serta koreksi haluan berumbi yang diperbarui untuk tahanan sisa, yang menjanjikan hasil lebih akurat bagi bentuk lambung modern. Kristensen dan Lützen (2012) juga menyertakan rumus regresi tambahan untuk tahanan sisa kapal dengan koefisien prismatik $C_P$ tinggi.
+\margintitle{Pembaruan metode}
+
+\subsection{Batasan Penerapan}
+
+Metode Guldhammer dan Harvald dapat diterapkan pada kapal tipe displasemen berpropeler tunggal maupun ganda. Berdasarkan rumus regresi yang disediakan oleh Andersen dan Guldhammer (1986) untuk tahanan sisa, batas penerapan metode ini ditunjukkan pada Tabel 31.1. Grafik aslinya memungkinkan prediksi untuk kecepatan hingga bilangan Froude $Fr = 0.45$.
+\margintitle{Kapal propeler tunggal dan ganda}
+
+\subsection{Masukan yang diperlukan}
+
+Metode Guldhammer dan Harvald hanya memerlukan parameter bentuk lambung yang tercantum pada Tabel 31.2. Panjang komputasi khusus $L$ memainkan peran penting bagi bentuk lambung modern.
+\margintitle{Masukan}
+
+\begin{table}[H]
+  \centering
+  \caption{Parameter masukan wajib dan opsional untuk metode Guldhammer dan Harvald}
+  {\small\setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}lcl@{}}
+    \toprule
+    \multicolumn{1}{c}{\textbf{Parameter}} & \textbf{Simbol} & \multicolumn{1}{c}{\textbf{Keterangan}} \\
+    \midrule
+    \multicolumn{3}{c}{parameter wajib} \\
+    \midrule
+    panjang antara garis tegak & $L_{PP}$ & \\
+    panjang juluran buritan pada garis air & $L_{\text{aft}}$ & biasanya $L_{WL} = L_{PP} + L_{\text{aft}}$ \\
+    perpanjangan $S$ di depan garis tegak haluan & $L_{\text{fore}}$ & \\
+    panjang komputasi & $L$ & total perpanjangan permukaan basah (biasanya \\
+     & & sama dengan $L_{OS}$) \\
+    lebar maksimum garis air (molded) & $B$ & \\
+    sarat (molded) & $T$ & \\
+    koefisien blok & $C_B$ & atau displasemen volume $V$ \\
+    koefisien prismatik & $C_P$ & atau luas penampang tengah kapal $A_M$ \\
+    luas penampang melintang umbi haluan & $A_{BT}$ & pada garis tegak haluan FP \\
+    \midrule
+    \multicolumn{3}{c}{parameter opsional} \\
+    \midrule
+    diameter propeler & $D_P$ & untuk analisis propulsi \\
+    pusat apung memanjang & $LCB$ & atau asumsikan posisi optimum \\
+    luas permukaan basah (lambung+kemudi) & $S$ & \\
+    luas permukaan basah apendiks & $S_{APP}$ & lunas bilga, sirip stabilisator, bos poros, dll. \\
+    faktor bentuk untuk bagian haluan dan buritan & $F_F, F_A$ & $-3 \leq F_A, F_F \leq +3$ \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig31-1-midship-computation-length}}
+  \caption{Definisi penampang tengah kapal dan panjang komputasi $L$ untuk estimasi tahanan Guldhammer dan Harvald (Andersen dan Guldhammer, 1986)}
+  \label{fig:31-1}
+\end{figure}
+
+Sebelum tahun 1970, rentang memanjang dari lambung yang tercelup biasanya sama dengan panjangnya pada garis air $L_{WL}$. Oleh karena itu, panjang garis air sering dijadikan dasar untuk perhitungan tahanan. Namun, dengan diperkenalkannya haluan berumbi, volume yang tercelup memanjang melampaui panjang yang lebih besar. Penambahan panjang tersebut harus diperhitungkan dalam estimasi tahanan. Andersen dan Guldhammer (1986) menyebutnya sebagai panjang komputasi $L$ (lihat Gambar 31.1). Panjang ini digunakan sebagai panjang acuan di seluruh metode yang dijelaskan di sini.
+\margintitle{Panjang komputasi}
+
+Untuk sebagian besar kapal modern, panjang komputasi akan sama dengan panjang permukaan basah $L_{OS}$. Panjang ini diturunkan dari panjang antara garis tegak $L_{PP}$ dengan menambahkan panjang $L_{\text{fore}}$ dari bagian basah tambahan yang menonjol ke depan garis tegak haluan FP (terutama untuk haluan berumbi) serta panjang $L_{\text{aft}}$ dari permukaan basah yang memanjang melewati garis tegak buritan AP.
+\begin{equation}
+  L = L_{PP} + L_{\text{aft}} + L_{\text{fore}}
+\end{equation}
+$L_{\text{aft}}$ bernilai positif apabila lambung yang tercelup memanjang ke \emph{belakang} garis tegak buritan. $L_{\text{fore}}$ bernilai positif apabila lambung yang tercelup memanjang ke \emph{depan} garis tegak haluan. Pada kasus yang tidak lazim, $L_{\text{fore}}$ atau $L_{\text{aft}}$ dapat bernilai negatif.
+
+Apabila panjang garis air atau juluran buritan tidak diketahui, Kristensen dan Lützen (2012) menyarankan penggunaan hubungan berikut:
+\begin{equation}
+  \begin{aligned}
+    L_{WL} &= 1.02\, L_{PP} \quad \text{untuk kapal tanker dan kapal curah} \\
+    L_{WL} &= 1.01\, L_{PP} \quad \text{untuk kapal kontainer}
+  \end{aligned}
+\end{equation}
+
+Guldhammer dan Harvald (1974) mengasumsikan bahwa garis air memanjang sekitar 3\% dari $L_{PP}$ di belakang garis tegak buritan AP. Oleh karena itu, tengah kapal (midship) terletak pada 48.5\% panjang garis air $L_{WL}$ di belakang titik paling depan dari displasemen (awalnya sama dengan FP). Dalam metode ini, definisi letak tengah kapal tersebut dipertahankan bagi kapal dengan haluan berumbi. Saat ini, titik paling depan dari displasemen adalah ujung umbi haluan. Akibatnya, letak tengah kapal bergeser ke depan dari posisi lazimnya di $L_{PP}/2$ (lihat Gambar 31.1).
+\margintitle{Definisi letak tengah kapal}
+
+Dengan demikian, letak memanjang dari pusat apung harus dinyatakan terhadap posisi tengah kapal sebagaimana didefinisikan oleh Andersen dan Guldhammer (1986).
+\margintitle{Pusat apung memanjang}
+
+Apabila posisi pusat apung diberikan sebagai panjang $LCB_0$ terhadap posisi tengah kapal tradisional ($L_{PP}/2$), letaknya terhadap definisi tengah kapal Guldhammer adalah
+\begin{equation}
+  LCB = LCB_0 - 0.015 L_{PP} + 0.485 L_{\text{aft}} - 0.515 L_{\text{fore}}
+\end{equation}
+Tentu saja, seluruh besaran memiliki dimensi sesuai satuan panjang yang dipilih. Persamaan dalam Andersen dan Guldhammer (1986) yang bersesuaian dengan Persamaan (31.5) memiliki kesalahan cetak: $0.15\, L_{PP}$ alih-alih $0.015\, L_{PP}$. Perhatikan bahwa berbeda dengan Andersen dan Guldhammer (1986), nilai $LCB$ positif menunjukkan bahwa pusat apung berada di \emph{depan} tengah kapal di seluruh buku ini.
+
+Pada tahap awal perancangan, luas permukaan basah $S$ sering kali belum diketahui. Andersen dan Guldhammer (1986) menyarankan rumus Mumford (31.6), tetapi rumus ini cenderung memprediksi lebih rendah (underpredict) luas permukaan basah lambung kapal modern berhaluan berumbi.
+\margintitle{Permukaan basah}
+\begin{equation}
+  \begin{aligned}
+    S &= 1.025\, L_{PP} \left(C_B\, B + 1.7\, T\right) \\
+      &= 1.025 \left(\frac{V}{T} + 1.7\, L_{PP}\, T\right) \qquad \text{rumus Mumford}
+  \end{aligned}
+\end{equation}
+
+Kristensen dan Lützen (2012) memodifikasi konstanta dalam rumus Mumford untuk meningkatkan akurasi prediksi luas permukaan basah bagi bentuk lambung modern. Rumus tersebut menggunakan panjang garis air alih-alih panjang antara garis tegak.
+\begin{equation}
+  \begin{aligned}
+    S &= 0.99 \left(\frac{V}{T} + 1.9\, L_{WL}\, T\right) \quad \text{kapal curah, kapal tanker, kapal dengan } C_B \text{ tinggi} \\
+    S &= 0.995 \left(\frac{V}{T} + 1.9\, L_{WL}\, T\right) \quad \text{kapal kontainer (kapal dengan } C_B \text{ rendah hingga sedang)}
+  \end{aligned}
+\end{equation}
+\begin{equation}
+  \begin{aligned}
+    S &= 1.53 \left(\frac{V}{T} + 0.55\, L_{WL}\, T\right) \quad \parbox[t]{6.5cm}{kapal propeler ganda (kapal Ro-Ro) dengan jalur poros terbuka} \\
+    S &= 1.2 \left(\frac{V}{T} + 1.5\, L_{WL}\, T\right) \quad \parbox[t]{6.5cm}{kapal skeg ganda (kapal Ro-Ro dengan kemudi ganda)} \\
+    S &= 1.11 \left(\frac{V}{T} + 1.7\, L_{WL}\, T\right) \quad \text{feri bermuka ganda (double-ended ferry)}
+  \end{aligned}
+\end{equation}
+
+Kristensen dan Lützen (2012) juga menyediakan dua persamaan yang berguna untuk mengestimasi perubahan luas permukaan basah akibat perubahan sarat. Dengan mengasumsikan luas permukaan basah $S_1$ pada sarat $T_1$ diketahui, luas permukaan basah $S_2$ pada sarat $T_2$ kira-kira sama dengan
+\begin{equation}
+  \begin{aligned}
+    S_2 &= S_1 + 2.0 (T_2 - T_1)(L_{WL} + B) \quad \text{kapal tanker, kapal curah} \\
+    S_2 &= S_1 + 2.4 (T_2 - T_1)(L_{WL} + B) \quad \text{kapal kontainer}
+  \end{aligned}
+\end{equation}
+
+\subsection{Estimasi tahanan}
+
+Dalam metode estimasi tahanan oleh Guldhammer dan Harvald, koefisien tahanan total didefinisikan sebagai
+\margintitle{Tahanan total}
+\begin{equation}
+  C_T = C_R + C_F' + C_A + C_{AA} + \left[C_{AS}\right]
+\end{equation}
+$C_R$ adalah koefisien tahanan sisa. Koefisien tahanan gesek $C_F'$ didasarkan pada garis korelasi model--kapal ITTC 1957 yang diperbesar oleh pengaruh luas permukaan apendiks yang tidak termasuk dalam luas permukaan basah $S$. $C_A$ menyatakan gabungan tunjangan korelasi dan tunjangan kekasaran. Seperti biasa, $C_{AA}$ adalah koefisien tahanan udara. Koefisien tahanan kemudi $C_{AS}$ yang semula disertakan dalam Persamaan (31.10) telah dihilangkan oleh Kristensen dan Lützen (2012).
+
+Seluruh koefisien tahanan dijadikan tak berdimensi melalui pembagian dengan tekanan dinamis $\frac{1}{2}\rho v^2$ dan luas permukaan basah $S$ lambung pada keadaan diam. Oleh karena itu, tahanan total dihitung seperti biasa:
+\begin{equation}
+  R_T = \frac{1}{2}\rho v^2 S\, C_T
+\end{equation}
+
+\subsubsection*{Tahanan sisa}
+
+Kunci dari seluruh estimasi tahanan adalah penurunan tahanan gelombang atau tahanan sisa. Metode ini tidak menggunakan faktor bentuk, sehingga digunakan koefisien tahanan sisa $C_R$. Dalam metode Guldhammer dan Harvald, koefisien ini merupakan fungsi dari bilangan Froude $Fr$, koefisien prismatik $C_P$, dan rasio panjang--displasemen (31.12).
+\margintitle{Tahanan sisa}
+\begin{equation}
+  M = \frac{L}{\sqrt[3]{V}}
+\end{equation}
+Demi konsistensi, koefisien prismatik $C_P$ harus dihitung berdasarkan panjang komputasi $L$.
+
+Guldhammer dan Harvald (1974) menyediakan grafik untuk $C_R$ yang serupa dengan yang ditunjukkan pada Gambar 31.5 dan 31.6. Grafik dipilih berdasarkan rasio panjang--displasemen $M$, dan nilai $C_R$ dibaca dari kurva dengan koefisien prismatik $C_P$ yang sesuai sebagai fungsi bilangan Froude $Fr$.
+\margintitle{Grafik tahanan sisa}
+
+Untuk menyesuaikan dengan alur kerja terkomputerisasi masa kini, Andersen dan Guldhammer (1986) menyediakan rumus regresi bagi $C_R$ yang menggantikan grafik tersebut. Contoh grafik telah digambar ulang berdasarkan rumus regresi (31.13). Grafik tersebut merepresentasikan grafik aslinya dengan cukup baik. Meskipun untuk bilangan Froude di atas 0.3 dan koefisien prismatik yang lebih tinggi ($C_P > 0.7$) koefisien tahanan cenderung lebih besar dibandingkan pada grafik aslinya, Andersen dan Guldhammer (1986) menyatakan bahwa rumus regresi untuk $C_R$ dapat digunakan untuk bilangan Froude lebih kecil dari $Fr < 0.33$. Oleh karena itu, kurva untuk $Fr > 0.33$ dicetak dengan warna abu-abu muda pada Gambar 31.5 dan 31.6. Untuk bilangan Froude yang lebih tinggi, grafik aslinya harus dirujuk karena menyediakan koefisien tahanan sisa hingga $Fr = 0.45$ (Guldhammer dan Harvald, 1974).
+\margintitle{Rumus tahanan sisa}
+
+Andersen dan Guldhammer (1986) merumuskan persamaan regresi berikut untuk koefisien tahanan sisa standar $C_{R_{\text{std}}}$:
+\margintitle{Nilai $C_{R_{\text{std}}}$ untuk bentuk standar}
+\begin{equation}
+  10^3 C_{R_{\text{std}}} = E + G + H + K
+\end{equation}
+Keempat kontribusi tersebut bergantung pada bilangan Froude $Fr$, rasio panjang--displasemen $M$, dan koefisien prismatik $C_P$:
+\begin{equation}
+  E = \left(A_0 + 1.5 Fr^{1.8} + A_1 Fr^{N_1}\right) \left[0.98 + \frac{2.5}{(M - 2)^4}\right] + (M - 5)^4 (Fr - 0.1)^4
+\end{equation}
+dengan variabel
+\begin{align*}
+  A_0 &= 1.35 - 0.23\, M + 0.012\, M^2 & A_1 &= 0.0011\, M^{9.1} \\
+  N_1 &= 2\, M - 3.7 & M &= \frac{L}{\sqrt[3]{V}}
+\end{align*}
+\begin{equation}
+  G = \frac{(7 - 0.09\, M^2)(5\, C_P - 2.5)^2}{\left[600(Fr - 0.315)^2 + 1\right]^{1.5}}
+\end{equation}
+\begin{align}
+  H &= \mathrm{e}^{H_1} \qquad \text{dengan } H_1 = 80\left[Fr - (0.04 + 0.59\, C_P) - 0.015(M - 5)\right] \\
+  K &= 180\, Fr^{3.7}\, \mathrm{e}^{(20\, C_P - 16)}
+\end{align}
+
+Koefisien tahanan sisa $C_{R_{\text{std}}}$ hanya berlaku untuk bentuk lambung yang dianggap standar pada tahun 1960-an:
+\margintitle{Bentuk lambung standar}
+\begin{enumerate}
+  \item rasio lebar--sarat sebesar $B/T = 2.5$
+  \item letak $LCB$ pada posisi optimumnya (lihat bagian selanjutnya)
+  \item tanpa haluan berumbi
+  \item tanpa apendiks seperti bos poros, penyangga poros, dll.
+\end{enumerate}
+
+Untuk lambung kapal yang menyimpang dari bentuk standar, lima koreksi telah diperkenalkan oleh Guldhammer dan Harvald (1974):
+\margintitle{Koreksi $C_R$}
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\columnwidth]{\subfix{figure/fig31-2-optimum-lcb}}
+  \caption{Panduan letak optimum $LCB$ sebagai fungsi bilangan Froude $Fr$. Di sini, nilai $LCB$ negatif menunjukkan letak di belakang tengah kapal}
+  \label{fig:31-2}
+\end{figure}
+
+\begin{enumerate}
+  \item $\Delta C_{R(B/T)}$ untuk rasio lebar--sarat selain 2.5
+  \item $\Delta C_{R(LCB)}$ untuk posisi $LCB$ yang menyimpang dari posisi optimum
+  \item $\Delta C_{R(\text{form})}$ untuk bentuk gading di haluan dan buritan yang menyimpang dari bentuk lambung normal
+  \item $\Delta C_{R(\text{bulb})}$ untuk haluan berumbi
+  \item $\Delta C_{R(\text{app})}$ untuk apendiks selain kemudi tunggal dan lunas bilga standar
+\end{enumerate}
+
+Koefisien tahanan sisa yang telah disesuaikan menjadi
+\begin{equation}
+  \begin{aligned}
+    C_R &= C_{R_{\text{std}}} + \Delta C_{R(B/T)} + \Delta C_{R(\text{form})} + \Delta C_{R(\text{bulb})} \\
+        &\qquad + \Delta C_{R(LCB)} + \Delta C_{R(\text{app})}
+  \end{aligned}
+\end{equation}
+
+Untuk kapal dengan $B/T \neq 2.5$, diterapkan koreksi sederhana yang tidak bergantung pada kecepatan.
+\margintitle{Koreksi rasio lebar--sarat}
+\begin{equation}
+  10^3 \Delta C_{R(B/T)} = 0.16 \left(\frac{B}{T} - 2.5\right)
+\end{equation}
+
+Dalam karya aslinya, Guldhammer dan Harvald (1974) menyediakan dua grafik untuk mengestimasi koreksi bagi posisi $LCB$ yang menyimpang dari posisi optimum yang diasumsikan. Koreksi ini mengandung ketidakpastian yang cukup besar, dan Kristensen dan Lützen (2012) menyarankan untuk menghilangkannya sama sekali. Demi kelengkapan, kami merinci prosedur yang diuraikan dalam Andersen dan Guldhammer (1986).
+\margintitle{Koreksi pusat apung memanjang}
+
+Gambar 31.2 menyajikan koridor letak $LCB$ yang dianggap optimal untuk suatu kecepatan rancangan tertentu. Rumus regresi untuk garis rata-ratanya dilaporkan dalam Andersen dan Guldhammer (1986). Rumus di bawah ini memiliki tanda minus tambahan, yang mencerminkan konvensi bahwa $LCB$ positif berada di \emph{depan} tengah kapal.
+\margintitle{$LCB$ standar}
+\begin{equation}
+  LCB_{\text{std}}(Fr) = -(0.44 Fr - 0.094)\, L
+\end{equation}
+
+\begin{table}[H]
+  \centering
+  \caption{Koreksi haluan berumbi terhadap koefisien tahanan sisa standar (Andersen dan Guldhammer, 1986)}
+  \begin{tabular}{ccccccccc}
+    \toprule
+    $C_P$ & $Fr$ & $0.15$ & $0.18$ & $0.21$ & $0.24$ & $0.27$ & $0.30$ & $0.33$ \\
+    \midrule
+    $0.5$ & \multirow{4}{*}{$\Delta C_{R(\text{table})}$} & $+0.2$ & $+0.2$ & $+0.2$ & $0.0$ & $-0.2$ & $-0.4$ & $-0.4$ \\
+    $0.6$ & & $+0.2$ & $+0.2$ & $+0.2$ & $0.0$ & $-0.2$ & $-0.3$ & $-0.3$ \\
+    $0.7$ & & $+0.2$ & $+0.2$ & $0.0$ & $-0.2$ & $-0.3$ & $-0.3$ & $-0.3$ \\
+    $0.8$ & & $+0.1$ & $0.0$ & $-0.2$ & $-0.2$ & $-0.2$ & $-0.2$ & $-0.2$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Berdasarkan letak aktual pusat apung memanjang $LCB_{\text{actual}}$ dari rancangan kapal, simpangan relatif dari nilai standar untuk setiap kecepatan ditentukan melalui:
+\begin{equation}
+  \Delta LCB(Fr) = \frac{LCB_{\text{actual}} - LCB_{\text{std}}(Fr)}{L}
+\end{equation}
+$LCB_{\text{actual}}$ aktual tentu dianggap konstan. Pengaruh akibat penurunan sarat dinamis (sinkage) dan trim diabaikan.
+
+Koreksi untuk koefisien tahanan sisa dihitung apabila, untuk bilangan Froude $Fr$ tertentu, $LCB$ aktual berada di depan letak $LCB$ standar, yaitu $\Delta LCB > 0$.
+\margintitle{Koreksi $LCB$}
+\begin{equation}
+  10^3 \Delta C_{R(LCB)} =
+  \begin{cases}
+    0 \qquad \text{jika } Fr < (-C_P^2 + 1.1 C_P - 0.0875) \text{ atau } \Delta LCB \leq 0 \\[6pt]
+    90\left(\dfrac{Fr}{-C_P^2 + 1.1 C_P - 0.0875} - 1\right) \Delta LCB \qquad \text{lainnya}
+  \end{cases}
+\end{equation}
+Sekali lagi, koreksi ini telah dihilangkan dari versi terbaru metode Guldhammer dan Harvald (Kristensen dan Lützen, 2012).
+
+Bentuk lambung standar tidak memiliki gading berbentuk V maupun U yang mencolok pada bagian masuk (entrance) maupun bagian keluar (run) lambung. Linggi haluan miring tanpa haluan berumbi dan buritan cruiser moderat dianggap normal. Kapal curah dan kapal tanker modern dengan koefisien blok tinggi sering memiliki gading berbentuk U ekstrem pada bagian haluan (entrance). Kapal kontainer cepat sering memiliki bagian masuk dengan gading berbentuk V yang tegas. Guldhammer dan Harvald (1974) menetapkan faktor bentuk bagian haluan dan buritan $F_F$ dan $F_A$ masing-masing antara $-3$ dan $+3$. Nilai $-3$ untuk gading berbentuk V ekstrem, $0$ untuk gading normal, dan $+3$ untuk gading berbentuk U ekstrem.
+\margintitle{Faktor bentuk}
+
+Setelah nilai ditetapkan untuk $F_F$ dan $F_A$, koreksi terhadap koefisien tahanan sisa dihitung dari
+\margintitle{Koreksi bentuk}
+\begin{equation}
+  10^3 \Delta C_{R(\text{form})} = -\frac{0.1}{3} \left(F_F - F_A\right)
+\end{equation}
+Jelas terlihat bahwa gading berbentuk U pada bagian haluan dianggap menguntungkan, sedangkan gading berbentuk V meningkatkan tahanan. Sebaliknya berlaku untuk bagian buritan.
+
+Pengaruh haluan berumbi terhadap tahanan sisa diturunkan melalui interpolasi pada arah $Fr$ dan $C_P$ di antara nilai-nilai yang diberikan dalam Tabel 31.3 (Andersen dan Guldhammer, 1986).
+\margintitle{Koreksi haluan berumbi}
+
+Koreksi penuh diterapkan apabila luas penampang melintang umbi haluan pada garis tegak haluan $A_{BT}$ lebih besar daripada 10\% luas penampang tengah kapal $A_M$. Jika $A_{BT} < 0.1 A_M$, koreksi diskalakan turun secara linear menuju nol.
+\margintitle{Koreksi haluan berumbi asli}
+\begin{equation}
+  10^3 \Delta C_{R(\text{bulb})} =
+  \begin{cases}
+    10^3 \Delta C_{R(\text{table})} & \text{dari Tabel 31.3 jika } A_{BT} \geq 0.1 A_M \\[6pt]
+    10^3 \Delta C_{R(\text{table})} \dfrac{10 A_{BT}}{A_M} & \text{jika } A_{BT} < 0.1 A_M
+  \end{cases}
+\end{equation}
+
+Kristensen dan Lützen (2012) menganalisis uji model dari 27 bentuk lambung kapal tanker dan kapal curah yang lebih baru serta 21 bentuk lambung yang lebih baru untuk kapal dengan koefisien blok lebih rendah. Sebagaimana ditunjukkan oleh Andersen dan Guldhammer (1986), mereka menyimpulkan bahwa koreksi haluan berumbi yang asli terlalu pesimistis. Pengalaman dalam perancangan umbi haluan dan optimasi bentuknya telah menjadikannya lebih efektif. Efektivitas haluan berumbi bergantung pada berbagai faktor dan bentuk tepatnya harus ditentukan melalui optimasi bentuk pada tahap lanjut proses perancangan. Panduan perancangan dapat ditemukan dalam Kracht (1978).
+\margintitle{Koreksi haluan berumbi baru}
+
+Untuk mencerminkan peningkatan ini, Kristensen dan Lützen (2012) mengusulkan koreksi baru dengan membedakan antara kapal berkoefisien blok tinggi ($C_B \approx 0.8$) dan berkoefisien blok rendah ($C_B \approx 0.6$).
+\begin{equation}
+  10^3 \Delta C'_{R(\text{bulb})} =
+  \begin{cases}
+    \max\big(-0.4,\ -(0.1 + 1.6 Fr)\big) & \parbox[t]{4.8cm}{untuk kapal tanker dan kapal curah ($C_B$ tinggi)} \\[8pt]
+    \dfrac{(250 Fr - 90)}{100}\, 10^3 C_{R(\text{no bulb})} & \parbox[t]{4.8cm}{untuk kapal kontainer (kapal dengan $C_B$ rendah)}
+  \end{cases}
+\end{equation}
+Untuk kapal dengan koefisien blok tinggi (serta $M \in [4.4, 5.2]$ dan $C_P \in [0.78, 0.87]$), koreksi sebagian besar bergantung pada kecepatan. Kapal yang lebih ramping memiliki variasi rasio panjang--displasemen $M$ dan koefisien prismatik $C_P$ yang lebih besar. Oleh karena itu, koreksi dinyatakan sebagai fraksi dari koefisien tahanan sisa tanpa umbi haluan.
+\begin{equation}
+  10^3 C_{R(\text{no bulb})} = 10^3 \left(C_{R_{\text{std}}} + \Delta C_{R(B/T)} + \Delta C_{R(LCB)} + \Delta C_{R(\text{form})}\right)
+\end{equation}
+
+Meskipun tidak disebutkan secara spesifik, cukup aman untuk mengasumsikan bahwa nilai koreksi baru (31.25) harus diskalakan untuk haluan berumbi dengan $A_{BT}$ kurang dari 10\% dari $A_M$.
+\begin{equation}
+  10^3 \Delta C_{R(\text{bulb})} =
+  \begin{cases}
+    10^3 \Delta C'_{R(\text{bulb})} & \text{dari Persamaan (31.25) jika } A_{BT} \geq 0.1 A_M \\[6pt]
+    10^3 \Delta C'_{R(\text{bulb})} \dfrac{10 A_{BT}}{A_M} & \text{jika } A_{BT} < 0.1 A_M
+  \end{cases}
+\end{equation}
+
+Setelah seluruh penyesuaian dievaluasi, koefisien tahanan sisa akhir dapat dihitung dari Persamaan (31.18).
+
+Guldhammer dan Harvald (1974) juga menyertakan koreksi untuk apendiks. Pengaruh kemudi tunggal dan lunas bilga sudah tercakup dalam nilai $C_R$ standar. Namun, apabila kapal dilengkapi bos poros, poros terbuka, dan penyangga poros, elemen-elemen tersebut dapat memengaruhi tahanan gelombang dan tahanan tekanan viskos yang memerlukan koreksi tambahan pada koefisien tahanan sisa.
+\margintitle{Koreksi apendiks untuk $C_R$}
+\begin{itemize}
+  \item bos poros: tambahkan 3\%--5\% dari $C_{R_{\text{std}}}$ untuk bentuk kapal gemuk
+  \item poros dan penyangga poros: tambahkan 5\%--8\% dari $C_{R_{\text{std}}}$ untuk bentuk lambung ramping
+\end{itemize}
+
+Andersen dan Guldhammer (1986) mengingatkan bahwa koreksi tersebut seharusnya kecil dibandingkan nilai $C_R$ keseluruhan.
+
+\subsubsection*{Tahanan gesek}
+
+Koefisien tahanan gesek dihitung dengan garis korelasi model--kapal ITTC 1957.
+\margintitle{Koefisien tahanan gesek}
+\begin{equation}
+  C_F = \frac{0.075}{\left[\log_{10} Re - 2\right]^2} \tag{2.18}
+\end{equation}
+Sekali lagi, faktor bentuk tidak digunakan dalam metode Guldhammer dan Harvald.
+
+Apabila luas permukaan basah $S$ belum mencakup permukaan apendiks, koefisien gesek harus diperbesar dengan rasio total luas permukaan basah $S + S_{APP}$ terhadap luas permukaan basah lambung $S$.
+\begin{equation}
+  C_F' = \frac{S + S_{APP}}{S}\, C_F
+\end{equation}
+
+\subsubsection*{Komponen tahanan tambahan}
+
+Koefisien tahanan tambahan merepresentasikan gabungan tunjangan korelasi dan tunjangan kekasaran $C_A$. Guldhammer dan Harvald (1974, (halaman 5)) hanya mencantumkan beberapa nilai diskret yang bergantung pada panjang kapal. Dalam pembaruan prosedur mereka, Andersen dan Guldhammer (1986) memberikan rumus (31.29).
+\margintitle{Koefisien tahanan tambahan}
+\begin{equation}
+  10^3 C_A = 0.5 \log_{10}(V) - 0.1 \big(\log_{10}(V)\big)^2
+\end{equation}
+Rumus ini memperhitungkan bahwa pengaruh kekasaran cenderung menurun seiring bertambahnya panjang dan ukuran kapal. Sayangnya masukan rumus ini bersifat berdimensi, dan displasemen $V$ harus dimasukkan dalam meter kubik [m$^3$]. Persamaan ini sebaiknya berpotensi digantikan dengan tunjangan kekasaran $\Delta C_F$ dari prosedur prediksi kinerja ITTC 1978 (lihat Persamaan (30.2)).
+
+Koefisien tahanan udara $C_{AA}$ dan koefisien tahanan kemudi $C_{AS}$ diasumsikan konstan dalam Guldhammer dan Harvald (1974) serta Andersen dan Guldhammer (1986). Nilai yang disarankan adalah
+\margintitle{Tahanan udara dan kemudi}
+\begin{align}
+  10^3 C_{AA} &= 0.07 \\
+  10^3 C_{AS} &= 0.04
+\end{align}
+Tahanan udara merepresentasikan tahanan yang disebabkan oleh pergerakan bangunan atas kapal melalui udara yang diam. Tahanan dalam angin kencang harus dipertimbangkan secara terpisah untuk pemilihan margin layanan dan penilaian olah gerak. Tahanan kemudi dapat terjadi pada kapal yang memerlukan aksi kemudi terus-menerus untuk mengimbangi efek roda (wheel effect) dari propeler tunggal.
+
+\begin{table}[H]
+  \centering
+  \caption{Koefisien tahanan udara untuk berbagai jenis kapal (Kristensen dan Lützen, 2012)}
+  \begin{tabular}{lr}
+    \toprule
+    \multicolumn{1}{c}{\textbf{Jenis kapal}} & $10^3 C_{AA}$ \\
+    \midrule
+    kapal tanker kecil & $0.07$ \\
+    kapal tanker Handysize & $0.07$ \\
+    kapal tanker Handymax & $0.07$ \\
+    kapal tanker Panamamax & $0.05$ \\
+    kapal tanker Aframax & $0.05$ \\
+    kapal tanker Suezmax & $0.05$ \\
+    kapal pengangkut minyak mentah sangat besar (VLCC) & $0.04$ \\
+    kapal kontainer & lihat Persamaan (31.32) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Dimensi utama untuk contoh estimasi tahanan}
+  \begin{tabular}{lcr}
+    \toprule
+    \multicolumn{3}{c}{\textbf{Kapal kontainer 1000 TEU}} \\
+    \midrule
+    panjang antara garis tegak & $L_{PP}$ & $145.0\text{ m}$ \\
+    perpanjangan umbi haluan di depan FP & $L_{\text{fore}}$ & $3.3\text{ m}$ \\
+    perpanjangan garis air di belakang AP & $L_{\text{aft}}$ & $2.7\text{ m}$ \\
+    lebar & $B$ & $24.0\text{ m}$ \\
+    sarat & $T$ & $8.2\text{ m}$ \\
+    displasemen & $V$ & $18\,872.0\text{ m}^3$ \\
+    estimasi luas permukaan basah & $S$ & $4400.0\text{ m}^2$ \\
+    luas penampang melintang haluan berumbi di FP & $A_{BT}$ & $14.0\text{ m}^2$ \\
+    luas permukaan basah apendiks & $S_{APP}$ & $52.0\text{ m}^2$ \\
+    koefisien prismatik (berdasarkan $L_{PP}$) & $C_P$ & $0.6783$ \\
+    letak pusat apung memanjang (terhadap $L_{PP}/2$) & $LCB_0$ & $+0.4\text{ \% dari } L_{PP}$ \\
+    kecepatan rancangan & $v_S$ & $17.5\text{ kn}$ \\
+    bagian haluan dan buritan berbentuk standar & & \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Kristensen dan Lützen (2012) menganalisis data untuk berbagai jenis kapal dan merekomendasikan konstanta pada Tabel 31.4. Untuk kapal kontainer, mereka mengembangkan rumus sederhana berdasarkan kapasitas angkut kontainer kapal tersebut.
+\begin{equation}
+  10^3 C_{AA} = \max\left(\left(0.28\, \text{TEU}^{-0.126}\right), 0.09\right)
+\end{equation}
+TEU adalah singkatan dari Twenty-foot Equivalent Unit, yaitu kontainer sepanjang 20 kaki. Tahanan kemudi tidak lagi digunakan dalam pembaruan mereka terhadap metode Guldhammer dan Harvald.
+
+Andersen dan Guldhammer (1986) melengkapi estimasi tahanan dengan persamaan untuk parameter interaksi lambung--propeler. Kita akan membahasnya pada Bab 34.
+
+\section{Contoh Estimasi Tahanan Terperinci}
+
+Pada bagian ini, metode Guldhammer dan Harvald dalam bentuk terbarunya diilustrasikan dengan sebuah contoh. Tabel 31.5 merangkum data yang dipilih untuk perancangan awal sebuah kapal kontainer 1000 TEU. Tugas yang dihadapi adalah menentukan tahanan total $R_T$ dan daya efektif $P_E$ sebagai fungsi kecepatan kapal $v$.
+\margintitle{Data masukan contoh}
+
+\subsection{Melengkapi parameter masukan}
+
+Sebagai langkah pertama, kita harus melengkapi himpunan data masukan kita. Untuk melakukan estimasi tahanan, kita perlu mengetahui
+\begin{itemize}
+  \item panjang komputasi $L$,
+  \item rasio panjang--displasemen $M = L/V^{1/3}$,
+  \item luas penampang tengah kapal $A_M$,
+  \item koefisien prismatik berdasarkan panjang komputasi, dan
+  \item posisi pusat apung memanjang dalam kerangka acuan yang didefinisikan oleh Guldhammer dan Harvald
+\end{itemize}
+
+Panjang komputasi sama dengan total panjang permukaan basah $L = L_{OS}$. Dengan Persamaan (31.3) dan nilai-nilai dari Tabel 31.5 kita peroleh
+\margintitle{Panjang komputasi}
+\[
+  L = L_{PP} + L_{\text{aft}} + L_{\text{fore}} = 145.0\text{ m} + 2.7\text{ m} + 3.3\text{ m} = 151.0\text{ m}
+\]
+
+Rasio panjang--displasemen $M$ untuk kapal ini adalah
+\margintitle{Rasio panjang--displasemen}
+\[
+  M = \frac{L}{V^{1/3}} = \frac{151.0\text{ m}}{\left(18\,872.0\text{ m}^3\right)^{1/3}} = 5.6716
+\]
+
+Dari displasemen dan koefisien prismatik $C_P$ yang diberikan (berdasarkan $L_{PP}$) diperoleh luas penampang tengah kapal.
+\margintitle{Luas penampang tengah kapal}
+\[
+  A_M = \frac{V}{L_{PP}\, C_P} = \frac{18\,872.0\text{ m}^3}{145.0\text{ m} \cdot 0.6783} = 191.88\text{ m}^2
+\]
+
+Untuk penilaian koefisien tahanan sisa dan koreksinya, koefisien prismatik harus dinyatakan berdasarkan panjang komputasi $L$.
+\margintitle{Koefisien prismatik}
+\[
+  C_P = \frac{V}{L\, A_M} = 0.6513 \qquad \text{berdasarkan panjang komputasi } L
+\]
+
+Pendefinisian ulang posisi pusat apung memanjang hanya diperlukan apabila koreksi $LCB$ (31.22) digunakan. Meskipun tidak disertakan dalam versi baru metode ini, contoh berikut diberikan untuk mengilustrasikan prosedur yang membingungkan tersebut.
+\margintitle{Posisi $LCB$}
+
+Sebagaimana dijelaskan oleh Andersen dan Guldhammer (1986), tengah kapal dianggap terletak 48.5\% dari $L$ di belakang titik paling depan displasemen (biasanya ujung haluan berumbi). Berdasarkan Persamaan (31.5), posisi $LCB$ terhadap penampang tengah kapal yang didefinisikan ulang adalah:
+\begin{align*}
+  LCB &= LCB_0 - 0.015 L_{PP} + 0.485 L_{\text{aft}} - 0.515 L_{\text{fore}} \\
+      &= 0.004 \cdot 145\text{ m} - 0.015 \cdot 145\text{ m} + 0.485 \cdot 2.7\text{ m} - 0.515 \cdot 3.3\text{ m} \\
+      &= -1.985\text{ m} \\
+      &= -1.315\text{ \% dari } L \text{ di belakang tengah kapal G+H}
+\end{align*}
+
+\begin{table}[H]
+  \centering
+  \caption{Kecepatan kapal terpilih serta bilangan Froude dan Reynolds yang dihasilkan}
+  \begin{tabular}{cccc}
+    \toprule
+    $v$ & $v$ & $Fr = \dfrac{v}{\sqrt{g\, L}}$ & $Re = \dfrac{v\, L}{\nu}$ \\
+    {[kn]} & {[m/s]} & {[--]} & {[--]} \\
+    \midrule
+    15.00 & 7.717 & 0.2005 & 979832380 \\
+    15.50 & 7.974 & 0.2072 & 1012493460 \\
+    16.00 & 8.231 & 0.2139 & 1045154539 \\
+    16.50 & 8.488 & 0.2205 & 1077815618 \\
+    17.00 & 8.746 & 0.2272 & 1110476698 \\
+    17.50 & 9.003 & 0.2339 & 1143137777 \\
+    18.00 & 9.260 & 0.2406 & 1175798856 \\
+    18.50 & 9.517 & 0.2473 & 1208459936 \\
+    19.00 & 9.774 & 0.2540 & 1241121015 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Rentang kecepatan}
+
+Kecepatan dinas kapal kita adalah $v_S = 17.5\text{ kn}$. Dalam contoh ini kita akan melakukan estimasi untuk kecepatan dalam rentang $v = 15\text{ kn}$ hingga $19\text{ kn}$. Dalam penerapan penuh, estimasi akan dilakukan untuk lebih banyak kecepatan dan kondisi pemuatan yang berbeda apabila diperlukan.
+
+Tabel 31.6 merangkum kecepatan kapal dalam knot dan meter per detik beserta bilangan Froude dan bilangan Reynolds yang bersesuaian. Kita menggunakan percepatan gravitasi $g = 9.807\text{ m/s}^2$ dalam satuan SI. Massa jenis dan viskositas kinematik untuk air laut pada suhu $15\,^{\circ}\text{C}$ diambil dari ITTC Recommended Procedure 7.5-02-01-03 (ITTC, 2011). Massa jenisnya adalah $\rho = 1026.021\text{ kg/m}^3$ dan viskositas kinematiknya adalah $\nu = 1.1892 \cdot 10^{-6}\text{ m}^2\text{/s}$. Perhatikan bahwa, berbeda dengan rekomendasi ITTC, metode ini menurunkan bilangan Froude $Fr$ dan bilangan Reynolds $Re$ berdasarkan panjang komputasi $L$ alih-alih panjang garis air dan panjang permukaan basah.
+
+\subsection{Koefisien tahanan sisa}
+
+Rentang kecepatan berada jauh di dalam batas $Fr < 0.33$. Tidak tersedia grafik untuk rasio panjang--displasemen kita sebesar $M = 5.6716$. Apabila grafik yang digunakan, dilakukan interpolasi linear antara nilai $C_{R_{\text{std}}}$ standar yang dibaca dari grafik dengan rasio panjang--displasemen tepat di bawah dan tepat di atasnya.
+\begin{equation}
+  \begin{aligned}
+    10^3 C_{R_{\text{std}}\left(\frac{L}{V^{1/3}}=5.6716\right)} &= 10^3 C_{R_{\text{std}}\left(\frac{L}{V^{1/3}}=5.5\right)} \\
+    &\quad + \frac{(5.6716 - 5.5)}{(6.0 - 5.5)} \cdot \Bigl[10^3 C_{R_{\text{std}}\left(\frac{L}{V^{1/3}}=6.0\right)} \\
+    &\qquad - 10^3 C_{R_{\text{std}}\left(\frac{L}{V^{1/3}}=5.5\right)}\Bigr]
+  \end{aligned}
+\end{equation}
+
+Nilai $C_{R_{\text{std}}}$ yang disajikan pada Tabel 31.7 diturunkan menggunakan rumus regresi (31.13). Kontribusi $H$ (31.16) sangat kecil sehingga dapat diabaikan dalam kasus ini (berorde $10^{-8}$).
+\margintitle{Nilai $C_{R_{\text{std}}}$}
+
+Kolom terakhir pada Tabel 31.7 mencantumkan koefisien tahanan sisa untuk bentuk lambung standar yang diasumsikan. Kini dimulailah proses penyesuaian nilai $C_{R_{\text{std}}}$ yang agak panjang untuk bentuk lambung aktual.
+
+\begin{table}[H]
+  \centering
+  \caption{Perhitungan nilai tahanan sisa untuk bentuk lambung standar}
+  \begin{tabular}{ccccccc}
+    \toprule
+    $v$ & $Fr$ & $E$ & $G$ & $H$ & $K$ & $C_{R_{\text{std}}}$ \\
+    {[kn]} & {[--]} & {[--]} & {[--]} & {[--]} & {[--]} & {[$10^{-3}$]} \\
+    \midrule
+    15.00 & 0.2005 & 0.548147 & 0.089096 & 0.000000 & 0.024105 & 0.6613 \\
+    15.50 & 0.2072 & 0.563610 & 0.104452 & 0.000000 & 0.027215 & 0.6953 \\
+    16.00 & 0.2139 & 0.581698 & 0.123384 & 0.000000 & 0.030607 & 0.7357 \\
+    16.50 & 0.2205 & 0.602898 & 0.146934 & 0.000000 & 0.034298 & 0.7841 \\
+    17.00 & 0.2272 & 0.627774 & 0.176503 & 0.000000 & 0.038303 & 0.8426 \\
+    17.50 & 0.2339 & 0.656977 & 0.213986 & 0.000000 & 0.042640 & 0.9136 \\
+    18.00 & 0.2406 & 0.691249 & 0.261950 & 0.000000 & 0.047324 & 1.0005 \\
+    18.50 & 0.2473 & 0.731443 & 0.323880 & 0.000000 & 0.052374 & 1.1077 \\
+    19.00 & 0.2540 & 0.778524 & 0.404461 & 0.000000 & 0.057805 & 1.2408 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{enumerate}
+  \item Koreksi $B/T$: Nilai $C_{R_{\text{std}}}$ hanya berlaku untuk rasio lebar--sarat sebesar $B/T = 2.5$. Rancangan kapal kita memiliki lambung yang lebih dangkal dengan
+  \margintitle{Koreksi $B/T$}
+  \begin{equation}
+    \frac{B}{T} = \frac{24.0\text{ m}}{8.2\text{ m}} = 2.9268.
+  \end{equation}
+  Dengan Persamaan (31.19), koreksi yang tidak bergantung pada kecepatan menjadi
+  \begin{equation}
+    10^3 \Delta C_{R(B/T)} = 0.16 \left(\frac{B}{T} - 2.5\right) = 0.16\, (2.9268 - 2.5) = 0.0683
+  \end{equation}
+
+  \item Koreksi $LCB$: Apabila koreksi $LCB$ memang dihitung, letak $LCB$ harus dinyatakan terlebih dahulu dalam kerangka acuan metode ini. Hal ini telah kita selesaikan di atas dan diperoleh bahwa $LCB$ berada $-1.315\%$ dari panjang komputasi $L$ di belakang tengah kapal (48.5\% dari $L$ di belakang titik paling depan displasemen).
+  \margintitle{Koreksi $LCB$}
+
+  Perhitungan koreksi memerlukan pemantauan kedua faktor dalam Persamaan (31.22)
+  \begin{align*}
+    \Delta LCB &= \frac{LCB_{\text{actual}} - LCB_{\text{std}}(Fr)}{L} \stackrel{!}{>} 0 \\
+    C_1 &= \left(\frac{Fr}{-C_P^2 + 1.1 C_P - 0.0875} - 1\right) \stackrel{!}{>} 0
+  \end{align*}
+  Koreksi bernilai nol jika salah satu atau kedua nilai tersebut negatif untuk bilangan Froude tertentu. $\Delta LCB$ bernilai positif hanya apabila posisi $LCB$ aktual berada di depan posisi standar. Posisi $LCB$ optimum bergeser ke belakang seiring meningkatnya bilangan Froude. Oleh karena itu, koreksi cenderung hanya muncul pada kecepatan kapal yang lebih tinggi. Dalam contoh kita, koreksi positif diterapkan untuk dua kecepatan tertinggi yaitu $18.5\text{ kn}$ dan $19.0\text{ kn}$.
+
+  Tabel 31.8 menyajikan nilai-nilai koreksi $LCB$ bagi $C_R$ untuk contoh ini.
+
+  \item Koreksi bentuk lambung: Sebagaimana tercantum pada Tabel 31.5, kita mengasumsikan bentuk gading standar ($F_A = F_F = 0$). Akibatnya, tidak ada kontribusi dari penyesuaian ini.
+  \margintitle{Koreksi bentuk lambung}
+  \[
+    10^3 C_{R(\text{form})} = 0
+  \]
+
+  \begin{table}[H]
+    \centering
+    \caption{Perhitungan koreksi $LCB$ untuk koefisien tahanan sisa}
+    \begin{tabular}{ccccccc}
+      \toprule
+      $v$ & $Fr$ & $LCB_{\text{std}}$ & $LCB_{\text{actual}}$ & $\Delta LCB$ & $C_1$ & $\Delta C_{R(LCB)}$ \\
+      {[kn]} & {[--]} & {[\% dari $L$]} & {[\% dari $L$]} & {[\% dari $L$]} & {[--]} & {[$10^{-3}$]} \\
+      \midrule
+      15.00 & 0.2005 & $\phantom{-}0.5768$ & $-1.3146$ & $-1.8914$ & $-0.0205$ & 0.0000 \\
+      15.50 & 0.2072 & $\phantom{-}0.2827$ & $-1.3146$ & $-1.5973$ & $\phantom{-}0.0121$ & 0.0000 \\
+      16.00 & 0.2139 & $-0.0114$ & $-1.3146$ & $-1.3032$ & $\phantom{-}0.0448$ & 0.0000 \\
+      16.50 & 0.2206 & $-0.3055$ & $-1.3146$ & $-1.0091$ & $\phantom{-}0.0774$ & 0.0000 \\
+      17.00 & 0.2273 & $-0.5996$ & $-1.3146$ & $-0.7149$ & $\phantom{-}0.1101$ & 0.0000 \\
+      17.50 & 0.2339 & $-0.8937$ & $-1.3146$ & $-0.4208$ & $\phantom{-}0.1427$ & 0.0000 \\
+      18.00 & 0.2406 & $-1.1878$ & $-1.3146$ & $-0.1267$ & $\phantom{-}0.1754$ & 0.0000 \\
+      18.50 & 0.2473 & $-1.4819$ & $-1.3146$ & $\phantom{-}0.1674$ & $\phantom{-}0.2080$ & 0.0313 \\
+      19.00 & 0.2540 & $-1.7760$ & $-1.3146$ & $\phantom{-}0.4615$ & $\phantom{-}0.2407$ & 0.1000 \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+
+  \begin{table}[H]
+    \centering
+    \caption{Perbandingan koreksi haluan berumbi metode lama dan metode pembaruan terhadap koefisien tahanan sisa}
+    \begin{tabular}{cccccc}
+      \toprule
+       & & \multicolumn{2}{c}{metode lama} & \multicolumn{2}{c}{metode pembaruan} \\
+       & & \multicolumn{2}{c}{diinterpolasi, Tabel 31.3} & \multicolumn{2}{c}{Persamaan (31.25), (31.27)} \\
+      $v$ & $Fr$ & tanpa penskalaan & $\Delta C_{R(\text{bulb})}$ & tanpa penskalaan & $\Delta C_{R(\text{bulb})}$ \\
+      {[kn]} & {[--]} & {[$10^{-3}$]} & {[$10^{-3}$]} & {[$10^{-3}$]} & {[$10^{-3}$]} \\
+      \midrule
+      15.00 & 0.2005 & $\phantom{-}0.1297$ & $\phantom{-}0.0947$ & $-0.2909$ & $-0.2122$ \\
+      15.50 & 0.2072 & $\phantom{-}0.1069$ & $\phantom{-}0.0780$ & $-0.2917$ & $-0.2128$ \\
+      16.00 & 0.2139 & $\phantom{-}0.0713$ & $\phantom{-}0.0521$ & $-0.2937$ & $-0.2143$ \\
+      16.50 & 0.2206 & $\phantom{-}0.0268$ & $\phantom{-}0.0195$ & $-0.2971$ & $-0.2168$ \\
+      17.00 & 0.2273 & $-0.0178$ & $-0.0130$ & $-0.3023$ & $-0.2205$ \\
+      17.50 & 0.2339 & $-0.0623$ & $-0.0455$ & $-0.3094$ & $-0.2258$ \\
+      18.00 & 0.2406 & $-0.1058$ & $-0.0772$ & $-0.3190$ & $-0.2327$ \\
+      18.50 & 0.2473 & $-0.1389$ & $-0.1014$ & $-0.3401$ & $-0.2482$ \\
+      19.00 & 0.2540 & $-0.1721$ & $-0.1255$ & $-0.3734$ & $-0.2724$ \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+
+  \item Koreksi haluan berumbi: Koreksi yang diperlukan $\Delta 10^3 C_{R(\text{bulb})}$ dapat diperoleh melalui interpolasi di antara nilai-nilai pada Tabel 31.3 (metode asli) atau dengan menggunakan Persamaan (31.25) (metode pembaruan, Kristensen dan Lützen, 2012). Tabel 31.9 membandingkan hasil dari kedua metode tersebut. Nilai dari koreksi yang diperbarui digunakan untuk contoh ini.
+  \margintitle{Koreksi haluan berumbi}
+
+  Haluan berumbi memiliki luas penampang melintang kurang dari 10\% luas penampang melintang tengah kapal. Oleh karena itu, nilai yang diturunkan dari Persamaan (31.25) diskalakan dengan faktor $10\, A_{BT}/A_M = 0.7296$.
+
+  \item Koreksi apendiks: Pengaruh apendiks standar seperti kemudi dan lunas bilga sudah tercakup dalam nilai $C_R$ di atas. Kita memiliki kapal propeler tunggal yang umumnya tidak memiliki bos poros, penyangga poros, maupun poros terbuka. Dengan demikian, koreksi akibat apendiks tidak diperlukan di sini.
+  \margintitle{Koreksi apendiks}
+  \[
+    10^3 \Delta C_{R(\text{app})} = 0
+  \]
+\end{enumerate}
+
+\begin{table}[H]
+  \centering
+  \caption{Estimasi koefisien tahanan sisa}
+  {\small\setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}cccccccc@{}}
+    \toprule
+    $v$ & $Fr$ & $C_{R_{\text{std}}}$ & $\Delta C_{R(B/T)}$ & $\Delta C_{R(LCB)}$ & $\Delta C_{R(\text{form})}$ & $\Delta C_{R(\text{bulb})}$ & $C_R$ \\
+    {[kn]} & {[--]} & {[$10^{-3}$]} & {[$10^{-3}$]} & {[$10^{-3}$]} & {[$10^{-3}$]} & {[$10^{-3}$]} & {[$10^{-3}$]} \\
+    \midrule
+    15.00 & 0.2005 & 0.6613 & 0.0683 & 0.0000 & 0.0000 & $-0.2122$ & 0.5174 \\
+    15.50 & 0.2072 & 0.6953 & 0.0683 & 0.0000 & 0.0000 & $-0.2128$ & 0.5508 \\
+    16.00 & 0.2139 & 0.7357 & 0.0683 & 0.0000 & 0.0000 & $-0.2143$ & 0.5897 \\
+    16.50 & 0.2206 & 0.7841 & 0.0683 & 0.0000 & 0.0000 & $-0.2168$ & 0.6356 \\
+    17.00 & 0.2273 & 0.8426 & 0.0683 & 0.0000 & 0.0000 & $-0.2205$ & 0.6903 \\
+    17.50 & 0.2339 & 0.9136 & 0.0683 & 0.0000 & 0.0000 & $-0.2258$ & 0.7561 \\
+    18.00 & 0.2406 & 1.0005 & 0.0683 & 0.0000 & 0.0000 & $-0.2327$ & 0.8361 \\
+    18.50 & 0.2473 & 1.1077 & 0.0683 & 0.0313 & 0.0000 & $-0.2482$ & 0.9592 \\
+    19.00 & 0.2540 & 1.2408 & 0.0683 & 0.1000 & 0.0000 & $-0.2724$ & 1.1366 \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Estimasi tahanan gesek}
+  \begin{tabular}{cccccc}
+    \toprule
+    $v$ & $Fr$ & $v$ & $Re$ & $C_F$ & $C_F'$ \\
+    {[kn]} & {[--]} & {[m/s]} & {[--]} & {[$10^{-3}$]} & {[$10^{-3}$]} \\
+    \midrule
+    15.00 & 0.2005 & 7.717 & 979832380 & 1.5345 & 1.5526 \\
+    15.50 & 0.2072 & 7.974 & 1012493460 & 1.5283 & 1.5463 \\
+    16.00 & 0.2139 & 8.231 & 1045154539 & 1.5223 & 1.5402 \\
+    16.50 & 0.2205 & 8.488 & 1077815618 & 1.5165 & 1.5344 \\
+    17.00 & 0.2272 & 8.746 & 1110476698 & 1.5109 & 1.5288 \\
+    17.50 & 0.2339 & 9.003 & 1143137777 & 1.5055 & 1.5233 \\
+    18.00 & 0.2406 & 9.260 & 1175798856 & 1.5003 & 1.5180 \\
+    18.50 & 0.2473 & 9.517 & 1208459936 & 1.4953 & 1.5129 \\
+    19.00 & 0.2540 & 9.774 & 1241121015 & 1.4904 & 1.5080 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Dengan menggabungkan nilai standar dan koreksi-koreksinya, kita memperoleh koefisien tahanan sisa $C_R$ untuk kapal kita sebagaimana tercantum pada Tabel 31.10.
+\margintitle{Tahanan sisa terkoreksi}
+
+\subsection{Koefisien tahanan gesek}
+
+Berdasarkan garis korelasi model--kapal ITTC 1957 (2.18) dan faktor penskalaan
+\[
+  \frac{S + S_{APP}}{S} = \frac{4400\text{ m}^2 + 52\text{ m}^2}{4400\text{ m}^2} = 1.01182
+\]
+kita memperoleh koefisien gesek yang tercantum pada Tabel 31.11.
+
+\subsection{Koefisien tahanan tambahan}
+
+Kontribusi minor terhadap tahanan total berasal dari tunjangan korelasi, Persamaan (31.29), dan tahanan udara $C_{AA}$. Displasemen harus dimasukkan dalam meter kubik.
+\margintitle{Kontribusi tahanan tambahan}
+\begin{align*}
+  10^3 C_A &= 0.5 \log_{10}(V) - 0.1 \big(\log_{10}(V)\big)^2 \\
+           &= 0.5 \log_{10}(18\,872) - 0.1 \big(\log_{10}(18\,872.0)\big)^2 = 0.3096
+\end{align*}
+
+\begin{table}[H]
+  \centering
+  \caption{Koefisien tahanan yang dihitung dengan metode Guldhammer dan Harvald menggunakan masukan dari Tabel 31.5}
+  \begin{tabular}{ccccccccc}
+    \toprule
+    $v$ & $v$ & $Fr$ & $C_F'$ & $C_R$ & $C_A$ & $C_{AA}$ & $C_{AS}$ & $C_T$ \\
+    {[kn]} & {[m/s]} & {[--]} & {[$10^{-3}$]} & {[$10^{-3}$]} & {[$10^{-3}$]} & {[$10^{-3}$]} & {[$10^{-3}$]} & {[$10^{-3}$]} \\
+    \midrule
+    15.00 & 7.717 & 0.2005 & 1.5526 & 0.5174 & 0.3096 & 0.1173 & 0.0000 & 2.4969 \\
+    15.50 & 7.974 & 0.2072 & 1.5463 & 0.5508 & 0.3096 & 0.1173 & 0.0000 & 2.5240 \\
+    16.00 & 8.231 & 0.2139 & 1.5402 & 0.5897 & 0.3096 & 0.1173 & 0.0000 & 2.5569 \\
+    16.50 & 8.488 & 0.2206 & 1.5344 & 0.6356 & 0.3096 & 0.1173 & 0.0000 & 2.5970 \\
+    17.00 & 8.746 & 0.2273 & 1.5288 & 0.6903 & 0.3096 & 0.1173 & 0.0000 & 2.6460 \\
+    17.50 & 9.003 & 0.2339 & 1.5233 & 0.7561 & 0.3096 & 0.1173 & 0.0000 & 2.7064 \\
+    18.00 & 9.260 & 0.2406 & 1.5180 & 0.8361 & 0.3096 & 0.1173 & 0.0000 & 2.7811 \\
+    18.50 & 9.517 & 0.2473 & 1.5129 & 0.9592 & 0.3096 & 0.1173 & 0.0000 & 2.8990 \\
+    19.00 & 9.774 & 0.2540 & 1.5080 & 1.1366 & 0.3096 & 0.1173 & 0.0000 & 3.0715 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Kristensen dan Lützen (2012) menyarankan penggunaan Persamaan (31.32) untuk koefisien gaya hambat udara $C_{AA}$ kapal kontainer.
+\begin{align*}
+  10^3 C_{AA} &= \max\left(\left(0.28\, \text{TEU}^{-0.126}\right), 0.09\right) = \max\left(\left(0.28 \cdot 1000^{-0.126}\right), 0.09\right) \\
+              &= \max(0.1173, 0.09) = 0.1173
+\end{align*}
+Tahanan kemudi bernilai nol $C_{AS} = 0$ dalam contoh ini.
+
+\subsection{Koefisien tahanan total}
+
+Akhirnya, kita menggabungkan semua komponen tahanan menjadi koefisien tahanan total $C_T$ menurut Persamaan (31.10). Hasilnya dikumpulkan dalam Tabel 31.12 dan ditunjukkan pada Gambar 31.3.
+\margintitle{Estimasi tahanan}
+
+\subsection{Tahanan total dan daya efektif}
+
+Tahanan total $R_T$ yang diperlukan dan daya efektif $P_E$ pada kondisi uji coba pelayaran (trial) (lambung baru, air tenang) diperoleh dari
+\begin{align}
+  R_T &= \frac{1}{2}\rho v^2 S\, C_T \\
+  P_E &= R_T\, v
+\end{align}
+Hasilnya disajikan pada Tabel 31.13 dan Gambar 31.4.
+
+\begin{table}[H]
+  \centering
+  \caption{Tahanan total dan daya efektif yang dihitung dengan metode Guldhammer dan Harvald menggunakan masukan dari Tabel 31.5}
+  \begin{tabular}{cccccc}
+    \toprule
+    $v$ & $Fr$ & $v$ & $C_T$ & $R_T$ & $P_E$ \\
+    {[kn]} & {[--]} & {[m/s]} & {[$10^{-3}$]} & {[kN]} & {[kW]} \\
+    \midrule
+    15.00 & 0.2005 & 7.717 & 2.4969 & 335.62 & 2589.85 \\
+    15.50 & 0.2072 & 7.974 & 2.5240 & 362.25 & 2888.54 \\
+    16.00 & 0.2139 & 8.231 & 2.5569 & 391.03 & 3218.58 \\
+    16.50 & 0.2206 & 8.488 & 2.5970 & 422.36 & 3585.17 \\
+    17.00 & 0.2273 & 8.746 & 2.6460 & 456.82 & 3995.13 \\
+    17.50 & 0.2339 & 9.003 & 2.7064 & 495.13 & 4457.51 \\
+    18.00 & 0.2406 & 9.260 & 2.7811 & 538.28 & 4984.49 \\
+    18.50 & 0.2473 & 9.517 & 2.8990 & 592.72 & 5641.07 \\
+    19.00 & 0.2540 & 9.774 & 3.0715 & 662.39 & 6474.54 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.65\columnwidth]{\subfix{figure/fig31-3-resistance-coefficients}}
+  \caption{Koefisien tahanan untuk contoh metode Guldhammer dan Harvald}
+  \label{fig:31-3}
+\end{figure}
+
+\setcounter{figure}{3}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.65\columnwidth]{\subfix{figure/fig31-4-total-resistance-power}}
+  \caption{Tahanan total dan daya efektif untuk contoh metode Guldhammer dan Harvald}
+  \label{fig:31-4}
+\end{figure}
+
+\subsection*{Daftar Pustaka}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Andersen, P. and Guldhammer, H. (1986). A computer-oriented power prediction procedure. In \emph{Proc. of Int. Conf. on Computer Aided Design, Manufacture, and Operation in the Marine and Offshore Industries (CADMO '86)}, Washington, DC, USA.\par
+Gertler, M. (1954). A reanalysis of the original test data for the Taylor Standard Series. Report 806, David Taylor Model Basin, Washington, DC.\par
+Guldhammer, H. and Harvald, S. (1974). \emph{Ship resistance -- effect of form and principal dimensions (revised)}. Akademisk Forlag, Copenhagen.\par
+Harvald, S. (1983). \emph{Resistance and propulsion of ships}. John Wiley \& Sons, New York, NY.\par
+Hollenbach, K. (1999). Estimating resistance and propulsion for single-screw and twin-screw ships in the preliminary design. In \emph{Proc. of 10\textsuperscript{th} Int. Conference on Computer Applications in Shipbuilding (ICCAS '99)}.\par
+Holtrop, J. and Mennen, G. (1982). An approximate power prediction method. \emph{International Shipbuilding Progress}, 29(335):166--170.\par
+ITTC (2011). Fresh water and seawater properties. International Towing Tank Conference, Recommended Procedures and Guidelines 7.5-02-01-03. Revision 2.\par
+Kracht, A. (1978). Design of bulbous bows. \emph{SNAME Transactions}, 86:197--217.\par
+Kristensen, H. and Lützen, M. (2012). Prediction of resistance and propulsion power of ships. Technical Report Project No. 2010-56, Work Package 2, Report No. 04, University of Southern Denmark and Technical University of Denmark.\par
+Lewis, E., editor (1988). \emph{Principles of naval architecture, volume II -- Resistance, propulsion and vibration}. The Society of Naval Architects and Marine Engineers, Jersey City, NJ, second edition.\par
+Todd, F. (1963). SERIES 60 -- Methodical experiments with models of single-screw merchant ships. Technical Report Techn. Report 1712, David Taylor Model Basin.\par}
+
+\section*{Soal Belajar Mandiri}
+
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Implementasikan metode Guldhammer dan Harvald untuk estimasi tahanan dan hitunglah tahanan total bagi kapal kontainer PANMAX yang ditentukan di bawah ini. Periksa nilai $C_R$ standar terhadap Gambar 31.5 dan 31.6. Tahanan total pada kecepatan rancangan harus bernilai $R_T = 1114.96\text{ kN}$ dan $R_T = 1532.00\text{ kN}$ pada kecepatan 24 kn apabila koreksi untuk $LCB$ disertakan.
+
+  \begin{table}[H]
+    \centering
+    \begin{tabular}{lcl}
+      \toprule
+      \multicolumn{3}{c}{\textbf{Dimensi utama}} \\
+      \midrule
+      panjang antara garis tegak & $L_{PP}$ & $201.1\text{ m}$ \\
+      panjang umbi haluan di depan FP & $L_{\text{fore}}$ & $5.6\text{ m}$ \\
+      panjang garis air di belakang AP & $L_{\text{aft}}$ & $4.92\text{ m}$ \\
+      lebar & $B$ & $32.2\text{ m}$ \\
+      sarat & $T$ & $11.3\text{ m}$ \\
+      displasemen & $V$ & $43171.63\text{ m}^3$ \\
+      kapasitas kontainer & TEU & $2800$ \\
+      koefisien blok (berdasarkan $L_{PP}$) & $C_B$ & $0.5900$ \\
+      koefisien prismatik (berdasarkan $L_{PP}$) & $C_P$ & $0.6244$ \\
+      pusat apung memanjang & $LCB$ & $0.4\text{ \% dari } L_{PP} \text{ di belakang } L_{PP}/2$ \\
+      luas permukaan basah & $S$ & $7316.81\text{ m}^2$ \\
+      luas permukaan basah lunas bilga & $S_{APP}$ & $120.00\text{ m}^2$ \\
+      luas penampang melintang haluan berumbi di FP & $A_{BT}$ & $31.0\text{ m}^2$ \\
+      kecepatan rancangan kapal & $v$ & $22.0\text{ kn}$ \\
+      kecepatan kapal yang ditinjau & $v$ & dari $15\text{ kn}$ hingga $24\text{ kn}$ \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+\end{enumerate}
+
+\setcounter{figure}{4}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig31-5-crstd-chart-m60}}
+  \caption{Grafik koefisien tahanan sisa standar $C_{R_{\text{std}}}$ menurut Guldhammer dan Harvald (1974) untuk kapal dengan rasio panjang--volume $L/V^{1/3} = 6.0$. Nilai-nilai tersebut telah dihitung dan digambar ulang berdasarkan rumus regresi yang diberikan oleh Andersen dan Guldhammer (1986)}
+  \label{fig:31-5}
+\end{figure}
+
+\setcounter{figure}{5}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig31-6-crstd-chart-m65}}
+  \caption{Grafik koefisien tahanan sisa standar $C_{R_{\text{std}}}$ menurut Guldhammer dan Harvald (1974) untuk kapal dengan rasio panjang--volume $L/V^{1/3} = 6.5$. Nilai-nilai tersebut telah dihitung dan digambar ulang berdasarkan rumus regresi yang diberikan oleh Andersen dan Guldhammer (1986)}
+  \label{fig:31-6}
+\end{figure}
+
+\end{document}

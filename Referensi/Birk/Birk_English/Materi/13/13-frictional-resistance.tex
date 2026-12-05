@@ -1,0 +1,580 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{13}
+\babSetup
+
+\setcounter{chapter}{12}
+\chapter{Frictional Resistance}
+\hdrBab{13}
+
+\margintitle{Major resistance component}
+For most ships, frictional resistance is the major component of their calm water resistance. Wave resistance exceeds the frictional component only at Froude numbers above 0.3. Obviously, the accurate prediction of frictional resistance $R_F$ is essential in a ship's performance assessment. Notwithstanding more than a century of research and great advances in fluid mechanics, we still lack a unified theory of turbulent flow and the resulting surface friction and momentum loss. As a consequence, our frictional resistance predictions rely on approximations extracted from experimental observations combined with physical insight drawn from conservation of mass, momentum, and energy principles.
+
+\margintitle{Ongoing research}
+The frictional resistance of ships results from their turbulent boundary layers, which are the topic of ongoing research efforts all over the world. Progress is regularly published through a number of dedicated conferences and journals. This chapter provides only a short summary of turbulent boundary layer features. For further study, the textbooks by Young (1989) and White (2006) may be of help. An in-depth discussion of the topic is given by Schlichting and Gersten (2003).
+
+\section*{Learning Objectives}
+At the end of this chapter students will be able to:
+\begin{itemize}
+  \item discuss fundamental properties of turbulent boundary layers
+  \item select flat plate friction coefficients
+  \item apply the ITTC 1957 model--ship correlation coefficient
+  \item estimate effects of surface roughness
+\end{itemize}
+
+\section{Turbulent Boundary Layers}
+
+\margintitle{Ships have turbulent boundary layers}
+In preceding chapters, we discussed the basics of boundary layer theory and derived flat plate friction coefficients applicable to laminar flow. Reynolds numbers for boats and ships are well beyond the limit for laminar flow. Consequently, ship boundary layers will be turbulent except for a negligible fraction of their length at the bow. So why did we discuss laminar boundary layers at all? Simply put, we derived important relationships which also apply to turbulent boundary layers.
+
+\margintitle{Drag force}
+The frictional resistance or drag of a flat plate of length $x$ follows from the total momentum loss along the plate as expressed by Equation~(12.41). The momentum lost up to the position $x$ is quantified by the momentum thickness $\Theta(x)$.
+\begin{equation}
+  F_{F_x} = \iint \tau_w\,\mathrm{d}S = b \int_0^x \tau_w(\xi)\,\mathrm{d}\xi = \rho u_0^2 b\,\Theta(x)
+  \label{eq:13-1}
+\end{equation}
+
+Accordingly, the frictional resistance coefficient $C_F$ for a flat plate of width $b$ and length $x$ is equal to
+\begin{equation}
+  C_F = \frac{F_{F_x}}{\frac{1}{2}\rho u_0^2 b\,x} = 2\frac{\Theta(x)}{x}
+  \label{eq:13-2}
+\end{equation}
+
+\margintitle{Shear stress}
+Flat plate boundary layers are characterized by a vanishing pressure gradient in the exterior flow. With constant pressure along the boundary layer, shear stress is proportional to the lengthwise change in momentum thickness. See Equation~(12.2). Therefore, the local skin friction coefficient is
+\begin{equation}
+  C_{f_x}(x) = \frac{\tau_w}{\frac{1}{2}\rho u_0^2} = 2\frac{\mathrm{d}\Theta(x)}{\mathrm{d}x}
+  \label{eq:13-3}
+\end{equation}
+
+Equations~\eqref{eq:13-2} and~\eqref{eq:13-3} are derived with flat plate boundary layer theory assumptions, i.e.\ the boundary layer is assumed to be thin and the streamwise pressure gradient $\partial p/\partial x$ vanishes. However, they are valid for laminar as well as turbulent flow. Critical in both expressions is the momentum thickness $\Theta$ as a function of the lengthwise position $x$. The momentum thickness, in turn, is a function of the velocity profile $u/u_0$ in the boundary layer (Equation~(11.52)). A substantial amount of research is dedicated to the development of suitable mathematical models for the velocity distribution in turbulent boundary layers.
+
+\margintitle{Turbulence}
+The basic nature of turbulence has been explained in Section~8.1. Essentially, turbulence results in a rapid, irregular fluctuation of velocity which may be registered with fast reacting instruments like hot wire anemometers. As introduced by Reynolds (1895), it is convenient to split the velocity within a turbulent boundary layer into a time independent mean velocity $\bar{u}$ and a time dependent turbulence $u'$.
+\begin{equation}
+  u(t) = \bar{u} + u'(t) \qquad \text{Reynolds decomposition}
+  \label{eq:13-4}
+\end{equation}
+
+\margintitle{Boundary layer thickness}
+Similar to laminar flat plate boundary layers, the thickness of turbulent boundary layers is defined by the point where the flow velocity $u$ approaches the exterior flow speed $u_0$. Due to the unsteady turbulence, the distance of this point from the wall is fluctuating over time at every position $x$ along the plate. A snapshot for a selected time $t = t_0$ is shown on the upper right in Figure~\ref{fig:13-1}. Most researchers define the boundary layer thickness $\delta$ as the distance where the mean velocity $\bar{u}$ reaches the exterior flow speed. This is indicated by the dashed line in the snapshot and used as the definition of $\delta$ in this chapter. However, some authors define the boundary layer thickness as the envelope of all turbulent fluctuations. For example, see Grigson (1993).
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig13-1-turbulent-boundary-layer}}
+  \caption{Features of a turbulent boundary layer over a flat plate (zero pressure gradient)}
+  \label{fig:13-1}
+\end{figure}
+
+\margintitle{Intermittency}
+The flow outside of the boundary layer is free of turbulence and usually treated as inviscid. Approaching the boundary layer limit from the exterior flow, short bursts of turbulence occur where the boundary layer temporarily overshoots the limit $y = \delta(x)$. Klebanoff (1955) found that these bursts may be detected at a distance of up to 120\% of $\delta$ from the wall. The duration of turbulence bursts rapidly increases within the boundary layer. The ratio of periods with turbulence to total time observed is expressed in the intermittency factor $\gamma$ (Klebanoff, 1955). An intermittency factor of zero ($\gamma = 0$) indicates that the flow is free of turbulence. As shown in Figure~\ref{fig:13-1}, the intermittency factor grows rapidly toward the wall and reaches 100\% at approximately 40\% of the boundary layer thickness.
+
+\margintitle{Outer scaling}
+When velocity profiles for turbulent boundary layers are plotted in the usual manner as dimensionless ratio $u/u_0$ over a dimensionless wall distance $\eta = y/\delta$, very little can be deduced about the flow close to the wall. This is known as outer scaling because it uses the exterior flow speed $u_0$ and the boundary layer thickness $\delta$ as reference scales. An example is shown on the left side of Figure~\ref{fig:13-2}.
+
+\margintitle{Wall friction velocity and wall units}
+Prandtl (1961b) suggested that it is beneficial to use the wall friction velocity $u_\tau$ and wall units $y^+$ as reference quantities instead. Both parameters are extensively used in the theory of turbulent boundary layers.
+\begin{equation}
+  u_\tau = \sqrt{\frac{\tau_w}{\rho}} \qquad\qquad y^+ = \frac{y u_\tau}{\nu}
+  \label{eq:13-5}
+\end{equation}
+The wall friction velocity $u_\tau$ scales the velocity profile by the amount of shear stress it creates. Observant readers may notice that the wall units $y^+$ are a form of local Reynolds number, which uses the distance from the wall $y$ as reference length and the friction velocity $u_\tau$ as reference speed.
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig13-2-velocity-profile-scaling}}
+  \caption{A typical turbulent boundary layer velocity profile depicted in outer and inner scaling}
+  \label{fig:13-2}
+\end{figure}
+
+\margintitle{Inner scaling}
+Velocity profiles for turbulent boundary layers are usually presented in inner scaling. The dimensionless velocity $u^+ = u/u_\tau$ is plotted with a logarithmic axis of wall units $y^+$ as shown on the right-hand side of Figure~\ref{fig:13-2}. The logarithmic scaling of the wall unit axis stretches the distances close to the wall so that the inner region covers most of the graph.
+
+\margintitle{Turbulent boundary layer structure}
+Turbulent boundary layers have a more complex structure than laminar boundary layers. Broadly speaking, the turbulent boundary layer is subdivided into an inner and an outer region. The inner region makes up about 15\% of the boundary layer thickness in the example shown in Figure~\ref{fig:13-2}. Inner and outer region share an overlap layer.
+
+\margintitle{Outer region}
+For the outer region, von Kármán (1931) stated that the dimensionless velocity profile should only be a function of the exterior flow velocity $u_0$ and the distance from the wall $\eta$. This is formulated as the velocity defect law.
+\begin{equation}
+  \frac{u_0 - \bar{u}}{u_\tau} = f(\eta) \qquad \text{velocity defect law}
+  \label{eq:13-6}
+\end{equation}
+The difference $u_0 - \bar{u}$ expresses how much the fluid has slowed down within the boundary layer due to friction. In flows with nonzero pressure gradient ($\partial p/\partial x \neq 0$), the velocity distribution in the outer layer will also depend on $\partial p/\partial x$.
+
+\margintitle{Inner region}
+Prandtl (1961a) argued that the mean velocity distribution near the wall should be governed by the wall friction, fluid properties, and the distance from the wall
+\begin{equation}
+  \bar{u} = G(\tau_w, \rho, \mu, y)
+  \label{eq:13-7}
+\end{equation}
+Dimensional analysis, which we will discuss in a later chapter, reveals that the dimensionless velocity profile in the inner layer must be of the form
+\begin{equation}
+  u^+ = \frac{\bar{u}}{u_\tau} = g(y^+) \qquad \text{inner law}
+  \label{eq:13-8}
+\end{equation}
+The inner region is subdivided into three parts: a viscous sublayer, the buffer layer, and the overlap layer, which may also be considered a part of the outer region (Figure~\ref{fig:13-2}).
+
+\margintitle{Viscous sublayer}
+Directly adjacent to the wall lies the viscous sublayer. The presence of the wall dampens the transverse turbulence and the flow attains laminar characteristics. Hence, some older publications name this layer the laminar sublayer. The viscous sublayer stretches only up to about $y^+ = 5$. Schlichting and Gersten (2003, Chapter~17, p.~523) report a universal law of the wall which applies to flat plates. As shown in Figure~\ref{fig:13-2}, $u^+ = y^+$ may be used as a first approximation.
+
+\margintitle{Buffer layer}
+The connection between viscous sublayer and the overlap layer is formed by the buffer layer. In Figure~\ref{fig:13-2}, the velocity profile is completed with Spalding's approximation of the velocity profile for the inner region (White, 2006, Chapter~6). The approximation is given in an implicit form.
+\begin{equation}
+  y^+ = u^+ + \mathrm{e}^{-\kappa B} \left[ \mathrm{e}^{\kappa u^+} - 1 - \kappa u^+ - \frac{(\kappa u^+)^2}{2} - \frac{(\kappa u^+)^3}{6} \right] \qquad \text{inner region}
+  \label{eq:13-9}
+\end{equation}
+Spalding (1961) used a value of 0.4 for the von Kármán constant $\kappa$ and the value $B = 4.1$. Spalding's approximation fits velocity profiles measured at high Reynolds numbers reasonably well in the inner region (see Figure~\ref{fig:13-3}).
+
+\margintitle{Wall layer}
+The combination of viscous sublayer and buffer layer is sometimes referred to as wall layer. The wall layer is very thin and takes up roughly 1\% of the boundary layer thickness, as shown in the velocity profile in outer scaling of Figure~\ref{fig:13-2}.
+
+\margintitle{Overlap layer}
+The velocity profile must be continuous throughout the boundary layer. Therefore, inner and outer region must share an overlap layer in which both velocity defect law and inner law must be valid. Setting Equations~\eqref{eq:13-6} and~\eqref{eq:13-8} equal yields:
+\begin{equation}
+  \frac{\bar{u}}{u_\tau} = g(y^+) = \frac{u_0}{u_\tau} - f(\eta)
+  \label{eq:13-10}
+\end{equation}
+The general form of the velocity profile in the overlap layer is given by the logarithmic overlap law.
+\begin{equation}
+  u^+ = \frac{1}{\kappa}\ln(y^+) + B \qquad \text{logarithmic overlap law}
+  \label{eq:13-11}
+\end{equation}
+Some publications call this the `logarithmic law of the wall,' which is somewhat misleading. It is not valid at the wall. The logarithmic overlap law fits experimental data fairly well in the range of $70 < y^+ < 1000$ for high Reynolds number flows.
+
+The constants $\kappa$ and $B$ have to be determined from experiments. $\kappa$ is known as the von Kármán constant and usually assigned the value $\kappa = 0.41$. However, reported values range from 0.38 to 0.461. There is indication from recent experiments that the von Kármán constant has some dependency on the Reynolds number (Österlund et al., 1999). Reported values for the constant $B$ vary from 4.0 to 7.15, but most frequently a value of $B = 5.0$ is used (Grigson, 2000).
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig13-3-modified-log-wake-law}}
+  \caption{Comparing the modified log--wake law with experimental data from Österlund (1999) (Profile SW981113F)}
+  \label{fig:13-3}
+\end{figure}
+
+\margintitle{Log--wake law for the outer region}
+Close to the boundary layer limit of flat plates, measured velocities exceed the values predicted by the logarithmic overlap law. Coles (1956) added the wake function $W(\eta)$ to the logarithmic law to extend its use to the outer edge of the boundary layer. So far, the wake function lacks a concise physical theory. Expressions are derived by data fitting. A commonly used sine-squared form of the wake function is attributed to Hinze (1975). Together with the logarithmic law, we get the log--wake law.
+\begin{equation}
+  u^+ = \frac{1}{\kappa}\ln(y^+) + B + \frac{2\Pi}{\kappa}\sin^2\left(\frac{\pi\eta}{2}\right) \qquad \text{log--wake law}
+  \label{eq:13-12}
+\end{equation}
+The constant $\Pi$ is Coles' wake strength parameter. Its value depends on the pressure gradient along the body. For high Reynolds number flows on flat plates, a value of $\Pi = 0.7577$ is used (Guo et al., 2005). A drawback of this equation is that it violates the boundary condition of vanishing slope $\partial u/\partial y = 0$ at the boundary layer limit $y = \delta$. Guo (1998) added a correction term and introduced the modified log--wake law which has a vanishing derivative $\partial u/\partial y = 0$ at $y = \delta$.
+\begin{equation}
+  u^+ = \frac{1}{\kappa}\ln(y^+) + B + \frac{2\Pi}{\kappa}\sin^2\left(\frac{\pi\eta}{2}\right) - \frac{\eta^3}{3\kappa} \qquad \text{modified log--wake law}
+  \label{eq:13-13}
+\end{equation}
+The modified log--wake law fits experimental data very well over the complete outer region of the boundary layer. Figure~\ref{fig:13-3} compares the modified log--wake law~\eqref{eq:13-13} with the experimental data provided by Österlund (1999). As of May 2018, Österlund's data sets are available at \url{http://www.mech.kth.se/~jens/zpg/}.
+
+\margintitle{Power law}
+The left-hand side plot in Figure~\ref{fig:13-3} with the velocity profile in outer scaling also contains an approximation of the velocity profile which was introduced by Prandtl (1961a).
+\begin{equation}
+  \frac{\bar{u}}{u_0} = \eta^{1/7} \qquad \text{power law}
+  \label{eq:13-14}
+\end{equation}
+It fits the data astonishingly well, but it neither satisfies the zero slope condition at the outer edge of the boundary layer nor provides a finite slope at the wall. For higher Reynolds number flows, the exponent may be lowered to $1/9$.
+
+\margintitle{Ongoing and future work}
+There are still many unanswered questions which hamper our ability to predict the behavior of turbulent boundary layers. Unfortunately, we have not yet been able to solve the Navier-Stokes equations for high Reynolds number flows even for the simple looking case of a flat plate. Available direct numerical solutions are so far restricted to low Reynolds numbers. Experimental investigations are also scarce for high Reynolds numbers. There are several research groups actively working on the subject, though (see for instance Monkewitz et al., 2007; Marusic et al., 2009). Accurate measurements of wall shear stress and fluid velocity are very difficult in unsteady turbulent boundary layers. Even the smallest hot wire anemometers have a finite diameter and locally disturb the flow. Pressure taps have to be accurately drilled and the edges carefully deburred to avoid affecting the flow. Any wind tunnel or circulating water tunnel is limited in the achievable Reynolds number by its dimensions and attainable flow speeds. An outdoor laboratory on a flat salt lake near Salt Lake City, Utah, is an attempt to remove the dimensional restrictions. However, weather and geographical influences render control of test conditions more difficult (Metzger et al., 2007).
+
+\section{Shear Stress in Turbulent Flow}
+
+\margintitle{Wall shear stress}
+In contrast to viscous laminar flow, turbulent boundary layers feature two mechanisms for shear stress generation. They share the viscosity driven shear stress with laminar boundary layers, but also generate shear stress by dissipation of energy through turbulent eddies. Using Reynolds' decomposition of the flow speed~\eqref{eq:13-4}, wall shear stress may be expressed as a sum of viscous and turbulent shear stress.
+\begin{equation}
+  \tau_w = \tau_v + \tau_t
+  \label{eq:13-15}
+\end{equation}
+
+\margintitle{Viscous shear stress}
+Close to the wall, viscosity of the fluid and its associated viscous stress will dominate. Viscous stress is computed as in the case of a laminar boundary layer:
+\begin{equation}
+  \tau_v = \mu\frac{\partial \bar{u}}{\partial y} = \rho\nu\frac{\partial \bar{u}}{\partial y} \qquad \text{viscous shear stress}
+  \label{eq:13-16}
+\end{equation}
+
+\margintitle{Turbulent shear stress}
+In the outer region of the boundary layer flow, turbulent stress will be the dominant component. Energy is dissipated in small and large eddies which form in the boundary layer. Turbulent stress can be related to averages of products of turbulence velocities. For a flat plate the dominant component is
+\begin{equation}
+  \tau_t = \rho\overline{u'v'} = \rho\nu_t\frac{\partial \bar{u}}{\partial y} \qquad \text{turbulent shear stress}
+  \label{eq:13-17}
+\end{equation}
+The eddy viscosity $\nu_t$ is introduced to unify the notation. Turbulence models are used to calculate the eddy viscosity (see Section~8.4).
+
+Combining Equations~\eqref{eq:13-16} and~\eqref{eq:13-17} for viscous and turbulent shear stresses and dividing Equation~\eqref{eq:13-15} by the density yields
+\begin{equation}
+  \frac{\tau_w}{\rho} = (\nu + \nu_t)\frac{\partial \bar{u}}{\partial y}
+  \label{eq:13-18}
+\end{equation}
+This equation is not very helpful in determining shear stress because neither the eddy viscosity nor the derivative of the mean velocity is easily determined. It is more practical to rely on the relationship between momentum thickness and shear stress expressed in Equations~\eqref{eq:13-2} and~\eqref{eq:13-3} to derive friction coefficient formulas.
+
+\section{Friction Coefficients for Turbulent Flow}
+
+\margintitle{Prandtl's semi-empirical formula}
+Some of the first theoretical formulas for friction coefficients were developed by Ludwig Prandtl and his research group in Göttingen, Germany. A number of these formulas are based on the power law velocity profile~\eqref{eq:13-14}, and we outline the procedure below.
+
+\margintitle{Momentum thickness}
+Initially, we follow the procedure from Section~12.3 and establish a relationship between boundary layer thickness $\delta$ and momentum thickness $\Theta$. To that effect, the power law $u/u_0 = \eta^{1/7}$ is substituted into the definition of the momentum thickness~(12.16)
+\begin{align}
+  \Theta &= \delta \int_0^1 \frac{u}{u_0}\left(1 - \frac{u}{u_0}\right)\mathrm{d}\eta = \delta \int_0^1 \eta^{1/7}\left[1 - \eta^{1/7}\right]\mathrm{d}\eta \nonumber \\
+  &= \delta \int_0^1 \left[\eta^{1/7} - \eta^{2/7}\right]\mathrm{d}\eta = \delta\left[\frac{7}{8}\eta^{8/7} - \frac{7}{9}\eta^{9/7}\right]_0^1 = \frac{7}{72}\delta
+  \label{eq:13-19}
+\end{align}
+
+Thus, the local skin friction coefficient from Equation~\eqref{eq:13-3} becomes:
+\begin{equation}
+  C_{f_x} = \frac{7}{36}\frac{\partial\delta}{\partial x}
+  \label{eq:13-20}
+\end{equation}
+
+With the chosen velocity profile, we cannot exploit Newton's shear stress formula, Equation~(6.27), because the $y$-derivative of $\eta^{1/7}$ does not exist at the wall ($y = \eta = 0$). Prandtl (1961a) circumvented this problem by utilizing a shear stress formula that Blasius (1913) had previously derived for turbulent flow in pipes.
+\begin{equation}
+  C_{f_x} = \frac{0.045}{Re_\delta^{1/4}}
+  \label{eq:13-21}
+\end{equation}
+
+Combining Equations~\eqref{eq:13-20} and~\eqref{eq:13-21} and expanding the Reynolds number based on boundary layer thickness $Re_\delta = u_0\delta/\nu$ results again in an ordinary differential equation for the boundary layer thickness:
+\begin{equation}
+  0.045\left(\frac{\nu}{u_0\delta}\right)^{1/4} - \frac{7}{36}\frac{\partial\delta}{\partial x} = 0
+  \label{eq:13-22}
+\end{equation}
+
+With the approach $\delta = C x^{4/5}$, a constant $C = 0.3707$ is derived, and turbulent boundary layer thickness and momentum thickness are given by
+\begin{equation}
+  \delta = 0.3707\frac{x}{Re_x^{1/5}} \qquad \text{and} \qquad \Theta = 0.036\frac{x}{Re_x^{1/5}}
+  \label{eq:13-23}
+\end{equation}
+
+Note that turbulent boundary layers grow much faster than laminar boundary layers: $x^{0.8}$ compared with $x^{0.5}$.
+
+The desired flat plate friction coefficient is derived from Equation~\eqref{eq:13-2} with $x = L$:
+\begin{equation}
+  C_F = \frac{0.0721}{Re^{1/5}} \qquad \text{(do not use for ships)}
+  \label{eq:13-24}
+\end{equation}
+
+This formula is not applicable to ships because the underlying Equation~\eqref{eq:13-21} for shear stress in pipes is not accurate enough for high Reynolds numbers.
+
+\margintitle{Prandtl--Schlichting formula}
+In a later paper, Prandtl (1961b) reported a flat plate friction formula which is based on the logarithmic overlap law velocity profile~\eqref{eq:13-11}. The momentum thickness was computed numerically for a set of Reynolds numbers and converted into a convenient regression formula.
+\begin{equation}
+  C_F = \frac{0.455}{\left[\log_{10}(Re)\right]^{2.58}} \qquad \text{Prandtl--Schlichting, } Re \le 10^9
+  \label{eq:13-25}
+\end{equation}
+Equation~\eqref{eq:13-25} is known as the Prandtl--Schlichting formula and widely used in fluid mechanics for cases with $Re \le 10^9$.
+
+\margintitle{Friction coefficient based on inner variables}
+White (2006) recommends the following flat plate friction formula for general use:
+\begin{equation}
+  C_F = \frac{0.523}{\left[\ln(0.06Re)\right]^2} \qquad \text{flat plate, turbulent flow}
+  \label{eq:13-26}
+\end{equation}
+It is based on an analysis of Spalding's formula for the inner region~\eqref{eq:13-9} by Kestin and Persen (1962).
+
+\margintitle{Summary}
+Dozens of these friction coefficient formulas have been developed over the past 100 years. A selection of friction coefficient curves is compared in Figure~\ref{fig:13-4}. They all lie within the band of available experimental data, and none of them may really claim it is better than the others. It is the engineer's responsibility to select a formula that fits the posed problem and range of Reynolds numbers.
+
+None of the formulas stated in this section is used for the evaluation of model test results. Figure~\ref{fig:13-4} also includes model--ship correlation lines, which are discussed in the following section.
+
+\setcounter{figure}{3}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig13-4-smooth-friction-coefficients}}
+  \caption{Flat plate friction coefficients for smooth surfaces}
+  \label{fig:13-4}
+\end{figure}
+
+\section{Model--Ship Correlation Lines}
+
+\margintitle{Importance of the friction coefficient}
+William Froude's successful method of predicting full scale resistance from model tests requires an accurate method to calculate the frictional resistance for model and full scale vessel (see Section~2.3.1). The frictional resistance is subtracted from the measured total resistance to determine the residual resistance coefficient $C_R$.
+\begin{equation}
+  C_R = C_{TM} - C_{FM} \qquad \text{(Froude)}
+  \label{eq:13-27}
+\end{equation}
+In the current recommended procedures of the ITTC, frictional resistance is augmented by a form factor $k$ to capture effects of the three-dimensional hull form. This method was originally proposed by Hughes (1954). Subtracting the augmented flat plate friction from the total resistance results in the wave resistance $C_W$.
+\begin{equation}
+  C_W = C_{TM} - (1 + k)C_{FM} \qquad \text{(ITTC)}
+  \label{eq:13-28}
+\end{equation}
+ITTC used to call the result residuary resistance, until its most recent 2017 edition of the recommended procedures. This latest convention mirrors physics more closely, because an accurate form factor will capture all viscous effects beyond the flat plate resistance.
+
+\margintitle{ITTC 1978 performance prediction method}
+The wave resistance coefficient $C_W$ is considered a function of the Froude number alone. Consequently, it is identical for model and full scale vessel. The full scale resistance is then reassembled using the wave resistance coefficient $C_W$, an augmented frictional resistance coefficient $(1 + k)C_{FS}$ for the full scale vessel, plus some smaller corrections. This is part of the ITTC 1978 performance prediction method (ITTC, 2017). Details are presented in Chapters~30 and~44.
+
+\margintitle{Model basins}
+In order to make full scale resistance predictions from model tests, Froude obtained a grant from the British Royal Navy to build a towing tank, which is a long water basin for testing ship models (Brown, 2006). He towed flat planks of up to 15.24~m length and plotted their resistance as a function of speed (Froude, 1872). Since flat plates have essentially no displacement, the measured resistance was taken as the frictional resistance. Froude's measurements were later cast into formula with the basic form of $R_F = c v_S^m S$. $S$ is the wetted surface and $c$ is a length and surface roughness dependent constant. The exponent $m$ approached a value of 1.83 for higher Reynolds numbers (Schoenherr, 1932).
+
+\margintitle{Schoenherr, ATTC line}
+Froude's work initiated the advent of model basins all over the world, and numerous researchers conducted similar tests in the late 19th and early 20th centuries. Schoenherr (1932) collected the results and added his own experiments. Subsequently, Schoenherr created a curve fit following an implicit function model suggested originally by von Kármán.
+\begin{equation}
+  0 = \frac{0.242}{\sqrt{Re}} - \log_{10}\left(Re\,C_{F_{ATTC}}\right) \qquad \text{Schoenherr, 1932}
+  \label{eq:13-29}
+\end{equation}
+In 1947, this friction line was adopted by the American Towing Tank Conference (ATTC) for use with Froude's method in the evaluation of ship model tests and henceforth called the ATTC line. Although the underlying data covers only Reynolds numbers up to about $Re < 5 \cdot 10^8$, it was applied to model and full scale vessels alike.
+
+\margintitle{ITTC 1957 model--ship correlation line}
+Equation~\eqref{eq:13-29} is awkward to use because it is implicit and nonlinear. Comparisons of results with geometrically similar models of different scales indicated that a steeper slope in the range of model Reynolds numbers would be desirable. After a long and sometimes contentious discussion of various proposed friction lines, the ITTC adopted the following model--ship correlation line (ITTC, 1957).
+\begin{equation}
+  C_F = C_{F_{ITTC}} = \frac{0.075}{\left[\log_{10}(Re) - 2\right]^2} \qquad \text{ITTC, 1957}
+  \tag{2.18}
+  \label{eq:2-18-b13}
+\end{equation}
+The ITTC 1957 line is a compromise for the specific purpose of making full scale predictions from model test results, and its physical foundation is weak. To cite from the ITTC's decision (Saunders et al., 1957):
+\begin{quote}
+In view of the above, the Conference decides that the line given by the formula [Equation~\eqref{eq:2-18-b13}] is adopted as the `ITTC 1957 model--ship correlation line,' it being clearly understood that this is regarded only as an interim solution to the problem for practical engineering purposes.
+\end{quote}
+
+\margintitle{Use in model tests}
+Chapters~29 and~30 explain in detail how the ITTC 1957 line is used in the evaluation of model tests and the prediction of full scale resistance.
+
+\margintitle{Possible improvements}
+Equation~\eqref{eq:2-18-b13} is an astonishingly simple solution to a very complicated problem. The `interim solution' has now been in use for more than 60 years. Research on turbulent boundary layers has progressed considerably, as summarized in Section~13.1. Several proposals for an improved model--ship correlation line have been made but none has been universally accepted yet. Grigson (2000) developed an algorithm for the flat plate friction coefficient considering a wake--log form of the velocity distribution in the boundary layer. The algorithm is fairly complex, but Grigson provides a simple modification to the ITTC 1957 line which represents the results of his algorithm quite nicely.
+\begin{equation}
+  C_F =
+  \begin{cases}
+    G_1(x_1)\,C_{F_{ITTC}} & \text{for } 1.5 \cdot 10^6 < Re < 2 \cdot 10^7 \\
+    G_2(x_2)\,C_{F_{ITTC}} & \text{for } 2 \cdot 10^7 \le Re < 6 \cdot 10^9
+  \end{cases}
+  \label{eq:13-30}
+\end{equation}
+The factors $G_1(x_1)$ and $G_2(x_2)$ are given as
+\begin{align}
+  G_1(x_1) &= 0.9335 + 0.147\,x_1^2 - 0.071\,x_1^3 \label{eq:13-31} \\
+           &\quad \text{with } x_1 = \log_{10}(Re) - 6.3 \nonumber \\
+  G_2(x_2) &= 1.0096 + 0.0456\,x_2 - 0.013944\,x_2^2 + 0.0019444\,x_2^3 \label{eq:13-32} \\
+           &\quad \text{with } x_2 = \log_{10}(Re) - 7.3 \nonumber
+\end{align}
+Grigson's friction line is also shown in Figure~\ref{fig:13-4}. The line is very similar to Equation~\eqref{eq:13-26} by White (2006), which is reassuring, since both are based on formulations of the boundary layer velocity profile in inner variables. So far however, the ITTC 1957 model--ship correlation line Equation~\eqref{eq:2-18-b13} is still the recommended formula for the evaluation of model test results.
+
+\section{Effect of Surface Roughness}
+
+\margintitle{Effect of surface roughness}
+The ITTC 1957 model--ship correlation line and the other $C_F$-formulas presented above are designed for hydraulically smooth plates. Hydraulically smooth means that surface roughness has no influence on the flow in the boundary layer. This is the case as long as surface imperfections do not penetrate through the viscous sublayer as illustrated in Figure~\ref{fig:13-5}(a). The dimensionless height of the bumps is smaller than $y^+ = y u_\tau/\nu = 5$. Surface imperfections which penetrate through the viscous sublayer into the buffer layer, i.e.\ bumps higher than $y^+ > 5$, the friction coefficient increases beyond the value for the smooth surface. This is known as the transitional regime depicted in Figure~\ref{fig:13-5}(b). In cases where the surface imperfections reach across the wall layer into the overlap layer, the frictional coefficient becomes independent of the Reynolds number $Re$. In this fully rough regime, the frictional coefficient is only a function of the relative height of the surface roughness (Figure~\ref{fig:13-5}(c)).
+
+\margintitle{Equivalent sand roughness}
+Defining the roughness of a surface is actually quite complicated. Surface imperfections may vary in size, form, and distribution. Different statistical parameters can be used to define the technical roughness $k_{\text{tech}}$. Often the measured surface profile is divided into smaller samples and a mean value is taken of the maximum surface imperfection heights in each sample. The concept of equivalent sand roughness $k_S$ is introduced in order to measure the effects of surface roughness independently of its shape and distribution. Imagine a surface completely covered with spheres of diameter $k_S$, as shown on the right in Figure~\ref{fig:13-6}. This can be achieved by covering a surface with a uniform grain, like you find on sandpaper.
+
+\setcounter{figure}{4}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig13-5-surface-roughness-types}}
+  \caption{Types of technical surface roughness and their effect on friction}
+  \label{fig:13-5}
+\end{figure}
+
+\setcounter{figure}{5}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\columnwidth]{\subfix{figure/fig13-6-equivalent-sand-roughness}}
+  \caption{Definition of equivalent sand roughness $k_S$}
+  \label{fig:13-6}
+\end{figure}
+
+For each technical roughness an equivalent sand roughness is found by comparing the frictional coefficients at high Reynolds numbers. To be more precise, the value of $k_S^+$ must be larger than 70 so that we are in the fully rough regime.
+\begin{equation}
+  k_S^+ = \frac{k_S u_\tau}{\nu} > 70 \qquad \text{fully rough regime}
+  \label{eq:13-33}
+\end{equation}
+Again, the friction velocity $u_\tau$ of Equation~\eqref{eq:13-5} is employed to define the Reynolds number $k_S^+$ based on the equivalent sand roughness as the reference length.
+
+The influence of surface roughness was extensively studied by Prandtl's research group in Göttingen. Nikuradse (1950) studied the flow in pipes with varying sand roughness. Based on his results, Prandtl and Schlichting (1961) developed a theoretical model for the flow over smooth and rough plates. Its details are beyond the scope of this book, but the interested reader may study Chapters~17 and~18 of Schlichting and Gersten (2003) for an up-to-date version. The theoretical model results in a set of implicit equations for the frictional coefficient $C_F$ of a plate as a function of the Reynolds number $Re$ and the relative surface roughness $k_S/L$.
+
+\setcounter{figure}{6}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig13-7-rough-plate-friction}}
+  \caption{Flat plate friction coefficient for turbulent flow and its dependency on Reynolds number and relative surface roughness $k_S/L$}
+  \label{fig:13-7}
+\end{figure}
+
+\margintitle{Friction coefficient for rough plates}
+Figure~\ref{fig:13-7} depicts the resulting friction coefficient curves. Some may recognize the similarity with the Moody chart which is used in the design of piping systems. For resistance predictions, ITTC recommends the use of an equivalent sand roughness for welded steel ship hulls of $k_S = 150 \cdot 10^{-6}\,\text{m}$. Thus, for a ship of length $L = 300\,\text{m}$, relative surface roughness would be $k_S/L = 2 \cdot 10^{-6}$. If we pick up the $C_F$-curve for $k_S/L = 2 \cdot 10^{-6}$ at the right side of the chart and follow it to lower Reynolds numbers (to the left), we see that the frictional coefficient is initially constant with $C_F = 2.3858 \cdot 10^{-3}$. Around $Re = 2 \cdot 10^9$ the $C_F$-curve starts to dip, and we enter the transitional regime where the surface roughness affects the viscous flow in the wall layer. Close to $Re = 10^8$ it merges with the curve for smooth plates.
+
+Two important conclusions can be drawn from the $C_F$-curves in Figure~\ref{fig:13-7}:
+\begin{itemize}
+  \item In the fully rough regime, the frictional resistance coefficient becomes independent of the Reynolds number. As a consequence, frictional resistance grows quadratic with speed for high Reynolds numbers and the higher the relative surface roughness $k_S/L$ the higher the final value of $C_F$.
+  \item A surface that is hydraulically smooth at low Reynolds numbers may show effects of surface roughness at high Reynolds numbers. A plate with relative roughness $k_S/L = 2 \cdot 10^{-5}$ shows almost no roughness effect at Reynolds number $Re = 10^7$ (model scale) whereas at $Re = 10^9$ (full scale) its friction coefficient is more than twice that of a smooth plate.
+\end{itemize}
+
+\margintitle{Technical versus equivalent sand roughness}
+Figure~\ref{fig:13-7} also features a set of dashed curves which deviate from the solid curves in the transitional regime. The dashed curves represent the friction coefficients for plates with technical roughness, i.e.\ plates roughened by randomly distributed surface imperfections. In contrast to the plates with uniform roughness, the dip in $C_F$-curves through the transitional regime is noticeably absent in experiments with plates with technical roughness $k_{\text{tech}}$. Therefore, more conservative resistance estimates are obtained for technical systems if the $C_F$-vales are taken from the dashed curves in the transitional regime.
+
+\margintitle{Approximation of fully rough $C_F$}
+In older editions of Schlichting's book on boundary layer theory, an approximation is provided for the flat plate friction coefficient in the fully rough regime. It seems to have been omitted in Schlichting and Gersten (2003) but is restated in White (2006).
+\begin{equation}
+  C_{F\,\text{rough}} = \left[1.89 + 1.62\log_{10}\left(\frac{L}{k_S}\right)\right]^{-2.5}
+  \label{eq:13-34}
+\end{equation}
+The values are shown as squares on the right-hand side of Figure~\ref{fig:13-7}. The estimates are fairly accurate for the relative roughness of ship hulls $k_S/L \approx 10^{-6}$.
+
+For comparison, the ITTC 1957 model--ship correlation line~\eqref{eq:2-18-b13} has been added to Figure~\ref{fig:13-7}. It emphasizes that the ITTC 1957 line predicts lower frictional coefficients at full scale than modern theory and experiments suggest.
+
+\margintitle{Roughness allowance}
+Towing tank models are built to be hydraulically smooth, but actual ship hulls do not satisfy this criterion. Therefore, we will augment the resistance curve for the full scale vessel by a roughness allowance $\Delta C_F$ (see Chapter~30, page~358).
+
+\margintitle{Keep the bow/leading edge smooth}
+Revisit the distribution of wall shear stress over the length of a plate in Figure~12.2. Although the specific graph is for laminar flow, the fact that wall shear stress is highest at the beginning of a plate or body and then declines also applies to turbulent boundary layers. High wall shear stress $\tau_w$, in turn, implies high friction velocity $u_\tau = \sqrt{\tau_w/\rho}$. With higher friction velocity the Reynolds number $k_S^+ = k_S u_\tau/\nu$ is more likely to exceed the limit for fully rough regime ($k_S^+ = 70$) at the beginning than at the end of a plate, i.e.\ the initial part of a plate may fall into the fully rough regime although the plate overall may not. Therefore, it is more important to smooth and clean the bow of a vessel or the leading edge of foil than their downstream parts.
+
+\section{Effect of Form}
+
+\margintitle{Thin plate versus ship}
+Evidently, ship hulls are not flat plates. An infinitely thin plate would not produce waves and would not have a wave resistance. However, an infinitely flat plate has no volume and, as a result, no buoyancy. Consequently, our imaginary thin ship would have a low resistance but could carry neither cargo nor its own weight.
+
+\margintitle{Varying external pressure}
+For flat plates we assumed that the exterior flow pressure is constant along the plate. Then, the exterior flow velocity $u_e$ is constant according to the Bernoulli equation. In the literature this is called a zero pressure gradient flow. The assumption of $p = \text{const.}$ allows us to eliminate the second term in Equation~(11.53) for the wall shear stress. Pressure varies over a three-dimensional, voluminous body, and the second term in Equation~(11.53) has to be retained. As a consequence, computation of shear stress and boundary layer thickness becomes significantly more complicated. The changes in exterior flow pressure affect the growth of the boundary layer thickness and the actual shear stress distribution. In addition, the boundary layer pushes the exterior flow away from the body: the displacement effect. We will revisit this problem in Chapter~18, after we have learned more about the pressure distribution in exterior flows.
+
+\section{Estimating Frictional Resistance}
+
+\margintitle{Frictional resistance}
+Frictional resistance $R_F$ is the integral of the shear stress vectors over the wetted surface of the ship hull. Especially for ships at lower speeds, $R_F$ is by far the largest resistance component. Although the ITTC 1957 model--ship correlation line~\eqref{eq:2-18-b13} is technically not an accurate friction line, it is widely used in estimates of the frictional resistance of ships.
+
+\margintitle{Reynolds number}
+First, the Reynolds number $Re$ needs to be computed:
+\begin{equation}
+  Re = \frac{v_S\,L_{OS}}{\nu}
+  \label{eq:13-35}
+\end{equation}
+As input, we require ship speed $v_S$, length over wetted surface $L_{OS}$, and the kinematic viscosity $\nu$. The kinematic viscosity $\nu$ is the ratio of dynamic viscosity and density. For example, let us compute the frictional resistance for a ship of $212\,\text{m}$ length over wetted surface sailing at $20\,\text{knots}$. It is standard practice to make resistance predictions for salt water at temperature $15\,^{\circ}\text{C}$.
+
+\margintitle{Unit conversion}
+Obviously, the speed has to be converted into suitable SI-units first. $1\,\text{knot}$ is equivalent to the speed of $1\text{ international nautical mile}$ per hour. A `knot' is not an official SI-unit but its usage is allowed (BIPM, 2006). Conversion into meter per second is obtained with the following factor:
+\begin{equation}
+  1\,\text{kn} = \frac{1\text{ international nautical mile}}{1\text{ hour}} = \frac{1852.0\,\text{m}}{3600.0\,\text{s}} = 0.5144\bar{4}\,\frac{\text{m}}{\text{s}}
+  \label{eq:13-36}
+\end{equation}
+Using an abbreviated value of $0.51444$ is sufficiently accurate. Therefore, our ship speed of $20\,\text{kn}$ is equivalent to
+\[
+  20\,\text{kn} = 20 \cdot 0.51444\,\text{m/s} = 10.289\,\text{m/s}
+\]
+Using the kinematic viscosity value of $1.1892 \cdot 10^{-6}\,\text{m}^2/\text{s}$ for seawater at temperature 15 degree Celsius (ITTC, 2011), the Reynolds number in our example is
+\[
+  Re = \frac{10.289\,\text{m/s} \cdot 212\,\text{m}}{1.1892 \cdot 10^{-6}\,\text{m}^2/\text{s}} = 1\,834\,231\,416.1
+\]
+Reynolds numbers for full scale ships are very high, typically in the range of $10^8$ to $10^{10}$. When you compute the frictional resistance coefficient according to the 1957 model--ship correlation line~\eqref{eq:2-18-b13}, make sure you use the common logarithm function with base 10 and \emph{not} the natural logarithm.\footnote{Unfortunately, the natural logarithm is named \texttt{log()} in many programming languages. Logarithm functions with base 10 are often accessible as \texttt{log10()}.}
+\[
+  C_F = \frac{0.075}{\big(\log_{10}(1834231416.1) - 2\big)^2} = 1.4216 \cdot 10^{-3}
+\]
+This value is valid only for a hydraulically smooth surface.
+
+The frictional resistance itself will be
+\begin{align*}
+  R_F &= \frac{\rho}{2} v_S^2\,S\,C_F \\
+      &= \frac{1026.021\,\text{kg}\,\text{m}^{-3}}{2} \left(10.289\,\text{m}\,\text{s}^{-1}\right)^2 5000\,\text{m}^2 \cdot 1.4216 \cdot 10^{-3} \\
+      &= 386\,026\,\frac{\text{kg}\,\text{m}}{\text{s}^2} = 386\,026\,\text{N} = 386.03\,\text{kN}
+\end{align*}
+The frictional resistance component is the only part of the resistance for which we have such a simple procedure. Other components, like the viscous pressure resistance and the wave resistance, require model test results or the numerical solution of the fundamental equations. We will come back to these resistance components in Chapters~18 and~25, respectively.
+
+\subsection*{References}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+BIPM (2006). \emph{The international system of units (SI)}. The International Bureau of Weights and Measures (BIPM), Sèvres, France, eigth edition.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Blasius, H. (1913). \emph{Das Ähnlichkeitsgesetz bei Reibungsvorgängen in Flüssigkeiten: über den Gültigkeitsbereich der beiden Ähnlichkeitsgesetze in der Hydraulik, volume 131 of Mitteilungen über Forschungsarbeiten auf dem Gebiete des Ingenieurwesens, insbesondere der Technischen Hochschulen}. VDI-Verlag Berlin.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Brown, D. (2006). \emph{The way of a ship in the midst of the sea -- The life and work of William Froude}. Periscope Publishing Ltd.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Coles, D. (1956). The law of the wake in turbulent boundary layer. \emph{Journal of Fluid Mechanics}, 1(2):191--226.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Froude, W. (1872). Experiments on surface-friction experienced by a plane moving through water. Read before the British Association for the Advancement of Science at Brighton. Published in \emph{The Papers of William Froude}, A.D. Duckworth, The Institution of Naval Architects, London, United Kingdom, pp. 138--147, 1955.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Grigson, C. (1993). An accurate smooth friction line for use in performance prediction. In \emph{Transactions of The Royal Institution of Naval Architects (RINA)}, volume 135, pages 149--162. The Royal Institution of Naval Architects.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Grigson, C. (2000). A planar friction algorithm and its use in analysing hull resistance. In \emph{Transactions of The Royal Institution of Naval Architects (RINA)}, volume 142, pages 76--115. The Royal Institution of Naval Architects.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Guo, J. (1998). \emph{Turbulent velocity profiles in clear water and sediment-laden flows}. PhD thesis, Colorado State University, Department of Civil Engineering, Fort Collins, CO.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Guo, J., Julien, P., and Meroney, R. (2005). Modified log--wake law for zero-pressure-gradient turbulent boundary layers. \emph{Journal of Hydraulic Research}, 43(4):421--430.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Hinze, J. (1975). \emph{Turbulence}. McGraw-Hill, New York, NY.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent\sloppy
+Hughes, G. (1954). Friction and form resistance in turbulent flow, and a proposed formulation for use in model and ship correlation. \emph{RINA Transactions and Annual Report}, 96(4):314--376. \url{doi:10.3940/rina.trans.1954.16}.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+ITTC (1957). \emph{8\textsuperscript{th} International Towing Tank Conference}, Madrid Spain. ITTC. Available at www.ittc.info.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+ITTC (2011). \emph{Fresh water and seawater properties}. International Towing Tank Conference, Recommended Procedures and Guidelines 7.5-02-01-03. Revision 2.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+ITTC (2017). \emph{1978 ITTC performance prediction method}. International Towing Tank Conference, Recommended Procedures and Guidelines 7.5-02-03-01.4. Revision 4.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Kestin, J. and Persen, L. (1962). Application of Schmidt's, method to the calculation of Spalding's function and of the skin-friction coefficient in turbulent flow. \emph{Int. Journal of Heat and Mass Transfer}, 5(3--4):143--152.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Klebanoff, P. (1955). Characteristics of turbulence in a boundary layer with zero pressure gradient. NACA Technical Report 1247, National Advisory Committee for Aeronautics.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Marusic, I., Hutchins, N., and Mathis, R. (2009). High Reynolds number effects in wall turbulence. In \emph{Sixth International Symposium on Turbulence and Shear Flow Phenomena}, pages 993--1002, Seoul, Korea.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Metzger, M., McKeon, J., and Holmes, H. (2007). The near-neutral atmospheric surface layer: turbulence and non-stationarity. \emph{Philosophical Transactions of the Royal Society of London A}, 365:859--876.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Monkewitz, P., Chauhan, K., and Nagib, H. (2007). Self-consistent high-Reynolds-number asymptotics for zero-pressure-gradient turbulent boundary layers. \emph{Physics of Fluids}, 19(115101).\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Nikuradse, J. (1950). Laws of flow in rough pipes. Technical Memorandum TM 1292, National Advisory Committee for Aeronautics (NACA). Translation of Strömungsgesetze in rauhen Rohren, published in 1933 as VDI Forschungsheft 361, Beilage zu Forschung auf dem Gebiet des Ingenieurwesens, Ausgabe B, Band 4, Juli/August.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent\sloppy
+Österlund, J. (1999). \emph{Experimental studies of zero pressure-gradient turbulent boundary layer flow}. PhD thesis, Royal Institute of Technology, Department of Mechanics, Stockholm, Sweden. ISRN KTH\slash MEK\slash TR--99\slash 16--SE.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Österlund, J., Johansson, A., Nagib, H., and Hites, M. (1999). Wall shear stress measurements in high Reynolds number boundary layers from two facilities. In \emph{30\textsuperscript{th} AIAA Fluid Dynamics Conference}, Norfolk, VA. American Institute of Aeronautics and Astronautics. AIAA 99-3814.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Prandtl, L. (1961a). Über den Reibungswiderstand strömender Luft. In Tollmien, W., Schlichting, H., and Görtler, H., editors, \emph{Gesammelte Abhandlungen zur angewandten Hydro- und Aerodynamik}, volume 2, pages 620--626. Springer Verlag, Berlin, Heidelberg. Original published in 1927 as Ergebnisse der Aerodynamischen Versuchsanstalt zu Göttingen, Oldenbourg München-Berlin, III. Lief., S.1--5.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Prandtl, L. (1961b). Zur turbulenten Strömung in Rohren und längs Platten. In Tollmien, W., Schlichting, H., and Görtler, H., editors, \emph{Gesammelte Abhandlungen zur angewandten Hydro- und Aerodynamik}, volume 2, pages 632--648. Springer Verlag, Berlin, Heidelberg. Original published in 1932 as Ergebnisse der Aerodynamischen Versuchsanstalt zu Göttingen, Oldenbourg München-Berlin, IV. Lief., S.18--29.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Prandtl, L. and Schlichting, H. (1961). Das Widerstandsgesetz rauher Platten. In Tollmien, W., Schlichting, H., and Görtler, H., editors, \emph{Gesammelte Abhandlungen zur angewandten Hydro- und Aerodynamik}, volume 2, pages 649--662. Springer Verlag, Berlin, Heidelberg. Original published 1934 in Werft, Reederei, Hafen 15. Jg., S.1--4.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Reynolds, O. (1895). On the dynamical theory of incompressible, viscous fluids and the determination of the criterion. \emph{Philosophical Transactions of the Royal Society London. A}, 186:123--164.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Saunders, H., Walker, W., and Mazarredo, I. (1957). Concluding technical session. In \emph{8\textsuperscript{th} International Towing Tank Conference}, pages 323--332, Madrid Spain. ITTC.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Schlichting, H. and Gersten, K. (2003). \emph{Boundary-layer theory}. Springer-Verlag, Berlin, Heidelberg, New York, eigth edition. Corrected printing.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Schoenherr, K. (1932). Resistance of flat surfaces moving through a fluid. \emph{SNAME Transactions}, 40:279--313.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Spalding, D. (1961). A single formula for the law of the wall. \emph{Journal of Applied Mechanics}, 28(3):455--458. doi:10.1115/1.3641728.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+von Kármán, T. (1931). Mechanical similitude and turbulence. Technical Memorandum 611, National Advisory Committee for Aeronautics.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+White, F. (2006). \emph{Viscous fluid flow}. McGraw-Hill, New York, NY, third edition.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Young, A. (1989). \emph{Boundary layers}. AIAA Education Series. American Institute of Aeronautics and Astronautics (AIAA), Washington, DC.\par}
+
+\section*{Self Study Problems}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item State and describe the regions and layers in a turbulent boundary layer.
+  \item Download a velocity profile from Österlund's data sets, available at \url{http://www.mech.kth.se/~jens/zpg/}. Plot the data in outer and inner scaling (see Figure~\ref{fig:13-2}). Add the power law profile Equation~\eqref{eq:13-14} and compare!
+  \item Explain why surface roughness at the bow is more detrimental to its drag than roughness at the stern.
+  \item Repeat the estimate of frictional resistance from Section~13.7 for the speeds $10\,\text{kn}$ and $15\,\text{kn}$.
+  \item Repeat the estimate of the frictional resistance from Section~13.7 for the speeds $10\,\text{kn}$, $15\,\text{kn}$, and $20\,\text{kn}$ with the friction formula~\eqref{eq:13-26}. Compare the results with those from the text and previous problem.
+\end{enumerate}
+
+\end{document}

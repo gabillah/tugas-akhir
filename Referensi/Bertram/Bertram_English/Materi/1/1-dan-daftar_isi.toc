@@ -1,0 +1,10 @@
+\contentsline {chapter}{DAFTAR ISI}{i}{section*.1}%
+\contentsline {chapter}{\numberline {1}Main dimensions and main ratios}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1.}The ship's length}{2}{section.1.1}%
+\contentsline {section}{\numberline {1.2.}Ship's width and stability}{6}{section.1.2}%
+\contentsline {section}{\numberline {1.3.}Depth, draught and freeboard}{14}{section.1.3}%
+\contentsline {section}{\numberline {1.4.}Block coefficient and prismatic coefficient}{28}{section.1.4}%
+\contentsline {section}{\numberline {1.5.}Midship section area coefficient and midship section design}{30}{section.1.5}%
+\contentsline {section}{\numberline {1.6.}Waterplane area coefficient}{35}{section.1.6}%
+\contentsline {section}{\numberline {1.7.}The design equation}{37}{section.1.7}%
+\contentsline {section}{\numberline {1.8.}References}{38}{section.1.8}%

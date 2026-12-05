@@ -1,0 +1,372 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{24}
+\babSetup
+
+\setcounter{chapter}{23}
+\chapter{Energi Gelombang dan Perambatan Gelombang}
+\hdrBab{24}
+
+Bab sebelumnya membahas kinematika gelombang serta distribusi kecepatan partikel gelombang, percepatan, dan tekanan dinamis di sepanjang kolom air di bawah gelombang berpuncak panjang. Dalam bab ini, kita akan menggunakan hasil-hasil tersebut untuk mendefinisikan energi yang terkandung dalam gelombang reguler serta bagaimana gelombang beserta energinya merambat. Hasil tersebut akan menjadi dasar bagi pembahasan singkat mengenai tahanan gelombang kapal pada bab berikutnya.
+
+\section*{Tujuan Pembelajaran}
+Pada akhir bab ini mahasiswa diharapkan mampu:
+\begin{itemize}[leftmargin=1.8em, itemsep=3pt]
+  \item membedakan antara energi kinetik dan energi potensial gelombang
+  \item menjelaskan dan mendiskusikan bagaimana energi gelombang merambat
+  \item menghitung kecepatan grup dan kerapatan energi gelombang
+\end{itemize}
+
+\section{Perambatan Gelombang}
+
+\margintitle{Elevasi gelombang}
+Selama selang waktu satu periode gelombang $T$, suatu gelombang menempuh jarak sejauh satu panjang gelombang $L_w$. Hubungan ini telah kita gunakan untuk mendefinisikan kecepatan fase $c = \omega/k$ pada Persamaan~(19.5). Lihat juga Subbab~22.2. Gambar~\ref{fig:24-1} memperlihatkan suatu gelombang pada 13 titik waktu selama satu periode gelombang ($\omega t \in [0, 2\pi]$). Puncak gelombang, yang ditandai dengan segitiga kecil $\triangledown$, merambat tepat sejauh satu panjang gelombang dari $kx = 0$ ke $kx = 2\pi$.
+
+\margintitle{Partikel air}
+Penting untuk dipahami bahwa yang merambat adalah elevasi gelombang, bukan partikel airnya. Di bagian tengah Gambar~\ref{fig:24-1} pada $kx = 2\pi$, sebuah partikel (titik kecil) diamati selama satu periode gelombang. Secara rata-rata, partikel tersebut tetap berada pada posisi yang sama. Simpangan horizontal dan vertikalnya sama dengan amplitudo gelombang $\pm\zeta_a$. Jika diamati lebih cermat, Anda akan melihat bahwa titik yang menandai partikel air tidak selalu berada tepat pada kontur gelombang yang digambarkan. Hal ini paling tampak jelas pada lokasi simpangan horizontal maksimum. Ketidaksesuaian yang tampak tersebut merupakan konsekuensi dari linearisasi kondisi batas permukaan bebas. Elevasi gelombang harmonik $\zeta = \zeta_a \cos(kx - \omega t)$ hanya benar-benar berlaku untuk amplitudo gelombang yang sangat kecil, atau lebih tepatnya apabila $2\zeta_a/L_w \ll 1$.
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig24-1-wave-propagation-particle}}
+  \caption{Perambatan profil gelombang dan pergerakan sebuah partikel air selama satu periode gelombang}
+  \label{fig:24-1}
+\end{figure}
+
+\margintitle{Transpor massa pada gelombang curam}
+Semakin besar kecuraman gelombang $H/L_w$, semakin kurang akurat profil gelombang sinusoidal tersebut. Sebagaimana telah disinggung sebelumnya, pada gelombang yang curam lintasan partikel tidak lagi berupa kurva tertutup, dan terjadi transpor massa yang lambat tetapi kontinu searah perambatan gelombang.
+
+\margintitle{Pengaruh kedalaman air terbatas}
+Begitu kedalaman air $h$ kurang dari setengah panjang gelombang, dasar laut mulai memengaruhi cara gelombang merambat. Pernahkah Anda bertanya mengapa gelombang selalu bergulung menuju pantai dengan puncak dan lembahnya sejajar dengan garis pantai? Ketika suatu gelombang bergerak dari perairan yang lebih dalam menuju perairan yang lebih dangkal, panjang gelombangnya menjadi semakin pendek. Gambar~\ref{fig:24-2} menunjukkan panjang gelombang $L_w$ sebagai fungsi kedalaman air $h$ untuk beberapa pilihan periode gelombang $T$. Panjang gelombang tetap konstan di perairan dalam ketika $2h > L_w$.
+
+Berkurangnya panjang gelombang menyebabkan bilangan gelombang $k$ meningkat. Akibatnya, kecepatan fase gelombang $c = \omega/k$ harus menurun, yakni gelombang melambat saat memasuki perairan yang lebih dangkal. Gambar~\ref{fig:24-3} memperlihatkan gelombang yang mendekati pantai. Lebih jauh di lepas pantai, pada perairan yang lebih dalam, gelombang bergerak mengikuti arah angin dominan. Pada gambar tersebut, gelombang merambat membentuk sudut miring terhadap pantai. Bagian gelombang yang lebih dekat ke pantai akan lebih dahulu terpengaruh oleh berkurangnya kedalaman air. Bagian tersebut akan melambat sementara bagian yang lebih jauh di lepas pantai masih bergerak dengan kecepatan fase semula. Perbedaan kecepatan fase ini menyebabkan gelombang membelok hingga akhirnya puncak gelombangnya menjadi sejajar dengan garis pantai. Saat terus mendekati pantai, bagian depan gelombang terus melambat. Gelombang menjadi semakin tinggi dan semakin curam, dan pada akhirnya akan pecah apabila kecuramannya melampaui $H/L_w > 1/7$ (Michell, 1893).
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig24-2-wavelength-vs-depth}}
+  \caption{Panjang gelombang $L_w$ sebagai fungsi kedalaman air $h$ untuk periode gelombang $T$ konstan}
+  \label{fig:24-2}
+\end{figure}
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig24-3-decreasing-depth-refraction}}
+  \caption{Pengaruh kedalaman air $h$ yang berkurang secara bertahap terhadap perambatan dan arah gelombang}
+  \label{fig:24-3}
+\end{figure}
+
+\section{Energi Gelombang}
+
+Siapa pun yang pernah berlayar menembus badai di laut atau menyaksikan ombak menghantam dinding penahan laut tentu pernah merasakan secara langsung daya rusak gelombang. Bahkan, gelombang membawa energi sedemikian besar sehingga menjadi salah satu sumber energi terbarukan yang potensial. Bureau of Ocean Energy Management menyatakan pada laman webnya (\url{https://www.boem.gov/Ocean-Wave-Energy/}) bahwa di Amerika Serikat saja, daya gelombang yang dapat dimanfaatkan di sepanjang tepi paparan benua AS mencapai lebih dari 1000~TWh/tahun (tera-watt jam per tahun), yang cukup untuk memasok listrik jutaan rumah.
+
+\margintitle{Kontribusi terhadap energi gelombang}
+Gelombang mengandung dua bentuk energi:
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=4pt]
+  \item Energi kinetik: Pada bab sebelumnya kita telah membahas gerak partikel air dalam gelombang. Jelas bahwa apabila suatu massa fluida bergerak, fluida tersebut memiliki energi kinetik.
+  \item Energi potensial: Permukaan air pada suatu titik tertentu bergerak naik dan turun dengan cara yang mirip seperti gerak massa yang digantung pada pegas. Ketika puncak gelombang melintas, elemen-elemen fluida harus diangkat di atas kondisi kesetimbangannya. Usaha yang diperlukan dan dilakukan oleh aliran tersebut diubah menjadi energi potensial dalam medan gravitasi.
+\end{enumerate}
+
+Di bawah ini, kedua bentuk energi tersebut dihitung dan, seperti sebelumnya, diasumsikan bahwa gelombang bersifat reguler serta kecuraman gelombangnya cukup kecil untuk menerapkan teori gelombang linier.
+
+\subsection{Energi kinetik gelombang}
+
+\margintitle{Energi kinetik}
+Gambar~\ref{fig:24-4} memperlihatkan sepotong volume laut $V$ yang memiliki panjang satu panjang gelombang $L_w$, lebar $b$ pada arah-$y$, dan membentang dari dasar laut pada $z = -h$ hingga permukaan air tenang $z = 0$. Gelombang merambat pada arah-$x$ dan puncak gelombangnya sejajar dengan sumbu-$y$ (gelombang berpuncak panjang). Volume ini dipotong menjadi volume-volume kecil $\mathrm{d}V$ berukuran
+\begin{equation}
+  \mathrm{d}V = \mathrm{d}x\,\mathrm{d}z\,b
+  \label{eq:24-1}
+\end{equation}
+
+Energi kinetik yang terkandung dalam volume $\mathrm{d}V$ adalah
+\begin{equation}
+  \mathrm{d}E_{\text{kin}} = \frac{1}{2}\,\rho\,|\underline{v}|^2\,\mathrm{d}V
+  \label{eq:24-2}
+\end{equation}
+
+\setcounter{figure}{3}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig24-4-kinetic-energy-control-volume}}
+  \caption{Energi kinetik $E_{\text{kin}}$ dalam volume kendali $V$ yang membentang sepanjang satu panjang gelombang $L_w$ pada arah-$x$}
+  \label{fig:24-4}
+\end{figure}
+
+Tentu saja, energi kinetik total dalam ruang fluida $V$ diperoleh dengan mengintegralkan $\mathrm{d}E_{\text{kin}}$ terhadap seluruh volume.
+\begin{equation}
+  E_{\text{kin}} = \int\limits_{V} \frac{1}{2}\,\rho\,|\underline{v}|^2\,\mathrm{d}V
+  \label{eq:24-3}
+\end{equation}
+
+Karena aliran bersifat planar pada bidang $x$-$z$, integral volume tersebut menyusut menjadi integral 2D terhadap panjang gelombang dan kedalaman air. Komponen-komponen vektor kecepatan $\underline{v}^T = (u, w)$ diberikan oleh Persamaan~(23.12) dan (23.13).
+\begin{align}
+  E_{\text{kin}} &= \frac{1}{2}\,\rho\,b \int\limits_{-h}^{0}\int\limits_{0}^{L_w} \left(u^2 + w^2\right) \mathrm{d}x\mathrm{d}z \nonumber \\
+  &= \frac{1}{2}\,\rho\,b \left(\frac{\zeta_a \omega}{\sinh(kh)}\right)^2 \int\limits_{-h}^{0}\int\limits_{0}^{L_w} \bigl[\cosh^2(kz + kh)\cos^2(\theta) \nonumber \\
+  &\qquad\qquad\qquad\qquad\qquad + \sinh^2(kz + kh)\sin^2(\theta)\bigr]\,\mathrm{d}x\mathrm{d}z
+  \label{eq:24-4}
+\end{align}
+
+\margintitle{Penyederhanaan integran}
+Sebagai langkah awal, integran disederhanakan menggunakan identitas-identitas berikut untuk fungsi kosinus hiperbolik dan sinus hiperbolik.
+\[
+  \cosh(\alpha) = \frac{1}{2}\left(\mathrm{e}^{\alpha} + \mathrm{e}^{-\alpha}\right) \qquad \text{dan} \qquad \sinh(\alpha) = \frac{1}{2}\left(\mathrm{e}^{\alpha} - \mathrm{e}^{-\alpha}\right)
+\]
+yang darinya diperoleh hubungan
+\[
+  \cosh^2(\alpha) = \frac{1}{4}\left(\mathrm{e}^{2\alpha} + \mathrm{e}^{-2\alpha} + 2\right) \qquad \text{dan} \qquad \sinh^2(\alpha) = \frac{1}{4}\left(\mathrm{e}^{2\alpha} + \mathrm{e}^{-2\alpha} - 2\right)
+\]
+
+Dengan menetapkan $\alpha = kz + kh$, integran pada Persamaan~\eqref{eq:24-4} menjadi
+\begin{align*}
+  &\cosh^2(\alpha)\cos^2(\theta) + \sinh^2(\alpha)\sin^2(\theta) \\
+  &\qquad = \frac{1}{4}\left[\left(\mathrm{e}^{2\alpha} + \mathrm{e}^{-2\alpha} + 2\right)\cos^2(\theta) + \left(\mathrm{e}^{2\alpha} + \mathrm{e}^{-2\alpha} - 2\right)\sin^2(\theta)\right] \\
+  &\qquad = \frac{1}{4}\left[\left(\mathrm{e}^{2\alpha} + \mathrm{e}^{-2\alpha}\right)\left(\cos^2(\theta) + \sin^2(\theta)\right) + 2\left(\cos^2(\theta) - \sin^2(\theta)\right)\right] \\
+  &\qquad = \frac{1}{4}\left[\left(\mathrm{e}^{2\alpha} + \mathrm{e}^{-2\alpha}\right) + 2\left(\cos^2(\theta) - \sin^2(\theta)\right)\right]
+\end{align*}
+
+Untuk bagian kedua, kita menggunakan identitas $1 = \cos^2(\theta) + \sin^2(\theta)$.
+
+Lebih lanjut, dengan $\cos(2\theta) = \cos^2(\theta) - \sin^2(\theta)$ akhirnya diperoleh bentuk integran yang jauh lebih sederhana:
+\begin{align}
+  &\cosh^2(\alpha)\cos^2(\theta) + \sinh^2(\alpha)\sin^2(\theta) \nonumber \\
+  &\qquad\qquad = \frac{1}{2}\Bigl[\cosh(2kz + 2kh) + \cos(2kx - 2\omega t)\Bigr]
+  \label{eq:24-5}
+\end{align}
+
+Ekspresi ini menyatakan kuadrat magnitudo kecepatan $|\underline{v}|$ sebagai fungsi dari $x$ dan $z$.
+
+\margintitle{Integrasi}
+Persamaan~\eqref{eq:24-4} dituliskan kembali berdasarkan hasil~\eqref{eq:24-5}:
+\begin{align}
+  E_{\text{kin}} &= \rho\,b \left(\frac{\zeta_a \omega}{\sinh(kh)}\right)^2 \left\{\int\limits_{-h}^{0}\int\limits_{0}^{L_w} \cosh(2kz + 2kh)\,\mathrm{d}x\mathrm{d}z \right. \nonumber \\
+  &\qquad\qquad\qquad\qquad\qquad \left. + \int\limits_{-h}^{0}\int\limits_{0}^{L_w} \cos(2kx - 2\omega t)\,\mathrm{d}x\mathrm{d}z\right\}
+  \label{eq:24-6}
+\end{align}
+
+Kedua integral yang tersisa memiliki bentuk standar.
+
+Integran pada integral pertama dalam Persamaan~\eqref{eq:24-6} tidak bergantung pada $x$. Integrasi terhadap $x$ cukup menghasilkan faktor satu panjang gelombang sehingga integralnya menjadi:
+\begin{align}
+  \int\limits_{-h}^{0}\int\limits_{0}^{L_w} \cosh(2kz + 2kh)\,\mathrm{d}x\mathrm{d}z &= L_w \int\limits_{-h}^{0} \cosh(2kz + 2kh)\,\mathrm{d}z \nonumber \\
+  &= L_w \left[\frac{1}{2k}\sinh(2kz + 2kh)\right]_{-h}^{0} \label{eq:24-7} \\
+  &= \frac{L_w}{2k}\sinh(2kh) \nonumber
+\end{align}
+
+Integran kedua dalam Persamaan~\eqref{eq:24-6} hanya merupakan fungsi dari $x$ dan waktu $t$. Integrasi terhadap kedalaman air menghasilkan faktor $h$. Namun, integral yang tersisa sepanjang satu panjang gelombang bernilai nol.
+\begin{align}
+  \int\limits_{-h}^{0}\int\limits_{0}^{L_w} \cos(2kx - 2\omega t)\,\mathrm{d}x\mathrm{d}z &= h \int\limits_{0}^{L_w} \cos(2kx - 2\omega t)\,\mathrm{d}x = h \left[\frac{\sin(2kx - 2\omega t)}{2k}\right]_{0}^{L_w} \nonumber \\
+  &= h \left[\frac{\sin(2kx)\cos(2\omega t) - \cos(2kx)\sin(2\omega t)}{2k}\right]_{0}^{L_w} \label{eq:24-8} \\
+  &= 0 \nonumber
+\end{align}
+
+\margintitle{Energi kinetik dalam volume kendali $V$}
+Dengan hasil dari Persamaan~\eqref{eq:24-7} dan \eqref{eq:24-8}, dari Persamaan~\eqref{eq:24-4} kita memperoleh energi kinetik gelombang dalam volume kendali $V$:
+\[
+  E_{\text{kin}} = \rho\,b\,L_w \left(\frac{\zeta_a \omega}{2\sinh(kh)}\right)^2 \frac{1}{2k}\sinh(2kh)
+\]
+
+Dengan memanfaatkan hubungan $\sinh(2kh) = 2\sinh(kh)\cosh(kh)$, diperoleh
+\begin{equation}
+  E_{\text{kin}} = \frac{1}{4}\,\rho\,b\,L_w\,\zeta_a^2 \left(\frac{\omega^2 \cosh(kh)}{k \sinh(kh)}\right)
+  \label{eq:24-9}
+\end{equation}
+
+Rasio antara kosinus hiperbolik dan sinus hiperbolik ekuivalen dengan kebalikan tangen hiperbolik:
+\begin{equation}
+  \frac{\cosh(kh)}{\sinh(kh)} = \frac{1}{\tanh(kh)}
+  \label{eq:24-10}
+\end{equation}
+
+Ekspresi yang dihasilkan dapat disederhanakan berdasarkan hubungan dispersi~(22.41).
+\begin{equation}
+  \frac{\omega^2}{k\tanh(kh)} = g
+  \label{eq:24-11}
+\end{equation}
+
+Dengan demikian, energi kinetik yang terkandung dalam volume kendali $V$ adalah
+\begin{equation}
+  E_{\text{kin}} = \frac{1}{4}\,\rho\,g\,\zeta_a^2\,b\,L_w
+  \label{eq:24-12}
+\end{equation}
+
+\margintitle{Kerapatan energi kinetik gelombang}
+Energi kinetik per satuan luas permukaan laut dikenal sebagai kerapatan energi kinetik gelombang. Kita membagi Persamaan~\eqref{eq:24-12} dengan luas permukaan bebas $b\,L_w$.
+\begin{equation}
+  \overline{E}_{\text{kin}} = \frac{E_{\text{kin}}}{b\,L_w} = \frac{1}{4}\,\rho\,g\,\zeta_a^2
+  \label{eq:24-13}
+\end{equation}
+
+Perhatikan bahwa kerapatan energi tersebut tidak bergantung pada kedalaman air maupun frekuensi gelombang. Besaran ini semata-mata merupakan fungsi kuadrat dari amplitudo gelombang.
+
+\subsection{Energi potensial gelombang}
+
+\margintitle{Energi potensial}
+Energi potensial dalam medan gravitasi ditentukan oleh percepatan gravitasi, ketinggian di atas bidang acuan (datum), dan massa benda. Saat menghitung energi potensial gelombang, kita meninjau usaha yang dilakukan ketika suatu volume air diangkat di atas permukaan air tenang. Gambar~\ref{fig:24-5} menunjukkan sepotong permukaan bebas. Kita meninjau volume kecil $\mathrm{d}V$ dengan panjang $\mathrm{d}x$, lebar $b$, dan tinggi sama dengan elevasi gelombang lokal $\zeta$. Massanya adalah
+\begin{equation}
+  \mathrm{d}m = \rho\,\mathrm{d}V = \rho\,b\,\zeta\,\mathrm{d}x
+  \label{eq:24-14}
+\end{equation}
+
+\setcounter{figure}{4}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig24-5-potential-energy-element}}
+  \caption{Perubahan energi potensial $E_{\text{pot}}$ ketika suatu elemen fluida diangkat di atas permukaan air tenang}
+  \label{fig:24-5}
+\end{figure}
+
+Pusat elemen massa $\mathrm{d}m$ terangkat di atas permukaan air tenang setinggi setengah dari tingginya. Usaha yang diperlukan untuk pengangkatan tersebut sama dengan perubahan energi potensial.
+\begin{equation}
+  \mathrm{d}E_{\text{pot}} = g\,\frac{\zeta}{2}\,\mathrm{d}m = \frac{1}{2}\,\rho\,g\,b\,\zeta^2\,\mathrm{d}x
+  \label{eq:24-15}
+\end{equation}
+
+Usaha yang sama juga harus dilakukan untuk menekan permukaan bebas ke bawah. Di luar rentang elevasi gelombang yang merambat, distribusi massa keseluruhan tetap tidak berubah dan air memenuhi volume kendali. Oleh karena itu, perubahan energi potensial hanya terjadi pada permukaan bebas.
+
+\margintitle{Energi potensial gelombang}
+Kita mengintegralkan Persamaan~\eqref{eq:24-15} sepanjang satu panjang gelombang $x \in [0, L_w]$.
+\begin{align}
+  E_{\text{pot}} &= \frac{1}{2}\,\rho\,g\,b \int\limits_{0}^{2\pi} \zeta^2\,\mathrm{d}x \nonumber \\
+  &= \frac{1}{2}\,\rho\,g\,b \int\limits_{0}^{2\pi} \zeta_a^2 \cos^2(kx - \omega t)\,\mathrm{d}x \label{eq:24-16} \\
+  &= \frac{1}{2}\,\rho\,g\,b\,\zeta_a^2 \left[\frac{x}{2} - \frac{1}{4k}\sin(2kx - 2\omega t)\right]_{0}^{L_w} \nonumber \\
+  &= \frac{1}{2}\,\rho\,g\,b\,\zeta_a^2 \left(\frac{L_w}{2} - 0\right) \nonumber
+\end{align}
+
+Dengan demikian, energi potensial yang terdistribusi sepanjang satu panjang gelombang sama besar dengan energi kinetiknya.
+\begin{equation}
+  E_{\text{pot}} = \frac{1}{4}\,\rho\,g\,\zeta_a^2\,b\,L_w
+  \label{eq:24-17}
+\end{equation}
+
+\margintitle{Kerapatan energi potensial gelombang}
+Kerapatan energi potensial gelombang adalah
+\begin{equation}
+  \overline{E}_{\text{pot}} = \frac{E_{\text{pot}}}{b\,L_w} = \frac{1}{4}\,\rho\,g\,\zeta_a^2
+  \label{eq:24-18}
+\end{equation}
+
+\setcounter{figure}{5}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig24-6-energy-density-distribution}}
+  \caption{Distribusi kerapatan energi gelombang dari suatu gelombang reguler selama satu siklus gelombang menurut teori gelombang linier}
+  \label{fig:24-6}
+\end{figure}
+
+\subsection{Kerapatan energi gelombang total}
+
+Kerapatan energi total sama dengan jumlah kerapatan energi kinetik dan kerapatan energi potensial gelombang. Menurut teori gelombang linier, kerapatan energi suatu gelombang reguler berjumlah
+\begin{equation}
+  \overline{E} = \overline{E}_{\text{pot}} + \overline{E}_{\text{kin}} = \frac{1}{2}\,\rho\,g\,\zeta_a^2
+  \label{eq:24-19}
+\end{equation}
+
+Hasil ini sangat penting karena berkaitan dengan kerapatan energi statistik gelombang reguler $S(\omega)\mathrm{d}\omega = \zeta_a^2/2$. $S(\omega)$ adalah nilai spektrum kerapatan energi yang juga dikenal sebagai spektrum gelombang (Dean dan Dalrymple, 1991). Spektrum gelombang ini memainkan peran penting dalam perlakuan statistik terhadap kondisi laut tak-beraturan (ireguler) yang dimodelkan sebagai superposisi dari banyak komponen reguler dengan frekuensi dan fase yang beragam. Pembahasan lebih lanjut mengenai hal ini dapat ditemukan pada pustaka rekayasa lepas pantai seperti Barltrop dan Adams (1991).
+
+Untuk pembahasan kita mengenai tahanan gelombang, kita dapat menarik kesimpulan bahwa menggandakan amplitudo gelombang pada pola gelombang kapal akan melipatempatkan kerapatan energinya. Tahanan gelombang yang rendah dicapai apabila amplitudo gelombang dalam pola gelombang dijaga sekecil mungkin.
+
+\margintitle{Distribusi kerapatan energi gelombang}
+Gambar~\ref{fig:24-6} memperlihatkan distribusi kerapatan energi gelombang untuk suatu gelombang selama satu periode. Kerapatan energi kinetik bersifat konstan di sepanjang satu siklus gelombang karena amplitudo kecepatan partikel gelombang hanya berubah terhadap kedalaman benaman. Persamaan~\eqref{eq:24-16} menunjukkan bahwa kerapatan energi potensial gelombang mengikuti distribusi $\cos^2$ selama satu siklus. Kerapatan energi potensial gelombang mencapai maksimum pada puncak dan lembah gelombang, serta bernilai nol pada titik perpotongan nol elevasi gelombang. Namun, sebagaimana telah kita hitung pada Persamaan~\eqref{eq:24-18}, nilai rata-ratanya sama dengan distribusi kerapatan energi kinetik.
+
+\section{Transpor Energi dan Kecepatan Grup}
+
+Gelombang mengangkut energi searah perambatan gelombang. Namun, karena transpor massa tidak terjadi pada gelombang linier akibat lintasan partikel yang tertutup, hanya bagian energi potensial gelombang yang ditransportasikan oleh gelombang. Pada subbab ini kita menentukan seberapa cepat energi gelombang merambat.
+
+Pertama-tama, kita mempelajari simulasi teridealisasi yang digambarkan pada Gambar~\ref{fig:24-7}. Simulasi ini mengikuti gagasan yang diambil dari Clauss et al.\ (1992). Bayangkan sebuah pembangkit gelombang (\textit{wave maker}) yang memindahkan 4096 satuan kerapatan energi ke dalam air selama setiap siklus gelombang. Sumbu horizontal pada Gambar~\ref{fig:24-7} menandai jarak dari pembangkit gelombang yang bekerja pada lokasi $x = 0$. Skala vertikal menggambarkan waktu yang diukur dari atas ke bawah dalam satuan periode gelombang.
+
+\margintitle{Simulasi dari siklus 0 ke 1}
+Dimulai dari bagian atas Gambar~\ref{fig:24-7}, kita melacak distribusi kerapatan energi selama 12 siklus pembangkit gelombang. Pembangkit gelombang memulai dengan memasukkan 4096 satuan kerapatan energi; setengahnya diubah menjadi energi kinetik, dan setengah lainnya menjadi energi potensial. Selama siklus pertama, energi potensial merambat sejauh satu panjang gelombang ke depan bersama elevasi gelombang. Energi kinetik gelombang tetap berada di pembangkit gelombang, yang kemudian menambahkan 4096 satuan kerapatan energi lagi. Pada akhir siklus~1, terdapat total 6144 satuan kerapatan energi di pembangkit gelombang, sementara 2048 satuan telah merambat ke lokasi $x = L_w$.
+
+\margintitle{Simulasi dari siklus 1 ke 2}
+Pada stasiun $x = L_w$, setengah dari 2048 satuan harus digunakan untuk menggerakkan partikel air (energi kinetik) dan selanjutnya tetap berada di $x = L_w$. Setengah lainnya (1024 satuan) merambat ke stasiun $x = 2L_w$. Pada saat yang sama, setengah dari 3072 satuan kerapatan energi dari $x = 0$ telah berpindah ke stasiun $x = L_w$. Sisa 3072 satuan di $x = 0$ bertambah lagi dengan 4096 satuan dari pembangkit gelombang. Dengan demikian, distribusi energi setelah dua siklus pembangkit gelombang adalah
+\begin{center}
+\begin{tabular}{r|ccc}
+  posisi $x/L_w$ & 0 & 1 & 2 \\ \hline
+  satuan kerapatan energi & 7168 & 4096 & 1024
+\end{tabular}
+\end{center}
+
+Baris paling bawah pada Gambar~\ref{fig:24-7} memperlihatkan distribusi kerapatan energi setelah 12 siklus pembangkit gelombang. Perhatikan bahwa kita perlahan mendekati kondisi kesetimbangan pada pembangkit gelombang, di mana energi yang merambat keluar sama besar dengan energi yang ditambahkan. Seiring bertambahnya jarak dari pembangkit gelombang, kerapatan energi menurun dengan cepat. Karena kerapatan energi terikat pada amplitudo gelombang, amplitudo gelombang juga harus mengecil seiring bertambahnya jarak dari pembangkit gelombang.
+
+\setcounter{figure}{6}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig24-7-schematic-energy-propagation}}
+  \caption{Skema perambatan energi gelombang untuk gelombang air dalam berdasarkan teori gelombang linier}
+  \label{fig:24-7}
+\end{figure}
+
+\setcounter{figure}{7}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig24-8-wave-elevation-profiles}}
+  \caption{Profil elevasi gelombang setelah beberapa siklus pembangkitan gelombang tertentu (air dalam)}
+  \label{fig:24-8}
+\end{figure}
+
+\margintitle{Elevasi gelombang}
+Meskipun pembangkit gelombang menambahkan jumlah energi yang sama pada setiap siklus, diperlukan enam siklus untuk menaikkan kerapatan energi hingga mencapai rentang 1\% dari nilai asimtotiknya. Gambar~\ref{fig:24-8} memperlihatkan elevasi gelombang yang dihasilkan untuk siklus pembangkit gelombang ke-6, ke-8, ke-10, dan ke-12. Penumpukan amplitudo gelombang yang tak terhindarkan di dalam tangki membuat pengujian model pada gelombang reguler menjadi sulit karena model akan merasakan perubahan amplitudo tersebut sebagai gelombang dengan frekuensi yang berbeda.
+
+\margintitle{Distribusi kerapatan energi gelombang}
+Gambar~\ref{fig:24-9} menunjukkan distribusi kerapatan energi gelombang yang bersesuaian dengan elevasi gelombang pada Gambar~\ref{fig:24-8}. Sebagian kecil energi gelombang telah bergerak maju sejauh jumlah siklus gelombang dalam satuan panjang gelombang. Namun, nilai rata-rata kerapatan energi gelombang baru menempuh setengah dari jarak tersebut. Hal ini menyiratkan bahwa energi merambat dengan setengah kecepatan fase.
+\begin{equation}
+  c_G = \frac{c}{2} \qquad \text{untuk gelombang air dalam}
+  \label{eq:24-20}
+\end{equation}
+
+Kecepatan rambat energi gelombang pertama kali diturunkan oleh Sir Gabriel Stokes berdasarkan argumen fisis (Darrigol, 2003). Kemudian Strutt, Baron Rayleigh (1877) memberikan pembuktian formal dengan menghitung usaha yang dilakukan oleh tekanan dinamis pada suatu penampang melintang fluida. Secara umum, kecepatan rambat energi gelombang air juga bergantung pada kedalaman air.
+\begin{equation}
+  c_G = \frac{c}{2}\left[1 + \frac{2kh}{\sinh(2kh)}\right]
+  \label{eq:24-21}
+\end{equation}
+
+\setcounter{figure}{8}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig24-9-energy-density-cycles}}
+  \caption{Distribusi kerapatan energi setelah beberapa siklus pembangkitan gelombang tertentu (air dalam)}
+  \label{fig:24-9}
+\end{figure}
+
+\margintitle{Kecepatan grup}
+Kecepatan pengangkutan energi gelombang bersesuaian dengan kecepatan rambat grup gelombang. Sebagai kelanjutan dari simulasi pembangkitan gelombang kita dari Gambar~\ref{fig:24-7}, sebuah pembangkit gelombang dioperasikan selama 16 siklus lalu dimatikan. Gambar~\ref{fig:24-10} menggambarkan grup gelombang reguler yang dihasilkan setelah 40, 50, dan 60 periode gelombang. Setelah 60 siklus, ujung depan aktual dari grup gelombang telah menempuh jarak 60 panjang gelombang, namun amplitudo di bagian depan tersebut sangat kecil dan terpotong pada grafik. Garis putus-putus di bagian atas dan bawah grup merupakan selubung grup (\textit{group envelope}), yang masing-masing menginterpolasi puncak dan lembah gelombang. Sebuah segitiga abu-abu menandai puncak maksimum selubung grup tersebut. Selama selang 10 periode gelombang di antara masing-masing grafik, puncak grup gelombang telah menempuh jarak tepat 5 panjang gelombang karena kecepatan transpor energi~\eqref{eq:24-20} hanya setengah dari kecepatan fase di air dalam. Oleh karena itu, kecepatan transpor energi juga dikenal sebagai kecepatan grup $c_G$. Grafik tersebut juga melacak satu gelombang berlabel \#33. Sebagaimana diharapkan, gelombang tersebut bergerak maju dengan kecepatan fase sejauh 10 panjang gelombang selama 10 periode gelombang.
+
+\setcounter{figure}{9}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig24-10-wave-group-propagation}}
+  \caption{Perambatan suatu grup gelombang reguler selama 20 periode gelombang}
+  \label{fig:24-10}
+\end{figure}
+
+\subsection*{Daftar Pustaka}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Barltrop, N. and Adams, A. (1991). \textit{Dynamics of fixed marine structures}. Butterworth-Heinemann Ltd, Oxford, United Kingdom, third edition.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Clauss, G., Lehmann, E., and \"Ostergaard, C. (1992). \textit{Offshore structures, volume 1: Conceptual design and hydrodynamics}. Springer Verlag, London.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Darrigol, O. (2003). The spirited horse, the engineer, and the mathematician: water waves in nineteenth-century hydrodynamics. \textit{Archive for History of Exact Sciences}, 58(1):21--95. doi 10.1007/s00407-003-0070-5.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Dean, R. and Dalrymple, R. (1991). \textit{Water wave mechanics for engineers and scientists}, volume~2 of \textit{Advanced Series on Ocean Engineering}. World Scientific, Hackensack, NJ.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Michell, J. (1893). The hightest wave in water. \textit{Philosophical Magazine Series 5}, 36:430--437.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Strutt, Baron Rayleigh, J. (1877). On progressive waves. In \textit{Proceedings of the London Mathematical Society}, volume~IX, pages 21--26.\par}
+
+\section*{Soal Belajar Mandiri}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Hitunglah kerapatan energi gelombang untuk gelombang dengan tinggi gelombang $H = 2\text{ m}$ dan panjang gelombang $L_w = 40\text{ m}$ pada kedalaman air $h = 50\text{ m}$.
+  \item Jelaskan kepada seorang teman mengapa puncak gelombang selalu sejajar dengan garis pantai pada pantai yang memiliki kemiringan landai.
+  \item Lemparkan sebutir batu ke dalam kolam yang tenang. Amati riak gelombang yang terbentuk dengan saksama. Perhatikan gelombang-gelombang yang muncul di tepi belakang grup gelombang dan amati bagaimana gelombang tersebut bergerak ke depan, mengecil, lalu akhirnya lenyap di tepi depan grup gelombang.
+  \item Lengkapi 10 siklus tabel seperti yang ditunjukkan pada Gambar~\ref{fig:24-7} untuk sebuah pembangkit gelombang yang menambahkan 3000 satuan energi pada setiap siklus. Bulatkan angka hingga satu tempat desimal.
+\end{enumerate}
+
+\end{document}

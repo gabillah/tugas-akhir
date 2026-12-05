@@ -1,0 +1,343 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{44}
+\babSetup
+
+\setcounter{chapter}{43}
+\chapter{ITTC 1978 Performance Prediction Method}
+\hdrBab{44}
+
+The ITTC 1978 performance prediction method is a procedure to predict the necessary delivered power of a vessel for trial conditions. It is part of the extensive set of model testing procedures recommended by the International Towing Tank Conference (ITTC, www.ittc.info). The power prediction is based on the results of resistance test, open water test, and propulsion test. The individual tests have been discussed in detail in Chapters 29, 30, 41, 42, and 43. Even though only very few naval architects conduct model tests themselves, in order to interpret and use the results in ship design it is important to understand the process and its inherent limitations.
+
+\section*{Learning Objectives}
+
+At the end of this chapter students will be able to:
+\begin{itemize}
+  \item discuss the prediction of delivered power based on model tests
+  \item determine delivered power for trial conditions based on model tests
+\end{itemize}
+
+\section{Summary of Model Tests}
+
+The results of three different model tests contribute to the prediction of the full scale vessel performance in the ITTC 1978 performance prediction method (ITTC, 2017a):
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=2pt]
+  \item Resistance test: a hull without a propeller is towed through the water. Total resistance $R_{TM}$ is measured as a function of model speed (Froude number). From the model test results follow form factor $k$ and total resistance $R_{TS}$ of the full scale vessel.
+  \item Open water test: the performance characteristics of a propeller are observed while it operates in undisturbed parallel flow. Thrust $T_M$, torque $Q_M$, and rate of revolution $n_M$ are measured as a function of advance ratio $J$. Full scale propeller characteristics are derived from the model test results.
+  \item Propulsion test: a complete hydrodynamics system of hull and propeller is moving under its own power through the water. Thrust $T_M$, torque $Q_M$, and rate of revolution $n_M$ are measured as a function of model speed.
+\end{enumerate}
+
+\section{Full Scale Power Prediction}
+
+With the full scale thrust deduction fraction and wake fraction as the final puzzle pieces we can predict the delivered power for the ship. During self propulsion tests, thrust and rate of revolution are measured for the model. This enabled us to determine the self propulsion point of the model propeller: first the advance ratio under the assumption of thrust (or torque) identity and then the speed of advance from advance ratio and rate of revolution. Obviously, there are no equivalent full scale measurements available before the ship is built.
+
+\margintitle{Required thrust}
+From total resistance and thrust deduction fraction we compute the thrust that the ship requires for each tested speed:
+\begin{equation}
+  T_S \;=\; \frac{R_{TS}}{(1 - t)}
+\end{equation}
+The wake fraction allows us to estimate the speed of advance at which the propeller operates.
+\begin{equation}
+  v_{AS} \;=\; (1 - w_{TS})v_S
+\end{equation}
+Both required thrust and speed of advance will vary with ship speed $v_S$. Next, the thrust requirement of the ship has to be matched with the thrust capability of the full scale propeller in order to find the ship's self propulsion point.
+
+\margintitle{Propeller capabilities}
+The capabilities of the propeller are recorded in its open water diagram. Specifically, the thrust coefficient curve $K_{TSO}$ represents the thrust capability of the propeller under open water conditions (Figure~\ref{fig:44-1}).
+
+\margintitle{Shortened thrust loading coefficient}
+Finding the rate of revolution $n_S$ when propeller diameter $D_S$, speed of advance $v_{AS}$, and thrust $T_S$ are known is task 4 of the propeller design problems (Chapter 48). In task 4 the self propulsion point is found by intersecting the parabola $C_S J^2$ with the thrust coefficient curve $K_{T_O}$ of the propeller. The shortened thrust loading coefficient $C_S$ is derived from the definition of the thrust coefficient $K_T$. The unknown rate of revolution $n$ is eliminated by dividing Equation (41.12) with $J^2$:
+\begin{equation}
+  C_S \;=\; \frac{K_{TS}}{J^2} \;=\; \frac{T_S}{\rho_S\, D_S^2\, v_{AS}^2}
+\end{equation}
+All quantities on the right-hand side are known. Applying Equations (44.1) and (44.2) yields
+\begin{equation}
+  C_S \;=\; \frac{R_{TS}}{\rho_S\, D_S^2 (1 - t)(1 - w_{TS})^2\, v_S^2}
+\end{equation}
+Finally, we replace the resistance with the dimensionless total resistance coefficient $C_{TS}$.
+\begin{equation}
+  C_S \;=\; \frac{S_S}{2\, D_S^2} \frac{C_{TS}}{(1 - t)(1 - w_{TS})^2}
+\end{equation}
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig44-1-matching-thrust}}
+  \caption{Matching propeller thrust $K_{TSO}$ with the thrust requirement of the ship assuming thrust identity}
+  \label{fig:44-1}
+\end{figure}
+
+The shortened thrust loading coefficient will vary with ship speed because the resistance changes.
+
+\margintitle{Self propulsion point of ship}
+A match of thrust requirements and thrust capabilities is found by plotting the parabola $C_S J^2$ into the propeller open water diagram (see Figure~\ref{fig:44-1}). To that end, we multiply $C_S$ with increasing values of $J$ squared and mark the points in the open water diagram. The parabola $K_{TS} = C_S J^2$ represents the thrust requirement for a given vessel speed. The intersection of the parabola with the propeller $K_{TSO}$-curve marks the self propulsion point. Note that we again employed the concept of thrust identity assuming that the propeller produces the same thrust for the same rate of revolution and speed of advance in both, open water and behind condition.
+
+\margintitle{Advance ratio under thrust identity}
+The advance coefficient $J_{TS}$ is found via a vertical line drawn into Figure~\ref{fig:44-1}. Where the vertical line intersects the open water torque curve $10K_{Q_{S_O}}$ and the open water efficiency curve $\eta_{O_S}$ we read off the open water torque $10K_{QTS}$ and the propeller efficiency $\eta_{O_{TS}}$ for the given speed $v_S$. Section 44.4 explains how to find the intersection numerically if the open water diagram is given as a set of discrete data points.
+
+$J_{TS}$, $K_{QTS}$, and $\eta_{O_{TS}}$ have the additional subscript $T$ because they have been obtained under the assumption of thrust identity. Computing $C_S$ and matching thrust requirements of the ship with the propeller thrust have to be repeated for each speed.
+
+\margintitle{Rate of revolution}
+From the advance coefficient $J_{TS}$, we retrieve the necessary rate of revolution $n_S$.
+\begin{equation}
+  n_S \;=\; \frac{v_{AS}}{J_{TS}\, D_S}
+\end{equation}
+
+\margintitle{Torque coefficient and behind efficiency}
+With the relative rotative efficiency the required torque $K_{QS}$ for the propeller in the behind condition and the behind efficiency $\eta_B$ are found.
+\begin{align}
+  K_{QS} &\;=\; \frac{K_{QTS}}{\eta_R} \\
+  \eta_B &\;=\; \eta_{O_{TS}}\eta_R
+\end{align}
+
+\margintitle{Delivered power and quasi-propulsive efficiency}
+Finally, required torque $Q_S$ and delivered power $P_{DS}$ may be determined.
+\begin{align}
+  Q_S &\;=\; \rho\, n_S^2\, D_S^5\, K_{QS} & &\text{torque} \nonumber \\
+  P_{DS} &\;=\; 2\pi\, n_S\, Q_S \;=\; 2\pi\, \rho\, n_S^3\, D_S^5\, K_{QS} & &\text{delivered power}
+\end{align}
+The quasi propulsive efficiency $\eta_{DS}$ of the ship becomes:
+\begin{align}
+  \eta_{DS} &\;=\; \frac{P_{ES}}{P_{DS}} \nonumber \\
+  &\;=\; \eta_{HS}\, \eta_{O_{TS}}\, \eta_R \qquad \text{quasi propulsive efficiency}
+\end{align}
+
+\margintitle{Trial corrections}
+The predicted values for rate of revolution $n_S$ (44.6) and delivered power $P_{DS}$ (44.9) are usually adjusted for the ship trial. Three different methods are described in the ITTC recommended procedures (ITTC, 2017a):
+\begin{itemize}
+  \item correction factors
+  \item alternative self propulsion point based on estimates of changes in friction $\Delta C_F$ and changes in wake fraction $\Delta w_c$
+  \item using torque identity
+\end{itemize}
+The first and simplest method is correction factors. Power and rate of revolution at trial are
+\begin{align}
+  P_{DT} &\;=\; P_{DS}\, C_P \\
+  n_T &\;=\; n_S\, C_N
+\end{align}
+New editions of the ITTC 1978 performance prediction method (ITTC, 2017a) do not provide values for the correction factors $C_P$ and $C_N$. It is left to the model basin to select appropriate values based on its own experience. In older editions values are stated as $C_P = 1.01$ and $C_N = 1.02$.
+
+\margintitle{Brake power}
+The brake power $P_B$ of the engine is slightly higher than the delivered power due to losses in shaft bearings and gear boxes if present. Brake power is given with the mechanical efficiency $\eta_S$ of the shafting as
+\begin{equation}
+  P_B \;=\; \frac{P_D}{\eta_S}
+\end{equation}
+Note that delivered power and brake power have been computed for trial conditions, i.e.\ deep water, calm seas, and no wind or current. However, propeller and engine selection have to take into account weather and sea state conditions for the intended service area of the vessel. A discussion of powering margins is provided in ITTC (2017b).
+
+\section{Summary}
+
+This completes our discussion of power prediction from model tests. Development of this method started with William Froude and is still ongoing today. Every three years researchers meet at the International Towing Tank Conference to summarize and discuss the newest developments and to propose and update the recommended procedures. The current procedure is the essence of decades of experience in power prediction and produces in most cases accurate and reliable design data. However, it definitely has its shortcomings which are briefly discussed below.
+
+A fundamental flaw of the power prediction based on resistance, open water, and propulsion test is the decomposition of the hull-propeller system into individual parts. Resistance test and open water test investigate hull and propeller in hypothetical conditions. The hull is not able to move without propeller and the propeller cannot be driven without a hull housing the prime mover. A possible solution would be to solely rely on load variation tests (see Section 43.4) which at least would be a complete hydrodynamic system. This still leaves the problem of partial dynamic similarity. Unless a fluid is found whose kinematic viscosity is considerably lower than that of fluids known today, Reynolds numbers will be significantly lower at model scale than at full scale. Thus, data derived from load variation tests with models must still be scaled up to the full scale vessel. Possible solutions have been proposed in the past but so far the international community has not been able to replace the current performance prediction procedure with a method more soundly grounded in physics. Some examples of alternatives can be found in Grigson (1990), Holtrop (2001), and most notably in Schmiechen (1991, 2009). Professor M. Schmiechen provides updates and in depth discussions about his rational theory of propulsion on his webpage at \url{http://www.m-schmiechen.homepage.t-online.de}.
+
+Less fundamental, but still important, are problems within the current method.
+\begin{itemize}
+  \item As mentioned before, the ITTC 1957 model--ship correlation line is not a true flat plate friction coefficient but rather a compromise to facilitate the scaling of model test results to full scale vessels. This is a field of ongoing research. A proposal by Grigson (1993, 2000) seems most promising to eventually replace the ITTC 1957 line with a planar friction coefficient which is based on the best available physical model.
+  \item Resistance and propulsion tests are evaluated assuming the model has reached a steady state. That is however rarely the case, and small fluctuations of velocity do occur. Measured values for resistance, thrust, torque, and rate of revolution are averaged over time to eliminate the fluctuations. Admittedly, the changes in velocity are very small, but they are accompanied by small accelerations. The latter should be less than 1\% of the gravitational acceleration $g$ in carefully conducted tests. However, considering how small the resistance values are compared to the large mass of ships (plus additional added mass), inertia forces (mass times acceleration) may not be negligible in the equilibrium of forces. This is addressed by Schmiechen (1991, 2009) but not accounted for in the present performance prediction method.
+\end{itemize}
+
+This being primarily a textbook for future naval architects and marine engineers, the short discussion above should not be construed as a dismissal of current model testing practices. Rather, shortcomings of the performance prediction procedure should be understood as an enticement to study these problems and eventually contribute to their solution.
+
+\begin{table}[H]
+  \centering
+  \caption{Propeller open water characteristics as a set of discrete data points}
+  \label{tab:44-1}
+  \begin{tabular}{ccccc}
+    \toprule
+    $i$ & $J_i$ & $K_{T_i}$ & $10K_{Q_i}$ & $\eta_{O_i}$ \\
+        & [--]  & [--]      & [--]        & [--] \\
+    \midrule
+    0 & 0.0000 & 0.45626 & 0.65882 & 0.0000 \\
+    1 & 0.0242 & 0.45021 & 0.65116 & 0.0267 \\
+    2 & 0.0485 & 0.44385 & 0.64318 & 0.0533 \\
+    3 & 0.0727 & 0.43720 & 0.63487 & 0.0797 \\
+    4 & 0.0970 & 0.43026 & 0.62625 & 0.1060 \\
+    5 & 0.1212 & 0.42304 & 0.61730 & 0.1322 \\
+    $\vdots$ & $\vdots$ & $\vdots$ & $\vdots$ & $\vdots$ \\
+    $N-2$ & 1.0424 & 0.00299 & 0.06021 & 0.0823 \\
+    $N-1$ & 1.0545 & $-$0.00361 & 0.05032 & $-$0.1204 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Solving the Intersection Problem}
+
+Various numerical methods may be used to solve for the self propulsion point where the parabola of the ship thrust requirements $C_S J^2$ and the open water thrust coefficient of the propeller intersect. For now, we assume that the curves of the open water diagram of the full scale propeller are given as discrete points (Table~\ref{tab:44-1}).
+
+The data points may be derived from open water tests, regression formulas of a suitable propeller series, or the results of a lifting line or panel code. The numbers in Table~\ref{tab:44-1} have been computed with the Wageningen B-Series regression formulas omitting the additional Reynolds number correction (Oosterveld and van Oossanen, 1975).
+
+To avoid unnecessary clutter, we omit the subscripts for open water and full scale ship. It is important to check if the open water torque coefficient itself was stored or ten times the torque coefficient.
+
+\margintitle{Linear interpolation}
+The simplest computation of the self propulsion point approximates the open water curves as polylines. Data points are connected by straight line segments. The intersection point is then found by linear interpolation. This will be accurate enough if your data points are close together. A quadratic interpolation over three data points may be more appropriate for a limited number of data points. Here we assume that a sufficient number of data points is available.
+
+We perform a sequential search through the data starting with $i = 0$ and we stop, once the product of design constant and squared advance coefficient $C_S J_i^2$ becomes larger than $K_{T_i}$. The intersection point is located between $J_{i-1}$ and $J_i$, i.e.\ $J_{i-1} \leq J_{TS} \leq J_i$.
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\columnwidth]{\subfix{figure/fig44-2-intersection-setup}}
+  \caption{Setup for solving the intersection problem with discrete open water data}
+  \label{fig:44-2}
+\end{figure}
+
+We describe the $K_T$ curve between $K_{T_{i-1}}$ and $K_{T_i}$ as a linear function:
+\begin{equation}
+  K_T \;=\; K_{T_{i-1}} + \frac{K_{T_i} - K_{T_{i-1}}}{J_i - J_{i-1}}\bigl(J - J_{i-1}\bigr) \qquad \text{for } J \in [J_{i-1}, J_i]
+\end{equation}
+A corresponding linear function is created for the thrust requirement of the ship:
+\begin{equation}
+  C_S\, J^2 \;=\; C_S\, J_{i-1}^2 + \frac{C_S\, J_i^2 - C_S\, J_{i-1}^2}{J_i - J_{i-1}}\bigl(J - J_{i-1}\bigr) \qquad \text{for } J \in [J_{i-1}, J_i]
+\end{equation}
+In order to find $J_{TS}$, we begin by subtracting Equation (44.15) from Equation (44.14):
+\begin{align}
+  K_T - C_S\, J^2 &\;=\; K_{T_{i-1}} - C_S\, J_{i-1}^2 + \frac{K_{T_i} - K_{T_{i-1}}}{J_i - J_{i-1}}\bigl(J - J_{i-1}\bigr) \nonumber \\
+  &\quad - \frac{C_S\, J_i^2 - C_S\, J_{i-1}^2}{J_i - J_{i-1}}\bigl(J - J_{i-1}\bigr) \qquad \text{for } J \in [J_{i-1}, J_i]
+\end{align}
+We simplify the resulting equation and make use of the fact that for $J = J_{TS}$ we get the intersection point $K_{TS} = C_S J_{TS}^2$, i.e.\ the left-hand side of Equation (44.16) vanishes.
+\begin{align}
+  0 &\;=\; K_{T_{i-1}} - C_S\, J_{i-1}^2 \\
+  &\quad + \left[\frac{K_{T_i} - K_{T_{i-1}}}{J_i - J_{i-1}} - \frac{C_S\, J_i^2 - C_S\, J_{i-1}^2}{J_i - J_{i-1}}\right]\bigl(J_{TS} - J_{i-1}\bigr) \nonumber
+\end{align}
+Multiplying with $(J_i - J_{i-1})$ eliminates the fractions.
+\begin{align}
+  0 &\;=\; \bigl[K_{T_{i-1}} - C_S\, J_{i-1}^2\bigr]\bigl(J_i - J_{i-1}\bigr) \\
+  &\quad + \bigl[K_{T_i} - K_{T_{i-1}} - C_S\, J_i^2 + C_S\, J_{i-1}^2\bigr]\bigl(J_{TS} - J_{i-1}\bigr) \nonumber \\
+  &\qquad \text{for } J_{TS} \in [J_{i-1}, J_i] \nonumber
+\end{align}
+Finally, we solve the equation for the desired advance ratio $J_{TS}$ at which the propeller delivers the required thrust.
+\begin{equation}
+  J_{TS} \;=\; J_{i-1} - \frac{\bigl[K_{T_{i-1}} - C_S\, J_{i-1}^2\bigr]\bigl(J_i - J_{i-1}\bigr)}{\bigl[K_{T_i} - K_{T_{i-1}} - C_S\, J_i^2 + C_S\, J_{i-1}^2\bigr]}
+\end{equation}
+Substituting the value of $J_{TS}$ into Equation (44.14) yields the thrust coefficient for the full scale propeller.
+\begin{equation}
+  K_{TS} \;=\; K_{T_{i-1}} + \frac{K_{T_i} - K_{T_{i-1}}}{J_i - J_{i-1}}\bigl(J_{TS} - J_{i-1}\bigr)
+\end{equation}
+Substituting $J_{TS}$ into the corresponding intervals of the polynomials for torque coefficient and open water efficiency allows us to compute torque and efficiency for the full scale propeller in open water condition.
+\begin{align}
+  K_{QTS} &\;=\; K_{Q_{i-1}} + \frac{K_{Q_i} - K_{Q_{i-1}}}{J_i - J_{i-1}}\bigl(J_{TS} - J_{i-1}\bigr) \\
+  \eta_{O_{TS}} &\;=\; \eta_{O_{i-1}} + \frac{\eta_{O_i} - \eta_{O_{i-1}}}{J_i - J_{i-1}}\bigl(J_{TS} - J_{i-1}\bigr)
+\end{align}
+Again, if only a few data points define the open water characteristics, a higher order interpolation method is warranted.
+
+\section{Example}
+
+Let us study the process using an example. As input we need the data listed in Table~\ref{tab:44-2} which may be derived from model test results or from a resistance and propulsion estimate like we discussed.
+
+With the given input data we first compute the required thrust:
+\[
+  T_{\text{required}} \;=\; \frac{R_T}{(1 - t)} \;=\; \frac{1450250\text{ N}}{1 - 0.1924} \;=\; 1795.71\text{ kN}
+\]
+The speed of advance for $v = 11.472\text{ m/s}$ follows from equation (44.2).
+\[
+  v_A \;=\; (1 - w)\, v \;=\; (1 - 0.2309)\, 11.472\text{ m/s} \;=\; 8.823\text{ m/s}
+\]
+
+\begin{table}[H]
+  \centering
+  \caption{Example input data for the calculation of the self propulsion point for a single ship speed}
+  \label{tab:44-2}
+  {\small\setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{@{}llr@{\quad}cccc@{}}
+    \toprule
+    \multicolumn{3}{c}{\textbf{Resistance and propulsion data}} & \multicolumn{4}{c}{\textbf{Propeller open water data}} \\
+    \cmidrule(r){1-3} \cmidrule(l){4-7}
+    & & & $i$ & $J_i$ & $K_{T_i}$ & $10K_{Q_i}$ \\
+    \midrule
+    ship speed & $v$ & 11.472 m/s & \multicolumn{4}{c}{$\cdots$} \\
+    total resistance & $R_T$ & 1450.250 kN & 28 & 0.6182 & 0.22329 & 0.36665 \\
+    thrust deduction fraction & $t$ & 0.1924 & 29 & 0.6303 & 0.21744 & 0.35901 \\
+    wake fraction & $w$ & 0.2309 & 30 & 0.6424 & 0.21155 & 0.35131 \\
+    relative rotative efficiency & $\eta_R$ & 0.9939 & 31 & 0.6545 & 0.20563 & 0.34354 \\
+    propeller diameter & $D$ & 7.200 m & 32 & 0.6667 & 0.19968 & 0.33570 \\
+    density of salt water & $\rho$ & 1026.021 kg/m$^3$ & 33 & 0.6788 & 0.19369 & 0.32779 \\
+    & & & 34 & 0.6909 & 0.18767 & 0.31981 \\
+    & & & 35 & 0.7030 & 0.18162 & 0.31177 \\
+    & & & 36 & 0.7152 & 0.17554 & 0.30366 \\
+    & & & \multicolumn{4}{c}{$\cdots$} \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Data for required thrust parabola at $v = 11.472\text{ m/s}$ and $C_S = 0.43372$ and propeller open water thrust coefficient}
+  \label{tab:44-3}
+  \begin{tabular}{ccccc}
+    \toprule
+    \multicolumn{5}{c}{\textbf{Required and provided thrust coefficient}} \\
+    \midrule
+    $i$ & $J_i$ & $J_i^2$ & $C_S J_i^2$ & $K_{T_i}$ \\
+    \midrule
+    \multicolumn{5}{c}{$\cdots$} \\
+    28 & 0.6182 & 0.38217 & 0.16577 & 0.22329 \\
+    29 & 0.6303 & 0.39728 & 0.17232 & 0.21744 \\
+    30 & 0.6424 & 0.41268 & 0.17900 & 0.21155 \\
+    31 & 0.6545 & 0.42837 & 0.18579 & 0.20563 \\
+    32 & 0.6667 & 0.44449 & 0.19280 & 0.19968 \\
+    33 & 0.6788 & 0.46077 & 0.19986 & 0.19369 \\
+    34 & 0.6909 & 0.47734 & 0.20705 & 0.18767 \\
+    35 & 0.7030 & 0.49421 & 0.21437 & 0.18162 \\
+    \multicolumn{5}{c}{$\cdots$} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+With these results we compute the shortened thrust loading coefficient $C_S$ (44.3).
+\[
+  C_S \;=\; \frac{T_{\text{required}}}{\rho D^2 v_A^2} \;=\; \frac{1795710\text{ N}}{1026.021\text{ kg/m}^3\; 7.2^2\text{ m}^2\; 8.823^2\text{ (m/s)}^2} \;=\; 0.43372
+\]
+Next, we compute values of the required thrust parabola $C_S J^2$ for the ship using the $J_i$ values from the open water data in Table~\ref{tab:44-2}. Table~\ref{tab:44-3} summarizes the parabola data and repeats the open water thrust coefficient $K_{T_i}$. Comparing $C_S J_i^2$ and $K_{T_i}$ we find that for $i = 33$ the required thrust coefficient exceeds the provided thrust coefficient for the first time, i.e.\ $C_S J_{33}^2 > K_{T_{33}}$. For $i - 1 = 32$ we still have $C_S J_{32}^2 < K_{T_{32}}$. Consequently, the self propulsion point $J_T$ is located between $J_{32} = 0.6667$ and $J_{33} = 0.6788$. With the help of the interpolation formula (44.19) and data for $i = 33$, we find
+\[
+  J_T \;=\; 0.6731
+\]
+Equipped with the advance ratio $J_T$, Equations (44.20), (44.21), and (44.22) deliver thrust coefficient, torque coefficient, and open water efficiency for the self propulsion point.
+\begin{align*}
+  J_T &\;=\; 0.6731 \\
+  K_T &\;=\; 0.1965 \\
+  K_{QT} &\;=\; 0.03315 \\
+  \eta_{OT} &\;=\; 0.6350
+\end{align*}
+With the data of the propeller at the self propulsion point it is easy to complete the power prediction for the given speed. We use Equations (44.6) through (44.10) and compute
+\begin{align*}
+  &\text{rate of revolution} & n &\;=\; \frac{v_A}{J_T D} \;=\; 1.8205\text{ s}^{-1} \;=\; 109.231\text{ rpm} \\
+  &\text{torque in behind condition} & K_Q &\;=\; \frac{K_{QT}}{\eta_R} \;=\; 0.033353 \\
+  &\text{propeller behind efficiency} & \eta_B &\;=\; \eta_{OT}\eta_R \;=\; 0.6311 \\
+  &\text{propeller torque} & Q &\;=\; \rho\, n^2\, D^5\, K_Q \;=\; 2194.54\text{ kNm} \\
+  &\text{delivered power} & P_D &\;=\; 2\pi\, n\, Q \;=\; 25102.56\text{ kW} \\
+  &\text{quasi-propulsive efficiency} & \eta_D &\;=\; \eta_H\, \eta_{OT}\, \eta_R \;=\; 0.6627
+\end{align*}
+
+The process described in this example will be repeated for each considered ship speed. Based on the predicted delivered power, the required engine brake power may be derived depending on shafting and gearing efficiency as well as suitable engine and sea margins.
+
+\subsection*{References}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Grigson, C. (1990). Screws working in behind and prediction of the performance of full ships. \textit{Journal of Ship Research}, 34(4):262--282.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Grigson, C. (1993). An accurate smooth friction line for use in performance prediction. In \textit{Transactions of The Royal Institution of Naval Architects (RINA)}, volume 135, pages 149--162. The Royal Institution of Naval Architects.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Grigson, C. (2000). A planar friction algorithm and its use in analysing hull resistance. In \textit{Transactions of The Royal Institution of Naval Architects (RINA)}, volume 142, pages 76--115. The Royal Institution of Naval Architects.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Holtrop, J. (2001). Extrapolation of propulsion tests for ships with appendages and complex propulsors. \textit{Marine Technology}, 38(3):145--157.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+ITTC (2017a). \textit{1978 ITTC performance prediction method}. International Towing Tank Conference, Recommended Procedures and Guidelines 7.5-02-03-01.4. Revision 4.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+ITTC (2017b). \textit{Predicting powering margins}. International Towing Tank Conference, Recommended Procedures and Guidelines 7.5-02-03-01.5. Revision 2.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Oosterveld, M. and van Oossanen, P. (1975). Further computer-analyzed data of the Wageningen B-screw series. \textit{International Shipbuilding Progress}, 22:251--261.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Schmiechen, M. (1991). The method of quasisteady propulsion and its trial on board the Meteor. Technical Report Report No. 1184/91, Versuchsanstalt f\"ur Wasserbau und Schiffbau, Berlin, Germany.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Schmiechen, M. (2009). 50 Years rational theory of propulsion -- Recent results and perspectives. In \textit{International Symposium on Marine Propulsion smp'09}, Trondheim, Norway.\par}
+
+\section*{Self Study Problems}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Compute the self propulsion point data for the data in Table~\ref{tab:44-2} applying the following ship speed and total resistance combinations:
+  \begin{align*}
+    v &= 20\text{kn} & R_T &= 1072.76\text{ kn} \\
+    v &= 24\text{kn} & R_T &= 1818.65\text{ kn}
+  \end{align*}
+  \item What are the advantages of a load variation test compared with a traditional propulsion test (continental method)?
+\end{enumerate}
+
+\end{document}

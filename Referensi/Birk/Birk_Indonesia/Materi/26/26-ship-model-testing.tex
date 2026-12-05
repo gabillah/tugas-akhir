@@ -1,0 +1,240 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{26}
+\babSetup
+
+\setcounter{chapter}{25}
+\chapter{Pengujian Model Kapal}
+\hdrBab{26}
+
+Kebutuhan tahanan dan daya kapal harus ditentukan sedini mungkin dalam proses perancangan karena ukuran dan tata letak mesin serta propulsor sangat memengaruhi rencana umum kapal. Meskipun kemajuan besar telah dicapai dalam metode komputasi, pengujian model tetap menjadi cara yang paling andal untuk memprediksi kebutuhan tahanan dan daya bagi kapal yang akan dibangun. Dalam bab ini kita membahas fasilitas fisik yang digunakan dalam pengujian model: model kapal, model propeler, serta tangki tarik atau terowongan kavitasi yang merepresentasikan perairan. Bab ini ditutup dengan pilihan situs web kolam uji model di seluruh dunia.
+
+\section*{Tujuan Pembelajaran}
+
+Pada akhir bab ini mahasiswa diharapkan mampu:
+\begin{itemize}
+  \item memahami tata letak dan fungsi model skala serta fasilitas pengujian
+  \item membahas kelebihan dan kekurangan berbagai fasilitas pengujian
+  \item mengenal fasilitas pengujian model modern
+\end{itemize}
+
+\section{Fasilitas Pengujian}
+
+\margintitle{Kolam uji model}
+Fasilitas pengujian model kapal umumnya berada di lembaga penelitian dan perguruan tinggi. Model kapal diuji baik di kolam air memanjang yang disebut tangki tarik (\textit{towing tank}) maupun di terowongan air bersirkulasi. Kolam dan terowongan air bersirkulasi berfungsi menggantikan samudra, danau, serta perairan alami dan menyediakan lingkungan pengujian yang terkendali. Lembaga penelitian yang memiliki tangki tarik sering disebut sebagai kolam uji model (\textit{model basin}) karena arti penting dan ukuran tangki tariknya. Gambar~\ref{fig:26-1} memperlihatkan pemandangan tangki tarik milik Hamburg Ship Model Basin (HSVA) di Hamburg, Jerman. Tangki ini memiliki panjang 300\,m, lebar 18\,m, dan kedalaman 6\,m, yang merupakan ukuran yang cukup umum bagi kolam uji model yang menyediakan layanan pengujian dan konsultasi bagi industri maritim serta klien pemerintah.
+
+Sebagian besar perguruan tinggi memiliki tangki yang lebih kecil untuk keperluan pengajaran dan penelitian. Gambar~\ref{fig:26-2} menampilkan tangki tarik di University of New Orleans sebagai contoh (panjang 30.8\,m, lebar 4.6\,m, kedalaman air 1.8\,m). Bangunan tangki tarik sering kali dirancang untuk menghalangi cahaya matahari guna memperlambat pertumbuhan alga, sehingga mengurangi kebutuhan bahan kimia tambahan dan penyaringan air.
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig26-1-hsva-towing-tank}}
+  \caption{Tangki tarik di Hamburg Ship Model Basin, Foto atas izin Hamburgische Schiffbau-Versuchsanstalt GmbH (HSVA), www.hsva.de}
+  \label{fig:26-1}
+\end{figure}
+
+\subsection{Tangki tarik}
+
+\margintitle{Tangki tarik}
+Tangki tarik adalah kolam memanjang yang diisi air tawar. Panjangnya berkisar antara 30\,m hingga lebih dari 1300\,m, dengan lebar antara 4\,m hingga 18\,m, dan kedalaman air antara 1,5\,m hingga 8\,m. Gambar~\ref{fig:26-3} menunjukkan susunan utama sebuah tangki tarik. Salah satu ujungnya umumnya dilengkapi bagian sempit tambahan yang disebut tangki trim, yang memberikan akses mudah ke model yang sedang mengapung. Sebelum pengujian sebenarnya dimulai, model diturunkan ke dalam tangki trim untuk pemberian pemberat (\textit{ballasting}). Setelah itu, model dihubungkan ke sensor dan sistem akuisisi data pada kereta tarik (\textit{towing carriage}). Tangki yang lebih kecil biasanya dilengkapi jendela pengamatan bawah air, yang sering kali dianggap tidak praktis untuk kolam dengan kedalaman air yang besar.
+
+\margintitle{Rel}
+Sepasang rel untuk kereta tarik dipasang di atas dinding samping tangki. Kedua rel tersebut harus benar-benar sejajar satu sama lain dan sejajar dengan permukaan air. Syarat terakhir ini mengharuskan rel mengikuti kelengkungan Bumi, yaitu rel membentuk busur apabila dilihat dari samping. Hal ini sangat krusial untuk pengujian ketika model terpasang secara kaku pada neraca gaya (\textit{force balance}) guna mengukur gaya olah gerak atau gaya gelombang. Pada pengujian tahanan biasa, penurunan badan kapal (\textit{sinkage}) akan terukur lebih kecil dari nilai sebenarnya di bagian tengah tangki tarik apabila rel tidak mengikuti kelengkungan Bumi.
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig26-2-uno-towing-tank}}
+  \caption{Tangki tarik di School of Naval Architecture and Marine Engineering, University of New Orleans}
+  \label{fig:26-2}
+\end{figure}
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig26-3-towing-tank-schematic}}
+  \caption{Tampilan skematis tangki tarik}
+  \label{fig:26-3}
+\end{figure}
+
+\setcounter{figure}{3}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\columnwidth]{\subfix{figure/fig26-4-rail-sagitta}}
+  \caption{Definisi sagita rel $s$}
+  \label{fig:26-4}
+\end{figure}
+
+Tinggi atau sagita $s$ dari suatu busur lingkaran merupakan fungsi dari jari-jari $R$ dan panjang tali busur $L$.
+\begin{equation}\label{eq:26-1}
+  s = R - \sqrt{R^2 - \frac{L^2}{4}}
+\end{equation}
+
+Menurut World Geodetic System 1984 (WGS 84), jari-jari rata-rata Bumi adalah $R = 6\,371\,008.7714\,\text{m}$ (NIMA, 2000). Untuk tangki tarik di Hamburg Ship Model Basin (HSVA, Hamburg, Jerman) dengan panjang $L = 300\,\text{m}$, rel di bagian tengah lebih tinggi $s = 1.8\,\text{mm}$ dibandingkan di kedua ujungnya. Tangki sepanjang $L = 1324\,\text{m}$ di Krylov State Research Center (St.\ Petersburg, Rusia) memerlukan sagita sebesar $s = 34.3\,\text{mm}$ ($1\,3/8\,\text{in}$).
+
+\margintitle{Kereta tarik}
+Kereta tarik pada dasarnya merupakan laboratorium bergerak. Kereta ini membawa catu daya serta perangkat elektronik untuk memproses data dari sensor. Di kolam yang besar, kereta tarik diawaki oleh operator dan memiliki motor penggerak sendiri. Di kolam uji model yang lebih kecil, kereta tarik sering kali ditarik oleh sistem kabel dan dioperasikan dari stasiun tetap di luar kereta. Kereta tarik harus bebas dari getaran yang dapat merambat ke sistem pengukuran tahanan. Hal ini menuntut ketelitian tinggi pada pengendalian kecepatan motor kereta, kebulatan roda, kelurusan rel, serta kekakuan struktur kereta.
+
+\margintitle{Pembangkit gelombang}
+Sebagian besar kolam dilengkapi pembangkit gelombang pada ujung yang berlawanan dengan tangki trim. Pembangkit gelombang terdiri atas katup atau papan yang digerakkan secara hidraulis. Komputer mengendalikan gerakan papan tersebut untuk membangkitkan gelombang dengan rentang frekuensi dan amplitudo yang luas. Umumnya, gaya gelombang dan gerakan model yang diam atau bergerak hanya dapat diukur pada kondisi gelombang haluan (\textit{head seas}). Namun, kolam uji model dengan tangki lebar dapat pula dilengkapi pembangkit gelombang tersegmentasi di sisi memanjang tangki yang mampu menghasilkan gelombang yang merambat membentuk sudut terhadap haluan model. Suatu peredam gelombang (\textit{beach}) di ujung tangki trim meredam gelombang yang ditimbulkan oleh model maupun pembangkit gelombang. Peredam yang efektif hanya akan memantulkan sedikit sekali energi gelombang kembali ke dalam tangki.
+
+\margintitle{Kelebihan dan kekurangan}
+Menarik model kapal melintasi kolam memiliki kelebihan karena mencerminkan sistem kapal--perairan yang sesungguhnya: air diam dan kapal bergerak. Model menghasilkan pola gelombang yang secara dinamis serupa dengan sistem gelombang kapal skala penuh apabila pengujian dilakukan pada bilangan Froude yang sama. Menggerakkan model pada kecepatan konstan jauh lebih mudah dan lebih murah dibandingkan menciptakan aliran seragam di seluruh penampang tangki dengan memompa air secara berkeliling. Namun demikian, panjang kolam yang terbatas membatasi waktu pengamatan yang tersedia, terutama untuk kapal berkecepatan tinggi. Kesulitan lain pada tangki tarik adalah simulasi kavitasi. Sangat sedikit kolam uji model yang memiliki kemampuan untuk menurunkan tekanan udara ambien di atas permukaan air. Tangki semacam itu harus ditempatkan di dalam bungker kedap udara dan pengoperasian kereta tarik harus sepenuhnya otomatis. Pembaca yang berminat dapat meninjau tangki gelombang bertekanan rendah milik kolam uji model Belanda MARIN di Wageningen sebagai contoh.
+
+\setcounter{figure}{4}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig26-5-cavitation-tunnel}}
+  \caption{Skema terowongan kavitasi tanpa permukaan bebas}
+  \label{fig:26-5}
+\end{figure}
+
+\subsection{Terowongan kavitasi}
+
+\margintitle{Terowongan air bersirkulasi}
+Di dalam terowongan air bersirkulasi, model berada dalam keadaan diam dan sebuah pompa mengalirkan air melewati model. Sebagian besar terowongan air bersirkulasi dapat menurunkan tekanan statis dalam fluida dengan mengurangi pengaruh tekanan atmosfer. Distribusi tekanan---bukan hanya gaya tekanan---menjadi serupa secara dinamis, yang diperlukan untuk menyimulasikan propeler dan hidrofoil pada skala model yang mengalami kavitasi (lihat Bab~28). Oleh karena itu, terowongan air bersirkulasi lebih lazim dikenal sebagai terowongan kavitasi.
+
+\margintitle{Terowongan kavitasi}
+Gambar~\ref{fig:26-5} memperlihatkan tampilan skematis sebuah terowongan kavitasi. Berbeda dengan terowongan angin, terowongan air bersirkulasi dibangun secara vertikal: pada terowongan kecil, seksi uji mungkin hanya berada sekitar 2\,m di atas pompa sirkulasi. Terowongan kavitasi yang besar dapat dengan mudah menjulang setinggi beberapa lantai bangunan. Meskipun konstruksinya lebih mahal, selisih ketinggian antara seksi pengukuran dan pompa sirkulasi meningkatkan tekanan statis pada pompa, sehingga mencegah terjadinya kavitasi pada pompa itu sendiri. Fluida yang dipercepat oleh pompa sirkulasi diperlambat di dalam difusor untuk mencegah kavitasi pada sudu pengarah. Sudu pengarah berbentuk foil membantu membelokkan aliran di tikungan-tikungan terowongan.
+
+\margintitle{Perata aliran dan seksi uji}
+Sebelum nosel mempercepat fluida menuju seksi uji, aliran melewati kisi-kisi yang berfungsi sebagai perata aliran. Bersama-sama, kisi-kisi dan nosel bertujuan membuat aliran seseragam mungkin di seluruh penampang seksi uji. Seksi uji sangat bervariasi dalam bentuk dan ukuran. Ada yang berbentuk lingkaran, namun sebagian besar berbentuk persegi panjang, dengan lebar mulai dari beberapa inci hingga beberapa meter.
+
+Model propeler dipasang pada dinamometer yang memutar propeler serta mencatat gaya dorong (\textit{thrust}), torsi, dan laju putaran (lihat Bab~41). Pada terowongan berpenampang besar, model bagian lambung kapal yang tercelup dapat dipasang di depan model propeler untuk menyimulasikan medan arus ikut (\textit{wake}).
+
+\setcounter{figure}{5}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig26-6-five-axis-mill}}
+  \caption{Sebuah model sedang disiapkan untuk pemotongan pada mesin frais lima sumbu. Foto atas izin Hamburgische Schiffbau-Versuchsanstalt GmbH (HSVA), www.hsva.de}
+  \label{fig:26-6}
+\end{figure}
+
+\margintitle{Kelebihan dan kekurangan}
+Di dalam terowongan kavitasi, aliran yang memasuki seksi uji tidak pernah benar-benar seragam sempurna. Akan tetapi, penyimpangan dari kecepatan aliran rata-rata akan kecil pada terowongan yang dirancang dengan baik. Terowongan air bersirkulasi memungkinkan pengukuran dalam jangka waktu yang lama. Pengaturan tekanan ambien agar sesuai dengan skala model relatif mudah dilakukan, sehingga memungkinkan penyelidikan terperinci terhadap fenomena kavitasi. Sebagian besar terowongan terisi penuh oleh air. Oleh karena itu, pengaruh gelombang tidak dapat dipelajari karena tidak adanya permukaan bebas. Beberapa terowongan berukuran besar dapat dioperasikan dengan permukaan bebas sehingga tahanan total model kapal dapat diukur. Karena luas penampang terowongan kavitasi biasanya jauh lebih kecil dibandingkan penampang tangki tarik, pengaruh penyumbatan (\textit{blockage}) dan efek dinding harus dikaji dengan cermat.
+
+\section{Model Kapal dan Propeler}
+
+\margintitle{Skala}
+Model kapal untuk pengujian tahanan dan propulsi merupakan tiruan berskala dari bentuk lambung luar kapal sebenarnya. Seluruh dimensi linier diperkecil dengan faktor skala $\lambda$ yang sama.
+\begin{equation}\label{eq:26-2}
+  \lambda = \frac{L_S}{L_M} = \frac{B_S}{B_M} = \frac{T_S}{T_M}
+\end{equation}
+Akibatnya, luas permukaan dan volume berskala masing-masing terhadap $\lambda^2$ dan $\lambda^3$.
+\begin{equation}\label{eq:26-3}
+  S_M = \frac{S_S}{\lambda^2} \qquad\qquad V_M = \frac{V_S}{\lambda^3}
+\end{equation}
+Subskrip ${}_S$ menandai sifat-sifat kapal skala penuh, sedangkan subskrip ${}_M$ menyatakan sifat-sifat model. Secara umum, model tidak dilengkapi bangunan atas geladak, perlengkapan, ataupun struktur interior.
+
+\margintitle{Konstruksi}
+Model dibuat sepanjang mungkin sesuai batasan tangki tarik atau terowongan air bersirkulasi. Beberapa kolam uji model yang besar menguji model hingga panjang 12\,m. Sebagian besar model terbuat dari kayu. Kayu relatif murah serta mudah dimesin atau dibentuk menggunakan perkakas tangan. Model yang dihasilkan memiliki kestabilan dimensi yang baik apabila diolah dan dilapisi penyegel secara tepat. Pertama-tama, papan kayu tebal digergaji secara kasar mengikuti kontur garis air dan direkatkan menjadi satu balok utuh (lihat Gambar~\ref{fig:26-6}). Pembentukan sesungguhnya dilakukan dengan mesin frais lima sumbu berstandar industri. Mesin router kendali komputer berukuran besar tersebut tampak tergantung pada gantri di sisi kanan Gambar~\ref{fig:26-6}. Sebagai tahap akhir, model diampelas dengan kertas ampelas berukuran grit 300 atau 400 dan dicat untuk memperoleh permukaan yang halus secara hidraulis. Pilihan yang lebih murah daripada model kayu adalah model dari lilin parafin. Lilin dapat dilebur kembali dan digunakan ulang. Namun, model berbahan lilin lebih peka terhadap perubahan suhu dan tidak mempertahankan bentuknya selama model kayu.
+
+\margintitle{Ketelitian}
+Model diproduksi sesuai spesifikasi dalam prosedur rekomendasi ITTC (ITTC, 2017b). Panjang model harus akurat dalam batas $\pm 0.05\,\%$ dari panjang antara garis tegak atau sekurang-kurangnya dalam batas $\pm 1\,\text{mm}$ dari nilai targetnya. Batas terakhir ini juga berlaku bagi seluruh dimensi linier lainnya. Letak garis tekuk (\textit{knuckle line}) dan transom secara khusus harus dimodelkan secara akurat karena dapat memengaruhi tahanan secara signifikan.
+
+\margintitle{Apendiks}
+Apabila memungkinkan, ITTC merekomendasikan pelaksanaan pengujian dengan dan tanpa apendiks (\textit{appendages}) untuk menilai pengaruhnya terhadap tahanan. Apendiks yang dapat digerakkan, seperti daun kemudi dan sirip penstabil, sebaiknya tidak disertakan. Namun, apendiks tetap seperti lunas bilga (\textit{bilge keel}), bos poros (\textit{bossing}), dan penumpu poros (\textit{strut}) juga cukup sering ditiadakan dalam pengujian tahanan. Semakin besar faktor skala $\lambda$, semakin kecil ukuran model dan semakin sulit merepresentasikan apendiks secara akurat. Bagian-bagian tersebut dapat menjadi terlalu rapuh dan mudah bengkok selama pengujian. Selain itu, apendiks terutama memengaruhi tahanan viskos yang tidak terskalakan secara tepat dalam uji model akibat bilangan Reynolds yang lebih rendah (lihat Bab~28).
+
+\subsection{Pembangkitan turbulensi}
+
+\margintitle{Pita pasir atau kawat pemicu}
+Bilangan Reynolds yang lebih rendah pada skala model juga menjadi alasan diperlukannya pembangkit turbulensi. Pada kapal skala penuh, lapisan batas akan mengalami transisi dari aliran laminar ke aliran turbulen beberapa sentimeter di belakang haluan. Akibatnya, lapisan batas akan bersifat turbulen hampir di seluruh permukaan lambung. Pada model, transisi ini akan terjadi pada posisi yang jauh lebih ke belakang relatif terhadap panjangnya. Untuk memastikan sebagian besar lapisan batas model bersifat turbulen, aliran dipicu oleh kawat (berdiameter 0.5--0.8\,mm) atau pita pasir kasar pada stasiun 5\% panjang kapal di belakang garis tegak haluan. Haluan berumbi (\textit{bulbous bow}) dilengkapi pembangkit turbulensinya sendiri pada sekitar sepertiga panjangnya dari ujung depan.
+
+Beberapa kolam uji model lebih memilih memasang deretan tonjolan silindris (\textit{stud}) yang sejajar dengan kontur haluan. Tonjolan silindris tersebut menonjol ke dalam aliran dan menciptakan jejak turbulen di belakangnya. Diameter, tinggi, dan jarak antartonjolan harus mengikuti panduan dalam prosedur rekomendasi ITTC (ITTC, 2017b).
+
+Pemaksaan terbentuknya lapisan batas turbulen memungkinkan kita menggunakan garis korelasi model--kapal yang sama dalam perhitungan tahanan gesek model dan kapal (lihat Bab~29). Hal ini juga mencegah masalah separasi aliran, yang lebih mudah terjadi pada lapisan batas laminar dan dapat menimbulkan tahanan tekanan viskos yang berlebihan pada model. Akibatnya, prediksi performa untuk kapal skala penuh akan gagal.
+
+\subsection{Kondisi muatan}
+
+\margintitle{Pemberat berdasarkan volume benaman}
+Umumnya, model diuji pada berbagai kecepatan dalam kondisi muatan yang berbeda (sarat rancangan, muatan penuh, kondisi balas, dan sebagainya). Model diberi pemberat sesuai volume benamannya untuk kondisi muatan yang ditinjau. Penandaan garis air pada model semata-mata digunakan untuk memeriksa sudut oleng (\textit{heel}) dan trim. Distribusi pemberat di dalam model tidak berpengaruh pada uji tahanan selama benaman dan posisi apungnya tepat. Namun, momen inersia dan titik berat yang serupa secara dinamis harus dipertahankan untuk uji olah gerak (\textit{maneuvering}) dan uji olah laut (\textit{seakeeping}). Pemberat harus ditempatkan secara sesuai di dalam model.
+
+\margintitle{Perhitungan pemberat}
+Perhitungan pemberat yang diperlukan cukup sederhana:
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Tentukan volume benaman $V$ untuk kondisi muatan yang ditargetkan, misalnya dari kurva hidrostatik kapal. Persamaan~\eqref{eq:26-3} memberikan hubungan antara volume model $V_M$ dan volume kapal $V_S$.
+  \item Timbang model yang telah selesai dibuat dan catat massanya $m_M$. Massa ini harus mencakup seluruh peralatan yang akan ditempatkan pada model selama pengujian. Peralatan tersebut meliputi setengah massa kuk (\textit{yoke}) yang menghubungkan model dengan kereta tarik (lihat Gambar~29.1).
+  \item Ukur suhu air tangki $t_W$ pada kedalaman setengah sarat model.
+  \item Ukur rapat massa air tangki $\rho_M$ menggunakan hidrometer terkalibrasi atau, jika tidak tersedia, gunakan nilai dari tabel sifat air dalam ITTC (2011).
+  \item Tentukan massa total model untuk kondisi muatan yang dipilih
+  \begin{equation}\label{eq:26-4}
+    \Delta_M = \rho_M V_M
+  \end{equation}
+  \item Hitung massa pemberat $m_{\text{ballast}}$ dengan mengurangkan massa model $m_M$ dari massa total $\rho_M V_M$ model untuk kondisi muatan target
+  \begin{equation}\label{eq:26-5}
+    m_{\text{ballast}} = \Delta_M - m_M
+  \end{equation}
+  \item Sesuaikan massa pemberat apabila pengujian berlangsung dalam rentang waktu yang lebih lama sehingga suhu dan rapat massa air dapat berubah.
+\end{enumerate}
+
+\setcounter{figure}{6}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig26-7-propeller-model}}
+  \caption{Tahap awal pembuatan model propeler lima daun. Foto atas izin Hamburgische Schiffbau-Versuchsanstalt GmbH (HSVA), www.hsva.de}
+  \label{fig:26-7}
+\end{figure}
+
+\subsection{Model propeler}
+
+Pembuatan model propeler menuntut ketelitian tinggi (Gambar~\ref{fig:26-7}). Pada sebagian besar kasus digunakan mesin frais kendali komputer; namun, pencetakan 3D juga dapat efektif. Diameter model propeler yang dibuat menurut ITTC (2017a) hanya boleh menyimpang paling banyak $\pm 0.1\,\text{mm}$ dari nilai nominalnya. Parameter propeler penting lainnya seperti kisar (\textit{pitch}) dan bentuk penampang daun juga memiliki toleransi yang ketat. Permukaan daun dipoles hingga kekasaran rata-ratanya kurang dari $0.5\,\mu\text{m}$. Pembangkitan turbulensi tidak digunakan pada model propeler karena akan berdampak buruk terhadap rasio gaya angkat terhadap gaya hambatnya. Bilangan Reynolds yang relevan untuk propeler pada skala model harus cukup tinggi agar aliran lapisan batasnya sebagian besar bersifat turbulen.
+
+\section{Kolam Uji Model}
+
+Tabel~\ref{tab:26-1} mencantumkan berbagai kolam uji model beserta situs webnya. Daftar ini tentu saja belum lengkap dan mohon maaf apabila lembaga favorit pembaca tidak tercantum. Penekanan diberikan pada kolam uji model yang situs webnya menyediakan informasi serta foto fasilitas mereka. Seluruh tautan web yang dilaporkan masih aktif pada September 2018. ITTC menyediakan daftar fasilitas yang lengkap di situs webnya pada alamat www.ittc.info. Beberapa lembaga, seperti David Taylor Model Basin di Amerika Serikat, tidak menyediakan banyak informasi karena sebagian besar penelitian mereka bersifat rahasia untuk angkatan laut masing-masing.
+
+\begin{table}[H]
+  \centering
+  \caption{Pilihan kolam uji model di seluruh dunia, diurutkan secara alfabetis berdasarkan singkatan yang umum digunakan}
+  \label{tab:26-1}
+  \footnotesize
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabularx}{\columnwidth}{>{\raggedright\arraybackslash}p{0.36\columnwidth} >{\raggedright\arraybackslash}p{0.20\columnwidth} >{\raggedright\arraybackslash}X}
+    \hline
+    \textbf{Nama} & \textbf{Lokasi} & \textbf{Situs Web} \\
+    \hline
+    China Ship Scientific Research Center (CSSRC) & Wuxi, Jiangsu, RRT & \nolinkurl{www.cssrc.com/} \\
+    David Taylor Model Basin (DTMB), Naval Surface Warfare Center at Carderock & West Bethesda, MD, AS & \nolinkurl{www.navsea.navy.mil/Home/WarfareCenters/NSWCCarderock.aspx} \\
+    Canal de Experiencias Hidrodin\'{a}micas de El Pardo (El Pardo Model Basin) & Madrid, Spanyol & \nolinkurl{www.cehipar.es/cehiparweb/index.php?lang=english} \\
+    Marine Technology Research Institute (INSEAN) & Roma, Italia & \nolinkurl{www.insean.cnr.it/} \\
+    Hamburg Ship Model Basin (HSVA) & Hamburg, Jerman & \nolinkurl{www.hsva.de} \\
+    Korea Research Institute of Ships and Ocean Engineering (KRISO) & Daejeon, Korea Selatan & \nolinkurl{www.kriso.re.kr/eng/} \\
+    Krylov State Research Center & St.\ Petersburg, Rusia & \nolinkurl{krylov-center.ru/eng} \\
+    Maritime Research Institute Netherlands (MARIN) & Wageningen, Belanda & \nolinkurl{www.marin.nl} \\
+    SINTEF Ocean (sebelumnya Marintek) & Trondheim, Norwegia & \nolinkurl{www.sintef.no/en/ocean/laboratories2/} \\
+    National Maritime Research Institute (NMRI) & Tokyo, Jepang & \nolinkurl{www.nmri.go.jp/index_e.html} \\
+    National Research Council Canada & St.\ John's, Newfoundland, Kanada & \nolinkurl{www.nrc-cnrc.gc.ca/eng/solutions/facilities/marine_performance/towing_tank.html} \\
+    QinetiQ Maritime Test Facilities & Haslar, Inggris Raya & \nolinkurl{www.qinetiq.com/services-products/maritime/platform-readiness/Pages/maritime-test-facilities.aspx} \\
+    SSPA Sweden AB & Gothenburg, Swedia & \nolinkurl{http://www.sspa.se} \\
+    Schiffbau-Versuchsanstalt Potsdam (SVA) & Potsdam, Jerman & \nolinkurl{www.sva-potsdam.de/home.html} \\
+    Vienna Model Basin (SVA) & Wina, Austria & \nolinkurl{www.sva.at} \\
+    \hline
+  \end{tabularx}
+\end{table}
+
+\subsection*{Daftar Pustaka}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+ITTC (2011). \textit{Fresh water and seawater properties}. International Towing Tank Conference, Recommended Procedures and Guidelines 7.5-02-01-03. Revision 2.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+ITTC (2017a). \textit{Propeller model accuracy}. International Towing Tank Conference, Recommended Procedures and Guidelines 7.5-01-02-02. Revision 1.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+ITTC (2017b). \textit{Ship models}. International Towing Tank Conference, Recommended Procedures and Guidelines 7.5-01-01-01. Revision 4.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+NIMA (2000). Department of Defense World Geodetic System 1984. Technical Report NIMA TR8350.2, third edition, Amendment 1, National Imagery and Mapping Agency.\par}
+
+\section*{Soal Belajar Mandiri}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Apa kelebihan melakukan uji tahanan di tangki tarik dibandingkan uji tahanan di terowongan kavitasi?
+  \item Mengapa rel tangki tarik harus mengikuti kelengkungan Bumi?
+  \item Apa yang diperlukan untuk melakukan pengujian model dengan kondisi kavitasi yang serupa dengan kapal skala penuh?
+  \item Sifat geometris lambung manakah yang menentukan seberapa banyak pemberat yang harus ditambahkan pada model kapal sebelum pengujian?
+  \item Telusuri dimensi tangki tarik milik Vienna Model Basin.
+\end{enumerate}
+
+\end{document}

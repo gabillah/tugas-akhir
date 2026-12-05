@@ -1,0 +1,348 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{36}
+\babSetup
+
+\setcounter{chapter}{35}
+\chapter{Lifting Foils}
+\hdrBab{36}
+
+A basic element of a propeller blade is the foil section. Figure~35.3 visualizes how foil sections are embedded in a blade. Foil sections are streamlined shapes designed to generate a lift force perpendicular to the onflow, hence the name lifting foil. Lifting foils are also used in rudders, stabilizer fins, and sails. In this chapter we discuss geometry and basic flow patterns across lifting foils. We also introduce thin foil theory which is one of the most widely used tools in foil design.
+
+\section*{Learning Objectives}
+At the end of this chapter students will be able to:
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item explain geometry and flow patterns of lifting foils
+  \item define lift and drag coefficients
+  \item understand the assumptions of thin foil theory
+\end{itemize}
+
+\section{Foil Geometry and Flow Patterns}
+\margintitle{Foil section geometry}
+The extent of a foil from trailing edge to leading edge is called chord length $c$ (Figure~\ref{fig:36-1}). The straight tail--nose line connects trailing and leading edge and serves as the $x$-axis of the foil coordinate system. Here we place the origin in the middle of the chord length $c$. Chord length $c$ together with thickness distribution $t(x)$ and camber distribution $f_m(x)$ defines the geometry of a foil section. For the leading edge, a radius $r_{LE}$ (nose radius) may be specified to better define the shape of the hydrodynamically important nose. The trailing edge of foils is comparatively sharp in most cases. However, thickness at the trailing edge has to be finite for strength and manufacturing reasons. Superscripts $^+$ and $^-$ are used to identify points or properties of upper and lower foil contour, respectively.
+
+Points $\underline{f}^+$ on the upper foil side are obtained by moving a distance $t(x)$ upward in a direction normal to the camber line. The lower foil side is obtained by moving $t(x)$ downward normal to the camber line. The following equations define upper $^+$ and lower $^-$ foil contour.
+\begin{align}
+  x^{\pm} &= x \mp t(x)\sin\big(\theta(x)\big) \label{eq:36-1} \\
+  f^{\pm} &= f_m(x) \pm t(x)\cos\big(\theta(x)\big) \label{eq:36-2}
+\end{align}
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig36-1-foil-geometry}}
+  \caption{Definition of foil geometry}
+  \label{fig:36-1}
+\end{figure}
+
+The minus sign in the right-hand side of Equation~(\ref{eq:36-1}) is listed on top because it applies to the upper side of the foil. $\theta(x)$ measures the angle of the camber distribution $f_m(x)$ with respect to the tail--nose line.
+\begin{equation}
+  \theta(x) = \tan^{-1}\left(\frac{\mathrm{d}f_m}{\mathrm{d}x}\right) \label{eq:36-3}
+\end{equation}
+
+Typically, the ratio $f_0/c$ of maximum camber $f_0$ and chord length $c$ is less than 2\%. Consequently, the angle $\theta$ is small, which justifies the simplifications $\sin(\theta) \approx 0$ and $\cos(\theta) \approx 1$. This is equivalent to defining the foil contours by moving up or down from the line perpendicular to the tail--nose line rather than normal to the camber line.
+\begin{align}
+  x^{\pm} &= x \label{eq:36-4} \\
+  f^{\pm} &= f_m(x) \pm t(x) \label{eq:36-5}
+\end{align}
+
+The documentation of the foil shape should specify which version of the coordinate definition is employed.
+
+With the simplified foil contour description (\ref{eq:36-4}) and (\ref{eq:36-5}), thickness and camber distribution are equivalent to half the difference and half the sum of upper and lower contour $y$-coordinates respectively.
+\begin{equation}
+  t(x) = \frac{1}{2}(f^+ - f^-) \qquad\qquad f_m(x) = \frac{1}{2}(f^+ + f^-) \label{eq:36-6}
+\end{equation}
+Owing to the latter equation, the camber line is also referred to as the mean line.
+
+\margintitle{Flow patterns}
+Figure~\ref{fig:36-2} shows a typical flow pattern and the associated pressure distribution. The foil is rotated anticlockwise by the angle of attack $\alpha$ with respect to the onflow $\underline{v}_0$. On the upper (back) side of the foil, streamlines bunch together. The continuity equation tells us that a narrowing of streamlines indicates an acceleration of the flow. Thus, much of the upper side of the foil sees flow speeds $|\underline{v}|$ higher than the speed of the onflow $|\underline{v}_0|$. According to Bernoulli's equation, increased flow speed causes a reduction in pressure. This is clearly visible in the negative pressure coefficient $C_p^+$ values for the back of the foil. As stated before, a negative pressure coefficient does not mean the pressure is negative; rather, it implies that local pressure $p$ is smaller than the reference pressure $p_0$. Therefore, the alternative name for the back of the foil is suction side. Especially toward the leading edge, we encounter low pressure and high flow speeds when the foil is operating at large angles of attack.
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig36-2-flow-pressure}}
+  \caption{Flow pattern and pressure distribution for a 2D foil section at angle of attack $\alpha$}
+  \label{fig:36-2}
+\end{figure}
+
+The opposite happens on the underside of the foil, the pressure side. Flow is decelerating to a stop at the stagnation point and is slower than the onflow across almost all of the face side of the foil. The pressure coefficient $C_p^-$ is positive. The pressure difference between upper and lower side of a foil determines its lift force.
+\begin{equation}
+  \Delta C_p = C_p^+ - C_p^- \label{eq:36-7}
+\end{equation}
+
+Friction between fluid and foil develops into a thin boundary layer. The resulting wall shear stress creates a drag force.
+
+\margintitle{Stall}
+Note that in Figure~\ref{fig:36-2}, the depicted angle of attack $\alpha$ is rather high with about 12~degrees. Typical operational angles of foils are much smaller. Increases in angle of attack will cause the foil to stall. During a stall event, the flow separates already at the leading edge, as illustrated in Figure~\ref{fig:36-3}. Instead of a flow with high speed and low pressure, the foils produce a large wake filled with large eddies. The lift force all but vanishes and drag becomes the dominant force.
+
+Stall causes a sudden loss of lift and flight control in airplanes. If the pilots fail to counteract immediately, the plane will crash. The stalling of marine propeller blades has less severe consequences but will also result in loss of performance and increased vibrations.
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig36-3-stalled-flow}}
+  \caption{Foil in stalled flow condition}
+  \label{fig:36-3}
+\end{figure}
+
+\setcounter{figure}{3}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig36-4-vortex-system}}
+  \caption{Complete vortex system of the foil section}
+  \label{fig:36-4}
+\end{figure}
+
+\section{Lift and Drag}
+\margintitle{Kutta-Joukowsky's lift theorem}
+The German mathematician Martin Wilhelm Kutta (*1867--$\dagger$1944) and the Russian scientist Nikolay Yegorovich Joukowsky (*1847--$\dagger$1921, name is anglicanized from Russian) derived independently from each other the Kutta-Joukowsky's lift theorem.
+\begin{equation}
+  L = \rho\,|\underline{v}_0|\,\Gamma \label{eq:36-8}
+\end{equation}
+
+Note that the section lift $L$ has the dimension of force per unit length [N/m]. Kutta is most famous as one of the inventors of the Runge-Kutta method for solving ordinary differential equations and for the Kutta condition which is necessary to describe lifting flows with potential flow theory. Joukowsky is one of the founding fathers of aerodynamics.
+
+Lift may be accurately computed with potential flow theory assuming an inviscid, incompressible, and irrotational fluid. A nonzero circulation $\Gamma \neq 0$ requires the curl of the velocity vector to vanish as well, i.e.\ $\underline{\nabla} \times \underline{v} \neq \underline{0}$. This seems to contradict the application of potential flow. However, as explained in Chapter~15, the condition of vanishing curl only applies to simply connected regions. If we include the foil, the flow region becomes multiply connected.
+
+The effect of circulation on a lifting flow can be modeled with vortices. According to Helmholtz's theorems, vortex strength must be constant in inviscid fluids. So, where did the circulation come from if it was not there already (foil at rest)? When the foil is accelerating and circulation is established around the foil, a start-up vortex is left behind (Figure~\ref{fig:36-4}). The start-up vortex is of equal strength but rotates in the opposite direction compared with the circulation that is traveling with the foil. Therefore, the sum of vorticity in the entire flow field is still zero.
+
+\setcounter{figure}{4}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig36-5-forces-foil}}
+  \caption{Forces acting on the foil section at angle of attack $\alpha$}
+  \label{fig:36-5}
+\end{figure}
+
+Although this is a crude model of the physics, start-up vortices are real. The start-up vortex left behind by a big commercial jet at takeoff may easily flip over a small single propeller aircraft that happens to fly through it. It is one of the reasons why aircraft of different sizes need longer time periods between landing and takeoff than aircraft of equal size. The start-up vortex is dissolved by friction over time, and the vortices are blown away by the wind.
+
+\margintitle{Lift and drag force}
+Figure~\ref{fig:36-5} shows lift force $L$ and drag force $D$ acting on a foil section. Lift acts perpendicular to the onflow. However, an additional drag force $D$ exists in viscous (real) fluids which acts in the direction of the onflow $\underline{v}_0$. Viscous pressure drag for thin foils is small as long as the angle of attack is small. It increases with increasing angle of attack $\alpha$. Frictional drag is the major drag component and also depends on the surface roughness of the foil. Increased surface roughness due to fouling or damage is especially detrimental to performance if it affects the leading edge and the first quarter of the suction side. See Section~13.5 for details.
+
+\margintitle{Pitch moment}
+Besides lift and drag forces there is also a rotational moment which aspires to flip the foil over. Aircraft have a tail unit to counterbalance the moment. The moment is of interest for the design of controllable pitch propellers.
+
+\margintitle{Lift and drag coefficients}
+Hydrodynamic properties of foil sections are often provided as lift and drag coefficients $C_l$ and $C_d$ respectively.
+\begin{align}
+  C_l &= \frac{L}{\dfrac{1}{2}\rho\,v_0^2\,c} \label{eq:36-9} \\[6pt]
+  C_d &= \frac{D}{\dfrac{1}{2}\rho\,v_0^2\,c} \label{eq:36-10}
+\end{align}
+These two-dimensional foil section coefficients use the chord length $c$ as reference length. Note that this is different from the three-dimensional resistance coefficients used in ship hydrodynamics which use the wetted surface of the hull as reference area rather than a projection onto a plane.
+
+\setcounter{figure}{5}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\columnwidth]{\subfix{figure/fig36-6-lift-drag-curves}}
+  \caption{Typical lift--drag curves for a thin, cambered foil}
+  \label{fig:36-6}
+\end{figure}
+
+\margintitle{Lift--drag ratio}
+The quality of a foil section may be expressed as the lift--drag ratio $L/D$ or $C_l/C_d$. The more lift is generated per unit drag, the more effective is the foil. Form drag of the foil section increases with the angle of attack $\alpha$ and the lift--drag ratio decreases. This may be best visualized in a plot of drag coefficient $C_d$ over lift coefficient $C_l$ as illustrated in Figure~\ref{fig:36-6}. The graph shows typical section drag coefficient curves for a smooth and a rough foil section. The foil has a small camber and its most efficient range of operation is for section lift coefficients between 0.0 and 0.5. Lift--drag curves for many standard foil section shapes can be found in Abbott and von Doenhoff (1959).
+
+In the following we will discuss a method suitable for analyzing the potential flow around two-dimensional foil sections. It is surprisingly accurate in predicting the lift force of foil sections. Drag has to be determined from model tests or by semi-empirical formulas which combine theory and experimental results. A section drag coefficient of $C_d = 0.008$ is often used for initial propeller design.
+
+\section{Thin Foil Theory}
+\margintitle{Conformal mapping}
+Conformal mapping is the most accurate method for the analysis of two-dimensional potential flow around foil sections. Conformal mapping transforms the known solution of the flow around a cylinder into the flow around a foil. The geometries of cylinder and foil are represented in complex planes $z = x + \mathrm{i}y$ and $\zeta = \xi + \mathrm{i}\eta$ respectively. At the heart of the procedure is a complex transformation function which maps points of the $z$-plane (cylinder) into points of the $\zeta$-plane (foil). Finding the appropriate transformation function for a given geometry is the most difficult task. Readers interested in lifting flow are encouraged to study conformal mapping. Detailed descriptions are found in Abbott and von Doenhoff (1959) and Katz and Plotkin (2001).
+
+\setcounter{figure}{6}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig36-7-bvp-setup}}
+  \caption{Setup of boundary value problem for a thin foil operating at angle of attack $\alpha$}
+  \label{fig:36-7}
+\end{figure}
+
+\margintitle{Thin foil theory assumptions}
+Although conformal mapping is a powerful tool for the analysis of two-dimensional forms, it is less well suited for design purposes. In conformal mapping, hydrodynamic properties are evaluated for a given shape. During design of lifting foils we would like to specify desired dynamic characteristics first, e.g.\ a section lift coefficient, and then find the geometry which produces this characteristic. A suitable tool for this purpose is thin foil theory. We assume that the foil geometry is given in the form of a mean line $f_m(x)$ and a thickness distribution $t(x)$. Offsets of upper and lower foil contour $f^{\pm}(x)$ may be derived from Equations~(\ref{eq:36-4}) and (\ref{eq:36-5}). A foil is considered thin if its slope with respect to the $x$-axis (tail--nose line) is small.
+\begin{equation}
+  \frac{\partial f^{\pm}}{\partial x} \ll 1 \qquad\text{for } x \in [-c/2,\,c/2] \label{eq:36-11}
+\end{equation}
+In addition, thin foil theory assumes that the angle of attack $\alpha$ is small.
+\begin{equation}
+  \alpha \ll 1 \qquad\text{angle of attack in radians} \label{eq:36-12}
+\end{equation}
+
+\subsection{Thin foil boundary value problem}
+Analogous to the analysis of the flow around a cylinder, we seek the velocity potential $\Phi$ as the solution of a boundary value problem. We use a body fixed $\langle x, y \rangle$ coordinate system, with the $x$-axis falling onto the tail--nose line and pointing from trailing edge to leading edge (Figure~\ref{fig:36-7}). The velocity potential $\Phi$ is initially comprised of two parts:
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item a uniform parallel flow in the far field which is oriented at the angle of attack $\alpha$ with respect to $x$-axis. It has the velocity potential
+  \begin{equation}
+    \phi_{\infty}(x,y) = -v_0\,x\cos(\alpha) + v_0\,y\sin(\alpha) \label{eq:36-13}
+  \end{equation}
+  The velocity $v_0$ is the speed of the foil relative to the fluid in the far field.
+  \item a disturbance caused by the foil which fades away in the far field. Its potential $\phi(x,y)$ has yet to be determined.
+\end{itemize}
+
+We exploit again the superposition principle grounded in the linearity of the Laplace equation. The total flow potential is simply the sum of its parts.
+\begin{equation}
+  \Phi(x,y) = \phi_{\infty}(x,y) + \phi(x,y) \label{eq:36-14}
+\end{equation}
+
+The boundary of the fluid domain $V$ consists of the foil contour $S_b$, the far field $S_{\infty}$, and the wake barrier $S_w$ (Figure~\ref{fig:36-7}). The latter is needed to determine the circulation $\Gamma$. As before, the normal vector $\underline{n}$ is pointing out of the fluid domain. That means $\underline{n}$ is pointing into the foil contour on $S_b$.
+
+\margintitle{Boundary value problem}
+The boundary value problem consists of the Laplace equation as the field equation representing conservation of mass of an ideal, irrotational fluid, and the boundary condition for each boundary.
+\begin{equation}
+\begin{aligned}
+  \boldsymbol{\Delta}\Phi &= 0 && \text{in } V \\
+  \frac{\partial \Phi}{\partial n} &= 0 && \text{body boundary condition for } S_b \\
+  \frac{\partial \phi}{\partial n} &= 0 && \text{far field condition for } S_{\infty}
+\end{aligned}
+\label{eq:36-15}
+\end{equation}
+plus a Kutta condition for the wake $S_w$. We will specify a Kutta condition in more detail when we solve the lifting flow problem in Chapter~38. The body boundary condition requires that no fluid flows through the foil contour $S_b$. This means that the velocity component normal to the contour has to vanish and the contour itself becomes a streamline. The far field condition requires that the disturbance potential $\phi$ vanishes far away from the foil.
+
+\subsection{Thin foil body boundary condition}
+\margintitle{Physical interpretation}
+The body boundary condition holds the key to a significant simplification of the problem. Therefore, it is discussed in greater detail. The body boundary condition in the boundary value problem (\ref{eq:36-15}) requests that the normal derivative of the potential vanishes. The normal derivative is the component of the gradient of the potential that points in the direction of the normal vector. It is computed via the dot product, and the body boundary condition requires that this component is of zero length, i.e.\ the two vectors, normal and gradient of the potential, are perpendicular to each other.
+\begin{equation}
+  \frac{\partial \Phi}{\partial n} = \underline{n}^T \underline{\nabla}\Phi = 0 \label{eq:36-16}
+\end{equation}
+Since the gradient of the velocity potential is equal to the velocity vector, the latter must be tangent to the foil contour. No flow passes through the foil surface.
+
+\margintitle{Normal vector}
+First, we need to relate the normal vector to the geometry of the foil contour. As for the discussion of the free surface condition in linear wave theory, we make use of implicit functions. As before, we use superscripts $^+$ and $^-$ to identify properties of upper and lower foil contour, respectively.
+\begin{align}
+  \text{upper foil surface } F^+(x,y) &= y - f^+(x) = 0 \label{eq:36-17} \\
+  \text{lower foil surface } F^-(x,y) &= y - f^-(x) = 0 \label{eq:36-18}
+\end{align}
+
+\setcounter{figure}{7}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.78\columnwidth]{\subfix{figure/fig36-8-normal-vectors}}
+  \caption{Definition of normal vectors for upper and lower foil surface}
+  \label{fig:36-8}
+\end{figure}
+
+The implicit definition represents an isoline of $F^{\pm}$, here $F^{\pm} = \text{const.} = 0$. The gradient of a function is pointing in the direction of steepest ascent which is equivalent to being normal to the isolines of the function. Then, the normal vector of an implicit function must be parallel to its gradient.
+\begin{equation}
+  \underline{n}^{\pm} = \mp \frac{\underline{\nabla}F^{\pm}}{|\underline{\nabla}F^{\pm}|} \label{eq:36-19}
+\end{equation}
+
+Since the contours $f^{\pm}$ are only functions of $x$, the gradients of $F^+$ and $F^-$ are equal to
+\begin{equation}
+  \underline{\nabla}F^{\pm} = \begin{pmatrix} \dfrac{\partial F^{\pm}}{\partial x} \\[8pt] \dfrac{\partial F^{\pm}}{\partial y} \end{pmatrix} = \begin{pmatrix} -\dfrac{\partial f^{\pm}}{\partial x} \\[8pt] 1 \end{pmatrix} \label{eq:36-20}
+\end{equation}
+
+As a consequence, the normal vector $\underline{n}^+$ on the suction side becomes
+\begin{equation}
+  \underline{n}^+ = \frac{1}{\sqrt{1 + \left(\dfrac{\partial f^+}{\partial x}\right)^2}} \begin{pmatrix} \dfrac{\partial f^+}{\partial x} \\[8pt] -1 \end{pmatrix} \label{eq:36-21}
+\end{equation}
+and the normal vector on the pressure side is
+\begin{equation}
+  \underline{n}^- = \frac{1}{\sqrt{1 + \left(\dfrac{\partial f^-}{\partial x}\right)^2}} \begin{pmatrix} -\dfrac{\partial f^-}{\partial x} \\[8pt] 1 \end{pmatrix} \label{eq:36-22}
+\end{equation}
+Note the different signs to make the normal vector point into the foil (out of the fluid domain $V$) on both suction and pressure side (see Figure~\ref{fig:36-8}).
+
+\margintitle{Suction side}
+Substitution of the normal vector (\ref{eq:36-21}) into the body boundary condition (\ref{eq:36-16}) yields:
+\begin{align}
+  (\underline{n}^+)^T \underline{\nabla}\Phi &= \left(\frac{\partial f^+}{\partial x},\,-1\right) \begin{pmatrix} \dfrac{\partial \Phi}{\partial x} \\[8pt] \dfrac{\partial \Phi}{\partial y} \end{pmatrix} = 0 \label{eq:36-23} \\[6pt]
+  \frac{\partial f^+}{\partial x}\frac{\partial \Phi}{\partial x} - \frac{\partial \Phi}{\partial y} &= 0 \qquad\text{on } f^+ \label{eq:36-24}
+\end{align}
+In addition, we split the total velocity potential into parallel flow and disturbance potential
+\begin{equation}
+  \frac{\partial f^+}{\partial x}\left(-v_0\cos(\alpha) + \frac{\partial \phi^+}{\partial x}\right) - v_0\sin(\alpha) - \frac{\partial \phi^+}{\partial y} = 0 \label{eq:36-25}
+\end{equation}
+For a flat plate the change of velocity $\partial \phi / \partial x$ along the plate would vanish. For a thin foil it will not be zero but significantly smaller than the onflow velocity $v_0$. Together with the basic assumptions (\ref{eq:36-11}) and (\ref{eq:36-12}) of thin foil theory we introduce the following simplifications:
+\begin{equation}
+  \frac{\partial f^+}{\partial x} \ll 1,\qquad \cos(\alpha) \approx 1,\qquad \sin(\alpha) \approx \alpha,\text{ and}\qquad \frac{\partial \phi^+}{\partial x} \ll v_0 \label{eq:36-26}
+\end{equation}
+As a consequence, the first parenthesis in Equation~(\ref{eq:36-25}) reduces to $-v_0$.
+\begin{equation}
+  -\frac{\partial f^+}{\partial x}\,v_0 - \alpha\,v_0 - \frac{\partial \phi^+}{\partial y} = 0 \label{eq:36-27}
+\end{equation}
+We rearrange the terms to have the unknown $y$-derivative of the disturbance potential on the left-hand side.
+\begin{equation}
+  \frac{\partial \phi^+}{\partial y} = -\frac{\partial f^+}{\partial x}\,v_0 - \alpha\,v_0 \label{eq:36-28}
+\end{equation}
+This is sometimes called the linearized body boundary condition for thin foil theory, although technically the body boundary condition (\ref{eq:36-16}) is already linear. Nonetheless, the body boundary condition in its form (\ref{eq:36-28}) for the upper foil surface represents a significant simplification. All terms on the right-hand side are known.
+
+\margintitle{Pressure side}
+Repeating the conversion of Equations~(\ref{eq:36-23}) through (\ref{eq:36-28}) for the pressure side $f^-$ results in the same simplified body boundary condition except that $f^+$ is replaced by $f^-$.
+\begin{equation}
+  \frac{\partial \phi^-}{\partial y} = -\frac{\partial f^-}{\partial x}\,v_0 - \alpha\,v_0 \label{eq:36-29}
+\end{equation}
+or in short the body boundary condition for a thin foil now reads as
+\begin{equation}
+  \frac{\partial \phi^{\pm}}{\partial y} = -\frac{\partial f^{\pm}}{\partial x}\,v_0 - \alpha\,v_0 \qquad\text{for } y = \pm 0,\; x \in [-c/2,\,c/2] \label{eq:36-30}
+\end{equation}
+We satisfy this condition on the upper and lower sides of the $x$-axis with $y = \pm 0$ because the right-hand side is a univariate function of $x$.
+
+\margintitle{Thin foil body boundary condition}
+Introducing the definition (\ref{eq:36-5}) of foil geometry into the thin foil body boundary condition (\ref{eq:36-30}) allows us to split the right-hand side into three distinct parts. With $f^{\pm} = f_m + t$ we get:
+\begin{align}
+  \frac{\partial \phi^{\pm}}{\partial y} &= -\left(\frac{\partial f_m}{\partial x} \pm \frac{\partial t}{\partial x}\right)v_0 - \alpha\,v_0 \nonumber \\
+  &= \mp \frac{\partial t}{\partial x}\,v_0 - \frac{\partial f_m}{\partial x}\,v_0 - \alpha\,v_0 \qquad\text{for } y = \pm 0 \label{eq:36-31}
+\end{align}
+This condition has to be satisfied on the tail--nose line between trailing and leading edge, i.e.\ $x \in [-c/2,\,c/2]$.
+
+\subsection{Decomposition of disturbance potential}
+\margintitle{Decomposition of disturbance potential}
+Each term on the right-hand side of Equation~(\ref{eq:36-31}) depends on a different foil characteristic.
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=2pt]
+  \item The first term is a function of the slope of the thickness distribution $\partial t(x)/\partial x$.
+  \item The second term is defined by the slope of the camber distribution $\partial f_m(x)/\partial x$.
+  \item The last term depends on the angle of attack $\alpha$.
+\end{enumerate}
+
+The superposition principle for solutions of the Laplace equation enables us to subdivide the disturbance potential into three parts.
+\begin{equation}
+  \phi = \phi_1 + \phi_2 + \phi_3 \label{eq:36-32}
+\end{equation}
+
+\margintitle{Displacement flow}
+\margintitle{Lifting flow}
+The original boundary value problem is split into three separate boundary value problems. Table~\ref{tab:36-1} summarizes their key points. In practice, the two lifting flow problems are solved together. The potential $\phi_1$ depends only on the thickness distribution $t(x)$ and describes the flow around a symmetric foil. This is called the displacement flow problem or thickness problem. For zero angle of attack the flow will be symmetric as well and we do not expect a resultant force acting normal to the flow. The potentials $\phi_2$ and $\phi_3$ capture the flow effects caused by camber and the angle of attack, respectively. In both cases, the flow will be asymmetric to the $x$-axis and a lift force will be generated. Together, $\phi_2$ and $\phi_3$ describe the lifting flow. In the following two chapters we will solve displacement and lifting flow problems under the condition that the foil is thin. We will start with the displacement flow. For the lifting flow we also have to address the question of the circulation strength $\Gamma$.
+
+\subsection*{References}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Abbott, I. and von Doenhoff, A. (1959). \textit{Theory of wing sections -- including a summary of airfoil data}. Dover Publications, Inc., New York, NY, Dover edition.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Katz, J. and Plotkin, A. (2001). \textit{Low-speed aerodynamics}. Cambridge Aerospace Series. Cambridge University Press, New York, NY, second edition.\par}
+
+\begin{table}[H]
+\centering
+\caption{The three subtasks of thin foil theory}
+\label{tab:36-1}
+\renewcommand{\arraystretch}{1.35}
+{\small
+\begin{tabular}{@{}p{0.278\textwidth}|p{0.278\textwidth}p{0.278\textwidth}@{}}
+\hline
+\multicolumn{1}{c|}{\textbf{displacement flow}} & \multicolumn{2}{c}{\textbf{lifting flow}} \\
+\hline
+\multicolumn{1}{c|}{\textbf{Symmetric foil at $\alpha = 0$}} & \multicolumn{1}{c}{\textbf{Cambered plate at $\alpha = 0$}} & \multicolumn{1}{c}{\textbf{Flat plate at angle of attack $\alpha$}} \\
+\hline
+$\boldsymbol{\Delta}\phi_1 = 0$ & $\boldsymbol{\Delta}\phi_2 = 0$ & $\boldsymbol{\Delta}\phi_3 = 0$ \\[4pt]
+$\dfrac{\partial \phi_1^{\pm}}{\partial y} = \mp \dfrac{\partial t}{\partial x}\,v_0 \quad\text{on } y = \pm 0$ & $\dfrac{\partial \phi_2^{\pm}}{\partial y} = -\dfrac{\partial f_m}{\partial x}\,v_0 \quad\text{on } y = \pm 0$ & $\dfrac{\partial \phi_3^{\pm}}{\partial y} = -\alpha\,v_0 \quad\text{on } y = \pm 0$ \\[8pt]
+$\underline{\nabla}\phi_1 \longrightarrow \underline{0} \text{ for } x \to \pm\infty$ & $\underline{\nabla}\phi_2 \longrightarrow \underline{0} \text{ for } x \to \pm\infty$ & $\underline{\nabla}\phi_3 \longrightarrow \underline{0} \text{ for } x \to \pm\infty$ \\[4pt]
+& Kutta condition for $\Gamma$ & Kutta condition for $\Gamma$ \\[6pt]
+Neither camber nor angle of attack is present in this problem. It describes the flow around a symmetric foil with thickness distribution $t(x)$. &
+The BVP for $\phi_2$ involves neither thickness distribution nor the angle of attack. Only the mean line $f_m(x)$ is required. The problem defines the flow over a cambered plate at zero angle of attack. &
+The geometry of the foil ($f_m(x)$ and $t(x)$) does not appear in this problem. The potential $\phi_3$ represents the flow over a flat plate at angle of attack $\alpha$. \\[6pt]
+\includegraphics[width=\linewidth]{\subfix{figure/tab36-1-disp}} &
+\includegraphics[width=\linewidth]{\subfix{figure/tab36-1-camber}} &
+\includegraphics[width=\linewidth]{\subfix{figure/tab36-1-flat}} \\
+\hline
+\end{tabular}}
+\end{table}
+
+\section*{Self Study Problems}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Explain stall in your own words. When does it occur and what are its effects?
+  \item Summarize the underlying assumptions of thin foil theory.
+  \item The body boundary condition for the pressure side of a foil requires that the velocity normal vanishes.
+  \[
+    -\frac{\partial f^-}{\partial x}\left(-v_0\cos(\alpha) + \frac{\partial \phi^-}{\partial x}\right) + v_0\sin(\alpha) + \frac{\partial \phi^-}{\partial y} = 0
+  \]
+  Apply the assumptions of thin foil theory to derive the body boundary condition for thin foil theory~(\ref{eq:36-31}).
+  \item Research the geometry of the NACA 4-digit series and the NACA 16-xxx series of foils. Learn how to extract important foil characteristics from the specification, i.e.\ which specifications are embedded in the designation NACA~2412. Use the provide equations to plot the shape of NACA~2412.
+\end{enumerate}
+
+\end{document}

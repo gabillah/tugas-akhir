@@ -1,0 +1,50 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+% ============================================================================
+%  main.tex  --  Main document for Ship Design for Efficiency and Economy
+%                (Schneekluth & Bertram), following the Birk_English template.
+%  Compilation: XeLaTeX -> XeLaTeX  (TeXworks / MiKTeX).
+%  Preamble is in preamble.tex. Each chapter is in Materi/<number>/ and can
+%  also be compiled standalone via Materi/<number>/<number>-dan-daftar_isi.tex
+% ============================================================================
+\documentclass[12pt,a4paper,oneside,openright,onecolumn]{book}
+\usepackage{subfiles}
+\input{\subfix{preamble}}   % \subfix keeps path valid when compiling subfiles standalone
+
+\begin{document}
+\hdrBabDaftarIsi   % header for Table of Contents pages
+\frontmatter
+\clearpage
+\tableofcontents
+\clearpage
+
+\mainmatter
+
+% ---------------------------------------------------------------- CHAPTER 1 -- MAIN DIMENSIONS
+\subfile{Materi/1/1-main-dimensions}
+
+% ---------------------------------------------------------------- CHAPTER 2 -- HULL FORM
+\subfile{Materi/2/2-hull-form}
+
+% ---------------------------------------------------------------- CHAPTER 3 -- OPTIMIZATION
+\subfile{Materi/3/3-optimization}
+
+% ---------------------------------------------------------------- CHAPTER 4 -- PROPULSION
+\subfile{Materi/4/4-propulsion}
+
+% ---------------------------------------------------------------- CHAPTER 5 -- WEIGHTS
+\subfile{Materi/5/5-weights}
+
+% ---------------------------------------------------------------- CHAPTER 6 -- RESISTANCE AND POWERING
+\subfile{Materi/6/6-resistance-and-powering}
+
+% ---------------------------------------------------------------- APPENDIX
+\subfile{Materi/A/A-appendix}
+
+% ---------------------------------------------------------------- NOMENCLATURE
+\subfile{Materi/N/N-nomenclature}
+
+% ---------------------------------------------------------------- INDEX
+\subfile{Materi/I/I-index}
+
+\end{document}

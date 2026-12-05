@@ -1,0 +1,568 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{40}
+\babSetup
+
+\setcounter{chapter}{39}
+\chapter{Lifting Wings}
+\hdrBab{40}
+
+So far, our discussion of lifting flow has been restricted to bodies that stretch to infinity in one of the three spatial coordinates. This allowed us to treat the flow around cylinders or foil sections as two-dimensional flow problems. This chapter discusses the effects of a finite span on the flow patterns. We still assume that the fluid is inviscid, incompressible, and irrotational.
+
+\section*{Learning Objectives}
+At the end of this chapter students will be able to:
+\begin{itemize}
+  \item discuss flow patterns of wings with finite span
+  \item understand the origin of downwash
+  \item know the Biot--Savart Law
+  \item explain induced drag
+\end{itemize}
+
+\section{Effects of Limited Wingspan}
+\margintitle{From two- to three-dimensional flow}
+The length of a wing from tip to tip is called span. In the middle of a finite wing the flow pattern may still be planar, and fluid flows from leading edge to trailing edge. However, the closer you get to the wing tips, the more you will see three-dimensional flow patterns.
+
+\margintitle{Changes in flow pattern}
+Study the wing of finite span $s$ in Figure 40.1. Like the two-dimensional flow over a foil section, the flow across a wing is governed by the onflow $v_0$ and the effect of circulation. In order to generate lift, the pressure on the upper side of a wing must be lower, and the pressure on the underside of a wing must be higher compared to the free stream pressure far away from the wing. In general, fluid flows from high pressure areas to low pressure areas attempting to equalize the pressures. At the wing tips, fluid will move from the underside with high pressure to the upper side of the wing with low pressure. Therefore, an additional transverse flow component is initiated at the wing tips for wings with finite span. This transverse flow component will bend velocity
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig40-1-pressure-distribution-wing}}
+  \caption{Pressure distribution on a wing of finite span $s$}
+  \label{fig:40-1}
+\end{figure}
+
+vectors toward the wing tips on the underside and toward the wing center on the upper side, as indicated by the flow arrows in Figure 40.1.
+
+\margintitle{Lifting line}
+According to Kutta-Joukowsky's lift theorem (39.15), the lifting effect of a foil section may be represented by a single line vortex. The vortex is also known as lifting line, or bound vortex, because it travels with the wing. For two-dimensional flow, we assume that the vortex is perpendicular to the flow plane and stretches to infinity on both sides. The vortex in three-dimensional cases may not extend past the wing tips. However, it cannot simply end at the wing tips either. Under the condition that all forces acting on the fluid have a potential, the German physician and physicist Hermann von Helmholtz (*1821 -- \textdagger{}1894) concluded in 1858 that the motion of an inviscid fluid is governed by three important theorems which are quoted here from Uwe Parpart's translation (Helmholtz, 1978).
+\margintitle{Helmholtz's theorems}
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=3pt]
+  \item No water particle that was not originally in rotation is made to rotate.
+  \item The water particles that at any given time belong to the same vortex line, however they may be translated, will continue to belong to the same vortex line.
+  \item The product of cross section and the velocity of rotation of an infinitely thin vortex filament is constant along the entire length of the filament and retains the same value during all displacements of the filament. Hence, the vortex filaments must run back into themselves in the interior of the fluid or else must end at the bounding surface of the fluid.
+\end{enumerate}
+
+These are collectively known as Helmholtz's theorems of fluid mechanics.
+
+\margintitle{Horseshoe vortex}
+From the third theorem follows that the bound vortex cannot simply end at the wing tips. It finds its continuation in the tip vortices, which stretch downstream from the tips of the wing to the start-up vortex far behind the lifting wing (Figure 40.2). The bound vortex, tip vortices, and start-up vortex form a closed vortex ring in the fluid with constant circulation, as requested by the third theorem.
+
+In modeling a wing, the influence of the start-up vortex is often neglected because it is assumed to be very far away and its effect has subsided at the location of the wing. This is a realistic assumption because the viscosity of a real fluid will dissipate the kinetic
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig40-2-vortex-system-wing}}
+  \caption{Simplest model of the vortex system of a wing}
+  \label{fig:40-2}
+\end{figure}
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig40-3-tip-vortices-downwash-updraft}}
+  \caption{Cross section through the velocity field of the wing tip vortices revealing downwash and updraft}
+  \label{fig:40-3}
+\end{figure}
+
+energy of a start-up vortex causing it to vanish over time. Because of its shape, the remaining effective vortex system is known as a horseshoe vortex and consists of bound vortex and tip vortices.
+
+\margintitle{Downwash and updraft}
+The simple line vortex model of a wing helps to explain why migrating birds fly in V-shaped formations. Bicyclists ride in the slipstream of the riders in front of them to safe energy. However, birds seem to avoid flying directly behind another bird. Figure 40.3 shows a cross section of the velocity field generated by the tip vortices. Left and right tip vortex rotate in opposite directions. Both contribute a downward oriented velocity component in the space between them. This is known as downwash. A bird avoids flying in the downwash of birds in front because it would have to work harder maintaining altitude. It rather flies in the updraft, which the tip vortices create in the zone outside of the wing tips. This transverse shift leads to the V-shaped flight formations.
+
+\margintitle{Trailing vortex sheet}
+A single horseshoe vortex is a rather crude model of a lifting wing. Like a fluid will not flow around a sharp corner without shedding eddies, a vortex filament will not suddenly change direction at the wing tips, like it is depicted in Figure 40.2. Also, the bound circulation will not be constant over the wing span and actually will vanish at the wing
+
+\setcounter{figure}{3}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig40-4-varying-bound-circulation}}
+  \caption{A model of a wing with varying bound circulation $\Gamma_b(\eta)$ and the resulting free vortex sheet}
+  \label{fig:40-4}
+\end{figure}
+
+\setcounter{figure}{4}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig40-5-trailing-vortex-sheet-rollup}}
+  \caption{Actual shape and roll up of trailing vortex sheet}
+  \label{fig:40-5}
+\end{figure}
+
+tips. In order to comply with Helmholtz' theorem that the vorticity may not change along a single vortex filament, we picture the bound vortex as the superposition of an infinite number of vortex filaments which stretch over varying portions of the wing span (Figure 40.4). Their continuations in the wake of the wing form a continuous sheet of vortices. It is known as the free vortex sheet or trailing vortex sheet. The vorticity $\gamma_f(y)$ in the free vortex sheet is a function of the rate of change of bound circulation (see Section 40.2).
+
+\margintitle{Roll up of free vortex sheet}
+Figure 40.4 shows the free vortex sheet as a planar, rectangular area. This is a useful and often employed approximation. In reality, however, the edges of a trailing vortex sheet roll up behind the wing deforming the vortex sheet (Figure 40.5). Trailing vortex
+
+\setcounter{figure}{5}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.6\columnwidth]{\subfix{figure/fig40-6-velocity-vectors-wing}}
+  \caption{Velocity vectors on upper and lower wing surfaces}
+  \label{fig:40-6}
+\end{figure}
+
+sheets are invisible and seem a fairly abstract concept. However, they do exist and can be quite strong. In early 2017, a small private jet flipped over several times and almost crashed because it accidentally flew through the trailing vortex sheet of a giant Airbus A380 before it had dissolved (Jamieson, 2017).
+
+\margintitle{Summary}
+In summary, we may conclude:
+\begin{itemize}
+  \item Fluid flows from the high pressure area on the lower side of a wing to the low pressure area on the upper side of a wing. This causes a transverse velocity component, which is oriented toward the wing tips on the lower side and oriented toward the center on the upper side of a lifting wing.
+  \item The overall lifting effect may, like that of a foil section, be described by a single line vortex which we call bound vortex. In contrast to the two-dimensional foil section, the bound circulation strength is varying along the wing span.
+  \item The variation of the bound circulation creates a free vortex sheet which extends behind the wing to the origin of the circulation (start-up vortex).
+  \item The trailing vortex sheet induces a downwash, a velocity component which points roughly into the opposite direction of the lift force.
+\end{itemize}
+
+In the following section, the relationship between free and bound vorticity is explored in more mathematical terms.
+
+\section{Free and Bound Vorticity}
+\margintitle{Mean velocity}
+Figure 40.6 compares the velocities on upper and lower side at an off-center position $y$ along a wing of finite span $s$. We assume the wing is thin so that we may employ results of thin foil theory. As explained above, the velocity $\underline{v}^-$ on the underside is rotated toward the wing tips and the velocity $\underline{v}^+$ on the upper side is pointing toward the center line of the wing. We define the mean velocity $\underline{v}_m$ (Figure 40.7):
+\begin{equation}
+  \underline{v}_m = \frac{1}{2}\left(\underline{v}^+ + \underline{v}^-\right)
+  \label{eq:40-1}
+\end{equation}
+
+\setcounter{figure}{6}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.6\columnwidth]{\subfix{figure/fig40-7-mean-velocity}}
+  \caption{Velocity vectors on upper and lower wing surface and mean velocity $\underline{v}_m$}
+  \label{fig:40-7}
+\end{figure}
+
+\setcounter{figure}{7}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.6\columnwidth]{\subfix{figure/fig40-8-vorticity-difference-velocity}}
+  \caption{Vorticity vector $\underline{\gamma}$ and the resulting difference velocity $\underline{v}_d$}
+  \label{fig:40-8}
+\end{figure}
+
+\margintitle{Difference velocity}
+Upper and lower velocity are now connected via the mean velocity and a difference velocity $\underline{v}_d$ (Figure 40.8). With
+\begin{equation}
+  2\underline{v}_d = \underline{v}^+ - \underline{v}^-
+  \label{eq:40-2}
+\end{equation}
+we may write for upper and lower velocity:
+\begin{equation}
+  \underline{v}^+ = \underline{v}_m + \underline{v}_d \qquad\qquad \underline{v}^- = \underline{v}_m - \underline{v}_d
+  \label{eq:40-3}
+\end{equation}
+In two-dimensional foil theory, a distribution of line vortices is applied to model the difference in upper and lower side speed (see Section 38). Two times the difference velocity $u_{23}$ turned out to be equal to the vortex strength $\gamma = 2|u_{23}|$ (see Equation (38.11)). The axes of a two-dimensional vortex distribution is perpendicular to the flow plane, and upper and lower velocity are parallel to each other.
+
+\margintitle{Vortex filament}
+In the three-dimensional case, we may also employ a vortex to model the difference velocity $\underline{v}_d$. Analog to the two-dimensional case, the strength of the vortex must be equal to two times the magnitude of the difference velocity:
+\begin{equation}
+  \gamma = |\underline{\gamma}| = 2|\underline{v}_d|
+  \label{eq:40-4}
+\end{equation}
+Upper and lower velocity are no longer parallel though. Straight vortex filaments generate velocities perpendicular to their axis (see Section 16.3). Therefore, the axis of the vortex filament $\underline{\gamma}$ must be perpendicular to the difference velocity $\underline{v}_d$. This is shown in Figure 40.8.
+
+\margintitle{Velocities}
+Let the magnitudes of the velocity vectors be:
+\begin{align}
+  v^+ &= |\underline{v}^+| & v^- &= |\underline{v}^-| \label{eq:40-5}\\
+  v_m &= |\underline{v}_m| & v_d &= |\underline{v}_d| \label{eq:40-6}
+\end{align}
+Using the angles depicted in Figure 40.8, relationships between the velocities follow from the law of cosines.
+\begin{align}
+  (v^+)^2 &= v_m^2 + v_d^2 - 2 v_m v_d \cos\left(\frac{\pi}{2} + \delta\right) \label{eq:40-7}\\
+  (v^-)^2 &= v_m^2 + v_d^2 - 2 v_m v_d \cos\left(\frac{\pi}{2} - \delta\right) \label{eq:40-8}
+\end{align}
+
+\setcounter{figure}{8}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.6\columnwidth]{\subfix{figure/fig40-9-bound-vorticity-effect}}
+  \caption{Bound vorticity $\underline{\gamma}_b$ and its effect}
+  \label{fig:40-9}
+\end{figure}
+
+The angle enclosed by mean velocity $\underline{v}_m$ and vortex filament $\underline{\gamma}$ is marked by $\delta$.
+
+\margintitle{Pressure difference}
+The Bernoulli equation (37.18) provides a connection between velocity and pressure. The pressure difference between lower and upper wing side is
+\begin{equation}
+  \Delta p = p^- - p^+ = \frac{1}{2}\rho\left[(v^+)^2 - (v^-)^2\right]
+  \label{eq:40-9}
+\end{equation}
+Substituting Equations (40.7) and (40.8) for the squared velocities yields:
+\begin{equation}
+  \Delta p = -\rho v_m v_d \left[\cos\left(\frac{\pi}{2} + \delta\right) - \cos\left(\frac{\pi}{2} - \delta\right)\right]
+  \label{eq:40-10}
+\end{equation}
+Both cosine terms phase shifted by $\pm 90$ degrees are identical to a negative sine curve:
+\begin{equation}
+  -\sin(\delta) = \cos\left(\frac{\pi}{2} + \delta\right) = -\cos\left(\frac{\pi}{2} + \delta\right)
+  \label{eq:40-11}
+\end{equation}
+Therefore, the equation for the pressure difference at the wing reduces to
+\[
+  \Delta p = \rho v_m 2 v_d \sin(\delta)
+\]
+Equation (40.4) links difference velocity $v_d$ and vortex strength $\gamma$. Replacing $2 v_d$ with $\gamma$ expresses the pressure difference as a function of density, mean velocity, and the angle $\delta$.
+\begin{equation}
+  \Delta p = \rho v_m \gamma \sin(\delta)
+  \label{eq:40-12}
+\end{equation}
+We split the vortex filament vector $\underline{\gamma}$ into two components, so that
+\begin{equation}
+  \underline{\gamma} = \underline{\gamma}_b + \underline{\gamma}_f
+  \label{eq:40-13}
+\end{equation}
+
+\margintitle{Bound vorticity}
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=3pt]
+  \item The first component $\underline{\gamma}_b$ is perpendicular to the mean velocity $\underline{v}_m$. Thus, it is parallel to the wing axis $y$ (Figure 40.9). We call this the bound vorticity, or bound circulation, because it is tied to the wing. The geometry implies that
+  \begin{equation}
+    \gamma_b = \gamma \sin(\delta)
+    \label{eq:40-14}
+  \end{equation}
+  A comparison with Equation (40.12) reveals that the pressure difference depends only on the strength of the bound vorticity.
+  \begin{equation}
+    \Delta p = \rho v_m \gamma_b
+    \label{eq:40-15}
+  \end{equation}
+  This formula is equivalent to Equation (39.4), which we obtained for the two-dimensional foil section where $\gamma = \gamma_b$ ($\delta = 90^{\circ}$).
+
+\setcounter{figure}{9}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.6\columnwidth]{\subfix{figure/fig40-10-free-vorticity-effect}}
+  \caption{Free vorticity $\underline{\gamma}_f$ and its effect}
+  \label{fig:40-10}
+\end{figure}
+
+  \margintitle{Free vorticity}
+  \item The second component $\underline{\gamma}_f$ of the vorticity vector is parallel to the mean velocity. From geometry in Figure 40.10, we gather that
+  \begin{equation}
+    \gamma_f = \gamma \cos(\delta)
+    \label{eq:40-16}
+  \end{equation}
+  This component is called free vorticity because the vortex filament exists free of the wing in the trailing vortex sheet.
+\end{enumerate}
+
+\margintitle{Effect of bound vorticity}
+Bound vorticity creates a difference velocity $\pm \underline{v}_{db}$ parallel to the mean velocity. Thus, the bound vorticity is responsible for the pressure difference between lower and upper wing side and, hence, the lift force.
+
+\margintitle{Effect of free vorticity}
+The free vorticity induces a difference velocity $\underline{v}_{df}$ perpendicular to the mean velocity. Therefore, free vorticity is responsible for the three-dimensional flow effects that occur on wings with finite span. The lift force may be found with knowledge of the bound vorticity alone. However, we must know the free vorticity to quantify three-dimensional flow effects. Consequently, a connection has to be established between the strengths of bound and free vorticity.
+
+\margintitle{Bound circulation}
+In two-dimensional foil theory, we computed the circulation created by a distribution of line vortices by integrating the magnitude of the vorticity $\gamma$ along the chord length. Formally, this is equivalent to the last surface integral in Equation (14.41). The vortex strength $\gamma(x)$ is equal to $\underline{\gamma}^T \underline{n}$ along the chord with ($x \in [-c/2, c/2]$) and is zero everywhere else, which reduces the surface integral to the line integral in Equation (39.16). For the three-dimensional wing, we select a path $B$ from trailing edge to leading edge that is always parallel to the mean velocity. By definition, the bound vorticity is perpendicular to this path. Therefore, the bound circulation of a wing at the spanwise location $y$ is equal to
+\begin{equation}
+  \Gamma_b(y) = \int_B \gamma_b\,\mathrm{d}\ell
+  \label{eq:40-17}
+\end{equation}
+
+\margintitle{Link between bound and free vorticity}
+Now, imagine a closed path $C$ which consists of two almost closed circles connected by an infinitesimally thin bridge. The circles are roughly perpendicular to each other, as depicted in Figure 40.11. This oddly shaped path encloses a simply connected region $S$. Consequently, the circulation over the area $S$ vanishes for an inviscid and irrotational flow according to Equation (15.15).
+
+The path $C$ provides us with a tool to establish the desired connection between bound and free vorticity. We shift the path so that the area in the first circle lines up with path $B$ across the wing (Figure 40.11). One edge of the thin bridge is just above, the
+
+\setcounter{figure}{10}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig40-11-bound-free-vorticity-connection}}
+  \caption{Establishing a connection between bound and free vorticity by integration over the boundary of a simply connected region}
+  \label{fig:40-11}
+\end{figure}
+
+other just below the trailing vortex sheet and follows the vortex filament that leaves the trailing edge of the wing at the end of path $B$. The area in the second circle is oriented perpendicular to the trailing vortex filaments along path $F$. We assume that path $F$ is close enough to the wing, so that we may ignore the roll up of the trailing vortex sheet. The shifted path $C$ is still closed and still encloses a simply connected region $S$.
+
+\margintitle{Total circulation}
+Therefore, the total circulation is zero.
+\begin{equation}
+  \Gamma = \oint_C \underline{v}^T \mathrm{d}\underline{s} = \iint_S \underline{\gamma}^T \underline{n}\,\mathrm{d}S = 0
+  \label{eq:40-18}
+\end{equation}
+
+\margintitle{Free circulation}
+However, as is evident from Figure 40.11, both circular areas enclose lines with nonzero vorticity. The circulation enclosed by the first circle is equal to the bound circulation of Equation (40.17). An integral over the second circle encloses the free vorticity from the edge of the trailing vortex sheet to the vortex filament at spanwise position $y$. Integration along path $F$ yields the free circulation:
+\begin{equation}
+  \Gamma_f(y) = \int_F \gamma_f\,\mathrm{d}\ell = \int_{s/2}^{y} \gamma_f\,\mathrm{d}\ell
+  \label{eq:40-19}
+\end{equation}
+The area of the thin bridge does not contribute any circulation since it is aligned parallel to the free vortex filament $\underline{\gamma}_f$ and consequently $\underline{\gamma}_f^T \underline{n} = 0$.
+
+In summary, the total circulation in the enclosed area $S$ consists of three parts.
+\begin{equation}
+  \begin{aligned}
+    \Gamma &= \underbrace{\Gamma_b(y)}_{\text{contribution from } 1^{\text{st}} \text{ circle, Eq. (40.17)}} \\
+    &\quad + \underbrace{0}_{\text{contribution from bridge}} + \underbrace{\Gamma_f(y)}_{\text{contribution from } 2^{\text{nd}} \text{ circle, Eq. (40.19)}} = 0
+  \end{aligned}
+  \label{eq:40-20}
+\end{equation}
+
+The contributions must add up to zero according to Equation (40.18). Consequently, the free circulation $\Gamma_f$, which is contained in the trailing vortex sheet from its outer edge to the vortex filament that left the wing at position $y$, is equal to the negative bound circulation $\Gamma_b(y)$.
+\begin{equation}
+  \Gamma_f(y) = -\Gamma_b(y)
+  \label{eq:40-21}
+\end{equation}
+
+\margintitle{Free vorticity}
+Next, we take the derivative of this equation with respect to the position $y$.
+\begin{equation}
+  \frac{\mathrm{d}}{\mathrm{d}y}\Gamma_f(y) = -\frac{\mathrm{d}}{\mathrm{d}y}\Gamma_b(y)
+  \label{eq:40-22}
+\end{equation}
+With the integral from Equation (40.19) we have:
+\begin{equation}
+  \frac{\mathrm{d}}{\mathrm{d}y}\int_{s/2}^{y} \gamma_f\,\mathrm{d}\ell = -\frac{\mathrm{d}}{\mathrm{d}y}\Gamma_b(y)
+  \label{eq:40-23}
+\end{equation}
+For the left-hand side, we make use of a rule for the derivative of an integral: if a function $g$ and its antiderivative $G$ are given, then the derivative of the integral of $g$ with respect to the upper bound is equal to $g$ evaluated at the upper bound.
+\begin{equation}
+  \frac{\mathrm{d}}{\mathrm{d}y}\left[\int_{a}^{y} g(t)\,\mathrm{d}t\right] = \frac{\mathrm{d}}{\mathrm{d}y}\left[G(y) - G(a)\right] = \frac{\mathrm{d}G(y)}{\mathrm{d}y} - \frac{\mathrm{d}G(a)}{\mathrm{d}y} = g(y)
+  \label{eq:40-24}
+\end{equation}
+Note that the value $G(a)$ is a constant in this context. Therefore, its derivative with respect to $y$ vanishes. This rule is now applied to the integral in Equation (40.23):
+\begin{equation}
+  \gamma_f(y) = -\frac{\mathrm{d}}{\mathrm{d}y}\Gamma_b(y)
+  \label{eq:40-25}
+\end{equation}
+Thus, the free vorticity $\gamma_f$ in the trailing vortex sheet depends on the spanwise change of the bound circulation.
+
+This corresponds to our model of the vortex system of a wing from Figure 40.4. In order to comply with Helmholtz' theorems, the vortex system sheds any change of bound circulation as a vortex filament downstream. As a consequence, the filaments do not end in the fluid domain and maintain constant strength.
+
+\section{Biot--Savart Law}
+Now that we have a means to compute the strength of the trailing vortex filaments, we may analyze their effects on the flow across the wing. In Section 16.3, the potential
+
+\setcounter{figure}{11}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.6\columnwidth]{\subfix{figure/fig40-12-vortex-filament-induced-velocity}}
+  \caption{The velocity induced by an element of a vortex filament}
+  \label{fig:40-12}
+\end{figure}
+
+of a two-dimensional vortex has been introduced. Its planar flow field is shown in Figure 16.4. The velocity field is expected to be more complex in the three-dimensional case.
+
+\margintitle{Biot--Savart Law}
+The task at hand is to find the velocity $\underline{v}$ at a point $\underline{p}$ induced by a vortex filament of strength $\gamma_f$. Point $\underline{p}$ is also known as field point or collocation point. Figure 40.12 sets up the domain. Note that, unlike the filament shown in the figure, a vortex filament forms a closed loop or stretches to the limits of the flow domain. In an unbounded fluid, it stretches to infinity in both directions. An infinitesimal piece $\mathrm{d}\underline{s}$ of the vortex filament of strength $\gamma$ is oriented in the direction of a unit length tangent vector $\underline{s}$. It is located at point $\underline{q}$, which is also known as a source point.
+
+We want to know the velocity $\mathrm{d}\underline{v}$ at a field point $\underline{p}$ induced by the infinitesimal piece $\mathrm{d}\underline{s}$ of the vortex filament. A solution to this problem was found by the French scientists Jean-Baptiste Biot (*1774--\textdagger{}1862) and F\'{e}lix Savart (*1791--\textdagger{}1841), who investigated the magnetic field created by a current through a conductor (Biot and Savart, 1820). This problem may also be described by potential theory. Accordingly, many cross references exist between magneto-electrodynamics and fluid dynamics. The Biot--Savart Law in fluid mechanics computes the velocity induced by a vortex filament:
+\begin{equation}
+  \mathrm{d}\underline{v} = -\frac{\gamma}{2\pi} \frac{\left(\underline{r} \times \mathrm{d}\underline{s}\right)}{|\underline{r}|^3} \qquad \text{Biot--Savart Law}
+  \label{eq:40-26}
+\end{equation}
+
+\margintitle{Induced velocity}
+The result of a cross product is perpendicular to the plane of the vectors, here $\underline{r}$ and $\mathrm{d}\underline{s}$. The vector $\underline{r}$ marks the relative position of field point $\underline{p}$ with respect to the source point $\underline{q}$. The influence of a vortex filament declines fast with the inverse of the distance between $\underline{p}$ and $\underline{q}$ squared.\footnote{Don't get fooled by the $|\underline{r}|^3$ in the denominator. $\underline{r}$ also appears in the numerator.} Integration along the path $C$ of a vortex filament produces the velocity induced at the field point $\underline{p}$ by the whole vortex filament.
+\begin{equation}
+  \underline{v}(\underline{p}) = -\frac{\gamma}{2\pi} \int_C \frac{\left(\underline{r} \times \mathrm{d}\underline{s}\right)}{|\underline{r}|^3}
+  \label{eq:40-27}
+\end{equation}
+The integral has to be solved anew for each field point.
+
+\margintitle{Straight vortex filament}
+Unfortunately, the integral has no explicit solution unless the geometry of the path $C$ is known and of reasonably simple shape. One such case is a straight vortex filament like
+
+\setcounter{figure}{12}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\columnwidth]{\subfix{figure/fig40-13-straight-vortex-filament}}
+  \caption{The velocity induced by a straight vortex filament}
+  \label{fig:40-13}
+\end{figure}
+
+it is shown in Figure 40.13. For convenience, the filament is aligned with the $x$-axis of our coordinate system, and the field point $\underline{p}$ lies on the $y$-axis. Therefore, the vectors $\underline{p}$ and $\underline{q}$ and their difference $\underline{r} = \underline{p} - \underline{q}$ are given by:
+\begin{equation}
+  \underline{p} = \begin{pmatrix} 0 \\ y \\ 0 \end{pmatrix} \qquad\qquad
+  \underline{q} = \begin{pmatrix} \xi \\ 0 \\ 0 \end{pmatrix} \qquad\qquad
+  \underline{r} = \begin{pmatrix} -\xi \\ y \\ 0 \end{pmatrix}
+  \label{eq:40-28}
+\end{equation}
+The distance between field and source point is
+\begin{equation}
+  r = |\underline{r}| = \sqrt{\xi^2 + y^2}
+  \label{eq:40-29}
+\end{equation}
+We also need the cross product between $\underline{r}$ and the line element $\mathrm{d}\underline{s}$ for the integrand in Equation (40.27). $\mathrm{d}\underline{s}$ is stated in Figure 40.13.
+\begin{equation}
+  \underline{r} \times \mathrm{d}\underline{s} =
+  \begin{vmatrix}
+    \underline{i} & \underline{j} & \underline{k} \\
+    -\xi & y & 0 \\
+    \mathrm{d}\xi & 0 & 0
+  \end{vmatrix}
+  =
+  \begin{pmatrix}
+    y \cdot 0 - 0 \\
+    0 \cdot \mathrm{d}\xi - (-\xi)\cdot 0 \\
+    -\xi \cdot 0 - y \cdot \mathrm{d}\xi
+  \end{pmatrix}
+  =
+  \begin{pmatrix}
+    0 \\
+    0 \\
+    -y\,\mathrm{d}\xi
+  \end{pmatrix}
+  \label{eq:40-30}
+\end{equation}
+Both vectors $\underline{r}$ and $\mathrm{d}\underline{s}$ lie in the $x$-$y$-plane. Consequently, the result of their cross product points into the $z$-direction.
+
+\margintitle{Induced velocity}
+We substitute the cross product and the distance into the integral of Equation (40.27).
+\begin{equation}
+  \underline{v}_{12} = -\frac{\gamma}{2\pi} \int_{x_1}^{x_2} \frac{\begin{pmatrix} 0 \\ 0 \\ -y \end{pmatrix}}{\left(\sqrt{\xi^2 + y^2}\right)}\,\mathrm{d}\xi
+  \label{eq:40-31}
+\end{equation}
+Our vortex filament stretches to infinity in both directions of the $x$-axis. For the moment, we consider only the velocity induced by the piece located between $x_1$ and $x_2$.
+
+\margintitle{Effect of partial filament}
+Only the vertical component $w_{12}$ of the resulting velocity will have a nonzero value:
+\begin{equation}
+  w_{12} = +\frac{\gamma}{2\pi} \int_{x_1}^{x_2} \frac{y}{\left(\xi^2 + y^2\right)^{3/2}}\,\mathrm{d}\xi
+  \label{eq:40-32}
+\end{equation}
+This integral is of standard type, and we get:
+\begin{align}
+  w_{12} &= \frac{\gamma}{4\pi} \left. \frac{\xi}{\left(\xi^2 + y^2\right)^{1/2}} \right|_{x_1}^{x_2} \nonumber\\
+         &= \frac{\gamma}{4\pi} \left[ \frac{x_2}{\sqrt{x_2^2 + y^2}} - \frac{x_1}{\sqrt{x_1^2 + y^2}} \right]
+  \label{eq:40-33}
+\end{align}
+The denominators in the result are equal to the distances $r_2$ and $r_1$ from the positions $x_2$ and $x_1$ to the field point, respectively.
+\begin{equation}
+  w_{12} = \frac{\gamma}{4\pi} \left[ \frac{x_2}{r_2} - \frac{x_1}{r_1} \right]
+  \label{eq:40-34}
+\end{equation}
+From the geometry depicted in Figure 40.13, it follows that the fractions $x_1/r_1$ and $x_2/r_2$ are related to the cosines of the angles $\theta_1$ and $\theta_2$. Note that for a negative $x_1 < 0$, the fraction $x_1/r_1$ becomes negative and that for a positive $x_2 > 0$, the angle $\theta_2$ becomes larger than 90 degrees. Therefore, $x_1/r_1 = -\cos(\theta_1)$ and $x_2/r_2 = -\cos(\theta_2)$ in order to preserve the signs.
+\begin{equation}
+  w_{12} = \frac{\gamma}{4\pi} \left[ -\cos(\theta_2) + \cos(\theta_1) \right]
+  \label{eq:40-35}
+\end{equation}
+
+\margintitle{Effect of complete filament}
+According to Helmholtz's theorems the vortex filament cannot simply start at $x_1$ and end at $x_2$. Beginning and end must be at physical limits of the domain, like a wall, or the vortex filament stretches to infinity. We investigate the latter. For $x_1 \to -\infty$, the angle $\theta_1$ shrinks to zero: $\lim_{x_1\to\infty}(\theta_1) = 0$. For $x_2 \to \infty$, the angle $\theta_2$ approaches 180 degrees: $\lim_{x_2\to\infty}(\theta_2) = \pi$. Therefore, the limits are:
+\begin{align*}
+  \lim_{x_1\to\infty} \cos(\theta_1) &= \cos(0) = +1 \\
+  \lim_{x_2\to\infty} \cos(\theta_2) &= \cos(\pi) = -1
+\end{align*}
+The resulting induced vertical velocity $w$ becomes
+\begin{equation}
+  w = \lim_{\substack{x_1\to-\infty \\ x_2\to\infty}} (w_{12}) = \frac{\gamma}{4\pi} \left[ -(-1) + 1 \right] = \frac{\gamma}{2\pi}
+  \label{eq:40-36}
+\end{equation}
+This looks familiar, and it is indeed the magnitude of the velocity created by a two-dimensional vortex at a distance $r = y$ from the location of the vortex (see Section 16.3).
+
+\margintitle{Effect of trailing vortex filament}
+The trailing vortex filaments of our wing do not stretch forward of the wing. They merge into the bound vortex at the wing. If we place the wing at position $x = 0$, the trailing vortex filaments stretch from minus infinity to zero: $-\infty < x \neq 0$. For $x_2 \to 0$ the angle $\theta_2$ becomes 90 degrees and, as a result, $\cos(\theta_2) = 0$. The induced vertical velocity becomes exactly half of the velocity induced by the vortex filament which stretches to infinity in both directions.
+\begin{equation}
+  w = \lim_{\substack{x_1\to-\infty \\ x_2\to\infty}} (w_{12}) = \frac{\gamma}{4\pi} \left[ -(-1) + 0 \right] = \frac{\gamma}{4\pi}
+  \label{eq:40-37}
+\end{equation}
+
+\setcounter{figure}{13}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\columnwidth]{\subfix{figure/fig40-14-downwash-angle-of-attack}}
+  \caption{The effect of downwash on the angle of attack}
+  \label{fig:40-14}
+\end{figure}
+
+\section{Lifting Line Theory}
+\margintitle{Lifting line theory}
+Lifting line theory is the basic mathematical tool used to compute the flow field for wings of finite span $s$. The wing is modeled as a single vortex, whose bound circulation $\Gamma_b(y)$ varies over the span of the wing. The circulation must become zero at the wing tips to comply with Helmholtz's theorems. The resulting changes in bound circulation create a trailing vortex sheet.
+
+\margintitle{Downwash}
+Each filament of the trailing vortex sheet induces a velocity at the position of the wing. The precise direction and strength of the velocity depends on the shape of the trailing vortex sheet and the rate of change of bound circulation, which governs the strength $\gamma_f$ of the trailing vortex filaments. In general, the effect of a trailing vortex sheet looks similar to the velocity distribution in Figure 40.3. There is a downward oriented velocity $\underline{w}_i$ across the whole span of the wing, which we call downwash.
+
+\margintitle{Induced angle of attack}
+Downwash has a noticeable effect on the flow across a wing. Figure 40.14 shows a cross section through a wing and the velocity vectors at a spanwise position $y$. The downwash velocity $\underline{w}_i$, induced by the trailing vortex sheet, is superimposed with the onflow $\underline{v}_0$ and creates the effective onflow vector $\underline{v}_{\text{eff}}$. As a result, the geometric angle of attack $\alpha$ of the foil section is reduced to the effective angle of attack $\alpha_{\text{eff}}$. The change in angle of attack is known as induced angle of attack $\alpha_i$, which should not be confused with the ideal angle of attack $\alpha_{\text{id}}$ from the previous chapter.
+
+Typically, the magnitude of downwash $w_i = |\underline{w}_i|$ is considerably smaller than the onflow velocity $v_0 = |\underline{v}_0|$ and roughly perpendicular to the onflow, as long as the sectional lift coefficients remain small. As a consequence, the magnitude of effective velocity $v_{\text{eff}}$ is about the same as the undisturbed onflow speed.
+\begin{equation}
+  v_{\text{eff}} \approx v_0
+  \label{eq:40-38}
+\end{equation}
+The main effect of downwash is a change in the direction of flow speeds. For cases with $w_i \ll v_0$, we can state that the induced angle of attack is approximately
+\begin{equation}
+  \alpha_i \approx \tan(\alpha_i) = \frac{w_i}{v_0}
+  \label{eq:40-39}
+\end{equation}
+
+\margintitle{Lift force}
+The change in angle of attack caused by the downwash has substantial consequences. From Kutta-Joukowsky's lift theorem we know that circulation and onflow create a force perpendicular to the onflow. Figure 40.15 shows the force vectors. The total force
+
+\setcounter{figure}{14}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\columnwidth]{\subfix{figure/fig40-15-induced-drag-downwash}}
+  \caption{Induced drag caused by the downwash}
+  \label{fig:40-15}
+\end{figure}
+
+$\mathrm{d}F$ on a foil section of the wing is now acting normal to the effective velocity.
+\begin{equation}
+  \mathrm{d}F = \rho v_{\text{eff}} \Gamma_b\,\mathrm{d}y \approx \rho v_0 \Gamma_b\,\mathrm{d}y
+  \label{eq:40-40}
+\end{equation}
+The usable lift force $\mathrm{d}L$ is the force component perpendicular to the original, undisturbed onflow $v_0$.
+\begin{equation}
+  \mathrm{d}L = \mathrm{d}f \cos(\alpha_i) = \rho v_0 \Gamma_b \cos(\alpha_i)\,\mathrm{d}y \approx \rho v_0 \Gamma_b\,\mathrm{d}y
+  \label{eq:40-41}
+\end{equation}
+Again, since the induced angle is small, the cosine of $\alpha_i$ is approximately one. Therefore, total and lift force are essentially equal in magnitude but point in different directions.
+
+\margintitle{Induced drag}
+Due to the induced angle of attack $\alpha_i$, a second force component $\mathrm{d}D_i$ exists. It points in the direction of the undisturbed onflow. Since it acts against the motion of the wing, it is experienced as an additional drag. This force component is called induced drag.
+\begin{equation}
+  \mathrm{d}D_i = \mathrm{d}L \tan(\alpha_i) \approx \rho v_0 \Gamma_b \alpha_i\,\mathrm{d}y
+  \label{eq:40-42}
+\end{equation}
+Note that induced drag occurs even in an inviscid fluid. In a real fluid with nonzero viscosity, an additional viscous drag must be considered.
+
+Small induced angles of attack may be replaced by Equation (40.39). Substituting it into Equation (40.42) yields for the induced drag:
+\begin{equation}
+  \mathrm{d}D_i = \mathrm{d}L \tan(\alpha_i) \approx \rho v_0 \Gamma_b \frac{w_i}{v_0}\,\mathrm{d}y = \rho \Gamma_b w_i\,\mathrm{d}y
+  \label{eq:40-43}
+\end{equation}
+The last term emphasizes that the higher the downwash at a wing section, the higher becomes the induced drag.
+
+\margintitle{Summary}
+This short introduction to wing theory may suffice for the purpose of our basic discussion of ship propulsion. Obviously, further studies are needed to apply lifting line theory to compute downwash, lift, and induced drag for foils and propeller blades. Lifting line theory is covered in all texts on aerodynamics, e.g. Moran (1984). A comprehensive description for lifting line theory in the context of propellers is found in Breslin and Andersen (1994). A working implementation and an introduction to the theory is provided by the OpenProp project (Epps, 2010). Its home page can be found at \url{https://sage-newt.cloudvent.net/} (last visited in December 2018).
+
+\subsection*{References}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Biot, J. and Savart, N. (1820). Note sur le magn\'{e}tisme de la pile de Volta. \textit{Annales de chimie et de physique}, 15:222--223.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Breslin, J. and Andersen, P. (1994). \textit{Hydrodynamics of ship propellers}. Cambridge University Press, Cambridge, United Kingdom.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Epps, B. (2010). \textit{An impulse framework for hydrodynamic force analysis: fish propulsion, water entry of spheres, and marine propellers}. PhD thesis, Massachusetts Institute of Technology (MIT), Cambridge, MA.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Helmholtz, H. (1978). On the integrals of the hydrodynamic equations that correspond to vortex motions. Translation by Uwe Parpart. \textit{Int. Journal of Fusion Energy}, 1(3--4):41--68. Original published in German in Journal f\"{u}r die reine und angewandte Mathematik, 56:25--55, 1858.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent\sloppy\def\UrlBreaks{\do\/\do-\do_}%
+Jamieson, A. (2017). Private jet flipped over in wake turbulence from Airbus A380. NBC News at \url{http://www.cnbc.com/2017/03/22/private-jet-flipped-over-in-wake-turbulence-from-airbus-a380.html}. Last visited June 4, 2018.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Moran, J. (1984). \textit{An introduction to theoretical and computational aerodynamics}. John Wiley \& Sons, New York, NY.\par}
+
+\section*{Self Study Problems}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Explain why migrating birds fly in a V-shaped formation.
+  \item Given is the following elliptical distribution of bound circulation.
+  \[
+    \Gamma_b(y) = \Gamma_0 \sqrt{1 - \left(\frac{2y}{s}\right)^2}
+  \]
+  $\Gamma_0$ is the maximum bound circulation, $s$ is the wingspan, and $y$ is the coordinate along the wingspan. $\Gamma_0$ and $s$ are constants and known. Compute the strength of the free vorticity $\gamma_f$ in the trailing vortex sheet.
+  \item State the Biot--Savart Law.
+  \item Use the solution of Problem 2 to compute the distribution of downwash $w_i$.
+  \[
+    w_i(y) = \frac{1}{4\pi} \int_{-s/2}^{s/2} \frac{\gamma_f(\eta)}{(y - \eta)}\,\mathrm{d}\eta
+  \]
+  This formula is valid under the assumptions that the trailing vortex sheet is straight, oriented in the direction of the undisturbed onflow, and does not show noticeable effects due to roll up. Hint: the integral can be converted into a Glauert integral with the substitution $\eta = s\cos(\varphi)/2$. Details can be found in Section 37.3.
+  \item Explain to a friend the origin of induced drag.
+\end{enumerate}
+
+\end{document}

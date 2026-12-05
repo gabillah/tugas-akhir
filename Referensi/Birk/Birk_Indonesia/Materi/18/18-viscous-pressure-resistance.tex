@@ -1,0 +1,184 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{18}
+\babSetup
+
+\setcounter{chapter}{17}
+\chapter{Tahanan Tekanan Viskos}
+\hdrBab{18}
+
+Asumsi aliran ideal yang digunakan dalam teori potensial bermanfaat dalam sejumlah kasus. Namun, sebagaimana dinyatakan oleh paradoks d'Alembert (Subbab 17.4), teori potensial tidak mampu memprediksi tahanan total suatu benda. Meskipun kita menyertakan tahanan gesek yang disebabkan oleh tegangan geser di dalam lapisan batas (Bab 13), hasilnya tetap tidak sesuai dengan data gaya hambat (\textit{drag}) eksperimental. Hal yang belum diperhitungkan adalah efek perpindahan (\textit{displacement effect}) dari lapisan batas terhadap aliran luar. Efek perpindahan tersebut mengubah distribusi tekanan di sekitar lambung kapal, yang menghasilkan tahanan tekanan viskos. Pada beberapa kasus, terutama untuk benda tumpul (\textit{blunt bodies}), separasi aliran dapat memperbesar efek tersebut.
+
+\section*{Tujuan Pembelajaran}
+Pada akhir bab ini mahasiswa diharapkan mampu:
+\begin{itemize}
+  \item mengilustrasikan pengaruh lapisan batas terhadap aliran luar
+  \item membahas tahanan tekanan viskos
+  \item mengenali fenomena separasi aliran
+\end{itemize}
+
+\section{Efek Perpindahan Lapisan Batas}
+\margintitle{Efek perpindahan}
+Viskositas fluida menghasilkan tahanan gesek. Selain itu, lapisan batas yang terbentuk juga memengaruhi aliran luar. Karena fluida di dalam lapisan batas diperlambat oleh gesekan, massa yang mengalir melalui lapisan batas per satuan waktu menjadi lebih sedikit dibandingkan dengan aliran fluida tak viskos hipotetis. Ketebalan perpindahan (\textit{displacement thickness}) $\delta_1$, yang diperkenalkan pada Bab 11, mengkuantifikasi efek ini.
+
+Aliran di luar lapisan batas terdorong menjauh dari lambung kapal (Gambar~\ref{fig:18-1}). Akibat efek perpindahan ini, benda tampak lebih tebal bagi aliran luar dibandingkan dimensi strukturalnya yang sebenarnya. Karena ketebalan lapisan batas bertambah dari haluan ke buritan, bagian buritan kapal lebih terpengaruh dibandingkan bagian haluan.
+
+Batas luar lapisan batas didefinisikan sebagai posisi di luar permukaan lambung ketika kecepatan lokal mencapai kecepatan aliran luar (tak viskos) yang tidak terganggu. Sebagaimana telah dicatat sebelumnya, kurva yang menandai ketebalan lapisan batas (garis putus-putus pada Gambar~\ref{fig:18-1}) bukanlah garis arus (\textit{streamline}) aliran, demikian pula garis tegas yang menandai efek perpindahan. Namun, batas efek perpindahan tersebut dapat ditafsirkan sebagai garis arus bagi aliran tak viskos hipotetis yang memiliki sifat aliran massa yang sama dengan aliran viskos sebenarnya. Garis arus imajiner ini memperpanjang lambung ke arah buritan melampaui permukaan fisik sebenarnya dengan pengaruh yang signifikan terhadap distribusi tekanan di sekitar lambung.
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\columnwidth]{\subfix{figure/fig18-1-displacement-effect}}
+  \caption{Efek perpindahan lapisan batas mengubah bentuk lambung efektif}
+  \label{fig:18-1}
+\end{figure}
+
+\margintitle{Perubahan distribusi tekanan}
+Dalam kajian aliran potensial (tak viskos) di sekitar silinder, kita menemukan titik stagnasi di sisi depan dan belakang benda. Hal ini berlaku pula untuk geometri lain yang tercelup dalam fluida ideal. Koefisien tekanan bernilai $C_p = 1$ pada titik-titik stagnasi. Gaya tekanan pada sisi depan dan belakang sama besar tetapi bekerja dalam arah yang berlawanan. Akibatnya, gaya tekanan resultan bernilai nol dalam arah aliran jika fluida dianggap tak viskos (paradoks d'Alembert). Kasus hipotetis ini digambarkan pada bagian atas Gambar~\ref{fig:18-2}.
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\columnwidth]{\subfix{figure/fig18-2-viscous-pressure-distribution}}
+  \caption{Pengaruh aliran viskos terhadap distribusi tekanan}
+  \label{fig:18-2}
+\end{figure}
+
+\margintitle{Tahanan tekanan viskos}
+Dalam fluida nyata, hanya titik stagnasi di haluan yang tetap ada. Titik stagnasi di buritan menghilang akibat efek perpindahan lapisan batas. Oleh karena itu, tekanan di buritan tetap lebih rendah dibandingkan pada kasus aliran ideal. Tekanan tinggi di haluan (titik stagnasi) dan tekanan lebih rendah di buritan menimbulkan gaya neto yang bekerja melawan gerak maju benda. Gaya ini kita sebut tahanan tekanan viskos. Seperti komponen tahanan lainnya, tahanan tekanan viskos tidak dapat diukur secara langsung. Secara teori, distribusi tekanan pada permukaan lambung dapat diukur, namun kita tetap tidak akan mampu memisahkan kontribusi efek perpindahan dari fitur aliran lainnya seperti, misalnya, gelombang yang dibangkitkan oleh kapal.
+
+\margintitle{Fungsi bilangan Reynolds}
+Sebagaimana tersirat dari namanya, tahanan tekanan viskos $R_{VP}$ merupakan konsekuensi dari viskositas fluida. Oleh karena itu, besarannya pasti bergantung pada bilangan Reynolds $Re$. Terlepas dari kenyataan tersebut, William Froude secara sadar memasukkan $R_{VP}$ ke dalam tahanan sisa (\textit{residuary resistance}) yang kita asumsikan tidak bergantung pada bilangan Reynolds dan hanya merupakan fungsi dari bilangan Froude $C_R(Fr)$. Tanpa cara praktis untuk menentukan $R_{VP}$, Froude tidak memiliki banyak pilihan.
+
+\margintitle{Faktor bentuk}
+Prosedur yang direkomendasikan oleh International Towing Tank Conference (ITTC, \url{http://www.ittc.info}) merangkum tahanan tekanan viskos ke dalam faktor bentuk (\textit{form factor}) $k$ (Gross, 1975). Komponen utama dari tahanan viskos untuk model maupun kapal skala penuh adalah tahanan gesek pelat datar ekuivalen, yang direpresentasikan oleh koefisien korelasi model--kapal ITTC 1957 $C_F$.
+\begin{align}
+  C_{VM} &= (1 + k)\, C_{FM} & &\text{model} \label{eq:18-1} \\
+  C_{VS} &= (1 + k)\, C_{FS} + \Delta C_F & &\text{kapal} \label{eq:18-2}
+\end{align}
+
+Bagian $k C_F$ menangkap tahanan tekanan viskos dan efek tiga dimensi lainnya. Faktor bentuk yang sama digunakan untuk model dan kapal. $\Delta C_F$ adalah koreksi kekasaran yang hanya diterapkan pada kapal skala penuh karena model dianggap halus secara hidrodinamis.
+
+Prohaska (1966) mengusulkan suatu metode untuk menentukan faktor bentuk dari pengujian model (lihat Subbab 29.3 untuk rinciannya). Metode ini dianggap sebagai prosedur paling andal yang tersedia. Meskipun demikian, ketidakpastian hasilnya masih tergolong tinggi. Beberapa rumus telah diusulkan untuk mengestimasi faktor bentuk $k$. Sayangnya, tidak satu pun di antaranya yang bersifat universal maupun mampu meningkatkan prediksi tahanan dari uji model secara signifikan (Gross, 1975). Salah satu rumus yang lebih sederhana dikemukakan oleh Watanabe (1973):
+\begin{equation}
+  k = -0.095 + \frac{25.6\, C_B}{\left(\dfrac{L_{WL}}{B}\right)^2 \sqrt{\dfrac{B}{T}}}
+  \label{eq:18-3}
+\end{equation}
+
+$C_B$ adalah koefisien blok, $B$ lebar konstruksi (\textit{molded beam}), $T$ sarat konstruksi (\textit{molded draft}), dan $L_{WL}$ panjang garis air. Granville (1974) menurunkan suatu rumus berdasarkan garis gesek Schoenherr. Versi rumus Granville berikut ini telah dikoreksi untuk digunakan bersama garis korelasi model--kapal ITTC 1957 (Gross, 1975).
+\begin{equation}
+  k = -0.03 + 32.8\, \frac{C_B^2}{\left(\dfrac{L_{WL}}{B}\right)^2 \left(\dfrac{B}{T}\right)}
+  \label{eq:18-4}
+\end{equation}
+
+Sayangnya, korelasi faktor bentuk yang diperoleh dari Persamaan~\eqref{eq:18-3} dan \eqref{eq:18-4} dengan hasil pengujian model tergolong buruk (Gross, 1975).
+
+Grigson (2000) mendefinisikan rumus regresi khusus untuk digunakan bersama garis geseknya pada Persamaan (13.30).
+\begin{align}
+  k &= 0.028 + 3.30 \left[ \frac{S}{(L_{WL})^2} \sqrt{C_B \frac{B}{L_{WL}}} \right] \label{eq:18-5} \\
+    &\qquad \text{hanya digunakan bersama Persamaan (13.30)} \nonumber
+\end{align}
+
+Rumus-rumus tambahan tersedia dalam metode estimasi tahanan yang lebih mutakhir yang menggunakan faktor bentuk (lihat misalnya Bab 50).
+
+\section{Separasi Aliran}
+\margintitle{Titik separasi}
+Gesekan di dalam fluida, terutama pada dinding, menyebabkan kehilangan momentum secara terus-menerus. Partikel fluida melambat di dalam lapisan batas dan lapisan batas bertambah tebal. Kecuali untuk fluktuasi turbulen, aliran mempertahankan arah aliran luar dan mengikuti kontur benda. Profil kecepatan melintang lapisan batas memiliki gradien positif $\partial u / \partial y > 0$ pada dinding (Gambar~\ref{fig:18-3}). Namun, gradien tersebut berkurang akibat kehilangan momentum yang berkelanjutan. Pada akhirnya, profil kecepatan memiliki gradien nol tegak lurus terhadap dinding: $\partial u / \partial y = 0$. Kondisi ini menandai titik separasi. Tepat di hilir titik separasi, fluida mengalir ke arah yang berlawanan (aliran balik). Lebih jauh ke hilir kita menjumpai medan aliran yang kacau dengan pusaran (\textit{eddy}) besar dan kecil.
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\columnwidth]{\subfix{figure/fig18-3-velocity-profiles-separation}}
+  \caption{Profil kecepatan di dalam lapisan batas di sekitar titik separasi}
+  \label{fig:18-3}
+\end{figure}
+
+Teori lapisan batas Ludwig Prandtl memberikan teori pertama yang mampu menjelaskan fenomena separasi serta metode untuk mengestimasi lokasi titik separasi. Namun, estimasi tersebut tidak selalu akurat karena lapisan batas tidak lagi tipis pada titik separasi, yang melanggar asumsi dasar teori lapisan batas Prandtl.
+
+Perlu ditekankan bahwa separasi aliran tidak terjadi pada lambung kapal yang dirancang dengan baik. Kalaupun terjadi, kapal dengan koefisien blok tinggi, seperti kapal tanker dan kapal pengangkut muatan curah (\textit{bulk carrier}), dapat mengalami area kecil separasi aliran di buritan. Benda tumpul seperti bola, silinder, atau foil pada sudut serang tinggi akan mengalami separasi aliran.
+
+\margintitle{Distribusi tekanan pada aliran ideal dan viskos}
+Kita mempelajari pengaruh lapisan batas dan separasi aliran terhadap distribusi tekanan di sekitar silinder. Gambar~\ref{fig:18-4}(a) membandingkan koefisien tekanan yang diturunkan untuk aliran tak viskos
+\begin{equation}
+  C_p = 1 - 4 \sin^2(\varphi) \qquad (r = R) \tag{17.33}
+\end{equation}
+dengan hasil eksperimental tipikal untuk aliran viskos laminar dan aliran viskos turbulen. $\varphi$ adalah sudut posisi terhadap sumbu-$x$ positif. Hasil untuk aliran turbulen ($Re = 10^7$, ditandai dengan $\blacksquare$) cocok cukup baik dengan hasil aliran ideal, kecuali pada sisi belakang silinder di mana koefisien tekanan tidak kembali naik ke tingkat $+1$ seperti pada titik stagnasi. Sebaliknya, nilainya mendatar pada suatu harga yang kurang lebih konstan. Akar penyebabnya adalah efek perpindahan lapisan batas, yang diperkuat oleh separasi aliran.
+
+\setcounter{figure}{3}
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[b]{0.55\columnwidth}
+    \centering
+    \includegraphics[width=\textwidth]{\subfix{figure/fig18-4a-pressure-distribution}}
+    \caption{Distribusi tekanan tipikal pada satu sisi silinder untuk aliran tak viskos serta aliran viskos laminar dan turbulen}
+    \label{fig:18-4a}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.42\columnwidth}
+    \centering
+    \includegraphics[width=\textwidth]{\subfix{figure/fig18-4b-pressure-forces}}
+    \caption{Gaya tekanan resultan untuk aliran tak viskos dan aliran viskos turbulen}
+    \label{fig:18-4b}
+  \end{subfigure}
+  \caption{Perbandingan tekanan dan gaya yang bekerja pada silinder dalam aliran tak viskos dan aliran viskos}
+  \label{fig:18-4}
+\end{figure}
+
+\margintitle{Tahanan tekanan viskos silinder}
+Gambar~\ref{fig:18-4}(b) membandingkan distribusi gaya tekanan pada permukaan silinder untuk aliran ideal dan aliran viskos turbulen. Untuk aliran viskos turbulen, distribusi gaya tekanan tidak lagi simetris terhadap sumbu-$y$. Baik bagian depan maupun belakang memiliki gaya tekanan diferensial $\mathrm{d}\underline{F}_p$ yang mengarah searah aliran (melawan gerak silinder) dan menghasilkan tahanan tekanan viskos $R_{VP}$.
+
+\margintitle{Separasi aliran turbulen}
+Distribusi tekanan untuk aliran laminar pada Gambar~\ref{fig:18-4}(a) ($Re = 10^5$, ditandai dengan $\star$) menunjukkan sedikit kemiripan dengan koefisien tekanan aliran potensial (garis tegas). Hal ini merupakan akibat dari separasi aliran yang lebih dini dan umumnya menghasilkan koefisien gaya hambat (\textit{drag coefficient}) yang lebih tinggi dibandingkan kasus aliran turbulen. Sepintas lalu, hal ini tampak mengejutkan karena gesekan dinding lebih tinggi pada aliran turbulen. Namun, momentum dalam lapisan batas turbulen diisi kembali melalui pertukaran energi dengan aliran luar, sehingga memungkinkannya tetap menempel (\textit{attached}) lebih lama dan memulihkan lebih banyak tekanan dibandingkan lapisan batas laminar. Hal ini digambarkan pada Gambar~\ref{fig:18-5}(a). Titik-titik separasi berada di sisi belakang silinder dan daerah aliran yang mengalami separasi relatif kecil. Lokasi pasti titik-titik separasi bergantung pada sejumlah faktor: bilangan Reynolds, praturbulensi aliran, kekasaran permukaan, dan lain-lain.
+
+\setcounter{figure}{4}
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[b]{0.48\columnwidth}
+    \centering
+    \includegraphics[width=\textwidth]{\subfix{figure/fig18-5a-turbulent-separation}}
+    \caption{Aliran lapisan batas turbulen di sekitar silinder dengan separasi yang tertunda}
+    \label{fig:18-5a}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.48\columnwidth}
+    \centering
+    \includegraphics[width=\textwidth]{\subfix{figure/fig18-5b-laminar-separation}}
+    \caption{Aliran lapisan batas laminar di sekitar silinder dengan separasi dini}
+    \label{fig:18-5b}
+  \end{subfigure}
+  \caption{Perbandingan aliran lapisan batas turbulen dan laminar di sekitar silinder}
+  \label{fig:18-5}
+\end{figure}
+
+\margintitle{Separasi aliran laminar}
+Kasus aliran laminar ditunjukkan pada Gambar~\ref{fig:18-5}(b). Aliran ini kurang memiliki pertukaran energi dengan aliran luar. Dengan demikian, aliran laminar mencapai kondisi separasi $\partial u / \partial y = 0$ lebih awal. Pada Gambar~\ref{fig:18-5}(b), separasi bahkan terjadi sebelum lebar maksimum benda. Daerah aliran yang mengalami separasi terbentuk cukup luas dan, sebagai akibatnya, tekanan yang pulih menjadi lebih sedikit lagi, sehingga menimbulkan tahanan tekanan viskos yang tinggi (Gambar~\ref{fig:18-4}(a)).
+
+Sebagaimana dibahas pada Bab 13, lapisan batas kapal bersifat turbulen karena bilangan Reynolds yang tinggi. Model kapal menggunakan kawat pemicu (\textit{trip wire}), paku (\textit{studs}), atau pita pasir untuk memicu transisi laminar--turbulen pada lapisan batas. Hal ini tidak hanya memastikan bahwa lapisan batas model sebagian besar bersifat turbulen, tetapi juga mencegah efek yang tidak diinginkan dari kemungkinan separasi aliran laminar.
+
+\subsection*{Daftar Pustaka}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Granville, P. (1974). Progress in the analysis of the viscous resistance of surface ships. Technical Report SPD 581-01, Naval Ship Research and Development Center (NSRDC).\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Grigson, C. (2000). A planar friction algorithm and its use in analysing hull resistance. In \textit{Transactions of The Royal Institution of Naval Architects (RINA)}, volume 142, pages 76--115. The Royal Institution of Naval Architects.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Gross, A. (1975). Form factor. In \textit{Proceedings of the 14\textsuperscript{th} ITTC}, pages 576--590, Ottawa, Canada. International Towing Tank Conference. Report of the Performance Committee, Appendix 4.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Prohaska, C. (1966). A simple method for the evaluation of the form factor and the low speed wave resistance. In \textit{Proceedings of the 11\textsuperscript{th} ITTC}, pages 65--66, Tokyo, Japan. International Towing Tank Conference. Resistance Session, Written Contributions.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Watanabe, K. (1973). Note to the Performance Committee. International Towing Tank Conference.\par}
+
+\section*{Soal Belajar Mandiri}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Apa penyebab utama tahanan tekanan viskos pada sebuah kapal?
+  \item Buatlah sketsa bagaimana distribusi tekanan di sekitar silinder dalam fluida viskos menyimpang dari kasus aliran ideal.
+  \item Bola golf berlesung (\textit{dimples}) terbang sekitar 30\% lebih jauh dibandingkan bola golf halus eksperimental. Berdasarkan pengetahuan Anda tentang separasi aliran laminar dan turbulen, diskusikan mengapa bola golf berlesung terbang lebih jauh daripada bola golf yang halus sempurna.
+  \item Bagaimana separasi aliran meningkatkan tahanan suatu benda tumpul?
+\end{enumerate}
+
+\end{document}

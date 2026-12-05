@@ -1,0 +1,370 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{20}
+\babSetup
+
+\setcounter{chapter}{19}
+\chapter{Teori Gelombang}
+\hdrBab{20}
+
+Gelombang merupakan objek yang sangat menarik. Terkadang gelombang membasahi pantai dengan tenang, namun pada waktu lain dapat menimbulkan kekacauan dan kehancuran. Pada bab ini kita mengembangkan model matematis untuk gelombang yang memungkinkan kita mempelajari berbagai sifatnya. Karena gelombang merambat secara bebas dari sumbernya, kita sengaja mengabaikan bagaimana gelombang tersebut terbentuk. Akan sangat membantu jika kita terlebih dahulu mempelajari perilaku gelombang itu sendiri.
+
+\section*{Tujuan Pembelajaran}
+
+Pada akhir bab ini mahasiswa diharapkan mampu:
+\begin{itemize}
+  \item memformulasi aliran gelombang sebagai masalah nilai batas
+  \item menurunkan kondisi batas permukaan bebas
+  \item menafsirkan makna fisis kondisi batas dalam teori gelombang
+\end{itemize}
+
+\section{Tinjauan Umum}
+
+\margintitle{Sejarah}
+Upaya untuk menangkap fisika gelombang dalam model matematis telah dilakukan sejak lama. Craik (2004) menyajikan pembahasan mengenai perkembangan teori gelombang air selama tiga abad terakhir. Banyak ilmuwan dan matematikawan terkenal yang berkontribusi dalam bidang ini: Newton, Lagrange, Laplace, Green, Cauchy, dan Poisson, untuk menyebut beberapa di antaranya.
+
+\margintitle{Teori gelombang Stokes dan Airy}
+Matematika dari permasalahan ini cukup sulit karena kita berhadapan dengan persamaan diferensial parsial taklinear. Berbagai teori telah dikembangkan baik untuk penerapan umum maupun khusus. Teori yang paling umum digunakan dikembangkan oleh Stokes (1847) yang memberikan pendekatan orde pertama, kedua, dan orde yang lebih tinggi untuk permasalahan taklinear aslinya. Pendekatan tersebut dikenal sebagai teori gelombang Stokes orde pertama, kedua, ketiga, dan kelima. Kita telah menjumpai Sir George Gabriel Stokes sebelumnya dalam konteks persamaan Navier-Stokes. Solusi orde pertama, atau solusi linear, juga dikenal sebagai teori gelombang Airy karena Airy menerbitkan karyanya beberapa tahun sebelum Stokes (Airy, 1841). Sir George Biddell Airy (*1801--\textdagger 1892), seorang matematikawan dan astronom Inggris, menjadi Astronomer Royal dan menetapkan meridian utama di Greenwich, Inggris, yang hingga kini masih digunakan sebagai garis acuan bujur.
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig20-1-coordinate-system}}
+  \caption{Definisi sistem koordinat dan batas domain untuk teori gelombang pada gelombang berpuncak panjang}
+  \label{fig:20-1}
+\end{figure}
+
+\margintitle{Teori gelombang linear}
+Teori gelombang linear merupakan salah satu perangkat terpenting dalam analisis olah gerak kapal (\textit{seakeeping}) serta prediksi probabilistik perilaku jangka pendek dan jangka panjang wahana laut di dalam gelombang. Meskipun terbatas pada gelombang dengan rasio tinggi gelombang terhadap panjang gelombang yang kecil $H/L_w \ll 1$, teori gelombang linear memberikan wawasan penting mengenai perilaku gelombang dan pembangkitan gelombang oleh kapal. Oleh karena itu, kita akan membahas teori gelombang linear secara cukup terperinci.
+
+\margintitle{Tahanan gelombang}
+Matematikawan Australia Michell (1898) mengembangkan model untuk tahanan gelombang berdasarkan teori linear. Model ini dapat digunakan untuk memperkirakan tahanan gelombang kapal cepat yang ramping, khususnya kapal berlambung jamak (\textit{multihull}). Pembahasan lebih lanjut mengenai hal ini dapat dilihat pada Subbab~25.3.
+
+\section{Model Matematis untuk Gelombang Berpuncak Panjang}
+
+\margintitle{Gelombang berpuncak panjang}
+Untuk mengembangkan model matematis dua dimensi bagi gelombang, kita mengasumsikan bahwa puncak dan lembah gelombangnya membentang pada arah-$y$ dari tak hingga negatif hingga tak hingga positif (Gambar~\ref{fig:20-1}). Gelombang semacam ini umumnya dikenal sebagai gelombang berpuncak panjang (\textit{long-crested waves}). Penyederhanaan ini membuat seluruh sifat aliran tidak bergantung pada koordinat-$y$ dan membatasi pemodelan aliran gelombang pada bidang $x$-$z$. Sumbu-$x$ mengarah ke arah perambatan gelombang dan sumbu-$z$ mengarah ke atas. Kita menempatkan titik asal pada permukaan air tenang ($z = 0$). Akibatnya, titik-titik di bawah permukaan air tenang, yakni di dalam air, akan memiliki koordinat-$z$ negatif ($z < 0$).
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig20-2-fluid-domain}}
+  \caption{Domain fluida dua dimensi yang disederhanakan untuk gelombang berpuncak panjang}
+  \label{fig:20-2}
+\end{figure}
+
+Gambar~\ref{fig:20-2} menunjukkan domain aliran dua dimensi yang telah disederhanakan. Domain fluida $V$ dibatasi di bagian atas oleh permukaan bebas $S_F$. Dasar laut $S_B$ membentuk batas bawah domain. Kita mengasumsikan bahwa dasar laut sejajar dengan permukaan air tenang, yakni kedalaman air $h$ bernilai konstan di seluruh domain. Perlu diperhatikan bahwa kedalaman air $h$ didefinisikan sebagai panjang bernilai positif.
+
+\margintitle{Mengabaikan efek viskos}
+Sebagaimana dicatat sebelumnya, efek viskos bernilai kecil untuk gelombang air dengan panjang gelombang yang lazim ditimbulkan oleh kapal yang bergerak. Namun, sejumlah besar energi terdisipasi dalam kasus gelombang pecah. Jika kita mengecualikan fenomena gelombang pecah, aliran fluida di dalam gelombang dapat diperlakukan sebagai aliran takviskos (\textit{inviscid}) untuk aplikasi praktis. Sekali lagi, air dianggap taktermampatkan ($\rho = \text{const.}$). Selain itu, kita mengasumsikan bahwa alirannya takrotasional ($\operatorname{rot} \underline{v} = \underline{0}$), yang memungkinkan kita menggunakan teori potensial.
+
+\margintitle{Kekekalan massa dan momentum}
+Persamaan Laplace dan persamaan Bernoulli merepresentasikan prinsip kekekalan massa dan kekekalan momentum dalam mekanika fluida untuk aliran potensial.
+\begin{align}
+  \mathbf{\Delta}\phi &= 0 & &\text{Pers.\ Laplace} \label{eq:20-1} \\
+  \rho \frac{\partial \phi}{\partial t} + \frac{\rho}{2} |\underline{\nabla}\phi|^2 + \rho\, g\, z + p &= C(t) & &\text{Pers.\ Bernoulli untuk aliran potensial} \label{eq:20-2}
+\end{align}
+
+Aliran gelombang direpresentasikan oleh potensial kecepatannya $\phi$, yang secara umum merupakan fungsi ruang $\underline{x}$ dan waktu $t$. Untuk menentukan solusi tunggal dari persamaan Laplace, kondisi batas diterapkan pada batas-batas daerah aliran $V$.
+
+\margintitle{Batas-batas domain}
+Domain $V$ dibatasi oleh dasar laut $S_B$ dan permukaan bebas $S_F$ (lihat Gambar~\ref{fig:20-2}). Dari pembahasan kita mengenai aliran dua dimensi di sekitar silinder pada Bab~17, kita mengetahui bahwa kondisi tambahan untuk batas medan jauh $S_\infty$ pada sisi masuk dan sisi keluar aliran juga diperlukan.
+
+\subsection{Kondisi batas dasar laut}
+
+\margintitle{Tidak ada aliran menembus dasar laut}
+Mari kita mulai dengan kondisi batas yang sederhana. Seperti permukaan silinder, dasar laut $S_B$ dianggap sebagai permukaan tetap yang tidak dapat ditembus. Karena kita mengabaikan gesekan, gerak fluida yang sejajar dengan dasar diperbolehkan. Namun, kecepatan normal harus bernilai nol di seluruh $S_B$.
+\begin{equation}\label{eq:20-3}
+  \frac{\partial \phi}{\partial n} = 0 \quad \text{pada } S_B
+\end{equation}
+
+Karena dasar laut sejajar dengan permukaan air, vektor normalnya yang mengarah ke luar menunjuk ke arah-$z$ negatif, yakni $\underline{n}^T = (0, 0, -1)$. Akibatnya, turunan normal sama dengan turunan pada arah-$z$ negatif.
+\[
+  \frac{\partial \phi}{\partial n} = \underline{n}^T \underline{\nabla}\phi = (0, 0, -1)
+  \begin{pmatrix}
+    \phi_x \\
+    \phi_y \\
+    \phi_z
+  \end{pmatrix}
+  = -\frac{\partial \phi}{\partial z}
+\]
+
+Sebagai cara untuk mempersingkat notasi, kita menyatakan turunan parsial dengan subskrip
+\begin{equation}\label{eq:20-4}
+  \phi_x = \frac{\partial \phi}{\partial x} \qquad\qquad \phi_y = \frac{\partial \phi}{\partial y} \qquad\qquad \phi_z = \frac{\partial \phi}{\partial z}
+\end{equation}
+
+Tanda minus untuk turunan terhadap $z$ tidak berpengaruh, karena kita mensyaratkan komponen kecepatan vertikal bernilai nol. Oleh karena itu, kondisi batas dasar laut akhir kita berbunyi
+\begin{equation}\label{eq:20-5}
+  \phi_z = \frac{\partial \phi}{\partial z} = 0 \qquad \text{untuk } \underline{x} \text{ pada } S_B,\; z = -h
+\end{equation}
+
+Secara fisis, kondisi ini merupakan kondisi batas kinematis karena membatasi bagaimana air dapat bergerak. Secara matematis kondisi ini diklasifikasikan sebagai kondisi batas Neumann karena diterapkan pada turunan dari potensial $\phi$ yang tidak diketahui.
+
+\subsection{Kondisi batas permukaan bebas}
+
+Dasar laut $S_B$ mudah dideskripsikan secara matematis: $S_B$ terdiri dari semua titik dengan $z = -h$. Demikian pula, permukaan air tenang dibentuk oleh titik-titik $\underline{x} = (x, y, 0)$. Namun, posisi permukaan air tidak diketahui sebelumnya (\textit{a priori}) ketika terdapat gelombang. Bentuk permukaan bebas $S_F$ harus dihitung sebagai bagian dari solusi masalah aliran tersebut. Akibatnya, kondisi batas untuk permukaan bebas harus dipenuhi pada permukaan $S_F$ yang belum diketahui.
+
+\margintitle{Model matematis untuk permukaan bebas}
+Sebagai langkah pertama, model matematis diperkenalkan untuk bentuk permukaan bebas. Kita menggunakan fungsi implisit seperti yang mungkin pernah Anda lihat dalam definisi lingkaran berjari-jari $R$: $x^2 + y^2 - R^2 = 0$. Kontur tersebut dibentuk oleh semua titik yang jaraknya dari titik asal sama dengan $R$. Fungsi implisit untuk permukaan bebas menangkap semua titik yang jarak vertikalnya dari permukaan air tenang ($z = 0$) sama dengan elevasi permukaan bebas $\zeta$.
+\begin{equation}\label{eq:20-6}
+  F(x, z, t) = z - \zeta(x, t) = 0
+\end{equation}
+Kita menyebut $\zeta$ sebagai elevasi gelombang. Karena kita membatasi permasalahan pada gelombang berpuncak panjang, fungsi implisit $F$ dan elevasi gelombang $\zeta$ tidak bergantung pada koordinat melintang $y$.
+
+\margintitle{Keterbatasan model permukaan bebas}
+Formulasi~(\ref{eq:20-6}) menyiratkan bahwa $F$ dan $\zeta$ merupakan fungsi analitik. Dalam hal ini, satu nilai $\zeta$ yang tunggal harus ada untuk semua kombinasi $(x, t)$ yang secara otomatis mengecualikan gelombang menggulung atau gelombang pecah. Sebagaimana ditunjukkan pada Gambar~\ref{fig:20-3}, dalam kasus gelombang pecah lebih dari satu nilai $\zeta$ dapat terjadi untuk satu pasangan $(x, t)$. Akibatnya, fungsi $z = \zeta(x, t)$ tidak bersifat tunggal dan tidak ada. Untuk pembahasan gelombang pecah, model matematis lain harus digunakan.
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig20-3-nonbreaking-waves}}
+  \caption{Model matematis permukaan bebas hanya berlaku untuk gelombang tidak pecah}
+  \label{fig:20-3}
+\end{figure}
+
+\margintitle{Diperlukan dua kondisi batas}
+Di dasar laut, kita menetapkan satu kondisi batas tunggal karena geometrinya diketahui. Satu-satunya besaran yang tidak diketahui adalah potensial kecepatan. Untuk permukaan bebas kita memerlukan dua kondisi batas karena terdapat dua besaran yang tidak diketahui: potensial $\phi$ dan elevasi gelombang $\zeta$. Kedua kondisi batas permukaan bebas tersebut akan dibahas dalam subbab-subbab berikut.
+
+\subsubsection*{Kondisi batas permukaan bebas kinematis}
+
+Permukaan bebas harus menjadi permukaan arus (\textit{stream surface}) pada setiap waktu $t$. Akibatnya, tidak ada partikel fluida yang boleh melintasi permukaan arus $S_F$. Seperti halnya kondisi batas benda pada aliran silinder, kita membatasi gerak fluida, sehingga ini akan menjadi kondisi batas permukaan bebas kinematis. Ungkapan eksplisit untuk kondisi batas kinematis pada permukaan bebas dapat diturunkan melalui dua cara berbeda: (a) menggunakan argumen fisis atau (b) argumen yang lebih matematis.
+
+\margintitle{Argumen fisis}
+Mari kita mulai dengan argumen fisis yang lebih panjang namun mungkin lebih mudah dipahami. Jika $S_F$ adalah permukaan arus, partikel fluida di permukaan dapat bergerak tangensial terhadap permukaan tetapi tidak normal terhadapnya. Oleh karena itu, kecepatan normal relatif antara permukaan dan partikel air harus bernilai nol. Kecepatan partikel air adalah $\underline{v} = \underline{\nabla}\phi$. Permukaan bergerak naik dan turun dengan kecepatan lokal
+\[
+  \underline{v}_{S_F} = \frac{\partial \zeta}{\partial t}\underline{k}
+\]
+di mana $\underline{k} = (0, 0, 1)^T$ adalah vektor satuan pada arah vertikal. Dengan demikian, kecepatan relatifnya adalah
+\begin{equation}\label{eq:20-7}
+  \underline{v} - \underline{v}_{S_F} = \underline{\nabla}\phi - \frac{\partial \zeta}{\partial t}\underline{k}
+\end{equation}
+
+Sesuai dengan syarat permukaan arus kita, komponen kecepatan relatif pada arah normal harus bernilai nol. Komponen ini diperoleh dengan membentuk hasil kali titik antara vektor normal $\underline{n}$ dan kecepatan relatif:
+\begin{equation}\label{eq:20-8}
+  \underline{n}^T \left(\underline{\nabla}\phi - \frac{\partial \zeta}{\partial t}\underline{k}\right) = 0
+\end{equation}
+
+\margintitle{Vektor normal}
+Untuk permukaan implisit, vektor normal $\underline{n}$ identik dengan gradien yang dinormalisasi menjadi panjang satuan.
+\begin{equation}\label{eq:20-9}
+  \underline{n} = \frac{\underline{\nabla}F}{|\underline{\nabla}F|}
+\end{equation}
+Hubungan ini mengikuti sifat gradien yang selalu mengarah ke arah kenaikan tercuram, yang pada gilirannya tegak lurus terhadap garis-garis dengan nilai fungsi konstan.
+
+Kita substitusikan ungkapan~(\ref{eq:20-9}) ke dalam Persamaan~(\ref{eq:20-8}) dan mengalikannya dengan panjang $|\underline{\nabla}F|$ dari gradien tersebut:
+\[
+  \left(\underline{\nabla}F\right)^T \left(\underline{\nabla}\phi - \frac{\partial \zeta}{\partial t}\underline{k}\right) = 0
+\]
+
+\margintitle{Kecepatan relatif normal harus nol}
+Menjabarkan hasil kali titik tersebut menghasilkan
+\[
+  \left(\frac{\partial F}{\partial x}, \frac{\partial F}{\partial y}, \frac{\partial F}{\partial z}\right)
+  \begin{pmatrix}
+    \dfrac{\partial \phi}{\partial x} \\[10pt]
+    \dfrac{\partial \phi}{\partial y} \\[10pt]
+    \dfrac{\partial \phi}{\partial z}
+  \end{pmatrix}
+  - \frac{\partial \zeta}{\partial t}\frac{\partial F}{\partial z} = 0
+\]
+dan kita memperoleh
+\begin{equation}\label{eq:20-10}
+  \frac{\partial F}{\partial x}\frac{\partial \phi}{\partial x} + \frac{\partial F}{\partial y}\frac{\partial \phi}{\partial y} + \frac{\partial F}{\partial z}\frac{\partial \phi}{\partial z} - \frac{\partial \zeta}{\partial t}\frac{\partial F}{\partial z} = 0
+\end{equation}
+
+Turunan parsial dari fungsi permukaan implisit $F = z - \zeta(x, t)$ adalah
+\begin{equation}\label{eq:20-11}
+\begin{aligned}
+  \frac{\partial F}{\partial x} &= -\frac{\partial \zeta}{\partial x} & \qquad\qquad \frac{\partial F}{\partial y} &= -\frac{\partial \zeta}{\partial y} \\[6pt]
+  \frac{\partial F}{\partial z} &= +1 & \qquad\qquad \frac{\partial F}{\partial t} &= -\frac{\partial \zeta}{\partial t}
+\end{aligned}
+\end{equation}
+
+Akhirnya, kita substitusikan turunan-turunan~(\ref{eq:20-11}) ke dalam kondisi~(\ref{eq:20-10}) bahwa komponen normal dari kecepatan relatif antara partikel air dan permukaan bebas bernilai nol.
+
+\margintitle{Kondisi permukaan bebas kinematis 3D}
+Untuk medan gelombang tiga dimensi $F(x, y, z, t) = z - \zeta(x, y, t) = 0$, diperoleh persamaan berikut untuk kondisi permukaan bebas kinematis:
+\begin{equation}\label{eq:20-12}
+  -\frac{\partial \zeta}{\partial t} - \frac{\partial \zeta}{\partial x}\frac{\partial \phi}{\partial x} - \frac{\partial \zeta}{\partial y}\frac{\partial \phi}{\partial y} + \frac{\partial \phi}{\partial z} = 0 \quad \text{pada } S_F \text{ dengan } z = \zeta(x, y, t)
+\end{equation}
+
+\margintitle{Kondisi permukaan bebas kinematis 2D}
+Pada kasus gelombang berpuncak panjang, turunan melintang $\partial/\partial y$ bernilai nol, dan kondisi batas kinematis untuk gelombang berpuncak panjang mensyaratkan bahwa kondisi berikut dipenuhi pada permukaan bebas.
+\begin{equation}\label{eq:20-13}
+  -\frac{\partial \zeta}{\partial t} - \frac{\partial \zeta}{\partial x}\frac{\partial \phi}{\partial x} + \frac{\partial \phi}{\partial z} = 0 \quad \text{pada } S_F \text{ dengan } z = \zeta(x, t)
+\end{equation}
+
+\margintitle{Argumen matematis}
+Argumen matematis yang setara tentu akan menghasilkan kondisi batas kinematis yang sama: Kondisi $F = z - \zeta(x, t) = 0$ harus berlaku setiap saat agar $F$ dapat mendeskripsikan permukaan bebas $S_F$ secara tepat. Akibatnya, nilainya $F = 0$ tidak dapat berubah terhadap waktu, dan turunan totalnya terhadap waktu harus bernilai nol. Penerapan turunan substansial, yakni padanan mekanika fluida untuk turunan total, terhadap $F$ dalam bentuk vektor menghasilkan:
+\[
+  \frac{\mathrm{D}F}{\mathrm{D}t} = \frac{\partial F}{\partial t} + \underline{v}^T \underline{\nabla}F = 0
+\]
+dan dalam bentuk komponen
+\begin{equation}\label{eq:20-14}
+  \frac{\partial F}{\partial t} + u\frac{\partial F}{\partial x} + v\frac{\partial F}{\partial y} + w\frac{\partial F}{\partial z} = 0
+\end{equation}
+Kita menuliskan kembali persamaan terakhir ini dengan mengganti turunan parsial dari $F$ menggunakan hasil dari Persamaan~(\ref{eq:20-11}) serta mensubstitusikan turunan parsial potensial $\phi$ untuk komponen $u$, $v$, dan $w$ dari vektor kecepatan. Sebagaimana diharapkan, hasilnya sama dengan Persamaan~(\ref{eq:20-12})
+\begin{equation}
+  -\frac{\partial \zeta}{\partial t} - \underbrace{\frac{\partial \phi}{\partial x}\frac{\partial \zeta}{\partial x} - \frac{\partial \phi}{\partial y}\frac{\partial \zeta}{\partial y}}_{\text{suku taklinear}} + \frac{\partial \phi}{\partial z} 1 = 0 \tag{20.12}
+\end{equation}
+Pada gelombang berpuncak panjang, kecepatan melintang $v = 0$ bernilai nol dan kita kembali memperoleh Persamaan~(\ref{eq:20-13}) sebagai kondisi batas kinematis untuk permukaan bebas.
+
+\margintitle{Taklinear dan implisit}
+Sayangnya, kondisi permukaan bebas kinematis~(\ref{eq:20-12}) dan~(\ref{eq:20-13}) yang dihasilkan bersifat taklinear karena mengandung hasil kali turunan dari elevasi permukaan $\zeta$ dan potensial kecepatan $\phi$ yang tidak diketahui. Sebagai kesulitan tambahan, kondisi tersebut harus dipenuhi pada lokasi $z = \zeta(x, t)$ yang belum diketahui.
+
+\subsubsection*{Kondisi batas permukaan bebas dinamis}
+
+Sebagaimana disebutkan di atas, kondisi batas kedua diperlukan karena kita tidak mengetahui lokasi aktual permukaan bebas. Kondisi kedua ini akan digunakan untuk mengeliminasi elevasi permukaan $\zeta$ yang tidak diketahui dari kondisi batas kinematis.\footnote{Harus diakui, ini merupakan penyederhanaan yang hanya berlaku untuk persamaan yang telah dilinearkan. Kondisi batas eksak membentuk sistem persamaan tergandeng yang harus diselesaikan secara simultan.}
+
+\margintitle{Argumen fisis}
+Selain kondisi batas kinematis yang memberikan pembatasan mengenai bagaimana fluida dapat bergerak, kita juga dapat menetapkan kondisi dinamis yang mendefinisikan bagaimana gaya berinteraksi atau tidak berinteraksi dengan fluida. Kita tertarik pada perilaku gelombang bebas, yakni gelombang yang telah dibangkitkan oleh angin atau kapal namun kini merambat dengan sendirinya. Artinya, kita secara eksplisit mengabaikan interaksi antara gelombang dan atmosfer. Gaya tekanan pada permukaan bernilai nol jika selisih tekanan pada permukaan air bernilai nol.
+
+\margintitle{Model matematis}
+Untuk menuangkannya ke dalam model matematis kita mengingat kembali persamaan Bernoulli untuk aliran potensial:
+\begin{equation}
+  \frac{\partial \phi}{\partial t} + \frac{1}{2}\left(\underline{\nabla}\phi\right)^T \underline{\nabla}\phi + gz + \frac{p}{\rho} = C(t) \tag{15.41}
+\end{equation}
+Fluida berada dalam keadaan diam jauh dari gelombang yang merambat, dan permukaan bebas terpapar tekanan atmosfer $p_0$. Hal ini membentuk konstanta kita untuk ruas kanan $C(t) = p_0/\rho$.
+\begin{equation}\label{eq:20-15}
+  \frac{\partial \phi}{\partial t} + \frac{1}{2}\left(\underline{\nabla}\phi\right)^T \underline{\nabla}\phi + gz + \frac{p}{\rho} = \frac{p_0}{\rho} \qquad \text{di } S_F
+\end{equation}
+Kondisi batas dinamis mensyaratkan agar selisih tekanan $p_0 - p$ bernilai nol pada permukaan bebas:
+\begin{equation}\label{eq:20-16}
+  \frac{\partial \phi}{\partial t} + \frac{1}{2}\left(\underline{\nabla}\phi\right)^T \underline{\nabla}\phi + gz = 0 \qquad \text{di } S_F \text{ dengan } z = \zeta(x, y, t)
+\end{equation}
+Perhatikan bahwa seluruh suku dalam Persamaan~(\ref{eq:20-16}) harus dievaluasi pada $z = \zeta(x, y, t)$. Oleh karena itu, menyelesaikan Persamaan~(\ref{eq:20-16}) untuk elevasi gelombang yang tidak diketahui tidak serta-merta memberikan cara untuk langsung menghitung $\zeta$:
+\begin{equation}\label{eq:20-17}
+  \zeta(x, y, t) = -\frac{1}{g}\frac{\partial \phi}{\partial t} - \frac{1}{2g}\left(\underline{\nabla}\phi\right)^T \underline{\nabla}\phi \quad \text{di } S_F \text{ dengan } z = \zeta(x, y, t)
+\end{equation}
+Elevasi gelombang juga merupakan bagian dari ruas kanan pada~(\ref{eq:20-17}) sebagai argumen dari potensial $\phi$.
+
+\margintitle{Kondisi permukaan bebas dinamis taklinear}
+Penjabaran hasil kali titik dari gradien potensial menunjukkan bahwa kondisi batas permukaan bebas dinamis bersifat taklinear, seperti halnya kondisi batas permukaan bebas kinematis.
+\begin{equation}\label{eq:20-18}
+  \frac{\partial \phi}{\partial t} + \frac{1}{2}\underbrace{\left[\left(\frac{\partial \phi}{\partial x}\right)^2 + \left(\frac{\partial \phi}{\partial y}\right)^2 + \left(\frac{\partial \phi}{\partial z}\right)^2\right]}_{\text{suku taklinear}} + gz = 0 \quad \text{di } S_F \text{ dengan } z = \zeta(x, y, t)
+\end{equation}
+Suku taklinear kedua bernilai nol untuk masalah dua dimensi gelombang berpuncak panjang dan kondisi batas permukaan bebas dinamis menjadi:
+\begin{equation}\label{eq:20-19}
+  \frac{\partial \phi}{\partial t} + \frac{1}{2}\underbrace{\left[\left(\frac{\partial \phi}{\partial x}\right)^2 + \left(\frac{\partial \phi}{\partial z}\right)^2\right]}_{\text{suku taklinear}} + gz = 0 \quad \text{di } S_F \text{ dengan } z = \zeta(x, t)
+\end{equation}
+
+\subsection{Kondisi medan jauh}
+
+\margintitle{Kondisi radiasi}
+Kita telah mempertimbangkan kondisi batas untuk dasar laut $S_B$ dan permukaan bebas $S_F$. Yang masih perlu ditetapkan adalah kondisi untuk permukaan masuk dan keluar $S_\infty$ di medan jauh. Dalam kasus gelombang, kondisi medan jauh sering disebut sebagai kondisi radiasi.
+
+\margintitle{Melempar batu ke dalam kolam}
+Kondisi radiasi umumnya memuat pernyataan mengenai arah perambatan gelombang dan bagaimana amplitudonya berkembang. Amati gelombang yang terbentuk setelah Anda melempar batu ke dalam kolam yang tenang: serangkaian gelombang melingkar muncul dan merambat menjauhi titik tempat batu mengenai permukaan air. Amplitudo gelombang berkurang seiring melebarnya cincin hingga akhirnya menghilang. Dalam memodelkan sistem gelombang ini, kondisi radiasi harus memaksakan arah perambatan gelombang (menjauhi batu) serta bahwa amplitudo gelombang menghilang jauh dari asalnya.
+
+\margintitle{Kondisi radiasi untuk gelombang berpuncak panjang}
+Gaya gesek tidak ada di dalam fluida takviskos. Oleh karena itu, energi yang terkandung dalam aliran gelombang tidak dapat terdisipasi menjadi panas atau pusaran (\textit{eddy}). Pada gelombang berpuncak panjang, tidak ada gaya yang bekerja pada arah-$y$ sehingga energi tidak dapat didistribusikan sepanjang puncak gelombang (sejajar sumbu-$y$). Akibatnya, tinggi gelombang tidak dapat menghilang di medan jauh pada domain dua dimensi kita. Satu-satunya kondisi medan jauh yang kita terapkan adalah syarat bahwa gelombang merambat dengan kecepatan konstan $c$ pada arah-$x$ positif.
+\begin{equation}\label{eq:20-20}
+  c = \text{const.} \ge 0 \qquad \text{di } S_\infty \text{ untuk } |x| \to \infty
+\end{equation}
+
+\subsection{Masalah nilai batas taklinear}
+
+\margintitle{Masalah nilai batas 3D}
+Analog dengan masalah aliran silinder, persamaan Laplace bersama dengan kondisi-kondisi batas membentuk suatu masalah nilai batas yang solusinya memuat potensial kecepatan $\phi$ dan elevasi gelombang $\zeta$.
+\begin{equation}\label{eq:20-21}
+\begin{aligned}
+  \mathbf{\Delta}\phi &= 0 & \qquad &\underline{x} = (x, y, z)^T \in V \\
+  -\frac{\partial \zeta}{\partial t} - \frac{\partial \zeta}{\partial x}\frac{\partial \phi}{\partial x} - \frac{\partial \zeta}{\partial y}\frac{\partial \phi}{\partial y} + \frac{\partial \phi}{\partial z} &= 0 & \qquad &\underline{x} \text{ pada } S_F,\; z = \zeta(x, y, t) \\
+  \frac{\partial \phi}{\partial t} + \frac{1}{2}\left|\underline{\nabla}\phi\right|^2 + gz &= 0 & \qquad &\underline{x} \text{ pada } S_F,\; z = \zeta(x, y, t) \\
+  \frac{\partial \phi}{\partial z} &= 0 & \qquad &\underline{x} \text{ pada } S_B,\; z = -h \\
+  \text{perambatan, kekekalan energi} & & \qquad &\text{pada } S_\infty
+\end{aligned}
+\end{equation}
+
+\margintitle{Masalah nilai batas 2D}
+Persamaan tersebut tereduksi menjadi himpunan persamaan berikut untuk gelombang berpuncak panjang pada kasus dua dimensi.
+\begin{equation}\label{eq:20-22}
+\begin{aligned}
+  \mathbf{\Delta}\phi &= 0 & \qquad &\underline{x} = (x, z)^T \in V \\
+  -\frac{\partial \zeta}{\partial t} - \frac{\partial \zeta}{\partial x}\frac{\partial \phi}{\partial x} + \frac{\partial \phi}{\partial z} &= 0 & \qquad &\underline{x} \text{ pada } S_F,\; z = \zeta(x, t) \\
+  \frac{\partial \phi}{\partial t} + \frac{1}{2}\left|\underline{\nabla}\phi\right|^2 + gz &= 0 & \qquad &\underline{x} \text{ pada } S_F,\; z = \zeta(x, t) \\
+  \frac{\partial \phi}{\partial z} &= 0 & \qquad &\underline{x} \text{ pada } S_B,\; z = -h \\
+  c &= \text{const.} \ge 0 & \qquad &\text{di } S_\infty \text{ untuk } |x| \to \infty
+\end{aligned}
+\end{equation}
+
+{\sloppy
+Solusi analitik umum belum diketahui untuk masalah nilai batas dua dan tiga dimensi yang eksak karena adanya kondisi batas permukaan bebas yang taklinear. Namun, solusi pendekatan dapat diturunkan menggunakan deret Fourier atau metode serupa. Jika diperlukan, aplikasi-aplikasi menggunakan teori gelombang Stokes dengan pendekatan dari orde pertama hingga orde kelima. Yang paling penting untuk aplikasi praktis adalah teori gelombang orde pertama, yang menyelesaikan masalah terlinearkan sebagaimana diuraikan di bawah ini dan pada bab-bab berikutnya.\par}
+
+\section{Masalah Nilai Batas Terlinearkan}
+
+\margintitle{Masalah nilai batas terlinearkan}
+Kondisi batas permukaan bebas taklinear dapat dilinearkan apabila analisis dibatasi pada gelombang dengan kecuraman sangat kecil $H/L \ll 1$. Proses linearisasi didasarkan pada ekspansi deret perturbasi dari solusi eksak. Uraian terperinci mengenai proses tersebut disajikan pada bab berikutnya. Untuk saat ini kita cukup mempelajari hasil linearisasi dan menunjukkan perbedaan utama terhadap masalah nilai batas eksak.
+
+\margintitle{Masalah nilai batas terlinearkan}
+Jelas bahwa persamaan Laplace~(\ref{eq:20-23}) serta kondisi batas pada dasar laut $S_B$~(\ref{eq:20-26}) dan medan jauh $S_\infty$~(\ref{eq:20-27}) tidak berubah. Sebagaimana diharapkan, suku-suku taklinear telah hilang dari ruas kiri kondisi permukaan bebas kinematis dan dinamis~(\ref{eq:20-24}) dan~(\ref{eq:20-25}). Namun, sebagai tambahan, kedua kondisi permukaan bebas kini diterapkan pada permukaan air tenang $z = 0$, alih-alih pada permukaan bebas aktual $S_F$. Ini merupakan penyederhanaan besar yang memungkinkan diperolehnya solusi analitik yang akan diturunkan pada Bab~22 mengenai teori gelombang linear.
+\begin{align}
+  \mathbf{\Delta}\phi &= 0 & \underline{x} &= (x, z)^T \in V \label{eq:20-23} \\
+  -\frac{\partial \zeta}{\partial t} + \frac{\partial \phi}{\partial z} &= 0 & \underline{x} &\text{ dengan } z = 0 \label{eq:20-24} \\
+  \frac{\partial \phi}{\partial t} + g\zeta &= 0 & \underline{x} &\text{ dengan } z = 0 \label{eq:20-25} \\
+  \frac{\partial \phi}{\partial z} &= 0 & \underline{x} &\text{ pada } S_B,\; z = -h \label{eq:20-26} \\
+  c &= \text{const.} \ge 0 & &\text{di } S_\infty \text{ untuk } |x| \to \infty \label{eq:20-27}
+\end{align}
+
+Perubahan yang kurang tampak pada masalah nilai batas terlinearkan adalah bahwa potensial $\phi$ dan elevasi gelombang $\zeta$ kini ditafsirkan sebagai gangguan yang secara umum bernilai kecil terhadap fluida yang diam.
+
+\margintitle{Kondisi permukaan bebas linear gabungan}
+Sekarang setelah kondisi permukaan bebas diberlakukan pada permukaan air tenang, kondisi tersebut tidak lagi bersifat implisit. Hal ini memungkinkan kita menyelesaikan kondisi batas dinamis~(\ref{eq:20-25}) untuk memperoleh elevasi gelombang $\zeta$.
+\begin{equation}\label{eq:20-28}
+  \zeta(x, t) = -\frac{1}{g}\frac{\partial \phi}{\partial t} \qquad \underline{x} \text{ dengan } z = 0
+\end{equation}
+Kita mengambil turunan waktu dari Persamaan~(\ref{eq:20-28}) dan mensubstitusikan hasilnya untuk turunan waktu elevasi gelombang ke dalam kondisi batas kinematis terlinearkan~(\ref{eq:20-24}):
+\begin{equation}\label{eq:20-29}
+  \frac{\partial^2 \phi}{\partial t^2} + g\frac{\partial \phi}{\partial z} = 0 \qquad \underline{x} \text{ dengan } z = 0
+\end{equation}
+
+Dengan kondisi permukaan bebas gabungan untuk permukaan bebas tersebut, masalah nilai batas terlinearkan dapat dinyatakan dengan potensial kecepatan $\phi$ sebagai satu-satunya besaran yang tidak diketahui:
+\begin{equation}\label{eq:20-30}
+\begin{aligned}
+  \mathbf{\Delta}\phi &= 0 & \qquad &\underline{x} = (x, z)^T \in V \\
+  \frac{\partial^2 \phi}{\partial t^2} + g\frac{\partial \phi}{\partial z} &= 0 & \qquad &\underline{x} \text{ dengan } z = 0 \\
+  \frac{\partial \phi}{\partial z} &= 0 & \qquad &\underline{x} \text{ pada } S_B,\; z = -h \\
+  c &= \text{const.} \ge 0 & \qquad &\text{di } S_\infty \text{ untuk } |x| \to \infty
+\end{aligned}
+\end{equation}
+
+Setelah kita mengetahui potensialnya, medan aliran di dalam domain fluida diberikan oleh gradien potensial $\underline{v} = \underline{\nabla}\phi$. Tekanan mengikuti persamaan Bernoulli terlinearkan~(15.45):
+\begin{equation}
+  p - p_\infty = -\rho\frac{\partial \phi}{\partial t} - \rho\, g\, z \tag{15.45}
+\end{equation}
+dan elevasi gelombang dari Persamaan~(\ref{eq:20-28}).
+
+\subsection*{Daftar Pustaka}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Airy, G. (1841). Tides and waves. In Smedley, E., Rose, H. J., and Rose, H. J., editors, \textit{Encyclopaedia Metropolitana}, volume V of \textit{Mixed Sciences, Vol. 3}, pages 241--396. B. Fellowes et al., London.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Craik, A. (2004). The origins of water wave theory. \textit{Annual Review of Fluid Mechanics}, 36:1--28.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Michell, J. (1898). The wave resistance of a ship. \textit{Philosophical Magazine Series 5}, 45(272):106--123.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Stokes, G. (1847). On the theory of oscillatory waves. \textit{Transactions of the Cambridge Philosophical Society}, 8:441--455.\par}
+
+\section*{Soal Belajar Mandiri}
+
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Mengapa kita dapat mengabaikan viskositas untuk gelombang permukaan bebas yang umumnya dibangkitkan oleh angin atau kapal?
+  \item Mengapa kita memerlukan dua kondisi batas untuk permukaan bebas tetapi hanya satu untuk dasar laut?
+  \item Turunkan kondisi permukaan bebas kinematis dan dinamis eksak untuk kasus tiga dimensi, yakni dengan $F(x, y, z, t) = z - \zeta(x, y, t) = 0$.
+  \item Sebutkan dan jelaskan dengan kata-kata keempat kondisi batas dari masalah nilai batas eksak untuk gelombang berpuncak panjang:
+  \begin{align*}
+    -\frac{\partial \zeta}{\partial t} - \frac{\partial \zeta}{\partial x}\frac{\partial \phi}{\partial x} + \frac{\partial \phi}{\partial z} &= 0 & \underline{x} &\text{ pada } S_F,\; z = \zeta(x, t) \\
+    \frac{\partial \phi}{\partial t} + \frac{1}{2}\left|\underline{\nabla}\phi\right|^2 + gz &= 0 & \underline{x} &\text{ pada } S_F,\; z = \zeta(x, t) \\
+    \frac{\partial \phi}{\partial z} &= 0 & \underline{x} &\text{ pada } S_B,\; z = -d \\
+    c &= \text{const.} > 0 & &\text{di } S_\infty \text{ untuk } |x| \to \infty
+  \end{align*}
+  \item Mengapa tidak ada solusi analitik yang diketahui untuk masalah nilai batas dua dimensi eksak~(\ref{eq:20-22})?
+\end{enumerate}
+
+\end{document}

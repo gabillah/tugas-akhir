@@ -1,0 +1,759 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{9}
+\babSetup
+
+\setcounter{chapter}{8}
+\chapter{Penerapan Prinsip-Prinsip Kekekalan}
+\hdrBab{9}
+
+Persamaan kekekalan massa dan momentum -- yang juga dikenal sebagai persamaan kontinuitas dan persamaan Navier-Stokes -- membentuk suatu sistem persamaan diferensial parsial nonlinier yang terkopel. Persamaan-persamaan tersebut tidak diragukan lagi rumit dan belum ada solusi analitik yang berlaku secara umum. Kita akan menjelaskan konsep dasar penggunaan prinsip kekekalan massa dan kekekalan momentum melalui dua contoh:
+
+\begin{itemize}[leftmargin=1.8em, itemsep=3pt]
+  \item menghitung gaya hambat suatu benda di dalam terowongan angin, dan
+  \item menghitung gaya hambat suatu wahana tercelup di dalam fluida tak terbatas.
+\end{itemize}
+
+Harus diakui bahwa kedua contoh tersebut disusun dan disederhanakan agar memungkinkan solusi analitik. Namun, keduanya menunjukkan prosedur utama yang digunakan dalam analisis arus ikut (\textit{wake}), serta penggunaan analisis tersebut dalam menentukan tahanan suatu benda di dalam aliran. Dalam prosesnya, kita akan menggunakan syarat batas yang sesuai. Pembahasan ini juga akan memberikan pengantar mengenai bentuk integral dari persamaan kekekalan momentum.
+
+\section*{Tujuan Pembelajaran}
+
+Di akhir bab ini mahasiswa akan mampu:
+
+\begin{itemize}[leftmargin=1.8em, itemsep=3pt]
+  \item menerapkan prinsip kekekalan massa dan momentum
+  \item menentukan gaya hambat suatu benda dengan medan arus ikut (\textit{wake}) yang diketahui
+\end{itemize}
+
+\section{Benda di Dalam Terowongan Angin}
+
+\margintitle{Permasalahan}
+Tinjau suatu benda putar berprofil ramping di dalam terowongan angin berpenampang lingkaran (diameter $\varnothing D = 2r_{0} = 2~\text{m}$) (lihat Gambar~\ref{fig:9-1}). Anda ditugaskan untuk menghitung gaya hambat $\underline{F}_{D}$ yang bekerja pada benda tersebut. Peralatan ukur yang terpasang memungkinkan kita membaca distribusi tekanan dan kecepatan pada sisi masuk \tikz[baseline=(c.base)]{\node[shape=circle, draw, inner sep=0.8pt, font=\scriptsize] (c) {1};} di hulu benda dan sisi keluar \tikz[baseline=(c.base)]{\node[shape=circle, draw, inner sep=0.8pt, font=\scriptsize] (c) {2};} di hilir benda.
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig9-1-body-wind-tunnel}}
+  \caption{Benda putar di dalam terowongan angin (disederhanakan)}
+  \label{fig:9-1}
+\end{figure}
+
+\margintitle{Data masukan}
+Tekanan terukur pada sisi masuk adalah $p_{1} = 1005~\text{hPa}$ ($= 100\,500~\text{N/m}^{2}$) dan pada sisi keluar $p_{2} = 1000~\text{hPa}$. Tekanan bernilai konstan di seluruh penampang terowongan. Kita mengabaikan lapisan batas pada dinding terowongan dan mengasumsikan kecepatan aliran masuk konstan dengan komponen-$x$ tunak sebesar $v_{1} = 10~\text{m/s}$. Kecepatan lokal terukur pada sisi keluar disederhanakan menjadi distribusi radial (konstan pada lingkaran yang konsentris terhadap sumbu-$x$) $\underline{v}_{2}(r) = \bigl(v_{\max}r/r_{0}, 0, 0\bigr)^{T}$. Rapat massa udara adalah $\rho = 1.225~\text{kg/m}^{3}$.
+
+\margintitle{Penyelesaian}
+Reaksi dari gaya hambat merupakan gaya eksternal (gaya permukaan) yang bekerja pada fluida di antara sisi masuk dan sisi keluar. Kita dapat menerapkan prinsip kekekalan massa dan momentum untuk menyelesaikan permasalahan ini. Karena persamaan-persamaan tersebut berlaku untuk sembarang persoalan aliran, kita memerlukan persamaan tambahan agar solusi menjadi spesifik untuk permasalahan yang diberikan. Persamaan tambahan ini diturunkan dari syarat batas. Anda mungkin masih ingat dari mekanika bahan bahwa lendutan sebuah balok yang diberi beban bergantung pada cara balok tersebut ditumpu. Kita akan menetapkan syarat batas yang sesuai di bawah ini.
+
+Kekekalan momentum menyatakan bahwa laju perubahan momentum sama dengan jumlah gaya eksternal. Bentuk integral dari prinsip kekekalan momentum berbunyi
+\begin{equation}
+  \frac{\partial}{\partial t}\iiint_{V} \rho\,\underline{v}\,\mathrm{d}V + \iint_{S} \rho\,\underline{v}\bigl(\underline{v}^{T}\underline{n}\bigr)\,\mathrm{d}S = \sum (\text{gaya eksternal})
+  \label{eq:9-1}
+\end{equation}
+Volume atur (\textit{control volume}) tetap $V$ adalah isi terowongan angin di antara sisi masuk dan sisi keluar. Permukaannya $S$ terdiri atas sisi masuk $S_{1}$, sisi keluar $S_{2}$, dinding silinder $S_{c}$, serta tentu saja permukaan benda $S_{b}$.
+
+\margintitle{Laju perubahan momentum}
+Ruas kiri terdiri atas dua suku. Integral volume menggambarkan perubahan momentum terhadap waktu. Karena aliran bersifat tunak (\textit{steady}) dan volume atur tetap, turunan waktu dari integral volume harus bernilai nol.
+\begin{equation}
+  \frac{\partial}{\partial t}\iiint_{V} \rho\,\underline{v}\,\mathrm{d}V = 0
+  \label{eq:9-2}
+\end{equation}
+
+\margintitle{Fluks momentum pada dinding dan benda}
+Kita membagi integral permukaan untuk fluks momentum menjadi empat bagian: sisi masuk, sisi keluar, silinder, dan benda.
+\begin{equation}
+  \iint_{S} \rho\,\underline{v}\bigl(\underline{v}^{T}\underline{n}\bigr)\,\mathrm{d}S = \iint_{S_1} \dots\,\mathrm{d}S + \iint_{S_2} \dots\,\mathrm{d}S + \iint_{S_c} \dots\,\mathrm{d}S + \iint_{S_b} \dots\,\mathrm{d}S
+  \label{eq:9-3}
+\end{equation}
+
+Dinding terowongan tidak akan membiarkan udara keluar, sehingga hasil kali titik antara vektor kecepatan dan vektor normal bernilai nol di seluruh dinding terowongan silindris
+\[
+  \underline{v}^{T}\underline{n}_{c} = 0 \qquad \text{pada dinding terowongan } S_{c}
+\]
+
+Selain itu, kita menganggap benda uji $S_{b}$ kedap fluida, yakni tidak ada fluida yang mengalir menembusnya, yaitu $\underline{v}^{T}\underline{n}_{b} = 0$ pada $S_{b}$ juga. Akibatnya, integral pada $S_{c}$ dan $S_{b}$ bernilai nol.
+
+\margintitle{Fluks momentum melalui sisi masuk}
+Distribusi kecepatan $\underline{v}$ dan vektor normal $\underline{n}_{1}$ konstan pada sisi masuk. Oleh karena itu, integral permukaan pada sisi masuk menyederhana menjadi
+\begin{equation}
+  \iint_{S_1} \rho\,\underline{v}_{1}\bigl(\underline{v}_{1}^{T}\underline{n}_{1}\bigr)\,\mathrm{d}S = -\rho\pi r_{0}^{2}
+  \begin{pmatrix}
+    v_{1}^{2} \\
+    0 \\
+    0
+  \end{pmatrix}
+  \label{eq:9-4}
+\end{equation}
+
+\margintitle{Fluks momentum melalui sisi keluar}
+Untuk latihan ini, kita mengasumsikan distribusi kecepatan radial analitik yang sangat disederhanakan. Dalam aplikasi dunia nyata, hal ini akan digantikan oleh pengukuran arus ikut (\textit{wake}) yang terperinci. Dengan menggunakan koordinat polar untuk penampang lintang, elemen permukaan menjadi $\mathrm{d}S = r\,\mathrm{d}\varphi\,\mathrm{d}r$ (dengan $r \in [0, r_{0}]$ dan $\varphi \in [0, 2\pi]$). Kita menjabarkan integran untuk integral pada $S_{2}$:
+\begin{equation}
+  \iint_{S_2} \rho\,\underline{v}_{2}\bigl(\underline{v}_{2}^{T}\underline{n}_{2}\bigr)\,\mathrm{d}S = \rho \int_{0}^{r_0}\!\int_{0}^{2\pi}
+  \begin{pmatrix}
+    v_{\max}\dfrac{r}{r_{0}} \\[6pt]
+    0 \\
+    0
+  \end{pmatrix}
+  \left[
+    \left(v_{\max}\frac{r}{r_{0}}, 0, 0\right)
+    \begin{pmatrix}
+      1 \\
+      0 \\
+      0
+    \end{pmatrix}
+  \right]
+  r\,\mathrm{d}\varphi\,\mathrm{d}r
+  \label{eq:9-5}
+\end{equation}
+
+Integran di ruas kanan tidak bergantung pada koordinat polar $\varphi$, sehingga integral bagian dalam menyederhana menjadi perkalian dengan selisih antara batas atas dan batas bawahnya.
+\begin{align}
+  \iint_{S_2} \rho\,\underline{v}_{2}\bigl(\underline{v}_{2}^{T}\underline{n}_{2}\bigr)\,\mathrm{d}S
+  &= 2\pi\rho
+  \begin{pmatrix}
+    v_{\max}^{2} \\
+    0 \\
+    0
+  \end{pmatrix}
+  \int_{0}^{r_0} \frac{r^{3}}{r_{0}^{2}}\,\mathrm{d}r
+  = 2\pi\rho
+  \begin{pmatrix}
+    v_{\max}^{2} \\
+    0 \\
+    0
+  \end{pmatrix}
+  \left[\frac{r^{4}}{4r_{0}^{2}}\right]_{0}^{r_0} \nonumber \\
+  &= \frac{1}{2}\rho\pi r_{0}^{2}
+  \begin{pmatrix}
+    v_{\max}^{2} \\
+    0 \\
+    0
+  \end{pmatrix}
+  \label{eq:9-6}
+\end{align}
+
+Secara ringkas, laju perubahan momentum pada ruas kiri (\ref{eq:9-1}) sama dengan
+\begin{equation}
+  \frac{\partial}{\partial t}\iiint_{V} \rho\,\underline{v}\,\mathrm{d}V + \iint_{S} \rho\,\underline{v}\bigl(\underline{v}^{T}\underline{n}\bigr)\,\mathrm{d}S
+  = \rho\pi r_{0}^{2}
+  \left[
+    \frac{1}{2}
+    \begin{pmatrix}
+      v_{\max}^{2} \\
+      0 \\
+      0
+    \end{pmatrix}
+    -
+    \begin{pmatrix}
+      v_{1}^{2} \\
+      0 \\
+      0
+    \end{pmatrix}
+  \right]
+  \label{eq:9-7}
+\end{equation}
+
+\margintitle{Kekekalan massa}
+Satu-satunya suku yang belum diketahui dalam persamaan ini adalah kecepatan maksimum $v_{\max}$ pada sisi keluar. Jika besaran ini tidak dapat diukur secara memadai, kita dapat menghitungnya dari prinsip kekekalan massa. Pada kecepatan yang relatif rendah\footnote{Lebih tepatnya: bilangan Mach rendah $Ma = \frac{v}{a}$ dengan $a$ adalah kecepatan suara dalam medium yang bersangkutan. Untuk $Ma < 0.2$ aliran udara dapat diperlakukan sebagai aliran tak-termampatkan (\textit{incompressible}).} di dalam terowongan angin, kita dapat mengasumsikan bahwa alirannya tak-termampatkan (rapat massa konstan).
+
+Untuk aliran tunak yang tak-termampatkan, persamaan kontinuitas bagi suatu volume atur tetap menyatakan
+\begin{equation}
+  \iint_{S} \rho\bigl(\underline{v}^{T}\underline{n}\bigr)\,\mathrm{d}S = 0
+  \label{eq:9-8}
+\end{equation}
+
+Integral fluks massa yang bernilai nol menunjukkan bahwa jumlah fluida yang mengalir keluar dari volume atur sama banyaknya dengan yang mengalir masuk ke dalamnya. Sekali lagi, kita membagi permukaan $S$ dari volume atur menjadi empat bagian. Syarat batas aliran nol dikenakan pada dinding padat $S_{c}$ dan $S_{b}$. Fluks massa yang melalui sisi masuk dan sisi keluar harus sama besar tetapi berlawanan tanda:
+\begin{align}
+  0 &= \iint_{S_1} \rho\bigl(\underline{v}^{T}\underline{n}\bigr)\,\mathrm{d}S + \iint_{S_2} \rho\bigl(\underline{v}^{T}\underline{n}\bigr)\,\mathrm{d}S \label{eq:9-9} \\
+  &= \rho \int_{0}^{r_0}\!\int_{0}^{2\pi} (v_{1}, 0, 0)
+  \begin{pmatrix}
+    -1 \\
+    0 \\
+    0
+  \end{pmatrix}
+  r\,\mathrm{d}\varphi\,\mathrm{d}r
+  + \rho \int_{0}^{r_0}\!\int_{0}^{2\pi} \left(v_{\max}\frac{r}{r_{0}}, 0, 0\right)
+  \begin{pmatrix}
+    1 \\
+    0 \\
+    0
+  \end{pmatrix}
+  r\,\mathrm{d}\varphi\,\mathrm{d}r \label{eq:9-10} \\
+  &= \rho\pi r_{0}^{2} \left[\frac{2}{3}\,v_{\max} - v_{1}\right] \label{eq:9-11}
+\end{align}
+atau
+\begin{equation}
+  v_{\max} = \frac{3}{2}\,v_{1}
+  \label{eq:9-12}
+\end{equation}
+Hubungan sederhana ini jangan dianggap sebagai solusi umum. Hubungan ini merupakan konsekuensi dari distribusi kecepatan pada sisi keluar yang telah kita sederhanakan.
+
+\margintitle{Fluks momentum total}
+Menyubstitusikan hasil ini ke dalam fluks momentum (\ref{eq:9-7}) menghasilkan:
+\begin{equation}
+  \frac{\partial}{\partial t}\iiint_{V} \rho\,\underline{v}\,\mathrm{d}V + \iint_{S} \rho\,\underline{v}\bigl(\underline{v}^{T}\underline{n}\bigr)\,\mathrm{d}S
+  = \frac{1}{8}\rho\pi r_{0}^{2}
+  \begin{pmatrix}
+    v_{1}^{2} \\
+    0 \\
+    0
+  \end{pmatrix}
+  \label{eq:9-13}
+\end{equation}
+
+\margintitle{Jumlah gaya eksternal}
+Sekarang kita beralih ke jumlah gaya eksternal yang membentuk ruas kanan persamaan kekekalan momentum kita (\ref{eq:9-1}).
+
+Terdapat gaya badan (\textit{body force}) dan gaya permukaan (\textit{surface force}) yang bekerja pada fluida di dalam volume atur kita. Gravitasi akan bekerja sebagai gaya badan pada fluida. Namun, gaya gravitasi bekerja secara vertikal terhadap aliran dan diseimbangkan oleh distribusi tekanan aerostatik di dalam fluida.\footnote{Asumsi kita bahwa tekanan konstan di seluruh sisi masuk dan sisi keluar tidak 100\% benar. Terdapat variasi kecil tekanan statik bergantung pada diameter terowongan (sekitar 24~Pa atau 0,024\% dari $p_{2}$ dalam contoh ini).} Pengaruh gravitasi pada aliran terowongan angin kita dapat diabaikan dengan aman.
+
+Hanya gaya permukaan yang tersisa. Akan terdapat gaya tekanan pada sisi masuk $\underline{F}_{p_{1}}$ dan sisi keluar $\underline{F}_{p_{2}}$. Tentu saja, terdapat pula gaya yang diberikan oleh benda terhadap fluida $-\underline{F}_{D}$. Tanda minus menyatakan fakta bahwa reaksi dari gaya hambat (fluida bekerja pada benda) bekerja melawan gerak fluida. Adalah konsisten untuk mengabaikan gaya gesek pada dinding terowongan angin $S_{c}$, karena kita juga mengabaikan pengaruh dinding terhadap distribusi kecepatan di dekat dinding. Penilaian yang lebih akurat akan mengukur profil kecepatan lengkap tanpa dan dengan benda untuk membedakan perubahan momentum yang disebabkan oleh dinding tangki dan yang disebabkan oleh benda.
+
+Dalam kasus kita yang disederhanakan, jumlah gaya eksternal menyederhana menjadi
+\begin{equation}
+  \sum (\text{gaya eksternal}) = \underline{F}_{p_{1}} + \underline{F}_{p_{2}} - \underline{F}_{D}
+  \label{eq:9-14}
+\end{equation}
+
+\margintitle{Gaya tekanan sisi masuk}
+Integrasi tekanan pada permukaan menghasilkan gaya-gaya tekanan. Untuk sisi masuk, hal ini menghasilkan
+\begin{equation}
+  \underline{F}_{p_{1}} = -\iint_{S_1} p_{1}\,\underline{n}_{1}\,\mathrm{d}S
+  \label{eq:9-15}
+\end{equation}
+
+Tanda minus di depan integral merupakan konsekuensi dari pilihan arah vektor normal kita: vektor tersebut mengarah \textit{ke luar} volume atur. Oleh karena itu, tekanan positif akan menyebabkan gaya yang bekerja dalam arah normal negatif. Karena sisi masuk berupa cakram datar dengan vektor normal konstan dan tekanan $p_{1}$ diasumsikan konstan, integrasi menyederhana menjadi perkalian dengan luas penampang terowongan.
+\begin{equation}
+  \underline{F}_{p_{1}} = -\pi r_{0}^{2}\,p_{1}
+  \begin{pmatrix}
+    -1 \\
+    0 \\
+    0
+  \end{pmatrix}
+  = \pi r_{0}^{2}\,p_{1}
+  \begin{pmatrix}
+    1 \\
+    0 \\
+    0
+  \end{pmatrix}
+  \label{eq:9-16}
+\end{equation}
+Seperti yang diharapkan, gaya resultan pada $S_{1}$ mengarah ke arah-$x$ positif.
+
+\margintitle{Gaya tekanan sisi keluar}
+Analisis gaya tekanan pada sisi keluar menghasilkan
+\begin{equation}
+  \underline{F}_{p_{2}} = -\iint_{S_2} p_{2}\,\underline{n}_{2}\,\mathrm{d}S = -\pi r_{0}^{2}\,p_{2}
+  \begin{pmatrix}
+    1 \\
+    0 \\
+    0
+  \end{pmatrix}
+  \label{eq:9-17}
+\end{equation}
+Gaya ini mengarah ke arah-$x$ negatif.
+
+\margintitle{Gaya hambat benda}
+Benda uji kita merupakan benda putar, sehingga dapat disimpulkan bahwa hanya komponen-$x$ dari gaya hambat yang bernilai tak-nol. Oleh karena itu, jumlah gaya eksternal sama dengan
+\begin{equation}
+  \sum (\text{gaya eksternal}) = \pi r_{0}^{2}\,p_{1}
+  \begin{pmatrix}
+    1 \\
+    0 \\
+    0
+  \end{pmatrix}
+  - \pi r_{0}^{2}\,p_{2}
+  \begin{pmatrix}
+    1 \\
+    0 \\
+    0
+  \end{pmatrix}
+  -
+  \begin{pmatrix}
+    F_{D} \\
+    0 \\
+    0
+  \end{pmatrix}
+  \label{eq:9-18}
+\end{equation}
+
+\margintitle{Gaya hambat}
+Menyamakan komponen-$x$ dari laju perubahan momentum (\ref{eq:9-13}) dan gaya eksternal (\ref{eq:9-18}) menghasilkan
+\begin{equation}
+  \frac{1}{8}\rho\pi r_{0}^{2}\,v_{1}^{2} = \pi r_{0}^{2}\bigl(p_{1} - p_{2}\bigr) - F_{D}
+  \label{eq:9-19}
+\end{equation}
+Kita selesaikan untuk gaya hambat yang belum diketahui $F_{D}$:
+\begin{equation}
+  F_{D} = \pi r_{0}^{2}\left[\bigl(p_{1} - p_{2}\bigr) - \frac{1}{8}\rho\,v_{1}^{2}\right]
+  \label{eq:9-20}
+\end{equation}
+
+Akhirnya, dengan menyubstitusikan nilai besaran-besaran yang diketahui pada ruas kanan diperoleh:
+\begin{align}
+  F_{D} &= \pi 1^{2}~\text{m}^{2}\left[(100500~\text{Pa} - 100000~\text{Pa}) - \frac{1}{8}\,1.22\,\frac{\text{kg}}{\text{m}^{3}}\,10^{2}\,\frac{\text{m}^{2}}{\text{s}^{2}}\right] \nonumber \\
+  &= 1523~\text{N}
+  \label{eq:9-21}
+\end{align}
+
+Jangan lupa memeriksa satuannya: tekanan $[\text{Pa} = \text{N/m}^{2}]$ dikalikan dengan luas permukaan $[\text{m}^{2}]$ menghasilkan gaya $[\text{N}]$. Satuan pada suku terakhir menyederhana menjadi
+\[
+  \left[\text{m}^{2}\left(\frac{\text{kg}}{\text{m}^{3}}\right)\left(\frac{\text{m}^{2}}{\text{s}^{2}}\right)\right] = \left[\frac{\text{kg}\,\text{m}}{\text{s}^{2}}\right]
+\]
+yang juga sama dengan Newton $[\text{N}]$.
+
+\section{Wahana Tercelup di Dalam Fluida Tak Terbatas}
+
+Contoh kedua kita meninjau suatu benda yang bergerak dengan kecepatan konstan $u_{0}$ dalam arah sumbu-$x$ positif. Perbedaan utama dari contoh pertama adalah kenyataan bahwa tidak ada dinding terowongan. Sebaliknya, benda bergerak di dalam fluida tak terbatas. Tahanan benda akan ditentukan dengan menggunakan prinsip kekekalan massa dan momentum:
+\begin{equation}
+  \frac{\partial}{\partial t}\iiint_{V} \rho\,\mathrm{d}V + \iint_{S} \rho\bigl(\underline{v}^{T}\underline{n}\bigr)\,\mathrm{d}S = 0
+  \label{eq:9-22}
+\end{equation}
+\begin{equation}
+  \frac{\partial}{\partial t}\iiint_{V} \rho\,\underline{v}\,\mathrm{d}V + \iint_{S} \rho\,\underline{v}\bigl(\underline{v}^{T}\underline{n}\bigr)\,\mathrm{d}S = \sum (\text{gaya eksternal})
+  \tag{9.1}
+\end{equation}
+
+\margintitle{Volume atur tetap, berhingga, namun terbuka}
+Kita memilih sistem koordinat $<x, y, z>$ yang terikat tetap pada benda yang bergerak (Gambar~\ref{fig:9-2}). Volume atur $V$ berupa silinder dengan selubung $S_{c}$. Panjang dan jari-jarinya $R_{c}$ dipilih cukup besar sehingga gangguan akibat benda telah mereda. Secara khusus, kita mensyaratkan bahwa tekanan telah kembali ke nilai acuannya $p_{0}$ di seluruh bagian luar volume atur. Komponen horizontal dari vektor kecepatan kembali bernilai $u_{0}$. Syarat batas aliran nol pada contoh terowongan angin digantikan oleh syarat batas tekanan konstan. Sebagai konsekuensinya, suatu aliran massa kecil yang melintasi selubung $S_{c}$ pasti ada untuk benda tercelup di dalam fluida tak terbatas.
+
+\margintitle{Asumsi aliran tunak}
+Aliran bersifat tunak dan volume atur tetap terhadap sistem koordinat yang dipilih. Akibatnya, suku-suku dengan turunan waktu bernilai nol pada Persamaan~(\ref{eq:9-22}) dan (\ref{eq:9-1}), dan keduanya menyederhana menjadi
+\begin{align}
+  \iint_{S} \rho\bigl(\underline{v}^{T}\underline{n}\bigr)\,\mathrm{d}S &= 0
+  && \begin{array}{l}\text{kekekalan massa,}\\\text{aliran tunak}\end{array}
+  \label{eq:9-23} \\[6pt]
+  \iint_{S} \rho\,\underline{v}\bigl(\underline{v}^{T}\underline{n}\bigr)\,\mathrm{d}S &= \sum (\text{gaya eksternal})
+  && \begin{array}{l}\text{kekekalan momentum,}\\\text{aliran tunak}\end{array}
+  \label{eq:9-24}
+\end{align}
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig9-2-ellipsoid-unbounded-fluid}}
+  \caption{Elipsoid bergerak di dalam fluida tak terbatas}
+  \label{fig:9-2}
+\end{figure}
+
+\margintitle{Medan kecepatan}
+Pada sisi masuk $S_{i}$, fluida memasuki volume atur $V$ dengan kecepatan konstan $u_{0}$. Sekali lagi, bagi pengamat di luar, fluida berada dalam keadaan diam, dan benda bergerak dengan kecepatan $u_{0}$. Namun, bagi pengamat di atas benda, fluida mengalir menuju benda. Akibat gesekan antara air dan benda, terbentuk lapisan batas dan kehilangan momentum akan menimbulkan gaya hambat $F_{D}$ yang bekerja pada benda. Kehilangan momentum tampak jelas pada `cekungan arus ikut' (\textit{wake dent}) di belakang benda (Gambar~\ref{fig:9-2}). Pada sisi keluar $S_{o}$ volume atur, kecepatan fluida berkurang sebesar $\Delta u$ dari nilai awalnya $u_{0}$.
+
+Dalam contoh ini kita mengasumsikan pengurangan kecepatan $\Delta u$ bersifat simetris radial terhadap sumbu-$x$ dan diberikan oleh
+\begin{equation}
+  \frac{\Delta u(r)}{u_{0}} =
+  \begin{cases}
+    \dfrac{1}{16R^{4}}(R + r)^{2}(R - r)^{2} & \qquad \text{untuk } |r| < R \\[10pt]
+    0 & \qquad \text{di tempat lain}
+  \end{cases}
+  \label{eq:9-25}
+\end{equation}
+
+Kecepatan berkurang sebesar variabel $\Delta u$ pada suatu daerah di sisi keluar yang berpusat di sekitar sumbu-$x$. Jelas, kita harus memilih jari-jari volume atur $R_{c}$ lebih besar daripada jari-jari $R$ daerah dengan kecepatan tereduksi tersebut. Dalam penerapan sebenarnya, pengukuran yang cermat terhadap medan arus ikut (\textit{wake}) di belakang benda akan memberikan nilai-nilai $\Delta u$, yang kemudian diintegralkan secara numerik.
+
+\subsection{Kekekalan massa}
+
+\margintitle{Fluks massa}
+Permukaan batas $S$ dari volume atur terdiri atas empat bagian: sisi masuk $S_{i}$, sisi keluar $S_{o}$, selubung $S_{c}$, dan benda $S_{b}$. Bagian dalam benda bukan merupakan bagian dari volume atur. Kita membagi integral permukaan pada Persamaan~(\ref{eq:9-23}) menjadi empat bagian.
+\begin{equation}
+  0 = \iint_{S_i} \dots\,\mathrm{d}S + \iint_{S_o} \dots\,\mathrm{d}S + \iint_{S_c} \dots\,\mathrm{d}S +
+  \tikz[baseline=(X.base)]{\node[inner sep=1pt] (X) {$\displaystyle \iint_{S_b} \dots\,\mathrm{d}S$}; \draw[-{Latex[length=4pt]}, line width=0.45pt] (X.south west) -- ([xshift=6pt, yshift=4pt]X.north east) node[right, font=\small] {$= 0$};}
+  \label{eq:9-26}
+\end{equation}
+
+Tidak ada yang mengalir menembus permukaan benda $S_{b}$ sehingga integran $\underline{v}^{T}\underline{n}$ bernilai nol.
+
+\margintitle{Fluks massa melalui selubung}
+Berbeda dengan contoh terowongan angin, kita tidak boleh menyatakan bahwa integral aliran massa bernilai nol pada permukaan selubung $S_{c}$. Sebaliknya, jika aliran melalui sisi keluar $S_{o}$ lebih kecil daripada aliran masuk melalui $S_{i}$, maka terdapat aliran massa $\dot{m}_{c}$ yang menembus selubung. Dari Persamaan~(\ref{eq:9-26}) diperoleh
+\begin{equation}
+  \dot{m}_{c} = \iint_{S_c} \rho\bigl(\underline{v}^{T}\underline{n}\bigr)\,\mathrm{d}S = -\iint_{S_i} \rho\bigl(\underline{v}^{T}\underline{n}\bigr)\,\mathrm{d}S - \iint_{S_o} \rho\bigl(\underline{v}^{T}\underline{n}\bigr)\,\mathrm{d}S
+  \label{eq:9-27}
+\end{equation}
+
+Pada sisi masuk, vektor kecepatan dan vektor normal adalah
+\begin{equation}
+  \underline{v} =
+  \begin{pmatrix}
+    -u_{0} \\
+    0 \\
+    0
+  \end{pmatrix}
+  \qquad\qquad
+  \underline{n}_{i} =
+  \begin{pmatrix}
+    1 \\
+    0 \\
+    0
+  \end{pmatrix}
+  \label{eq:9-28}
+\end{equation}
+
+Vektor-vektor yang bersesuaian untuk sisi keluar adalah
+\begin{equation}
+  \underline{v} =
+  \begin{pmatrix}
+    -(u_{0} - \Delta u) \\
+    0 \\
+    0
+  \end{pmatrix}
+  \qquad\qquad
+  \underline{n}_{o} =
+  \begin{pmatrix}
+    -1 \\
+    0 \\
+    0
+  \end{pmatrix}
+  \label{eq:9-29}
+\end{equation}
+
+Menyubstitusikan vektor-vektor tersebut ke dalam Persamaan~\ref{eq:9-27} untuk aliran massa melintasi selubung menghasilkan:
+\begin{align*}
+  \dot{m}_{c} &= -\iint_{S_i} \rho\bigl(-u_{0}, 0, 0\bigr)
+  \begin{pmatrix}
+    1 \\
+    0 \\
+    0
+  \end{pmatrix}
+  \mathrm{d}S
+  - \iint_{S_o} \rho\bigl[-(u_{0} - \Delta u), 0, 0\bigr]
+  \begin{pmatrix}
+    -1 \\
+    0 \\
+    0
+  \end{pmatrix}
+  \mathrm{d}S \\
+  &= +\iint_{S_i} \rho\,u_{0}\,\mathrm{d}S - \iint_{S_o} \rho\bigl(u_{0} - \Delta u\bigr)\,\mathrm{d}S
+\end{align*}
+
+Setelah mengeluarkan semua suku konstan dalam integral pada $S_{i}$ dan $S_{o}$, tersisa satu integral yang harus diselesaikan:
+\begin{equation}
+  \dot{m}_{c} = \rho\,\pi R_{c}^{2}\,u_{0} - \rho\,\pi R_{c}^{2}\,u_{0} + \iint_{S_o} \rho\,\Delta u\,\mathrm{d}S = +\iint_{S_o} \rho\,\Delta u\,\mathrm{d}S
+  \label{eq:9-30}
+\end{equation}
+
+Integrasinya mudah dilakukan dalam koordinat polar $<r, \varphi>$. Jarak radial $r$ dari sumbu-$x$ mengambil nilai dari $0$ hingga $R_{c}$, atau lebih tepatnya $r \in [0, R < R_{c}]$, karena $\Delta u = 0$ untuk $r > R$. Sudut $\varphi$ membentuk lingkaran penuh $\varphi \in [0, 2\pi]$. Menyubstitusikan persamaan~(\ref{eq:9-25}) untuk selisih kecepatan $\Delta u$ memberi kita
+\begin{align}
+  \dot{m}_{c} &= \iint_{S_o} \rho\,\Delta u\,\mathrm{d}S = \int_{0}^{R}\!\int_{0}^{2\pi} \rho\,u_{0}\,\frac{1}{16R^{4}}(R + r)^{2}(R - r)^{2}\,r\,\mathrm{d}\varphi\,\mathrm{d}r \nonumber \\
+  &= 2\pi\,\rho\,u_{0}\,\frac{1}{16R^{4}}\int_{0}^{R} (R + r)^{2}(R - r)^{2}\,r\,\mathrm{d}r
+  \label{eq:9-31}
+\end{align}
+
+Menjabarkan seluruh suku menyisakan integral polinomial sederhana untuk diselesaikan.
+\begin{align}
+  \dot{m}_{c} &= \frac{2\pi\,\rho\,u_{0}}{16R^{4}}\int_{0}^{R}\bigl(R^{4} - 2R^{2}r^{2} + r^{4}\bigr)\,r\,\mathrm{d}r
+  = \frac{2\pi\,\rho\,u_{0}}{16R^{4}}\left[\frac{R^{4}r^{2}}{2} - \frac{R^{2}r^{4}}{2} + \frac{r^{6}}{6}\right]_{0}^{R} \nonumber \\
+  &= \frac{2\pi\,\rho\,u_{0}}{16R^{4}}\left[\frac{R^{6}}{2} - \frac{R^{6}}{2} + \frac{R^{6}}{6}\right]
+  = \frac{\rho}{48}\,\pi\,R^{2}\,u_{0}
+  \label{eq:9-32}
+\end{align}
+$\dot{m}_{c}$ menyatakan seberapa banyak massa yang `lolos' melalui permukaan selubung $S_{c}$ per satuan waktu. Kita akan segera menggunakan hasil ini untuk memperkirakan jumlah momentum longitudinal yang melewati $S_{c}$.
+
+\subsection{Kekekalan momentum}
+
+Kekekalan momentum menyatakan bahwa laju perubahan momentum sama dengan jumlah gaya eksternal. Kita paling tertarik pada komponen longitudinal dari persamaan tersebut. Jadi, aliran sebagian besar akan simetris aksial apabila bendanya simetris aksial. Pelepasan pusaran (\textit{vortex shedding}) mungkin menimbulkan gaya melintang yang berubah terhadap waktu, tetapi di sini kita mengasumsikan bahwa alirannya tunak.
+
+\subsubsection*{Jumlah gaya eksternal}
+
+\margintitle{Gaya tekanan bernilai nol}
+Gaya eksternal terdiri atas gaya badan dan gaya permukaan. Satu-satunya gaya badan adalah gaya gravitasi. Gaya ini bekerja tegak lurus terhadap aliran dan tidak akan memengaruhi tahanan benda. Pada permukaan luar volume atur $S_{i}$, $S_{o}$, dan $S_{c}$ tekanan bekerja dengan nilai konstan $p_{0}$ sehingga gaya tekanan resultannya bernilai nol. Kecepatan tidak memiliki gradien yang tegak lurus terhadap permukaan $S_{i}$, $S_{o}$, dan $S_{c}$. Oleh karena itu, tidak terjadi tegangan geser.
+
+\margintitle{Gaya hambat}
+Satu-satunya batas yang memiliki resultan gaya terkait tekanan dan tegangan geser adalah benda. Gaya resultan pada arah-$x$ merupakan tahanan $F_{D}$ yang sedang kita cari. Tahanan tersebut bekerja melawan gerak benda. Untuk jumlah gaya eksternal, kita memerlukan reaksi dari tahanan tersebut yang bekerja pada fluida dalam arah-$x$ positif.
+\begin{equation}
+  \sum (\text{gaya eksternal}) =
+  \begin{pmatrix}
+    F_{D} \\
+    0 \\
+    0
+  \end{pmatrix}
+  \label{eq:9-33}
+\end{equation}
+
+\subsubsection*{Laju perubahan momentum}
+
+\margintitle{Fluks momentum}
+Integral permukaan (\ref{eq:9-1}) untuk fluks momentum dipecah menjadi empat bagian.
+\begin{equation}
+  \iint_{S} \rho\,\underline{v}\bigl(\underline{v}^{T}\underline{n}\bigr)\,\mathrm{d}S = \iint_{S_i} \dots\,\mathrm{d}S + \iint_{S_o} \dots\,\mathrm{d}S + \iint_{S_c} \dots\,\mathrm{d}S +
+  \tikz[baseline=(X.base)]{\node[inner sep=1pt] (X) {$\displaystyle \iint_{S_b} \dots\,\mathrm{d}S$}; \draw[-{Latex[length=4pt]}, line width=0.45pt] (X.south west) -- ([xshift=6pt, yshift=4pt]X.north east) node[right, font=\small] {$= 0$};}
+  \label{eq:9-34}
+\end{equation}
+Benda $S_{b}$ merupakan suatu permukaan arus (\textit{stream surface}), sehingga tidak ada aliran yang menembus ke dalam benda ($\underline{v}^{T}\underline{n}_{c} = 0$) dan integral yang bersesuaian bernilai nol.
+
+\margintitle{Fluks momentum melalui selubung}
+Pada kasus terowongan angin, integral ketiga juga bernilai nol. Namun, dalam kasus ini $S_{c}$ bukan merupakan batas padat, sebagaimana telah kita ketahui saat menerapkan prinsip kekekalan massa. Sebaliknya, kita membuat jari-jari $R_{c}$ volume atur $V$ sedemikian besar sehingga vektor kecepatan pada selubung $S_{c}$ dalam pendekatan yang baik bernilai konstan dan sama dengan
+\begin{equation}
+  \underline{v} =
+  \begin{pmatrix}
+    -u_{0} \\
+    0 \\
+    0
+  \end{pmatrix}
+  \qquad \text{untuk } r = R_{c}
+  \label{eq:9-35}
+\end{equation}
+
+Karena terdapat sedikit aliran massa yang melintasi permukaan $S_{c}$, kecepatan tidak mungkin benar-benar sejajar dengan sumbu-$x$ di setiap titik. Namun, kita selalu dapat memperbesar jari-jari $R$ untuk membenarkan bahwa $v, w \ll u_{0}$. Akibatnya, fluks momentum melintasi selubung $S_{c}$ dapat dinyatakan sebagai fungsi dari fluks massa $\dot{m}_{c}$ (\ref{eq:9-27}).
+\begin{align}
+  \iint_{S_c} \rho\,\underline{v}\bigl(\underline{v}^{T}\underline{n}_{c}\bigr)\,\mathrm{d}S
+  &\approx \iint_{S_c} \rho
+  \begin{pmatrix}
+    -u_{0} \\
+    0 \\
+    0
+  \end{pmatrix}
+  \bigl(\underline{v}^{T}\underline{n}_{c}\bigr)\,\mathrm{d}S
+  =
+  \begin{pmatrix}
+    -u_{0} \\
+    0 \\
+    0
+  \end{pmatrix}
+  \iint_{S_c} \rho\,\bigl(\underline{v}^{T}\underline{n}_{c}\bigr)\,\mathrm{d}S \nonumber \\
+  &\approx
+  \begin{pmatrix}
+    -u_{0} \\
+    0 \\
+    0
+  \end{pmatrix}
+  \dot{m}_{c}
+  \label{eq:9-36}
+\end{align}
+
+\margintitle{Fluks momentum melalui sisi masuk}
+Fluks momentum pada sisi masuk $S_{i}$ adalah
+\begin{equation}
+  \iint_{S_i} \rho\,\underline{v}\bigl(\underline{v}^{T}\underline{n}_{i}\bigr)\,\mathrm{d}S
+  = \iint_{S_i} \rho
+  \begin{pmatrix}
+    -u_{0} \\
+    0 \\
+    0
+  \end{pmatrix}
+  \left[
+    \bigl(-u_{0}, 0, 0\bigr)
+    \begin{pmatrix}
+      1 \\
+      0 \\
+      0
+    \end{pmatrix}
+  \right]
+  \mathrm{d}S
+  = \rho\,\pi R_{c}^{2}
+  \begin{pmatrix}
+    u_{0}^{2} \\
+    0 \\
+    0
+  \end{pmatrix}
+  \label{eq:9-37}
+\end{equation}
+
+\margintitle{Fluks momentum melalui sisi keluar}
+Untuk integral fluks momentum pada sisi keluar $S_{o}$, kita menggunakan koordinat polar. Elemen permukaan menjadi $\mathrm{d}S = r\,\mathrm{d}\varphi\,\mathrm{d}r$.
+\begin{align*}
+  \iint_{S_o} \rho\,\underline{v}\bigl(\underline{v}^{T}\underline{n}_{o}\bigr)\,\mathrm{d}S
+  &= \iint_{S_o} \rho
+  \begin{pmatrix}
+    -(u_{0} - \Delta u) \\
+    0 \\
+    0
+  \end{pmatrix}
+  \left[
+    \bigl(-(u_{0} - \Delta u), 0, 0\bigr)
+    \begin{pmatrix}
+      -1 \\
+      0 \\
+      0
+    \end{pmatrix}
+  \right]
+  \mathrm{d}S \\
+  &= \rho \int_{0}^{R_c}\!\int_{0}^{2\pi}
+  \begin{pmatrix}
+    -u_{0}^{2} + 2u_{0}\Delta u - (\Delta u)^{2} \\
+    0 \\
+    0
+  \end{pmatrix}
+  r\,\mathrm{d}\varphi\,\mathrm{d}r
+\end{align*}
+
+Memecah integral menjadi beberapa bagian dan menyelesaikan integral pertama menghasilkan:
+\begin{align}
+  \iint_{S_o} \rho\,\underline{v}\bigl(\underline{v}^{T}\underline{n}_{o}\bigr)\,\mathrm{d}S
+  = \rho\,\pi R_{c}^{2}
+  \begin{pmatrix}
+    -u_{0}^{2} \\
+    0 \\
+    0
+  \end{pmatrix}
+  &+ \rho \int_{0}^{R}\!\int_{0}^{2\pi}
+  \begin{pmatrix}
+    2u_{0}\Delta u \\
+    0 \\
+    0
+  \end{pmatrix}
+  r\,\mathrm{d}\varphi\,\mathrm{d}r \label{eq:9-38} \\
+  &+ \rho \int_{0}^{R}\!\int_{0}^{2\pi}
+  \begin{pmatrix}
+    -(\Delta u)^{2} \\
+    0 \\
+    0
+  \end{pmatrix}
+  r\,\mathrm{d}\varphi\,\mathrm{d}r \nonumber
+\end{align}
+
+Suku pertama dalam fluks momentum pada sisi keluar (\ref{eq:9-38}) akan saling meniadakan dengan kontribusi dari sisi masuk (\ref{eq:9-37}).
+
+Dua integral yang tersisa melibatkan perubahan kecepatan $\Delta u$, dan karena $\Delta u = 0$ untuk $r > R$, batas atas integral telah disesuaikan menjadi $R$ (yang lebih kecil dari $R_{c}$). Substitusi Persamaan~(\ref{eq:9-25}) ke dalam integral pertama yang tersisa menghasilkan integral yang serupa dengan integral yang telah diselesaikan untuk fluks massa $\dot{m}_{c}$.
+\begin{align}
+  \rho \int_{0}^{R}\!\int_{0}^{2\pi}
+  \begin{pmatrix}
+    2u_{0}\Delta u \\
+    0 \\
+    0
+  \end{pmatrix}
+  r\,\mathrm{d}\varphi\,\mathrm{d}r
+  &= \frac{2\rho\,u_{0}^{2}}{16R^{4}} \int_{0}^{R}\!\int_{0}^{2\pi}
+  \begin{pmatrix}
+    (R + r)^{2}(R - r)^{2} \\
+    0 \\
+    0
+  \end{pmatrix}
+  r\,\mathrm{d}\varphi\,\mathrm{d}r \nonumber \\
+  &= \frac{4\pi\,\rho\,u_{0}^{2}}{16R^{4}}
+  \begin{pmatrix}
+    \dfrac{R^{6}}{6} \\[6pt]
+    0 \\
+    0
+  \end{pmatrix} \nonumber \\
+  &= \rho\,\pi R^{2}u_{0}^{2}
+  \begin{pmatrix}
+    \dfrac{1}{24} \\[6pt]
+    0 \\
+    0
+  \end{pmatrix}
+  \label{eq:9-39}
+\end{align}
+
+Integral kedua terhadap $(\Delta u)^{2}$ sering kali diabaikan jika perubahan kecepatan pada sisi keluar bernilai kecil. Kita memiliki ungkapan analitiknya, sehingga penyelesaian integral ini tidak menimbulkan kesulitan lebih lanjut.
+\begin{align*}
+  &\rho \int_{0}^{R}\!\int_{0}^{2\pi}
+  \begin{pmatrix}
+    -(\Delta u)^{2} \\
+    0 \\
+    0
+  \end{pmatrix}
+  r\,\mathrm{d}\varphi\,\mathrm{d}r \\
+  &\quad= \frac{2\pi\,\rho\,u_{0}^{2}}{256\,R^{8}} \int_{0}^{R}
+  \begin{pmatrix}
+    -\bigl[(R + r)^{2}(R - r)^{2}\bigr]^{2} \\
+    0 \\
+    0
+  \end{pmatrix}
+  r\,\mathrm{d}r \\
+  &\quad= \frac{2\pi\,\rho\,u_{0}^{2}}{256\,R^{8}} \int_{0}^{R}
+  \begin{pmatrix}
+    -R^{8} + 4R^{6}r^{2} - 6R^{4}r^{4} + 4R^{2}r^{6} - r^{8} \\
+    0 \\
+    0
+  \end{pmatrix}
+  r\,\mathrm{d}r \\
+  &\quad= \frac{2\pi\,\rho\,u_{0}^{2}}{256\,R^{8}}
+  \left[
+    \begin{pmatrix}
+      -\dfrac{R^{8}r^{2}}{2} + R^{6}r^{4} - R^{4}r^{6} + \dfrac{R^{2}r^{8}}{2} - \dfrac{r^{10}}{10} \\[8pt]
+      0 \\
+      0
+    \end{pmatrix}
+  \right]_{0}^{R}
+\end{align*}
+\begin{align}
+  \rho \int_{0}^{R}\!\int_{0}^{2\pi}
+  \begin{pmatrix}
+    -(\Delta u)^{2} \\
+    0 \\
+    0
+  \end{pmatrix}
+  r\,\mathrm{d}\varphi\,\mathrm{d}r
+  &= \frac{2\pi\,\rho\,u_{0}^{2}}{256\,R^{8}}
+  \begin{pmatrix}
+    -\dfrac{R^{10}}{2} + R^{10} - R^{10} + \dfrac{R^{10}}{2} - \dfrac{R^{10}}{10} \\[8pt]
+    0 \\
+    0
+  \end{pmatrix} \nonumber \\
+  &= \rho\,\pi R^{2}u_{0}^{2}
+  \begin{pmatrix}
+    -\dfrac{1}{1280} \\[8pt]
+    0 \\
+    0
+  \end{pmatrix}
+  \label{eq:9-40}
+\end{align}
+
+\margintitle{Hasil fluks momentum}
+Akhirnya, kita dapat mengumpulkan seluruh hasil fluks momentum pada batas $S$ dari volume atur. Dengan hasil-hasil dari Persamaan~(\ref{eq:9-32}), (\ref{eq:9-36}), (\ref{eq:9-37}), (\ref{eq:9-38}), (\ref{eq:9-39}), dan (\ref{eq:9-40}) kita peroleh
+\begin{align}
+  \iint_{S} \rho\,\underline{v}\bigl(\underline{v}^{T}\underline{n}\bigr)\,\mathrm{d}S
+  &= \rho\,\pi R^{2}u_{0}^{2}
+  \left[
+    \begin{pmatrix}
+      \dfrac{1}{24} \\[8pt]
+      0 \\
+      0
+    \end{pmatrix}
+    +
+    \begin{pmatrix}
+      -\dfrac{1}{1280} \\[8pt]
+      0 \\
+      0
+    \end{pmatrix}
+    +
+    \begin{pmatrix}
+      -\dfrac{1}{48} \\[8pt]
+      0 \\
+      0
+    \end{pmatrix}
+  \right] \nonumber \\
+  &= \rho\,\pi R^{2}u_{0}^{2}
+  \begin{pmatrix}
+    \dfrac{77}{3840} \\[8pt]
+    0 \\
+    0
+  \end{pmatrix}
+  \label{eq:9-41}
+\end{align}
+
+\margintitle{Gaya hambat}
+Menyamakan hasil fluks momentum dengan jumlah gaya eksternal memberi kita persamaan untuk gaya hambat $F_{D}$ yang bekerja pada benda.
+\begin{equation}
+  \rho\,\pi R^{2}u_{0}^{2}
+  \begin{pmatrix}
+    \dfrac{77}{3840} \\[8pt]
+    0 \\
+    0
+  \end{pmatrix}
+  =
+  \begin{pmatrix}
+    F_{D} \\
+    0 \\
+    0
+  \end{pmatrix}
+  \label{eq:9-42}
+\end{equation}
+
+\begin{equation}
+  F_{D} \approx 0.020052\,\rho\,\pi R^{2}u_{0}^{2}
+  \label{eq:9-43}
+\end{equation}
+Sebagaimana mestinya, gaya hambat tidak akan bergantung pada penampang lintang $\pi R_{c}^{2}$ dari volume atur, apabila dipilih cukup besar. Gaya tersebut semata-mata bergantung pada besar dan luas cakupan cekungan arus ikut (\textit{wake dent}).
+
+Jika kita mengasumsikan kecepatan benda $u_{0} = 2.5~\text{m/s}$ dan jari-jari arus ikut (\textit{wake}) $R = 1.0~\text{m}$, tahanan benda di dalam air laut dengan rapat massa $\rho = 1026.021~\text{kg/m}^{3}$ akan bernilai
+\begin{align*}
+  F_{D} &= 0.020052 \cdot 1026.021~\text{kg/m}^{3}\,\pi\,1.0^{2}~\text{m}^{2}\,2.5^{2}~\text{(m/s)}^{2} \\
+  &= 403.96~\frac{\text{kg}\,\text{m}}{\text{s}^{2}} \\
+  &= 403.96~\text{N}
+\end{align*}
+Satuannya cocok sesuai harapan dan hasilnya adalah gaya dalam satuan Newton.
+
+Sebagaimana diharapkan telah Anda perhatikan, jenis analisis ini tidak memerlukan pengetahuan apa pun tentang geometri benda. Benda tersebut dapat memiliki bentuk apa saja. Satu-satunya persyaratan adalah pengukuran yang akurat terhadap besar dan luas cakupan medan arus ikut (\textit{wake}). Apabila benda menyebabkan asimetri yang nyata pada aliran, pengamatan yang cermat terhadap arus ikut tiga dimensi juga akan menghasilkan komponen-komponen gaya pada arah melintang dan vertikal.
+
+\end{document}

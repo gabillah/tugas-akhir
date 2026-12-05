@@ -1,0 +1,177 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+% ============================================================================
+%  BAB 27 -- ANALISIS DIMENSI  (satu file untuk seluruh bab)
+%  Isi: judul bab + pengantar + Tujuan Pembelajaran, Subbab 27.1 (Tujuan
+%       Analisis Dimensi), 27.2 (Teorema pi-Buckingham), 27.3 (Analisis
+%       Dimensi Tahanan Kapal) + Daftar Pustaka, Soal Belajar Mandiri.
+%  Dapat dikompilasi sendiri (XeLaTeX) atau lewat ../../main.tex
+% ============================================================================
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{27}
+\babSetup
+
+\setcounter{chapter}{26}
+\chapter{Analisis Dimensi}
+\hdrBab{27}
+
+Analisis dimensi merupakan alat yang penting dalam mencari hubungan fungsional baik pada model eksperimental maupun model teoretis. Umumnya, topik ini merupakan bagian dari mata kuliah mekanika fluida. Namun, demi kelengkapan pembahasan, bab ini menyajikan ringkasan singkat yang menjelaskan tujuan serta penerapan analisis dimensi. Teorema $\pi$-Buckingham diulas kembali dan diterapkan pada permasalahan tahanan kapal. Kita akan menemukan kembali bilangan-bilangan karakteristik yang sebelumnya telah diperoleh dengan meniadakan dimensi pada persamaan Navier-Stokes.
+
+\section*{Tujuan Pembelajaran}
+
+Pada akhir bab ini mahasiswa diharapkan mampu:
+\begin{itemize}
+  \item menerapkan analisis dimensi
+  \item mendefinisikan bilangan karakteristik tak berdimensi
+\end{itemize}
+
+% =========================================================================
+%  [01-purpose-of-dimensional-analysis]
+% =========================================================================
+\section{Tujuan Analisis Dimensi}
+
+Eksperimen merupakan cara yang nyata untuk memperoleh pemahaman yang lebih mendalam mengenai proses aliran di sekitar lambung kapal dan tahanan yang dihasilkannya. Namun, sebelum kita melakukan eksperimen apa pun, dua pertanyaan penting perlu dijawab:
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=2pt]
+  \item parameter mana yang memengaruhi tahanan, dan
+  \item bagaimana cara kita memperoleh informasi sebanyak mungkin dari rangkaian eksperimen yang paling sedikit?
+\end{enumerate}
+
+\margintitle{Perlunya analisis dimensi (DA)}
+Misalkan aliran di sekitar sebuah bola yang tercelup penuh diatur oleh empat variabel:
+\begin{enumerate}[label=(\alph*), leftmargin=2.2em, itemsep=2pt]
+  \item massa jenis air $\rho$ (jenis fluida),
+  \item kecepatan $v$ (kondisi operasi),
+  \item diameter $D$ (geometri), dan
+  \item viskositas dinamik $\mu$ (sifat fluida lainnya).
+\end{enumerate}
+
+Maka tahanan bola $R$ merupakan suatu fungsi $\mathcal{F}$ yang belum diketahui dari $\rho$, $v$, $D$, dan $\mu$.
+\begin{equation}\label{eq:27-1}
+  R \;=\; \mathcal{F}(\rho, v, D, \mu)
+\end{equation}
+Untuk menentukan fungsi $\mathcal{F}$, kita dapat memilih 10 nilai yang berbeda untuk setiap variabel. Jumlah total eksperimen untuk mencakup seluruh kombinasi nilai variabel adalah $\text{N} = 10^4 = 10\,000$ eksperimen. Bahkan jika kita mampu melaksanakan 50 eksperimen per hari, dibutuhkan waktu 200 hari, atau lebih dari setengah tahun, untuk mengumpulkan hasilnya. Kita jarang memiliki waktu sebanyak itu.
+
+% =========================================================================
+%  [02-buckingham-pi-theorem]
+% =========================================================================
+\section{Teorema \texorpdfstring{$\pi$}{pi}-Buckingham}
+
+\margintitle{Teorema $\pi$-Buckingham}
+Analisis dimensi membantu mengurangi jumlah variabel yang relevan dengan menggabungkannya menjadi parameter tak berdimensi. Teori ini didasarkan pada teorema $\pi$-Buckingham, yang dinamai menurut fisikawan Amerika Edgar Buckingham ($^\ast$1867 -- $\dagger$1940), meskipun pertama kali dibuktikan oleh matematikawan Prancis Joseph Bertrand ($^\ast$1867 -- $\dagger$1940) (Bertrand, 1878). Misalkan kita memiliki suatu rumus yang benar secara fisis dan melibatkan $n$ variabel fisis. Variabel-variabel tersebut dapat dinyatakan dalam $k$ besaran fisis fundamental yang saling bebas, misalnya waktu, panjang, dan gaya. Maka teorema $\pi$-Buckingham mempostulatkan bahwa rumus yang benar secara fisis tersebut ekuivalen dengan suatu persamaan yang melibatkan himpunan $m = n - k$ parameter tak berdimensi, yang disebut suku-suku $\pi$. Parameter tak berdimensi tersebut disusun dari variabel-variabel asalnya.
+
+Dengan meninjau contoh pada subbab sebelumnya, rumus untuk tahanan sebuah bola memiliki $n = 4$ variabel. Besaran fisis yang saling bebas adalah gaya yang diukur dalam Newton [N], panjang [m], dan waktu [s], atau secara sederhana $k = 3$. Oleh karena itu, satu parameter tak berdimensi $m = n - k = 4 - 3 = 1$ dapat digunakan untuk menyatakan hubungan $\mathcal{F}$, sehingga menghasilkan pengurangan yang signifikan pada jumlah eksperimen yang diperlukan. Kita beralih dari $\mathcal{F}(\rho, v, D, \mu)$ menjadi $\mathcal{F}(Re)$. Dengan demikian, 10 eksperimen alih-alih 10\,000 eksperimen sudah menghasilkan informasi yang sama mengenai gaya hambat bola.
+
+% =========================================================================
+%  [03-dimensional-analysis-of-ship-resistance]
+% =========================================================================
+\section{Analisis Dimensi Tahanan Kapal}
+
+Tahanan $R_T$ suatu kapal dapat dijadikan sebagai ilustrasi langkah-langkah yang terlibat dalam suatu analisis dimensi (DA).
+
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=4pt]
+  \item \margintitle{Pengumpulan variabel relevan}Pertama, kita mengumpulkan semua variabel yang diketahui (atau diyakini) memengaruhi tahanan kapal. Ini merupakan tugas yang paling sulit dalam DA, yang sering kali didukung oleh pengamatan, pengalaman, serta uji coba dan kesalahan.
+
+  Misalkan $R_T$ bergantung pada massa jenis air $\rho$, kecepatan $v$ kapal, ukuran kapal yang diwakili oleh panjangnya $L$, viskositas dinamik $\mu$ air, percepatan gravitasi $g$, dan tekanan $p$:
+  \begin{equation}\label{eq:27-2}
+    R_T \;=\; \mathcal{F}(\rho, v, L, \mu, g, p)
+  \end{equation}
+  Terdapat total enam variabel ($n = 6$) yang melibatkan satuan-satuan fundamental berikut:
+  \begin{enumerate}[label=(\alph*), leftmargin=2.2em, itemsep=4pt]
+    \item $\rho$ massa jenis air $\left[\dfrac{\text{kg}}{\text{m}^3}\right]$ atau $\left[\dfrac{\text{Ns}^2}{\text{m}^4}\right]$ dengan menggunakan $\text{N} = \dfrac{\text{kg\,m}}{\text{s}^2}$
+    \item $v$ kecepatan kapal $\left[\dfrac{\text{m}}{\text{s}}\right]$
+    \item $L$ panjang kapal $[\text{m}]$
+    \item $\mu$ viskositas dinamik $\left[\dfrac{\text{Ns}}{\text{m}^2}\right]$ yang berkaitan dengan gaya viskos
+    \item $g$ percepatan gravitasi $\left[\dfrac{\text{m}}{\text{s}^2}\right]$ yang berkaitan dengan gaya gravitasi
+    \item $p$ tekanan $\left[\dfrac{\text{N}}{\text{m}^2}\right]$ yang berkaitan dengan gaya tekanan
+  \end{enumerate}
+
+  Oleh karena itu, besaran fisis fundamental yang terlibat adalah gaya, panjang, dan waktu dengan satuan bebas Newton [N], meter [m], dan detik [s], yaitu $k = 3$. Massa [kg] sebenarnya dapat digunakan sebagai pengganti gaya, namun yang terakhir lebih praktis dalam kasus ini. Teorema $\pi$-Buckingham menyatakan bahwa jumlah parameter tak berdimensi $m$ sama dengan jumlah variabel dikurangi jumlah satuan bebas
+  \[
+    m \;=\; n - k \;=\; 6 - 3 \;=\; 3
+  \]
+
+  \item \margintitle{Perkalian variabel}Fungsi tahanan yang belum diketahui $R_T = \mathcal{F}(\rho, v, L, \mu, g, p)$ akan memuat perkalian variabel-variabel tersebut, yang mungkin berpangkat bilangan yang belum diketahui $a$ hingga $f$, serta suatu faktor konstanta $C$.
+  \begin{equation}\label{eq:27-3}
+    R_T \;=\; C\,\rho^a v^b L^c \mu^d g^e p^f
+  \end{equation}
+  Dalam satuan fisis, persamaan tersebut mensyaratkan $[\text{N}] = [\text{N}]$. Kita akan menurunkan nilai pangkat-pangkat tersebut pada langkah-langkah berikutnya.
+
+  \item \margintitle{Perbandingan koefisien}Persamaan di atas hanya dapat dipenuhi apabila perkalian di ruas kanan menghasilkan satuan bebas dari suatu gaya [N]. Kita mensubstitusikan variabel-variabel tersebut dengan satuan bebasnya masing-masing ke dalam Persamaan~(\ref{eq:27-3}).
+  \begin{equation}\label{eq:27-4}
+    \bigl[\text{N}\bigr]^1 \;=\; \left[\frac{\text{Ns}^2}{\text{m}^4}\right]^a \cdot \left[\frac{\text{m}}{\text{s}}\right]^b \cdot \bigl[\text{m}\bigr]^c \cdot \left[\frac{\text{Ns}}{\text{m}^2}\right]^d \cdot \left[\frac{\text{m}}{\text{s}^2}\right]^e \cdot \left[\frac{\text{N}}{\text{m}^2}\right]^f
+  \end{equation}
+  Dari Persamaan~(\ref{eq:27-4}) diperoleh tiga syarat, satu untuk masing-masing besaran fisis. Jumlah pangkat di ruas kiri dan ruas kanan harus sama untuk setiap satuan secara terpisah, karena ketiganya saling bebas satu sama lain.
+  \begin{align}
+    \text{untuk gaya}\quad [\text{N}]\colon &\qquad 1 \;=\; a + d + f \label{eq:27-5}\\
+    \text{untuk panjang}\quad [\text{m}]\colon &\qquad 0 \;=\; -4a + b + c - 2d + e - 2f \label{eq:27-6}\\
+    \text{untuk waktu}\quad [\text{s}]\colon &\qquad 0 \;=\; 2a - b + d - 2e \label{eq:27-7}
+  \end{align}
+  Persamaan-persamaan tersebut diturunkan dengan mengumpulkan suku-suku yang bersesuaian dari Persamaan~(\ref{eq:27-4}). Pada ruas kiri Persamaan~(\ref{eq:27-4}) hanya muncul $\text{N}^1$. Pangkatnya bernilai 1 untuk satuan gaya [N] (\ref{eq:27-5}) serta nol untuk satuan panjang [m] (\ref{eq:27-6}) dan waktu [s] (\ref{eq:27-7}). Pada ruas kanan kita mengumpulkan pangkat dari semua kemunculan satuan bebas tersebut. Pangkat yang berada pada bagian penyebut didahului dengan tanda minus.
+
+  \item \margintitle{Reduksi}Secara keseluruhan, kita memperoleh tiga persamaan untuk enam pangkat yang belum diketahui $a$, $b$, $c$, $d$, $e$, dan $f$. Meskipun kita tidak dapat menyelesaikan semuanya, kita dapat mengurangi jumlah pangkat yang belum diketahui menjadi tiga dengan menyatakan pangkat $a$, $b$, dan $c$ dalam bentuk pangkat $d$, $e$, dan $f$. Dari Persamaan~(\ref{eq:27-5}) diperoleh
+  \begin{equation}\label{eq:27-8}
+    a \;=\; 1 - d - f
+  \end{equation}
+  dan dari Persamaan~(\ref{eq:27-7}) kita peroleh
+  \[
+    b \;=\; 2a + d - 2e
+  \]
+  Dengan mensubstitusikan hasil untuk $a$ ke dalam persamaan terakhir diperoleh
+  \begin{align}
+    b &\;=\; +2 - 2d - 2f + d - 2e \nonumber\\
+      &\;=\; 2 - d - 2e - 2f \label{eq:27-9}
+  \end{align}
+  Dengan menggunakan Persamaan~(\ref{eq:27-8}) dan (\ref{eq:27-9}), kita dapat menurunkan $c$ dari Persamaan~(\ref{eq:27-6}):
+  \begin{align}
+    0 &\;=\; -4 + 4d + 4f + 2 - d - 2e - 2f + c - 2d + e - 2f \nonumber\\
+    -c &\;=\; -2 + d - e \nonumber\\
+    c &\;=\; 2 - d + e \label{eq:27-10}
+  \end{align}
+
+  \item \margintitle{Parameter tak berdimensi}Kita mengganti $a$, $b$, dan $c$ pada (\ref{eq:27-3}) dengan hasil dari Persamaan~(\ref{eq:27-8}), (\ref{eq:27-9}), dan (\ref{eq:27-10}). Selanjutnya, kita mengelompokkan suku-suku berdasarkan koefisien pangkat yang sama.
+  \begin{align}
+    R_T &\;\sim\; \rho^{1-d-f} \cdot v^{2-d-2e-2f} \cdot L^{2-d+e} \cdot \mu^d \cdot g^e \cdot p^f \nonumber\\
+        &\;\sim\; \rho\, v^2\, L^2 \cdot \left[\frac{\mu^d}{\rho^d v^d L^d}\right] \cdot \left[\frac{g^e L^e}{v^{2e}}\right] \cdot \left[\frac{p^f}{\rho^f v^{2f}}\right] \nonumber\\
+        &\;\sim\; \frac{1}{2}\rho\, v^2\, L^2 \cdot \left[\frac{\mu}{\rho v L}\right]^d \cdot \left[\frac{g L}{v^2}\right]^e \cdot \left[\frac{p}{\tfrac{1}{2}\rho v^2}\right]^f \label{eq:27-11}
+  \end{align}
+  Suku-suku di dalam tanda kurung memang tak berdimensi. Dengan memperkenalkan viskositas kinematik $\nu = \mu/\rho$, pasangan kurung siku pertama (pangkat $d$) merupakan kebalikan dari bilangan Reynolds $Re$.
+  \begin{equation}\label{eq:27-12}
+    \text{Bilangan Reynolds}\qquad Re \;=\; \frac{v L}{\nu}
+  \end{equation}
+  Pasangan kurung kedua (pangkat $e$) memuat kebalikan dari kuadrat bilangan Froude $Fr$.
+  \begin{equation}\label{eq:27-13}
+    \text{Bilangan Froude}\qquad Fr \;=\; \frac{v}{\sqrt{g L}}
+  \end{equation}
+  Pasangan kurung ketiga menghasilkan suatu bentuk bilangan Euler atau koefisien tekanan.
+  \begin{equation}\label{eq:27-14}
+    \text{Bilangan Euler}\qquad Eu \;=\; \frac{p}{\tfrac{1}{2}\rho v^2}
+  \end{equation}
+\end{enumerate}
+
+Analisis dimensi menunjukkan bahwa tahanan air tenang suatu kapal bergantung pada jenis fluida (massa jenis $\rho$), kecepatan kapal $v$, geometri kapal (diwakili oleh panjang $L$ atau luas permukaan basah $S$), serta tiga parameter tak berdimensi: bilangan Reynolds $Re$, bilangan Froude $Fr$, dan bilangan Euler $Eu$.
+\begin{equation}\label{eq:27-15}
+  R_T \;=\; \frac{1}{2}\rho\, v^2\, S \cdot \mathcal{F}(Re, Fr, Eu)
+\end{equation}
+Kita sering menyatakan hal ini dalam bentuk koefisien tahanan tak berdimensi $C_T$
+\begin{equation}\label{eq:27-16}
+  C_T \;=\; \frac{2 R_T}{\rho\, v^2\, S} \;=\; \mathcal{F}(Re, Fr, Eu)
+\end{equation}
+Fungsi $\mathcal{F}$ yang sebenarnya harus ditentukan melalui eksperimen.
+
+\subsection*{Daftar Pustaka}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Bertrand, J.\ (1878). Sur l’homogénéité dans les formules de physique. \textit{Comptes rendus}, 86(15):916--920.\par}
+
+% =========================================================================
+%  [04-self-study-problems]
+% =========================================================================
+\section*{Soal Belajar Mandiri}
+
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Misalkan gaya dorong (thrust) $T$ suatu propeler bergantung pada tujuh variabel fisis: massa jenis $\rho$, viskositas kinematik $\nu$, percepatan gravitasi $g$, diameter $D$, kecepatan maju $v_A$, tekanan $p$, dan laju putaran $n$. Berapa banyak bilangan karakteristik tak berdimensi yang akan mengatur kesamaan (similarity) pada pengujian model yang mengukur gaya dorong?
+  \item Gaya dorong (thrust) $T$ suatu propeler diasumsikan bergantung pada massa jenis air $\rho$, viskositas dinamik air $\mu$, percepatan gravitasi $g$, diameter $D$, kecepatan maju $v_A$, tekanan dalam fluida $p$, dan laju putaran $n$. Lakukan analisis dimensi untuk menurunkan koefisien-koefisien tak berdimensi yang mengatur gaya dorong propeler. Carilah referensi dan sebutkan nama koefisien-koefisien tak berdimensi tersebut.
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,376 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+% ============================================================================
+%  BAB 47 -- SERI PROPELER  (satu file untuk seluruh bab)
+%  Isi: pengantar + Tujuan Pembelajaran, Subbab 47.1 (Seri Wageningen B),
+%       47.2 (Polinomial Seri Wageningen B), 47.3 (Seri Propeler Lainnya)
+%       + Daftar Pustaka, Soal Belajar Mandiri.
+%  Dapat dikompilasi sendiri (XeLaTeX) atau lewat ../../main.tex
+% ============================================================================
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{47}   % aktif hanya jika file ini dikompilasi sendiri
+\babSetup
+
+% =========================================================================
+%  BAB 47 -- SERI PROPELER  (disalin dari 47-591-599.pdf)
+% =========================================================================
+\setcounter{chapter}{46}
+\chapter{Data Seri Propeler}
+\hdrBab{47}
+
+Propeler merupakan komponen esensial dalam sebagian besar sistem propulsi kapal. Karakteristik kinerjanya harus diperkirakan sejak tahap awal perancangan karena kebutuhan daya kapal dan pemilihan mesin penggerak yang dihasilkan akan berdampak pada tata letak umum kapal. Perancang kapal bertujuan memilih propeler yang memadukan lambung dan propeler menjadi suatu sistem propulsi yang sangat efisien. Data seri propeler merupakan aset yang sangat berguna dalam proses ini. Seri propeler adalah sekumpulan propeler yang karakteristik utamanya divariasikan secara sistematis. Berbagai seri propeler telah dikembangkan selama bertahun-tahun, dan datanya telah dipublikasikan dalam tingkat kelengkapan yang beragam. Dalam bab ini kita berfokus pada Seri Wageningen B (Oosterveld dan van Oossanen, 1975; Kuiper, 1992). Seri ini mencakup rentang karakteristik utama propeler yang luas. Datanya tersedia dalam bentuk grafik dan polinomial regresi. Daftar pustaka untuk seri propeler lainnya disajikan pada akhir bab ini.
+
+\section*{Tujuan Pembelajaran}
+
+Pada akhir bab ini mahasiswa diharapkan mampu:
+\begin{itemize}
+  \item memahami definisi seri propeler sistematis
+  \item menghitung karakteristik propeler dari polinomial regresi
+  \item mengenal berbagai seri propeler yang penting
+\end{itemize}
+
+% =========================================================================
+%  47.1 Seri Wageningen B
+% =========================================================================
+\section{Seri Wageningen B}
+
+\margintitle{Asal-usul}
+Seri Wageningen B dikembangkan pada pertengahan abad ke-20 dan merupakan seri propeler yang paling luas cakupannya (Troost, 1938, 1940, 1951). Namanya merujuk pada kota Wageningen, tempat berdirinya Netherlands Ship Model Basin (NSMB). NSMB kini bernama MARIN (Maritime Research Institute Netherlands). Dalam buku-buku lama, seri ini terkadang disebut sebagai seri Troost. Seri ini mencakup total 120 propeler dengan variasi sistematis pada jumlah daun $Z$, rasio luas terekspansi (expanded area ratio) $A_E/A_0$, dan rasio kisar--diameter (pitch--diameter ratio) $P/D$. Propeler Seri Wageningen B termasuk yang pertama menggunakan profil penampang berbentuk aerofoil. Penampang segmen lingkaran (ogival) hanya digunakan dari radius $x = 0.6$ hingga ujung daun. Gambar~35.9 memperlihatkan penampang daun dalam tampilan terekspansi. Propeler-propeler ini memiliki kemiringan daun (rake) sebesar 15 derajat yang tergolong cukup besar menurut standar modern.
+
+\begin{table}[H]
+  \centering
+  \caption{Karakteristik dasar propeler dalam Seri Wageningen B. Untuk setiap kombinasi $Z$ dan $A_E/A_0$, telah diuji propeler dengan $P/D = 0.5, 0.6, 0.8, 1.0, 1.2$, dan $1.4$}
+  \label{tab:b_series_chars}
+  \small
+  \begin{tabular}{ccccccccccccc}
+    \hline
+    $Z$ & \multicolumn{12}{c}{rasio luas terekspansi $A_E/A_0$} \\
+    \hline
+    2 & 0.30 & & & & & & & & & & & \\
+    3 & & 0.35 & & 0.50 & & 0.65 & & 0.80 & & & & \\
+    4 & & & 0.40 & & 0.55 & & 0.70 & & 0.85 & 1.00 & & \\
+    5 & & & & 0.45 & & 0.60 & & 0.75 & & & 1.05 & \\
+    6 & & & & & 0.50 & & 0.65 & & 0.80 & & & \\
+    7 & & & & & & 0.55 & & 0.70 & & 0.85 & & \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\margintitle{Rentang data}
+Terdapat dua puluh kombinasi berbeda antara $Z$ dan $A_E/A_0$, dan untuk setiap kombinasi telah diuji enam rasio kisar--diameter. Tabel~\ref{tab:b_series_chars} merangkum ke-20 kombinasi dasar tersebut. Seiring berjalannya waktu, sejumlah propeler ditambahkan ke dalam seri ini dan beberapa penyesuaian telah dilakukan. Sebagai contoh, rangkaian pertama propeler dengan $Z = 4$ daun memiliki pengurangan kisar (pitch) sebesar 20\% dari radius $x = 0.475$ menuju bos (hub). Fitur ini dihilangkan untuk propeler dengan jumlah daun kurang dari atau lebih dari empat. Kontur daun asli kemudian diperlebar untuk memperbaiki karakteristik kavitasi. Bentuk ini disebut Seri BB dan persamaan yang disajikan di sini merujuk pada bentuk tersebut (Kuiper, 1992). Karakteristik hidrodinamika dari pengujian Seri Wageningen B telah dilaporkan dalam bentuk grafis sebagai diagram air terbuka (open water diagram) dan sebagai rumus regresi. Kumpulan data tersebut juga diperluas dengan pengujian air terbuka pada kondisi kavitasi.
+
+% =========================================================================
+%  47.2 Polinomial Seri Wageningen B
+% =========================================================================
+\section{Polinomial Seri Wageningen B}
+
+\margintitle{Analisis regresi}
+Oosterveld dan van Oossanen (1975) menyajikan analisis terperinci terhadap hasil uji air terbuka yang tersedia untuk Seri Wageningen B. Koefisien-koefisien disediakan untuk memperoleh kembali bentuk daun dan penampang foil serta untuk menghitung koefisien gaya dorong (thrust) dan torsi sebagai fungsi dari karakteristik dasar propeler, yaitu diameter $D$, jumlah daun $Z$, rasio luas terekspansi $A_E/A_0$, rasio kisar--diameter $P/D$, dan rasio maju (advance ratio) $J$.
+
+Untuk kajian propulsi kapal, kita memerlukan kurva gaya dorong dan torsi air terbuka. Oosterveld dan van Oossanen (1975) menyediakan rumus regresi untuk koefisien gaya dorong dan koefisien torsi:
+\begin{align}
+  K_T &= \sum_{i=0}^{38} a_i\, J^{b_i} \left(\frac{P}{D}\right)^{c_i} \left(\frac{A_E}{A_0}\right)^{d_i} Z^{e_i} \label{eq:kt_poly} \\
+  K_Q &= \sum_{i=0}^{46} a_i\, J^{b_i} \left(\frac{P}{D}\right)^{c_i} \left(\frac{A_E}{A_0}\right)^{d_i} Z^{e_i} \label{eq:kq_poly}
+\end{align}
+Koefisien $a_i$ serta eksponen $b_i$, $c_i$, $d_i$, dan $e_i$ yang diperlukan untuk koefisien gaya dorong $K_T$ tercantum pada Tabel~\ref{tab:kt_poly}. Koefisien dan eksponen untuk Persamaan~\eqref{eq:kq_poly} dapat ditemukan pada Tabel~\ref{tab:kq_poly}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig47-1-open-water-chart-b4-85}}
+  \caption{Diagram air terbuka untuk propeler Seri Wageningen B dengan $Z = 4$ dan $A_E/A_0 = 0.85$ yang diturunkan dari polinomial $K_T$ dan $K_Q$ pada Persamaan~\eqref{eq:kt_poly} dan~\eqref{eq:kq_poly}}
+  \label{fig:b4_85}
+\end{figure}
+
+Efisiensi air terbuka $\eta_O$ diperoleh dari Persamaan~(41.15): $\eta_O = (K_T/K_Q) J/(2\pi)$. Gambar~\ref{fig:b4_85} menampilkan diagram air terbuka berdasarkan polinomial tersebut. Perhatikan bahwa efisiensi air terbuka memiliki skala tersendiri di sisi kanan grafik. Kode `B4-85' yang digunakan pada judul mengidentifikasi propeler tersebut:
+\begin{itemize}
+  \item Huruf B tentu saja menunjukkan Seri Wageningen B.
+  \item Angka 4 menunjukkan jumlah daun $Z = 4$.
+  \item Nilai setelah tanda hubung (atau terkadang tanda titik) menyatakan rasio luas terekspansi yang dikalikan 100, yakni pada Gambar~\ref{fig:b4_85} nilainya adalah $A_E/A_0 = 0.85$.
+\end{itemize}
+Sebagai contoh, B6.105 atau B6-105 menyatakan propeler Seri Wageningen B dengan $Z = 6$ daun dan rasio luas terekspansi sebesar $A_E/A_0 = 105/100 = 1.05$.
+
+Dengan mengamati kurva gaya dorong, torsi, dan efisiensi air terbuka pada Gambar~\ref{fig:b4_85}, tampak jelas bahwa gaya dorong dan torsi meningkat seiring bertambahnya rasio kisar--diameter $P/D$. Pada koefisien maju (advance coefficient) $J$ yang sama, propeler dengan $P/D$ yang lebih tinggi menghasilkan gaya dorong lebih besar, tetapi juga memerlukan torsi yang lebih besar, yakni daya mesin yang lebih besar. Namun, gambarannya tidak sesederhana itu untuk efisiensi air terbuka $\eta_O$. Efisiensi air terbuka maksimum yang dapat dicapai juga meningkat seiring rasio kisar--diameter, setidaknya untuk rentang nilai $P/D$ yang ditampilkan. Akan tetapi, untuk suatu koefisien maju $J$ tertentu, rasio kisar--diameter yang lebih tinggi belum tentu memberikan efisiensi air terbuka yang lebih baik. Bandingkan kurva efisiensi air terbuka pada Gambar~\ref{fig:b4_85} pada $J = 0.6$! Kurva $\eta_O$ untuk $P/D = 0.8$ memiliki efisiensi air terbuka terbesar, sedangkan efisiensi untuk $P/D = 1.0$, $1.2$, dan $1.4$ lebih kecil. Dengan demikian, propeler dengan rasio kisar--diameter yang tinggi hanya akan efisien apabila beroperasi pada koefisien maju yang tinggi. Kita akan mempelajari cara menemukan kombinasi terbaik antara koefisien maju dan rasio kisar--diameter pada bab berikutnya.
+
+\begin{table}[H]
+  \centering
+  \caption{Faktor dan eksponen untuk polinomial koefisien gaya dorong propeler Seri Wageningen B (Oosterveld dan van Oossanen, 1975)}
+  \label{tab:kt_poly}
+  \scriptsize
+  \begin{tabular}{@{}rlcccc@{\qquad}rlcccc@{}}
+    \hline
+    \multicolumn{12}{c}{\textbf{Koefisien Gaya Dorong Air Terbuka $K_T$}} \\
+    $i$ & $a_i$ & $b_i$ & $c_i$ & $d_i$ & $e_i$ & $i$ & $a_i$ & $b_i$ & $c_i$ & $d_i$ & $e_i$ \\
+    \hline
+     0 & $+0.00880496$ & 0 & 0 & 0 & 0 & 20 & $+0.010465$     & 1 & 6 & 2 & 0 \\
+     1 & $-0.204554$   & 1 & 0 & 0 & 0 & 21 & $-0.00648272$   & 2 & 6 & 2 & 0 \\
+     2 & $+0.166351$   & 0 & 1 & 0 & 0 & 22 & $-0.00841728$   & 0 & 3 & 0 & 1 \\
+     3 & $+0.158114$   & 0 & 2 & 0 & 0 & 23 & $+0.0168424$    & 1 & 3 & 0 & 1 \\
+     4 & $-0.147581$   & 2 & 0 & 1 & 0 & 24 & $-0.00102296$   & 3 & 3 & 0 & 1 \\
+     5 & $-0.481497$   & 1 & 1 & 1 & 0 & 25 & $-0.0317791$    & 0 & 3 & 1 & 1 \\
+     6 & $+0.415437$   & 0 & 2 & 1 & 0 & 26 & $+0.018604$     & 1 & 0 & 2 & 1 \\
+     7 & $+0.0144043$  & 0 & 0 & 0 & 1 & 27 & $-0.00410798$   & 0 & 2 & 2 & 1 \\
+     8 & $-0.0530054$  & 2 & 0 & 0 & 1 & 28 & $-0.000606848$  & 0 & 0 & 0 & 2 \\
+     9 & $+0.0143481$  & 0 & 1 & 0 & 1 & 29 & $-0.0049819$    & 1 & 0 & 0 & 2 \\
+    10 & $+0.0606826$  & 1 & 1 & 0 & 1 & 30 & $+0.0025983$    & 2 & 0 & 0 & 2 \\
+    11 & $-0.0125894$  & 0 & 0 & 1 & 1 & 31 & $-0.000560528$  & 3 & 0 & 0 & 2 \\
+    12 & $+0.0109689$  & 1 & 0 & 1 & 1 & 32 & $-0.00163652$   & 1 & 2 & 0 & 2 \\
+    13 & $-0.133698$   & 0 & 3 & 0 & 0 & 33 & $-0.000328787$  & 1 & 6 & 0 & 2 \\
+    14 & $+0.00638407$ & 0 & 6 & 0 & 0 & 34 & $+0.000116502$  & 2 & 6 & 0 & 2 \\
+    15 & $-0.00132718$ & 2 & 6 & 0 & 0 & 35 & $+0.000690904$  & 0 & 0 & 1 & 2 \\
+    16 & $+0.168496$   & 3 & 0 & 1 & 0 & 36 & $+0.00421749$   & 0 & 3 & 1 & 2 \\
+    17 & $-0.0507214$  & 0 & 0 & 2 & 0 & 37 & $+0.0000565229$ & 3 & 6 & 1 & 2 \\
+    18 & $+0.0854559$  & 2 & 0 & 2 & 0 & 38 & $-0.00146564$   & 0 & 3 & 2 & 2 \\
+    19 & $-0.0504475$  & 3 & 0 & 2 & 0 &    &                 &   &   &   &   \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\margintitle{Efek skala viskos}
+Seluruh propeler model dalam seri ini memiliki diameter $D = 240\,\mathrm{mm}$, sehingga diperkirakan terdapat beberapa efek skala akibat bilangan Reynolds skala model. Polinomial~\eqref{eq:kt_poly} dan~\eqref{eq:kq_poly} telah dinormalisasi terhadap bilangan Reynolds $Re_{0.75}$ sebesar $2 \cdot 10^6$. Bilangan Reynolds $Re_{0.75}$ didasarkan pada panjang tali busur (chord length) pada radius $x = 0.75$. Sebagai kecepatan aliran resultan, digunakan magnitudo gabungan dari kecepatan aksial dan kecepatan rotasi, sedangkan kecepatan terinduksi diabaikan.
+\begin{equation}\label{eq:re075}
+  Re_{0.75} = \frac{c_{0.75}\sqrt{v_A^2 + (0.75\,\pi\,n\,D)^2}}{\nu}
+\end{equation}
+Panjang tali busur $c_{0.75}$ pada radius $x = 0.75$ dapat diperkirakan menggunakan Persamaan~\eqref{eq:chord_cx}.
+\begin{equation}\label{eq:chord_cx}
+  c(x) = C_r(x)\,\frac{D}{Z}\left(\frac{A_E}{A_0}\right)
+\end{equation}
+Nilai koefisien $C_r$ tercantum pada Tabel~\ref{tab:thickness_chord}.
+
+\margintitle{Gaya dorong dan torsi skala penuh}
+Hasil dari polinomial koefisien gaya dorong dan torsi~\eqref{eq:kt_poly} dan~\eqref{eq:kq_poly} harus dikoreksi untuk bilangan Reynolds skala penuh. Koreksi tersebut dapat dihitung melalui prosedur ITTC yang dijelaskan pada Bab~42 (ITTC, 2014) atau menggunakan polinomial regresi berikut (Oosterveld dan van Oossanen, 1975).
+\begin{align}
+  \Delta K_T &= \sum_{i=0}^{8}  a_i\, J^{b_i} \left(\frac{P}{D}\right)^{c_i} \left(\frac{A_E}{A_0}\right)^{d_i} Z^{e_i} \log_{10}(Re_{0.75} - 0.301)^{f_i} \label{eq:dkt_poly} \\
+  \Delta K_Q &= \sum_{i=0}^{12} a_i\, J^{b_i} \left(\frac{P}{D}\right)^{c_i} \left(\frac{A_E}{A_0}\right)^{d_i} Z^{e_i} \log_{10}(Re_{0.75} - 0.301)^{f_i} \label{eq:dkq_poly}
+\end{align}
+Koefisien untuk koreksi bilangan Reynolds terhadap koefisien gaya dorong dan koefisien torsi masing-masing disediakan pada Tabel~\ref{tab:re_corr}(a) dan~\ref{tab:re_corr}(b).
+
+\begin{table}[H]
+  \centering
+  \caption{Faktor dan eksponen untuk polinomial koefisien torsi propeler Seri Wageningen B (Oosterveld dan van Oossanen, 1975)}
+  \label{tab:kq_poly}
+  \scriptsize
+  \begin{tabular}{@{}rlcccc@{\qquad}rlcccc@{}}
+    \hline
+    \multicolumn{12}{c}{\textbf{Koefisien Torsi Air Terbuka $K_Q$}} \\
+    $i$ & $a_i$ & $b_i$ & $c_i$ & $d_i$ & $e_i$ & $i$ & $a_i$ & $b_i$ & $c_i$ & $d_i$ & $e_i$ \\
+    \hline
+     0 & $+0.00379368$ & 0 & 0 & 0 & 0 & 24 & $-0.0397722$    & 0 & 3 & 2 & 0 \\
+     1 & $+0.00886523$ & 2 & 0 & 0 & 0 & 25 & $-0.00350024$   & 0 & 6 & 2 & 0 \\
+     2 & $-0.032241$   & 1 & 1 & 0 & 0 & 26 & $-0.0106854$    & 3 & 0 & 0 & 1 \\
+     3 & $+0.00344778$ & 0 & 2 & 0 & 0 & 27 & $+0.00110903$   & 3 & 3 & 0 & 1 \\
+     4 & $-0.0408811$  & 0 & 1 & 1 & 0 & 28 & $-0.000313912$  & 0 & 6 & 0 & 1 \\
+     5 & $-0.108009$   & 1 & 1 & 1 & 0 & 29 & $+0.0035985$    & 3 & 0 & 1 & 1 \\
+     6 & $-0.0885381$  & 2 & 1 & 1 & 0 & 30 & $-0.00142121$   & 0 & 6 & 1 & 1 \\
+     7 & $+0.188561$   & 0 & 2 & 1 & 0 & 31 & $-0.00383637$   & 1 & 0 & 2 & 1 \\
+     8 & $-0.00370871$ & 1 & 0 & 0 & 1 & 32 & $+0.0126803$    & 0 & 2 & 2 & 1 \\
+     9 & $+0.00513696$ & 0 & 1 & 0 & 1 & 33 & $-0.00318278$   & 2 & 3 & 2 & 1 \\
+    10 & $+0.0209449$  & 1 & 1 & 0 & 1 & 34 & $+0.00334268$   & 0 & 6 & 2 & 1 \\
+    11 & $+0.00474319$ & 2 & 1 & 0 & 1 & 35 & $-0.00183491$   & 1 & 1 & 0 & 2 \\
+    12 & $-0.00723408$ & 2 & 0 & 1 & 1 & 36 & $+0.000112451$  & 3 & 2 & 0 & 2 \\
+    13 & $+0.00438388$ & 1 & 1 & 1 & 1 & 37 & $-0.0000297228$ & 3 & 6 & 0 & 2 \\
+    14 & $-0.0269403$  & 0 & 2 & 1 & 1 & 38 & $+0.000269551$  & 1 & 0 & 1 & 2 \\
+    15 & $+0.0558082$  & 3 & 0 & 1 & 0 & 39 & $+0.00083265$   & 2 & 0 & 1 & 2 \\
+    16 & $+0.0161886$  & 0 & 3 & 1 & 0 & 40 & $+0.00155334$   & 0 & 2 & 1 & 2 \\
+    17 & $+0.00318086$ & 1 & 3 & 1 & 0 & 41 & $+0.000302683$  & 0 & 6 & 1 & 2 \\
+    18 & $+0.015896$   & 0 & 0 & 2 & 0 & 42 & $-0.0001843$    & 0 & 0 & 2 & 2 \\
+    19 & $+0.0471729$  & 1 & 0 & 2 & 0 & 43 & $-0.000425399$  & 0 & 3 & 2 & 2 \\
+    20 & $+0.0196283$  & 3 & 0 & 2 & 0 & 44 & $+0.0000869243$ & 3 & 3 & 2 & 2 \\
+    21 & $-0.0502782$  & 0 & 1 & 2 & 0 & 45 & $-0.0004659$    & 0 & 6 & 2 & 2 \\
+    22 & $-0.030055$   & 3 & 1 & 2 & 0 & 46 & $+0.0000554194$ & 1 & 6 & 2 & 2 \\
+    23 & $+0.0417122$  & 2 & 2 & 2 & 0 &    &                 &   &   &   &   \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Koefisien untuk perkiraan ketebalan maksimum dan panjang tali busur propeler Seri Wageningen B (Kuiper, 1992). Untuk memudahkan penggunaan, nilai pada radius $x = 0.15$, $0.25$, dan $0.75$ telah ditambahkan melalui interpolasi}
+  \label{tab:thickness_chord}
+  \small
+  \begin{tabular}{cccc}
+    \hline
+    $x = r/R$ & $A_r$ & $B_r$ & $C_r$ \\
+    \hline
+    0.15  & 0.0588  & 0.00425  & 1.473 \\
+    0.20  & 0.0526  & 0.0040   & 1.600 \\
+    0.25  & 0.0495  & 0.00375  & 1.719 \\
+    0.30  & 0.0464  & 0.0035   & 1.832 \\
+    0.40  & 0.0402  & 0.0030   & 2.023 \\
+    0.50  & 0.0340  & 0.0025   & 2.163 \\
+    0.60  & 0.0278  & 0.0020   & 2.243 \\
+    0.70  & 0.0216  & 0.0015   & 2.247 \\
+    0.75  & 0.0185  & 0.00125  & 2.208 \\
+    0.80  & 0.0154  & 0.0010   & 2.132 \\
+    0.85  & 0.0123  & 0.00075  & 2.005 \\
+    0.90  & 0.0092  & 0.0005   & 1.798 \\
+    0.95  & 0.0061  & 0.00025  & 1.434 \\
+    0.975 & 0.00455 & 0.000125 & 1.122 \\
+    1.0   & 0.003   & 0.000    & 0.000 \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\margintitle{Rasio ketebalan terhadap panjang tali busur}
+Prosedur ITTC juga memerlukan rasio ketebalan terhadap panjang tali busur $t_{\max}/c$. Ketebalan maksimum dari bentuk standar diberikan oleh Persamaan~\eqref{eq:tmax}.
+\begin{equation}\label{eq:tmax}
+  t_{\max}(x) = D\bigl(A_r(x) - B_r(x)Z\bigr)
+\end{equation}
+Perhatikan bahwa kekuatan struktur mungkin memerlukan penampang daun yang lebih tebal pada beberapa kasus. Nilai untuk koefisien $A_r$ dan $B_r$ juga terdapat pada Tabel~\ref{tab:thickness_chord}. Data asli dari Kuiper (1992) tidak memuat nilai untuk radius $0.15$ (sudah berada di dalam bos), $0.25$, dan $0.75$. Nilai-nilai tersebut diperoleh melalui interpolasi terhadap titik-titik data yang diberikan.
+
+Berbeda dengan koreksi skala penuh yang setara pada metode ITTC (lihat Persamaan~(42.11) dan~(42.12)), $\Delta K_T$~\eqref{eq:dkt_poly} dan $\Delta K_Q$~\eqref{eq:dkq_poly} ditambahkan pada nilai yang ditentukan dengan Persamaan~\eqref{eq:kt_poly} dan~\eqref{eq:kq_poly}.
+\begin{equation}\label{eq:kts_kqs_add}
+  K_{TS} = K_T + \Delta K_T \qquad K_{QS} = K_Q + \Delta K_Q
+\end{equation}
+Koreksi $\Delta K_Q$ harus bernilai negatif dan $\Delta K_T$ harus bernilai positif untuk bilangan Reynolds $Re_{0.75} > 2 \cdot 10^6$.
+
+\begin{table}[H]
+  \centering
+  \caption{Faktor dan eksponen untuk efek bilangan Reynolds terhadap koefisien gaya dorong dan koefisien torsi propeler Seri Wageningen B (Oosterveld dan van Oossanen, 1975)}
+  \label{tab:re_corr}
+  \scriptsize\setlength{\tabcolsep}{1.6pt}
+  \begin{tabular}{@{}|r|l|c|c|c|c|c|@{\hspace{4pt}}r|l|c|c|c|c|c|@{}}
+    \hline
+    \multicolumn{7}{c}{\textbf{(a) Koefisien dan eksponen untuk koreksi gaya dorong $\Delta K_T$}} & \multicolumn{7}{c}{\textbf{(b) Koefisien dan eksponen untuk koreksi torsi $\Delta K_Q$}} \\
+    $i$ & $a_i$ & $b_i$ & $c_i$ & $d_i$ & $e_i$ & $f_i$ & $i$ & $a_i$ & $b_i$ & $c_i$ & $d_i$ & $e_i$ & $f_i$ \\
+    \hline
+    0 & $+0.000353485$  & 0 & 0 & 0 & 0 & 0 &  0 & $-0.000591412$  & 0 & 0 & 0 & 0 & 0 \\
+    1 & $-0.00333758$   & 2 & 0 & 1 & 0 & 0 &  1 & $+0.00696898$   & 0 & 1 & 0 & 0 & 0 \\
+    2 & $-0.00478125$   & 1 & 1 & 1 & 0 & 0 &  2 & $-0.0000666654$ & 0 & 6 & 0 & 1 & 0 \\
+    3 & $+0.000257792$  & 2 & 0 & 1 & 0 & 2 &  3 & $+0.0160818$    & 0 & 0 & 2 & 0 & 0 \\
+    4 & $+0.0000643192$ & 2 & 6 & 0 & 0 & 1 &  4 & $-0.000938091$  & 0 & 1 & 0 & 0 & 1 \\
+    5 & $-0.0000110636$ & 2 & 6 & 0 & 0 & 2 &  5 & $-0.00059593$   & 0 & 2 & 0 & 0 & 1 \\
+    6 & $-0.0000276305$ & 2 & 0 & 1 & 1 & 2 &  6 & $+0.0000782099$ & 0 & 2 & 0 & 0 & 2 \\
+    7 & $+0.0000954$    & 1 & 1 & 1 & 1 & 1 &  7 & $+0.0000052199$ & 2 & 0 & 1 & 1 & 1 \\
+    8 & $+0.0000032049$ & 1 & 3 & 1 & 2 & 1 &  8 & $-0.00000088538$& 1 & 1 & 1 & 1 & 2 \\
+      &                 &   &   &   &   &   &  9 & $+0.0000230171$ & 0 & 6 & 0 & 1 & 1 \\
+      &                 &   &   &   &   &   & 10 & $-0.00000184341$& 0 & 6 & 0 & 1 & 2 \\
+      &                 &   &   &   &   &   & 11 & $-0.00400252$   & 0 & 0 & 2 & 0 & 1 \\
+      &                 &   &   &   &   &   & 12 & $+0.000220915$  & 0 & 0 & 2 & 0 & 2 \\
+    \hline
+  \end{tabular}
+\end{table}
+
+% =========================================================================
+%  47.3 Seri Propeler Lainnya
+% =========================================================================
+\section{Seri Propeler Lainnya}
+
+Subbab ini merangkum secara singkat seri propeler lainnya beserta rujukan untuk kajian lebih lanjut. Ringkasan yang luas mengenai berbagai seri propeler disajikan dalam Carlton (2007).
+
+\margintitle{Seri Gawn}
+Seri Gawn merupakan kumpulan 37 propeler berdaun tiga dengan rasio kisar--diameter antara $0.4$ dan $2.0$ serta rasio luas terekspansi dari $0.2$ hingga $1.1$ (Gawn, 1953). Bentuk daun yang direntangkan berupa elips dan hanya penampang ogival yang digunakan. Meskipun geometrinya sudah tergolong lama, seri ini tetap penting karena propeler modelnya berukuran sangat besar dengan diameter $20\,\mathrm{in}$ ($508\,\mathrm{mm}$). Oleh karena itu, data seri ini hampir tidak memiliki efek skala. Selain itu, seri Gawn juga mencakup rentang rasio kisar--diameter yang lebar sehingga dapat diterapkan pada kapal cepat dan kapal perang. Blount dan Hubble (1981) menyediakan polinomial regresi yang serupa dengan polinomial untuk Seri Wageningen B. Polinomial tersebut juga dipublikasikan dalam Carlton (2007).
+
+\margintitle{Seri King's College Admiralty (KCA)}
+Uji air terbuka untuk seri Gawn dilakukan di kolam tarik (towing tank) dan kinerjanya pada kondisi kavitasi pada mulanya tidak diteliti. Namun, Gawn dan Burrill (1957) menguji sekumpulan 30 propeler yang sedikit lebih kecil berdiameter $16\,\mathrm{in}$ ($406.4\,\mathrm{mm}$) di terowongan kavitasi King's College, Newcastle, Inggris\footnote{Pada tahun 1963 King's College berganti nama menjadi University of Newcastle upon Tyne}. Seri ini dirancang untuk kapal perang cepat, sehingga dinamakan seri King's College Admiralty atau disingkat seri KCA. Seri ini juga disebut sebagai seri Gawn-Burrill. Saat ini seri tersebut terutama digunakan sebagai dasar perancangan untuk kapal kecil berkecepatan tinggi.
+
+\margintitle{Seri Newton--Rader}
+Informasi tambahan mengenai kinerja propeler pada kondisi kavitasi dapat diperoleh dari seri Newton--Rader (Newton dan Rader, 1961). Seri ini terdiri atas 12 propeler berdaun tiga. Rasio luas terekspansi sebesar $A_E/A_0 = 0.48$, $0.71$, dan $0.95$ masing-masing telah diuji dengan empat rasio kisar--diameter antara $P/D = 1.04$ dan $2.08$. Seri ini menarik untuk perancangan kapal kecil berkecepatan tinggi yang diperkirakan mengalami kavitasi signifikan.
+
+\margintitle{Seri propeler skew DTMB}
+Pengaruh lengkung daun (skew) pada propeler diteliti oleh Boswell (1971). Data air terbuka dan kavitasi dilaporkan untuk empat propeler dengan sudut skew sebesar $0$, $36$, $72$, dan $108$ derajat di ujung daun. Tidak ada karakteristik propeler lain yang dimodifikasi selain skew. Oleh karena itu, seri mini ini tidak cocok untuk pemilihan propeler. Meskipun demikian, propeler-propeler ini menyediakan kasus uji yang penting bagi kode komputer yang memprediksi pengaruh skew terhadap kinerja propeler.
+
+\margintitle{Propeler berselubung, Seri Ka}
+Oosterveld (1970) melakukan pengujian air terbuka dan kavitasi secara ekstensif terhadap propeler berselubung (ducted propeller), yang disebut Seri Ka. Polinomial regresi disediakan untuk gaya dorong dan torsi propeler serta pengaruh nosel (duct). Empat tipe nosel yang berbeda telah diteliti.
+
+\margintitle{Propeler berkisar terkendali}
+Data seri masih terbatas untuk propeler berkisar terkendali (controllable pitch propeller). Data untuk propeler berdaun tiga dapat ditemukan dalam Gutsche dan Schroeder (1963) serta Chu et al.\ (1979). Hansen (1967) melaporkan data untuk lima propeler berkisar terkendali yang berbeda dengan empat daun.
+
+MARIN baru-baru ini menambahkan Seri Wageningen C dan D ke dalam portofolionya yang menyediakan data untuk propeler berkisar terkendali dengan maupun tanpa selubung (duct). Dang et al.\ (2013) menyajikan beberapa hasil dalam bentuk grafik, namun polinomial regresinya belum dirilis kepada publik.
+
+Pada dua Bab berikutnya kita akan menggunakan data seri propeler untuk memilih propeler yang sesuai bagi suatu kapal. Bab~48 menjelaskan tugas utama dan proses pemilihan propeler. Bab~49 menyajikan dua contoh yang lebih mendalam.
+
+% =========================================================================
+%  Daftar Pustaka
+% =========================================================================
+\section*{Daftar Pustaka}
+\addcontentsline{toc}{section}{Daftar Pustaka}
+
+\begin{list}{}{\setlength{\leftmargin}{1.5em}\setlength{\itemindent}{-1.5em}\setlength{\parsep}{4pt}}\item[]
+Blount, D. and Hubble, E. (1981). Sizing segmental section commercially available propellers for small craft. In \textit{Transactions of SNAME}, volume~89. The Society of Naval Architects and Marine Engineers.
+
+Boswell, R. (1971). Design, cavitation performance, and open-water performance of series of research skewed propellers. Report 3339, Naval Ship Research Development Center, Washington, D.C.
+
+Carlton, J. (2007). \textit{Marine propellers and propulsion}. Butterworth-Heinemann, Oxford, United Kingdom.
+
+Chu, C., Chan, Z., She, Y., and Yuan, V. (1979). The 3-bladed JD-CPP series. In \textit{4\textsuperscript{th} Lips Propeller Symposium}, pages 53--82, Drunen, The Netherlands.
+
+Dang, J., van den Boom, H., and Ligtelijn, J. (2013). The Wageningen C- and D-series propellers. In \textit{Proc.\ of the FAST 2013 Conference}, Amsterdam, The Netherlands. Paper ID 61.
+
+Gawn, R. (1953). Effect of pitch and blade width on propeller performance. In \textit{Transactions of The Royal Institution of Naval Architects (RINA)}, volume~95. The Royal Institution of Naval Architects.
+
+Gawn, R. and Burrill, L. (1957). Effect of cavitation on the performance of a series of 16 in.\ model propellers. In \textit{Transactions of The Royal Institution of Naval Architects (RINA)}, volume~99. The Royal Institution of Naval Architects.
+
+Gutsche, F. and Schroeder, G. (1963). Freifahrversuche an Propellern mit festen und verstellbaren Fl\"ugeln `voraus' und `r\"uckw\"arts'. \textit{Schiffbauforschung}, 2(4):146--154.
+
+Hansen, E. (1967). Thrust and blade spindle torque measurements of five controllable pitch propeller designs for MSO 421. Report 2325, Naval Ship Research and Development Center, Washington, D.C.
+
+ITTC (2014). \textit{Open water test}. International Towing Tank Conference, Recommended Procedures and Guidelines 7.5-02-03-02.1. Revision 3.
+
+Kuiper, G. (1992). \textit{The Wageningen propeller series}. Publication 92-001. Maritime Research Institute Netherlands (MARIN), Wageningen, The Netherlands.
+
+Newton, R. and Rader, H. (1961). Performance data of propellers for high speed craft. In \textit{Transactions of The Royal Institution of Naval Architects (RINA)}, volume~103. The Royal Institution of Naval Architects.
+
+Oosterveld, M. (1970). \textit{Wake adapted ducted propellers}. NSBM Publication 345, Netherlands Ship Model Basin, Wageningen, The Netherlands. NSBM is now MARIN.
+
+Oosterveld, M. and van Oossanen, P. (1975). Further computer-analyzed data of the Wageningen B-screw series. \textit{International Shipbuilding Progress}, 22:251--261.
+
+Troost, L. (1938). Open water test series with modern propeller forms. \textit{Transactions of the North East Coast Institution of Engineers and Shipbuilders (NECIES)}, 54.
+
+Troost, L. (1940). Open water test series with modern propeller forms II. three bladed propellers. \textit{Transactions of the North East Coast Institution of Engineers and Shipbuilders (NECIES)}, 56.
+
+Troost, L. (1951). Open water test series with modern propeller forms III. Two bladed and five bladed propellers-- extension of the three and five bladed b-series. \textit{Transactions of the North East Coast Institution of Engineers and Shipbuilders (NECIES)}, 67.
+\end{list}
+
+% =========================================================================
+%  Soal Belajar Mandiri
+% =========================================================================
+\section*{Soal Belajar Mandiri}
+\addcontentsline{toc}{section}{Soal Belajar Mandiri}
+
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=6pt]
+  \item Seri Wageningen B dikembangkan lebih dari 50 tahun yang lalu. Jelaskan mengapa seri ini masih relevan hingga kini.
+  \item Mengapa terdapat polinomial untuk mengoreksi gaya dorong dan torsi terhadap bilangan Reynolds skala penuh untuk Seri Wageningen B, tetapi tidak untuk seri Gawn?
+  \item Untuk keperluan apakah seri propeler Newton--Rader dikenal?
+  \item Implementasikan polinomial Seri Wageningen B sebagai sebuah program (gunakan Python, Matlab, atau sejenisnya) sehingga Anda dapat menghitung dan memvisualisasikan karakteristik air terbuka propeler. Tabel berikut menyajikan sejumlah data uji:
+\end{enumerate}
+
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabular}{rcccccc}
+    \hline
+    \textbf{Propeler 1} & \multicolumn{6}{c}{$Z = 4,\; P/D = 0.7000,\; A_E/A_0 = 0.5500$} \\
+    \hline
+    $J$:       & 0.000000 & 0.200000 & 0.400000 & 0.600000 & 0.800000 & 1.000000 \\
+    $K_T$:     & 0.293034 & 0.235922 & 0.163956 & 0.080357 & $-0.011655$ & $-0.108858$ \\
+    $10K_Q$:   & 0.314941 & 0.265489 & 0.202513 & 0.125021 & 0.032021 & $-0.077478$ \\
+    \hline
+    \textbf{Propeler 2} & \multicolumn{6}{c}{$Z = 5,\; P/D = 0.7000,\; A_E/A_0 = 0.5500$} \\
+    \hline
+    $J$:       & 0.000000 & 0.200000 & 0.400000 & 0.600000 & 0.800000 & 1.000000 \\
+    $K_T$:     & 0.304817 & 0.247985 & 0.173682 & 0.084871 & $-0.015485$ & $-0.124422$ \\
+    $10K_Q$:   & 0.325948 & 0.279672 & 0.218642 & 0.138134 & 0.033421 & $-0.100223$ \\
+    \hline
+    \textbf{Propeler 3} & \multicolumn{6}{c}{$Z = 4,\; P/D = 0.9000,\; A_E/A_0 = 0.5500$} \\
+    \hline
+    $J$:       & 0.000000 & 0.200000 & 0.400000 & 0.600000 & 0.800000 & 1.000000 \\
+    $K_T$:     & 0.382545 & 0.327866 & 0.258221 & 0.176763 & 0.086647 & $-0.008971$ \\
+    $10K_Q$:   & 0.502623 & 0.442389 & 0.366125 & 0.273048 & 0.162376 & 0.033326 \\
+    \hline
+    \textbf{Propeler 4} & \multicolumn{6}{c}{$Z = 5,\; P/D = 0.9000,\; A_E/A_0 = 0.7000$} \\
+    \hline
+    $J$:       & 0.000000 & 0.200000 & 0.400000 & 0.600000 & 0.800000 & 1.000000 \\
+    $K_T$:     & 0.413463 & 0.353818 & 0.276834 & 0.186159 & 0.085442 & $-0.021668$ \\
+    $10K_Q$:   & 0.550275 & 0.483373 & 0.396737 & 0.290990 & 0.166755 & 0.024655 \\
+    \hline
+    \textbf{Propeler 5} & \multicolumn{6}{c}{$Z = 6,\; P/D = 1.0000,\; A_E/A_0 = 0.9500$} \\
+    \hline
+    $J$:       & 0.000000 & 0.200000 & 0.400000 & 0.600000 & 0.800000 & 1.000000 \\
+    $K_T$:     & 0.500113 & 0.434368 & 0.349707 & 0.250456 & 0.140944 & 0.025498 \\
+    $10K_Q$:   & 0.754051 & 0.666074 & 0.552772 & 0.420127 & 0.274123 & 0.120741 \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\end{document}

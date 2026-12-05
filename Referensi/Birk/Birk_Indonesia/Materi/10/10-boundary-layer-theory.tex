@@ -1,0 +1,367 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{10}
+\babSetup
+
+\setcounter{chapter}{9}
+\chapter{Teori Lapisan Batas}
+\hdrBab{10}
+
+Bab ini memperkenalkan persamaan-persamaan dasar teori lapisan batas, yang awalnya diusulkan oleh Ludwig Prandtl pada tahun 1904 (lihat Prandtl et al., 1989). Bersama tiga bab berikutnya, pembahasan ini merupakan uraian yang cukup ringkas mengenai topik yang kompleks ini, yang hingga kini masih menjadi subjek penelitian yang berkelanjutan. Teks paling komprehensif mengenai teori lapisan batas adalah buku karya Schlichting dan Gersten (2003). Hermann Schlichting (*1907 -- $\dagger$1982) adalah murid Ludwig Prandtl. Referensi bagus lainnya adalah buku karya Young (1989).
+
+Pertama-tama kita akan membahas beberapa fenomena yang berkaitan dengan lapisan batas, lalu kembali ke persamaan Navier-Stokes. Dengan membuat asumsi-asumsi tertentu mengenai kondisi aliran di dalam lapisan batas, kita akan menurunkan persamaan lapisan batas yang sebenarnya.
+
+\section*{Tujuan Pembelajaran}
+Pada akhir bab ini mahasiswa diharapkan mampu:
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item membahas konsep lapisan batas
+  \item menjelaskan perbedaan antara aliran lapisan batas laminar dan turbulen
+  \item menjelaskan separasi aliran
+  \item bekerja dengan persamaan tak berdimensi
+  \item menurunkan persamaan lapisan batas
+\end{itemize}
+
+\section{Lapisan Batas}
+\margintitle{Paradoks gaya viskos}
+Pada Subbab~7.2, kita telah menurunkan faktor-faktor tak berdimensi dalam NSE~(7.27) dan menghitungnya untuk sebuah kapal sepanjang 120~m. Faktor untuk gaya viskos sama dengan nilai kebalikan $1/\mathit{Re}$ dari bilangan Reynolds. Dalam contoh tersebut, faktor gaya viskos ini sekitar $10^{-10}$ kali lebih kecil dibandingkan faktor-faktor yang berkaitan dengan gaya lainnya, yang mendukung anggapan bahwa gaya viskos mungkin dapat diabaikan dalam hidrodinamika kapal. Namun, mengabaikan gaya viskos begitu saja menghasilkan prediksi tahanan yang jelas-jelas keliru.
+
+\margintitle{Lapisan batas}
+Ludwig Prandtl memecahkan dilema yang tampak ini dengan membagi aliran menjadi dua daerah:
+\begin{itemize}[leftmargin=1.8em, itemsep=4pt]
+  \item Suatu daerah yang dekat dengan benda yang kita sebut lapisan batas. Lapisan batas menyelimuti permukaan padat dan batas antara fluida yang tidak bercampur sempurna (seperti udara dan air). Di dalam lapisan tipis aliran ini, gaya viskos tidak dapat diabaikan, yaitu $(1/\mathit{Re})\,\mathbf{\Delta}^*\underline{v}^*$ merepresentasikan gaya yang cukup besar meskipun faktor pengalinya kecil.
+  \item Suatu aliran eksterior di luar lapisan batas di mana gaya viskos dapat diabaikan pada sebagian besar kasus praktis.
+\end{itemize}
+
+Sifat-sifat dasar lapisan batas dibahas di bawah ini.
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\columnwidth]{\subfix{figure/fig10-1-velocity-distribution}}
+  \caption{Sifat-sifat dasar distribusi kecepatan di dalam lapisan batas}
+  \label{fig:10-1}
+\end{figure}
+
+\subsection{Ketebalan lapisan batas}
+\margintitle{Definisi ketebalan lapisan batas}
+Gambar~\ref{fig:10-1} menunjukkan distribusi kecepatan di dekat permukaan benda. Demi kemudahan, kita mengasumsikan bahwa kelengkungan permukaan kecil dan sumbu-$x$ sejajar dengan dinding. Dengan bertambahnya jarak $y$ dari dinding, kecepatan tumbuh secara kontinu dari nol hingga mencapai kecepatan aliran eksterior $u_e$. Karena tidak ada patahan atau tekukan yang jelas pada distribusi kecepatan, sulit untuk menentukan di mana lapisan batas berakhir dan aliran eksterior dimulai. Dalam eksperimen, kita biasanya menandai tepi luar lapisan batas pada jarak dari dinding di mana kecepatan $u$ mencapai 99\% dari kecepatan aliran eksterior (Gambar~\ref{fig:10-1}). Jarak dari permukaan ke tepi luar tersebut disebut ketebalan lapisan batas $\delta$.
+
+\margintitle{Kondisi tanpa slip}
+Pada permukaan benda, molekul-molekul fluida menempel pada benda. Kita menyebut hal ini sebagai kondisi tanpa slip dalam teori lapisan batas. Asumsi ini telah diverifikasi dalam eksperimen melalui pengamatan dan pengukuran.
+
+\subsection{Aliran laminar dan turbulen}
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.65\columnwidth]{\subfix{figure/fig10-2-candle-transition}}
+  \caption{Transisi dari aliran laminar ke turbulen pada udara yang naik dari lilin yang menyala. Dimuat ulang atas izin Dr.~Gary S.~Settles, Floviz, Inc.}
+  \label{fig:10-2}
+\end{figure}
+
+\margintitle{Aliran laminar dan turbulen}
+Anda mungkin pernah mengamati asap rokok yang naik atau asap dari lilin yang baru saja padam. Asap tersebut membentuk pita yang halus hingga jarak tertentu di atas ujungnya, tetapi segera mulai berkelok-kelok lalu tampak pecah menjadi pusaran dan olakan yang kacau. Gambar~\ref{fig:10-2} memvisualisasikan aliran udara di atas lilin yang menyala. Kita melihat dengan jelas aliran yang lurus tepat di atas nyala api. Tampaknya aliran tersebut stabil dan tidak bergantung pada waktu. Kita menyebut aliran ini laminar, yang berasal dari kata Latin `lamina', yang berarti `lembaran tipis'. Setelah jarak yang pendek, aliran mulai berbelok ke kiri dan kanan sebelum menjadi sepenuhnya turbulen. Dalam aliran turbulen, partikel-partikel fluida menyimpang dari arah aliran umum dalam gerakan yang tampak acak, bahkan terkadang bergerak berlawanan dengan arah aliran umum untuk sesaat. Oleh karena itu, aliran turbulen terus berubah terhadap waktu. Namun, lebih sering kita memperlakukan aliran turbulen sebagai aliran tunak dengan memisahkan kecepatan yang bergantung waktu $\underline{v}(t)$ menjadi kecepatan rata-rata $\underline{\overline{v}}$ dan fluktuasi turbulen $\underline{v}'(t)$: $\underline{v}(t) = \underline{\overline{v}} + \underline{v}'(t)$. Untuk rinciannya lihat Bab~8.
+
+\margintitle{Aliran laminar}
+Aliran lapisan batas bersifat laminar hanya untuk bilangan Reynolds lokal yang kecil $\mathit{Re}_x < 500\,000$ (Fox dan McDonald, 1998). Bilangan Reynolds lokal $\mathit{Re}_x$ didasarkan pada posisi saat ini $x$, bukan pada panjang referensi tetap $L$.
+\begin{equation}
+  \mathit{Re}_x = \frac{u_e\,x}{\nu} \qquad \text{bilangan Reynolds lokal}
+  \label{eq:10-1}
+\end{equation}
+$\mathit{Re}_x$ berubah di sepanjang permukaan benda!
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig10-3-laminar-turbulent-flow}}
+  \caption{Karakteristik aliran lapisan batas laminar dan turbulen}
+  \label{fig:10-3}
+\end{figure}
+
+Pada lapisan batas laminar, aliran tampak tersusun rapi dalam lapisan-lapisan bertingkat (lihat Gambar~\ref{fig:10-3}(a)). Tidak terdapat pertukaran momentum dengan aliran eksterior maupun antar-lapisan tersebut.
+
+\margintitle{Transisi laminar-turbulen}
+Dalam kondisi ideal, suatu lapisan batas dapat tetap laminar melampaui $\mathit{Re}_x > 500\,000$. Namun, setiap aliran mengalami tingkat gangguan kecil yang bervariasi, yang disebut praturbulensi. Praturbulensi, kekasaran permukaan, atau penghalang pada permukaan dapat memicu lapisan batas bertransisi dari aliran laminar ke turbulen pada bilangan Reynolds yang lebih rendah. Dengan meningkatnya bilangan Reynolds lokal, aliran bertransisi dari laminar ke turbulen di suatu tempat dalam rentang $200\,000 < \mathit{Re}_x < 1\,000\,000$. Posisi pastinya bergantung pada besarnya praturbulensi, kekasaran permukaan, dan faktor-faktor lainnya.
+
+\margintitle{Aliran turbulen}
+Untuk bilangan Reynolds $\mathit{Re}_x > 500\,000$, lapisan batas biasanya diperlakukan sebagai aliran turbulen (lihat Gambar~\ref{fig:10-3}(b)). Dengan adanya turbulensi, fluktuasi pada kecepatan transversal $v$ -- meskipun secara keseluruhan kecil -- menjadi cukup besar untuk menyebabkan pertukaran momentum di dalam lapisan batas dan dengan aliran eksterior. Kecepatan transversal harus berkurang hingga mendekati nol di dekat dinding. Oleh karena itu, lapisan batas turbulen biasanya memiliki sublapisan laminar. Dalam literatur modern bagian ini disebut sublapisan viskos karena diatur oleh viskositas fluida.
+
+\margintitle{Ketebalan lapisan batas}
+Gambar~\ref{fig:10-4} mengilustrasikan perkembangan lapisan batas di atas pelat datar. Ketebalannya bernilai nol pada awal pelat dan terus bertambah ke arah ujung pelat. Perhatikan bahwa pada dasarnya kita melebih-lebihkan ketebalan dalam hampir semua gambar skematik lapisan batas agar dapat menunjukkan apa yang terjadi di dalamnya. Ketebalan lapisan batas di buritan kapal berada pada orde 1\% dari panjang kapal.
+
+\setcounter{figure}{3}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig10-4-flat-plate-boundary-layer}}
+  \caption{Perkembangan lapisan batas di sepanjang permukaan datar. Perhatikan bahwa batas luar lapisan batas bukanlah garis arus}
+  \label{fig:10-4}
+\end{figure}
+
+\margintitle{Laminar versus turbulen}
+Pada awalnya, aliran bersifat laminar di dalam lapisan batas. Rumus yang diberikan pada Gambar~\ref{fig:10-4} untuk ketebalan lapisan batas laminar $\delta_L$ mencerminkan solusi Blasius terhadap persamaan lapisan batas (Blasius, 1907). $\delta_L$ merupakan fungsi dari jarak dari tepi depan $x$ dan bilangan Reynolds lokal $\mathit{Re}_x$. Namun, dengan meningkatnya bilangan Reynolds lokal $\mathit{Re}_x$, lapisan batas menjadi tidak stabil dan bertransisi menjadi aliran turbulen. Lapisan batas menebal lebih cepat pada lapisan batas turbulen. Persamaan yang tercantum pada Gambar~\ref{fig:10-4} untuk ketebalan lapisan batas turbulen $\delta_T$ merupakan solusi pendekatan untuk bilangan Reynolds sedang ($\approx 10^7$). Persamaan ini mengabaikan bagian laminar awal dari lapisan batas.
+
+Garis transisi yang tepat sulit diprediksi karena bergantung tidak hanya pada bilangan Reynolds lokal, tetapi juga pada praturbulensi, kekasaran permukaan, dan bahkan bentuk tepi depan pelat. Praturbulensi yang rendah, permukaan yang halus, dan tepi depan yang membulat cenderung menunda transisi.
+
+Perbedaan antara lapisan batas laminar dan turbulen sangat penting dalam pengujian model kapal. Lapisan batas kapal skala penuh bersifat turbulen akibat tingginya bilangan Reynolds ($\mathit{Re} > 10^8$) pada aliran kapal. Perancang kapal harus memastikan bahwa lapisan batas pada model kapal juga bersifat turbulen. Jika tidak, pola aliran yang diamati pada model mungkin tidak sebanding dengan kapal skala penuh, sehingga hasil uji model menjadi hampir tidak berguna.
+
+\subsection{Separasi aliran}
+\margintitle{Separasi}
+Pada permukaan lengkung kita dapat menjumpai fitur aliran tambahan yang disebut separasi. Hal ini umum terjadi pada benda tumpul seperti bola. Lambung kapal yang dirancang dengan baik seharusnya tidak mengalami separasi aliran secara signifikan, terutama dengan propeler yang bekerja di buritan.
+
+Air menempel pada permukaan lambung. Oleh karena itu, kecepatan tangensial terhadap dinding menghilang di sana: $u(y = 0) = 0$. Akibat viskositas, fluida yang menempel pada dinding memperlambat partikel-partikel fluida yang berada dekat dengan dinding. Partikel-partikel tersebut, pada gilirannya, akan memperlambat partikel di sekitarnya. Dengan bertambahnya posisi $x$, zona partikel yang diperlambat meluas lebih jauh ke dalam aliran. Akibatnya, lapisan batas menebal. Turunan transversal $\partial u/\partial y$ yang semula positif menjadi berkurang (Gambar~\ref{fig:10-5}). Terutama di daerah di mana aliran eksterior melambat ($\partial u_e/\partial x < 0$), aliran yang dekat namun tidak tepat di dinding juga berhenti. Akhirnya, aliran mencapai titik separasi dengan $\partial u/\partial y = 0$. Lebih jauh ke hilir terbentuk daerah aliran terseparasi di mana arah aliran berbalik.
+
+\setcounter{figure}{4}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig10-5-flow-separation}}
+  \caption{Perkembangan profil kecepatan di dalam lapisan batas sepanjang permukaan lengkung dengan separasi aliran}
+  \label{fig:10-5}
+\end{figure}
+
+\margintitle{Pengaruh terhadap tahanan}
+Tegangan geser pada lapisan batas laminar lebih kecil dibandingkan tegangan geser pada lapisan batas turbulen. Akibatnya, tahanan gesek lebih rendah untuk lapisan batas laminar. Namun, lapisan batas laminar lebih rentan terhadap separasi aliran. Di dalam daerah aliran terseparasi, tekanan tidak terbangun kembali hingga mencapai tingkat seperti di haluan kapal, yang menyebabkan peningkatan signifikan pada tahanan tekanan viskos. Lapisan batas turbulen menahan separasi dengan lebih baik karena pertukaran momentum dengan aliran eksterior menggantikan energi yang hilang akibat gesekan. Dengan tertundanya separasi, tekanan terbangun kembali pada bagian permukaan lambung yang lebih luas. Akibatnya, tahanan viskos total untuk lapisan batas turbulen dengan sedikit atau tanpa separasi dalam banyak kasus lebih kecil daripada tahanan viskos total lapisan batas laminar.
+
+\section{Asumsi Penyederhanaan}
+\margintitle{Aliran dua dimensi}
+Aliran eksterior dan aliran lapisan batas harus memenuhi prinsip kekekalan massa dan momentum. Oleh karena itu, persamaan kontinuitas dan Navier-Stokes berlaku baik bagi lapisan batas maupun aliran eksterior. Untuk pembahasan lapisan batas ini, kita membatasi diri pada aliran dua dimensi, tak termampatkan pada bidang-$x$-$y$. Aliran dua dimensi secara sederhana berarti bahwa medan aliran yang sama diamati pada setiap bidang dengan koordinat $z$ konstan. Akibatnya, turunan dalam arah-$z$ menghilang dan vektor kecepatan menjadi $\underline{v} = (u, v)^T$.
+
+\margintitle{Aliran 2D tunak, tak termampatkan}
+Di sini kita mengasumsikan bahwa fluida tak termampatkan sehingga massa jenis $\rho$ konstan. Akibatnya, persamaan kontinuitas~(5.12) tereduksi menjadi syarat bahwa divergensi kecepatan bernilai nol:
+\begin{equation}
+  \underline{\nabla}^T \underline{v} = 0
+  \tag{7.1}
+\end{equation}
+Persamaan Navier-Stokes untuk aliran tak termampatkan dari fluida Newtonian dituliskan sebagai
+\begin{equation}
+  \frac{\partial \underline{v}}{\partial t} + \left(\underline{v}^T \underline{\nabla}\right)\underline{v} = \underline{f} - \frac{1}{\rho}\underline{\nabla}p + \nu\mathbf{\Delta}\underline{v}
+  \tag{7.12}
+\end{equation}
+Kita selanjutnya mengasumsikan bahwa aliran bersifat tunak, yang menghilangkan suku pertama dalam Persamaan~(7.12):
+\begin{equation}
+  \frac{\partial \underline{v}}{\partial t} = 0 \qquad \text{untuk aliran tunak}
+  \label{eq:10-2}
+\end{equation}
+
+Menuliskan kembali persamaan kontinuitas dan Navier-Stokes dalam komponen-komponennya untuk aliran dua dimensi, tak termampatkan, dan tunak menghasilkan:
+\begin{equation}
+  \begin{aligned}
+    \frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} &= 0 && \text{persamaan kontinuitas 2D} \\
+    u\frac{\partial u}{\partial x} + v\frac{\partial u}{\partial y} &= f_x - \frac{1}{\rho}\frac{\partial p}{\partial x} + \nu\mathbf{\Delta}u && \text{komponen-}x\text{ dari NSE 2D} \\
+    u\frac{\partial v}{\partial x} + v\frac{\partial v}{\partial y} &= f_y - \frac{1}{\rho}\frac{\partial p}{\partial y} + \nu\mathbf{\Delta}v && \text{komponen-}y\text{ dari NSE 2D}
+  \end{aligned}
+  \label{eq:10-3}
+\end{equation}
+Sayangnya, sistem persamaan diferensial parsial tak linear ini sangat sulit untuk diselesaikan.
+
+\margintitle{Persamaan kekekalan massa dan momentum 2D}
+Mengikuti gagasan Prandtl, kita akan mengeliminasi beberapa suku dalam Persamaan~\eqref{eq:10-3}. Untuk rinciannya lihat Schlichting dan Gersten (2003, Bab~7). Untuk menentukan suku mana yang kurang penting, kita harus menentukan besaran relatifnya. Hal ini paling baik dilakukan dengan mempelajari bentuk tak berdimensi yang setara dari Persamaan~\eqref{eq:10-3}. Laju aliran eksterior $u_e$, panjang benda $L$, percepatan gravitasi $g$, dan dua kali tekanan dinamik $\rho u_e^2$ berfungsi sebagai besaran referensi. Mengikuti proses yang diilustrasikan pada Subbab~7.2, kita memperoleh persamaan kekekalan massa dan momentum dua dimensi untuk aliran tunak dan tak termampatkan dalam bentuk tak berdimensi:
+\begin{equation}
+  \begin{aligned}
+    \frac{\partial u^*}{\partial x^*} + \frac{\partial v^*}{\partial y^*} &= 0 \\
+    u^*\frac{\partial u^*}{\partial x^*} + v^*\frac{\partial u^*}{\partial y^*} &= \frac{1}{\mathit{Fr}^2} f_x^* - \mathit{Eu}\frac{\partial p^*}{\partial x^*} + \frac{1}{\mathit{Re}}\left(\frac{\partial^2 u^*}{\partial x^{*2}} + \frac{\partial^2 u^*}{\partial y^{*2}}\right) \\
+    u^*\frac{\partial v^*}{\partial x^*} + v^*\frac{\partial v^*}{\partial y^*} &= \frac{1}{\mathit{Fr}^2} f_y^* - \mathit{Eu}\frac{\partial p^*}{\partial y^*} + \frac{1}{\mathit{Re}}\left(\frac{\partial^2 v^*}{\partial x^{*2}} + \frac{\partial^2 v^*}{\partial y^{*2}}\right)
+  \end{aligned}
+  \label{eq:10-4}
+\end{equation}
+
+\margintitle{Hubungan geometris}
+Koordinat longitudinal $x^* = x/L$ mengarah di sepanjang kontur benda, sedangkan koordinat transversal $y^* = y/L$ mengarah normal terhadap permukaan benda. Meskipun kita menggunakan koordinat Kartesius dalam persamaan tersebut, $x^*$ dan $y^*$ juga dapat dibaca sebagai koordinat kurvilinear yang lebih umum. Koordinat longitudinal $x$ bernilai antara nol hingga panjang referensi $L$. Akibatnya, koordinat tak berdimensi $x^*$ berkisar dari nol hingga satu. Kita mengatakan bahwa besaran koordinat tak berdimensi $x^*$ berorde satu.
+\begin{equation}
+  x^* \sim 1
+  \label{eq:10-5}
+\end{equation}
+Koordinat transversal $y^* = y/L$ tumbuh dari nol hingga ketebalan lapisan batas $\delta^* = \delta/L$. Kita menyimpulkan bahwa $y^*$ memiliki orde besaran yang sama dengan ketebalan lapisan batas $\delta^*$.
+\begin{equation}
+  y^* \sim \delta^*
+  \label{eq:10-6}
+\end{equation}
+
+\margintitle{Kecepatan longitudinal dan turunannya}
+Kecepatan longitudinal $u$ mencapai nilai $u_e$ di tepi luar lapisan batas. Akibatnya, kecepatan longitudinal tak berdimensi $u^* = u/u_e$ juga berorde satu.
+\begin{equation}
+  u^* \sim 1
+  \label{eq:10-7}
+\end{equation}
+Kita selanjutnya mengasumsikan bahwa besaran $u^*$ tetap berada pada orde yang sama di sepanjang benda. Hal ini menyiratkan bahwa turunan $\partial u^*/\partial x^*$ harus berorde satu pula:
+\begin{align}
+  u^* &\approx x^*\,\frac{\partial u^*}{\partial x^*} \label{eq:10-8} \\
+  \text{orde besaran} \quad \sim 1 &\approx \sim 1 \cdot 1 \notag
+\end{align}
+Jika tidak, kecepatan akan tumbuh melampaui besaran satu. Dalam praktiknya ini berarti permukaan benda berubah secara bertahap dan tidak memiliki sudut tajam. Dengan $\partial u^*/\partial x^*$ dan $x^*$ keduanya berorde satu, turunan orde kedua $\partial^2 u^*/\partial x^{*2}$ juga akan berorde satu.
+
+Turunan transversal dari kecepatan horizontal $\partial u^*/\partial y^*$ harus berorde $1/\delta^*$ agar kecepatan $u$ dapat tumbuh dari nol di dinding (kondisi tanpa slip) hingga mencapai nilai penuhnya di tepi luar lapisan batas:
+\begin{align}
+  u^* &\approx y^*\,\frac{\partial u^*}{\partial y^*} \label{eq:10-9} \\
+  \text{orde besaran} \quad \sim 1 &\approx \sim \delta^*\,\frac{1}{\delta^*} = 1 \notag
+\end{align}
+Kemudian, karena jarak transversal $y^*$ berorde $\delta^*$, turunan transversal orde kedua $\partial^2 u^*/\partial y^{*2}$ harus berorde $1/\delta^{*2}$:
+\begin{align}
+  \frac{\partial u^*}{\partial y^*} &\approx y^*\,\frac{\partial^2 u^*}{\partial y^{*2}} \label{eq:10-10} \\
+  \text{orde besaran} \quad \sim \frac{1}{\delta^*} &\approx \sim \delta^*\,\frac{1}{\delta^{*2}} = \frac{1}{\delta^*} \notag
+\end{align}
+
+\margintitle{Kecepatan transversal dan turunannya}
+Kecepatan transversal $v^*$ menghilang di dinding (tidak ada aliran menembus dinding). Dari persamaan kontinuitas tak berdimensi diperoleh bahwa $\partial u^*/\partial x^*$ dan $\partial v^*/\partial y^*$ harus memiliki orde besaran yang sama (satu).
+\begin{align}
+  \frac{\partial u^*}{\partial x^*} + \frac{\partial v^*}{\partial y^*} &= 0 \label{eq:10-11} \\
+  \sim 1 - \sim 1 &= 0 \notag
+\end{align}
+Dengan turunan dalam arah-$y^*$ berorde satu, kecepatan transversal $v^*$ akan memiliki orde yang sama dengan ketebalan lapisan batas tak berdimensi $\delta^* = \delta/L$.
+\begin{align}
+  v^* &\approx y^*\,\frac{\partial v^*}{\partial y^*} \label{eq:10-12} \\
+  \text{orde besaran} \quad \sim \delta^* &\approx \sim \delta^*\,1 = \delta^* \notag
+\end{align}
+Dengan $v^*$ berorde $\delta^*$ dan $x^*$ berorde satu, turunannya $\partial v^*/\partial x^*$ akan berorde $\delta^*$.
+\begin{align}
+  v^* &\approx x^*\,\frac{\partial v^*}{\partial x^*} \label{eq:10-13} \\
+  \text{orde besaran} \quad \sim \delta^* &\approx \sim 1\;\delta^* = \delta^* \notag
+\end{align}
+Turunan orde keduanya $\partial^2 v^*/\partial x^{*2}$ juga akan berorde $\delta^*$:
+\begin{align}
+  \frac{\partial v^*}{\partial x^*} &\approx x^*\,\frac{\partial^2 v^*}{\partial x^{*2}} \label{eq:10-14} \\
+  \text{orde besaran} \quad \sim \delta^* &\approx \sim 1\;\delta^* = \delta^* \notag
+\end{align}
+
+\margintitle{Besaran relatif suku-suku}
+Sekarang, setelah Anda cukup dibuat bingung, mari kita tulis ulang terlebih dahulu Persamaan~\eqref{eq:10-4} untuk kekekalan momentum longitudinal dan catat di bawah setiap suku orde besaran yang telah kita temukan pada paragraf di atas.
+\begin{align}
+  u^*\frac{\partial u^*}{\partial x^*} + v^*\frac{\partial u^*}{\partial y^*} &= \frac{1}{\mathit{Fr}^2}\,f_x^* - \mathit{Eu}\,\frac{\partial p^*}{\partial x^*} + \frac{1}{\mathit{Re}}\left(\frac{\partial^2 u^*}{\partial x^{*2}} + \frac{\partial^2 u^*}{\partial y^{*2}}\right) \label{eq:10-15} \\
+  \sim 1 \cdot 1 + \delta^*\,\frac{1}{\delta^*} &\approx \sim 0 \phantom{\,f_x^*} - 1 \phantom{\,\frac{\partial p^*}{\partial x^*}} + \delta^{*2}\left(1 + \frac{1}{\delta^{*2}}\right) \notag
+\end{align}
+Jelas terlihat bahwa ruas kiri yang merepresentasikan komponen-$x$ dari gaya inersia berorde satu. Ruas kanan Persamaan~\eqref{eq:10-15} setara dengan jumlah gaya eksternal dalam arah-$x$.
+
+Kita mengetahui dari pengamatan bahwa ketebalan lapisan batas kecil dibandingkan panjang benda, yaitu $\delta \ll L$ atau $\delta^* \ll 1$. Oleh karena itu, suku kedua mendominasi suku pertama di dalam tanda kurung pada ruas kanan:
+\[
+  \frac{1}{\delta^{*2}} \gg 1
+\]
+Namun, komponen gaya eksternal tidak boleh lebih besar dari orde satu. Jika tidak, kesamaan tidak dapat dipertahankan dalam Persamaan~\eqref{eq:10-15}. Akibatnya, kebalikan dari bilangan Reynolds harus bernilai kecil untuk mereduksi gaya viskos menjadi berorde satu.
+\begin{equation}
+  \frac{1}{\mathit{Re}} \sim \delta^{*2} \qquad \text{atau} \qquad \delta^* \sim \frac{1}{\sqrt{\mathit{Re}}}
+  \label{eq:10-16}
+\end{equation}
+Sebaliknya, ketebalan lapisan batas tak berdimensi berbanding lurus dengan akar kuadrat dari kebalikan bilangan Reynolds. Kita akan kembali ke kesimpulan penting ini. Perhatikan bahwa untuk kasus limit $\mathit{Re} \to \infty$, lapisan batas menghilang karena $\lim_{\mathit{Re}\to\infty} \delta = 0$. Hal ini berlaku untuk fluida hipotetis yang tak viskos.
+
+Sebelum menyederhanakan persamaan ini, kita ulangi proses tersebut untuk komponen-$y$ dari persamaan kekekalan momentum, dengan mengasumsikan hubungan yang sama antara bilangan Reynolds dan ketebalan lapisan batas.
+\begin{align}
+  u^*\frac{\partial v^*}{\partial x^*} + v^*\frac{\partial v^*}{\partial y^*} &= \frac{1}{\mathit{Fr}^2}\,f_y^* - \mathit{Eu}\,\frac{\partial p^*}{\partial y^*} + \frac{1}{\mathit{Re}}\left(\frac{\partial^2 v^*}{\partial x^{*2}} + \frac{\partial^2 v^*}{\partial y^{*2}}\right) \label{eq:10-17} \\
+  \sim 1\;\delta^* + \delta^*\;1 &\approx \sim 0 \phantom{\,f_y^*} - 1 \phantom{\,\frac{\partial p^*}{\partial y^*}} + \delta^{*2}\left(\delta^* + \frac{1}{\delta^*}\right) \notag
+\end{align}
+Sekali lagi, gaya inersia dan gaya viskos memiliki orde besaran yang sama. Namun, komponen-$y$ berorde $\delta^* \ll 1$, yang menjadikannya jauh lebih kecil dibandingkan komponen arah-$x$.
+
+\margintitle{Asumsi teori lapisan batas}
+Berdasarkan pengamatan-pengamatan tersebut, Prandtl merumuskan asumsi-asumsi dasar teori lapisan batas:
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=4pt]
+  \item \margintitle{Lapisan batas harus tipis}
+  Lapisan batas bersifat tipis, yaitu
+  \begin{equation}
+    \delta \ll x \le L
+    \label{eq:10-18}
+  \end{equation}
+
+  \item \margintitle{Kondisi tanpa slip}
+  Fluida menempel pada dinding, yaitu
+  \begin{equation}
+    u = 0 \qquad \text{untuk } y = 0, \text{ kondisi tanpa slip}
+    \label{eq:10-19}
+  \end{equation}
+
+  \item Laju aliran berubah dengan cepat melintasi lapisan batas dari 0 di dinding (kondisi tanpa slip~\eqref{eq:10-19}) hingga mencapai laju aliran eksterior pada ketebalan lapisan batas $\delta$. Ini berarti turunan laju aliran dalam arah normal terhadap dinding bernilai besar.
+  \begin{equation}
+    \frac{\partial u}{\partial y} \sim \frac{u_e}{\delta} \qquad \text{bernilai besar}
+    \label{eq:10-20}
+  \end{equation}
+
+  \item \margintitle{Kemiringan dan kelengkungan benda kecil}
+  Laju aliran berubah perlahan di sepanjang $x$ sehingga
+  \begin{equation}
+    \frac{\partial u}{\partial x} \sim \frac{u_e}{L} \qquad \text{bernilai sedang}
+    \label{eq:10-21}
+  \end{equation}
+
+  \item Turunan orde kedua $u$ terhadap $x$ dapat diabaikan dibandingkan turunan orde keduanya terhadap $y$:
+  \begin{equation}
+    \frac{\partial^2 u}{\partial x^2} \ll \frac{\partial^2 u}{\partial y^2}
+    \label{eq:10-22}
+  \end{equation}
+
+  \item Kecepatan transversal $v$ dan turunannya terhadap $x$ bernilai kecil di dalam lapisan batas
+  \begin{equation}
+    v \sim u_e\frac{\delta}{L} \qquad\quad \frac{\partial v}{\partial x} \sim u_e\frac{\delta}{L^2} \qquad\quad \frac{\partial^2 v}{\partial x^2} \sim u_e\frac{\delta}{L^3}
+    \label{eq:10-23}
+  \end{equation}
+
+  \item Turunan terhadap $y$ dari kecepatan transversal bernilai sedang hingga besar:
+  \begin{equation}
+    \frac{\partial v}{\partial y} \sim \frac{u_e}{L} \qquad \text{dan} \qquad \frac{\partial^2 v}{\partial y^2} \sim \frac{u_e}{L\delta}
+    \label{eq:10-24}
+  \end{equation}
+
+  \item \margintitle{Gaya badan akan diabaikan}
+  Selain itu, kita akan mengabaikan pengaruh gravitasi terhadap aliran lapisan batas. Di dalam volume atur yang terisi penuh oleh fluida tak termampatkan, gaya gravitasi dan gaya hidrostatik berada dalam kesetimbangan. Ketika kita menghilangkan gaya gravitasi dalam Persamaan~\eqref{eq:10-3}, tekanan $p$ dipahami sebagai tekanan dinamik saja.
+\end{enumerate}
+
+Pada subbab berikutnya, asumsi-asumsi teori lapisan batas digunakan untuk menurunkan persamaan lapisan batas yang telah disederhanakan.
+
+\section{Persamaan Lapisan Batas}
+\margintitle{Aliran dua dimensi}
+Kita mulai kembali dengan persamaan kontinuitas dua dimensi dan persamaan Navier-Stokes untuk aliran tunak dan tak termampatkan pada Persamaan~\eqref{eq:10-3}. Gaya badan $f_x$ dan $f_y$ dihilangkan berdasarkan fakta bahwa gaya gravitasi merupakan satu-satunya gaya badan yang berpengaruh dan dapat diabaikan menurut asumsi No.~8. Beberapa suku diberi anotasi untuk menunjukkan apakah suku tersebut kecil atau sangat kecil berdasarkan asumsi teori lapisan batas di atas.
+\begin{equation}
+  \begin{aligned}
+    \frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} &= 0 \qquad \text{persamaan kontinuitas 2D} \\[6pt]
+    u\frac{\partial u}{\partial x} + v\frac{\partial u}{\partial y} &= -\frac{1}{\rho}\frac{\partial p}{\partial x} + \nu\,\tikz[baseline=(X.base)]{\node[inner sep=1pt](X){$\displaystyle\frac{\partial^2 u}{\partial x^2}$};\draw[->](X.south west)--(X.north east) node[above right, inner sep=1pt, font=\scriptsize]{sangat kecil};} + \nu\frac{\partial^2 u}{\partial y^2} \\[8pt]
+    \tikz[baseline=(X.base)]{\node[inner sep=1pt](X){$\displaystyle u\frac{\partial v}{\partial x}$};\draw[->](X.south west)--(X.north east) node[above right, inner sep=1pt, font=\scriptsize]{kecil};} + \tikz[baseline=(X.base)]{\node[inner sep=1pt](X){$\displaystyle v\frac{\partial v}{\partial y}$};\draw[->](X.south west)--(X.north east) node[above right, inner sep=1pt, font=\scriptsize]{kecil};} &= -\frac{1}{\rho}\frac{\partial p}{\partial y} + \nu\,\tikz[baseline=(X.base)]{\node[inner sep=1pt](X){$\displaystyle\frac{\partial^2 v}{\partial x^2}$};\draw[->](X.south west)--(X.north east) node[above right, inner sep=1pt, font=\scriptsize]{sangat kecil};} + \nu\,\tikz[baseline=(X.base)]{\node[inner sep=1pt](X){$\displaystyle\frac{\partial^2 v}{\partial y^2}$};\draw[->](X.south west)--(X.north east) node[above right, inner sep=1pt, font=\scriptsize]{kecil};}
+  \end{aligned}
+  \label{eq:10-25}
+\end{equation}
+
+\margintitle{Persamaan lapisan batas 2D}
+Akhirnya, dengan menghilangkan semua suku yang berlabel `sangat kecil' atau `kecil', kita memperoleh persamaan lapisan batas dua dimensi
+\begin{align}
+  \frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} &= 0 \qquad \text{persamaan kontinuitas 2D} \label{eq:10-26} \\
+  u\frac{\partial u}{\partial x} + v\frac{\partial u}{\partial y} &= -\frac{1}{\rho}\frac{\partial p}{\partial x} + \nu\frac{\partial^2 u}{\partial y^2} \label{eq:10-27} \\
+  0 &= -\frac{1}{\rho}\frac{\partial p}{\partial y} \label{eq:10-28}
+\end{align}
+Sistem persamaan diferensial parsial terkopel ini jauh lebih tidak kompleks dibandingkan persamaan Navier-Stokes semula pada Persamaan~\eqref{eq:10-3}. Namun, sistem ini masih bersifat tak linear akibat suku-suku konveksi di ruas kiri Persamaan~\eqref{eq:10-27} untuk kekekalan momentum. Solusi analitik belum diketahui untuk kasus umum, tetapi sistem persamaan ini dapat diintegrasikan secara numerik. Schlichting dan Gersten (2003, Bab~23) memberikan gambaran umum dan rincian lebih lanjut dapat ditemukan dalam Krause (1967).
+
+Blasius (1907) menyelesaikan persamaan tersebut melalui transformasi dan ekspansi deret untuk kasus pelat datar. Versi bahasa Inggris dari tulisannya dapat ditemukan dalam Blasius (1950). Kita akan mempelajari kasus pelat datar pada Bab~12.
+
+\margintitle{Tekanan konstan melintasi lapisan batas tipis}
+Namun, tanpa benar-benar menyelesaikan Persamaan~\eqref{eq:10-26} hingga~\eqref{eq:10-28}, kita sudah dapat menarik satu kesimpulan penting. Perhatikan baik-baik komponen-$y$ dari persamaan kekekalan momentum pada Persamaan~\eqref{eq:10-28}! Persamaan ini menyatakan bahwa turunan tekanan menghilang di sepanjang ketebalan lapisan batas:
+\begin{equation}
+  0 = \frac{\partial p}{\partial y} \qquad \text{atau} \qquad p(y) = \text{konst.} \quad \text{melintasi lapisan batas}
+  \label{eq:10-29}
+\end{equation}
+Dengan kata lain, tekanan tidak berubah melintasi lapisan batas. Akibatnya, tekanan dari aliran eksterior juga akan bekerja pada permukaan benda.
+
+Kesimpulan ini penting karena memungkinkan kita menurunkan gaya tekanan dari solusi aliran eksterior, yang dapat kita hitung dengan mengabaikan efek viskos. Hal ini tetap jauh dari sederhana dan kita akan membahas beberapa dasarnya nanti. Tentu saja, Anda harus ingat bahwa pendekatan ini hanya akan memberikan hasil yang berguna selama lapisan batas bersifat tipis.
+
+Selanjutnya, kita akan menerapkan prinsip kekekalan massa dan momentum pada sepotong lapisan batas untuk mempelajari hubungan antara kecepatan aliran yang diatur oleh Persamaan~\eqref{eq:10-26}--\eqref{eq:10-28} dan tegangan geser yang bekerja pada dinding. Mengetahui tegangan geser akan memungkinkan kita menghitung tahanan gesek.
+
+\subsection*{Daftar Pustaka}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Blasius, H. (1907). \textit{Grenzschichten in Fl\"ussigkeiten mit kleiner Reibung}. PhD thesis, Universit\"at G\"ottingen.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Blasius, H. (1950). The boundary layers in fluids with little friction. Technical Report TM-1256, National Advisory Committee for Aeronautics (NACA). Translation of Blasius (1908). Grenzschichten in Fl\"ussigkeiten mit kleiner Reibung. \textit{Zeitschrift f\"ur Mathematik und Physik}, 56(2):1--37.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Fox, R. and McDonald, A. (1998). \textit{Introduction to Fluid Mechanics}. John Wiley \& Sons, New York, NY.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Krause, E. (1967). Numerical solution of the boundary-layer equations. \textit{AIAA Journal}, 5(7):1231--1237. doi: 10.2514/3.4176.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Prandtl, L., Oswatitsch, K., and Wieghardt, K. (1989). \textit{F\"uhrer durch die Str\"omungslehre}. Friedrich Vieweg \& Sohn, Braunschweig/Wiesbaden, ninth edition. Verbesserte und erweiterte Auflage.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Schlichting, H. and Gersten, K. (2003). \textit{Boundary-layer theory}. Springer-Verlag, Berlin, Heidelberg, New York, eigth edition. Corrected printing.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Young, A. (1989). \textit{Boundary layers}. AIAA Education Series. American Institute of Aeronautics and Astronautics (AIAA), Washington, DC.\par}
+
+\section*{Soal Belajar Mandiri}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Bagaimana batas luar lapisan batas ditentukan dalam eksperimen?
+  \item Bahaslah perbedaan antara lapisan batas laminar dan turbulen serta pengaruhnya terhadap tahanan.
+  \item Apa yang mencirikan titik separasi?
+  \item Ringkaslah asumsi-asumsi teori lapisan batas.
+  \item Jelaskan dalam kondisi apa dan mengapa kita dapat mengasumsikan bahwa tekanan bersifat konstan melintasi lapisan batas.
+\end{enumerate}
+
+\end{document}

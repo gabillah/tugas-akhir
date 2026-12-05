@@ -1,0 +1,501 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{39}
+\babSetup
+
+\setcounter{chapter}{38}
+\chapter{Thin Foil Theory -- Lifting Flow Properties}
+\hdrBab{39}
+
+With the coefficients $A_n$ ($n = 0, 1, 2, \dots$) known, the vortex strength may be computed with Equation~(38.17) at all points along the chord of a foil. That in turn defines the disturbance potential $\phi_{23}$ for the lifting flow. We are most interested in the lift force acting on the foil. This chapter exploits the solutions of the thin foil boundary value problems to define and quantify important lifting foil properties.
+
+\section*{Learning Objectives}
+At the end of this chapter students will be able to:
+\begin{itemize}
+  \item understand pressure distributions and shock free entry
+  \item compute lift coefficients
+  \item compute the ideal angle of attack
+\end{itemize}
+
+\section{Lift Force and Lift Coefficient}
+\margintitle{Linearized Bernoulli equation}
+In our discussion of the flow over a symmetric thin foil (see Section~37.2), we derived the pressure difference between local pressure $p$ and the reference $p_0$ from a linearized Bernoulli equation.
+\begin{equation}
+  p - p_0 = \rho\, v_0 \frac{\partial \phi_1}{\partial x} \qquad \text{displacement flow}
+  \tag{37.20}
+\end{equation}
+Following the same arguments that led to Equation~(37.20), it may be concluded that, in the lifting flow problem, the pressure difference is a function of the horizontal disturbance velocity $\partial \phi_{23}/\partial x$.
+\begin{equation}
+  p - p_0 = \rho\, v_0 \frac{\partial \phi_{23}}{\partial x} \qquad \text{lifting flow}
+  \label{eq:39-1}
+\end{equation}
+
+\margintitle{Pressure over the foil contour}
+Within the limits of thin foil theory, the horizontal velocity $u_{23}$ induced on the foil is equal to half the vortex strength.
+\begin{equation}
+  u_{23}^{\pm}(x, y = \pm 0) = \frac{\partial \phi_{23}}{\partial x} = \mp \frac{\gamma(x)}{2} \qquad \text{for } x \in [-c/2, c/2]
+  \tag{38.11}
+\end{equation}
+Based on this result, the pressure on upper and lower foil surface is derived from Equation~(\ref{eq:39-1})
+\begin{align}
+  p^+ - p_0 &= -\rho\, v_0 \frac{\gamma}{2} && \text{for } y = +0 \label{eq:39-2} \\
+  p^- - p_0 &= +\rho\, v_0 \frac{\gamma}{2} && \text{for } y = -0 \label{eq:39-3}
+\end{align}
+The difference in pressure between the lower and upper sides becomes
+\begin{equation}
+  \Delta p = p^- - p^+ = +\rho\, v_0\, \gamma \qquad \text{for } y = 0
+  \label{eq:39-4}
+\end{equation}
+
+\margintitle{Pressure coefficients}
+A division of the equations above by the dynamic pressure yields the pressure coefficients for upper and lower foil side as well as the pressure difference.
+\begin{align}
+  C_p^+ &= \frac{p^+ - p_0}{\dfrac{1}{2}\rho\, v_0^2} = -\frac{\gamma}{v_0} && \text{for } y = +0 \label{eq:39-5} \\
+  C_p^- &= \frac{p^- - p_0}{\dfrac{1}{2}\rho\, v_0^2} = +\frac{\gamma}{v_0} && \text{for } y = -0 \label{eq:39-6} \\
+  \Delta C_p &= C_p^- - C_p^+ = +2\frac{\gamma}{v_0} && \text{for } y = 0 \label{eq:39-7}
+\end{align}
+
+\margintitle{Lift force from pressure}
+Integrating the pressure difference along the foil yields the lift force.
+\begin{equation}
+  \underline{F}_p = \int_{-c/2}^{c/2} \Delta p\, \underline{n}\, \mathrm{d}\xi
+  \label{eq:39-8}
+\end{equation}
+The normal vector $\underline{n}$ is derived from the slope of the camber line (see Figure~36.8).
+\begin{equation}
+  \underline{n} = \frac{1}{\sqrt{1 + \left(\dfrac{\mathrm{d}f_m}{\mathrm{d}x}\right)^2}} \begin{pmatrix} -\dfrac{\mathrm{d}f_m}{\mathrm{d}x} \\[8pt] 1 \end{pmatrix}
+  \label{eq:39-9}
+\end{equation}
+
+\margintitle{Force on flat plate}
+Consider the case of a flat plate. Its camber is zero and the normal vector simplifies to $\underline{n} = (0, 1)^T$. The $x$-component of the pressure force vanishes, and the $y$-component is perpendicular to the plate.
+\begin{equation}
+  F_y = \int_{-c/2}^{c/2} \Delta p\, \mathrm{d}\xi
+  \label{eq:39-10}
+\end{equation}
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig39-1-leading-edge-suction}}
+  \caption{The effect of leading edge suction for a thin plate at angle of attack $\alpha$}
+  \label{fig:39-1}
+\end{figure}
+
+Introducing Equation~(\ref{eq:39-4}) yields
+\begin{equation}
+  F_y = \rho\, v_0 \int_{-c/2}^{c/2} \gamma(\xi)\, \mathrm{d}\xi
+  \label{eq:39-11}
+\end{equation}
+If the plate operates at angle of attack $\alpha$, we find a lift force $\mathrm{d}\tilde{L}$ perpendicular to the onflow and a drag force $\mathrm{d}\tilde{D}$ parallel to the onflow $v_0$.
+\begin{align}
+  \tilde{D} &= F_y \sin(\alpha) \label{eq:39-12} \\
+  \tilde{L} &= F_y \cos(\alpha) \label{eq:39-13}
+\end{align}
+
+\margintitle{Leading edge suction}
+This appears to be in contradiction to Kutta-Joukowsky's lift theorem. For inviscid flow, we expect the drag force to vanish, and the lift force is supposed to be perpendicular to the onflow. However, we derived a pressure force~(\ref{eq:39-11}) which acts perpendicular to the plate. Something is obviously amiss. Either Kutta-Joukowsky's lift theorem does not apply, or our pressure integration is missing a component of the force. At first glance, you could argue that there cannot be a pressure force along the infinitely thin plate edge because there is no area with normal vector along the edge for the pressure to act on. This argument, however, is flawed. Study the top left graph in Figure~38.2! The vortex strength $\gamma$ becomes infinite at the leading edge ($\varphi = 0$), if the series coefficient $A_0$ is nonzero. An infinite vortex strength results in an infinite pressure difference $\Delta p \longrightarrow \infty$ at the leading edge (Figure~\ref{fig:39-1}). An infinitely small area multiplied by an infinitely large pressure may create a finite force $F_{\text{l.e.s}}$, which acts along the plate and completely compensates for the apparent drag force $\tilde{D}$. This effect is known as leading edge suction. The actual leading edge suction force $F_{\text{l.e.s}}$ may be computed with conformal mapping. This is beyond the scope of this book, but the interested reader may find this in standard aerodynamics texts like Katz and Plotkin (2001).
+
+\margintitle{Lift force}
+Considering the corrective leading edge suction force, the lift force (perpendicular to onflow) is equal to the transverse pressure force $F_y$.
+\begin{equation}
+  L = \rho\, v_0 \int_{-c/2}^{c/2} \gamma(\xi)\, \mathrm{d}\xi
+  \label{eq:39-14}
+\end{equation}
+This in turn must correspond to Kutta-Joukowsky's lift theorem~(15.14).
+\begin{equation}
+  L = \rho\, v_0\, \Gamma
+  \label{eq:39-15}
+\end{equation}
+
+\margintitle{Circulation}
+A comparison of Equations~(\ref{eq:39-14}) and~(\ref{eq:39-15}) leads to the connection between circulation $\Gamma$ and vortex strength $\gamma$:
+\begin{equation}
+  \Gamma = \int_{-c/2}^{c/2} \gamma(\xi)\, \mathrm{d}\xi
+  \label{eq:39-16}
+\end{equation}
+In Chapter~38 we expressed the vortex distribution as a Glauert series and linked the series coefficients to the foil geometry. We replace the integration variable $\xi$ in Equation~(\ref{eq:39-16}) with $\varphi$~(37.28), adjust the integration limits according to Equation~(38.19), and substitute the series expansion~(38.17) for the vortex strength $\gamma(\xi)$.
+\begin{align*}
+  \Gamma &= \int_0^\pi \gamma(\varphi) \frac{c}{2} \sin(\varphi)\, \mathrm{d}\varphi \\
+  &= \int_0^\pi \left[ A_0 \frac{1 + \cos(\varphi)}{\sin(\varphi)} + \sum_{n=1}^{\infty} A_n \sin(n\varphi) \right] \sin(\varphi)\mathrm{d}\varphi
+\end{align*}
+Next, the integral is split into parts.
+\[
+  \Gamma = c\, v_0\, A_0 \int_0^\pi \left[ 1 + \cos(\varphi) \right] \mathrm{d}\varphi + c\, v_0 \sum_{n=1}^{\infty} A_n \int_0^\pi \sin(n\varphi) \sin(\varphi)\mathrm{d}\varphi
+\]
+The remaining integrals are of standard form and yield the following results:
+\begin{gather}
+  \int_0^\pi \left[ 1 + \cos(\varphi) \right] \mathrm{d}\varphi = \pi \label{eq:39-17} \\
+  \int_0^\pi \sin(n\varphi) \sin(\varphi)\mathrm{d}\varphi = \begin{cases} \dfrac{\pi}{2} & \text{for } n = 1 \\[8pt] 0 & \text{for } n \neq 1 \end{cases} \label{eq:39-18}
+\end{gather}
+Because all integrals vanish for $n > 1$, only the first two terms of the series expansion remain.
+\begin{equation}
+  \Gamma = c\, v_0\, A_0\, \pi + c\, v_0\, A_1 \frac{\pi}{2} = c\, v_0\, \pi \left[ A_0 + \frac{A_1}{2} \right]
+  \label{eq:39-19}
+\end{equation}
+
+\margintitle{Lift coefficient}
+As a consequence, Kutta-Joukowsky's lift theorem~(\ref{eq:39-15}) yields a lift force which depends on the coefficients $A_0$ and $A_1$ only.
+\begin{equation}
+  L = \pi\, \rho\, c\, v_0^2 \left[ A_0 + \frac{A_1}{2} \right]
+  \label{eq:39-20}
+\end{equation}
+The dimensionless section lift coefficient $C_l$ follows suit:
+\begin{equation}
+  C_l = \frac{L}{\dfrac{1}{2}\rho\, v_0^2\, c} = 2\pi \left[ A_0 + \frac{A_1}{2} \right]
+  \label{eq:39-21}
+\end{equation}
+We recapture the series coefficients $A_0$ and $A_1$ from Equations~(38.36) and~(38.38).
+\begin{equation}
+  A_0 = \alpha + \frac{1}{\pi} \int_0^\pi \frac{\mathrm{d}f_m}{\mathrm{d}x}\, \mathrm{d}\theta \qquad\qquad A_1 = -\frac{2}{\pi} \int_0^\pi \frac{\mathrm{d}f_m}{\mathrm{d}x} \cos(\theta)\, \mathrm{d}\theta
+  \label{eq:39-22}
+\end{equation}
+Inserting them into the equation for the lift coefficient, splits $C_l$ into two distinct parts, as we would expect considering our body boundary condition~(38.4).
+\begin{equation}
+  C_l = \underbrace{2\pi\, \alpha}_{\text{contribution of flat plate at angle }\alpha} + \underbrace{2\pi \left( \frac{1}{\pi} \int_0^\pi \frac{\mathrm{d}f_m}{\mathrm{d}x} \left[ 1 - \cos(\theta) \right] \mathrm{d}\theta \right)}_{\text{contribution of camber line}}
+  \label{eq:39-23}
+\end{equation}
+\begin{itemize}
+  \item The first term represents the lift coefficient of a flat plate at angle of attack $\alpha$.
+  \begin{equation}
+    C_l = 2\pi\, \alpha \qquad \text{flat plate}
+    \label{eq:39-24}
+  \end{equation}
+  The slope of the camber is zero for a flat plate and, as a consequence, the second term vanishes. The exact lift coefficient derived from conformal mapping is $C_{l_{\text{c.m.}}} = 2\pi \sin(\alpha)$. Equation~(\ref{eq:39-24}) is equivalent to the exact result for small angles of attack for which $\sin(\alpha) \approx \alpha$.
+  \item The second term in Equation~(\ref{eq:39-23}) captures the effect of camber. Obviously, a cambered foil may produce a lift force even if it operates at zero angle of attack.
+\end{itemize}
+Note that the overall slope of the lift coefficient curve is $2\pi$ for thin foils. Beware that the angle of attack in these formulas has to be entered in radians rather than in degrees!
+
+\margintitle{Zero lift angle $\alpha_0$}
+The lift coefficient vanishes for the so called zero lift angle $\alpha_0$, i.e.\ $C_l(\alpha_0) = 0$. Setting $C_l = 0$ in Equation~(\ref{eq:39-23}) yields:
+\[
+  C_l = 0 = 2\pi\, \alpha_0 + 2\pi \left( \frac{1}{\pi} \int_0^\pi \frac{\mathrm{d}f_m}{\mathrm{d}x} \left[ 1 - \cos(\theta) \right] \mathrm{d}\theta \right)
+\]
+or
+\begin{equation}
+  \alpha_0 = -\frac{1}{\pi} \int_0^\pi \frac{\mathrm{d}f_m}{\mathrm{d}x} \left[ 1 - \cos(\theta) \right] \mathrm{d}\theta \qquad \text{zero lift angle}
+  \label{eq:39-25}
+\end{equation}
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig39-2-lift-coefficient}}
+  \caption{Section lift coefficient $C_l$ of thin, symmetric foil sections and a thin, cambered foil section with zero lift angle $\alpha_0 = -4$~degree}
+  \label{fig:39-2}
+\end{figure}
+
+Zero lift angles are negative for foil sections with positive camber.
+
+Figure~\ref{fig:39-2} pictures the lift coefficient as a function of the angle of attack. The results of thin foil theory hold up very well in practice as long as the foils are actually thin ($t_{\max}/c < 0.1$) and the angle of attack is small ($|\alpha| < 5$~deg). Thicker foils, however, have a slightly steeper slope for small angles of attack.
+
+\section{Moment and Center of Effort}
+Besides the lift force and lift coefficient, it is useful to know the center of effort for the lift force. It is important for balancing control surfaces like rudders or stabilizers and also affects the spindle moment of the blades in a controllable pitch propeller.
+
+\margintitle{Definition of Moment $M_z$}
+In general, a moment is a vector and computed by integration of the cross product of lever $\underline{r}$ and differential force vector $\mathrm{d}\underline{F}$.
+\begin{equation}
+  \underline{M} = \int_{-c/2}^{c/2} \underline{r} \times \mathrm{d}\underline{F}
+  \label{eq:39-26}
+\end{equation}
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig39-3-moment-definition}}
+  \caption{Definition of the moment $M_z$ created by the pressure force acting on a thin foil}
+  \label{fig:39-3}
+\end{figure}
+
+Our flow problem is two-dimensional and only a moment $M_z$ with axis normal to the $x$-$y$-plane exists (Figure~\ref{fig:39-3}).
+
+\margintitle{Resultant pressure force distribution}
+The differential pressure force $\mathrm{d}F_p^{\pm} = p^{\pm} \mathrm{d}\xi$ acts on upper and lower foil contours. However, in accordance with thin foil theory assumptions, we perform the integration along the tail--nose line from trailing edge to leading edge rather than integrating over the actual contour. The force acting at a position $\xi$ along the chord is a result of the pressure difference between lower and upper side:
+\begin{equation}
+  \mathrm{d}F_y = \mathrm{d}F_p^- - \mathrm{d}F_p^+ = \Delta p\, \mathrm{d}\xi
+  \label{eq:39-27}
+\end{equation}
+Its lever with respect to the $z$-axis is equal to $\xi$. Therefore, the moment $M_z$ becomes
+\begin{equation}
+  M_z = \int_{-c/2}^{c/2} \xi\, \mathrm{d}F_y = \int_{-c/2}^{c/2} \xi\, \Delta p\, \mathrm{d}\xi
+  \label{eq:39-28}
+\end{equation}
+Subsequently, the pressure difference is expressed with Equation~(\ref{eq:39-4}) in terms of the vortex strength $\gamma$. Again, the now familiar variable substitution $\xi \longrightarrow \varphi$~(37.28) is employed.
+\begin{align*}
+  M_z &= \rho\, v_0 \int_{-c/2}^{c/2} \xi\, \gamma(\xi)\, \mathrm{d}\xi \\
+  &= \rho\, v_0 \int_{\pi}^{0} \frac{c}{2} \cos(\varphi)\, \gamma(\varphi) \left[ -\frac{c}{2} \sin(\varphi) \right] \mathrm{d}\varphi
+\end{align*}
+Reversal of the integration limits eliminates the minus sign in the integrand.
+\begin{equation}
+  M_z = \rho\, v_0 \frac{c^2}{4} \int_0^\pi \gamma(\varphi) \sin(\varphi) \cos(\varphi)\, \mathrm{d}\varphi
+  \label{eq:39-29}
+\end{equation}
+
+\margintitle{Glauert's series}
+Finally, Glauert's series expansion~(38.17) is used to represent the vortex strength $\gamma(\varphi)$.
+\begin{equation}
+  M_z = \rho\, v_0^2 \frac{c^2}{2} \int_0^\pi \left[ A_0 \frac{1 + \cos(\varphi)}{\sin(\varphi)} + \sum_{n=1}^{\infty} A_n \sin(n\varphi) \right] \sin(\varphi) \cos(\varphi)\, \mathrm{d}\varphi
+  \label{eq:39-30}
+\end{equation}
+Separating the integrals yields:
+\begin{equation}
+  \begin{aligned}
+    M_z = \rho\, v_0^2 \frac{c^2}{2} \Bigg[ &A_0 \int_0^\pi \big(\cos(\varphi) + \cos^2(\varphi)\big)\, \mathrm{d}\varphi \\
+    &+ \sum_{n=1}^{\infty} A_n \int_0^\pi \sin(n\varphi) \sin(\varphi) \cos(\varphi)\, \mathrm{d}\varphi \Bigg]
+  \end{aligned}
+  \label{eq:39-31}
+\end{equation}
+
+\margintitle{Solving the first integral}
+Once more, we are left with a set of integrals involving products of trigonometric functions. The first integral is of a standard type.
+\begin{align}
+  \int_0^\pi \big(\cos(\varphi) + \cos^2(\varphi)\big)\, \mathrm{d}\varphi &= \big[-\sin(\varphi)\big]_0^\pi + \left[ \frac{\varphi}{2} + \frac{1}{4}\sin(2\varphi) \right]_0^\pi \nonumber \\
+  &= 0 - 0 + \frac{\pi}{2} - 0 = \frac{\pi}{2}
+  \label{eq:39-32}
+\end{align}
+
+\margintitle{Solving the second integral}
+For the second integral in Equation~(\ref{eq:39-31}), we exploit yet another identity for trigonometric functions.
+\begin{equation}
+  \sin(\varphi) \cos(\varphi) = \frac{1}{2} \sin(2\varphi)
+  \label{eq:39-33}
+\end{equation}
+Therefore
+\begin{equation}
+  \int_0^\pi \sin(n\varphi) \sin(\varphi) \cos(\varphi)\, \mathrm{d}\varphi = \frac{1}{2} \int_0^\pi \sin(n\varphi) \sin(2\varphi)\, \mathrm{d}\varphi
+  \label{eq:39-34}
+\end{equation}
+The integrand of the remaining integral on the right-hand side may be replaced by a generalization of the trigonometric identity in Equation~(38.25).
+\begin{equation}
+  \sin(n\varphi) \sin(k\varphi) = \frac{1}{2} \Big[ \cos\big((n - k)\varphi\big) - \cos\big((n + k)\varphi\big) \Big]
+  \label{eq:39-35}
+\end{equation}
+Keeping in mind that $k = 2$, the integral identity~(\ref{eq:39-35}) converts our integral~(\ref{eq:39-34}) into a difference of integrals:
+\begin{align}
+  \frac{1}{2} \int_0^\pi \sin(n\varphi) \sin(k\varphi)\, \mathrm{d}\varphi &= \frac{1}{4} \int_0^\pi \Big[ \cos\big((n - k)\varphi\big) - \cos\big((n + k)\varphi\big) \Big]\, \mathrm{d}\varphi \nonumber \\
+  &= \frac{1}{4} \int_0^\pi \cos\big((n - k)\varphi\big)\, \mathrm{d}\varphi - \frac{1}{4} \int_0^\pi \cos\big((n + k)\varphi\big)\, \mathrm{d}\varphi
+  \label{eq:39-36}
+\end{align}
+Two cases may occur:
+\begin{enumerate}
+  \item[(i)] For $k \neq n$ we set $k - n = m$. The definite integral of a cosine function vanishes with the limits $0$ to $\pi$.
+  \begin{equation}
+    \int_0^\pi \cos(m\varphi)\, \mathrm{d}\varphi = \left[ \frac{1}{m} \sin(m\varphi) \right]_0^\pi = 0
+    \label{eq:39-37}
+  \end{equation}
+  The same will be true for the second integral with $k + n = m$.
+  \item[(ii)] If $k = n$, the argument of the first integrand becomes the constant one.
+  \[
+    \cos\big((n - k)\varphi\big) = \cos(0) = 1 \qquad \text{for } n = k
+  \]
+  Therefore, the integral takes the value
+  \begin{equation}
+    \int_0^\pi \cos\big((n - k)\varphi\big)\, \mathrm{d}\varphi = \int_0^\pi 1\, \mathrm{d}\varphi = \big[\varphi\big]_0^\pi = \pi
+    \label{eq:39-38}
+  \end{equation}
+  For $k = n$ the second integral turns into
+  \begin{equation}
+    \int_0^\pi \cos\big((n + k)\varphi\big)\, \mathrm{d}\varphi = \int_0^\pi \cos(2n\varphi)\, \mathrm{d}\varphi = 0
+    \label{eq:39-39}
+  \end{equation}
+  which vanishes like the integral in Equation~(\ref{eq:39-37}).
+\end{enumerate}
+In summary, the first integral in Equation~(\ref{eq:39-31}) for the moment $M_z$ is equal to $\pi/2$~(\ref{eq:39-32}). The integrals in the sum over $n$ of Equation~(\ref{eq:39-31}) vanish except for the case $n = 2$. Based on the results~(\ref{eq:39-38}) and~(\ref{eq:39-37}), we get
+\begin{equation}
+  \int_0^\pi \sin(n\varphi) \sin(\varphi) \cos(\varphi)\, \mathrm{d}\varphi = \begin{cases} \dfrac{\pi}{4} & \text{for } n = 2 \\[8pt] 0 & \text{for } n \neq 2 \end{cases}
+  \label{eq:39-40}
+\end{equation}
+
+\margintitle{Result for moment $M_z$}
+Like in the case of the lift force, only two of the Glauert series coefficients are required to compute the moment $M_z$. The coefficient $A_0$ is known from the lift force. In addition, we need the coefficient $A_2$.
+\begin{equation}
+  M_z = \rho\, v_0^2 \frac{c^2}{2} \left[ \frac{\pi}{2} A_0 + \frac{\pi}{4} A_2 \right] = \pi\, \rho\, v_0^2 \frac{c^2}{2} \left[ A_0 + \frac{A_2}{2} \right]
+  \label{eq:39-41}
+\end{equation}
+
+\margintitle{Center of effort $x_l$}
+The pressure distribution responsible for the moment $M_z$ creates the lift $L$ as a resultant force. Based on the moment $M_z$, we may compute the center of effort $x_l$ for the lift force. Using Equation~(\ref{eq:39-20}) for the lift force and Equation~(\ref{eq:39-41}) for the moment, we obtain the coordinate
+\begin{equation}
+  x_l = \frac{M_z}{L} = \frac{\pi\, \rho\, v_0^2 \dfrac{c^2}{2} \left[ A_0 + \dfrac{A_2}{2} \right]}{\pi\, \rho\, c\, v_0^2 \left[ A_0 + \dfrac{A_1}{2} \right]} = \frac{c}{4} \frac{\left[ A_0 + \dfrac{A_2}{2} \right]}{\left[ A_0 + \dfrac{A_1}{2} \right]}
+  \label{eq:39-42}
+\end{equation}
+
+\margintitle{Center of effort for flat plate}
+For the special case of a flat plate, all coefficients $A_n = 0$ vanish for $n > 0$ because the derivative of the nonexisting camber is zero $\mathrm{d}f_m/\mathrm{d}x = 0$. Therefore, the center of effort is
+\begin{equation}
+  x_l = \frac{c}{4} \qquad \text{for a flat plate}
+  \label{eq:39-43}
+\end{equation}
+
+\setcounter{figure}{3}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig39-4-pressure-distribution-flat-plate}}
+  \caption{Pressure distribution for a flat plate at 2 degrees angle of attack}
+  \label{fig:39-4}
+\end{figure}
+
+The value is positive, which means the center of effort is upstream, halfway between origin and leading edge. Result~(\ref{eq:39-43}) also applies to thin symmetric foils which have a small, finite thickness, but no camber. With increasing thickness, the center of effort tends to move aft toward the origin at mid-chord.
+
+Thus, if you plan to use a small rudder engine, your shaft should be attached to the rudder at a quarter chord length from its leading edge. In practice, you might place the shaft a bit forward, closer to the leading edge. This will reduce possible vibrations, and the rudder will tend to return to midships if left alone.
+
+\section{Ideal Angle of Attack}
+\margintitle{Pressure distribution on flat plate}
+We continue to study the pressure distribution over a flat plate in more detail. Of the expansion series coefficients $A_0, A_1, A_2, \dots$, from Equations~(38.36) and~(38.38) only $A_0$ has a finite value, because the integrals over the slope of the camber line vanish.
+\begin{align}
+  A_0 &= \alpha + \frac{1}{\pi} \int_0^\pi \frac{\mathrm{d}f_m}{\mathrm{d}x}\, \mathrm{d}\theta = \alpha \nonumber \\
+  A_n &= -\frac{2}{\pi} \int_0^\pi \frac{\mathrm{d}f_m}{\mathrm{d}x} \cos(n\theta)\, \mathrm{d}\theta = 0 \qquad \text{for } n > 0
+  \label{eq:39-44}
+\end{align}
+The pressure coefficients for upper and lower side of the foil follow from Equations~(\ref{eq:39-5}) and~(\ref{eq:39-6}).
+\begin{align}
+  C_p^{\pm} = \mp \frac{\gamma}{v_0} &= \mp \frac{1}{v_0} 2v_0 \left[ A_0 \frac{1 + \cos(\varphi)}{\sin(\varphi)} + \sum_{n=1}^{\infty} A_n \sin(n\varphi) \right] \nonumber \\
+  &= \mp 2\,\alpha\, \frac{1 + \cos(\varphi)}{\sin(\varphi)}
+  \label{eq:39-45}
+\end{align}
+Figure~\ref{fig:39-4} shows the pressure coefficients of upper and lower foil contour for an angle of attack of 2~degrees along with the resulting dimensionless pressure difference $\Delta C_p$.
+\begin{equation}
+  \Delta C_p = C_p^- - C_p^+ = 4\,\alpha\, \frac{1 + \cos(\varphi)}{\sin(\varphi)}
+  \label{eq:39-46}
+\end{equation}
+With the help of the identity $\sin(\varphi) = \sqrt{1 - \cos^2(\varphi)}$ and the inverse of the variable substitution~(37.28) $\cos(\varphi) = 2x/c$, we express $\Delta C_p$ as a function of $x$.
+\begin{align}
+  \Delta C_p &= 4\,\alpha\, \frac{1 + \cos(\varphi)}{\sin(\varphi)} = 4\,\alpha\, \frac{1 + \cos(\varphi)}{\sqrt{1 - \cos^2(\varphi)}} \nonumber \\
+  &= 4\,\alpha\, \sqrt{\frac{1 + \cos(\varphi)}{1 - \cos(\varphi)}} = 4\,\alpha\, \sqrt{\frac{\dfrac{c}{2} + x}{\dfrac{c}{2} - x}}
+  \label{eq:39-47}
+\end{align}
+
+\margintitle{Pressure shock}
+Clearly, the pressure distribution has a singularity at the leading edge.
+\begin{equation}
+  \Delta C_p \longrightarrow \infty \qquad \text{for } x \longrightarrow +c/2 \text{ and } \alpha \neq 0
+  \label{eq:39-48}
+\end{equation}
+Of course, in a real fluid, the pressure would not rise that far and there is no infinitely thin plate which could support such a high pressure difference. However, even foils with a rounded nose will experience a peak in the pressure distribution. The sudden rise and fall in pressure over the chord wise position has a similar signature as the pressure shock wave over time after an explosion. Therefore, the peak of the pressure distribution on a foil operating at a nonzero angle of attack $\alpha \neq 0$ is referred to as pressure shock. We will see later that this pressure shock increases the danger of cavitation on a foil and should be avoided whenever possible.
+
+\margintitle{Ideal angle of attack}
+Mathematically, the singularity stems from the term associated with coefficient $A_0$ in the expansion series for the vortex strength $\gamma$~(38.17). The position angle becomes zero $\varphi \longrightarrow 0$ at the leading edge with $x \longrightarrow +c/2$. As a consequence, the term associated with $A_0$ grows toward infinity.
+\begin{equation}
+  \lim_{\varphi \to 0} \left( A_0 \frac{1 + \cos(\varphi)}{\sin(\varphi)} \right) \longrightarrow \infty
+  \label{eq:39-49}
+\end{equation}
+The only option to avoid the pressure shock is to design and operate the foil such that the coefficient $A_0$ vanishes. Recapturing Equation~(38.36) for the coefficient
+\begin{equation}
+  A_0 = \alpha + \frac{1}{\pi} \int_0^\pi \frac{\mathrm{d}f_m}{\mathrm{d}x}\, \mathrm{d}\varphi
+  \tag{38.36}
+\end{equation}
+and enforcing $A_0 = 0$, leads to a specific angle of attack $\alpha = \alpha_{\text{id}}$:
+\begin{align*}
+  0 &= \alpha_{\text{id}} + \frac{1}{\pi} \int_0^\pi \frac{\mathrm{d}f_m}{\mathrm{d}x}\, \mathrm{d}\varphi
+\end{align*}
+\begin{equation}
+  \alpha_{\text{id}} = -\frac{1}{\pi} \int_0^\pi \frac{\mathrm{d}f_m}{\mathrm{d}x}\, \mathrm{d}\varphi
+  \label{eq:39-50}
+\end{equation}
+The ideal angle of attack $\alpha_{\text{id}}$ is important because it provides shock free entry for the leading edge. If the foil is operating at an angle of attack $\alpha = \alpha_{\text{id}}$, pressure is bounded everywhere and sharp pressure peaks near the leading edge are avoided. It should be clear that a flat plate is shock free only if $\alpha = \alpha_{\text{id}} = 0$ because there is no camber. Ideally, a foil will operate at its ideal angle of attack to delay cavitation inception.
+
+\section{Parabolic Mean Line}
+\margintitle{Parabolic camber}
+As an example for the use of Glauert's series expansion~(38.17), we investigate the parabolic mean line.
+\begin{equation}
+  f_m(x) = f_0 \left[ 1 - \left(\frac{2x}{c}\right)^2 \right]
+  \label{eq:39-51}
+\end{equation}
+The camber line is symmetric to the middle of the chord length and has a maximum camber value of $f_0$ for $x = 0$. The parabolic mean line is often used as a stand-in for the mean line of a circular segment type foil, where the pressure side is flat and the suction side is a circular arc. This section type was standard for propellers in the first half of the 20th century and is still used in off-the-shelf boat propellers.
+
+\margintitle{Coefficients $A_0$, $A_1$, and $A_2$ for parabolic mean line}
+We begin by computing the first three coefficients of the series expansion~(38.17).
+\begin{align}
+  A_0 &= \alpha + \frac{1}{\pi} \int_0^\pi \frac{\mathrm{d}f_m}{\mathrm{d}x}\, \mathrm{d}\varphi \label{eq:39-52} \\
+  A_1 &= -\frac{2}{\pi} \int_0^\pi \frac{\mathrm{d}f_m}{\mathrm{d}x} \cos(\varphi)\, \mathrm{d}\varphi \label{eq:39-53} \\
+  A_2 &= -\frac{2}{\pi} \int_0^\pi \frac{\mathrm{d}f_m}{\mathrm{d}x} \cos(2\varphi)\, \mathrm{d}\varphi \label{eq:39-54}
+\end{align}
+In all three cases, we need the derivative of the parabolic mean line.
+\begin{equation}
+  \frac{\mathrm{d}f_m}{\mathrm{d}x} = \frac{\mathrm{d}}{\mathrm{d}x} \left( f_0 \left[ 1 - \left(\frac{2x}{c}\right)^2 \right] \right) = -\frac{8\, f_0}{c^2} x
+  \label{eq:39-55}
+\end{equation}
+Substituting the slope into the formula for $A_0$ and employing the variable substitution $x = c \cos(\varphi)/2$~(37.28) yields:
+\begin{align}
+  A_0 &= \alpha + \frac{1}{\pi} \int_0^\pi \left( -\frac{8\, f_0}{c^2} \right) \frac{c}{2} \cos(\varphi)\, \mathrm{d}\varphi = \alpha - \frac{4\, f_0}{\pi\, c} \big[\sin(\varphi)\big]_0^\pi \nonumber \\
+  &= \alpha - \frac{4\, f_0}{\pi\, c}(0 - 0) = \alpha
+  \label{eq:39-56}
+\end{align}
+The integral vanishes, which is actually not surprising. The parabolic mean line is symmetric to the middle of the chord length. Its derivative must be antimetric, and the integral over antimetric functions is zero, when it is computed over a symmetric interval. This result obviously holds true for all symmetric mean lines.
+
+\margintitle{Ideal angle of attack}
+As a consequence, the ideal angle of attack is zero for the parabolic mean line or any other symmetric mean line.
+\begin{equation}
+  A_0 = 0 \quad \longrightarrow \quad \alpha_{\text{id}} = 0 \qquad \text{for symmetric mean lines}
+  \label{eq:39-57}
+\end{equation}
+The coefficient $A_1$ becomes
+\begin{align}
+  A_1 &= -\frac{2}{\pi} \int_0^\pi \left( -\frac{8\, f_0}{c^2} \right) \frac{c}{2} \cos(\varphi) \cos(\varphi)\, \mathrm{d}\varphi \nonumber \\
+  &= \frac{8\, f_0}{\pi\, c} \int_0^\pi \cos^2(\varphi)\, \mathrm{d}\varphi = \frac{8\, f_0}{\pi\, c} \left[ \frac{1}{2}\varphi + \frac{1}{4}\sin(2\varphi) \right]_0^\pi \nonumber \\
+  &= 4\,\frac{f_0}{c}
+  \label{eq:39-58}
+\end{align}
+And we get for the coefficient $A_2$:
+\begin{align*}
+  A_2 &= -\frac{2}{\pi} \int_0^\pi \left( -\frac{8\, f_0}{c^2} \right) \frac{c}{2} \cos(\varphi) \cos(2\varphi)\, \mathrm{d}\varphi \\
+  &= \frac{8\, f_0}{\pi\, c} \int_0^\pi \cos(\varphi) \cos(2\varphi)\, \mathrm{d}\varphi
+\end{align*}
+The remaining integral is found in tables of standard integrals (e.g.\ Gradshteyn and Ryshik, 2000).
+\begin{equation}
+  \int_0^\pi \cos(\varphi) \cos(2\varphi)\, \mathrm{d}\varphi = \left[ \frac{\sin(-\varphi)}{-2} + \frac{\sin(3\varphi)}{6} \right]_0^\pi = 0
+  \label{eq:39-59}
+\end{equation}
+In fact, the integrals vanish for all coefficients $A_n$ with $n \geq 2$.
+
+\setcounter{figure}{4}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig39-5-naca-a08-mean-line}}
+  \caption{A prescribed pressure distribution resulting in the NACA $a = 0.8$ mean line}
+  \label{fig:39-5}
+\end{figure}
+
+\margintitle{Section lift coefficient $C_l$}
+According to Equation~(\ref{eq:39-21}), the lift coefficient depends on coefficients $A_0$ and $A_1$ only:
+\begin{equation}
+  C_l = 2\pi \left[ A_0 + \frac{A_1}{2} \right] = 2\pi \left[ \alpha + 2\frac{f_0}{c} \right]
+  \label{eq:39-60}
+\end{equation}
+As stated before, the slope of the lift coefficient curve $C_l(\alpha)$ is $2\pi$ for thin foils.
+
+\margintitle{Zero lift angle}
+For a foil with positive camber, the curve is shifted to the left. The zero lift angle $\alpha_0$ is derived from the condition $C_l = 0$.
+\begin{equation}
+  C_l = 0 \;\longrightarrow\; 0 = 2\,\pi \left[ \alpha_0 + 2\frac{f_0}{c} \right] \;\longrightarrow\; \alpha_0 = -2\frac{f_0}{c}
+  \label{eq:39-61}
+\end{equation}
+The zero lift angle~(\ref{eq:39-61}) for the parabolic mean line is computed in radians.
+
+\margintitle{NACA $a = 0.8$ mean line}
+In the practical design of foil sections, engineers start with a desired pressure distribution rather than an equation for the mean line. An example is the NACA $a = 0.8$ mean line. NACA stands for National Advisory Committee for Aeronautics and was the predecessor to today's National Aeronautics and Space Administration (NASA). The $a$-mean lines prescribe a constant pressure difference from the leading edge of a foil to the fraction $a$ of the chord length $c$ toward the trailing edge. In the case of $a = 0.8$, the pressure difference between lower and upper foil contour will be constant over 80\% of the chord length starting at the leading edge. From the end of the constant pressure distribution, the pressure difference linearly declines to zero at the trailing edge. This pressure distribution and the resulting mean line are presented in Figure~\ref{fig:39-5} for $a = 0.8$, which is the most widely used value. Pressure distribution and camber line will be scaled with the actual design lift coefficient. Usually, lift coefficients for propeller foil sections are in the range from $C_l = 0.1$ to $0.5$. The actual equations are quite cumbersome and go beyond the scope of this book. Details can be found in the classical text by Abbott and von Doenhoff (1959).
+
+\subsection*{References}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Abbott, I. and von Doenhoff, A. (1959). \textit{Theory of wing sections -- including a summary of airfoil data}. Dover Publications, Inc., New York, NY, Dover edition.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Gradshteyn, I. and Ryshik, I. (2000). \textit{Tables of integrals, series and products}. Academic Press, San Diego, CA, sixth edition. p.~1132.\par}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Katz, J. and Plotkin, A. (2001). \textit{Low-speed aerodynamics}. Cambridge Aerospace Series. Cambridge University Press, New York, NY, second edition.\par}
+
+\section*{Self Study Problems}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Derive Equation~(\ref{eq:39-1}) for the pressure difference in a lifting flow from Bernoulli's equation.
+  \begin{equation}
+    \frac{1}{2} \rho |\underline{\nabla}\Phi|^2 + p = \frac{1}{2} \rho\, v_0^2 + p_0
+    \tag{37.18}
+  \end{equation}
+  Ignore gravity effects and assume the foil has no thickness. Apply appropriate thin foil theory assumptions.
+  \item Plot the curve for the section lift coefficient $C_l$ as a function of the angle of attack $\alpha$ for a thin foil section with parabolic mean line and a camber--chord length ratio of $f_0/c = 1.5\%$.
+  \item Compute and plot the dimensionless pressure distribution over the chord length for upper and lower side of a flat plate at an angle of attack $\alpha = 3$~degree.
+  \item Revisit Problem~4 at the end of Chapter~38. What will be the ideal angle of attack $\alpha_{\text{id}}$ of the foil if the maximum camber ratio is $f_0/c = 0.03$? State the result in degrees.
+\end{enumerate}
+
+\end{document}

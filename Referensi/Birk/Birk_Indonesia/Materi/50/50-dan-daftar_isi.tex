@@ -1,0 +1,33 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+% ============================================================================
+%  50-dan-daftar_isi.tex
+%  "main mini" Bab 50 (Holtrop and Mennen's Method): Daftar Isi + seluruh bab 50.
+%  Berkas  : 50-holtrop-mennen.tex  (di folder yang sama dengan berkas ini)
+%
+%  Kompilasi (buka berkas ini di TeXworks, mesin XeLaTeX):
+%     XeLaTeX -> BibTeX -> XeLaTeX -> XeLaTeX
+% ============================================================================
+\documentclass[12pt,a4paper,oneside,openright,onecolumn]{book}
+\usepackage{subfiles}
+\input{../../preamble}
+
+\begin{document}
+\hdrBab{50}   % header halaman Daftar Isi = HOLTROP AND MENNEN (bukan GEOMETRI)
+\frontmatter
+\clearpage
+\tableofcontents
+\clearpage
+
+\gridMulai
+
+\mainmatter
+
+\subfile{50-holtrop-mennen}
+
+% Kunci pengisi: BibTeX berhenti dengan galat "I found no \citation commands" (dan texify gagal)
+% jika tidak ada satu pun \cite. Kunci ini hanya memunculkan satu peringatan dan tidak tercetak.
+\nocite{tanpa_kutipan}
+\bibliography{../../references}
+
+\end{document}

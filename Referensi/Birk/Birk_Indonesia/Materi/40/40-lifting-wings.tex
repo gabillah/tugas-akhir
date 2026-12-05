@@ -1,0 +1,568 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{40}
+\babSetup
+
+\setcounter{chapter}{39}
+\chapter{Sayap Penghasil Gaya Angkat}
+\hdrBab{40}
+
+Sejauh ini, pembahasan kita mengenai aliran penghasil gaya angkat masih terbatas pada benda-benda yang membentang hingga tak terhingga pada salah satu dari tiga koordinat ruang. Hal tersebut memungkinkan kita memperlakukan aliran di sekitar silinder atau penampang foil sebagai permasalahan aliran dua dimensi. Bab ini membahas pengaruh bentang terbatas terhadap pola aliran. Kita masih mengasumsikan bahwa fluida bersifat tak-viskos, tak-termampatkan, dan irotasional.
+
+\section*{Tujuan Pembelajaran}
+Pada akhir bab ini mahasiswa diharapkan mampu:
+\begin{itemize}
+  \item membahas pola aliran pada sayap dengan bentang terbatas
+  \item memahami asal mula aliran turun (\textit{downwash})
+  \item mengetahui Hukum Biot--Savart
+  \item menjelaskan hambatan terinduksi (\textit{induced drag})
+\end{itemize}
+
+\section{Pengaruh Bentang Sayap Terbatas}
+\margintitle{Dari aliran dua dimensi ke tiga dimensi}
+Panjang suatu sayap dari satu ujung ke ujung lainnya disebut bentang (\textit{span}). Di bagian tengah sayap berbentang terbatas, pola alirannya mungkin masih bersifat planar, dan fluida mengalir dari tepi depan (\textit{leading edge}) menuju tepi belakang (\textit{trailing edge}). Namun, semakin dekat ke ujung-ujung sayap, semakin terlihat pola aliran tiga dimensi.
+
+\margintitle{Perubahan pola aliran}
+Perhatikan sayap dengan bentang terbatas $s$ pada Gambar 40.1. Seperti aliran dua dimensi yang melewati penampang foil, aliran yang melintasi sayap ditentukan oleh aliran datang (\textit{onflow}) $v_0$ dan pengaruh sirkulasi. Agar dapat menghasilkan gaya angkat, tekanan pada sisi atas sayap harus lebih rendah, dan tekanan pada sisi bawah sayap harus lebih tinggi dibandingkan tekanan aliran bebas yang jauh dari sayap. Secara umum, fluida mengalir dari daerah bertekanan tinggi ke daerah bertekanan rendah untuk menyamakan tekanan. Di ujung-ujung sayap, fluida akan bergerak dari sisi bawah yang bertekanan tinggi menuju sisi atas sayap yang bertekanan rendah. Oleh karena itu, pada sayap dengan bentang terbatas timbul komponen aliran melintang tambahan di ujung-ujung sayap. Komponen aliran melintang ini akan membelokkan vektor
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig40-1-pressure-distribution-wing}}
+  \caption{Distribusi tekanan pada sayap dengan bentang terbatas $s$}
+  \label{fig:40-1}
+\end{figure}
+
+kecepatan ke arah ujung sayap pada sisi bawah dan ke arah pusat sayap pada sisi atas, sebagaimana ditunjukkan oleh panah-panah aliran pada Gambar 40.1.
+
+\margintitle{Garis angkat}
+Berdasarkan teorema gaya angkat Kutta-Joukowsky (39.15), efek gaya angkat suatu penampang foil dapat direpresentasikan oleh satu garis vorteks tunggal. Vorteks ini juga dikenal sebagai garis angkat (\textit{lifting line}), atau vorteks terikat (\textit{bound vortex}), karena bergerak bersama sayap. Untuk aliran dua dimensi, kita mengasumsikan bahwa vorteks tersebut tegak lurus terhadap bidang aliran dan membentang hingga tak terhingga di kedua sisi. Pada kasus tiga dimensi, vorteks tidak boleh membentang melampaui ujung-ujung sayap. Namun, vorteks tersebut juga tidak dapat berhenti begitu saja di ujung sayap. Dengan syarat bahwa seluruh gaya yang bekerja pada fluida memiliki potensial, dokter dan fisikawan Jerman Hermann von Helmholtz (*1821 -- \textdagger{}1894) menyimpulkan pada tahun 1858 bahwa gerak fluida tak-viskos diatur oleh tiga teorema penting yang dikutip di sini dari terjemahan Uwe Parpart (Helmholtz, 1978).
+\margintitle{Teorema Helmholtz}
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=3pt]
+  \item Tidak ada partikel air yang mula-mula tidak berotasi dibuat menjadi berotasi.
+  \item Partikel-partikel air yang pada suatu waktu tertentu termasuk ke dalam garis vorteks yang sama, bagaimanapun mereka ditranslasikan, akan tetap termasuk ke dalam garis vorteks yang sama.
+  \item Hasil kali luas penampang dan kecepatan rotasi suatu filamen vorteks yang tipis tak terhingga adalah konstan di sepanjang seluruh panjang filamen tersebut dan mempertahankan nilai yang sama selama seluruh perpindahan filamen. Oleh karena itu, filamen-filamen vorteks harus kembali menutup ke dirinya sendiri di bagian dalam fluida atau harus berakhir pada permukaan batas fluida.
+\end{enumerate}
+
+Ketiga pernyataan tersebut secara kolektif dikenal sebagai teorema Helmholtz dalam mekanika fluida.
+
+\margintitle{Vorteks tapal kuda}
+Dari teorema ketiga diperoleh bahwa vorteks terikat tidak dapat berhenti begitu saja di ujung-ujung sayap. Vorteks ini menemukan kelanjutannya pada vorteks ujung (\textit{tip vortices}), yang membentang ke hilir dari ujung-ujung sayap hingga ke vorteks awal (\textit{start-up vortex}) jauh di belakang sayap penghasil gaya angkat (Gambar 40.2). Vorteks terikat, vorteks ujung, dan vorteks awal membentuk suatu cincin vorteks tertutup di dalam fluida dengan sirkulasi yang konstan, sesuai dengan tuntutan teorema ketiga.
+
+Dalam memodelkan suatu sayap, pengaruh vorteks awal sering diabaikan karena diasumsikan berada sangat jauh dan pengaruhnya telah mereda di lokasi sayap. Asumsi ini realistis karena viskositas fluida nyata akan mendisipasikan energi
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig40-2-vortex-system-wing}}
+  \caption{Model paling sederhana dari sistem vorteks suatu sayap}
+  \label{fig:40-2}
+\end{figure}
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig40-3-tip-vortices-downwash-updraft}}
+  \caption{Penampang melintang medan kecepatan vorteks ujung sayap yang memperlihatkan aliran turun (\textit{downwash}) dan aliran naik (\textit{updraft})}
+  \label{fig:40-3}
+\end{figure}
+
+kinetik vorteks awal sehingga lama-kelamaan menghilang. Karena bentuknya, sistem vorteks efektif yang tersisa dikenal sebagai vorteks tapal kuda (\textit{horseshoe vortex}) dan terdiri atas vorteks terikat serta vorteks ujung.
+
+\margintitle{Aliran turun dan aliran naik}
+Model garis vorteks sederhana untuk suatu sayap membantu menjelaskan mengapa burung yang bermigrasi terbang dalam formasi berbentuk huruf V. Pesepeda berkendara di dalam daerah arus slip di belakang pengendara di depannya untuk menghemat energi. Namun, burung tampak menghindari terbang tepat di belakang burung lain. Gambar 40.3 menunjukkan penampang melintang medan kecepatan yang dibangkitkan oleh vorteks ujung. Vorteks ujung kiri dan kanan berotasi dalam arah yang berlawanan. Keduanya memberikan komponen kecepatan berarah ke bawah pada ruang di antara keduanya. Fenomena ini dikenal sebagai aliran turun (\textit{downwash}). Seekor burung menghindari terbang di dalam aliran turun burung di depannya karena ia harus bekerja lebih keras untuk mempertahankan ketinggian. Burung tersebut lebih memilih terbang di dalam aliran naik (\textit{updraft}), yang diciptakan oleh vorteks ujung di zona luar ujung-ujung sayap. Pergeseran melintang inilah yang menghasilkan formasi terbang berbentuk huruf V.
+
+\margintitle{Lembar vorteks jejak}
+Satu vorteks tapal kuda tunggal merupakan model yang cukup kasar bagi sayap penghasil gaya angkat. Sebagaimana fluida tidak akan mengalir mengitari sudut tajam tanpa melepaskan pusaran, suatu filamen vorteks tidak akan berubah arah secara tiba-tiba di ujung sayap seperti yang digambarkan pada Gambar 40.2. Selain itu, sirkulasi terikat tidak konstan di sepanjang bentang sayap dan sesungguhnya akan bernilai nol di ujung
+
+\setcounter{figure}{3}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig40-4-varying-bound-circulation}}
+  \caption{Model sayap dengan sirkulasi terikat $\Gamma_b(\eta)$ yang bervariasi dan lembar vorteks bebas yang dihasilkannya}
+  \label{fig:40-4}
+\end{figure}
+
+\setcounter{figure}{4}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig40-5-trailing-vortex-sheet-rollup}}
+  \caption{Bentuk aktual dan penggulungan lembar vorteks jejak}
+  \label{fig:40-5}
+\end{figure}
+
+sayap. Agar memenuhi teorema Helmholtz bahwa vortisitas tidak boleh berubah di sepanjang satu filamen vorteks tunggal, kita membayangkan vorteks terikat sebagai superposisi dari sejumlah tak terhingga filamen vorteks yang membentang pada berbagai bagian bentang sayap (Gambar 40.4). Kelanjutannya di dalam arus ikut (\textit{wake}) sayap membentuk suatu lembar vorteks kontinu. Lembar ini dikenal sebagai lembar vorteks bebas (\textit{free vortex sheet}) atau lembar vorteks jejak (\textit{trailing vortex sheet}). Vortisitas $\gamma_f(y)$ di dalam lembar vorteks bebas merupakan fungsi dari laju perubahan sirkulasi terikat (lihat Subbab 40.2).
+
+\margintitle{Penggulungan lembar vorteks bebas}
+Gambar 40.4 memperlihatkan lembar vorteks bebas sebagai bidang datar berbentuk persegi panjang. Ini merupakan pendekatan yang berguna dan sering digunakan. Namun, dalam kenyataannya tepi-tepi lembar vorteks jejak menggulung di belakang sayap sehingga mengubah bentuk lembar vorteks tersebut (Gambar 40.5). Lembar vorteks jejak
+
+\setcounter{figure}{5}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.6\columnwidth]{\subfix{figure/fig40-6-velocity-vectors-wing}}
+  \caption{Vektor-vektor kecepatan pada permukaan atas dan bawah sayap}
+  \label{fig:40-6}
+\end{figure}
+
+bersifat tidak tampak dan terkesan sebagai konsep yang cukup abstrak. Namun, lembar vorteks jejak benar-benar ada dan bisa sangat kuat. Pada awal tahun 2017, sebuah jet pribadi kecil terbalik beberapa kali dan hampir jatuh karena secara tidak sengaja terbang menembus lembar vorteks jejak dari pesawat raksasa Airbus A380 sebelum vorteks tersebut terdisipasi (Jamieson, 2017).
+
+\margintitle{Ringkasan}
+Sebagai ringkasan, kita dapat menyimpulkan:
+\begin{itemize}
+  \item Fluida mengalir dari daerah bertekanan tinggi di sisi bawah sayap menuju daerah bertekanan rendah di sisi atas sayap. Hal ini menimbulkan komponen kecepatan melintang yang mengarah ke ujung sayap di sisi bawah dan mengarah ke pusat sayap di sisi atas sayap penghasil gaya angkat.
+  \item Efek gaya angkat secara keseluruhan, seperti halnya pada penampang foil, dapat dijelaskan oleh satu garis vorteks tunggal yang kita sebut vorteks terikat. Berbeda dengan penampang foil dua dimensi, kekuatan sirkulasi terikat bervariasi sepanjang bentang sayap.
+  \item Variasi sirkulasi terikat menciptakan lembar vorteks bebas yang membentang di belakang sayap hingga ke tempat asal mula sirkulasi (vorteks awal).
+  \item Lembar vorteks jejak menginduksi aliran turun (\textit{downwash}), yaitu komponen kecepatan yang kira-kira mengarah berlawanan dengan arah gaya angkat.
+\end{itemize}
+
+Pada subbab berikut, hubungan antara vortisitas bebas dan vortisitas terikat dikaji secara lebih matematis.
+
+\section{Vortisitas Bebas dan Vortisitas Terikat}
+\margintitle{Kecepatan rata-rata}
+Gambar 40.6 membandingkan kecepatan pada sisi atas dan sisi bawah di posisi $y$ di luar pusat sepanjang sayap dengan bentang terbatas $s$. Kita mengasumsikan sayap cukup tipis sehingga hasil-hasil teori foil tipis dapat diterapkan. Sebagaimana dijelaskan sebelumnya, kecepatan $\underline{v}^-$ di sisi bawah berputar mengarah ke ujung sayap, sedangkan kecepatan $\underline{v}^+$ di sisi atas mengarah ke garis tengah sayap. Kita mendefinisikan kecepatan rata-rata $\underline{v}_m$ (Gambar 40.7):
+\begin{equation}
+  \underline{v}_m = \frac{1}{2}\left(\underline{v}^+ + \underline{v}^-\right)
+  \label{eq:40-1}
+\end{equation}
+
+\setcounter{figure}{6}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.6\columnwidth]{\subfix{figure/fig40-7-mean-velocity}}
+  \caption{Vektor kecepatan pada permukaan atas dan bawah sayap serta kecepatan rata-rata $\underline{v}_m$}
+  \label{fig:40-7}
+\end{figure}
+
+\setcounter{figure}{7}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.6\columnwidth]{\subfix{figure/fig40-8-vorticity-difference-velocity}}
+  \caption{Vektor vortisitas $\underline{\gamma}$ dan kecepatan selisih $\underline{v}_d$ yang dihasilkannya}
+  \label{fig:40-8}
+\end{figure}
+
+\margintitle{Kecepatan selisih}
+Kecepatan sisi atas dan sisi bawah kini dihubungkan melalui kecepatan rata-rata dan kecepatan selisih $\underline{v}_d$ (Gambar 40.8). Dengan
+\begin{equation}
+  2\underline{v}_d = \underline{v}^+ - \underline{v}^-
+  \label{eq:40-2}
+\end{equation}
+kita dapat menuliskan kecepatan sisi atas dan sisi bawah sebagai:
+\begin{equation}
+  \underline{v}^+ = \underline{v}_m + \underline{v}_d \qquad\qquad \underline{v}^- = \underline{v}_m - \underline{v}_d
+  \label{eq:40-3}
+\end{equation}
+Dalam teori foil dua dimensi, distribusi garis vorteks diterapkan untuk memodelkan perbedaan laju aliran di sisi atas dan sisi bawah (lihat Subbab 38). Dua kali kecepatan selisih $u_{23}$ ternyata sama dengan kekuatan vorteks $\gamma = 2|u_{23}|$ (lihat Persamaan (38.11)). Sumbu-sumbu distribusi vorteks dua dimensi tegak lurus terhadap bidang aliran, dan kecepatan sisi atas maupun sisi bawah saling sejajar.
+
+\margintitle{Filamen vorteks}
+Pada kasus tiga dimensi, kita juga dapat menggunakan suatu vorteks untuk memodelkan kecepatan selisih $\underline{v}_d$. Serupa dengan kasus dua dimensi, kekuatan vorteks harus sama dengan dua kali magnitudo kecepatan selisih:
+\begin{equation}
+  \gamma = |\underline{\gamma}| = 2|\underline{v}_d|
+  \label{eq:40-4}
+\end{equation}
+Namun, kecepatan sisi atas dan sisi bawah tidak lagi sejajar. Filamen vorteks lurus membangkitkan kecepatan yang tegak lurus terhadap sumbunya (lihat Subbab 16.3). Oleh karena itu, sumbu filamen vorteks $\underline{\gamma}$ harus tegak lurus terhadap kecepatan selisih $\underline{v}_d$. Hal ini ditunjukkan pada Gambar 40.8.
+
+\margintitle{Kecepatan}
+Misalkan magnitudo vektor-vektor kecepatan adalah:
+\begin{align}
+  v^+ &= |\underline{v}^+| & v^- &= |\underline{v}^-| \label{eq:40-5}\\
+  v_m &= |\underline{v}_m| & v_d &= |\underline{v}_d| \label{eq:40-6}
+\end{align}
+Dengan menggunakan sudut-sudut yang digambarkan pada Gambar 40.8, hubungan antar kecepatan diperoleh dari aturan kosinus.
+\begin{align}
+  (v^+)^2 &= v_m^2 + v_d^2 - 2 v_m v_d \cos\left(\frac{\pi}{2} + \delta\right) \label{eq:40-7}\\
+  (v^-)^2 &= v_m^2 + v_d^2 - 2 v_m v_d \cos\left(\frac{\pi}{2} - \delta\right) \label{eq:40-8}
+\end{align}
+
+\setcounter{figure}{8}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.6\columnwidth]{\subfix{figure/fig40-9-bound-vorticity-effect}}
+  \caption{Vortisitas terikat $\underline{\gamma}_b$ dan pengaruhnya}
+  \label{fig:40-9}
+\end{figure}
+
+Sudut yang diapit oleh kecepatan rata-rata $\underline{v}_m$ dan filamen vorteks $\underline{\gamma}$ ditandai oleh $\delta$.
+
+\margintitle{Perbedaan tekanan}
+Persamaan Bernoulli (37.18) memberikan hubungan antara kecepatan dan tekanan. Perbedaan tekanan antara sisi bawah dan sisi atas sayap adalah
+\begin{equation}
+  \Delta p = p^- - p^+ = \frac{1}{2}\rho\left[(v^+)^2 - (v^-)^2\right]
+  \label{eq:40-9}
+\end{equation}
+Substitusi Persamaan (40.7) dan (40.8) untuk kuadrat kecepatan menghasilkan:
+\begin{equation}
+  \Delta p = -\rho v_m v_d \left[\cos\left(\frac{\pi}{2} + \delta\right) - \cos\left(\frac{\pi}{2} - \delta\right)\right]
+  \label{eq:40-10}
+\end{equation}
+Kedua suku kosinus yang digeser fasenya sebesar $\pm 90$ derajat identik dengan kurva sinus negatif:
+\begin{equation}
+  -\sin(\delta) = \cos\left(\frac{\pi}{2} + \delta\right) = -\cos\left(\frac{\pi}{2} + \delta\right)
+  \label{eq:40-11}
+\end{equation}
+Oleh karena itu, persamaan perbedaan tekanan pada sayap menyederhana menjadi
+\[
+  \Delta p = \rho v_m 2 v_d \sin(\delta)
+\]
+Persamaan (40.4) menghubungkan kecepatan selisih $v_d$ dengan kekuatan vorteks $\gamma$. Mengganti $2 v_d$ dengan $\gamma$ menyatakan perbedaan tekanan sebagai fungsi densitas, kecepatan rata-rata, dan sudut $\delta$.
+\begin{equation}
+  \Delta p = \rho v_m \gamma \sin(\delta)
+  \label{eq:40-12}
+\end{equation}
+Kita memecah vektor filamen vorteks $\underline{\gamma}$ menjadi dua komponen, sehingga
+\begin{equation}
+  \underline{\gamma} = \underline{\gamma}_b + \underline{\gamma}_f
+  \label{eq:40-13}
+\end{equation}
+
+\margintitle{Vortisitas terikat}
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=3pt]
+  \item Komponen pertama $\underline{\gamma}_b$ tegak lurus terhadap kecepatan rata-rata $\underline{v}_m$. Dengan demikian, komponen ini sejajar dengan sumbu sayap $y$ (Gambar 40.9). Kita menyebutnya vortisitas terikat (\textit{bound vorticity}), atau sirkulasi terikat, karena terikat pada sayap. Dari geometri diperoleh bahwa
+  \begin{equation}
+    \gamma_b = \gamma \sin(\delta)
+    \label{eq:40-14}
+  \end{equation}
+  Perbandingan dengan Persamaan (40.12) menunjukkan bahwa perbedaan tekanan hanya bergantung pada kekuatan vortisitas terikat.
+  \begin{equation}
+    \Delta p = \rho v_m \gamma_b
+    \label{eq:40-15}
+  \end{equation}
+  Rumus ini ekuivalen dengan Persamaan (39.4), yang kita peroleh untuk penampang foil dua dimensi dengan $\gamma = \gamma_b$ ($\delta = 90^{\circ}$).
+
+\setcounter{figure}{9}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.6\columnwidth]{\subfix{figure/fig40-10-free-vorticity-effect}}
+  \caption{Vortisitas bebas $\underline{\gamma}_f$ dan pengaruhnya}
+  \label{fig:40-10}
+\end{figure}
+
+  \margintitle{Vortisitas bebas}
+  \item Komponen kedua $\underline{\gamma}_f$ dari vektor vortisitas sejajar dengan kecepatan rata-rata. Dari geometri pada Gambar 40.10, kita peroleh bahwa
+  \begin{equation}
+    \gamma_f = \gamma \cos(\delta)
+    \label{eq:40-16}
+  \end{equation}
+  Komponen ini disebut vortisitas bebas (\textit{free vorticity}) karena filamen vorteks berada bebas dari sayap di dalam lembar vorteks jejak.
+\end{enumerate}
+
+\margintitle{Pengaruh vortisitas terikat}
+Vortisitas terikat menciptakan kecepatan selisih $\pm \underline{v}_{db}$ yang sejajar dengan kecepatan rata-rata. Dengan demikian, vortisitas terikat bertanggung jawab atas perbedaan tekanan antara sisi bawah dan sisi atas sayap dan, oleh sebab itu, menimbulkan gaya angkat.
+
+\margintitle{Pengaruh vortisitas bebas}
+Vortisitas bebas menginduksi kecepatan selisih $\underline{v}_{df}$ yang tegak lurus terhadap kecepatan rata-rata. Oleh karena itu, vortisitas bebas bertanggung jawab atas efek aliran tiga dimensi yang terjadi pada sayap dengan bentang terbatas. Gaya angkat dapat ditentukan hanya dengan mengetahui vortisitas terikat. Namun, kita harus mengetahui vortisitas bebas untuk mengkuantifikasi efek aliran tiga dimensi. Akibatnya, perlu dibangun hubungan antara kekuatan vortisitas terikat dan vortisitas bebas.
+
+\margintitle{Sirkulasi terikat}
+Dalam teori foil dua dimensi, kita menghitung sirkulasi yang ditimbulkan oleh distribusi garis vorteks dengan mengintegralkan magnitudo vortisitas $\gamma$ sepanjang tali busur (\textit{chord}). Secara formal, hal ini ekuivalen dengan integral permukaan terakhir pada Persamaan (14.41). Kekuatan vorteks $\gamma(x)$ sama dengan $\underline{\gamma}^T \underline{n}$ di sepanjang tali busur untuk ($x \in [-c/2, c/2]$) dan bernilai nol di tempat lain, yang mereduksi integral permukaan menjadi integral garis pada Persamaan (39.16). Untuk sayap tiga dimensi, kita memilih lintasan $B$ dari tepi belakang ke tepi depan yang selalu sejajar dengan kecepatan rata-rata. Berdasarkan definisi, vortisitas terikat tegak lurus terhadap lintasan ini. Oleh karena itu, sirkulasi terikat sayap pada posisi bentang $y$ sama dengan
+\begin{equation}
+  \Gamma_b(y) = \int_B \gamma_b\,\mathrm{d}\ell
+  \label{eq:40-17}
+\end{equation}
+
+\margintitle{Hubungan antara vortisitas terikat dan bebas}
+Sekarang, bayangkan suatu lintasan tertutup $C$ yang terdiri atas dua lingkaran yang hampir tertutup dan dihubungkan oleh jembatan yang tipis tak terhingga. Kedua lingkaran tersebut kira-kira saling tegak lurus, seperti digambarkan pada Gambar 40.11. Lintasan berbentuk unik ini melingkupi suatu daerah terhubung sederhana $S$. Akibatnya, sirkulasi pada luasan $S$ bernilai nol untuk aliran tak-viskos dan irotasional menurut Persamaan (15.15).
+
+Lintasan $C$ memberi kita alat untuk membangun hubungan yang diinginkan antara vortisitas terikat dan vortisitas bebas. Kita menggeser lintasan tersebut sedemikian rupa sehingga luasan di dalam lingkaran pertama sejajar dengan lintasan $B$ melintasi sayap (Gambar 40.11). Salah satu sisi jembatan tipis berada tepat di atas, sedangkan
+
+\setcounter{figure}{10}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig40-11-bound-free-vorticity-connection}}
+  \caption{Membangun hubungan antara vortisitas terikat dan vortisitas bebas melalui integrasi pada batas daerah terhubung sederhana}
+  \label{fig:40-11}
+\end{figure}
+
+sisi lainnya tepat di bawah lembar vorteks jejak dan mengikuti filamen vorteks yang meninggalkan tepi belakang sayap di ujung lintasan $B$. Luasan di dalam lingkaran kedua berorientasi tegak lurus terhadap filamen-filamen vorteks jejak di sepanjang lintasan $F$. Kita mengasumsikan lintasan $F$ cukup dekat dengan sayap sehingga kita dapat mengabaikan penggulungan lembar vorteks jejak. Lintasan $C$ yang telah digeser masih tertutup dan tetap melingkupi daerah terhubung sederhana $S$.
+
+\margintitle{Sirkulasi total}
+Oleh karena itu, sirkulasi totalnya bernilai nol.
+\begin{equation}
+  \Gamma = \oint_C \underline{v}^T \mathrm{d}\underline{s} = \iint_S \underline{\gamma}^T \underline{n}\,\mathrm{d}S = 0
+  \label{eq:40-18}
+\end{equation}
+
+\margintitle{Sirkulasi bebas}
+Namun, sebagaimana tampak jelas pada Gambar 40.11, kedua luasan lingkaran melingkupi garis-garis dengan vortisitas tak nol. Sirkulasi yang dilingkupi oleh lingkaran pertama sama dengan sirkulasi terikat pada Persamaan (40.17). Integral pada lingkaran kedua melingkupi vortisitas bebas dari tepi lembar vorteks jejak hingga filamen vorteks pada posisi bentang $y$. Integrasi sepanjang lintasan $F$ menghasilkan sirkulasi bebas:
+\begin{equation}
+  \Gamma_f(y) = \int_F \gamma_f\,\mathrm{d}\ell = \int_{s/2}^{y} \gamma_f\,\mathrm{d}\ell
+  \label{eq:40-19}
+\end{equation}
+Luasan jembatan tipis tidak menyumbangkan sirkulasi apa pun karena berimpit sejajar dengan filamen vorteks bebas $\underline{\gamma}_f$, sehingga $\underline{\gamma}_f^T \underline{n} = 0$.
+
+Sebagai ringkasan, sirkulasi total di dalam daerah tertutup $S$ terdiri atas tiga bagian.
+\begin{equation}
+  \begin{aligned}
+    \Gamma &= \underbrace{\Gamma_b(y)}_{\text{kontribusi lingkaran ke-}1\text{, Pers. (40.17)}} \\
+    &\quad + \underbrace{0}_{\text{kontribusi jembatan}} + \underbrace{\Gamma_f(y)}_{\text{kontribusi lingkaran ke-}2\text{, Pers. (40.19)}} = 0
+  \end{aligned}
+  \label{eq:40-20}
+\end{equation}
+
+Jumlah seluruh kontribusi tersebut harus sama dengan nol menurut Persamaan (40.18). Akibatnya, sirkulasi bebas $\Gamma_f$, yang terkandung dalam lembar vorteks jejak dari tepi luarnya hingga filamen vorteks yang meninggalkan sayap di posisi $y$, sama dengan negatif dari sirkulasi terikat $\Gamma_b(y)$.
+\begin{equation}
+  \Gamma_f(y) = -\Gamma_b(y)
+  \label{eq:40-21}
+\end{equation}
+
+\margintitle{Vortisitas bebas}
+Selanjutnya, kita mengambil turunan persamaan ini terhadap posisi $y$.
+\begin{equation}
+  \frac{\mathrm{d}}{\mathrm{d}y}\Gamma_f(y) = -\frac{\mathrm{d}}{\mathrm{d}y}\Gamma_b(y)
+  \label{eq:40-22}
+\end{equation}
+Dengan integral dari Persamaan (40.19) kita peroleh:
+\begin{equation}
+  \frac{\mathrm{d}}{\mathrm{d}y}\int_{s/2}^{y} \gamma_f\,\mathrm{d}\ell = -\frac{\mathrm{d}}{\mathrm{d}y}\Gamma_b(y)
+  \label{eq:40-23}
+\end{equation}
+Untuk ruas kiri, kita menggunakan aturan turunan suatu integral: jika diketahui fungsi $g$ dan antiturunannya $G$, maka turunan integral $g$ terhadap batas atasnya sama dengan $g$ yang dievaluasi pada batas atas tersebut.
+\begin{equation}
+  \frac{\mathrm{d}}{\mathrm{d}y}\left[\int_{a}^{y} g(t)\,\mathrm{d}t\right] = \frac{\mathrm{d}}{\mathrm{d}y}\left[G(y) - G(a)\right] = \frac{\mathrm{d}G(y)}{\mathrm{d}y} - \frac{\mathrm{d}G(a)}{\mathrm{d}y} = g(y)
+  \label{eq:40-24}
+\end{equation}
+Perhatikan bahwa nilai $G(a)$ merupakan konstanta dalam konteks ini. Oleh karena itu, turunannya terhadap $y$ lenyap. Aturan ini kini diterapkan pada integral di Persamaan (40.23):
+\begin{equation}
+  \gamma_f(y) = -\frac{\mathrm{d}}{\mathrm{d}y}\Gamma_b(y)
+  \label{eq:40-25}
+\end{equation}
+Dengan demikian, vortisitas bebas $\gamma_f$ di dalam lembar vorteks jejak bergantung pada perubahan sirkulasi terikat sepanjang bentang.
+
+Hal ini bersesuaian dengan model sistem vorteks sayap kita pada Gambar 40.4. Agar memenuhi teorema Helmholtz, sistem vorteks melepaskan setiap perubahan sirkulasi terikat sebagai suatu filamen vorteks ke arah hilir. Akibatnya, filamen-filamen tersebut tidak berakhir di dalam domain fluida dan mempertahankan kekuatan yang konstan.
+
+\section{Hukum Biot--Savart}
+Kini setelah kita memiliki cara untuk menghitung kekuatan filamen-filamen vorteks jejak, kita dapat menganalisis pengaruhnya terhadap aliran yang melintasi sayap. Pada Subbab 16.3, potensial
+
+\setcounter{figure}{11}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.6\columnwidth]{\subfix{figure/fig40-12-vortex-filament-induced-velocity}}
+  \caption{Kecepatan yang diinduksi oleh suatu elemen filamen vorteks}
+  \label{fig:40-12}
+\end{figure}
+
+dari suatu vorteks dua dimensi telah diperkenalkan. Medan aliran planarnya ditunjukkan pada Gambar 16.4. Medan kecepatan pada kasus tiga dimensi diperkirakan lebih kompleks.
+
+\margintitle{Hukum Biot--Savart}
+Tugas yang dihadapi adalah mencari kecepatan $\underline{v}$ di suatu titik $\underline{p}$ yang diinduksi oleh suatu filamen vorteks berkekuatan $\gamma_f$. Titik $\underline{p}$ dikenal juga sebagai titik medan (\textit{field point}) atau titik kolokasi (\textit{collocation point}). Gambar 40.12 menggambarkan domain tersebut. Perhatikan bahwa, berbeda dengan filamen yang diperlihatkan pada gambar, suatu filamen vorteks membentuk lintasan tertutup atau membentang hingga ke batas-batas domain aliran. Dalam fluida tak terbatas, filamen tersebut membentang hingga tak terhingga ke kedua arah. Suatu potongan kecil tak berhingga $\mathrm{d}\underline{s}$ dari filamen vorteks berkekuatan $\gamma$ berorientasi searah vektor singgung satuan $\underline{s}$. Potongan ini terletak di titik $\underline{q}$, yang juga dikenal sebagai titik sumber (\textit{source point}).
+
+Kita ingin mengetahui kecepatan $\mathrm{d}\underline{v}$ di titik medan $\underline{p}$ yang diinduksi oleh potongan kecil $\mathrm{d}\underline{s}$ dari filamen vorteks. Penyelesaian masalah ini ditemukan oleh ilmuwan Prancis Jean-Baptiste Biot (*1774--\textdagger{}1862) dan F\'{e}lix Savart (*1791--\textdagger{}1841), yang meneliti medan magnet yang ditimbulkan oleh arus listrik melalui suatu penghantar (Biot and Savart, 1820). Masalah ini juga dapat dijelaskan menggunakan teori potensial. Sejalan dengan itu, terdapat banyak kesamaan konsep antara magneto-elektrodinamika dan dinamika fluida. Hukum Biot--Savart dalam mekanika fluida menghitung kecepatan yang diinduksi oleh suatu filamen vorteks:
+\begin{equation}
+  \mathrm{d}\underline{v} = -\frac{\gamma}{2\pi} \frac{\left(\underline{r} \times \mathrm{d}\underline{s}\right)}{|\underline{r}|^3} \qquad \text{Hukum Biot--Savart}
+  \label{eq:40-26}
+\end{equation}
+
+\margintitle{Kecepatan terinduksi}
+Hasil perkalian silang tegak lurus terhadap bidang kedua vektornya, dalam hal ini $\underline{r}$ dan $\mathrm{d}\underline{s}$. Vektor $\underline{r}$ menyatakan posisi relatif titik medan $\underline{p}$ terhadap titik sumber $\underline{q}$. Pengaruh suatu filamen vorteks menurun dengan cepat berbanding terbalik terhadap kuadrat jarak antara $\underline{p}$ dan $\underline{q}$.\footnote{Jangan terkecoh oleh $|\underline{r}|^3$ pada penyebut. $\underline{r}$ juga muncul pada pembilang.} Integrasi di sepanjang lintasan $C$ suatu filamen vorteks menghasilkan kecepatan yang diinduksi di titik medan $\underline{p}$ oleh keseluruhan filamen vorteks tersebut.
+\begin{equation}
+  \underline{v}(\underline{p}) = -\frac{\gamma}{2\pi} \int_C \frac{\left(\underline{r} \times \mathrm{d}\underline{s}\right)}{|\underline{r}|^3}
+  \label{eq:40-27}
+\end{equation}
+Integral ini harus diselesaikan kembali untuk setiap titik medan.
+
+\margintitle{Filamen vorteks lurus}
+Sayangnya, integral tersebut tidak memiliki penyelesaian eksplisit kecuali geometri lintasan $C$ diketahui dan memiliki bentuk yang cukup sederhana. Salah satu kasus tersebut adalah filamen vorteks lurus seperti
+
+\setcounter{figure}{12}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\columnwidth]{\subfix{figure/fig40-13-straight-vortex-filament}}
+  \caption{Kecepatan yang diinduksi oleh filamen vorteks lurus}
+  \label{fig:40-13}
+\end{figure}
+
+yang ditunjukkan pada Gambar 40.13. Untuk kemudahan, filamen tersebut disejajarkan dengan sumbu-$x$ sistem koordinat kita, dan titik medan $\underline{p}$ terletak pada sumbu-$y$. Oleh karena itu, vektor $\underline{p}$ dan $\underline{q}$ serta selisihnya $\underline{r} = \underline{p} - \underline{q}$ diberikan oleh:
+\begin{equation}
+  \underline{p} = \begin{pmatrix} 0 \\ y \\ 0 \end{pmatrix} \qquad\qquad
+  \underline{q} = \begin{pmatrix} \xi \\ 0 \\ 0 \end{pmatrix} \qquad\qquad
+  \underline{r} = \begin{pmatrix} -\xi \\ y \\ 0 \end{pmatrix}
+  \label{eq:40-28}
+\end{equation}
+Jarak antara titik medan dan titik sumber adalah
+\begin{equation}
+  r = |\underline{r}| = \sqrt{\xi^2 + y^2}
+  \label{eq:40-29}
+\end{equation}
+Kita juga memerlukan perkalian silang antara $\underline{r}$ dan elemen garis $\mathrm{d}\underline{s}$ untuk integran pada Persamaan (40.27). $\mathrm{d}\underline{s}$ dinyatakan pada Gambar 40.13.
+\begin{equation}
+  \underline{r} \times \mathrm{d}\underline{s} =
+  \begin{vmatrix}
+    \underline{i} & \underline{j} & \underline{k} \\
+    -\xi & y & 0 \\
+    \mathrm{d}\xi & 0 & 0
+  \end{vmatrix}
+  =
+  \begin{pmatrix}
+    y \cdot 0 - 0 \\
+    0 \cdot \mathrm{d}\xi - (-\xi)\cdot 0 \\
+    -\xi \cdot 0 - y \cdot \mathrm{d}\xi
+  \end{pmatrix}
+  =
+  \begin{pmatrix}
+    0 \\
+    0 \\
+    -y\,\mathrm{d}\xi
+  \end{pmatrix}
+  \label{eq:40-30}
+\end{equation}
+Kedua vektor $\underline{r}$ dan $\mathrm{d}\underline{s}$ terletak pada bidang $x$-$y$. Akibatnya, hasil perkalian silangnya mengarah ke arah-$z$.
+
+\margintitle{Kecepatan terinduksi}
+Kita substitusikan hasil perkalian silang dan jarak tersebut ke dalam integral pada Persamaan (40.27).
+\begin{equation}
+  \underline{v}_{12} = -\frac{\gamma}{2\pi} \int_{x_1}^{x_2} \frac{\begin{pmatrix} 0 \\ 0 \\ -y \end{pmatrix}}{\left(\sqrt{\xi^2 + y^2}\right)}\,\mathrm{d}\xi
+  \label{eq:40-31}
+\end{equation}
+Filamen vorteks kita membentang hingga tak terhingga pada kedua arah sumbu-$x$. Untuk sementara, kita hanya meninjau kecepatan yang diinduksi oleh bagian yang terletak antara $x_1$ dan $x_2$.
+
+\margintitle{Pengaruh filamen parsial}
+Hanya komponen vertikal $w_{12}$ dari kecepatan yang dihasilkan yang memiliki nilai tak nol:
+\begin{equation}
+  w_{12} = +\frac{\gamma}{2\pi} \int_{x_1}^{x_2} \frac{y}{\left(\xi^2 + y^2\right)^{3/2}}\,\mathrm{d}\xi
+  \label{eq:40-32}
+\end{equation}
+Integral ini merupakan bentuk baku, sehingga kita memperoleh:
+\begin{align}
+  w_{12} &= \frac{\gamma}{4\pi} \left. \frac{\xi}{\left(\xi^2 + y^2\right)^{1/2}} \right|_{x_1}^{x_2} \nonumber\\
+         &= \frac{\gamma}{4\pi} \left[ \frac{x_2}{\sqrt{x_2^2 + y^2}} - \frac{x_1}{\sqrt{x_1^2 + y^2}} \right]
+  \label{eq:40-33}
+\end{align}
+Penyebut pada hasil tersebut masing-masing sama dengan jarak $r_2$ dan $r_1$ dari posisi $x_2$ dan $x_1$ ke titik medan.
+\begin{equation}
+  w_{12} = \frac{\gamma}{4\pi} \left[ \frac{x_2}{r_2} - \frac{x_1}{r_1} \right]
+  \label{eq:40-34}
+\end{equation}
+Dari geometri yang digambarkan pada Gambar 40.13, diperoleh bahwa pecahan $x_1/r_1$ dan $x_2/r_2$ berkaitan dengan kosinus sudut $\theta_1$ dan $\theta_2$. Perhatikan bahwa untuk $x_1 < 0$ yang bernilai negatif, pecahan $x_1/r_1$ menjadi negatif dan untuk $x_2 > 0$ yang bernilai positif, sudut $\theta_2$ menjadi lebih besar dari 90 derajat. Oleh karena itu, $x_1/r_1 = -\cos(\theta_1)$ dan $x_2/r_2 = -\cos(\theta_2)$ agar tandanya tetap terjaga.
+\begin{equation}
+  w_{12} = \frac{\gamma}{4\pi} \left[ -\cos(\theta_2) + \cos(\theta_1) \right]
+  \label{eq:40-35}
+\end{equation}
+
+\margintitle{Pengaruh filamen utuh}
+Menurut teorema Helmholtz, filamen vorteks tidak dapat begitu saja bermula di $x_1$ dan berakhir di $x_2$. Awal dan akhirnya harus berada pada batas fisik domain, seperti dinding, atau filamen vorteks tersebut membentang hingga tak terhingga. Kita meninjau kasus yang terakhir. Untuk $x_1 \to -\infty$, sudut $\theta_1$ menyusut menuju nol: $\lim_{x_1\to\infty}(\theta_1) = 0$. Untuk $x_2 \to \infty$, sudut $\theta_2$ mendekati 180 derajat: $\lim_{x_2\to\infty}(\theta_2) = \pi$. Oleh karena itu, limitnya adalah:
+\begin{align*}
+  \lim_{x_1\to\infty} \cos(\theta_1) &= \cos(0) = +1 \\
+  \lim_{x_2\to\infty} \cos(\theta_2) &= \cos(\pi) = -1
+\end{align*}
+Kecepatan vertikal terinduksi $w$ yang dihasilkan menjadi
+\begin{equation}
+  w = \lim_{\substack{x_1\to-\infty \\ x_2\to\infty}} (w_{12}) = \frac{\gamma}{4\pi} \left[ -(-1) + 1 \right] = \frac{\gamma}{2\pi}
+  \label{eq:40-36}
+\end{equation}
+Bentuk ini tampak tidak asing, dan memang merupakan magnitudo kecepatan yang ditimbulkan oleh vorteks dua dimensi pada jarak $r = y$ dari lokasi vorteks tersebut (lihat Subbab 16.3).
+
+\margintitle{Pengaruh filamen vorteks jejak}
+Filamen-filamen vorteks jejak sayap kita tidak membentang ke arah depan sayap. Filamen-filamen tersebut menyatu ke dalam vorteks terikat pada sayap. Jika kita menempatkan sayap di posisi $x = 0$, filamen vorteks jejak membentang dari minus tak terhingga hingga nol: $-\infty < x \neq 0$. Untuk $x_2 \to 0$ sudut $\theta_2$ menjadi 90 derajat dan, akibatnya, $\cos(\theta_2) = 0$. Kecepatan vertikal terinduksinya menjadi tepat setengah dari kecepatan yang diinduksi oleh filamen vorteks yang membentang hingga tak terhingga di kedua arah.
+\begin{equation}
+  w = \lim_{\substack{x_1\to-\infty \\ x_2\to\infty}} (w_{12}) = \frac{\gamma}{4\pi} \left[ -(-1) + 0 \right] = \frac{\gamma}{4\pi}
+  \label{eq:40-37}
+\end{equation}
+
+\setcounter{figure}{13}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\columnwidth]{\subfix{figure/fig40-14-downwash-angle-of-attack}}
+  \caption{Pengaruh aliran turun (\textit{downwash}) terhadap sudut serang}
+  \label{fig:40-14}
+\end{figure}
+
+\section{Teori Garis Angkat}
+\margintitle{Teori garis angkat}
+Teori garis angkat (\textit{lifting line theory}) merupakan perangkat matematis dasar yang digunakan untuk menghitung medan aliran pada sayap dengan bentang terbatas $s$. Sayap dimodelkan sebagai satu vorteks tunggal, dengan sirkulasi terikat $\Gamma_b(y)$ yang bervariasi sepanjang bentang sayap. Sirkulasi harus menjadi nol di ujung-ujung sayap agar memenuhi teorema Helmholtz. Perubahan sirkulasi terikat yang terjadi menimbulkan lembar vorteks jejak.
+
+\margintitle{Aliran turun}
+Setiap filamen pada lembar vorteks jejak menginduksi kecepatan pada posisi sayap. Arah dan kekuatan kecepatan yang tepat bergantung pada bentuk lembar vorteks jejak serta laju perubahan sirkulasi terikat, yang menentukan kekuatan $\gamma_f$ filamen-filamen vorteks jejak. Secara umum, pengaruh lembar vorteks jejak tampak serupa dengan distribusi kecepatan pada Gambar 40.3. Terdapat kecepatan berarah ke bawah $\underline{w}_i$ di seluruh bentang sayap, yang kita sebut aliran turun (\textit{downwash}).
+
+\margintitle{Sudut serang terinduksi}
+Aliran turun memiliki pengaruh yang nyata terhadap aliran yang melintasi sayap. Gambar 40.14 memperlihatkan penampang melintang suatu sayap beserta vektor-vektor kecepatannya pada posisi bentang $y$. Kecepatan aliran turun $\underline{w}_i$, yang diinduksi oleh lembar vorteks jejak, disuperposisikan dengan aliran datang $\underline{v}_0$ sehingga menghasilkan vektor aliran datang efektif $\underline{v}_{\text{eff}}$. Akibatnya, sudut serang geometris $\alpha$ dari penampang foil berkurang menjadi sudut serang efektif $\alpha_{\text{eff}}$. Perubahan sudut serang ini dikenal sebagai sudut serang terinduksi $\alpha_i$, yang tidak boleh dikelirukan dengan sudut serang ideal $\alpha_{\text{id}}$ dari bab sebelumnya.
+
+Biasanya, magnitudo aliran turun $w_i = |\underline{w}_i|$ jauh lebih kecil daripada kecepatan aliran datang $v_0 = |\underline{v}_0|$ dan kira-kira tegak lurus terhadap aliran datang, selama koefisien gaya angkat penampangnya tetap kecil. Akibatnya, magnitudo kecepatan efektif $v_{\text{eff}}$ hampir sama dengan laju aliran datang tak terganggu.
+\begin{equation}
+  v_{\text{eff}} \approx v_0
+  \label{eq:40-38}
+\end{equation}
+Pengaruh utama aliran turun adalah perubahan arah kecepatan aliran. Untuk kasus dengan $w_i \ll v_0$, kita dapat menyatakan bahwa sudut serang terinduksi kira-kira sebesar
+\begin{equation}
+  \alpha_i \approx \tan(\alpha_i) = \frac{w_i}{v_0}
+  \label{eq:40-39}
+\end{equation}
+
+\margintitle{Gaya angkat}
+Perubahan sudut serang yang disebabkan oleh aliran turun memiliki konsekuensi penting. Dari teorema gaya angkat Kutta-Joukowsky kita mengetahui bahwa sirkulasi dan aliran datang menimbulkan gaya yang tegak lurus terhadap aliran datang. Gambar 40.15 memperlihatkan vektor-vektor gaya tersebut. Gaya total
+
+\setcounter{figure}{14}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\columnwidth]{\subfix{figure/fig40-15-induced-drag-downwash}}
+  \caption{Hambatan terinduksi yang disebabkan oleh aliran turun (\textit{downwash})}
+  \label{fig:40-15}
+\end{figure}
+
+$\mathrm{d}F$ pada suatu penampang foil sayap kini bekerja tegak lurus terhadap kecepatan efektif.
+\begin{equation}
+  \mathrm{d}F = \rho v_{\text{eff}} \Gamma_b\,\mathrm{d}y \approx \rho v_0 \Gamma_b\,\mathrm{d}y
+  \label{eq:40-40}
+\end{equation}
+Gaya angkat berguna $\mathrm{d}L$ merupakan komponen gaya yang tegak lurus terhadap aliran datang mula-mula yang tak terganggu $v_0$.
+\begin{equation}
+  \mathrm{d}L = \mathrm{d}f \cos(\alpha_i) = \rho v_0 \Gamma_b \cos(\alpha_i)\,\mathrm{d}y \approx \rho v_0 \Gamma_b\,\mathrm{d}y
+  \label{eq:40-41}
+\end{equation}
+Sekali lagi, karena sudut terinduksi bernilai kecil, nilai kosinus dari $\alpha_i$ kira-kira sama dengan satu. Oleh karena itu, gaya total dan gaya angkat pada dasarnya sama besarnya namun mengarah ke arah yang berbeda.
+
+\margintitle{Hambatan terinduksi}
+Akibat sudut serang terinduksi $\alpha_i$, terdapat komponen gaya kedua $\mathrm{d}D_i$. Komponen ini mengarah searah dengan aliran datang yang tak terganggu. Karena bekerja melawan gerak sayap, gaya ini dirasakan sebagai hambatan tambahan. Komponen gaya ini disebut hambatan terinduksi (\textit{induced drag}).
+\begin{equation}
+  \mathrm{d}D_i = \mathrm{d}L \tan(\alpha_i) \approx \rho v_0 \Gamma_b \alpha_i\,\mathrm{d}y
+  \label{eq:40-42}
+\end{equation}
+Perhatikan bahwa hambatan terinduksi terjadi bahkan dalam fluida tak-viskos. Dalam fluida nyata dengan viskositas tak nol, hambatan viskos tambahan juga harus diperhitungkan.
+
+Sudut serang terinduksi yang kecil dapat diganti menggunakan Persamaan (40.39). Mensubstitusikannya ke dalam Persamaan (40.42) menghasilkan hambatan terinduksi sebesar:
+\begin{equation}
+  \mathrm{d}D_i = \mathrm{d}L \tan(\alpha_i) \approx \rho v_0 \Gamma_b \frac{w_i}{v_0}\,\mathrm{d}y = \rho \Gamma_b w_i\,\mathrm{d}y
+  \label{eq:40-43}
+\end{equation}
+Suku terakhir menegaskan bahwa semakin besar aliran turun pada suatu penampang sayap, semakin tinggi pula hambatan terinduksinya.
+
+\margintitle{Ringkasan}
+Pengantar singkat mengenai teori sayap ini sudah memadai untuk tujuan pembahasan dasar kita tentang propulsi kapal. Tentu saja, kajian lebih lanjut diperlukan untuk menerapkan teori garis angkat guna menghitung aliran turun, gaya angkat, dan hambatan terinduksi pada foil maupun daun propeler. Teori garis angkat dibahas di semua buku teks aerodinamika, misalnya Moran (1984). Uraian yang komprehensif mengenai teori garis angkat dalam konteks propeler dapat ditemukan pada Breslin dan Andersen (1994). Implementasi yang siap pakai beserta pengantar teorinya disediakan oleh proyek OpenProp (Epps, 2010). Laman berandanya dapat diakses di \url{https://sage-newt.cloudvent.net/} (terakhir dikunjungi pada Desember 2018).
+
+\subsection*{Daftar Pustaka}
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Biot, J. and Savart, N. (1820). Note sur le magn\'{e}tisme de la pile de Volta. \textit{Annales de chimie et de physique}, 15:222--223.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Breslin, J. and Andersen, P. (1994). \textit{Hydrodynamics of ship propellers}. Cambridge University Press, Cambridge, United Kingdom.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Epps, B. (2010). \textit{An impulse framework for hydrodynamic force analysis: fish propulsion, water entry of spheres, and marine propellers}. Disertasi PhD, Massachusetts Institute of Technology (MIT), Cambridge, MA.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Helmholtz, H. (1978). On the integrals of the hydrodynamic equations that correspond to vortex motions. Diterjemahkan oleh Uwe Parpart. \textit{Int. Journal of Fusion Energy}, 1(3--4):41--68. Awalnya diterbitkan dalam bahasa Jerman pada Journal f\"{u}r die reine und angewandte Mathematik, 56:25--55, 1858.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent\sloppy\def\UrlBreaks{\do\/\do-\do_}%
+Jamieson, A. (2017). Private jet flipped over in wake turbulence from Airbus A380. NBC News pada \url{http://www.cnbc.com/2017/03/22/private-jet-flipped-over-in-wake-turbulence-from-airbus-a380.html}. Terakhir dikunjungi 4 Juni 2018.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Moran, J. (1984). \textit{An introduction to theoretical and computational aerodynamics}. John Wiley \& Sons, New York, NY.\par}
+
+\section*{Soal Belajar Mandiri}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Jelaskan mengapa burung yang bermigrasi terbang dalam formasi berbentuk huruf V.
+  \item Diketahui distribusi eliptis sirkulasi terikat sebagai berikut.
+  \[
+    \Gamma_b(y) = \Gamma_0 \sqrt{1 - \left(\frac{2y}{s}\right)^2}
+  \]
+  $\Gamma_0$ adalah sirkulasi terikat maksimum, $s$ adalah bentang sayap, dan $y$ adalah koordinat sepanjang bentang sayap. $\Gamma_0$ dan $s$ merupakan konstanta yang diketahui. Hitunglah kekuatan vortisitas bebas $\gamma_f$ pada lembar vorteks jejak.
+  \item Nyatakan Hukum Biot--Savart.
+  \item Gunakan penyelesaian dari Soal 2 untuk menghitung distribusi aliran turun (\textit{downwash}) $w_i$.
+  \[
+    w_i(y) = \frac{1}{4\pi} \int_{-s/2}^{s/2} \frac{\gamma_f(\eta)}{(y - \eta)}\,\mathrm{d}\eta
+  \]
+  Rumus ini berlaku dengan asumsi bahwa lembar vorteks jejak bersifat lurus, berorientasi searah dengan aliran datang tak terganggu, dan tidak memperlihatkan pengaruh yang berarti akibat penggulungan (\textit{roll up}). Petunjuk: integral tersebut dapat diubah menjadi integral Glauert dengan substitusi $\eta = s\cos(\varphi)/2$. Penjelasan lebih rinci dapat dilihat pada Subbab 37.3.
+  \item Jelaskan kepada seorang teman asal mula hambatan terinduksi (\textit{induced drag}).
+\end{enumerate}
+
+\end{document}

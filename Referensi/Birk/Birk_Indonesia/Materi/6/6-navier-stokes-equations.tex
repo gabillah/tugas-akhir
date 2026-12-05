@@ -1,0 +1,368 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+% ============================================================================
+%  BAB 6 -- PERSAMAAN NAVIER-STOKES  (satu file untuk seluruh bab)
+%  Disalin dari 6-90-101.pdf
+%  Dapat dikompilasi sendiri (XeLaTeX) atau lewat ../../main.tex
+% ============================================================================
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{6}
+\babSetup
+
+\setcounter{chapter}{5}
+\chapter{Persamaan Navier-Stokes}
+\hdrBab{6}
+
+Persamaan Navier-Stokes diturunkan secara terpisah pada paruh pertama abad ke-19 oleh insinyur dan fisikawan Prancis Claude Louis Marie Henri Navier ($^{\ast}$1785 -- $\dagger$1836) serta ilmuwan kelahiran Irlandia Sir George Gabriel Stokes ($^{\ast}$1819 -- $\dagger$1903). Meskipun kita telah mengenal persamaan ini selama hampir 200 tahun, tidak banyak yang kita ketahui tentangnya selain kenyataan bahwa persamaan ini sangat sulit untuk diselesaikan. Saat ini, kita hanya dapat menyelesaikan versi yang disederhanakan dari persamaan tersebut menggunakan algoritma numerik yang canggih dan daya komputasi yang besar. Algoritma-algoritma ini dibahas dalam buku-buku mengenai CFD.
+
+Kita akan menurunkan persamaan-persamaan tersebut di sini karena sifatnya yang sangat mendasar dalam mekanika fluida. Setelah itu, kita akan menyederhanakan persamaan tersebut dan mempelajari beberapa kasus yang relevan dengan hidrodinamika kapal. Persamaan Navier-Stokes menyatakan prinsip kekekalan momentum dan merepresentasikan hukum kedua Newton (yang disederhanakan menjadi $F = m\,a$) yang diterapkan pada suatu kontinuum. Hukum kedua Newton menyatakan bahwa momentum suatu benda hanya akan berubah jika ada gaya eksternal yang bekerja padanya. Jika tidak ada resultan gaya eksternal, suatu benda akan terus bergerak dengan kecepatan konstan pada lintasan lurus.
+
+\section*{Tujuan Pembelajaran}
+
+Pada akhir bab ini mahasiswa diharapkan mampu:
+\begin{itemize}
+  \item membahas momentum dalam konteks mekanika fluida
+  \item menyusun kesetimbangan gaya untuk suatu volume atur (\textit{control volume})
+  \item mengikuti penurunan persamaan Navier-Stokes
+  \item mengidentifikasi suku-suku yang terkandung dalam persamaan Navier-Stokes
+\end{itemize}
+
+% =========================================================================
+%  6.1 Momentum
+% =========================================================================
+\section{Momentum}
+
+\margintitle{Momentum}
+Momentum adalah hasil kali antara massa $m$ dan vektor kecepatan $\underline{v}$. Oleh karena itu, momentum $m\,\underline{v}$ merupakan besaran vektor yang memiliki besar dan arah. Berdasarkan hukum kedua Newton, laju perubahan momentum terhadap waktu sama dengan jumlah vektor seluruh gaya eksternal yang bekerja pada massa tersebut.
+\begin{equation}\label{eq:6-1}
+  \frac{\mathrm{d}(m\underline{v})}{\mathrm{d}t} \;=\; \sum \underline{F}_{\text{external}}
+\end{equation}
+Dalam mekanika benda padat, kita umumnya mengasumsikan bahwa massa adalah konstan dan tidak bergantung pada waktu, yang menghasilkan bentuk hukum kedua Newton yang dikenal luas yaitu $m\frac{\mathrm{d}\underline{v}}{\mathrm{d}t} = \sum \underline{F}_{\text{external}}$. Selain itu, kita memusatkan massa ke dalam satu titik tunggal. Dengan demikian, $\frac{\mathrm{d}\underline{v}}{\mathrm{d}t}$ adalah percepatan suatu titik massa yang disebabkan oleh gaya-gaya eksternal. Persamaan serupa dapat dinyatakan untuk gerak rotasi suatu titik massa.
+
+Dalam mekanika fluida, kita memerlukan pendekatan yang lebih umum karena kita tidak dapat melacak setiap molekul air secara individual. Dalam pembahasan kita mengenai persamaan kontinuitas, kita menggunakan empat model matematis berdasarkan empat volume atur yang berbeda yang menghasilkan berbagai bentuk persamaan kontinuitas. Penurunan persamaan Navier-Stokes dapat dilakukan dengan menggunakan salah satu dari model-model tersebut. Namun, karena prosesnya lebih panjang, hanya penurunan untuk volume atur berukuran sangat kecil (infinitesimal) yang tetap dalam ruang yang disajikan di sini. Pendekatan ini boleh dikatakan paling mudah untuk diikuti. Bentuk-bentuk lainnya disajikan oleh Anderson, Jr. (1995).
+
+% =========================================================================
+%  6.2 Kekekalan Momentum
+% =========================================================================
+\section{Kekekalan Momentum}
+
+Seperti halnya massa, momentum merupakan besaran yang kekal. Perubahan momentum dapat disebabkan oleh aliran partikel yang melintasi batas-batas volume atur (transpor momentum) atau oleh gaya-gaya eksternal yang bekerja pada volume atur, yang menyebabkan partikel fluida mengalami percepatan, perlambatan, atau perubahan arah. Dalam suatu sistem tertutup, momentum hanya akan berubah jika terdapat resultan gaya eksternal. Pertama-tama kita akan mendefinisikan laju perubahan momentum sebelum membahas transpor momentum melintasi batas volume atur dan gaya-gaya eksternal yang bekerja pada volume atur.
+
+\subsection{Laju perubahan momentum terhadap waktu}
+
+Jumlah total massa dalam suatu elemen fluida $\mathrm{d}V$ adalah $\mathrm{d}m = \rho\mathrm{d}V$ dengan momentum $\rho\mathrm{d}V\,\underline{v}$. Karena elemen fluida tersebut tetap (\textit{fixed}), perubahan momentum per satuan waktu sama dengan turunan waktu lokal.
+\begin{equation}\label{eq:6-2}
+  \text{laju perubahan momentum terhadap waktu:} \quad \frac{\partial}{\partial t}\Bigl(\rho\mathrm{d}V\,\underline{v}\Bigr)
+\end{equation}
+
+\margintitle{Laju perubahan momentum terhadap waktu}
+Berdasarkan definisi, volume atur tetap $\mathrm{d}V$ tidak boleh berubah. Dengan demikian, $\mathrm{d}V$ merupakan faktor konstan bagi turunan terhadap waktu.
+\begin{equation}\label{eq:6-3}
+  \text{laju perubahan momentum terhadap waktu:} \quad \frac{\partial(\rho\underline{v})}{\partial t}\mathrm{d}V
+\end{equation}
+Seperti halnya momentum itu sendiri, laju perubahan momentum terhadap waktu pada Persamaan~(\ref{eq:6-3}) juga merupakan suatu vektor.
+
+\subsection{Fluks momentum melintasi batas}
+
+Sekarang kita menghitung fluks momentum yang melintasi batas-batas elemen fluida. Besaran ini menyatakan perubahan momentum yang dialami oleh suatu massa karena bergerak di dalam medan aliran. Gambar~\ref{fig:6-1} menunjukkan elemen fluida yang hanya menampilkan komponen-$x$ dari fluks momentum yang melintasi keenam sisinya. Demi kejelasan, kita meniadakan komponen-$y$ dan komponen-$z$. Tanda panah menunjukkan tanda yang terkait dengan fluks momentum tertentu.
+
+\setcounter{figure}{0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig6-1-momentum-flux}}
+  \caption{Fluks momentum dalam arah-$x$ melalui permukaan elemen fluida tetap yang sangat kecil $\mathrm{d}V$}
+  \label{fig:6-1}
+\end{figure}
+
+Laju aliran massa (atau fluks massa) yang melalui luas permukaan infinitesimal $\mathrm{d}S$ sama dengan $\rho\underline{v}^T\underline{n}\mathrm{d}S$. Fluks massa bergantung pada rapat massa (densitas), kecepatan $\underline{v}^T\underline{n}$ yang tegak lurus (normal) terhadap elemen permukaan, dan luas $\mathrm{d}S$ dari elemen permukaan tersebut. Perlu dicatat bahwa fluks massa melalui $\mathrm{d}S$ adalah suatu skalar. Seperti sebelumnya, kita menetapkan vektor normal $\underline{n}$ mengarah keluar dari domain fluida (dalam hal ini volume atur $\mathrm{d}V$). Vektor kecepatan memiliki komponen $\underline{v} = (u, v, w)^T$.
+
+\margintitle{Transpor momentum}
+Momentum terikat pada massa. Ketika massa bergerak, ia membawa momentum bersamanya. Jumlah momentum yang ditransportasikan per satuan waktu melalui suatu elemen permukaan $\mathrm{d}S$ adalah
+\begin{equation}\label{eq:6-4}
+  \text{fluks momentum melalui } \mathrm{d}S \;=\; \bigl(\rho\,\underline{v}^T\underline{n}\bigr)\,\underline{v}\,\mathrm{d}S
+\end{equation}
+Fluks momentum memiliki dimensi gaya yang diukur dalam satuan Newton:
+\[
+  \left[\left(\frac{\mathrm{kg}}{\mathrm{m}^3}\cdot\frac{\mathrm{m}}{\mathrm{s}}\cdot 1\right)\frac{\mathrm{m}}{\mathrm{s}}\cdot\mathrm{m}^2\right] \;=\; \left[\frac{\mathrm{kg}\cdot\mathrm{m}}{\mathrm{s}^2}\right] \;=\; [\mathrm{N}]
+\]
+Hasil kali titik $(\underline{v}^T\underline{n})$ adalah suatu skalar. Oleh karena itu, komponen-komponen dari Persamaan~(\ref{eq:6-4}) diberikan oleh
+\begin{align}
+  \text{komponen-$x$ fluks momentum melalui } \mathrm{d}S &\;=\; \bigl(\rho\underline{v}^T\underline{n}\bigr)\,u\,\mathrm{d}S \label{eq:6-5}\\
+  \text{komponen-$y$ fluks momentum melalui } \mathrm{d}S &\;=\; \bigl(\rho\underline{v}^T\underline{n}\bigr)\,v\,\mathrm{d}S \label{eq:6-6}\\
+  \text{komponen-$z$ fluks momentum melalui } \mathrm{d}S &\;=\; \bigl(\rho\underline{v}^T\underline{n}\bigr)\,w\,\mathrm{d}S \label{eq:6-7}
+\end{align}
+
+Sekarang kita menerapkan hal ini pada volume atur infinitesimal $\mathrm{d}V$, yang kita anggap tetap dalam ruang sebagaimana ditunjukkan oleh tumpuan-tumpuannya (Gambar~\ref{fig:6-1}). Volume atur ini memiliki delapan titik sudut A, B, C, D, E, F, G, dan H, serta enam sisi segiempat yang kita identifikasi melalui titik-titik sudutnya:
+\begin{itemize}
+  \item dengan vektor normal sejajar sumbu-$x$: sisi ABCD dan EFGH
+  \item dengan vektor normal sejajar sumbu-$y$: sisi AEHB dan CGFD
+  \item dengan vektor normal sejajar sumbu-$z$: sisi ADFE dan BHGC
+\end{itemize}
+
+\margintitle{Fluks komponen-$x$ momentum}
+Kita secara eksplisit meninjau fluks komponen-$x$ momentum yang melintasi seluruh sisi elemen fluida $\mathrm{d}V$.
+
+\margintitle{Masing-masing sisi}
+Vektor normal sisi ABCD mengarah ke sumbu-$x$ negatif, yaitu $\underline{n}_{\text{ABCD}} = (-1, 0, 0)^T = -\underline{i}$ (Gambar~\ref{fig:6-1}). Dengan menyubstitusikan $\underline{n}_{\text{ABCD}}$ dan $\mathrm{d}S = \mathrm{d}y\mathrm{d}z$ ke dalam Persamaan~(\ref{eq:6-5}), diperoleh
+\begin{align}
+  \text{ABCD: komponen-$x$ fluks momentum} &\;=\; \bigl(\rho\,\underline{v}^T\underline{n}_{\text{ABCD}}\bigr)u\,\mathrm{d}y\mathrm{d}z \nonumber\\
+  &\;=\; \rho\,(u, v, w)\begin{pmatrix} -1 \\ 0 \\ 0 \end{pmatrix} u\,\mathrm{d}y\mathrm{d}z \nonumber\\
+  &\;=\; -(\rho\,u\,u)\,\mathrm{d}y\mathrm{d}z \label{eq:6-8}
+\end{align}
+Pada Gambar~\ref{fig:6-1}, tanda minus pada suku ruas kanan Persamaan~(\ref{eq:6-8}) direpresentasikan oleh tanda panah yang mengarah ke arah-$x$ negatif.
+
+Sepanjang panjang $\mathrm{d}x$ dari elemen fluida, fluks momentum per satuan luas permukaan $(\rho u u)$ dapat berubah. Sebagaimana pada kekekalan massa, kita menyatakan perubahan tersebut sebagai ekspansi deret Taylor yang kita potong setelah suku linier. Vektor normal untuk sisi EFGH mengarah ke arah-$x$ positif $\underline{n}_{\text{EFGH}} = (1, 0, 0)^T = \underline{i}$.
+\begin{equation}\label{eq:6-9}
+  \text{EFGH: komponen-$x$ fluks momentum} \;=\; \left[\rho\,u\,u + \frac{\partial(\rho\,u\,u)}{\partial x}\mathrm{d}x\right]\,\mathrm{d}y\mathrm{d}z
+\end{equation}
+
+Kontribusi fluks momentum untuk keempat sisi elemen fluida lainnya diperoleh dengan cara serupa, yaitu dengan menyubstitusikan vektor normal dan panjang sisi permukaan masing-masing ke dalam Persamaan~(\ref{eq:6-5}).
+\begin{align}
+  \text{AEHB: komponen-$x$ fluks momentum} &\;=\; -(\rho\,v\,u)\,\mathrm{d}x\mathrm{d}z \label{eq:6-10}\\
+  \text{CGFD: komponen-$x$ fluks momentum} &\;=\; \left[\rho\,v\,u + \frac{\partial(\rho\,v\,u)}{\partial y}\mathrm{d}y\right]\,\mathrm{d}x\mathrm{d}z \label{eq:6-11}\\[6pt]
+  \text{ADFE: komponen-$x$ fluks momentum} &\;=\; -(\rho\,w\,u)\,\mathrm{d}x\mathrm{d}y \label{eq:6-12}\\
+  \text{BHGC: komponen-$x$ fluks momentum} &\;=\; \left[\rho\,w\,u + \frac{\partial(\rho\,w\,u)}{\partial z}\mathrm{d}z\right]\,\mathrm{d}x\mathrm{d}y \label{eq:6-13}
+\end{align}
+
+Hal yang mungkin membingungkan pada awalnya adalah kenyataan bahwa kita memiliki aliran momentum-$x$ yang melintasi sisi-sisi yang berorientasi ke arah-$y$ dan arah-$z$. Anda perlu mengingat kembali bahwa fluks massa yang melintasi suatu permukaan pada dasarnya adalah suatu skalar. Namun, momentum merupakan besaran vektor. Oleh karena itu, fluks massa melalui, misalnya, sisi atas BHGC, yang berorientasi ke arah-$z$ positif, dapat membawa momentum dalam arah-$x$.
+
+\margintitle{Total komponen-$x$ fluks momentum}
+Menjumlahkan seluruh bagian komponen-$x$ fluks momentum dari Persamaan~(\ref{eq:6-8}) hingga (\ref{eq:6-13}) menghasilkan:
+\begin{equation}\label{eq:6-14}
+\begin{aligned}
+  \bigl(\rho\,\underline{v}^T\underline{n}\,u\bigr)\,\mathrm{d}S \;=\; & -(\rho\,u\,u)\,\mathrm{d}y\mathrm{d}z + \left[\rho\,u\,u + \frac{\partial(\rho\,u\,u)}{\partial x}\mathrm{d}x\right]\,\mathrm{d}y\mathrm{d}z \\
+  & - (\rho\,v\,u)\,\mathrm{d}x\mathrm{d}z + \left[\rho\,v\,u + \frac{\partial(\rho\,v\,u)}{\partial y}\mathrm{d}y\right]\,\mathrm{d}x\mathrm{d}z \\
+  & - (\rho\,w\,u)\,\mathrm{d}x\mathrm{d}y + \left[\rho\,w\,u + \frac{\partial(\rho\,w\,u)}{\partial z}\mathrm{d}z\right]\,\mathrm{d}x\mathrm{d}y
+\end{aligned}
+\end{equation}
+
+Setelah menyederhanakan Persamaan~(\ref{eq:6-14}), hanya suku-suku diferensial yang tersisa di ruas kanan. Suku-suku tersebut merepresentasikan fluks total dari komponen-$x$ momentum yang melintasi batas $\mathrm{d}V$. Setiap suku sebanding dengan volume $\mathrm{d}V = \mathrm{d}x\mathrm{d}y\mathrm{d}z$ dari elemen fluida.
+\begin{equation}\label{eq:6-15}
+  \text{komponen-$x$:} \quad \bigl(\rho\,\underline{v}^T\underline{n}\,u\bigr)\,\mathrm{d}S \;=\; \left[\frac{\partial(\rho\,u\,u)}{\partial x} + \frac{\partial(\rho\,v\,u)}{\partial y} + \frac{\partial(\rho\,w\,u)}{\partial z}\right]\mathrm{d}V
+\end{equation}
+
+\margintitle{Fluks komponen-$y$ dan -$z$ momentum}
+Komponen-$y$ dan -$z$ dari fluks momentum diperoleh dengan cara serupa menggunakan Persamaan~(\ref{eq:6-6}) dan (\ref{eq:6-7}) sebagai pengganti Persamaan~(\ref{eq:6-5}):
+\begin{align}
+  \text{komponen-$y$:} \quad \bigl(\rho\,\underline{v}^T\underline{n}\,v\bigr)\,\mathrm{d}S &\;=\; \left[\frac{\partial(\rho\,u\,v)}{\partial x} + \frac{\partial(\rho\,v\,v)}{\partial y} + \frac{\partial(\rho\,w\,v)}{\partial z}\right]\mathrm{d}V \label{eq:6-16}\\
+  \text{komponen-$z$:} \quad \bigl(\rho\,\underline{v}^T\underline{n}\,w\bigr)\,\mathrm{d}S &\;=\; \left[\frac{\partial(\rho\,u\,w)}{\partial x} + \frac{\partial(\rho\,v\,w)}{\partial y} + \frac{\partial(\rho\,w\,w)}{\partial z}\right]\mathrm{d}V \label{eq:6-17}
+\end{align}
+
+\subsection{Gaya-gaya eksternal}
+
+Dua jenis gaya eksternal dapat bekerja pada suatu elemen fluida:
+\begin{itemize}
+  \item gaya badan (\textit{body forces}) dan
+  \item gaya permukaan (\textit{surface forces})
+\end{itemize}
+Gambar~\ref{fig:6-2} hanya menampilkan komponen-$x$ dari gaya-gaya eksternal demi kejelasan.
+
+\margintitle{Gaya badan}
+Gaya badan disebut juga gaya volume. Gaya ini bekerja pada elemen massa secara keseluruhan. Gaya gravitasi dan gaya elektromagnetik termasuk jenis ini. Satu-satunya gaya badan yang akan kita tinjau adalah gaya gravitasi $\underline{F}_g$, yang kita modelkan sebagai massa $\rho\mathrm{d}V$ dikalikan vektor percepatan gravitasi $\underline{f} = (f_x, f_y, f_z)^T = (0, 0, -g)^T$.
+\begin{equation}\label{eq:6-18}
+  \underline{F}_g \;=\; \rho\underline{f}\mathrm{d}V
+\end{equation}
+Komponen-$x$ dan -$y$ dari gaya berat pada Persamaan~(\ref{eq:6-18}), $\rho f_x\mathrm{d}V$, sebenarnya bernilai nol dalam medan gravitasi Bumi. Namun, kita tetap mempertahankannya demi kelengkapan.
+
+\setcounter{figure}{1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig6-2-surface-body-forces}}
+  \caption{Komponen-$x$ gaya permukaan dan gaya badan yang bekerja pada elemen fluida tetap yang sangat kecil $\mathrm{d}V$}
+  \label{fig:6-2}
+\end{figure}
+
+\margintitle{Gaya permukaan}
+Gaya permukaan merupakan hasil dari tegangan normal dan tegangan geser yang bekerja pada elemen fluida. Mengumpulkan gaya-gaya terkait tegangan dalam arah-$x$ untuk keenam sisi menghasilkan:
+\begin{equation}\label{eq:6-19}
+\begin{aligned}
+  \text{komp.-$x$ gaya permukaan:} \quad & -\hat{\sigma}_{xx}\,\mathrm{d}y\mathrm{d}z + \left[\hat{\sigma}_{xx} + \frac{\partial\hat{\sigma}_{xx}}{\partial x}\mathrm{d}x\right]\,\mathrm{d}y\mathrm{d}z \\
+  & - \tau_{yx}\mathrm{d}x\mathrm{d}z + \left[\tau_{yx} + \frac{\partial\tau_{yx}}{\partial y}\mathrm{d}y\right]\mathrm{d}x\mathrm{d}z \\
+  & - \tau_{zx}\,\mathrm{d}x\mathrm{d}y + \left[\tau_{zx} + \frac{\partial\tau_{zx}}{\partial z}\mathrm{d}z\right]\mathrm{d}x\mathrm{d}y
+\end{aligned}
+\end{equation}
+Menggabungkan suku-suku tersebut dan menyubstitusikan $\mathrm{d}V = \mathrm{d}x\mathrm{d}y\mathrm{d}z$ menghasilkan
+\begin{equation}\label{eq:6-20}
+  \text{komponen-$x$ gaya permukaan:} \quad \left[\frac{\partial\hat{\sigma}_{xx}}{\partial x} + \frac{\partial\tau_{yx}}{\partial y} + \frac{\partial\tau_{zx}}{\partial z}\right]\mathrm{d}V
+\end{equation}
+Mengulangi pengumpulan gaya permukaan untuk dua arah koordinat lainnya menghasilkan:
+\begin{align}
+  \text{komponen-$y$ gaya permukaan:} \quad &\left[\frac{\partial\tau_{xy}}{\partial x} + \frac{\partial\hat{\sigma}_{yy}}{\partial y} + \frac{\partial\tau_{zy}}{\partial z}\right]\mathrm{d}V \label{eq:6-21}\\
+  \text{komponen-$z$ gaya permukaan:} \quad &\left[\frac{\partial\tau_{xz}}{\partial x} + \frac{\partial\tau_{yz}}{\partial y} + \frac{\partial\hat{\sigma}_{zz}}{\partial z}\right]\mathrm{d}V \label{eq:6-22}
+\end{align}
+Terdapat sembilan tegangan, namun tegangan-tegangan tersebut bersifat simetris, yaitu $\tau_{xy} = \tau_{yx}$, $\tau_{xz} = \tau_{zx}$, dan $\tau_{yz} = \tau_{zy}$. Hal ini menyisakan enam tegangan yang harus ditentukan selain komponen-komponen kecepatan dan tekanan.
+
+\subsection{Persamaan kekekalan momentum}
+
+\margintitle{Kekekalan momentum dalam arah-$x$}
+Pada tiga subbab sebelumnya, yaitu 6.2.1, 6.2.2, dan 6.2.3, kita telah menurunkan seluruh bagian yang diperlukan untuk menyusun persamaan kekekalan momentum yang sesungguhnya. Komponen-$x$ dari laju perubahan momentum terhadap waktu (\ref{eq:6-3}) dan fluks momentum melintasi batas elemen fluida (\ref{eq:6-15}) membentuk ruas kiri persamaan kekekalan momentum. Bagian ini merepresentasikan laju perubahan total momentum-$x$ untuk elemen fluida $\mathrm{d}V$. Menurut hukum kedua Newton, besaran ini harus sama dengan jumlah gaya-gaya eksternal, yang terdiri atas komponen-$x$ gaya badan (\ref{eq:6-18}) dan gaya permukaan (\ref{eq:6-20}). Secara bersama-sama, kita memperoleh persamaan kekekalan untuk komponen-$x$ momentum:
+\begin{equation}\label{eq:6-23}
+\begin{aligned}
+  \frac{\partial(\rho u)}{\partial t}\mathrm{d}V + \left[\frac{\partial(\rho\,u\,u)}{\partial x} + \frac{\partial(\rho\,v\,u)}{\partial y} + \frac{\partial(\rho\,w\,u)}{\partial z}\right]\mathrm{d}V \\
+  \;=\; \rho f_x\mathrm{d}V + \left[\frac{\partial\hat{\sigma}_{xx}}{\partial x} + \frac{\partial\tau_{yx}}{\partial y} + \frac{\partial\tau_{zx}}{\partial z}\right]\mathrm{d}V
+\end{aligned}
+\end{equation}
+Tampak jelas bahwa seluruh suku sebanding dengan volume $\mathrm{d}V$ yang kecil namun berhingga, sehingga kita dapat membagi Persamaan~(\ref{eq:6-23}) dengan $\mathrm{d}V$:
+\begin{equation}\label{eq:6-24}
+  \frac{\partial(\rho u)}{\partial t} + \left[\frac{\partial(\rho\,u\,u)}{\partial x} + \frac{\partial(\rho\,v\,u)}{\partial y} + \frac{\partial(\rho\,w\,u)}{\partial z}\right] \;=\; \rho f_x + \left[\frac{\partial\hat{\sigma}_{xx}}{\partial x} + \frac{\partial\tau_{yx}}{\partial y} + \frac{\partial\tau_{zx}}{\partial z}\right]
+\end{equation}
+
+\margintitle{Kekekalan momentum dalam arah-$y$ dan -$z$}
+Komponen-$y$ dan -$z$ yang bersesuaian dari persamaan kekekalan momentum adalah:
+\begin{align}
+  \frac{\partial(\rho v)}{\partial t} + \left[\frac{\partial(\rho\,u\,v)}{\partial x} + \frac{\partial(\rho\,v\,v)}{\partial y} + \frac{\partial(\rho\,w\,v)}{\partial z}\right] &\;=\; \rho f_y + \left[\frac{\partial\tau_{xy}}{\partial x} + \frac{\partial\hat{\sigma}_{yy}}{\partial y} + \frac{\partial\tau_{zy}}{\partial z}\right] \label{eq:6-25}\\
+  \frac{\partial(\rho w)}{\partial t} + \left[\frac{\partial(\rho\,u\,w)}{\partial x} + \frac{\partial(\rho\,v\,w)}{\partial y} + \frac{\partial(\rho\,w\,w)}{\partial z}\right] &\;=\; \rho f_z + \left[\frac{\partial\tau_{xz}}{\partial x} + \frac{\partial\tau_{yz}}{\partial y} + \frac{\partial\hat{\sigma}_{zz}}{\partial z}\right] \label{eq:6-26}
+\end{align}
+
+\margintitle{Masalah penutupan}
+Ketiga komponen persamaan kekekalan momentum menggambarkan hubungan antara sepuluh sifat aliran yang belum diketahui:
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item rapat massa $\rho$
+  \item tiga komponen kecepatan $u, v, w$
+  \item enam tegangan $\hat{\sigma}_{xx}$ $\hat{\sigma}_{yy}$, $\hat{\sigma}_{zz}$, $\tau_{xy}$, $\tau_{xz}$, dan $\tau_{yz}$
+\end{enumerate}
+Bersama dengan persamaan kontinuitas, kita memiliki empat persamaan untuk memecahkan sepuluh besaran yang tidak diketahui. Jelas bahwa kita harus mengumpulkan lebih banyak persamaan untuk memodelkan masalah ini secara tepat dan pada akhirnya memperoleh penyelesaian.
+
+% =========================================================================
+%  6.3 Hipotesis Stokes
+% =========================================================================
+\section{Hipotesis Stokes}
+
+\margintitle{Hukum Hooke}
+Masalah yang sama terjadi dalam mekanika bahan terkait kesetimbangan bahan elastis: jumlah besaran yang tidak diketahui lebih banyak daripada jumlah persamaan. Persamaan yang kurang tersebut diturunkan dari hasil pengamatan dan sifat-sifat material. Robert Hooke ($^{\ast}$1635 -- $\dagger$1703), seorang filsuf alam dan arsitek Inggris abad ke-17, menyatakan bahwa tegangan normal $\sigma$ pada benda elastis sebanding dengan perubahan panjang sebagai fraksi dari panjang total yang disebut regangan (\textit{strain}) $\varepsilon$: $\sigma = E\varepsilon$, dengan sifat materialnya adalah modulus elastisitas $E$.
+
+\margintitle{Fluida Newtonian}
+Newton adalah orang pertama yang menunjukkan bahwa tegangan geser pada beberapa fluida merupakan fungsi dari laju perubahan regangan, yaitu tegangan geser bergantung pada seberapa cepat fluida tersebut terdeformasi.
+\begin{equation}\label{eq:6-27}
+  \tau \;=\; \mu\frac{\partial u}{\partial y}
+\end{equation}
+Ia menurunkan hal ini secara teoretis, berdasarkan pengamatan aliran dan asumsi-asumsi dasar. Namun, berbagai eksperimen di kemudian hari mengonfirmasi pendekatan ini. Untuk menghormati penemuannya, fluida disebut fluida Newtonian jika memiliki hubungan linier antara tegangan dan laju perubahan regangan. Konstanta kesebandingannya adalah viskositas dinamik $\mu$ yang diukur dalam satuan $[\mathrm{Pa\,s}]$ atau $[(\mathrm{N\,s})/\mathrm{m}^2]$. Untuk kondisi aliran yang lazim dijumpai dalam hidrodinamika kapal, air dan udara dianggap sebagai fluida Newtonian. Lebih lanjut, kita mengasumsikan bahwa fluida bersifat isotropik, yaitu viskositas dinamiknya tidak bergantung pada arah pengukurannya.
+
+Sebagai analogi terhadap hubungan umum tegangan--regangan pada benda elastis, diturunkan suatu hubungan bagi fluida yang mengaitkan tegangan dengan laju perubahan regangan. Perhatikan perbedaannya!
+\begin{itemize}
+  \item Benda elastis: tegangan sebanding dengan deformasi (regangan).
+  \item Fluida: tegangan merupakan fungsi dari \textit{seberapa cepat} (laju perubahan regangan) fluida terdeformasi.
+\end{itemize}
+Hal ini memanfaatkan pengamatan fisis serta sifat-sifat matematis tensor.
+
+Matematikawan dan fisikawan Irlandia Sir George Gabriel Stokes ($^{\ast}$1819 -- $\dagger$1903) memperkenalkan persamaan-persamaan yang diperlukan untuk tegangan normal dan tegangan geser pada Persamaan~(\ref{eq:6-28}) dalam sebuah kuliah pada tahun 1845 (Stokes, 1849).
+\begin{equation}\label{eq:6-28}
+\begin{aligned}
+  \hat{\sigma}_{xx} &\;=\; -p + \lambda\underline{\nabla}^T\underline{v} + 2\mu\frac{\partial u}{\partial x} & \qquad \tau_{xy} = \tau_{yx} &\;=\; \mu\left[\frac{\partial v}{\partial x} + \frac{\partial u}{\partial y}\right] \\
+  \hat{\sigma}_{yy} &\;=\; -p + \lambda\underline{\nabla}^T\underline{v} + 2\mu\frac{\partial v}{\partial y} & \qquad \tau_{xz} = \tau_{zx} &\;=\; \mu\left[\frac{\partial u}{\partial z} + \frac{\partial w}{\partial x}\right] \\
+  \hat{\sigma}_{zz} &\;=\; -p + \lambda\underline{\nabla}^T\underline{v} + 2\mu\frac{\partial w}{\partial z} & \qquad \tau_{yz} = \tau_{zy} &\;=\; \mu\left[\frac{\partial w}{\partial y} + \frac{\partial v}{\partial z}\right]
+\end{aligned}
+\end{equation}
+
+Demi kemudahan, tegangan normal dibagi menjadi tiga bagian:
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Tekanan $p$, yang merupakan negatif dari nilai rata-rata ketiga tegangan normal:
+  \begin{equation}\label{eq:6-29}
+    p \;=\; -\frac{1}{3}\bigl(\hat{\sigma}_{xx} + \hat{\sigma}_{yy} + \hat{\sigma}_{zz}\bigr)
+  \end{equation}
+  Besaran ini sama untuk seluruh arah koordinat.
+  \item Suatu suku yang sebanding dengan dilatasi volume $\underline{\nabla}^T\underline{v}$, yaitu divergensi kecepatan.
+  \item Bagian yang sebanding dengan laju perubahan regangan pada masing-masing arah koordinat, misalnya $\partial u/\partial x$.
+\end{enumerate}
+
+Dengan memisahkan tekanan dari tegangan normal yang tersisa, kasus batas untuk kecepatan yang menuju nol membuat persamaan-persamaan tersebut tereduksi menjadi kasus hidrostatis.
+
+Pembahasan yang lebih rinci mengenai analogi antara hubungan tegangan--laju perubahan regangan untuk fluida dan hubungan tegangan--regangan pada benda elastis dapat ditemukan dalam Schlichting dan Gersten (2003, Bab 3).
+
+\margintitle{Hipotesis Stokes}
+Dua sifat material muncul dalam Persamaan~(\ref{eq:6-28}) untuk tegangan:
+\begin{itemize}
+  \item viskositas dinamik $\mu$ dan
+  \item viskositas kedua $\lambda$.
+\end{itemize}
+Penentuan sifat-sifat ini merupakan tugas bidang ilmu reologi.
+
+Pada prinsipnya, viskositas dapat bergantung pada waktu, posisi, serta keadaan medan aliran itu sendiri (temperatur, tegangan, kecepatan, dan lain-lain). Untungnya bagi kita, udara dan air termasuk dalam kelas fluida Newtonian. Untuk fluida Newtonian, sifat material $\mu$ dan $\lambda$ tidak bergantung pada nilai aktual tegangan dan kecepatan.
+
+Viskositas dinamik berbeda dari satu fluida ke fluida lainnya. Viskositas air dan udara merupakan fungsi temperatur (lihat Subbab 3.2.1). Sangat sedikit yang diketahui mengenai viskositas kedua $\lambda$. Karena berkaitan dengan perubahan volume, besaran ini tidak dapat diamati pada fluida tak-termampatkan (\textit{incompressible}). Ingat bahwa divergensi kecepatan bernilai nol untuk fluida dengan rapat massa konstan: $\underline{\nabla}^T\underline{v} = 0$.
+
+Stokes mengatasi kesulitan yang ditimbulkan oleh viskositas kedua yang tidak diketahui tersebut dengan membuat analogi terhadap benda elastis. Ia mempostulatkan hubungan $3\lambda + 2\mu = 0$ antara viskositas dinamik dan viskositas kedua, yang dinamai untuk menghormatinya:
+\begin{equation}\label{eq:6-30}
+  \text{Hipotesis Stokes untuk viskositas kedua} \quad \lambda \;=\; -\frac{2}{3}\mu
+\end{equation}
+Pengalaman kita menunjukkan bahwa persamaan Navier-Stokes yang dihasilkan menggambarkan aliran fluida viskos secara tepat pada berbagai macam aplikasi. Namun, keabsahan hipotesis Stokes masih diperdebatkan di kalangan para ahli. Lihat misalnya Gad-el Hak (1995).
+
+% =========================================================================
+%  6.4 Persamaan Navier-Stokes untuk Fluida Newtonian
+% =========================================================================
+\section{Persamaan Navier-Stokes untuk Fluida Newtonian}
+
+\margintitle{Persamaan Navier-Stokes}
+Akhirnya, dengan menyubstitusikan hubungan tegangan--laju perubahan regangan (\ref{eq:6-28}) bersama hipotesis Stokes (\ref{eq:6-30}) ke dalam persamaan kekekalan momentum (\ref{eq:6-24}), (\ref{eq:6-25}), dan (\ref{eq:6-26}), diperoleh persamaan Navier-Stokes (NSE) untuk fluida Newtonian isotropik dalam bentuk diferensial konservatifnya, yang menggambarkan aliran viskos.
+\begin{equation}\label{eq:6-31}
+\begin{aligned}
+  &\frac{\partial(\rho u)}{\partial t} + \left[\frac{\partial(\rho\,u\,u)}{\partial x} + \frac{\partial(\rho\,v\,u)}{\partial y} + \frac{\partial(\rho\,w\,u)}{\partial z}\right] \;=\; \rho f_x - \frac{\partial p}{\partial x} \\
+  &\quad - \frac{\partial}{\partial x}\left[\frac{2}{3}\mu\underline{\nabla}^T\underline{v} - 2\mu\frac{\partial u}{\partial x}\right] + \frac{\partial}{\partial y}\left[\mu\left(\frac{\partial v}{\partial x} + \frac{\partial u}{\partial y}\right)\right] + \frac{\partial}{\partial z}\left[\mu\left(\frac{\partial u}{\partial z} + \frac{\partial w}{\partial x}\right)\right]
+\end{aligned}
+\end{equation}
+\begin{equation}\label{eq:6-32}
+\begin{aligned}
+  &\frac{\partial(\rho v)}{\partial t} + \left[\frac{\partial(\rho\,u\,v)}{\partial x} + \frac{\partial(\rho\,v\,v)}{\partial y} + \frac{\partial(\rho\,w\,v)}{\partial z}\right] \;=\; \rho f_y - \frac{\partial p}{\partial y} \\
+  &\quad + \frac{\partial}{\partial x}\left[\mu\left(\frac{\partial v}{\partial x} + \frac{\partial u}{\partial y}\right)\right] - \frac{\partial}{\partial y}\left[\frac{2}{3}\mu\underline{\nabla}^T\underline{v} - 2\mu\frac{\partial v}{\partial y}\right] + \frac{\partial}{\partial z}\left[\mu\left(\frac{\partial w}{\partial y} + \frac{\partial v}{\partial z}\right)\right]
+\end{aligned}
+\end{equation}
+\begin{equation}\label{eq:6-33}
+\begin{aligned}
+  &\frac{\partial(\rho w)}{\partial t} + \left[\frac{\partial(\rho\,u\,w)}{\partial x} + \frac{\partial(\rho\,v\,w)}{\partial y} + \frac{\partial(\rho\,w\,w)}{\partial z}\right] \;=\; \rho f_z - \frac{\partial p}{\partial z} \\
+  &\quad + \frac{\partial}{\partial x}\left[\mu\left(\frac{\partial u}{\partial z} + \frac{\partial w}{\partial x}\right)\right] + \frac{\partial}{\partial y}\left[\mu\left(\frac{\partial w}{\partial y} + \frac{\partial v}{\partial z}\right)\right] - \frac{\partial}{\partial z}\left[\frac{2}{3}\mu\underline{\nabla}^T\underline{v} - 2\mu\frac{\partial w}{\partial z}\right]
+\end{aligned}
+\end{equation}
+
+Seluruh suku dalam Persamaan~(\ref{eq:6-31}), (\ref{eq:6-32}), dan (\ref{eq:6-33}) merepresentasikan gaya per satuan volume fluida. Gambar~\ref{fig:6-3} mengidentifikasi komponen-komponen gaya dalam NSE. Di ruas kiri terdapat gaya inersia dan di ruas kanan terlihat jumlah gaya-gaya eksternal yang terdiri atas gaya badan dan gaya permukaan.
+
+\margintitle{C.L. Navier, G.G. Stokes}
+Persamaan Navier-Stokes dinamai menurut Stokes dan Navier, yang memublikasikan suatu bentuk NSE lebih awal daripada Stokes (Navier, 1822). Namun, Navier belum memiliki konsep fisis mengenai parameter material yang kini kita kenal sebagai viskositas (Navier, 1822).
+
+\margintitle{Klasifikasi matematis}
+Persamaan Navier-Stokes merupakan sistem persamaan diferensial parsial nonlinier yang saling terkopel. Persamaan ini bersifat nonlinier karena adanya suku-suku konveksi di dalam tanda kurung siku pada ruas kiri Persamaan~(\ref{eq:6-31}), (\ref{eq:6-32}), dan (\ref{eq:6-33}), yang mengandung hasil kali komponen-komponen kecepatan yang tidak diketahui. Jika Anda juga menganggap distribusi rapat massa dan viskositas sebagai besaran yang tidak diketahui, maka lebih banyak lagi suku yang bersifat nonlinier. Untungnya, kita dapat mengasumsikan bahwa viskositas kinematik dan rapat massa bernilai konstan untuk sebagian besar permasalahan dalam hidrodinamika kapal. Kita akan memanfaatkan hal ini pada bab berikutnya untuk menyederhanakan persamaan-persamaan tersebut.
+
+Bahkan hingga hari ini, kita mengetahui sangat sedikit mengenai eksistensi dan ketunggalan solusi persamaan Navier-Stokes. Clay Mathematical Institute (CMI) di Cambridge, MA menjadikan persamaan Navier-Stokes sebagai salah satu Millennium Problems mereka yang terkenal. Suatu kontribusi yang merepresentasikan \textit{kemajuan substansial menuju teori matematis yang akan mengungkap rahasia yang tersembunyi di dalam persamaan Navier-Stokes} dapat menghadiahkan Anda penghargaan sebesar \$1 juta (lihat \url{http://www.claymath.org/millennium-problems/navier-stokes-equation}).
+
+\margintitle{Pemecah NSE}
+Seluruh pendekatan modern CFD dalam hidrodinamika kapal sesungguhnya tidak menyelesaikan persamaan-persamaan di atas secara langsung, melainkan versi yang disederhanakan yang disebut persamaan Reynolds averaged Navier-Stokes atau disingkat RANSE (lihat Bab 8). Kuncinya adalah kecepatan aliran yang bergantung waktu dibagi menjadi kecepatan rata-rata yang bergantung waktu dan komponen turbulensi yang berfluktuasi tinggi. Hal ini memunculkan satu suku tambahan dalam persamaan. Suku tersebut berbentuk tensor tegangan dan untuk menghormati Osborne Reynolds dinamai tensor tegangan Reynolds. Untuk besaran tak diketahui yang baru diperkenalkan tersebut diperlukan persamaan-persamaan tambahan, yang dikenal sebagai model turbulensi.
+
+\setcounter{figure}{2}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig6-3-nse-forces}}
+  \caption{Gaya-gaya penyusun persamaan Navier-Stokes untuk fluida Newtonian isotropik}
+  \label{fig:6-3}
+\end{figure}
+
+% =========================================================================
+%  Daftar Pustaka
+% =========================================================================
+\subsection*{Daftar Pustaka}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Anderson, Jr., J. (1995). \textit{Solutions manual to accompany computational fluid dynamics -- The basics with applications}. McGraw-Hill, Inc., New York, NY.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Gad-el Hak, M. (1995). Stokes' hypothesis for a Newtonian, isotropic fluid. \textit{Journal of Fluids Engineering}, 117(1):3--5.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Navier, C. (1822). M\'emoire sur les lois du mouvement des fluides. \textit{M\'em. Acad. Sci. Inst. France}, 6:389--440.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Schlichting, H. and Gersten, K. (2003). \textit{Boundary-layer theory}. Springer-Verlag, Berlin, Heidelberg, New York, eigth edition. Corrected printing.\par}
+
+{\setlength{\parindent}{0pt}\setlength{\leftskip}{1.27cm}\setlength{\parindent}{-1.27cm}\noindent
+Stokes, G. (1849). On the theories of the internal friction of fluids in motion, and of the equilibrium and motion of elastic solids. \textit{Transactions of the Cambridge Philosophical Society}, 8:287--319.\par}
+
+% =========================================================================
+%  Soal Belajar Mandiri
+% =========================================================================
+\section*{Soal Belajar Mandiri}
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=3pt]
+  \item Gambarlah duplikat elemen fluida $\mathrm{d}V$ pada Gambar~\ref{fig:6-1} dan sketsakan fluks momentum untuk arah $y$ dan $z$. Ikuti langkah-langkah pada Persamaan~(\ref{eq:6-4}) hingga (\ref{eq:6-15}) serta turunkan fluks momentum dalam arah-$y$ dan arah-$z$. Anda seharusnya memperoleh hasil seperti yang ditunjukkan pada Persamaan~(\ref{eq:6-16}) dan (\ref{eq:6-17}).
+  \item Ringkaslah hipotesis Stokes dengan kata-kata Anda sendiri.
+  \item Mengapa kita tidak dapat menentukan viskositas kedua $\lambda$ untuk air?
+\end{enumerate}
+
+\end{document}

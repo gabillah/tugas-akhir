@@ -1,0 +1,328 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+\documentclass[../../main.tex]{subfiles}
+
+\begin{document}
+
+\chapter*{Appendix}
+\addcontentsline{toc}{chapter}{Appendix}
+\sethdrbab{APPENDIX}{\footnotesize}
+
+\renewcommand{\thesection}{A.\arabic{section}}
+\renewcommand{\thefigure}{A.\arabic{figure}}
+\renewcommand{\thetable}{A.\arabic{table}}
+\setcounter{section}{0}
+\setcounter{figure}{0}
+\setcounter{table}{0}
+
+\section{Stability regulations}
+
+\subsection*{Historical perspective: Rahola's criterion}
+
+Rahola (1939) analysed statistically accidents caused by defects in stability and included the results in recommendations for `safe stability'. These recommendations are based on the criterion of a degree of dynamic stability up to $40^\circ$ angle of heel. The dynamic stability can be represented by the area below the stability moment curve, i.e.\ as the integral of the stability moment over the range of inclination (Fig.~\ref{fig:A1}). (This quantity equals the mechanical work done, or energy used, in heeling the ship.) If the righting arm $h$ is considered instead of the stability moment $M_{St}$, the area below the righting arm curve represents the dynamical lever $e$. This distance $e$ is identical with the increase in the vertical distance between form and mass centres of gravity in heeled positions (Fig.~\ref{fig:A2}). $e$ can be found by numerically evaluating the righting arm curve.
+
+Rahola's investigation resulted in the standard requirements:
+
+\begin{tabular}{@{}ll@{}}
+righting lever for $20^\circ$ heel: & $h_{20^\circ} \ge 0.14\text{ m}$ \\
+righting lever for $30^\circ$ heel: & $h_{30^\circ} \ge 0.20\text{ m}$ \\
+heel angle of maximum righting lever: & $\phi_{\max} \ge 35^\circ$ \\
+range of stability: & $\phi_0 \ge 60^\circ$
+\end{tabular}
+
+\medskip
+\noindent Other righting levers are seen as equivalent if
+\[
+e = \int_0^{40^\circ} h\,\mathrm{d}\phi \ge 0.08\text{ m}
+\]
+for $\phi_{\max} \ge 40^\circ$, where $\phi_{\max}$ is the upper limit of integration (Fig.~\ref{fig:A3}).
+
+Rahola's criterion disregards important characteristics (e.g.\ seakeeping behaviour) and was derived for small cargo ships, especially coasters of a type which prevailed in the 1930s in the Baltic Sea. Nevertheless, Rahola's criterion became and still is widely popular with statutory bodies. The Germanischer Lloyd confirmed the applicability of Rahola's criterion for standard post-war ships by analysing stability accidents which occurred after World War II (Seefisch, 1965).
+
+While it was never made directly a stability regulation, Rahola's criterion has influenced most stability regulations for cargo ships and trawlers intended to guarantee a minimum safety against capsizing.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.7\textwidth]{\subfix{figure/figA-1.png}}
+  \caption{Dynamic stability energy $E$}
+  \label{fig:A1}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.55\textwidth]{\subfix{figure/figA-2.png}}
+  \caption{Lever of dynamical stability $e = \overline{HB}_\phi - \overline{B_0G}\cos\phi$}
+  \label{fig:A2}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.65\textwidth]{\subfix{figure/figA-3.png}}
+  \caption{Determining the dynamical lever $e$ using Rahola}
+  \label{fig:A3}
+\end{figure}
+
+\subsection*{International regulations}
+
+Various stability requirements of the past have been consolidated into a few international codes on stability which apply for virtually all cargo ships:
+\begin{itemize}
+  \item The Code on Intact Stability (IMO regulation A.749(18))
+  \item SOLAS (1974) concerning damage stability
+\end{itemize}
+
+In addition, Rule 25 of MARPOL 73/78 affects damaged stability of tankers. This book reflects the state of the regulations in 1997. Modifications and additions are actively discussed. Stability regulations will thus undoubtedly change over time.
+
+\subsubsection*{\textit{Code on Intact Stability}}
+
+The Code on Intact Stability, IMO Resolution A.749(18), consolidates several previous stability regulations (IMO, 1995). The code contains regulations concerning all cargo ships exceeding $24\text{ m}$ in length with additional special rules for:
+\begin{itemize}
+  \item cargo ships carrying timber deck cargo
+  \item cargo ships carrying grain in bulk
+  \item containerships
+  \item passenger ships
+  \item fishing vessels
+  \item special purpose ships
+  \item offshore supply vessels
+  \item mobile offshore drilling units
+  \item pontoons
+  \item dynamically supported craft
+\end{itemize}
+
+The main design criteria of the code are:
+\begin{itemize}
+  \item General intact stability criteria for all ships:
+  \begin{enumerate}
+    \item $e_{0,30^\circ} \ge 0.055\text{ m}\cdot\text{rad}$; $e_{0,30^\circ}$ is the area under the static stability curve to $30^\circ$ \\
+    $e_{0,40^\circ} \ge 0.09\text{ m}\cdot\text{rad}$; corresponding area up to $40^\circ$ \\
+    $e_{30,40^\circ} \ge 0.03\text{ m}\cdot\text{rad}$; corresponding area between $30^\circ$ and $40^\circ$. \\
+    If the angle of flooding $\phi_f$ is less than $40^\circ$, $\phi_f$ instead of $40^\circ$ is to be used in the above rules.
+    \item $h_{30^\circ} \ge 0.20\text{ m}$; $h_{30^\circ}$ is the righting lever at $30^\circ$ heel.
+    \item The maximum righting lever must be at an angle $\phi \ge 25^\circ$.
+    \item The initial metacentric height $\overline{GM}_0 \ge 0.15\text{ m}$.
+  \end{enumerate}
+
+  \item In addition, IMO requires for passenger ships:
+  \begin{enumerate}
+    \item The heel angle on account of crowding of passengers to one side should not exceed $10^\circ$. A standard weight of $75\text{ kg}$ per passenger and four passengers/$\text{m}^2$ are assumed.
+    \item The heel angle on account of turning should not exceed $10^\circ$. The heeling moment is
+    \[
+      M_{Kr} = 0.02 \cdot \frac{V_0^2}{L} \cdot \Delta \cdot \left(\overline{KG} - \frac{T}{2}\right)
+    \]
+  \end{enumerate}
+
+  \item Severe wind and rolling criterion (weather criterion):
+
+  The weather criterion is intended to reflect the ability of the ship to withstand the combined effects of beam wind and rolling (Fig.~\ref{fig:A4}). The weather criterion requires that area $b \ge a$. The angles in Fig.~\ref{fig:A4} are defined as follows:
+
+  \begin{tabular}{@{}ll@{}}
+    $\phi_0$ & angle of heel under action of steady wind; $16^\circ$ or $80\%$ of the angle \\
+             & of deck immersion, whichever is less, are suggested as maximum. \\
+    $\phi_1$ & angle of roll windward due to wave action \\
+    $\phi_2$ & minimum of $\phi_f$, $50^\circ$, $\phi_c$ \\
+             & $\phi_f$ is the heel angle at which openings in the hull, superstructures or \\
+             & deckhouses, which cannot be closed weathertight, immerse. \\
+             & $\phi_c$ angle of second intercept between wind heeling lever $l_{w2}$ and \\
+             & righting arm curve.
+  \end{tabular}
+
+  The wind heeling levers are constant at all heel angles:
+  \begin{align*}
+    l_{w1} &= 0.051376\,\frac{\text{kg}}{\text{m}^2}\frac{A \cdot Z}{\Delta} \\
+    l_{w2} &= 1.5 \cdot l_{w1}
+  \end{align*}
+  $A$ is the projected lateral area of the portion of the ship and deck cargo above the waterline in $[\text{m}^2]$.
+
+  $Z$ is the vertical distance from the centre of $A$ to the centre of the underwater lateral area or approximately to a point at $T/2$ in $[\text{m}]$.
+
+  $\Delta$ is the displacement in $[\text{t}]$.
+
+  The angle $\phi_1$ $[\text{deg.}]$ is calculated as
+  \[
+    \phi_1 = 109 \cdot k \cdot X_1 \cdot X_2 \cdot \sqrt{rs}
+  \]
+  $k$ factor as follows: \\
+  $k = 1.0$ for a round-bilged ship having no bilge or bar keels \\
+  $k = 0.7$ for a ship having sharp bilges \\
+  $k$ according to Table~\ref{tab:A1} for a ship having bilge keels, a bar keel or both. $A_k$ is the total overall area of bilge keels, or area of the lateral projection of the bar keel, or sum of these areas $[\text{m}^2]$.
+
+  $X_1$ factor as shown in Table~\ref{tab:A2}.
+
+  $X_2$ factor as shown in Table~\ref{tab:A3}.
+
+  $r = 0.73 \pm 0.6\overline{OG}/T$ \\
+  $\overline{OG}$ is the distance between the centre of gravity and the waterline $[\text{m}]$ ($+$ if the centre of gravity is above the waterline, $-$ if it is below).
+
+  $s$ factor as shown in Table~\ref{tab:A4} \\
+  The rolling period $T_r$ is given by $T_r = 2 \cdot C \cdot B / \sqrt{GM}$; $C = 0.373 + 0.023(B/T) - 0.00043 \cdot L$.
+
+  Intermediate values in Tables~\ref{tab:A1} to \ref{tab:A4} should be linearly interpolated.
+
+  \item For ships operating in areas where ice accretion is likely, icing allowances should be included in the stability calculations. This concerns particularly cargo ships carrying timber deck cargoes, fishing vessels and dynamically supported crafts.
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.75\textwidth]{\subfix{figure/figA-4.png}}
+  \caption{Weather criterion}
+  \label{fig:A4}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Factor $k$}
+  \label{tab:A1}
+  \begin{tabular}{@{}lcccccccc@{}}
+    \toprule
+    $(A_k \cdot 100)/(L \cdot B)$ & $0$ & $1.0$ & $1.5$ & $2.0$ & $2.5$ & $3.0$ & $3.5$ & $\ge 4.0$ \\
+    $k$ & $1.0$ & $0.98$ & $0.95$ & $0.88$ & $0.79$ & $0.74$ & $0.72$ & $0.70$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Factor $X_1$}
+  \label{tab:A2}
+  \begin{tabular}{@{}lccccccccccc@{}}
+    \toprule
+    $B/T$ & $\le 2.4$ & $2.5$ & $2.6$ & $2.7$ & $2.8$ & $2.9$ & $3.0$ & $3.1$ & $3.2$ & $3.4$ & $\ge 3.5$ \\
+    $X_1$ & $1.0$ & $0.98$ & $0.96$ & $0.95$ & $0.93$ & $0.91$ & $0.90$ & $0.88$ & $0.86$ & $0.82$ & $0.80$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Factor $X_2$}
+  \label{tab:A3}
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    $C_B$ & $\le 0.45$ & $0.50$ & $0.55$ & $0.60$ & $0.65$ & $\ge 0.70$ \\
+    $X_2$ & $0.75$ & $0.82$ & $0.89$ & $0.95$ & $0.97$ & $1.0$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Factor $s$}
+  \label{tab:A4}
+  \begin{tabular}{@{}lcccccccc@{}}
+    \toprule
+    $T_r$ & $\le 6$ & $7$ & $8$ & $12$ & $14$ & $16$ & $18$ & $\ge 20$ \\
+    $s$ & $0.100$ & $0.098$ & $0.093$ & $0.065$ & $0.053$ & $0.044$ & $0.038$ & $0.035$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsubsection*{\textit{SOLAS (1974)}}
+
+The damaged stability characteristics of ships are largely defined in the SOLAS Convention (Safety of Life at Sea) (IMO, 1997). Damaged stability is required for nearly all seagoing ships, either on a deterministic or probabilistic basis. The probabilistic approach requires a subdivision index `A' to be greater than a required minimum value `R'. `A' is the total probability of the ship surviving all damages. $A = \Sigma p_i \cdot s_i$, where $p_i$ is the probability that a certain combination of subdivisions is damaged and $s_i$ is the survivability factor ranging from $0$ (no survival) to $1$ (survival). In $99\%$ of all damage cases of actual designs, $s$ is either $1$ or $0$ (Bj\"orkman, 1995). Sonnenschein and Yang (1993) point out some weaknesses in the SOLAS rules in comparison to U.S.\ Coast Guard rules. Further discussions of the SOLAS rules, sometimes with examples, are found in Abicht (1988, 1989, 1992) and Gilbert and Card (1990). All ships transporting bulk grain are subject to regulations as documented in Chapter VI of SOLAS (1974), amended in 1994.
+
+\subsubsection*{\textit{MARPOL 73/78}}
+
+Rule 25 of the MARPOL convention (IMO, 1992) imposes special requirements concerning damage stability for tankers. These requirements are, like some of the SOLAS requirements, probabilistic, but differ in detail; e.g.\ MARPOL assumes that damage location is as probable everywhere along the ship's length, while SOLAS assumes that damage is more likely in the foreship (Bj\"orkman, 1995).
+
+\subsection*{National regulations (Germany)}
+
+National regulations usually follow the above international regulations, but may impose additional requirements. German rules are given here as an example.
+
+\subsubsection*{\textit{SBG regulations}}
+
+In 1984 the SBG (Seeberufsgenossenschaft = German Mariners' Association) issued new regulations for intact stability which consider ship type and cargo type (SBG, 1984). These recommendations refer to the righting arm curve. Table~\ref{tab:A5} gives the minimum required values.
+
+\begin{itemize}
+  \item Ships with $L \le 100\text{ m}$ and $50^\circ < \phi_0 < 60^\circ$: $h_{30^\circ} = 0.2 + (60^\circ - \phi_0) \cdot 0.01$.
+  \item Cargo-carrying pontoons: $\phi_0 \ge 30^\circ$; $e_{0,\phi_{\max}} \ge 0.07\text{ m}\cdot\text{rad}$.
+  \item Containers as deck cargo: $\overline{GM}' \ge 0.30\text{ m}$ for $L \le 100\text{ m}$, $\overline{GM}' \ge 0.40\text{ m}$ for $L > 120\text{ m}$, linear interpolation in between.
+  \item Timber as deck cargo, densely stowed: $\overline{GM}' \ge 0.15\text{ m}$; $h_{30^\circ} \ge 0.10\text{ m}$ for $F'/B \le 0.1$, $h_{30^\circ} \ge 0.20\text{ m}$ for $F'/B \ge 0.2$, linear interpolation in between. $F'$ is an ideal freeboard, the difference between ideal draught and available mean draught.
+\end{itemize}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Stability requirements of the SBG for cargo ships (summary)}
+  \label{tab:A5}
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    & $h_{30^\circ}$ & $\overline{GM}'$ & $e_{0,30^\circ}$ & $e_{30,40^\circ}$ & $e_{0,40^\circ}$ & $\phi_0$ \\
+    & $[\text{m}]$ & $[\text{m}]$ & $[\text{m}\cdot\text{rad}]$ & $[\text{m}\cdot\text{rad}]$ & $[\text{m}\cdot\text{rad}]$ & $[\text{deg}]$ \\
+    \midrule
+    General, $L \le 100\text{ m}$ & $0.20$ & $0.15$ & $0.055$ & $0.03$ & $0.09$ & $50$--$60$ \\
+    General, $100\text{ m} < L < 200\text{ m}$ & $0.002L$ & $0.15$ & $0.055$ & $0.03$ & $0.09$ & $50$--$60$ \\
+    General, $L > 200\text{ m}$ & $0.40$ & $0.15$ & $0.055$ & $0.03$ & $0.09$ & $50$--$60$ \\
+    Tugs & $0.30$ & $0.60$ & $0.055$ & $0.03$ & $0.09$ & $60$ \\
+    \bottomrule
+  \end{tabular}
+
+  \smallskip
+  \footnotesize
+  \begin{tabular}{@{}ll@{}}
+    $h_{30^\circ}$ & Righting lever at $30^\circ$ heel \\
+    $\overline{GM}'$ & Metacentric height corrected for free surfaces \\
+    $e_{0,30^\circ}$ & Area under static stability curve to $30^\circ$ \\
+    $e_{30,40^\circ}$ & Area under static stability curve between $30^\circ$ and $40^\circ$ \\
+    $e_{0,40^\circ}$ & Area under static stability curve to $40^\circ$ \\
+    $\phi_0$ & Stability range; heeling angle at which righting lever becomes zero again
+  \end{tabular}
+\end{table}
+
+\begin{itemize}
+  \item Timber as deck cargo, packaged timber: $\overline{GM}' \ge 0.15\text{ m}$; $h_{30^\circ} \ge 0.15\text{ m}$.
+  \item Coke as deck cargo: $h_{30^\circ}$ is to be increased by $0.05\text{ m}$.
+  \item Passenger ships: \\
+  Maximum heel angles are: \\
+  $10^\circ$ resulting from passengers crowding to one side \\
+  $12^\circ$ resulting from passengers crowding to one side and turning \\
+  $12^\circ$ resulting from lateral wind pressure.
+
+  The minimum residual freeboard to the bulkhead deck or openable windows must be $0.20\text{ m}$ when the ship is heeled by the above moments. Ships of over $12\text{ m}$ width must show that the lower edges of the windows above the bulkhead deck are not submerged under dynamic wind conditions.
+
+  The heeling moment due to passengers crowding on one side assumes $4$ persons/$\text{m}^2$ for open spaces, otherwise the `most realistic' assumptions, and $750\text{ N}$ per person plus $250\text{ N}$ luggage ($50\text{ N}$ for day trips), centre of gravity $1\text{ m}$ above the deck at the side at $L/2$.
+
+  The heeling moment due to turning is as given for the IMO code of intact stability above.
+
+  \item Ships with large wind lateral area, except passenger ships: \\
+  The heel angle under side wind is to be calculated.
+  \[
+    M_{Kr} = p \cdot A \cdot \left(l_w + \frac{T}{2}\right)
+  \]
+  $p = 0.3\text{ kN/m}^2$ for coastal operation (Bft 9) \\
+  $p = 0.6\text{ kN/m}^2$ for short-distance operation (Bft 10) \\
+  $p = 1.0\text{ kN/m}^2$ for middle- and long-distance operation (Bft 12) \\
+  The heel angle may not exceed $18^\circ$. The minimum residual freeboard under heel is $10\%$ of the freeboard for the upright ship.
+\end{itemize}
+
+Further regulations concern tankers, hopper dredgers, ships with self-bailing cockpit or without hatch covers, offshore supply vessels, and heavy cargo-handling.
+
+\subsubsection*{\textit{German Navy stability review}}
+
+All ships (except submarines) in the German navy are subject to a `stability review' in which the lever arm curves of righting and heeling moments are compared for smooth water conditions and in heavy seas (Vogt, 1988). The calculation of stability in heavy seas assumes waves of ship's length moving at the same speed and in the same direction as the ship. Seen from the ship, this gives the impression of a standing wave. Different heeling moments and stability requirements---e.g.\ relating to the inclination achieved---are specified for the following sea conditions:
+
+\begin{enumerate}
+  \item Ship in calm water.
+  \item Ship on wave crest.
+  \item Effectiveness of a lever arm curve determined as the mean value from wave crest and wave trough conditions.
+\end{enumerate}
+
+Various load conditions form the basis for all three cases. The navy adopted this method of comparing heeling and righting lever arms on the advice of Wendel (1965) who initiated this approach. The stability review can also be used to improve the safety of cargo ships, although it cannot account for dynamic effects. The approach is especially useful for ships with broad, shallow sterns.
+
+\subsection*{References}
+
+\begin{description}[leftmargin=2em, style=nextline, itemsep=2pt]
+  \item[] \textsc{Abicht, W.} (1988). Leckstabilit\"at und Unterteilung. \textit{Handbuch der Werften} \textbf{XIX}, Hansa, p.\ 13
+  \item[] \textsc{Abicht, W.} (1989). New formulas for calculating the probability of compartment flooding in the case of side damage. \textit{Schiffstechnik} \textbf{36}, p.\ 51
+  \item[] \textsc{Abicht, W.} (1992). Unterteilung und Leckstabilit\"at von Frachtschiffen. \textit{Handbuch der Werften} \textbf{XXI}, Hansa, p.\ 281
+  \item[] \textsc{Bj\"orkman, A.} (1995). On probabilistic damage stability. \textit{Naval Architect}, p.\ E484
+  \item[] \textsc{Gilbert, R. R.} and \textsc{Card, J. C.} (1990). The new international standard for subdivision and damage stability of dry cargo ships. \textit{Marine Technology} \textbf{27/2}, p.\ 117
+  \item[] \textsc{IMO} (1992). \textit{MARPOL 73/78}---Consolidated Edition 1991. International Maritime Organization, London
+  \item[] \textsc{IMO} (1995). \textit{Code on intact stability for all types of ships covered by IMO instruments}. International Maritime Organization, London
+  \item[] \textsc{IMO} (1997). \textit{SOLAS}---Consolidated Edition 1997 International Maritime Organization, London
+  \item[] \textsc{Rahola, I.} (1939). \textit{The Judging of the Stability of Ships}. Ph.D. thesis, Helsinki
+  \item[] \textsc{SBG} (1984). Bekanntmachung \"uber die Anwendung der Stabilit\"atsvorschriften f\"ur Frachtschiffe, Fahrgastschiffe und Sonderfahrzeuge vom 24.\ Oktober 1984. Seeberufsgenossenschaft, Hamburg
+  \item[] \textsc{Seefisch, F.} (1965). Stabilit\"atsbeurteilung in der Praxis. \textit{Jahrbuch Schiffbautechn.\ Gesellschaft}, Springer, p.\ 578
+  \item[] \textsc{Sonnenschein, R. J.} and \textsc{Yang, C. C.} (1993). One-compartment damage survivability versus 1992 IMO probabilistic damage criteria for dry cargo ships. \textit{Marine Technology} \textbf{30/1}, p.\ 3
+  \item[] \textsc{Vogt, K.} (1988). Stabilit\"atsvorschriften f\"ur Schiffe/Boote der Bundeswehr. \textit{Handbuch der Werften} \textbf{XIX}, Hansa, p.\ 91
+  \item[] \textsc{Wendel, K.} (1965). Bemessung und \"Uberwachung der Stabilit\"at. \textit{Jahrbuch Schiffbautechn.\ Gesellschaft}, Springer, p.\ 609
+\end{description}
+
+\end{document}

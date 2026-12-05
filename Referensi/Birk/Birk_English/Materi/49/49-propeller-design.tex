@@ -1,0 +1,848 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+% ============================================================================
+%  BAB 49 -- PROPELLER DESIGN EXAMPLES  (satu file untuk seluruh bab)
+%  TAHAP 1: disalin dari 49-618-641.pdf halaman 1--12 (separuh pertama).
+%  Isi: pengantar + Learning Objectives, 49.1 Optimum Rate of Revolution Problem
+%       (49.1.1 -- 49.1.6 + Summary), awal 49.2 Optimum Diameter Problem
+%       (sampai "Owner specifies engine").
+%  Dapat dikompilasi sendiri (XeLaTeX) atau lewat ../../main.tex
+% ============================================================================
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalonebab{49}   % aktif hanya jika file ini dikompilasi sendiri
+\propSetupDesign
+
+% =========================================================================
+%  BAB 49
+% =========================================================================
+% Nomor bab disamakan dengan PDF sumber (Chapter 49), sehingga \chapter menghasilkan "BAB 49".
+\setcounter{chapter}{48}
+% CATATAN: judul bab TIDAK ada pada PDF 49-618-641.pdf (halaman pertama dimulai dari paragraf
+% pengantar). Judul di bawah ini sementara; ganti sesuai judul asli bukunya.
+\chapter{Hull--Propeller Matching Examples}
+% Header halaman bab ini (makro global, lihat preamble.tex)
+\hdrBab{49}
+
+In this chapter we determine basic propeller characteristics using propeller design charts and a cavitation criterion. Two examples are presented:
+\begin{itemize}
+  \item solution of the optimum rate of revolution problem for a container ship (fourth propeller design task)
+  \item solution of the optimum diameter problem for a bulk carrier (first propeller design task)
+\end{itemize}
+The examples make use of propeller design charts which have been redrawn on the basis of the Wageningen B-series polynomials (47.1) and (47.2) by Oosterveld and van Oossanen (1975). The 5\% back cavitation limit is used as the cavitation criterion.
+
+\section*{Learning Objectives}
+
+At the end of this chapter students will be able to:
+\begin{itemize}
+  \item set up and solve propeller design tasks
+  \item apply criteria for cavitation prevention
+  \item find the optimum propeller for a ship
+  \item predict propulsive power requirements
+\end{itemize}
+
+% =========================================================================
+%  49.1
+% =========================================================================
+\section{Optimum Rate of Revolution Problem}
+
+A performance estimate for a container ship yields the basic data listed in Table~\ref{tab:containerdata}. We aim for a slow running diesel engine as the main propulsor. An early design formula for container ships by Kristensen and L\"utzen (2012) is used to estimate the maximum propeller diameter.
+\begin{equation}\label{eq:49-1}
+  D \;=\; 0.623\, T_{\max} - 0.16\ \text{m}
+\end{equation}
+With the data from Table~\ref{tab:containerdata} this yields a propeller diameter of
+\begin{equation}\label{eq:49-2}
+  D \;=\; 0.623 \cdot 12.5\,\text{m} - 0.16\ \text{m} \;=\; 7.6275\ \text{m}
+\end{equation}
+
+\begin{table}[H]
+  \centering
+  \caption{Optimum rate of revolution problem -- example input data for a container ship}
+  \label{tab:containerdata}
+  \begin{tabular}{@{}lr@{}}
+  \hline
+  \multicolumn{2}{c}{\textbf{Data for design task 4}}\\
+  \hline
+  length in waterline & $L_{WL} = 211.08$ m\\
+  beam & $B = 32.20$ m\\
+  draft & $T = 11.00$ m\\
+  maximum draft & $T_{\max} = 12.50$ m\\
+  wetted surface & $S = 8560.83$ m$^2$\\
+  design speed & $v_S = 20.50$ kn\\
+  calm water resistance (design speed) & $R_T = 1149.06$ kN\\[4pt]
+  requested service margin & $\Delta s = 15\%$\\
+  nonuniform wake adjustment & $\Delta\delta = 5\%$\\[4pt]
+  relative rotative efficiency & $\eta_R = 1.009$\\
+  wake fraction & $w = 0.2865$\\
+  thrust deduction fraction & $t = 0.190$\\[4pt]
+  number of blades & $Z = 5$\\
+  propeller diameter & $D = 7.6275$ m\\
+  shaft submergence & $h_0 = 6.60$ m\\
+  air pressure & $p_A = 101325.00$ Pa\\
+  vapor pressure (salt water, 15\,$^{\circ}$C) & $p_v = 1671.00$ Pa\\
+  density (salt water, 15\,$^{\circ}$C) & $\rho_S = 1026.021$ kg/m$^3$\\
+  gravitational acceleration & $g = 9.807$ m/s$^2$\\
+  \hline
+  \end{tabular}
+\end{table}
+
+This diameter should be checked against a preliminary lines plan to ensure that propeller clearances and shaft submergence are sufficient.
+
+\subsection{Design constant}
+
+\margintitle{Identifying the design task}
+Our first step is to define the design task by analyzing the given data. We are given ship speed, resistance, hull--propeller interaction parameters, and a maximum propeller diameter. Resistance at design speed, service margin, and thrust deduction fraction allow us to calculate the required thrust. From ship speed and wake fraction follows the speed of advance of the propeller. Summarizing, we know:
+\begin{itemize}
+  \item required thrust $T_{\text{req}} = \dfrac{R_{T_{\text{service}}}}{(1-t)}$
+  \item speed of advance $v_A = (1-w)\,v_S$, and
+  \item propeller diameter $D$.
+\end{itemize}
+This indicates we have to solve propeller design task 4. We must select a sufficiently high expanded blade area ratio $A_E/A_0$ to avoid cavitation and find optimum values for rate of revolution $n$, pitch--diameter ratio $P/D$, and the open water efficiency $\eta_O$.
+
+\margintitle{Service condition}
+For any design task it is important to note that the propeller should be optimized for a realistic service condition and \textit{not} for the ideal calm water conditions at the ship’s trial. The ship contract usually specifies a service margin. It depends on the desired service area. Small margins ($\sim 5\%$) are used for sheltered waterways, large margins for oceans with severe weather like, for instance, the North Atlantic in winter (suggested margin $\sim 35\%$; Harvald, 1983).
+
+\margintitle{Resistance in service condition}
+With the service margin given in Table~\ref{tab:containerdata}, the resistance for service condition is
+\begin{equation}\label{eq:49-3}
+  \begin{aligned}
+  R_{T_{\text{service}}} &= \bigl(1+\Delta s\bigr)\,R_T \;=\; \bigl(1+0.15\bigr)\,1149.06\ \text{kN}\\
+  &= 1321.419\ \text{kN}
+  \end{aligned}
+\end{equation}
+Based on this in service resistance we determine the required thrust:
+\begin{equation}\label{eq:49-4}
+  \begin{aligned}
+  T_{\text{req}} &= \frac{R_{T_{\text{service}}}}{(1-t)} \;=\; \frac{1321.419\ \text{kN}}{\bigl(1-0.190\bigr)}\\
+  &= 1631.3815\ \text{kN}
+  \end{aligned}
+\end{equation}
+For the speed of advance we obtain
+\begin{equation}\label{eq:49-5}
+  \begin{aligned}
+  v_A &= (1-w)\,v_S \;=\; \bigl(1-0.2865\bigr)\,20.5\ \text{kn}\cdot\frac{1852\ \frac{\text{m}}{\text{M}}}{3600\ \frac{\text{s}}{\text{h}}}\\
+  &= 0.7135 \cdot 10.5461\ \frac{\text{m}}{\text{s}}\\
+  &= 7.5247\ \frac{\text{m}}{\text{s}}
+  \end{aligned}
+\end{equation}
+
+\margintitle{Design constant}
+The design constant for task 4 is the shortened thrust loading coefficient which we employed before in the ITTC 1978 performance prediction method.
+\begin{equation}\label{eq:49-6}
+  \begin{aligned}
+  C_S \;=\; \frac{K_T}{J^2} \;=\; \frac{T_{\text{req}}}{\rho\, v_A^2\, D^2}
+  &= \frac{1631381.5\ \text{N}}{1026.021\,\frac{\text{kg}}{\text{m}^3}\cdot 7.6275^2\,\text{m}^2\,\bigl(7.5247\,\frac{\text{m}}{\text{s}}\bigr)^2}\\
+  &= 0.482683
+  \end{aligned}
+\end{equation}
+Do not forget to convert everything into a consistent set of units. In this case, the thrust has to be converted from kilo Newton [kN] into Newton and the speed of advance has to be expressed in m/s.
+
+\subsection{Initial expanded area ratio}
+
+\margintitle{Keller’s formula}
+In order to select an appropriate design chart we have to estimate an initial value for the required expanded area ratio. Keller’s formula can be used for this.
+\begin{equation}\label{eq:46-1-b49}
+  \left(\frac{A_E}{A_0}\right)_{\text{req}} \;=\; \frac{(1.3 + 0.3\,Z)\,T_{\text{req}}}{(p_0 - p_v)\,D^2} + K
+  \qquad \text{Keller’s formula}
+  \tag{46.1}
+\end{equation}
+The parameter $K$ in Keller’s formula (\ref{eq:46-1-b49}) is not the form factor but a constant selected based on ship type. The value $K = 0.2$ is used for single screw merchant vessels. The total static pressure $p_0$ is taken at the propeller shaft level. It consists of atmospheric pressure and the hydrostatic pressure.
+\begin{equation}\label{eq:49-7}
+  \begin{aligned}
+  p_0 &= p_A + \rho\, g\, h_0\\
+  &= 101325\ \text{Pa} + 1026.021\cdot 9.807\cdot 6.6\ \text{Pa}\\
+  &= 167735.44\ \text{Pa}
+  \end{aligned}
+\end{equation}
+Note that the atmospheric pressure represents the larger share of the total static pressure and cannot be ignored.
+
+Substituting all values into Keller’s formula (\ref{eq:46-1-b49}) yields
+\begin{equation}\label{eq:49-8}
+  \begin{aligned}
+  \left(\frac{A_E}{A_0}\right)_{\text{req}}
+  &= \frac{(1.3 + 0.3\cdot 5)\,1631381.5\ \text{N}}{(167735.44\ \text{Pa} - 1671\ \text{Pa})\,7.6275^2\ \text{m}^2} + 0.2\\
+  &= 0.6729
+  \end{aligned}
+\end{equation}
+We will start with a design chart for the expanded blade area ratio $A_E/A_0 = 0.60$ (see Figure~\ref{fig:chart60}).
+
+\subsection{First iteration}
+
+\margintitle{Design chart selection}
+The $B_{u2}$-chart (Figure~\ref{fig:chart60}) used here has been calculated and redrawn on the basis of the Wageningen B-Series polynomials by Oosterveld and van Oossanen (1975). Original charts can be obtained from MARIN (\url{http://www.marin.nl}).
+
+\margintitle{Design chart application}
+We draw a vertical line for the value of the fourth root of our design constant $C_S$ Equation (\ref{eq:49-6}).
+\begin{equation}\label{eq:49-9}
+  \sqrt[4]{C_S} \;=\; \left[\frac{K_T}{J^2}\right]^{\frac14} \;=\; 0.833519
+\end{equation}
+The intersection of the vertical line and the curve of the optimum efficiency $\eta_{O_{\text{opt}}}$ marks the best achievable self propulsion point for open water conditions. We read off the following values:
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+open water efficiency & $\eta_O = 0.6244$\\
+pitch--diameter ratio & $(P/D)_O = 1.0314$\\
+reciprocal advance coefficient & $\delta_O = \dfrac{1}{J_O} = 1.4809$
+\end{tabular}
+\end{center}
+
+A value of $\delta_O = 1/J_O = 1.4809$ is equivalent to an advance coefficient of
+\begin{equation}\label{eq:49-10}
+  J_O \;=\; \frac{1}{\delta_O} \;=\; 0.6753
+\end{equation}
+This, in turn, provides the optimum rate of revolution in open water conditions (uniform wake):
+\begin{equation}\label{eq:49-11}
+  n_O \;=\; \frac{v_A}{D\,J_O} \;=\; \frac{7.5247\ \frac{\text{m}}{\text{s}}}{7.6275\ \text{m}\cdot 0.6753} \;=\; 1.4609\ \text{s}^{-1}
+\end{equation}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig49-1-bu2-chart-b5-60}}
+  \caption{Propeller design $B_{u2}$-chart for Wageningen B-series propeller B5-60. Calculated and plotted based on the $K_T$, $K_Q$ polynomials by Oosterveld and van Oossanen (1975)}
+  \label{fig:chart60}
+\end{figure}
+
+The thrust coefficient for the open water propeller will be
+\begin{equation}\label{eq:49-12}
+  K_T \;=\; C_S\, J_O^2 \;=\; 0.482683\cdot 0.6753^2 \;=\; 0.2201
+\end{equation}
+Of course, it produces the required thrust used as input. However, we are not quite done.
+
+\margintitle{Adjustment for behind condition}
+Experience shows that the optimum propeller for the behind condition with a nonuniform wake works at a slightly higher advance coefficient. The value of $\delta = 1/J$ is commonly \textit{reduced} by 1\% to 5\% (Lewis, 1988). Vessels with fine lines or small propeller loading have small reductions, vessels with high block coefficient or high propeller loading have larger reductions in $1/J$. For design tasks where the rate of revolution $n$ is given, a reduction in $1/J$ leads to a lower diameter $D$. In our case the diameter $D$ is given. Thus, the rate of revolution $n$ is reduced instead.
+
+\margintitle{Advance coefficient for nonuniform wake}
+The container ship under consideration is sailing reasonably fast and will have normal lines. A medium reduction of $\Delta\delta = 3\%$ is chosen for this example. The new $1/J$ value for the behind condition is
+\begin{equation}\label{eq:49-13}
+  \delta \;=\; (1-\Delta\delta)\,\frac{1}{J_O} \;=\; 0.97\cdot 1.4809 \;=\; 1.4364
+\end{equation}
+This is equivalent to a reduction in the rate of revolution for the behind condition to
+\begin{equation}\label{eq:49-14}
+  n \;=\; \bigl(1-\Delta\delta\bigr)\,n_O \;=\; 1.4171\ \text{s}^{-1}
+\end{equation}
+Reducing the rate of revolution for constant speed of advance and constant diameter is equivalent to an increase in advance coefficient $J$.
+\begin{equation}\label{eq:49-15}
+  J \;=\; \frac{v_A}{n\,D} \;=\; \frac{7.5247\ \frac{\text{m}}{\text{s}}}{1.4171\ \text{s}^{-1}\cdot 7.6275\ \text{m}} \;=\; 0.6962
+\end{equation}
+
+\margintitle{Adjustment of pitch--diameter ratio}
+However, the thrust of a propeller is decreasing with increasing advance coefficient $J$. In fact, calculating the thrust coefficient $K_T$ for a B-series propeller with $Z=5$, $P/D = 1.0314$, $A_E/A_0 = 0.60$, and $J = 0.6962$ yields only $K_T = 0.2103$, which is lower than the required value of 0.2201. Together with the reduced rate of revolution, this would cause a significant loss in thrust ($T = 1466.75$ kN). As a consequence, the ship would not reach the desired speed.
+
+To compensate for the loss in thrust caused by the reduction of rate of revolution, the propeller pitch has to be increased. The optimum pitch--diameter ratio for the best self propulsion point in behind condition can be taken off the $B_{u2}$-chart at the intersection of the $\sqrt[4]{C_S}$ line and the $(-3\%)\ 1/J_{\text{opt}}$ curve plotted above the optimum open water efficiency curve. For this example we get (see Figure~\ref{fig:chart60}):
+\begin{equation}\label{eq:49-16}
+  \frac{P}{D} \;=\; 1.0777 \qquad \text{adapted for nonuniform wake}
+\end{equation}
+Checking with the open water data for the new propeller, we get a thrust coefficient of $K_T = 0.2339$ with a propeller thrust of $T_{\text{prop}} = 1631.382$ kN, which is equal to the required thrust.
+
+\margintitle{Adjustment of open water efficiency}
+Plotting the current propeller data into the $B_{u2}$-chart, we moved upward along the vertical line $\sqrt[4]{C_S} = 0.833519$ and away from the optimum efficiency. However, the slope of the efficiency curves is small relative to the line of constant $\sqrt{K_T/J^2}$. As a consequence, the reduction in open water efficiency will be small compared with the case without $1/J$ reduction:
+\[
+  \eta_O = 0.6239 \quad\text{for}\quad \frac{P}{D} = 1.0777 \ \text{and}\ J = 0.6962 \quad \bigl(\delta = 1.4364\bigr)
+\]
+In addition, this reduces the danger of losing efficiency very quickly if the speed of advance is further reduced due to fouling of the hull and the operating point falls below the optimum efficiency line.
+
+\margintitle{First iteration result}
+In summary, our first iteration results in an optimum propeller with the following characteristics:
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\hline
+\multicolumn{2}{c}{\textbf{Result of 1. iteration}}\\
+\hline
+rate of revolution & $n = 1.4171$ s$^{-1}$\\
+open water efficiency & $\eta_O = 0.6239$\\
+diameter & $D = 7.6275$ m\\
+pitch--diameter ratio & $P/D = 1.0777$\\
+advance coefficient & $J = 0.6962$\\
+expanded area ratio & $A_E/A_0 = 0.60$\\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{Cavitation check for first iteration}
+
+\margintitle{Burrill cavitation chart}
+We now have to check whether the initial guess of the expanded blade area ratio $A_E/A_0 = 0.60$ is sufficient to keep the propeller free from excessive cavitation. For this task we employ the empirical cavitation charts by Burrill and Emerson (1963). Figure 46.1 shows a replication of this chart based on regression curves (see Chapter 46). The curves represent maximum thrust loading coefficients $\tau_c$ for different amounts of cavitation on the blade. We will use the curve labeled \textit{5\% back cavitation} which is similar to the suggested upper limit for merchant ship propellers (see Table 46.1). For programming and calculation purposes, it can be expressed as the following regression curve.
+\begin{equation}\label{eq:49-17}
+  \tau_c \;=\; 0.715\,\sigma_b^{0.184} - 0.437 \qquad \text{5\% back cavitation limit curve}
+\end{equation}
+
+\margintitle{Static pressure and flow velocity}
+The propeller cavitation number $\sigma_b$ is computed using the total static pressure at the depth of the propeller shaft and a simplified flow velocity $v_1$ for the blade section at radius $r = 0.7R$. The total static pressure is equal to the atmospheric pressure $p_A$ plus the hydrostatic pressure at the propeller shaft.
+\begin{equation}\label{eq:49-18}
+  p_0 \;=\; p_A + \rho\, g\, h_0
+\end{equation}
+With a standard atmospheric pressure of $p_A = 101325$ Pa and a shaft submergence of $h_0 = 6.6$ m, we get
+\[
+  \begin{aligned}
+  p_0 &= 101325\ \text{Pa} + 1026.021\ \text{kg/m}^3\ 9.807\ \text{m/s}^2\ 6.6\ \text{m}\\
+  &= 167735.44\ \text{Pa}
+  \end{aligned}
+\]
+The simplified flow velocity $v_1$ is
+\begin{equation}\label{eq:49-19}
+  \begin{aligned}
+  v_1 &= \sqrt{v_A^2 + (0.7\,\pi\, n\, D)^2}\\
+  &= \sqrt{7.5247^2\,(\text{m/s})^2 + \bigl(0.7\,\pi\ 1.4171\ \text{s}^{-1}\ 7.6275\ \text{m}\bigr)^2}\\
+  &= 24.9322\ \text{m/s}
+  \end{aligned}
+\end{equation}
+
+\margintitle{Propeller cavitation number}
+With this input we can compute the propeller cavitation number
+\begin{equation}\label{eq:49-20}
+  \sigma_b \;=\; \frac{p_0 - p_v}{\tfrac12\,\rho\, v_1^2}
+\end{equation}
+The vapor pressure for seawater at 15\,$^{\circ}$C is $p_v = 1671$ Pa (ITTC, 2011). Therefore, we get
+\begin{equation}\label{eq:49-21}
+  \sigma_b \;=\; \frac{167735.44\ \text{Pa} - 1671\ \text{Pa}}{\tfrac12\,1026.021\ \text{kg/m}^3\ 24.9322^2\ (\text{m/s})^2} \;=\; 0.5207
+\end{equation}
+
+\margintitle{Required projected area}
+Based on the cavitation number $\sigma_b = 0.5207$, a thrust loading coefficient of $\tau_c = 0.1971$ is computed with Equation (\ref{eq:49-17}). The thrust loading coefficient is connected to the minimum required projected area $A_P$ of the propeller by
+\begin{equation}\label{eq:46-7-b49}
+  A_{P_{\text{req}}} \;=\; \frac{T_{\text{prop}}}{\tfrac12\,\rho\, v_1^2\, \tau_c}
+  \tag{46.7}
+\end{equation}
+Projected area may be converted into developed area $A_D$ using a formula by Admiral David W. Taylor.
+\begin{equation}\label{eq:49-22}
+  A_D \;=\; \frac{A_P}{\bigl(1.067 - 0.229\,\frac{P}{D}\bigr)}
+\end{equation}
+or
+\begin{equation}\label{eq:49-23}
+  A_P \;=\; \bigl(1.067 - 0.229\,\tfrac{P}{D}\bigr)\,A_D
+\end{equation}
+For propellers with zero or moderate rake, expanded blade area is equal to the developed area.
+\begin{equation}\label{eq:49-24}
+  A_E \;\approx\; A_D
+\end{equation}
+
+\margintitle{Required expanded area ratio}
+Substituting these two results into Equation (\ref{eq:46-7-b49}) and dividing both sides by the propeller disk area $A_0 = \pi D^2/4$ yields
+\begin{equation}\label{eq:46-10-b49}
+  \left(\frac{A_E}{A_0}\right)_{\text{req}} \;=\; \frac{T_{\text{prop}}}{\tfrac12\,\rho\, v_1^2\, \tau_c\,\bigl(1.067 - 0.229\,\frac{P}{D}\bigr)\,\frac{\pi D^2}{4}}
+  \tag{46.10}
+\end{equation}
+With the data for the propeller derived in the first iteration, the Burrill criterion asks for a required minimum expanded area ratio of
+\begin{equation}\label{eq:49-25}
+  \left(\frac{A_E}{A_0}\right)_{\text{req}} \;=\; 0.6926
+\end{equation}
+to prevent excessive cavitation. This is more than the value from our first design chart ($A_E/A_0 = 0.6$). We will have to perform a second iteration using a higher expanded area ratio.
+
+\subsection{Second iteration}
+
+\margintitle{Design chart application}
+In the second iteration, we make use of the $B_{u2}$-chart for an expanded blade area ratio of $A_E/A_0 = 0.75$. The design constant $C_S$ remains unchanged because our thrust requirements for the ship have not changed. Performing the same steps as above:
+\begin{itemize}
+  \item read off values for $\eta_O$, $(P/D)_O$, and $1/J_O$
+  \item calculate diameter
+  \item reduce diameter and derive new pitch
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig49-2-bu2-chart-b5-75}}
+  \caption{Propeller design $B_{u2}$-chart for Wageningen B-series propeller B5-75. Calculated and plotted based on the $K_T$, $K_Q$ polynomials by Oosterveld and van Oossanen (1975)}
+  \label{fig:chart75}
+\end{figure}
+
+yields the following set of propeller parameters:
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+open water efficiency & $\eta_O = 0.6224$\\
+pitch--diameter ratio & $(P/D)_O = 1.0348$\\
+reciprocal advance coefficient & $\delta_O = \dfrac{1}{J_O} = 1.4787$
+\end{tabular}
+\end{center}
+
+\margintitle{Second iteration result}
+Reduction of $1/J$ by 3\% yields the following optimum propeller data for the behind condition:
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\hline
+\multicolumn{2}{c}{\textbf{Result of 2. iteration}}\\
+\hline
+rate of revolution & $n = 1.4150$ s$^{-1}$\\
+open water efficiency & $\eta_O = 0.6219$\\
+diameter & $D = 7.6275$ m\\
+pitch--diameter ratio & $P/D = 1.0801$\\
+advance coefficient & $J = 0.6972$\\
+expanded area ratio & $A_E/A_0 = 0.75$\\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\columnwidth]{\subfix{figure/fig49-3-aux-expanded-area-ratio}}
+  \caption{Auxiliary plot to determine the expanded area ratio of the final optimum propeller}
+  \label{fig:auxratio}
+\end{figure}
+
+This propeller produces the required thrust of $T_{\text{prop}} = 1631.3815$ kN. A renewed cavitation check with Burrill’s chart, i.e.\ Equation (\ref{eq:49-17}), yields a required expanded area ratio of
+\begin{equation}\label{eq:49-26}
+  \left(\frac{A_E}{A_0}\right)_{\text{req}} \;=\; 0.6938
+\end{equation}
+This is less than the chart value of $A_E/A_0 = 0.75$ we used. A lower expanded area ratio typically results in higher efficiency because the reduced blade surfaces have smaller frictional losses.
+
+\subsection{Final selection by interpolation}
+
+We find the final propeller characteristics by interpolating between the results of the first and second iterations.
+
+\margintitle{Expanded area ratio}
+First, the expanded area ratio is found by comparing the expanded area ratios we used (from the charts) and the required expanded area ratios according to Equation (\ref{eq:46-10-b49}). We draw an auxiliary diagram which plots the actually used expanded area ratios and the required expanded area ratios for the two iterations (Figure~\ref{fig:auxratio}). Actual and required expanded blade area ratios are equal where the two lines intersect.
+\begin{equation}\label{eq:49-27}
+  \left(\frac{A_E}{A_0}\right)_{\text{chart}} \;=\; \left(\frac{A_E}{A_0}\right)_{\text{req}}
+\end{equation}
+In our example, the intersection point yields
+\begin{equation}\label{eq:49-28}
+  \left(\frac{A_E}{A_0}\right) \;=\; 0.6933
+\end{equation}
+
+\margintitle{Pitch--diameter and advance coefficient}
+For the final optimum propeller characteristics, we plot straight lines connecting the results of the first and second iterations for pitch--diameter ratio $P/D$, advance coefficient $J$, open water efficiency $\eta_O$, and rate of revolution $n$ as a function of the expanded blade area ratio (Figure~\ref{fig:auxfinal}). The graph for the rate of revolution is not really necessary as $n$ could be recomputed from the final advance coefficient $J$ via Equation (\ref{eq:49-11}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig49-4-aux-final-characteristics}}
+  \caption{Auxiliary plots to determine final optimum propeller characteristics. The $\star$ mark results of first and second iterations}
+  \label{fig:auxfinal}
+\end{figure}
+
+\margintitle{Final selection}
+Final values are read off the plots or found by computing the intersection with the vertical line for $A_E/A_0 = 0.6933$.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\hline
+\multicolumn{2}{c}{\textbf{Result of final selection}}\\
+\hline
+rate of revolution & $n = 1.4158$ s$^{-1}$\\
+open water efficiency & $\eta_O = 0.6226$\\
+diameter & $D = 7.6275$ m\\
+pitch--diameter ratio & $P/D = 1.0792$\\
+advance coefficient & $J = 0.6968$\\
+expanded area ratio & $A_E/A_0 = 0.6933$\\
+\hline
+\end{tabular}
+\end{center}
+
+This propeller provides the required thrust. Checking with the Burrill chart for a third time yields a required expanded area ratio of $A_E/A_0 = 0.6937$ which confirms our final selection.
+
+\begin{table}[H]
+  \centering
+  \caption{Optimum diameter problem -- example input data for a bulk carrier}
+  \label{tab:bulkdata}
+  \begin{tabular}{@{}lr@{}}
+  \hline
+  \multicolumn{2}{c}{\textbf{Data for design task 1}}\\
+  \hline
+  length in waterline & $L_{WL} = 172.700$ m\\
+  beam & $B = 28.000$ m\\
+  draft & $T = 10.200$ m\\
+  maximum draft & $T_{\max} = 10.650$ m\\
+  wetted surface & $S = 7079.440$ m$^2$\\
+  design speed & $v_S = 14.500$ kn\\
+  requested service margin & $\Delta s = 20\%$\\
+  nonuniform wake adjustment & $\Delta\delta = 5\%$\\[4pt]
+  brake power of engine & $P_B = 7650.000$ kW\\
+  target rate of revolution & $n = 116.000$ rpm\\
+  shafting efficiency & $\eta_S = 0.980$\\
+  relative rotative efficiency & $\eta_R = 1.000$\\
+  wake fraction & $w = 0.3414$\\
+  thrust deduction fraction & $t = 0.2541$\\[4pt]
+  number of blades & $Z = 4$\\
+  shaft submergence & $h_0 = 7.000$ m\\
+  air pressure & $p_A = 101325.000$ Pa\\
+  vapor pressure & $p_v = 1671.000$ Pa\\
+  density of salt water at 15\,$^{\circ}$C & $\rho_S = 1026.021$ kg/m$^3$\\
+  gravitational acceleration & $g = 9.807$ m/s$^2$\\
+  \hline
+  \end{tabular}
+\end{table}
+
+\margintitle{Summary}
+Based on this preliminary propeller selection, the propulsive power estimate may be completed. Typically, wake fraction and thrust deduction fraction depend on some of the propeller characteristics. If the final estimates deviate from the data used for the propeller selection (see Table~\ref{tab:containerdata}), the propeller selection process must be repeated until a converged and consistent solution is obtained. In later design stages the propeller selection should be refined by employing a higher fidelity computational method, for instance a lifting line calculation which would allow to adapt the pitch distribution to the estimated, measured, or computed wake field of the hull. At this point Reynolds number effects may be considered as well.
+
+% =========================================================================
+%  49.2
+% =========================================================================
+\section{Optimum Diameter Problem}
+
+Using the Guldhammer and Harvald method, a performance estimate has been completed for a handy size bulk carrier. Table~\ref{tab:bulkdata} lists the basic ship data and Table 49.3 summarizes the resistance estimate in the range of the design speed.
+
+\margintitle{Owner specifies engine}
+The future owner of the bulk carrier already has similar ships in his or her fleet and wants the new design to use the same main engine. Therefore, brake power and rate of revolution are used as input.
+
+\subsection{Design constant}
+\margintitle{Identify Design Task}
+Our first step is to define the design task by analyzing the given data. We are given speed, brake power, rate of revolution, and hull-propeller interaction parameters. Based on brake power and shaft efficiency we can readily compute the available delivered power. The resistance, service margin, and thrust deduction fraction allow us to calculate the required thrust. From ship speed and wake fraction follows the speed of advance of the propeller. In summary, we know:
+\begin{itemize}
+  \item delivered power $P_D = P_B\,\eta_S$
+  \item speed of advance $v_A = (1-w)\,v_S$, and
+  \item rate of revolution $n$.
+\end{itemize}
+This indicates we have to solve propeller design task 1. We must select a sufficiently high expanded blade area ratio $A_E/A_0$ to avoid cavitation and find optimum values for the propeller diameter $D$, the pitch--diameter ratio $P/D$, and the open water efficiency $\eta_O$.
+
+For any design task it is important to note that the propeller should be optimized for a realistic service condition and not for the ideal calm water conditions at the ship's trial. The service margin specified for this design is $\Delta s = 20\%$.
+
+With the data given in Table~\ref{tab:bulkdata}, we obtain the available delivered power
+\begin{equation}\label{eq:49-29}
+  P_D \;=\; P_B\,\eta_S \;=\; 7650\ \text{kW}\cdot 0.98 \;=\; 7497.00\ \text{kW}
+\end{equation}
+The speed of advance is:
+\begin{equation}\label{eq:49-30}
+  \begin{aligned}
+    v_A &= (1-w)\,v_S \\
+        &= (1-0.3413)\; 14.5\ \text{kn}\cdot\frac{1852\ \frac{\text{m}}{\text{M}}}{3600\ \frac{\text{s}}{\text{h}}}\\
+        &= 0.6587\cdot 7.4594\ \tfrac{\text{m}}{\text{s}} \;=\; 4.9135\ \tfrac{\text{m}}{\text{s}}
+  \end{aligned}
+\end{equation}
+The design constant for task 1 is
+\margintitle{Design constant}
+\begin{equation}\label{eq:49-31}
+  \left[\frac{K_Q}{J^5}\right] = \frac{P_D\, n^2\,\eta_R}{2\pi\,\rho\, v_A^5}
+  = \frac{7497000\ \text{W}\cdot 1.9333^2\ \text{s}^{-2}\cdot 1.0}{2\pi\; 1026.021\ \frac{\text{kg}}{\text{m}^3}\,\bigl(4.9135\ \frac{\text{m}}{\text{s}}\bigr)^5}
+  = 1.517729
+\end{equation}
+Do not forget to convert everything into a consistent set of units. In this case, the delivered power has to be converted from kilo Watt (kW) into Watt and the rate of revolution has to be expressed in 1/s.
+
+\setcounter{table}{2}
+\begin{table}[H]
+  \centering
+  \caption{Resistance estimate for bulk carrier from Table~\ref{tab:bulkdata}}
+  \label{tab:bulkres}
+  \begin{tabular}{@{}cc@{}}
+    \hline
+    \multicolumn{2}{c}{\textbf{Resistance estimate}}\\
+    $v_S$ [kn] & $R_T$ (trial) [kN]\\
+    \hline
+    13.5 & 427.54\\
+    14.0 & 468.92\\
+    14.5 & 514.62\\
+    15.0 & 565.36\\
+    15.5 & 623.51\\
+    \hline
+  \end{tabular}
+\end{table}
+
+\subsection{Initial expanded area ratio}
+\margintitle{Keller's formula}
+In order to select an appropriate design chart, we have to estimate an initial value for the minimum expanded blade area ratio. Keller's formula can be used for this. The parameter $K$ in Keller's formula Equation~(46.1) is not the form factor but a constant selected based on ship type. The value $K = 0.2$ is used for single propeller merchant vessels. The total static pressure $p_0$ is taken at the propeller shaft level. It consists of atmospheric pressure and the hydrostatic pressure.
+\begin{equation}\label{eq:49-32}
+  p_0 \;=\; p_A + \rho\, g\, h_0 \;=\; 101325\ \text{Pa} + 1026.021\cdot 9.807\cdot 7.0\ \text{Pa} \;=\; 171760.32\ \text{Pa}
+\end{equation}
+The required thrust $T$ at design speed is estimated using the total resistance for trial conditions $R_T$, the service margin $\Delta s$, and the thrust deduction fraction $t$.
+\begin{equation}\label{eq:49-33}
+  T_{\text{req}} \;=\; \frac{(1+\Delta s)\,R_T}{1-t} \;=\; \frac{(1+0.2)\;514620\ \text{N}}{1-0.2541} \;=\; 827.92\ \text{kN}
+\end{equation}
+The total resistance for the design speed $v_S = 14.5$ kn has been taken from Table~\ref{tab:bulkres}. In cases where a resistance estimate for the design speed is not yet available, one may first assume a quasi-propulsive efficiency $\eta_D$ (for instance $\eta_D = 0.6$) and then compute effective power from delivered power.
+\begin{equation}\label{eq:49-34}
+  P_E \;=\; P_D\,\eta_D
+\end{equation}
+From the effective power follows the total resistance.
+\begin{equation}\label{eq:49-35}
+  R_{T_{\text{service}}} \;=\; \frac{P_E}{v_S}
+\end{equation}
+The resistance is considered the resistance for service condition since we started using all available delivered power. At the end of the selection process, we will check whether the propeller provides sufficient thrust.
+
+\margintitle{Initial propeller diameter}
+An early design formula for bulk carriers by Kristensen and L\"utzen (2012) is used to estimate an initial propeller diameter.
+\begin{equation}\label{eq:49-36}
+  D \;=\; 0.395\, T_{\max} + 1.3\ \text{m}
+\end{equation}
+With the data from Table~\ref{tab:bulkdata} this yields a propeller diameter of
+\begin{equation}\label{eq:49-37}
+  D \;=\; 0.395\cdot 10.65\ \text{m} + 1.3\ \text{m} \;=\; 5.5068\ \text{m}
+\end{equation}
+Again, a check of this estimate against a preliminary lines plan is warranted to ensure sufficient propeller clearances. Substituting all values into Keller's formula (46.1) yields
+\begin{equation}\label{eq:49-38}
+  \left(\frac{A_E}{A_0}\right)_{\text{req}}
+  = \frac{(1.3 + 0.3\cdot 4)\;827918\ \text{N}}{(171735.32\ \text{Pa} - 1671\ \text{Pa})\;5.5068^2\ \text{m}^2} + 0.2
+  \;=\; 0.6013
+\end{equation}
+We will start with a design chart for the expanded blade area ratio $A_E/A_0 = 0.55$ (see Figure~\ref{fig:chart55}).
+
+\subsection{First iteration}
+\margintitle{Selecting the design chart}
+The $B_{p1}$-chart (Figure~\ref{fig:chart55}) used here has been calculated and redrawn on the basis of the Wageningen B-Series polynomials by Oosterveld and van Oossanen (1975). Original charts can be obtained from MARIN (\url{http://www.marin.nl}).
+\margintitle{Reading values off design chart}
+We draw a vertical line for the value of the fourth root out of our design constant $C_n$ Equation~\eqref{eq:49-31}.
+\begin{equation}\label{eq:49-39}
+  \sqrt[4]{C} \;=\; \left[\frac{K_Q}{J^5}\right]^{\frac14} \;=\; 1.109938
+\end{equation}
+For the intersection of the vertical line and the curve of the optimum efficiency $\eta_{O\text{opt}}$ we read off the following values:
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+open water efficiency & $\eta_O = 0.5330$\\
+pitch--diameter ratio & $(P/D)_O = 0.6876$\\
+reciprocal advance coefficient & $\delta = \dfrac{1}{J_O} = 2.4053$
+\end{tabular}
+\end{center}
+The reciprocal advance coefficient is equivalent to an advance coefficient of
+\begin{equation}\label{eq:49-40}
+  J_O \;=\; 0.4158
+\end{equation}
+This, in turn, gives us the optimum diameter for open water conditions (uniform wake):
+\begin{equation}\label{eq:49-41}
+  D_O \;=\; \frac{v_A}{n\, J_O} \;=\; \frac{4.9135\ \frac{\text{m}}{\text{s}}}{1.9333\ \text{s}^{-1}\cdot 0.4158} \;=\; 6.1130\ \text{m}
+\end{equation}
+
+\setcounter{figure}{4}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig49-5-bp1-chart-b4-55}}
+  \caption{Propeller design $B_{p1}$-chart for Wageningen B-series propeller B4-55. Calculated and plotted based on the $K_T$, $K_Q$ polynomials by Oosterveld and van Oossanen (1975)}
+  \label{fig:chart55}
+\end{figure}
+
+\margintitle{Selection of a nonuniform wake adjustment}
+As stated before, experience shows that the optimum propeller for the behind condition with a nonuniform wake works at a slightly higher advance coefficient. The value of $\delta = 1/J$ is commonly reduced by 1\% -- 5\% (Lewis, 1988). Vessels with fine lines or small propeller loading have small reductions, vessels with high block coefficient or high propeller loading have larger reductions in $1/J$. For design tasks where the rate of revolution $n$ is given, a reduction in $1/J$ leads to a lower diameter $D$. In our case, the rate of revolution $n$ is given and the diameter $D$ is reduced. The bulk carrier is a fairly full vessel which usually leads to larger variations in the wake. Therefore, a reduction of 5\% is chosen for this example.
+\margintitle{Nonuniform wake adjustment}
+The new $1/J$ value for the behind condition is
+\begin{equation}\label{eq:49-42}
+  \delta_B \;=\; (1-\Delta\delta)\,\frac{1}{J_O} \;=\; 0.95\cdot 2.4053 \;=\; 2.2850
+\end{equation}
+This results in an equivalent reduction of the propeller diameter for the behind condition of
+\begin{equation}\label{eq:49-43}
+  D \;=\; (1-\Delta\delta)\,D_O \;=\; 5.8073\ \text{m}
+\end{equation}
+Reducing the diameter for constant speed of advance and rate of revolution is equal to an increase in advance coefficient.
+\begin{equation}\label{eq:49-44}
+  J \;=\; \frac{v_A}{n\, D} \;=\; \frac{4.9135\ \frac{\text{m}}{\text{s}}}{1.9333\ \text{s}^{-1}\cdot 5.8073\ \text{m}} \;=\; 0.4376
+\end{equation}
+With increasing advance coefficient $J$, the torque a propeller absorbs is decreasing. As a consequence, the engine would speed up until the torque absorbed by the propeller and the torque delivered by the engine are in equilibrium again. To compensate for the loss in torque caused by the reduction of the diameter, pitch has to be increased. The optimum pitch--diameter ratio for the behind condition can be taken off the $B_{p1}$-chart at the intersection of the $\sqrt[4]{C}$ line and the $(-5\%)\, 1/J_{\text{opt}}$ curve plotted above the optimum open water efficiency curve. Here
+\begin{equation}\label{eq:49-45}
+  \frac{P}{D} \;=\; 0.7752 \qquad \text{adapted for behind condition}
+\end{equation}
+\margintitle{Rule of thumb}
+If you have a propeller design chart without these curves, the following rule of thumb may be applied: When changing diameter or pitch, keep the sum of pitch and diameter constant to achieve the same thrust:
+\begin{equation}\label{eq:49-46}
+  P + D \;=\; P_O + D_O
+\end{equation}
+We solve this for the new pitch for the behind condition.
+\begin{align}
+  P \;&=\; \Bigl[1 + \Bigl(\frac{P}{D}\Bigr)_O\Bigr] D_O - D \label{eq:49-47}\\
+      &=\; [1 + 0.6876]\cdot 6.1130\ \text{m} - 5.8073\ \text{m} \nonumber\\
+      &=\; 4.5090\ \text{m} \label{eq:49-48}
+\end{align}
+This, in turn, results in a new (increased) pitch--diameter ratio for the propeller of $P/D = 0.7764$ in behind condition. It is close to the value we read off the chart with the $(-5\%)\, 1/J_{\text{opt}}$ curve.
+
+By adjusting $1/J$ for nonuniform wake and subsequently increasing the pitch--diameter ratio, we moved away from the optimum efficiency. The new open water efficiency will be slightly smaller:
+\[
+  \eta_O = 0.5283 \quad \text{for} \quad \frac{P}{D} = 0.7752 \ \text{and}\ J = 0.4376 \ (\delta_B = 2.2850)
+\]
+{\sloppy
+In summary, the first iteration yields the following optimum propeller characteristics:\par}
+\margintitle{First iteration result}
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\hline
+\multicolumn{2}{c}{\textbf{Result of 1.\ iteration}}\\
+\hline
+rate of revolution & $n = 1.9333$ s$^{-1}$\\
+open water efficiency & $\eta_O = 0.5283$\\
+diameter & $D = 5.8073$ m\\
+pitch--diameter ratio & $P/D = 0.7752$\\
+advance coefficient & $J = 0.4376$\\
+expanded area ratio & $A_E/A_0 = 0.55$\\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{Cavitation check for first iteration}
+\margintitle{Cavitation limit}
+The optimum diameter obtained during the first iteration is quite a bit larger than our initial estimate for Keller's formula. Therefore, the initially selected expanded blade area ratio $A_E/A_0 = 0.55$ might be too pessimistic. Again, we employ the empirical cavitation charts by Burrill and Emerson (1963) and use the curve labeled 5\% \textit{back cavitation} as limiting criteria (see Table~46.1). For programming and calculation purposes, it can be expressed as a regression curve (see Equation~\eqref{eq:49-17}).
+\margintitle{Static pressure and flow velocity}
+The local cavitation number $\sigma_b$ is computed using the total static pressure at the depth of the propeller shaft and a simplified flow velocity $v_1$ for the blade section at radius $r = 0.7R$. The total static pressure is equal to the atmospheric pressure $p_A$ plus the hydrostatic pressure at the propeller shaft.
+\begin{equation}\label{eq:49-49}
+  p_0 \;=\; p_A + \rho\, g\, h_0
+\end{equation}
+With a standard atmospheric pressure of $p_A = 101325$ Pa and a shaft submergence of $h_0 = 7.0$ m, we get:
+\begin{align*}
+  p_0 \;&=\; 101325\ \text{Pa} + 1026.021\ \text{kg/m}^3\; 9.807\ \text{m/s}^2\; 7.0\ \text{m} \\
+        &=\; 171\,760.32\ \text{Pa}
+\end{align*}
+The simplified flow velocity $v_1$ is
+\begin{align}
+  v_1 \;&=\; \sqrt{v_A^2 + (0.7\,\pi\, n\, D)^2} \label{eq:49-50}\\
+        &=\; \sqrt{4.9135^2\ (\text{m/s})^2 + \bigl(0.7\,\pi\; 1.9333\ \text{s}^{-1}\; 5.8073\ \text{m}\bigr)^2} \nonumber\\
+        &=\; 25.1748\ \text{m/s} \nonumber
+\end{align}
+\margintitle{Local cavitation number}
+With this input we compute the local cavitation number:
+\begin{equation}\label{eq:49-51}
+  \sigma_b \;=\; \frac{p_0 - p_v}{\frac12\,\rho\, v_1^2}
+\end{equation}
+With a vapor pressure of $p_v = 1671$ Pa (ITTC, 2011) we get
+\begin{align*}
+  \sigma_b \;&=\; \frac{171760.32\ \text{Pa} - 1671\ \text{Pa}}{\frac12\; 1026.021\ \text{kg/m}^3\; 25.1748^2\ (\text{m/s})^2} \\
+             &=\; 0.5231
+\end{align*}
+\margintitle{Required projected area}
+Based on the cavitation number $\sigma_b = 0.5231$, we get a thrust loading coefficient of $\tau_c = 0.1976$ from Equation~\eqref{eq:49-17}. The thrust loading coefficient is connected to the minimum required projected area $A_P$ of the propeller by
+\begin{equation}\label{eq:49-52}
+  A_{P_{\text{req}}} \;=\; \frac{T_{\text{prop}}}{\frac12\,\rho\, v_1^2\,\tau_c}
+\end{equation}
+In order to proceed, we need an accurate estimate of the thrust generated by the propeller defined by the first iteration. Given $J$, $P/D$, $A_E/A_0$, and $Z$, the Wageningen B-series polynomials from Chapter~47.2 can be used to compute the thrust coefficient $K_T$ and thus the propeller thrust. Using the polynomial (47.1), we obtain
+\begin{align*}
+  K_T &= 0.1848 \\
+  T_{\text{prop}} &= 806.10\ \text{kN}
+\end{align*}
+If polynomials are not available, direct computational methods like blade element theory or lifting line theory might be employed.
+
+As before, we use Equation~(46.10) to compute the required expanded area ratio
+\margintitle{Required expanded area ratio}
+\begin{equation}\label{eq:49-53}
+  \left(\frac{A_E}{A_0}\right)_{\text{req}} \;=\; \frac{T_{\text{prop}}}{\frac12\,\rho\, v_1^2\,\tau_c\left(1.067 - 0.229\,\frac{P}{D}\right)\frac{\pi D^2}{4}}
+\end{equation}
+With the data for the propeller derived in the first iteration, the 5\% back cavitation criterion asks for a required minimum expanded area ratio of
+\begin{equation}\label{eq:49-54}
+  \left(\frac{A_E}{A_0}\right)_{\text{req}} \;=\; 0.5325
+\end{equation}
+to prevent excessive cavitation. This is less than the value from our first design chart ($A_E/A_0 = 0.55$). A lower expanded area ratio typically results in higher efficiency because the reduced blade surfaces have smaller frictional losses. We will have to perform a second iteration using a lower expanded area ratio.
+
+\subsection{Second iteration}
+\margintitle{Design chart application}
+In the second iteration, we make use of the $B_{p1}$-chart for an expanded blade area ratio of $A_E/A_0 = 0.40$. The design constant $C$ remains unchanged because the available delivered power for the ship has not changed. Performing the same steps as above, i.e.
+\begin{itemize}
+  \item reading off values for $\eta_O$, $(P/D)_O$, and $1/J_O$,
+  \item calculating diameter, and
+  \item reducing diameter and deriving new pitch
+\end{itemize}
+yields the following set of propeller parameters:
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+open water efficiency & $\eta_O = 0.5363$\\
+pitch--diameter ratio & $(P/D)_O = 0.6912$\\
+reciprocal advance coefficient & $\delta = \dfrac{1}{J_O} = 2.3950$
+\end{tabular}
+\end{center}
+
+\setcounter{figure}{5}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig49-6-bp1-chart-b4-40}}
+  \caption{Propeller design $B_{p1}$-chart for Wageningen B-series propeller B4-40. Calculated and plotted based on the $K_T$, $K_Q$ polynomials by Oosterveld and van Oossanen (1975)}
+  \label{fig:chart40}
+\end{figure}
+
+\margintitle{Adjustment for nonuniform wake}
+Reduction of $1/J$ by $\Delta\delta = 5\%$ yields:
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\hline
+\multicolumn{2}{c}{\textbf{Result of 2.\ iteration}}\\
+\hline
+rate of revolution & $n = 1.9333$ s$^{-1}$\\
+open water efficiency & $\eta_O = 0.5316$\\
+diameter & $D = 5.7825$ m\\
+pitch--diameter ratio & $P/D = 0.7866$\\
+advance coefficient & $J = 0.4395$\\
+expanded area ratio & $A_E/A_0 = 0.40$\\
+\hline
+\end{tabular}
+\end{center}
+\margintitle{Cavitation check}
+This propeller produces a thrust of $T_{\text{prop}} = 811.14$ kN. The cavitation check with Burrill's chart, i.e.\ Equation~\eqref{eq:49-17}, yields a required expanded area ratio of
+\begin{equation}\label{eq:49-55}
+  \left(\frac{A_E}{A_0}\right)_{\text{req}} \;=\; 0.5438
+\end{equation}
+This is more than the $A_E/A_0 = 0.40$ from the chart we used.
+
+\subsection{Final selection by interpolation}
+We find the final propeller characteristics by interpolating between the results of the first and the second iterations.
+
+\margintitle{Expanded area ratio}
+First, the expanded area ratio is found by comparing the expanded area ratios we used (from the charts) and the required expanded area ratios according to Equation~\eqref{eq:49-53}. The auxiliary plot for the expanded blade area ratio (Figure~\ref{fig:auxratio2}) compares the actually used expanded blade area ratios and the required expanded blade area ratios for the two iterations. Where the two lines intersect, we find:
+\begin{equation}\label{eq:49-56}
+  \left(\frac{A_E}{A_0}\right) \;=\; 0.5337
+\end{equation}
+
+\setcounter{figure}{6}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\columnwidth]{\subfix{figure/fig49-7-aux-expanded-area-ratio}}
+  \caption{Auxiliary plot to determine the expanded blade area ratio of the final optimum propeller}
+  \label{fig:auxratio2}
+\end{figure}
+
+\margintitle{Pitch--diameter ratio, advance coefficient}
+For the final optimum propeller characteristics, we plot straight lines connecting the results of the first and the second iterations for pitch--diameter ratio $P/D$, advance coefficient $J$, open water efficiency $\eta_O$, and diameter $D$ as a function of the expanded area ratio (Figure~\ref{fig:auxfinal2}). The fourth graph for the diameter may be omitted and the diameter recomputed from the final advance coefficient $J$ via Equation~\eqref{eq:49-41}.
+
+Final values are read off the plots or found by computing the intersection with the vertical line for $A_E/A_0 = 0.5337$.
+\margintitle{Final selection}
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\hline
+\multicolumn{2}{c}{\textbf{Result of final selection}}\\
+\hline
+rate of revolution & $n = 1.9333$ s$^{-1}$\\
+open water efficiency & $\eta_O = 0.5287$\\
+diameter & $D = 5.8046$ m\\
+pitch--diameter ratio & $P/D = 0.7764$\\
+advance coefficient & $J = 0.4378$\\
+expanded area ratio & $A_E/A_0 = 0.5337$\\
+\hline
+\end{tabular}
+\end{center}
+
+\setcounter{figure}{7}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{\subfix{figure/fig49-8-aux-final-characteristics}}
+  \caption{Auxiliary plots to determine final optimum propeller characteristics. The $\star$ mark results of first and second iterations}
+  \label{fig:auxfinal2}
+\end{figure}
+
+This propeller provides a thrust of 807.09 kN. Checking with the Burrill chart for a third time yields a required expanded area ratio of $A_E/A_0 = 0.5340$, which confirms our final selection.
+
+\subsection{Attainable speed check}
+\margintitle{Check of attainable speed}
+Propeller design tasks 2 and 4 use the required thrust as input. This ensures that the propeller is capable of bringing the vessel up to its design speed, assuming that the engine is producing the necessary torque. Propeller design tasks 1 and 3, however, use the available delivered power (or torque) as input. We selected a propeller which absorbs the available torque with high efficiency. Unfortunately, this does not guarantee that the propeller is producing sufficient thrust to attain the desired design speed. Therefore, a check of the achievable speed is required for design tasks 1 and 3. At this point, a resistance estimate is necessary like the one shown in Table~\ref{tab:bulkres}.
+
+\margintitle{Available vs.\ required thrust}
+Figure~\ref{fig:attain} shows the ship speed as a function of required thrust in service. $T_{\text{req}}$ has been computed from the resistance data in Table~\ref{tab:bulkres} and Equation~\eqref{eq:49-33}. For comparison, the curve of thrust for trial conditions is shown as well. In order to find the attainable speed, we mark the available propeller thrust $T_{\text{prop}} = 807.09$ kN in the graph by a vertical line. The intersection with the required thrust curve reveals the actual attainable ship speed.
+
+\setcounter{figure}{8}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\columnwidth]{\subfix{figure/fig49-9-attainable-speed}}
+  \caption{Auxiliary plot to determine the attainable ship speed}
+  \label{fig:attain}
+\end{figure}
+
+\margintitle{Attainable velocity}
+In this example, a speed of $v_S = 7.387$ m/s or 14.36 kn is achieved, which is 99\% of the target design speed of 14.5 kn. Note that the same thrust would suffice for a speed of about 15.3 kn at trial. If the lower speed is unacceptable to the owner, the following remedies may be pursued:
+\begin{itemize}
+  \item The rating or power output of diesel engines may be adjusted within certain limits. If the specified brake power of $P_B = 7650$ kW is not already the maximum range of the engine model, the rating may be increased. In the example, an increase of brake power by about 3\% at the same rate of revolution would be sufficient to attain the desired design speed.
+  \item In some cases, it may be possible to achieve the same power output at a lower rate of revolution. In the example above, a propeller optimized for $n = 104$ rpm would drive the ship at design speed with the stated brake power of 7650 kW. A combination of power increase and lower rate of revolution may be used if the engine layout diagram permits it.
+  \item If an adjustment of engine rating is impossible, design measures have to be taken to improve the overall propulsive efficiency. Optimizations of bulbous bow and hull shape in the run may lower resistance and/or improve hull efficiency.
+\end{itemize}
+The propeller selection process must be repeated once a higher brake power, lower rate of revolution, lower resistance, or improved hull--propeller interaction parameters are known.
+
+\margintitle{Process automation}
+Obviously, the whole propeller selection process may be implemented as a program, eliminating the need to read values off charts. In fact, both examples here were solved by a computer program which also creates the data plots. Plotting or using the charts is a good way to check for errors in the input and for finding ways to improve the design.
+
+% =========================================================================
+%  References
+% =========================================================================
+\section*{References}
+\addcontentsline{toc}{section}{References}
+\begin{list}{}{\setlength{\leftmargin}{1.5em}\setlength{\itemindent}{-1.5em}\setlength{\parsep}{4pt}}\item[]
+Burrill, L. and Emerson, A. (1963). Propeller cavitation: further tests on 16in propeller models in the King's College cavitation tunnel. \textit{Transactions of the North East Coast Institution of Engineers and Shipbuilders (NECIES)}, 79:295--320.
+
+Harvald, S. (1983). \textit{Resistance and propulsion of ships}. John Wiley \& Sons, New York, NY.
+
+ITTC (2011). \textit{Fresh water and seawater properties}. International Towing Tank Conference, Recommended Procedures and Guidelines 7.5-02-01-03. Revision 2.
+
+Kristensen, H. and L\"utzen, M. (2012). Prediction of resistance and propulsion power of ships. Technical Report Project No. 2010-56, Work Package 2, Report No. 04, University of Southern Denmark and Technical University of Denmark.
+
+Lewis, E., editor (1988). \textit{Principles of naval architecture, volume II -- Resistance, propulsion and vibration}. The Society of Naval Architects and Marine Engineers, Jersey City, NJ, second edition.
+
+Oosterveld, M. and van Oossanen, P. (1975). Further computer-analyzed data of the Wageningen B-screw series. \textit{International Shipbuilding Progress}, 22:251--261.
+\end{list}
+
+\end{document}
