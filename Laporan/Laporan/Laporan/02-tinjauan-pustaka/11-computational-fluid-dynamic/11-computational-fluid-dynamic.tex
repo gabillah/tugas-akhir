@@ -1,0 +1,43 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+% Bab 2 / Section 2.11: Computational Fluid Dynamic (\textit{CFD})
+% Dapat dikompilasi sendiri (XeLaTeX) atau lewat ../../main.tex
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalone{2}{11}   % aktif hanya jika file ini dikompilasi sendiri
+
+\section{Computational Fluid Dynamic (\textit{CFD})}
+
+\textit{Software} \textit{CFD} \textit{Ansys Fluent} digunakan untuk semua perhitungan. Simulasi aliran dilakukan dengan memecahkan persamaan Navier-Stokes yang dirata-ratakan Reynolds (RANSE) menggunakan metode volume diskrit (\textit{finite}).
+
+\subsection{\textit{Pre-Processing}}
+
+\textit{Pre-processing} adalah tahap pertama dalam analisis \textit{CFD}. Pada tahap ini, ditentukan geometri dari masalah yang akan dipecahkan. Ada beberapa kegiatan untuk diselesaikan pada tahap ini:
+\begin{enumerate}
+\item Pendefinisian geometri model yang akan disimulasi.
+\item \textit{Meshing} dengan membagi model menjadi \textit{cells} yang lebih kecil.
+\item Pemilihan \textit{boundary condition}.
+\item Pendefinisian fluida.
+\item Spesifikasi kondisi batas.
+\end{enumerate}
+
+\subsection{Processing}
+
+Tahap \textit{processing} melibatkan formulasi permasalahan aliran yang dipandang sebagai pendefinisian \textit{domain} aliran dan kondisi secara numerik dari kondisi awal dan batas yang relevan.
+
+\subsection{\textit{Post-Processing}}
+
+Tahap terakhir adalah \textit{post-processing}, dimana hasil analisis \textit{CFD} dievaluasi.
+
+\subsection{Model \textit{K-Epsilon}}
+
+\textit{K-Epsilon} merupakan salah satu jenis permodelan turbulensi yang sering digunakan. Model ini menambahkan dua buah persamaan \textit{transport} untuk memodelkan turbulensi, variabel pertama adalah energi kinetik turbulen ($k$) dan variabel kedua adalah disipasi turbulensi ($\varepsilon$). Persamaan \textit{transport}--nya adalah:
+\begin{equation}
+\frac{\partial k}{\partial t} + U_j\,\frac{\partial k}{\partial x_j}
+= \tau_{ij}\,\frac{\partial U_i}{\partial x_j} - \varepsilon
++ \frac{\partial}{\partial x_j}\!\left[\left(\nu + \frac{\nu_T}{\sigma_k}\right)
+  \frac{\partial k}{\partial x_j}\right]
+\label{eq:k-epsilon}
+\end{equation}
+
+\end{document}

@@ -1,0 +1,122 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+% ============================================================================
+%  main.tex  --  berkas utama. Menyatukan semua bagian lewat \subfile.
+%  Kompilasi: XeLaTeX -> BibTeX -> XeLaTeX -> XeLaTeX  (TeXworks / MiKTeX).
+%  Preamble ada di preamble.tex. Tiap file di folder 00-... s.d. 03-... juga
+%  dapat dikompilasi sendiri (buka file-nya, Typeset dengan XeLaTeX).
+%
+%  Proposal Tugas Akhir: Analisis Engine-Propeller Matching
+%  Kapal Container 160 TEUs dengan Propeller B-Series dan AU-Series
+%  Daffa Gabillah Maulana Gapur -- 0322040051 | PPNS, 2026
+% ============================================================================
+
+% CATATAN MIKTEX:
+%   - File ini dikompilasi dengan XeLaTeX+bibtex (bukan pdfLaTeX).
+%   - Aktifkan: MiKTeX Console -> Settings -> General ->
+%     "Install missing packages on-the-fly" = Yes (atau Always).
+
+\documentclass[12pt,a4paper,oneside]{report}
+\usepackage{subfiles}      % \subfile{...}: tiap bagian bisa dikompilasi sendiri atau lewat main.tex
+\input{\subfix{preamble}}  % seluruh preamble asli; \subfix membuat path ini benar juga saat sub-file dikompilasi sendiri
+
+\begin{document}
+
+% ---- DEBUG: diagram visual margin (hapus setelah selesai) ----
+%\layout
+%\clearpage
+% ---------------------------------------------------------------
+
+% ============================================================
+%  FRONTMATTER
+% ============================================================
+% COVER: Cover_TA.pdf (dihasilkan dari Cover_TA.tex; kompilasi Cover_TA.tex dulu bila cover diubah)
+\includepdf[pages=1]{Cover_TA}
+
+\cleardoublepageblank
+
+% HALAMAN JUDUL (halaman kedua) + RINGKASAN
+\subfile{00-frontmatter/01-halaman-judul-ringkasan}
+
+\cleardoublepageblank
+
+% LEMBAR PENGESAHAN
+\subfile{00-frontmatter/02-lembar-pengesahan}
+
+\cleardoublepageblank
+
+% ============================================================
+%  DAFTAR ISI
+% ============================================================
+\pagenumbering{roman}
+\addto\captionsenglish{\renewcommand{\bibname}{DAFTAR PUSTAKA}}  % tambahkan ini
+\renewcommand{\contentsname}{DAFTAR ISI}
+\tableofcontents
+\cleardoublepagekosong
+
+\listoffigures
+\cleardoublepagekosong
+
+\listoftables
+\cleardoublepagekosong
+
+% ============================================================
+%  NOMENKLATUR
+% ============================================================
+\subfile{00-frontmatter/03-nomenklatur}
+
+\cleardoublepagekosong
+
+% ============================================================
+\pagenumbering{arabic}
+
+% -------------------------------------------------------------- BAB 1 -- PENDAHULUAN
+\subfile{01-pendahuluan/00-bab/00-bab}
+\subfile{01-pendahuluan/01-latar-belakang/01-latar-belakang}
+\subfile{01-pendahuluan/02-rumusan-masalah/02-rumusan-masalah}
+\subfile{01-pendahuluan/03-tujuan-penelitian/03-tujuan-penelitian}
+\subfile{01-pendahuluan/04-manfaat-tugas-akhir/04-manfaat-tugas-akhir}
+\subfile{01-pendahuluan/05-batasan-masalah/05-batasan-masalah}
+
+\cleardoublepagekosong
+
+% -------------------------------------------------------------- BAB 2 -- TINJAUAN PUSTAKA
+\subfile{02-tinjauan-pustaka/00-bab/00-bab}
+\subfile{02-tinjauan-pustaka/01-penelitian-terdahulu/01-penelitian-terdahulu}
+\subfile{02-tinjauan-pustaka/02-kapal-container-160-teus/02-kapal-container-160-teus}
+\subfile{02-tinjauan-pustaka/03-3d-modelling-maxsurf-modeller/03-3d-modelling-maxsurf-modeller}
+\subfile{02-tinjauan-pustaka/04-tahanan-kapal/04-tahanan-kapal}
+\subfile{02-tinjauan-pustaka/05-koefisien-propulsi/05-koefisien-propulsi}
+\subfile{02-tinjauan-pustaka/06-geometri-karakteristik-propeller/06-geometri-karakteristik-propeller}
+\subfile{02-tinjauan-pustaka/07-seri-propeller/07-seri-propeller}
+\subfile{02-tinjauan-pustaka/08-engine-propeller-matching/08-engine-propeller-matching}
+\subfile{02-tinjauan-pustaka/09-engine-operation-margin/09-engine-operation-margin}
+\subfile{02-tinjauan-pustaka/10-kelayakan-propeller/10-kelayakan-propeller}
+\subfile{02-tinjauan-pustaka/11-computational-fluid-dynamic/11-computational-fluid-dynamic}
+\subfile{02-tinjauan-pustaka/12-perhitungan-nilai-error/12-perhitungan-nilai-error}
+
+\cleardoublepagekosong
+
+% -------------------------------------------------------------- BAB 3 -- METODOLOGI PENELITIAN
+\subfile{03-metodologi-penelitian/00-bab/00-bab}
+\subfile{03-metodologi-penelitian/01-diagram-alir-penelitian/01-diagram-alir-penelitian}
+\subfile{03-metodologi-penelitian/02-sumber-data/02-sumber-data}
+\subfile{03-metodologi-penelitian/03-variabel-penelitian/03-variabel-penelitian}
+\subfile{03-metodologi-penelitian/04-jadwal-kegiatan-penelitian/04-jadwal-kegiatan-penelitian}
+\subfile{03-metodologi-penelitian/05-langkah-penelitian/05-langkah-penelitian}
+
+\cleardoublepagekosong
+
+% ============================================================
+%  DAFTAR PUSTAKA
+% ============================================================
+% BibTeX (apalike) akan sort otomatis berdasar abjad nama penulis.
+% Pastikan file references.bib berada satu folder dengan main.tex.
+\titleformat{\chapter}[block]
+  {\centering\bfseries\fontsize{12}{12}\selectfont}
+  {}{}{}
+\titlespacing{\chapter}{0pt}{0pt}{6pt}
+\nocite{*}
+\bibliography{references}
+
+\end{document}

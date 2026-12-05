@@ -1,0 +1,34 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+% Bab 2 / Section 2.3: \textit{3D Modelling} Kapal Menggunakan \textit{Software} \textit{Maxsurf Modeller}
+% Dapat dikompilasi sendiri (XeLaTeX) atau lewat ../../main.tex
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalone{2}{3}   % aktif hanya jika file ini dikompilasi sendiri
+
+\section{\textit{3D Modelling} Kapal Menggunakan \textit{Software} \textit{Maxsurf Modeller}}
+
+Maxsurf dikembangkan sebagai perangkat lunak rekayasa kapal berbasis pemodelan permukaan \textit{parametric} yang dirancang untuk menyederhanakan proses perancangan \textit{geometric} kapal \citep{belga2018, aung2024}. \textit{Software} Maxsurf ini disediakan berbagai fitur \textit{surface} seperti \textit{section plane}, \textit{water plane}, dan \textit{buttock plane} \citep{rawson2001}.
+
+Untuk mempermudah pembuatan desain, \textit{software} Maxsurf juga memiliki fitur \textit{offset table} pada \textit{control point} (pada Maxsurf, Window $\rightarrow$ Control Point) \citep{hasan2024}. Fitur \textit{offset table} ini secara sistematis mengekstraksi geometri lambung berbasis permukaan numerik menjadi data koordinat diskret ordinat, dimana \textit{offset table} di Maxsurf menghasilkan \textit{surface} dengan ordinat \citep{aung2024}. Fitur \textit{offset table} pada perangkat lunak Maxsurf ini memungkinkan pembuatan \textit{surface} garis-garis \textit{hull} dari ordinat sehingga memfasilitasi transisi dari dokumentasi ke desain konseptual, dan sebaliknya, tabel \textit{offset} secara otomatis memungkinkan pembuatan ordinat dari garis-garis \textit{hull}, sehingga memfasilitasi desain konseptual ke dokumentasi \citep{hasan2024}.
+
+% =============\caption{Tabel Offset pada Fitur Control Point Maxsurf (Dokumen Pribadi, 2026)}====================
+% =============\caption{Tabel Offset pada Fitur Control Point Maxsurf (Dokumen Pribadi, 2026)}====================
+% =============\caption{Tabel Offset pada Fitur Control Point Maxsurf (Dokumen Pribadi, 2026)}====================
+% =============\caption{Tabel Offset pada Fitur Control Point Maxsurf (Dokumen Pribadi, 2026)}====================
+% =============\caption{Tabel Offset pada Fitur Control Point Maxsurf (Dokumen Pribadi, 2026)}====================
+\begin{longtable}[c]{| c | c | c | c | c | c |}
+\caption{Tabel \textit{Offset} pada Fitur \textit{Control Point Maxsurf} (Dokumen Pribadi, 2026)}\label{tab:offset-maxsurf}\\
+\hline
+\textbf{\textit{Surface}} & \textbf{\textit{Row (WL)}} & \textbf{\textit{Column (ST)}} & \textbf{\textit{Long Post}} & \textbf{\textit{Offset}} & \textbf{\textit{Height}}\\
+\hline
+\endfirsthead
+\hline
+\textbf{\textit{Surface}} & \textbf{\textit{Row (WL)}} & \textbf{\textit{Column (ST)}} & \textbf{\textit{Long Post}} & \textbf{\textit{Offset}} & \textbf{\textit{Height}}\\
+\hline
+\endhead
+ & & & & & \\
+\hline
+\end{longtable}
+
+\end{document}

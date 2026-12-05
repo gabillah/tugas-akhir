@@ -1,0 +1,52 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+% Bab 2 / Section 2.10: Kelayakan \textit{Propeller}
+% Dapat dikompilasi sendiri (XeLaTeX) atau lewat ../../main.tex
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalone{2}{10}   % aktif hanya jika file ini dikompilasi sendiri
+
+\section{Kelayakan \textit{Propeller}}
+
+Untuk menentukan kelayakan \textit{propeller}, dibagi menjadi dua hal, yaitu kavitasi \textit{propeller} berkaitan dengan perubahan fluida di sekitar bilah dan kekuatan \textit{propeller} berkaitan dengan material \citep{prihandanu2022sistem}.
+
+\subsubsection{Kavitasi Burril}
+
+Kavitasi di bagian belakang \textit{blade} \textit{propeller} dibatasi menurut diagram Burril. Kondisi batas kavitasi:
+\begin{equation}
+\sigma_{0.7R} = \frac{188.2 + 19.62\,h}{V_A^2 + 4.83\,n^2 D^2}
+\label{eq:sigma07R}
+\end{equation}
+\begin{equation}
+\tau_{C,\text{propeller}} = \frac{T}{0.5\,\rho\,v_R^2\,A_P}
+\label{eq:tauC}
+\end{equation}
+\begin{equation}
+A_P = A_E\!\left(1.067 - 0.229\,\frac{P}{D}\right)
+\label{eq:AP}
+\end{equation}
+\begin{equation}
+A_0 = \pi\!\left(\frac{D}{2}\right)^2
+\label{eq:A0}
+\end{equation}
+\begin{equation}
+A_e = A_0\!\left(\frac{A_e}{A_0}\right)
+\label{eq:Ae}
+\end{equation}
+
+Nilai $\tau_C$ dibagi menjadi 3 batasan \citep{prihandanu2022sistem}:
+\begin{align}
+\tau_{C,\text{lower limit}} &= 0.21\,(\sigma - 0.04)^{0.46} \label{eq:tauC-lower}\\
+\tau_{C,\text{upper limit (2\%--5\%)}} &= 0.28\,(\sigma - 0.03)^{0.57} \label{eq:tauC-mid}\\
+\tau_{C,\text{lower limit (10\%--15\%)}} &= 0.43\,(\sigma - 0.02)^{0.71} \label{eq:tauC-upper}
+\end{align}
+\begin{equation}
+v_R = \sqrt{v_A^2 + (0.7\,\pi\,n\,D)^2}
+\label{eq:vR}
+\end{equation}
+\begin{equation}
+\sigma = \frac{\rho g h + P_{AT} - P_V}{0.5\,\rho\,v_R^2}
+\label{eq:sigma}
+\end{equation}
+
+\end{document}

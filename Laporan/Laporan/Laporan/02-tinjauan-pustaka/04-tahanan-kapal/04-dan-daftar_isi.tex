@@ -1,0 +1,38 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+% ============================================================================
+%  04-dan-daftar_isi.tex
+%  "main mini" untuk satu section (Bab 2, section 2.4 -- Tahanan Kapal): hanya Daftar Isi + isi + Daftar Pustaka.
+%  Berkas  : 04-tahanan-kapal.tex  (di folder yang sama dengan berkas ini)
+%
+%  Kompilasi (buka berkas ini di TeXworks, mesin XeLaTeX):
+%     XeLaTeX -> BibTeX -> XeLaTeX -> XeLaTeX
+%  Daftar Pustaka hanya memuat entri yang disitasi (\cite) di berkas ini.
+%  Penomoran bab/section dibuat sama dengan penomoran di ../../main.tex.
+% ============================================================================
+\documentclass[12pt,a4paper,oneside]{report}
+\usepackage{subfiles}
+\input{../../preamble}
+
+\begin{document}
+\pagenumbering{roman}
+\renewcommand{\contentsname}{DAFTAR ISI}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+% Penomoran sama seperti di main.tex: bab 2, section 2.4
+\setcounter{chapter}{2}
+\setcounter{section}{3}
+
+\subfile{04-tahanan-kapal}
+
+\clearpage
+% Format judul DAFTAR PUSTAKA (sama seperti di main.tex)
+\titleformat{\chapter}[block]
+  {\centering\bfseries\fontsize{12}{12}\selectfont}
+  {}{}{}
+\titlespacing{\chapter}{0pt}{0pt}{6pt}
+\bibliography{../../references}
+
+\end{document}

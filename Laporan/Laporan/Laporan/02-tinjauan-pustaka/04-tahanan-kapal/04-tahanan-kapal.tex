@@ -1,0 +1,1149 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+% Bab 2 / Section 2.4: Tahanan Kapal
+% Dapat dikompilasi sendiri (XeLaTeX) atau lewat ../../main.tex
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalone{2}{4}   % aktif hanya jika file ini dikompilasi sendiri
+
+\section{Tahanan Kapal}
+
+Terdapat 4 metode evaluasi perhitungan nilai tahanan kapal, metode tradisional dan seri standar, metode berbasis regresi, metode pengujian model secara langsung, dan metode \textit{CFD} (\textit{computational fluid dynamics}) \citep{carlton2018}. Pada penelitian ini, akan digunakan perhitungan tahanan kapal menggunakan metode berbasis regresi Holtrop-Mennen dan Hollenbach, metode berbasis regresi Holtrop menggunakan \textit{software} \textit{Maxsurf Resistance}, dan metode \textit{CFD} (\textit{computational fluid dynamics}).
+
+\subsection{Tahanan Kapal Menggunakan \textit{Software} \textit{Maxsurf Resistance}}
+
+Perangkat lunak Maxsurf menyertakan modul simulasi numerik yang dirancang khusus untuk menghitung nilai tahanan kapal melalui pendekatan empiris berbasis komputer. Modul \textit{Maxsurf Resistance} memanfaatkan metode Holtrop untuk memprediksi tahanan hull pada berbagai kecepatan, dengan memasukkan faktor-faktor seperti bentuk \textit{hull}, jenis haluan, dan formula ITTC ke-19 untuk akurasi hidrodinamis. Maxsurf menyediakan berbagai pendekatan tahanan dengan perhitungan daya efektif menggunakan rumus-rumus eksperimental dan empiris, dikontribusikan oleh Savitsky, Blount dan Fox, serta Wyman, untuk berbagai jenis lambung \textit{planing}.
+
+\subsection{Tahanan Kapal Metode Holtrop-Mennen}
+
+Metode Holtrop-Mennen merupakan metode berbasis regresi untuk memperkirakan tahanan dan daya penggerak kapal tipe \textit{displacement}. Metode ini dikembangkan dari analisis regresi terhadap hasil uji model dan data uji coba pelayaran (\textit{trial}) yang dimiliki MARIN, Wageningen, Belanda \citep{birk2019}. Tahanan dihitung sebagai gaya berdimensi dengan memakai faktor bentuk ITTC $(1+k_1)$, dan panjang karakteristik yang digunakan adalah panjang garis air $L_{WL}$. Penyajian pada subbab ini mengikuti urutan perhitungan pada lembar kerja \textit{Holtrop}, yaitu pemeriksaan batasan metode, penentuan volume \textit{displacement}, \textit{displacement}, dan luas permukaan basah, perhitungan komponen tahanan ($R_F$, $R_{APP}$, $R_W$, $R_B$, $R_{TR}$, dan $R_A$), tahanan total, serta parameter interaksi lambung--\textit{propeller} berupa \textit{wake fraction} dan \textit{thrust deduction factor}.
+
+% =====================================================================
+\subsubsection{Batasan Penerapan Metode}
+
+Tidak banyak informasi yang disediakan dalam publikasi mengenai rentang penerapan metode Holtrop-Mennen \citep{birk2019}. Dengan merangkum angka-angka tersebut, estimasi yang wajar dapat diharapkan untuk kasus-kasus yang memenuhi kondisi berikut \citep{birk2019}:
+\begin{align}
+Fr &\leq 0.45 \label{eq:fr-limit}\\
+0.55 &\leq C_P \leq 0.85 \label{eq:cp-limit}\\
+3.9 &\leq \frac{L}{B} \leq 9.5 \label{eq:lb-limit}
+\end{align}
+
+Selain batas umum tersebut, rentang parameter untuk masing-masing tipe kapal diberikan pada Tabel~\ref{tab:range-holtrop}. Pemeriksaan dilakukan dengan menghitung bilangan \textit{Froude}, rasio lebar-sarat, rasio panjang-lebar, dan koefisien prismatik berdasarkan panjang garis air $L_{WL}$:
+\begin{equation}
+Fr = \frac{v_S}{\sqrt{g\,L_{WL}}}, \qquad \frac{B}{T}, \qquad \frac{L_{WL}}{B}, \qquad C_P
+\label{eq:hm-Fr}
+\end{equation}
+Setiap parameter dibandingkan dengan nilai minimum dan maksimum pada tabel; parameter dinyatakan memenuhi apabila berada di dalam rentang tersebut.
+
+% TODO: lengkapi sumber tabel rentang variabel (mis. Holtrop dan Mennen / Principles of Naval Architecture Vol. II)
+\begin{table}[H]
+\centering
+\small
+\caption{Rentang Variabel Metode Prediksi Daya Statistik MARIN untuk Berbagai Tipe Kapal}
+\label{tab:range-holtrop}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|p{4.6cm}|c|c|c|c|c|c|c|}
+\hline
+\multirow{2}{*}{\textbf{Tipe Kapal}} & \multirow{2}{*}{\textbf{$Fr$ maks.}} & \multicolumn{2}{c|}{\textbf{$C_P$}} & \multicolumn{2}{c|}{\textbf{$L/B$}} & \multicolumn{2}{c|}{\textbf{$B/T$}}\\
+\cline{3-8}
+& & min. & maks. & min. & maks. & min. & maks.\\
+\hline
+Tanker dan \textit{bulk carrier} (samudra) & 0.24 & 0.73 & 0.85 & 5.1 & 7.1 & 2.4 & 3.2\\
+\hline
+\textit{Trawler}, \textit{coaster}, dan \textit{tug} & 0.38 & 0.55 & 0.65 & 3.9 & 6.3 & 2.1 & 3.0\\
+\hline
+Kapal kontainer dan tipe \textit{destroyer} & 0.45 & 0.55 & 0.67 & 6.0 & 9.5 & 3.0 & 4.0\\
+\hline
+\textit{Cargoliner} & 0.30 & 0.56 & 0.75 & 5.3 & 8.0 & 2.4 & 4.0\\
+\hline
+\textit{Roll-on roll-off} dan \textit{car-ferry} & 0.35 & 0.55 & 0.67 & 5.3 & 8.0 & 3.2 & 4.0\\
+\hline
+\end{tabular}
+\end{table}
+
+% =====================================================================
+\subsubsection{Masukan yang Dibutuhkan}
+
+Masukan metode Holtrop-Mennen terdiri atas ukuran utama dan beberapa parameter dasar bentuk lambung. Parameter yang dibutuhkan, baik yang wajib maupun yang opsional, dirinci pada Tabel~\ref{tab:input-holtrop}.
+
+% \begin{table}[H]=============\caption{Parameter Masukan Wajib dan Opsional Untuk Metode Holtrop-Mennen \citep{birk2019}}====================
+% \begin{table}[H]=============\caption{Parameter Masukan Wajib dan Opsional Untuk Metode Holtrop-Mennen \citep{birk2019}}====================
+% \begin{table}[H]=============\caption{Parameter Masukan Wajib dan Opsional Untuk Metode Holtrop-Mennen \citep{birk2019}}====================
+% \begin{table}[H]=============\caption{Parameter Masukan Wajib dan Opsional Untuk Metode Holtrop-Mennen \citep{birk2019}}====================
+% \begin{table}[H]=============\caption{Parameter Masukan Wajib dan Opsional Untuk Metode Holtrop-Mennen \citep{birk2019}}====================
+% \begin{table}[H]=============\caption{Parameter Masukan Wajib dan Opsional Untuk Metode Holtrop-Mennen \citep{birk2019}}====================
+%\small
+\begin{longtable}[c]{|p{6cm}|c|p{5.5cm}|}
+\caption{Parameter Masukan Wajib dan Opsional Untuk Metode Holtrop-Mennen \citep{birk2019}}\label{tab:input-holtrop}\\
+% ---- Header halaman PERTAMA ----
+\hline
+\multicolumn{1}{|c|}{\textbf{Parameter}}
+  & \textbf{Simbol}
+  & \multicolumn{1}{c|}{\textbf{Keterangan}}\\
+\hline
+\endfirsthead
+%
+%% ---- Header halaman BERIKUTNYA (lanjutan) ----
+%\hline
+%\multicolumn{1}{|c|}{\textbf{Parameter}}
+%  & \textbf{Simbol}
+%  & \multicolumn{1}{c|}{\textbf{Keterangan}}\\
+%\hline
+%\endhead
+% ---- Footer setiap halaman (kecuali terakhir) ----
+\hline
+\multicolumn{3}{|r|}{\small\textit{(bersambung \ldots)}}\\
+\hline
+\endfoot
+% ---- Footer halaman TERAKHIR ----
+\hline
+\endlastfoot
+%
+% ===== ISI TABEL =====
+\multicolumn{3}{|c|}{\textbf{Parameter Wajib}}\\
+\hline
+Panjang garis air
+  & $L_{WL}$
+  &\\
+\hline
+Lebar kapal yang dibentuk (\textit{molded beam})
+  & $B$
+  &\\
+\hline
+Sarat rata-rata yang dibentuk (\textit{molded mean draft})
+  & $T$
+  & biasanya $T = \tfrac{1}{2}(T_A+T_F)$\\
+\hline
+Sarat yang dibentuk pada garis tegak buritan
+  & $T_A$
+  &\\
+\hline
+Sarat yang dibentuk pada garis tegak haluan
+  & $T_F$
+  &\\
+\hline
+\textit{Volumetric displacement} yang dibentuk
+  & $V$
+  & Alternatifnya: $C_B = V/(B\times T\times L_{WL})$\\
+\hline
+Koefisien prismatik (berdasarkan $L_{WL}$)
+  & $C_P$
+  &\\
+\hline
+Koefisien \textit{midship section}
+  & $C_M$
+  & Atau $C_M = C_B/C_P$\\
+\hline
+Koefisien luas bidang air
+  & $C_{WP}$
+  & Mungkin harus diestimasi\\
+\hline
+Pusat apung \textit{longitudinal}
+  & $\ell_{CB}$
+  & Positif ke arah depan; terhadap $L_{WL}/2$ dalam persen\\
+\hline
+Luas kapal dan muatan di atas garis air
+  & $A_V$
+  & Diproyeksikan dalam arah $v_S$\\
+\hline
+Luas \textit{transom} yang terendam
+  & $A_T$
+  & Diukur saat diam\\
+\hline
+Luas melintang \textit{bulbous bow}
+  & $A_{BT}$
+  & Diukur pada garis tegak haluan\\
+\hline
+Tinggi pusat $A_{BT}$ di atas garis dasar
+  & $h_B$
+  & Harus $< 0.6\times T_F$\\
+\hline
+Diameter \textit{propeller}
+  & $D$
+  &\\
+\hline
+\textit{Propeller expanded area ratio}
+  & $A_E/A_O$
+  &\\
+\hline
+Parameter bentuk buritan
+  & $C_{\text{stern}}$
+  &\\
+\hline
+\multicolumn{3}{|c|}{\textbf{Parameter Opsional}}\\
+\hline
+Luas permukaan basah (lambung)
+  & $S$
+  &\\
+\hline
+Luas permukaan basah \textit{appendages}
+  & $S_{APPi}$
+  & \textit{Bilge keels}, sirip \textit{stabilizer}, \textit{rudder}, dll.\\
+\hline
+Setengah sudut \textit{entrance} garis air
+  & $i_E$
+  &\\
+\hline
+Diameter terowongan \textit{bow thruster}
+  & $d_{TH}$
+  &\\
+\hline
+\end{longtable}
+
+Metode ini memakai panjang garis air $L_{WL}$ sebagai panjang karakteristik, sehingga koefisien blok dan koefisien prismatik harus dinyatakan terhadap $L_{WL}$ \citep{birk2019}:
+\begin{equation}
+C_{B(\text{w.r.t.}\ L_{WL})} = \left(\frac{L_{PP}}{L_{WL}}\right) C_{B(\text{w.r.t.}\ L_{PP})}
+\label{eq:cb-lwl}
+\end{equation}
+Perlakuan yang sama berlaku untuk koefisien prismatik apabila nilainya diberikan terhadap $L_{PP}$. Koefisien luas bidang air diperoleh dari luas bidang air $A_{WP}$ pada sarat $T$:
+\begin{equation}
+C_{WP} = \frac{A_{WP}}{L_{WL}\,B}
+\label{eq:hm-Cwp}
+\end{equation}
+
+Apabila pusat apung memanjang belum diketahui, lokasi optimum LCB yang
+diberikan oleh \citet{guldhammer1965} dapat digunakan:
+\begin{equation}
+\ell_{CB} = -(0.44 \times Fr_{\text{design}} - 0.094)
+\label{eq:lcb-guldhammer}
+\end{equation}
+Nilai $\ell_{CB}$ dimasukkan dalam bentuk persentase terhadap $L_{WL}$, bernilai positif apabila berada di depan $L_{WL}/2$ dan negatif apabila berada di belakangnya.
+
+% =====================================================================
+\subsubsection{Persamaan Tahanan Total}
+
+Tahanan total kapal pada air tenang dihitung sebagai penjumlahan komponen-komponen tahanan berikut:
+\begin{equation}
+R_T = R_F\,(1+k_1) + R_{APP} + R_W + R_B + R_{TR} + R_A
+\label{eq:hm-RT}
+\end{equation}
+dengan:
+\begin{itemize}
+\item $R_F$ : tahanan gesek menurut rumus ITTC 1957 (\textit{frictional resistance}),
+\item $(1+k_1)$ : faktor bentuk lambung (\textit{form factor}),
+\item $R_{APP}$ : tahanan \textit{appendage},
+\item $R_W$ : tahanan gelombang (\textit{wave-making resistance}),
+\item $R_B$ : tahanan tekanan tambahan akibat \textit{bulbous bow} di dekat permukaan air,
+\item $R_{TR}$ : tahanan tekanan tambahan akibat \textit{transom} yang tercelup, dan
+\item $R_A$ : tahanan akibat kelonggaran korelasi model-kapal (\textit{model-ship correlation allowance}).
+\end{itemize}
+\citet{birk2019} juga memasukkan tahanan udara $R_{AA}$ pada tahanan total; komponen tersebut tidak termasuk dalam urutan perhitungan yang dibahas di sini.
+
+% =====================================================================
+\subsubsection{Volume Displacement dan Displacement}
+
+Volume \textit{displacement} $V$ (juga dinotasikan $\nabla$) dihitung dari dimensi utama dan koefisien blok berdasarkan $L_{WL}$:
+\begin{equation}
+V = L_{WL} \times B \times T \times C_B
+\label{eq:hm-vol}
+\end{equation}
+\textit{Displacement} $\Delta$ diperoleh dengan mengalikan volume tersebut dengan massa jenis air laut $\rho$:
+\begin{equation}
+\Delta = L_{WL} \times B \times T \times C_B \times \rho = V\,\rho
+\label{eq:hm-disp}
+\end{equation}
+Nilai $\Delta$ dalam satuan kg dibagi $1000$ untuk memperoleh satuan ton.
+
+% =====================================================================
+\subsubsection{Luas Permukaan Basah}
+
+Luas permukaan basah lambung pada kondisi diam ($S$) dapat diperkirakan dengan rumus berikut apabila belum diketahui dari analisis hidrostatik (Holtrop dan Mennen, 1982):
+\begin{equation}
+S = c_{23}\, L_{WL} (2T + B)\sqrt{C_M} + 2.38\,\frac{A_{BT}}{C_B}
+\label{eq:S-holtrop}
+\end{equation}
+\begin{equation}
+c_{23} = 0.453 + 0.4425 C_B - 0.2862 C_M - 0.003467\,\frac{B}{T} + 0.3696\, C_{WP}
+\label{eq:c23}
+\end{equation}
+dengan $A_{BT}$ adalah luas penampang melintang \textit{bulbous bow}; untuk kapal tanpa \textit{bulbous bow}, $A_{BT}=0$.
+
+Persamaan~(\ref{eq:S-holtrop}) kemudian diperbarui untuk prediksi yang lebih akurat
+(Holtrop, 1988):
+\begin{multline}
+S = L_{WL}(2T+B)\sqrt{C_M}\biggl[0.615989\,c_{23} + 0.111439\,C_M^{3}\\
++ 0.000571111\,C_{\text{stern}} + 0.245357\,\frac{c_{23}}{C_M}\biggr]\\
++ 3.45538\,A_T + \frac{A_{BT}}{C_B}\left(1.4660538 + \frac{0.5839497}{C_M}\right)
+\label{eq:S-holtrop2}
+\end{multline}
+
+% =====================================================================
+\subsubsection{Tahanan Gesek ($R_F$)}
+
+Tahanan gesek dihitung menurut garis korelasi model-kapal ITTC 1957 sebagai tahanan pelat datar dengan luas permukaan basah $S$. Faktor bentuk $(1+k_1)$ tidak dimasukkan ke dalam $R_F$, tetapi dikalikan pada saat komponen-komponen tahanan dijumlahkan (Persamaan~\ref{eq:hm-RT}). Langkah-langkahnya sebagai berikut.
+
+\noindent\textbf{Bilangan \textit{Reynolds}.} Bilangan \textit{Reynolds} dihitung berdasarkan panjang garis air:
+\begin{equation}
+Re = \frac{v_S\, L_{WL}}{\nu}
+\label{eq:hm-Rn}
+\end{equation}
+dengan $\nu$ adalah viskositas kinematik air laut (m$^2$/s).
+
+\noindent\textbf{Koefisien gesek.} Koefisien gesek ITTC 1957:
+\begin{equation}
+C_F = \frac{0.075}{(\log_{10} Re - 2)^2}
+\label{eq:hm-CF}
+\end{equation}
+
+\noindent\textbf{Panjang bagian buritan ($L_R$).} Panjang $L_R$ (\textit{length of run}) diperlukan untuk faktor bentuk dan sudut masuk garis air \citep{birk2019}:
+\begin{equation}
+L_R = L_{WL}\left(\frac{1 - C_P + 0.06\, C_P\, \ell_{CB}}{4\,C_P - 1}\right)
+\label{eq:LR}
+\end{equation}
+
+\noindent\textbf{Faktor $c_{14}$.} Konstanta $c_{14}$ menangkap pengaruh bentuk badan kapal bagian belakang:
+\begin{equation}
+c_{14} = 1 + 0.011\,C_{\text{stern}}
+\label{eq:hm-c14}
+\end{equation}
+dengan nilai $C_{\text{stern}}$ menurut bentuk buritan pada Tabel~\ref{tab:cstern}.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Nilai $C_{\text{stern}}$ Berdasarkan Bentuk Badan Kapal Bagian Belakang}
+\label{tab:cstern}
+\begin{tabular}{|l|c|}
+\hline
+\textbf{Bentuk Badan Belakang (\textit{Afterbody Form})} & \textbf{$C_{\text{stern}}$}\\
+\hline
+\textit{Pram} dengan gondola & $-25$\\
+\hline
+Penampang berbentuk V & $-10$\\
+\hline
+Penampang normal & $0$\\
+\hline
+Penampang berbentuk U dengan \textit{Hogner stern} & $+10$\\
+\hline
+\end{tabular}
+\end{table}
+
+\noindent\textbf{Faktor bentuk $(1+k_1)$.} Dengan $c_{14}$, $L_R$, dan masukan pada Tabel~\ref{tab:input-holtrop}, faktor bentuk lambung diestimasi dengan:
+\begin{multline}
+(1+k_1) = 0.93 + 0.487118\,c_{14}\left(\frac{B}{L_{WL}}\right)^{1.06806}\left(\frac{T}{L_{WL}}\right)^{0.46106}\\
+\times\left(\frac{L_{WL}}{L_R}\right)^{0.121563}\left(\frac{L_{WL}^{3}}{V}\right)^{0.36486}(1-C_P)^{-0.604247}
+\label{eq:hm-k1}
+\end{multline}
+Persamaan ini setara dengan bentuk $k = -0.07 + 0.487118\,c_{14}(\ldots)$ yang diberikan oleh \citet{birk2019}, karena $(1+k_1)=1+k$.
+
+\noindent\textbf{Tahanan gesek.} Setelah $C_F$ dan $S$ diketahui:
+\begin{equation}
+R_F = \tfrac{1}{2}\,\rho\,v_S^2\,C_F\,S
+\label{eq:hm-RF}
+\end{equation}
+Massa jenis $\rho$, kecepatan $v_S$, dan luas permukaan basah $S$ harus dinyatakan dalam satuan yang konsisten.
+
+% =====================================================================
+\subsubsection{Tahanan \textit{Appendage} ($R_{APP}$)}
+
+Tahanan \textit{appendage} dihitung dari luas permukaan basah setiap \textit{appendage} dan faktor bentuk ekuivalennya:
+\begin{equation}
+R_{APP} = \tfrac{1}{2}\,\rho\,v_S^2\,S_{APP}\,(1+k_2)_{eq}\,C_F
+\label{eq:hm-RAPP}
+\end{equation}
+dengan $S_{APP}$ adalah jumlah luas permukaan basah seluruh \textit{appendage} yang ditinjau, dan $C_F$ adalah koefisien gesek yang telah dihitung pada Persamaan~(\ref{eq:hm-CF}). Pada perhitungan ini \textit{appendage} yang ditinjau adalah \textit{boss} poros (\textit{bossing}) dan kemudi (\textit{rudder}).
+
+\noindent\textbf{Luas permukaan basah \textit{boss} poros.} Diameter \textit{boss} diambil sebagai fungsi sarat, kemudian luas permukaannya dihitung dari diameter tersebut:
+\begin{equation}
+D_{boss} = 0.12\,T, \qquad S_{boss} = 1.5\,\pi\,D_{boss}^{2}
+\label{eq:hm-Sboss}
+\end{equation}
+
+\noindent\textbf{Luas permukaan basah kemudi.} Luas permukaan kemudi diestimasi dengan:
+\begin{equation}
+S_{rudder} = c_1\,c_2\,c_3\,c_4\left(\frac{1.75\,L_{WL}\,T}{100}\right)
+\label{eq:hm-Srudder}
+\end{equation}
+dengan nilai koefisien $c_1$ sampai $c_4$ pada Tabel~\ref{tab:koef-rudder}. % TODO: tambahkan sitasi sumber rumus S_boss dan S_rudder
+
+\begin{table}[H]
+\centering
+\small
+\caption{Koefisien untuk Estimasi Luas Permukaan Kemudi}
+\label{tab:koef-rudder}
+\begin{tabular}{|c|p{6.5cm}|c|}
+\hline
+\textbf{Koefisien} & \textbf{Kondisi} & \textbf{Nilai}\\
+\hline
+\multirow{3}{*}{$c_1$ (tipe kapal)} & Kapal umum & 1.0\\
+\cline{2-3}
+& \textit{Bulk carrier} dan tanker dengan \textit{displacement} $\geq$ 50.000 ton & 0.9\\
+\cline{2-3}
+& \textit{Tug} dan \textit{trawler} & 1.7\\
+\hline
+\multirow{4}{*}{$c_2$ (tipe kemudi)} & Kapal umum & 1.0\\
+\cline{2-3}
+& \textit{Semi-spade rudder} & 0.9\\
+\cline{2-3}
+& \textit{Double rudder} & 0.8\\
+\cline{2-3}
+& \textit{High lift rudder} & 0.7\\
+\hline
+\multirow{2}{*}{$c_3$ (profil kemudi)} & Profil NACA dan kemudi pelat & 1.0\\
+\cline{2-3}
+& Profil \textit{hollow} & 0.8\\
+\hline
+\multirow{2}{*}{$c_4$ (susunan kemudi)} & Kemudi di dalam aliran \textit{propeller} (\textit{in the propeller jet}) & 1.0\\
+\cline{2-3}
+& Kemudi di luar aliran \textit{propeller} (\textit{outside the propeller jet}) & 1.5\\
+\hline
+\end{tabular}
+\end{table}
+
+\noindent\textbf{Faktor bentuk ekuivalen $(1+k_2)_{eq}$.} Setiap \textit{appendage} memiliki faktor bentuk $k_{2i}$ sendiri; nilai pendekatannya menurut Holtrop (1988) diberikan pada Tabel~\ref{tab:k2-apendiks} \citep{birk2019}. Satu faktor bentuk ekuivalen ditentukan dengan merata-ratakan $(1+k_{2i})$ berdasarkan luas permukaan basah:
+\begin{equation}
+(1+k_2)_{eq} = \frac{\sum_i (1+k_{2i})\,S_{APPi}}{\sum_i S_{APPi}}
+\label{eq:hm-k2eq}
+\end{equation}
+Untuk kemudi di belakang buritan $k_{2}=0.5$ sehingga $(1+k_2)=1.5$, sedangkan untuk \textit{bossing} (\textit{hull bossing}) $k_{2}=1.0$ sehingga $(1+k_2)=2.0$.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Nilai Pendekatan Faktor Bentuk \textit{Appendage} $k_{2i}$ Menurut Holtrop (1988) \citep{birk2019}}
+\label{tab:k2-apendiks}
+\begin{tabular}{|l|c|}
+\hline
+\textbf{\textit{Appendage}} & \textbf{Nilai $k_{2i}$}\\
+\hline
+\textit{Rudder} di belakang \textit{skeg} & 0.2--0.5\\
+\hline
+\textit{Rudder} di belakang buritan & 0.5\\
+\hline
+\textit{Rudder twin screw} (ramping) & 1.5\\
+\hline
+\textit{Rudder twin screw} (tebal) & 2.5\\
+\hline
+Penyangga poros (\textit{shaft bracket}) & 2.0--4.0\\
+\hline
+\textit{Skeg} & 0.5--1.0\\
+\hline
+\textit{Strut bossing} & 2.0--3.0\\
+\hline
+\textit{Hull bossing} & 1.0\\
+\hline
+Poros terbuka (sudut dengan \textit{buttock} sekitar $10^\circ$) & 1.0\\
+\hline
+Poros terbuka (sudut dengan \textit{buttock} sekitar $20^\circ$) & 4.0\\
+\hline
+Sirip \textit{stabilizer} & 1.8\\
+\hline
+\textit{Dome} & 1.7\\
+\hline
+\textit{Bilge keel} & 0.4\\
+\hline
+\end{tabular}
+\end{table}
+
+Apabila terdapat terowongan \textit{bow thruster}, tahanan akibat bukaan terowongan ditambahkan pada $R_{APP}$ \citep{birk2019}:
+\begin{equation}
+R_{TH} = \rho\,v_S^2\,\pi\,d_{TH}^{2}\,C_{D_{TH}}
+\label{eq:hm-RTH}
+\end{equation}
+dengan koefisien hambat $C_{D_{TH}}$ bernilai antara 0.003 dan 0.012.
+
+% =====================================================================
+\subsubsection{Tahanan Gelombang ($R_W$)}
+
+Tahanan gelombang merupakan fungsi bilangan \textit{Froude}. Holtrop (1984) membagi rentang bilangan \textit{Froude} menjadi tiga bagian \citep{birk2019}:
+\begin{equation}
+R_W(Fr) =
+\begin{cases}
+R_{Wa}(Fr) & \text{jika } Fr \leq 0.4\\
+\text{interpolasi, Persamaan~(\ref{eq:hm-RWint})} & \text{jika } 0.4 < Fr \leq 0.55\\
+R_{Wb}(Fr) & \text{jika } Fr > 0.55
+\end{cases}
+\label{eq:hm-RWrange}
+\end{equation}
+Untuk $Fr \leq 0.4$, tahanan gelombang dihitung dengan:
+\begin{equation}
+R_{Wa} = c_1\,c_2\,c_5\,V\,\rho\,g\,\exp\!\left[m_1\,Fr^{d} + m_2\cos\!\left(\lambda\,Fr^{-2}\right)\right], \qquad d = -0.9
+\label{eq:hm-RWa}
+\end{equation}
+Koefisien-koefisien pada Persamaan~(\ref{eq:hm-RWa}) ditentukan secara berurutan sebagai berikut.
+
+\noindent\textbf{Bilangan \textit{Froude}.} $Fr$ dihitung dengan Persamaan~(\ref{eq:hm-Fr}).
+
+\noindent\textbf{Koefisien $c_7$.}
+\begin{equation}
+c_7 =
+\begin{cases}
+0.229577\left(\dfrac{B}{L_{WL}}\right)^{1/3} & \text{jika } B/L_{WL} \leq 0.11\\[8pt]
+\dfrac{B}{L_{WL}} & \text{jika } 0.11 < B/L_{WL} \leq 0.25\\[8pt]
+0.5 - 0.0625\,\dfrac{L_{WL}}{B} & \text{jika } B/L_{WL} > 0.25
+\end{cases}
+\label{eq:hm-c7}
+\end{equation}
+
+\noindent\textbf{Setengah sudut masuk garis air ($i_E$).} Sudut $i_E$ dalam derajat diperoleh dari \citep{birk2019}:
+\begin{equation}
+i_E = 1 + 89\,e^{a}
+\label{eq:hm-iE}
+\end{equation}
+\begin{multline}
+a = -\Biggl[\left(\frac{L_{WL}}{B}\right)^{0.80856}(1-C_{WP})^{0.30484}\left(1-C_P-0.0225\,\ell_{CB}\right)^{0.6367}\\
+\times\left(\frac{L_R}{B}\right)^{0.34574}\left(\frac{100\,V}{L_{WL}^{3}}\right)^{0.16302}\Biggr]
+\label{eq:hm-a}
+\end{multline}
+
+\noindent\textbf{Koefisien $c_1$} (pengaruh bentuk lambung):
+\begin{equation}
+c_1 = 2223105\,c_7^{3.78613}\left(\frac{T}{B}\right)^{1.07961}\left(90 - i_E\right)^{-1.37565}
+\label{eq:hm-c1}
+\end{equation}
+
+\noindent\textbf{Koefisien $c_3$.}
+\begin{equation}
+c_3 = \frac{0.56\,A_{BT}^{1.5}}{B\,T\left(0.31\sqrt{A_{BT}} + T_F - h_B\right)}
+\label{eq:hm-c3}
+\end{equation}
+dengan $A_{BT}$ luas penampang melintang \textit{bulbous bow}, $T_F$ sarat pada garis tegak haluan, dan $h_B$ tinggi pusat $A_{BT}$ di atas garis dasar. Untuk kapal tanpa \textit{bulbous bow}, $A_{BT}=0$ sehingga $c_3=0$.
+
+\noindent\textbf{Koefisien $c_2$} (pengaruh \textit{bulbous bow}):
+\begin{equation}
+c_2 = e^{-1.89\sqrt{c_3}}
+\label{eq:hm-c2}
+\end{equation}
+Untuk kapal tanpa \textit{bulbous bow}, $c_2=1$.
+
+\noindent\textbf{Koefisien $c_5$} (pengaruh bentuk buritan/\textit{transom}):
+\begin{equation}
+c_5 = 1 - 0.8\,\frac{A_T}{B\,T\,C_M}
+\label{eq:hm-c5}
+\end{equation}
+dengan $A_T$ luas \textit{transom} yang tercelup pada kondisi diam; apabila \textit{transom} seluruhnya berada di atas permukaan air, $A_T=0$ dan $c_5=1$.
+
+\noindent\textbf{Parameter $\lambda$.}
+\begin{equation}
+\lambda =
+\begin{cases}
+1.446\,C_P - 0.03\,\dfrac{L_{WL}}{B} & \text{jika } L_{WL}/B \leq 12\\[8pt]
+1.446\,C_P - 0.36 & \text{jika } L_{WL}/B > 12
+\end{cases}
+\label{eq:hm-lambda}
+\end{equation}
+
+\noindent\textbf{Koefisien $c_{16}$.}
+\begin{equation}
+c_{16} =
+\begin{cases}
+8.07981\,C_P - 13.8673\,C_P^{2} + 6.984388\,C_P^{3} & \text{jika } C_P \leq 0.8\\
+1.73014 - 0.7067\,C_P & \text{jika } C_P > 0.8
+\end{cases}
+\label{eq:hm-c16}
+\end{equation}
+
+\noindent\textbf{Koefisien $m_1$} (pengaruh lambung kapal):
+\begin{equation}
+m_1 = 0.0140407\,\frac{L_{WL}}{T} - 1.75254\,\frac{V^{1/3}}{L_{WL}} - 4.79323\,\frac{B}{L_{WL}} - c_{16}
+\label{eq:hm-m1}
+\end{equation}
+
+\noindent\textbf{Koefisien $c_{15}$.} Dipilih menurut rasio $L_{WL}^{3}/V$:
+\begin{equation}
+c_{15} =
+\begin{cases}
+-1.69385 & \text{jika } \dfrac{L_{WL}^{3}}{V} \leq 512\\[8pt]
+-1.69385 + \dfrac{\dfrac{L_{WL}}{V^{1/3}} - 8}{2.36} & \text{jika } 512 < \dfrac{L_{WL}^{3}}{V} \leq 1726.91\\[12pt]
+0 & \text{jika } \dfrac{L_{WL}^{3}}{V} > 1726.91
+\end{cases}
+\label{eq:hm-c15}
+\end{equation}
+
+\noindent\textbf{Koefisien $m_2$.}
+\begin{equation}
+m_2 = 0.4\,c_{15}\,e^{\left(-0.034\,Fr^{-3.29}\right)}
+\label{eq:hm-m2}
+\end{equation}
+Koefisien ini dinotasikan $m_4$ oleh \citet{birk2019}.
+
+Untuk $Fr > 0.55$, tahanan gelombang dihitung dengan:
+\begin{equation}
+R_{Wb} = c_{17}\,c_2\,c_5\,V\,\rho\,g\,\exp\!\left[m_3\,Fr^{d} + m_2\cos\!\left(\lambda\,Fr^{-2}\right)\right]
+\label{eq:hm-RWb}
+\end{equation}
+\begin{equation}
+c_{17} = 6919.3\,C_M^{-1.3346}\left(\frac{V}{L_{WL}^{3}}\right)^{2.00977}\left(\frac{L_{WL}}{B}-2\right)^{1.40692}
+\label{eq:hm-c17}
+\end{equation}
+\begin{equation}
+m_3 = -7.2035\left(\frac{B}{L_{WL}}\right)^{0.326869}\left(\frac{T}{B}\right)^{0.605375}
+\label{eq:hm-m3}
+\end{equation}
+Pada rentang $0.4 < Fr \leq 0.55$ dilakukan interpolasi linear antara kedua persamaan di atas:
+\begin{equation}
+R_W(Fr) = R_{Wa}(0.4) + \frac{20\,Fr - 8}{3}\Bigl[R_{Wb}(0.55) - R_{Wa}(0.4)\Bigr]
+\label{eq:hm-RWint}
+\end{equation}
+dengan $m_2$ dihitung ulang pada $Fr=0.4$ dan $Fr=0.55$ yang bersangkutan \citep{birk2019}.
+
+% =====================================================================
+\subsubsection{Tahanan Tambahan \textit{Bulbous Bow} ($R_B$)}
+
+Tahanan tekanan tambahan akibat \textit{bulbous bow} di dekat permukaan air dipengaruhi oleh \textit{sinkage} haluan $h_F$ dan tinggi gelombang lokal di haluan $h_W$ \citep{birk2019}:
+\begin{equation}
+h_F = C_P\,C_M\,\frac{B\,T}{L_{WL}}\left(136 - 316.3\,Fr\right)Fr^{3}, \qquad h_F \geq -0.01\,L_{WL}
+\label{eq:hm-hF}
+\end{equation}
+\begin{equation}
+h_W = \frac{i_E\,v_S^2}{400\,g}, \qquad h_W \leq 0.01\,L_{WL}
+\label{eq:hm-hW}
+\end{equation}
+Keduanya digunakan dalam bilangan \textit{Froude} pencelupan (\textit{immersion}) dan parameter $P_B$ yang mengukur seberapa besar \textit{bulbous bow} muncul dari garis air tenang:
+\begin{equation}
+Fr_i = \frac{v_S}{\sqrt{g\left(T_F - h_B - 0.25\sqrt{A_{BT}} + h_F + h_W\right)}}
+\label{eq:hm-Fri}
+\end{equation}
+\begin{equation}
+P_B = 0.56\,\frac{\sqrt{A_{BT}}}{T_F - 1.5\,h_B + h_F}
+\label{eq:hm-PB}
+\end{equation}
+sehingga tahanan tambahan \textit{bulbous bow} adalah:
+\begin{equation}
+R_B = 0.11\,\rho\,g\left(\sqrt{A_{BT}}\right)^{3}\frac{Fr_i^{3}}{1+Fr_i^{2}}\,e^{\left(-3.0\,P_B^{-2}\right)}
+\label{eq:hm-RB}
+\end{equation}
+Untuk kapal yang tidak memiliki \textit{bulbous bow}, $A_{BT}=0$ sehingga $R_B=0$.
+
+% =====================================================================
+\subsubsection{Tahanan Tambahan \textit{Transom} ($R_{TR}$)}
+
+\textit{Transom} yang tercelup menimbulkan tahanan tekanan tambahan yang bergantung pada bilangan \textit{Froude} kedalaman $Fr_T$ \citep{birk2019}:
+\begin{equation}
+Fr_T = \frac{v_S}{\sqrt{\dfrac{2\,g\,A_T}{B + B\,C_{WP}}}}
+\label{eq:hm-FrT}
+\end{equation}
+\begin{equation}
+c_6 =
+\begin{cases}
+0.2\left(1 - 0.2\,Fr_T\right) & \text{jika } Fr_T < 5\\
+0 & \text{jika } Fr_T \geq 5
+\end{cases}
+\label{eq:hm-c6}
+\end{equation}
+\begin{equation}
+R_{TR} = \tfrac{1}{2}\,\rho\,v_S^2\,A_T\,c_6
+\label{eq:hm-RTR}
+\end{equation}
+Apabila \textit{transom} seluruhnya berada di atas permukaan air ($A_T=0$), maka $R_{TR}=0$.
+
+% =====================================================================
+\subsubsection{Tahanan Korelasi Model-Kapal ($R_A$)}
+
+Kelonggaran korelasi model-kapal (\textit{correlation allowance}) mencakup pengaruh kekasaran permukaan dan fenomena lain yang tidak tertangkap oleh komponen tahanan lainnya. Langkah-langkahnya sebagai berikut.
+
+\noindent\textbf{Koefisien $c_4$.} Ditentukan dari rasio sarat haluan terhadap panjang garis air \citep{birk2019}:
+\begin{equation}
+c_4 =
+\begin{cases}
+\dfrac{T_F}{L_{WL}} & \text{jika } T_F/L_{WL} \leq 0.04\\[8pt]
+0.04 & \text{jika } T_F/L_{WL} > 0.04
+\end{cases}
+\label{eq:hm-c4}
+\end{equation}
+Pada kondisi \textit{even keel}, $T_F = T$.
+
+\noindent\textbf{Koefisien korelasi $C_A$.} Dengan $c_2$ dari Persamaan~(\ref{eq:hm-c2}) dan $c_4$ di atas:
+\begin{equation}
+C_A = 0.006\,(L_{WL}+100)^{-0.16} - 0.00205 + 0.003\sqrt{\frac{L_{WL}}{7.5}}\,C_B^{4}\,c_2\,(0.04-c_4)
+\label{eq:hm-CA}
+\end{equation}
+Holtrop (1988) memperbarui konstanta pada persamaan tersebut menjadi $0.00546\,(L_{WL}+100)^{-0.16} - 0.002$ \citep{birk2019}.
+
+\noindent\textbf{Tahanan korelasi.}
+\begin{equation}
+R_A = \tfrac{1}{2}\,\rho\,v_S^2\,C_A\,S
+\label{eq:hm-RA}
+\end{equation}
+\citet{birk2019} mengalikan $C_A$ dengan $\left(S + \sum S_{APP}\right)$.
+
+% =====================================================================
+\subsubsection{Tahanan Total dan Tahanan \textit{Service}}
+
+Setelah seluruh komponen tahanan dihitung, tahanan total diperoleh dengan Persamaan~(\ref{eq:hm-RT}). Nilai tersebut masih berupa tahanan air tenang pada kondisi pelayaran normal, sehingga perlu ditambahkan \textit{sea margin} yang disesuaikan dengan daerah pelayaran kapal:
+\begin{equation}
+R_{T,service} = \left(1 + SM\right) R_T
+\label{eq:hm-RTservice}
+\end{equation}
+dengan $SM$ adalah \textit{sea margin} (dalam bentuk desimal). $R_{T,service}$ inilah yang digunakan untuk pemilihan \textit{propeller} dan mesin.
+
+% =====================================================================
+\subsubsection{\textit{Wake Fraction} ($w$)}
+
+\textit{Wake fraction} (arus ikut) menyatakan perbedaan kecepatan kapal dengan kecepatan aliran air yang menuju \textit{propeller}. Untuk kapal \textit{single screw}, nilai $w$ dihitung dengan koefisien-koefisien berikut \citep{birk2019}.
+
+\noindent\textbf{Koefisien $c_8$ dan $c_9$.}
+\begin{equation}
+c_8 =
+\begin{cases}
+\dfrac{S}{L_{WL}\,D}\left(\dfrac{B}{T_A}\right) & \text{jika } B/T_A \leq 5\\[10pt]
+\dfrac{S\left(7\dfrac{B}{T_A} - 25\right)}{L_{WL}\,D\left(\dfrac{B}{T_A} - 3\right)} & \text{jika } B/T_A > 5
+\end{cases}
+\label{eq:hm-c8}
+\end{equation}
+\begin{equation}
+c_9 =
+\begin{cases}
+c_8 & \text{jika } c_8 \leq 28\\[4pt]
+32 - \dfrac{16}{c_8 - 24} & \text{jika } c_8 > 28
+\end{cases}
+\label{eq:hm-c9}
+\end{equation}
+
+\noindent\textbf{Koefisien $c_{11}$.}
+\begin{equation}
+c_{11} =
+\begin{cases}
+\dfrac{T_A}{D} & \text{jika } T_A/D \leq 2\\[8pt]
+0.0833333\left(\dfrac{T_A}{D}\right)^{3} + 1.33333 & \text{jika } T_A/D > 2
+\end{cases}
+\label{eq:hm-c11}
+\end{equation}
+
+\noindent\textbf{Koefisien $c_{19}$.}
+\begin{equation}
+c_{19} =
+\begin{cases}
+\dfrac{0.12997}{0.95 - C_B} - \dfrac{0.11056}{0.95 - C_P} & \text{jika } C_P \leq 0.7\\[10pt]
+\dfrac{0.18567}{1.3571 - C_M} - 0.71276 + 0.38648\,C_P & \text{jika } C_P > 0.7
+\end{cases}
+\label{eq:hm-c19}
+\end{equation}
+
+\noindent\textbf{Koefisien $c_{20}$ dan $C_{P1}$.}
+\begin{equation}
+c_{20} = 1 + 0.015\,C_{\text{stern}}, \qquad C_{P1} = 1.45\,C_P - 0.315 - 0.0225\,\ell_{CB}
+\label{eq:hm-c20}
+\end{equation}
+
+\noindent\textbf{Koefisien tahanan viskos $C_V$.} Menggabungkan koefisien gesek, faktor bentuk, dan kelonggaran korelasi:
+\begin{equation}
+C_V = (1+k_1)\,C_F + C_A
+\label{eq:hm-CV}
+\end{equation}
+dengan $C_F$ dari Persamaan~(\ref{eq:hm-CF}) dan $C_A$ dari Persamaan~(\ref{eq:hm-CA}). \citet{birk2019} menyajikan bentuk yang lebih umum yang turut memasukkan $R_{APP}$:
+\begin{equation}
+C_V = \frac{(1+k_1)\,R_F + R_{APP} + R_A}{\tfrac{1}{2}\,\rho\,v_S^2\left(S + \sum_i S_{APPi}\right)}
+\label{eq:hm-CV-umum}
+\end{equation}
+
+\noindent\textbf{\textit{Wake fraction}.} Dengan seluruh koefisien di atas:
+\begin{multline}
+w = c_9\,c_{20}\,C_V\,\frac{L_{WL}}{T_A}\left[0.050776 + 0.93405\,\frac{c_{11}\,C_V}{1-C_{P1}}\right]\\
++ 0.27915\,c_{20}\sqrt{\frac{B}{L_{WL}\,(1-C_{P1})}} + c_{19}\,c_{20}
+\label{eq:hm-w}
+\end{multline}
+Pada kondisi \textit{even keel}, $T_A = T$.
+
+% =====================================================================
+\subsubsection{\textit{Thrust Deduction Factor} ($t$)}
+
+\textit{Thrust deduction factor} untuk kapal \textit{single screw} diestimasi dengan \citep{birk2019}:
+\begin{equation}
+t = \frac{0.25014\left(\dfrac{B}{L_{WL}}\right)^{0.28956}\left(\dfrac{\sqrt{B\,T}}{D}\right)^{0.2624}}{\left(1 - C_P + 0.0225\,\ell_{CB}\right)^{0.01762}} + 0.0015\,C_{\text{stern}}
+\label{eq:hm-t}
+\end{equation}
+dengan $D$ adalah diameter \textit{propeller}.
+
+% ===============\subsection{Tahanan Kapal Metode Hollenbach}============
+% -----------------------------------------------------------------------------
+% CATATAN SITASI (subsection Metode Hollenbach)
+% Sumber utama : Birk (2019) = \citep{birk2019}, Bab 51 "Hollenbach's Method".
+% Nomor halaman pada komentar di bawah = NOMOR HALAMAN CETAK buku
+%   (pada berkas LothalBirk1.pdf: halaman PDF = halaman cetak + 32).
+%   Bab 51 menempati hlm. 627--649 (cetak).
+% Hollenbach (1997) = disertasi doktor; dirujuk lewat Birk (2019, hlm. 630).
+% Tanda "PERHATIAN" = persamaan di laporan berbeda dari buku (lihat komentar).
+% -----------------------------------------------------------------------------
+\subsection{Tahanan Kapal Metode Hollenbach}
+
+Hollenbach merekomendasikan untuk tetap berada dalam batas-batas dimensi utama
+yang tercantum dalam tabel berikut \citep{birk2019}.
+% [Birk 2019, hlm. 629, Bag. 51.1.1 "Applicability" + Tabel 51.1]
+
+
+% ==========================================================
+% \label{tab:input-hollenbach}\\
+% ==========================================================
+% [Isi tabel = Tabel 51.1 (batas dimensi kapal single screw, sarat rancang), Birk 2019, hlm. 629.
+%  Daftar parameter input lengkap ada di Tabel 51.2, hlm. 630.]
+\begin{longtable}[c]{|l|c|c|c|}
+\caption{Input Data yang Dibutuhkan \citep{birk2019}}
+\label{tab:input-hollenbach}\\
+\hline
+\multicolumn{1}{|c|}{ \textbf{Parameter} }
+& \textbf{Simbol} 
+& \textbf{Unit} 
+& \textbf{Rentang}\\
+\hline
+Kecepatan kapal & $v_S$ & [m/s] & Kapal tipe \textit{displacement}\\
+\hline
+Panjang antara garis tegak & $L_{PP}$ & [m] & 42 s.d.\ 205\\
+\hline
+Rasio panjang-lebar & $L_{PP}/B$ & [--] & 4.71 s.d.\ 7.11\\
+\hline
+Rasio lebar-sarat & $B/T$ & [--] & 1.99 s.d.\ 4\\
+\hline
+Rasio diameter \textit{propeller}-sarat buritan & $D/T_A$ & [--] & 0.43 s.d.\ 0.84\\
+\hline
+Koefisien blok (berdasarkan $L_{PP}$) & $C_B$ & [--] & 0.6 s.d.\ 0.83\\
+\hline
+Rasio panjang-\textit{displacement} & $L_{PP}/\sqrt[3]{V}$ & [--] & 4.49 s.d.\ 6.01\\
+\hline
+\end{longtable}
+
+\subsubsection{Luas Permukaan Basah}
+
+Pada tahap awal desain, luas permukaan basah $S$ sering belum diketahui sehingga diestimasi dalam dua langkah, dengan faktor bentuk $k$ dihitung menurut rumus berikut yang diusulkan oleh \citet{hollenbach1997} \citep[sebagaimana dirujuk dalam][]{birk2019}:
+% [Birk 2019, hlm. 630, Bag. 51.1.2 "Wetted surface": "Hollenbach (1997a) estimates S in two steps"]
+\begin{multline}
+k = s_0 + s_1\!\left(\frac{L_{OS}}{L_{WL}}\right) + s_2\!\left(\frac{L_{WL}}{L_{PP}}\right)
+	+ s_3 C_B + s_4\!\left(\frac{L_{PP}}{B}\right)\\
+	+ s_5\!\left(\frac{B}{T}\right)
+	+ s_6\!\left(\frac{L_{PP}}{T}\right)
+	+ s_7\!\left(\frac{T_A-T_F}{L_{PP}}\right)
+	+ s_8\!\left(\frac{D}{T}\right)\\
+	+ k_{\text{rudders}}\,N_{\text{rudders}}
+	+ k_{\text{brackets}}\,N_{\text{brackets}}
+	+ k_{\text{bossings}}\,N_{\text{bossings}}
+\label{eq:k-hollenbach}
+\end{multline}
+Luas permukaan basah lambung kemudian diaproksimasi dengan persamaan berikut \citep{birk2019}:
+% [Birk 2019, hlm. 630, Bag. 51.1.2, persamaan S = k L_PP (B + 2T)]
+\begin{equation}
+S = k \times L_{PP} \times (B + 2T)
+\label{eq:S-hollenbach}
+\end{equation}
+% [Birk 2019, hlm. 631, Tabel 51.3 (kolom single propeller vessels, design draft)]
+Pada kapal \textit{twin screw}, jumlah \textit{rudder} bisa bernilai 1 atau 2 tergantung banyaknya rudder, sedangkan jumlah \textit{bracket} dan \textit{bossing} masing-masing bisa bernilai 0, 1, atau 2 tergantung banyaknya \textit{bracket} dan \textit{bossing} masing-masing \citep{birk2019}.
+% [Birk 2019, hlm. 630, Tabel 51.2 baris N_rudders, N_brackets, N_bossings]
+Nilai koefisien $s_0$ sampai $s_8$ serta $k_{\text{rudders}}$, $k_{\text{brackets}}$, dan $k_{\text{bossings}}$ untuk setiap kondisi kapal diberikan pada Tabel~\ref{tab:koef-basah} \citep{birk2019}.
+% [Birk 2019, hlm. 631, Tabel 51.3]
+
+% \begin{table}[H]======\caption{Koefisien untuk Estimasi Luas Permukaan Basah \citep{birk2019}}===========
+% \begin{table}[H]======\caption{Koefisien untuk Estimasi Luas Permukaan Basah \citep{birk2019}}===========
+% \begin{table}[H]======\caption{Koefisien untuk Estimasi Luas Permukaan Basah \citep{birk2019}}===========
+% \begin{table}[H]======\caption{Koefisien untuk Estimasi Luas Permukaan Basah \citep{birk2019}}===========
+% \begin{table}[H]======\caption{Koefisien untuk Estimasi Luas Permukaan Basah \citep{birk2019}}===========
+% [Isi tabel = Tabel 51.3, Birk 2019, hlm. 631]
+\begin{longtable}{| l | c | c | c | c |}
+\caption{Koefisien untuk Estimasi Luas Permukaan Basah \citep{birk2019}}
+\label{tab:koef-basah}\\
+\hline
+\multirow{2}{*}{\textbf{\textit{Coefficient}}}
+& \multicolumn{2}{c|}{\textbf{\textit{Single Propeller}}}
+& \multicolumn{2}{c|}{\textbf{\textit{Twin Propeller}}}\\
+\cline{2-5}
+& \textit{Design Draft} 
+& \textit{Ballast} 
+& \textit{Design Draft w/ Bulb} 
+& \textit{Design Draft w/o Bulb}\\
+%\midrule
+\hline
+$s_0$ & $-0.6837$ & $0.8037$ & $-0.4319$ & $-0.0887$\\\hline
+$s_1$ & $0.2771$ & $0.2726$ & $0.1685$ & $0.0000$\\\hline
+$s_2$ & $0.6542$ & $0.7133$ & $0.5637$ & $0.5192$\\\hline
+$s_3$ & $0.6422$ & $0.6699$ & $0.5891$ & $0.5839$\\\hline
+$s_4$ & $0.0075$ & $0.0243$ & $0.0033$ & $-0.0130$\\\hline
+$s_5$ & $0.0275$ & $0.0265$ & $0.0134$ & $0.0050$\\\hline
+$s_6$ & $-0.0045$ & $-0.0061$ & $-0.0005$ & $-0.0007$\\\hline
+$s_7$ & $-0.4798$ & $0.2349$ & $-2.7932$ & $-0.9486$\\\hline
+$s_8$ & $0.0376$ & $0.0131$ & $0.0072$ & $0.0506$\\\hline
+$k_{\text{rudders}}$ & --- & --- & $0.0131$ & $0.0076$\\\hline
+$k_{\text{brackets}}$ & --- & --- & $-0.0030$ & $0.0036$\\\hline
+$k_{\text{bossings}}$ & --- & --- & $0.0061$ & $0.0049$\\\hline
+\end{longtable}
+
+\subsubsection{Luas Permukaan Basah Appendages}
+
+Apabila luas permukaan basah lambung dihitung dengan rumus lain, luas permukaan basah \textit{appendage} kapal \textit{twin screw} dapat didekati dengan persamaan berikut \citep{birk2019}:
+% [Birk 2019, hlm. 631, Bag. 51.1.2 "Wetted surface of appendages" (juga dirujuk ke Hollenbach 1997a)]
+\begin{equation}
+S_{APP} = S \times \left(p_1 + p_2 \times \exp\!\left[-\frac{L_{PP}\,T}{1000\text{ m}^2}\right]\right)
+\label{eq:SAPP-hollenbach}
+\end{equation}
+dengan $S$ adalah luas permukaan basah lambung tanpa \textit{appendage}, sedangkan $p_1$ dan $p_2$ adalah konstanta yang masing-masing memiliki nilai batas atas dan batas bawah \citep{birk2019}.
+% [Birk 2019, hlm. 631, penjelasan variabel persamaan S_APP]
+
+\subsubsection{Estimasi Tahanan}
+
+Metode Hollenbach membagi tahanan menjadi lima komponen \citep{birk2019}:
+% [Birk 2019, hlm. 631--632, Bag. 51.2 (daftar lima komponen berlanjut ke hlm. 632)]
+\begin{enumerate}
+\item Tahanan gesek (\textit{frictional resistance}) $R_F$ tanpa faktor bentuk,
+\item Tahanan sisa (\textit{residuary resistance}) $R_R$,
+\item Kelonggaran korelasi (\textit{correlation allowance}) $R_A$,
+\item (\textit{Appendage resistance}) $R_{APP}$, dan
+\item Tahanan lingkungan (\textit{environmental resistance}) $R_{\text{env}}$.
+\end{enumerate}
+
+\subsubsection{Tahanan Sisa Rata-rata}
+
+Hasil analisis regresi menunjukkan bahwa korelasi antara formula dan data lebih baik apabila koefisien tahanan sisa dinyatakan terhadap basis perkalian lebar dan sarat ($BT$), bukan terhadap luas permukaan basah $S$ \citep[sebagaimana dirujuk dalam][]{birk2019}.
+% [Birk 2019, hlm. 632, Bag. 51.2.2 "Mean residuary resistance coefficient"]
+Koefisien tahanan sisa Hollenbach didefinisikan sebagai \citep{birk2019}:
+% [Birk 2019, hlm. 632, Bag. 51.2.2, definisi C_RBT]
+\begin{equation}
+C_{RBT} = \frac{10 \times R_R}{\tfrac{1}{2}\,\rho\,v_S^2\,B\,T}
+\label{eq:CRBT}
+\end{equation}
+
+\subsubsection{\texorpdfstring{$C_R$ untuk Bentuk Lambung Standar}{CR untuk Bentuk Lambung Standar}}
+
+Nilai standar koefisien tahanan sisa dihitung dengan polinomial parabolik berikut \citep{birk2019}:
+% [Birk 2019, hlm. 632, Bag. 51.2.2 "C_R for standard hull form"]
+% PERHATIAN: pada buku, variabel polinomial ini adalah F_N (bilangan Froude khusus), bukan F_e.
+%   Pada persamaan di bawah, F_e belum didefinisikan di laporan.
+\begin{equation}
+\tilde{C}_{R\text{std}} = b_{11} + b_{12} F_e + b_{13} F_e^2
+  + (b_{21} + b_{22} F_e + b_{23} F_e^2) C_B
+  + (b_{31} + b_{32} F_e + b_{33} F_e^2) C_B^2
+\label{eq:CRstd}
+\end{equation}
+Polinomial tersebut menggunakan koefisien blok $C_B$ sebagai parameter dan merupakan fungsi dari bilangan \textit{Froude} khusus berikut, dengan panjang perhitungan $L_c$ menggantikan panjang garis air yang direkomendasikan ITTC \citep{birk2019}:
+% [Birk 2019, hlm. 633, paragraf setelah Tabel 51.4: "special Froude number"; L_c menggantikan L_WL]
+% PERHATIAN: pada buku F_N = v_S / sqrt(g L_c). Pada laporan tertulis sqrt(2 L_c) -> tidak sesuai buku.
+
+\begin{equation}
+F_N = \frac{v_S}{\sqrt{2\,L_c}}
+\label{eq:FN-hollenbach}
+\end{equation}
+Koefisien $b_{ij}$ pada polinomial tersebut untuk seluruh kasus diberikan pada Tabel~\ref{tab:koef-CRstd} \citep{birk2019}.
+% [Birk 2019, hlm. 633, Tabel 51.4]
+
+% \begin{table}[H]=========\caption{Koefisien untuk Perhitungan Koefisien Tahanan Sisa Standar Dalam Metode Hollenbach \citep{birk2019}}=========
+% \begin{table}[H]=========\caption{Koefisien untuk Perhitungan Koefisien Tahanan Sisa Standar Dalam Metode Hollenbach \citep{birk2019}}=========
+% \begin{table}[H]=========\caption{Koefisien untuk Perhitungan Koefisien Tahanan Sisa Standar Dalam Metode Hollenbach \citep{birk2019}}=========
+% \begin{table}[H]=========\caption{Koefisien untuk Perhitungan Koefisien Tahanan Sisa Standar Dalam Metode Hollenbach \citep{birk2019}}=========
+% \begin{table}[H]=========\caption{Koefisien untuk Perhitungan Koefisien Tahanan Sisa Standar Dalam Metode Hollenbach \citep{birk2019}}=========
+% [Isi tabel = Tabel 51.4, Birk 2019, hlm. 633]
+\begin{longtable}[c]{| l | c | c | c | c | c |}
+\caption{Koefisien untuk Perhitungan Koefisien Tahanan Sisa Standar Dalam Metode Hollenbach \citep{birk2019}}
+\label{tab:koef-CRstd}\\
+\endfirsthead
+\endhead
+% \toprule
+\hline
+\multirow{2}{*} {\textbf{\textit{Coefficient}}}
+& \multicolumn{3}{c|}{\textbf{\textit{Mean Residuary Resistance}}} 
+& \multicolumn{2}{c|}{\textbf{\textit{Minimum Residuary}}}\\
+\cline{2-5}
+& \textit{Single/Design} 
+& \textit{Ballast} & \textit{Twin/Design} 
+& \textit{Single/Design} 
+& \textit{Twin/Design}\\
+%\midrule
+\hline
+$b_{11}$	& $-0.57424$		& $-1.50162$	& $-5.34750$		& $-0.91424$	& $3.27279$\\
+\hline
+$b_{12}$	& $13.3893$		& $12.9678$	& $55.6532$		& $13.3893$	& $-44.1138$\\
+\hline
+$b_{13}$	& $90.5960$		& $-36.7985$	& $-114.905$		& $90.5960$ 	& $171.692$\\
+\hline
+$b_{21}$	& $4.66140$		& $5.55536$ & $19.2714$		& $4.66140$ 	& $-11.5012$\\
+\hline
+$b_{22}$	& $-39.7210$		& $-45.8815$	& $-192.388$	& $-39.7210$ 	& $166.559$\\
+\hline
+$b_{23}$	& $-351.483$		& $121.820$	& $388.333$ 		& $-351.483$ 	& $-644.456$\\
+\hline
+$b_{31}$ & $-1.14215$	& $-4.33571$	& $-14.3571$ 	& $-1.14215$ 	& $12.4626$\\
+\hline
+$b_{32}$ & $-12.3296$ 	& $36.0782$	& $142.738$		& $-12.3296$	& $-179.505$\\
+\hline
+$b_{33}$ & $459.254$ & $-85.3741$ & $-254.762$ & $459.254$ & $680.921$\\
+%\bottomrule
+\hline
+\end{longtable}
+
+\subsubsection{Faktor Koreksi}
+
+Nilai standar tersebut kemudian dikalikan dengan beberapa faktor koreksi yang mewakili pengaruh tambahan terhadap tahanan sisa \citep{birk2019}:
+% [Birk 2019, hlm. 633, Bag. 51.2.2 "Correction factors"]
+% PERHATIAN: pada buku k_Tr tanpa eksponen, dan eksponen a_7, a_8, a_9, a_10 masing-masing untuk
+%   N_rudders, N_brackets, N_bossings, N_thrusters. Pada laporan tertulis k_Tr^{a_7}, N_rudders^{a_8},
+%   N_brackets^{a_9}, N_bossings^{a_10}, dan N_thrusters tanpa eksponen.
+\begin{equation}
+C_{RBT} = \tilde{C}_{R\text{std}} \cdot k_{Fr} \cdot k_L \cdot k_{BT} \cdot k_{LB}
+  \cdot k_{LL} \cdot k_{AO} \cdot k_{Tr}^{a_7} \cdot k_{Pr}
+  \cdot N_{\text{rudders}}^{a_8} \cdot N_{\text{brackets}}^{a_9}
+  \cdot N_{\text{bossings}}^{a_{10}} \cdot N_{\text{thrusters}}
+\label{eq:CRBT-correction}
+\end{equation}
+
+Faktor koreksi bilangan \textit{Froude} tinggi $k_{Fr}$ ditentukan berdasarkan estimasi bilangan \textit{Froude} kritis berikut \citep{birk2019}:
+% [Birk 2019, hlm. 633, faktor koreksi no. 1 (High Froude number factor), persamaan Fr_crit]
+\begin{equation}
+Fr_{\text{crit}} = d_1 + d_2 C_B + d_3 C_B^2
+\label{eq:Frcrit}
+\end{equation}
+
+Tahanan sisa masih bergantung pada panjang kapal, yang dinyatakan dengan faktor panjang $k_L$ berikut \citep{birk2019}:
+% [Birk 2019, hlm. 634, faktor koreksi no. 2 (Length factor)]
+\begin{equation}
+k_L = e_1 \left(\frac{L_{PP}}{\text{[m]}}\right)^{e_2}
+\label{eq:kL}
+\end{equation}
+Persamaan faktor panjang tersebut hanya berlaku apabila panjang antara garis tegak dimasukkan dalam satuan meter \citep{birk2019}.
+% [Birk 2019, hlm. 634, catatan setelah persamaan k_L]
+
+% ----------------------------------------------------------------------------
+% DITAMBAHKAN: Tabel koefisien faktor koreksi (Birk Tabel 51.5 / Bertram Tabel 6.10)
+% dan subsubsection Rentang Validitas (Bertram Tabel 6.11 dan 6.12).
+% Sumber tambahan: Schneekluth & Bertram (1998) = \citep{schneekluth1998}, Bab 6,
+%   bagian "Hollenbach's method" (Typical resistance).
+% ----------------------------------------------------------------------------
+Konstanta pada faktor-faktor koreksi tersebut diberikan pada Tabel~\ref{tab:koef-koreksi} \citep{birk2019,schneekluth1998}.
+% [Birk 2019, hlm. 636, Tabel 51.5; Schneekluth & Bertram 1998, Bab 6, Tabel 6.10 "Coefficients for typical resistance in Hollenbach's method"]
+Konstanta $a_1$ sampai $a_6$ adalah eksponen faktor koreksi untuk rasio $B/T$, $L_{PP}/B$, $L_{OS}/L_{WL}$, $L_{WL}/L_{PP}$, trim, dan rasio diameter \textit{propeller}-sarat buritan $D/T_A$, secara berurutan \citep{birk2019}.
+Konstanta $a_7$ sampai $a_{10}$ adalah eksponen untuk jumlah \textit{rudder}, \textit{bracket}, \textit{bossing}, dan \textit{thruster}, sedangkan $c_1$ adalah eksponen faktor $k_{Fr}$ \citep{birk2019}.
+Konstanta $d_1$ sampai $d_3$ digunakan pada Persamaan~(\ref{eq:Frcrit}), dan $e_1$ serta $e_2$ digunakan pada Persamaan~(\ref{eq:kL}) \citep{birk2019}.
+\citet{schneekluth1998} menuliskan konstanta yang sama sebagai $b_1$ sampai $b_{10}$ dan $f_1$ dengan rasio $T/B$ dan $B/L_{PP}$, sehingga $b_1 = -a_1$ dan $b_2 = -a_2$, sedangkan konstanta lainnya bernilai sama.
+Pada sumber tersebut, koefisien polinomial tahanan sisa standar ditulis sebagai $c_{ij}$, setara dengan $b_{ij}$ pada Tabel~\ref{tab:koef-CRstd} \citep{schneekluth1998,birk2019}.
+% [Bertram: b1..b10 <-> Birk: a1..a10 (b1 = -a1, b2 = -a2); Bertram c_ij <-> Birk b_ij; Bertram f1 <-> Birk c1]
+
+% [Isi tabel = Tabel 51.5, Birk 2019, hlm. 636; dicocokkan dengan Tabel 6.10, Schneekluth & Bertram 1998]
+% [d3 kolom Ballast: Birk mencetak 0.739, Bertram mencetak -0.739. Dipakai -0.739 (Fr_crit = 0.232 untuk C_B = 0.7;
+%  dengan +0.739 diperoleh 0.956, di luar rentang fisis).]
+{\setlength{\tabcolsep}{1.5pt}
+\begin{table}[H]
+\centering
+\caption{Koefisien untuk Faktor Koreksi Koefisien Tahanan Sisa Standar Dalam Metode Hollenbach \citep{birk2019,schneekluth1998}}
+\label{tab:koef-koreksi}
+\begin{tabular}{| >{\small\raggedright\arraybackslash}p{1.85cm} | >{\small\centering\arraybackslash}p{2.05cm} | >{\small\centering\arraybackslash}p{2.95cm} | >{\small\centering\arraybackslash}p{2.05cm} | >{\small\centering\arraybackslash}p{2.05cm} | >{\small\centering\arraybackslash}p{2.05cm} |}
+\hline
+\multirow{2}{*}{\textbf{\textit{Coefficient}}}
+& \multicolumn{3}{c|}{\textbf{\textit{Mean Residuary Resistance}}}
+& \multicolumn{2}{c|}{\textbf{\textit{Minimum Residuary}}}\\
+\cline{2-6}
+& \textit{Single / Design}
+& \textit{Ballast}
+& \textit{Twin / Design}
+& \textit{Single / Design}
+& \textit{Twin / Design}\\
+\hline
+$a_1$    & $0.3382$  & $0.7139$  & $0.2748$  & $0.3382$  & $0.2748$\\\hline
+$a_2$    & $-0.8086$ & $-0.2558$ & $-0.5747$ & $-0.8086$ & $-0.5747$\\\hline
+$a_3$    & $-6.0258$ & $-1.1606$ & $-6.7610$ & $-6.0258$ & $-6.7610$\\\hline
+$a_4$    & $-3.5632$ & $0.4534$  & $-4.3834$ & $-3.5632$ & $-4.3834$\\\hline
+$a_5$    & $9.4405$  & $11.222$  & $8.8158$  & $0.0$     & $0.0$\\\hline
+$a_6$    & $0.0146$  & $0.4524$  & $-0.1418$ & $0.0$     & $0.0$\\\hline
+$a_7$    & $0.0$     & $0.0$     & $-0.1258$ & $0.0$     & $0.0$\\\hline
+$a_8$    & $0.0$     & $0.0$     & $0.0481$  & $0.0$     & $0.0$\\\hline
+$a_9$    & $0.0$     & $0.0$     & $0.1699$  & $0.0$     & $0.0$\\\hline
+$a_{10}$ & $0.0$     & $0.0$     & $0.0728$  & $0.0$     & $0.0$\\\hline
+$c_1$
+& $\dfrac{F_N}{Fr_{\text{crit}}}$
+& \footnotesize $10\,C_B\!\left(\dfrac{F_N}{Fr_{\text{crit}}}-1\right)$
+& $\dfrac{F_N}{Fr_{\text{crit}}}$
+& $0.0$ & $0.0$\\\hline
+$d_1$    & $0.854$   & $0.032$   & $0.897$   & $0.0$     & $0.0$\\\hline
+$d_2$    & $-1.228$  & $0.803$   & $-1.457$  & $0.0$     & $0.0$\\\hline
+$d_3$    & $0.497$   & $-0.739$  & $0.767$   & $0.0$     & $0.0$\\\hline
+$e_1$    & $2.1701$  & $1.9994$  & $1.8319$  & $1.0$     & $1.0$\\\hline
+$e_2$    & $-0.1602$ & $-0.1446$ & $-0.1237$ & $0.0$     & $0.0$\\\hline
+\end{tabular}
+\end{table}}
+
+Nilai $d_3$ untuk kondisi \textit{ballast} pada Tabel~\ref{tab:koef-koreksi} mengikuti \citet{schneekluth1998}, yaitu $-0.739$. \citet{birk2019} mencetaknya sebagai $0.739$ (tanpa tanda negatif), yang menghasilkan $Fr_{\text{crit}} = 0.956$ untuk $C_B = 0.7$, jauh di luar rentang bilangan \textit{Froude} yang berlaku pada kondisi \textit{ballast} (Tabel~\ref{tab:rentang-fn}) \citep{schneekluth1998}.
+
+\subsubsection{Rentang Validitas}
+
+Koefisien tahanan sisa tipikal (\textit{typical resistance}) pada metode Hollenbach merupakan kurva \textit{best-fit} dari hasil uji tarik model 433 kapal yang dilakukan oleh \textit{Vienna Ship Model Basin} pada periode 1980 sampai 1995 \citep{schneekluth1998}.
+% [Schneekluth & Bertram 1998, Bab 6, "Hollenbach's method", paragraf pertama (433 kapal, 1980--1995)]
+Metode ini juga menyediakan rumus untuk \textit{lower envelope}, yaitu tahanan minimum yang dapat dicapai perancang setelah optimasi bentuk lambung secara ekstensif apabila rancangan tidak dibatasi oleh kendala tertentu \citep{schneekluth1998}.
+
+Selain $L_{PP}$ dan $L_{WL}$, Hollenbach menggunakan panjang permukaan basah $L_{OS}$ (\textit{length over surface}) yang didefinisikan sebagai berikut \citep{schneekluth1998}:
+% [Schneekluth & Bertram 1998, Bab 6, definisi L_os]
+\begin{itemize}
+\item Pada sarat rancang, $L_{OS}$ adalah panjang antara ujung belakang garis air rancang dan titik paling depan kapal di bawah garis air rancang \citep{schneekluth1998}.
+\item Pada sarat \textit{ballast}, $L_{OS}$ adalah panjang antara ujung belakang dan ujung depan garis air \textit{ballast}, tanpa memperhitungkan \textit{rudder} \citep{schneekluth1998}.
+\end{itemize}
+
+Rentang validitas koefisien tahanan sisa tipikal terdiri atas rentang bilangan \textit{Froude} pada Tabel~\ref{tab:rentang-fn} dan rentang parameter bentuk lambung pada basis data pada Tabel~\ref{tab:rentang-db} \citep{schneekluth1998}.
+% [Schneekluth & Bertram 1998, Bab 6, paragraf "Typical resistance": Tabel 6.11 dan Tabel 6.12]
+Bilangan \textit{Froude} pada Tabel~\ref{tab:rentang-fn} adalah $F_N$ yang berbasis panjang perhitungan $L_c$, yang disebut $L_{fn}$ oleh \citet{schneekluth1998}.
+Batas pada tabel tersebut setara dengan $Fr_{\min} = \min\!\left(f_1,\, f_1 + f_2(f_3 - C_B)\right)$ dan $Fr_{\max} = g_1 + g_2 C_B + g_3 C_B^2$ pada \citet{birk2019}.
+% [Birk 2019, hlm. 635, Persamaan (51.21)--(51.22) dan Tabel 51.6, kolom mean residuary resistance]
+
+% [Isi tabel = Tabel 6.11, Schneekluth & Bertram 1998, Bab 6]
+{\setlength{\tabcolsep}{3pt}
+\begin{table}[H]
+\centering
+\caption{Rentang Validitas Bilangan \textit{Froude} untuk Tahanan Tipikal Dalam Metode Hollenbach \citep{schneekluth1998}}
+\label{tab:rentang-fn}
+\begin{tabular}{| >{\footnotesize\raggedright\arraybackslash}p{2.5cm} | >{\footnotesize\centering\arraybackslash}p{3.6cm} | >{\footnotesize\centering\arraybackslash}p{3.4cm} | >{\footnotesize\centering\arraybackslash}p{3.4cm} |}
+\hline
+\multirow{2}{*}{\footnotesize\textbf{\textit{Parameter}}}
+& \multicolumn{2}{c|}{\footnotesize\textbf{\textit{Single Screw}}}
+& \multirow{2}{*}{\footnotesize\textbf{\textit{Twin Screw}}}\\
+\cline{2-3}
+& \textit{Design Draft}
+& \textit{Ballast Draft}
+& \\
+\hline
+$F_{N,\min}$, $C_B \leq 0.6$
+& $0.17$
+& $0.15 + 0.1\,(0.5 - C_B)$
+& $0.16$\\
+\hline
+$F_{N,\min}$, $C_B > 0.6$
+& $0.17 + 0.2\,(0.6 - C_B)$
+& $0.15 + 0.1\,(0.5 - C_B)$
+& $0.16 + 0.24\,(0.6 - C_B)$\\
+\hline
+$F_{N,\max}$
+& $0.642 - 0.635\,C_B + 0.15\,C_B^2$
+& $0.32 + 0.2\,(0.5 - C_B)$
+& $0.50 + 0.66\,(0.5 - C_B)$\\
+\hline
+\end{tabular}
+\end{table}}
+
+Rentang parameter bentuk lambung pada basis data diberikan pada Tabel~\ref{tab:rentang-db} \citep{schneekluth1998}. Kolom sarat rancang kapal \textit{single screw} pada tabel tersebut sesuai dengan batas dimensi utama pada Tabel~\ref{tab:input-hollenbach} \citep{birk2019}.
+
+% [Isi tabel = Tabel 6.12, Schneekluth & Bertram 1998, Bab 6 (caption asli: "Standard deviation of database for typical resistance")]
+\begin{table}[H]
+\centering
+\caption{Rentang Parameter pada Basis Data Tahanan Tipikal Dalam Metode Hollenbach \citep{schneekluth1998}}
+\label{tab:rentang-db}
+\begin{tabular}{| l | c | c | c |}
+\hline
+\multirow{2}{*}{\textbf{\textit{Parameter}}}
+& \multicolumn{2}{c|}{\textbf{\textit{Single Screw}}}
+& \multirow{2}{*}{\textbf{\textit{Twin Screw}}}\\
+\cline{2-3}
+& \textit{Design Draft}
+& \textit{Ballast Draft}
+& \\
+\hline
+$L_{PP}/\sqrt[3]{V}$ & $4.490$ s.d.\ $6.008$ & $5.450$ s.d.\ $7.047$ & $4.405$ s.d.\ $7.265$\\
+\hline
+$C_B$ & $0.601$ s.d.\ $0.830$ & $0.559$ s.d.\ $0.790$ & $0.512$ s.d.\ $0.775$\\
+\hline
+$L_{PP}/B$ & $4.710$ s.d.\ $7.106$ & $4.949$ s.d.\ $6.623$ & $3.960$ s.d.\ $7.130$\\
+\hline
+$B/T$ & $1.989$ s.d.\ $4.002$ & $2.967$ s.d.\ $6.120$ & $2.308$ s.d.\ $6.110$\\
+\hline
+$L_{OS}/L_{WL}$ & $1.000$ s.d.\ $1.050$ & $1.000$ s.d.\ $1.050$ & $1.000$ s.d.\ $1.050$\\
+\hline
+$L_{WL}/L_{PP}$ & $1.000$ s.d.\ $1.055$ & $0.945$ s.d.\ $1.000$ & $1.000$ s.d.\ $1.070$\\
+\hline
+$D/T_A$ & $0.430$ s.d.\ $0.840$ & $0.655$ s.d.\ $1.050$ & $0.495$ s.d.\ $0.860$\\
+\hline
+\end{tabular}
+\end{table}
+
+Di dalam rentang pada Tabel~\ref{tab:rentang-fn} dan Tabel~\ref{tab:rentang-db}, rumus tahanan sisa tipikal dinilai cukup akurat \citep{schneekluth1998}. Nilai di luar rentang tetap dapat dihitung, tetapi hasilnya perlu ditafsirkan dengan hati-hati dan dikonfirmasi dengan metode lain \citep{schneekluth1998,birk2019}.
+% [Schneekluth & Bertram 1998, Bab 6 (nilai di luar rentang tetap dapat dipakai); Birk 2019, hlm. 635 (konfirmasi dengan metode lain)]
+
+\subsubsection{\textit{Mean}, \textit{Minimum}, dan \textit{Maximum Resistance}}
+
+Koefisien tahanan total kapal skala penuh merupakan penjumlahan kelima koefisien komponen tahanan, dengan nilai maksimum diperoleh dari perkalian koefisien tahanan total rata-rata dengan faktor $h_1$ \citep{birk2019}:
+% [Birk 2019, hlm. 638, Bag. 51.2.8 "Total resistance"]
+\begin{align}
+C_{T,\text{mean}} &= C_F + C_{R,\text{mean}} + C_A + C_{APP} + C_{\text{env}} \label{eq:CTmean}\\
+C_{T,\text{min}} &= C_F + C_{R,\text{min}} + C_A + C_{APP} + C_{\text{env}} \label{eq:CTmin}\\
+C_{T,\text{max}} &= h_1 \times C_{T,\text{mean}} \label{eq:CTmax}
+\end{align}
+
+\end{document}

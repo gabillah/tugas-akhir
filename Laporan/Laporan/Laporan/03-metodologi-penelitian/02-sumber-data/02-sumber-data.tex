@@ -1,0 +1,42 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+% Bab 3 / Section 3.2: Sumber Data
+% Dapat dikompilasi sendiri (XeLaTeX) atau lewat ../../main.tex
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalone{3}{2}   % aktif hanya jika file ini dikompilasi sendiri
+
+\section{Sumber Data}
+
+Sumber data \textit{propeller} DTMB berasal dari data Boswell (1971). Kaplan Ka5-75 berasal dari buku \citet{carlton2018}. Untuk data kapal berasal dari galangan kapal di Riau.
+
+%\begin{longtable}[c]{| l | c c |}
+\begin{table}[H]
+\centering
+\caption{Data Dimensi Kapal \textit{Container} 160~\textit{TEUs} 5000~\textit{DWT} yang Digunakan dalam Penelitian ini (Dokumen Pribadi, 2026)}
+\label{tab:dimensi-kapal-bab3}
+\begin{tabular}{| l | c | c |}
+\hline
+\multicolumn{1}{|c|}{\textbf{\textit{Principle Dimension}}} & \multicolumn{2}{c|}{\textbf{\textit{Full Scale}}}\\\hline
+Tipe Kapal 
+& \multicolumn{2}{c|}{\textit{Container}}
+\\\hline
+Panjang Keseluruhan (LOA) & 93.5 & m\\\hline
+Panjang ($L_{PP}$) & 91.7 & m\\\hline
+Lebar ($B$) & 14.4 & m\\\hline
+Tinggi Geladak ($H$) & 7.3 & m\\\hline
+Sarat Air ($T$) & 5.74 & m\\\hline
+\multirow[t]{2}{*}{Kecepatan Dinas ($V_s$)} 
+& 10 & kn\\
+\cline{2-3}
+& 5.14 & m/s\\\hline
+$L_{WL}$ & 92.62 & m\\\hline
+Fr (\textit{Froude Number}) & 0.2201 & \\\hline
+$C_b$ & 0.7132 & \\\hline
+\textit{Displacement} & 5432.45 & m$^3$\\
+\hline
+\end{tabular}
+\end{table}
+%\end{longtable}
+
+\end{document}

@@ -1,0 +1,268 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+% Bab 3 / Section 3.5: Langkah Penelitian
+% Dapat dikompilasi sendiri (XeLaTeX) atau lewat ../../main.tex
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalone{3}{5}   % aktif hanya jika file ini dikompilasi sendiri
+
+\section{Langkah Penelitian}
+
+\subsection{Identifikasi Masalah}
+
+Tahapan pertama pengerjaan tugas akhir ini berfokus pada identifikasi dan perumusan
+masalah terkait analisis engine-propeller matching pada kapal \textit{container} 160~TEUs
+5000~DWT dan berfokus pada \textit{propeller} \textit{B-Series} dan \textit{AU-Series}, validasi menggunakan
+metode numerik computational fluid dynamics.
+
+\subsection{Studi Literatur}
+
+Tahapan studi literatur ini bertujuan untuk mengumpulkan informasi yang berkaitan
+dengan topik yang diambil dari literatur yang sudah ada.
+
+\subsection{Pengumpulan Data}
+
+Data yang dibutuhkan pada tahap ini adalah data-data terkait yang mendukung jalannya
+penelitian ini seperti data \textit{lines plan} lambung kapal \textit{container} 160~TEUs 5000~DWT
+galangan kapal KTU di Batam, data \textit{propeller} \textit{B-Series} dan \textit{AU-Series}.
+
+\subsection{Mendapatkan Nilai Tahanan Kapal}
+
+\subsubsection{Tahanan Kapal Metode Holtrop-Mennen}
+
+Pada tahap ini dilakukan kalkulasi nilai tahanan kapal menggunakan metode Holtrop-Mennen.
+
+\subsubsection{Tahanan Kapal Metode Hollenbach}
+
+Pada tahap ini dilakukan kalkulasi nilai tahanan kapal menggunakan metode Hollenbach.
+
+\subsubsection{Tahanan Kapal Menggunakan \textit{software Maxsurf Resistance}}
+
+Nilai tahanan kapal diperoleh dari hasil simulasi di \textit{software Maxsurf Resistance}.
+
+\begin{longtable}[c]{|c|c|}
+\caption{Nilai tahanan total}\label{tab:tahanan-total}\\
+\hline
+$V_s$ (knot) & Tahanan (kN)\\
+\hline
+\endfirsthead
+\hline
+$V_s$ (knot) & Tahanan (kN)\\
+\hline
+\endhead
+10 & \\
+\hline
+\end{longtable}
+
+\begin{longtable}[c]{|c|c|}
+\caption{Nilai tahanan ditambah \textit{sea margin}}\label{tab:tahanan-sea-margin}\\
+\hline
+$V_s$ (knot) & Tahanan (kN)\\
+\hline
+\endfirsthead
+\hline
+$V_s$ (knot) & Tahanan (kN)\\
+\hline
+\endhead
+10 & \\
+\hline
+\end{longtable}
+
+\subsubsection{Tahanan Kapal Menggunakan \textit{Computational Fluid Dynamics}}
+
+Pada tahap ini dilakukan kalkulasi nilai tahanan kapal menggunakan \textit{computational fluid dynamics} menggunakan \textit{Ansys Fluent}.
+
+\subsection{Mencari Nilai \textit{Wake Friction} dan \textit{Thrust Deduction}}
+
+\begin{longtable}[c]{|c|c|c|}
+\caption{Nilai \textit{wake fraction} dan \textit{thrust deduction}}\label{tab:wake-td}\\
+\hline
+$V_s$ (knot) & $t$ (\textit{CFD}) & $w$ (\textit{CFD})\\
+\hline
+\endfirsthead
+\hline
+$V_s$ (knot) & $t$ (\textit{CFD}) & $w$ (\textit{CFD})\\
+\hline
+\endhead
+10 & &\\
+\hline
+\end{longtable}
+
+\subsection{Mencari Nilai $K_T$ Kapal}
+
+Tahapan ini adalah menentukan nilai $K_T$ kapal pada koordinat \textit{advance coefficient} ($J$), menggunakan persamaan~(\ref{eq:KT-kapal}).
+
+\subsection{Pemilihan Propeller \textit{B-Series} atau \textit{AU-Series}}
+
+Pada tahap ini akan dipilih satu \textit{propeller} dengan efisiensi tertinggi dari hasil
+perhitungan pemilihan \textit{propeller} diantara \textit{B-Series} dan \textit{AU-Series}.
+
+\subsection{Kelayakan \textit{Propeller}}
+
+\subsubsection{Kelayakan Kavitasi \textit{Propeller} Menggunakan Burril}
+
+Tahapan untuk kalkulasi kavitasi \textit{propeller} dengan diagram Burril.
+
+\subsection{Penggambaran 3D Model \textit{Propeller}}
+
+Penggambaran 3D model \textit{propeller} menggunakan \textit{software} OpenProp PropCAD
+sebagai penggambaran awal geometri \textit{propeller}. Hasil penggambaran \textit{blade} \textit{propeller}
+pada \textit{software} PropCAD kemudian diekspor ke \textit{SolidWorks} untuk penggambaran 3D
+\textit{solid} utuh \textit{propeller} termasuk penambahan penggambaran \textit{hub} \textit{propeller}.
+
+\subsubsection{Validasi 3D Model \textit{Propeller}}
+
+Validasi model dilakukan untuk mencegah kesalahan inputan data pemodelan.
+
+%\small
+%\begin{longtable}[c]{|c|p{2cm}|c|c|c|p{2.2cm}|p{1.6cm}|c|}
+\begin{table}[H]
+\centering
+\label{tab:validasi-area}
+\caption{Validasi Luasan \textit{Area Propeller} Terpilih}
+\begin{tabular}[c]{|c|p{2cm}|c|c|c|p{2.2cm}|p{1.6cm}|c|}
+\hline
+\textbf{No}
+& \textbf{Seri \textit{Propeller}}
+& $A_O$
+& $A_E/A_O$ 
+& $A_E$
+& \textbf{Luasan Model SolidWorks }
+& \textbf{Luas Total \textit{Solid }}
+& \textbf{ \% \textit{Error}}\\
+\hline
+1 			& $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ \\\hline
+$\cdots$ 	& $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ \\\hline
+\end{tabular}
+\end{table}
+
+\subsection{Validasi Nilai $K_T$--$K_Q$--$J$ \textit{Propeller} Menggunakan Metode Numerik \textit{CFD}}
+
+Tahap menentukan nilai \textit{thrust} ($T$) dan \textit{torque} ($Q$) pada \textit{propeller} menggunaan \textit{software} Ansys Fluent. Terdiri dari tahapan \textit{geometry}, \textit{mesh}, \textit{setup}, \textit{solution}, dan \textit{result}.
+
+\subsubsection{\textit{Geometry}}
+
+Propeller akan di\textit{import} ke Ansys dan kemudian dibuat suatu \textit{boundary condition} yang berbentuk silinder sebagai tempat untuk fluida. Domain rotating berbentuk silinder dengan ukuran $1D + 0.5$ m. Panjang aliran fluida yang keluar dari \textit{propeller} adalah $5D$ dari rotating domain dan aliran fluida yang masuk ke \textit{propeller} panjangnya $2D$.
+
+\subsubsection{\textit{Meshing}}
+
+Setelah membuat \textit{boundary condition}, dilakukan \textit{meshing}.
+\begin{enumerate}
+\item \textit{Physics prefer}: \textit{CFD}
+\item \textit{Solver}: \textit{Fluent}
+\end{enumerate}
+
+\subsubsection{\textit{Setup}}
+
+\textit{Setting} kondisi batas/setup pada tiap-tiap domain fluida ditentukan, apakah aliran \textit{stationary} atau \textit{rotating}.
+
+\subsubsection{\textit{Solution}}
+
+Tahap simulasi sesuai dengan \textit{setting}-an yang telah didefinisikan pada saat tahap \textit{setup}.
+
+\subsubsection{\textit{Result}}
+
+Ini adalah tahap untuk mendapatkan hasil dari \textit{torque} ($Q$) dan \textit{thrust} ($T$) \textit{propeller}.
+
+\paragraph{Validasi KT-KQ-$\eta$ dengan Grafik Open Water}
+
+\begin{longtable}[c]{|c|c|c|c|c|c|c|}
+\caption{Hasil Pembacaan Diagram $K_T$-$K_Q$-$J$}\label{tab:KT-KQ-J-reading}\\
+\hline
+No & Seri & $P/D$ & $J$ & $K_T$ & $10K_Q$ & $\eta$\\
+\hline
+\endfirsthead
+\hline
+No & Seri & $P/D$ & $J$ & $K_T$ & $10K_Q$ & $\eta$\\
+\hline
+\endhead
+1 & & -- & 0.1 & & &\\\hline
+2 & & -- & 0.2 & & &\\\hline
+3 & & -- & 0.3 & & &\\\hline
+4 & & -- & 0.4 & & &\\\hline
+5 & & -- & 0.5 & & &\\\hline
+6 & & -- & 0.6 & & &\\\hline
+7 & & -- & 0.7 & & &\\\hline
+8 & & -- & 0.8 & & &\\\hline
+9 & & -- & 0.9 & & &\\\hline
+10 & & -- & 1.0 & & &\\\hline
+11 & & -- & 1.1 & & &\\\hline
+\end{longtable}
+
+\paragraph{Perhitungan Error Thrust dan Torque}
+
+\begin{longtable}[c]{|c|c|c|c|c|c|c|}
+\caption{Hasil Perhitungan Error nilai Thrust Propeller menggunakan MAPE}\label{tab:error-thrust}\\
+\hline
+\multirow{2}{*}{No}
+& \multirow{2}{*}{Seri}
+& \multirow{2}{*}{$P/D$}
+& \multirow{2}{*}{$J$}
+& \multicolumn{2}{c|}{Thrust ($T$)}
+& \multirow{2}{*}{Error (\%) Thrust ($T$)}\\
+\cline{5-6}
+ & & & & \textit{Calculation} & \textit{Simulation} &\\
+\hline
+\endfirsthead
+\hline
+\multirow{2}{*}{No}
+& \multirow{2}{*}{Seri}
+& \multirow{2}{*}{$P/D$}
+& \multirow{2}{*}{$J$}
+& \multicolumn{2}{c|}{Thrust ($T$)}
+& \multirow{2}{*}{Error (\%) Thrust ($T$)}\\
+\cline{5-6}
+ & & & & \textit{Calculation} & \textit{Simulation} &\\
+\hline
+\endhead
+1 & & & & & &\\
+\hline
+\end{longtable}
+
+
+\begin{table}[H]
+%\begin{longtable}[c]{|c|c|c|c|c|c|c|c|}
+\centering
+\caption{Hasil Perhitungan \textit{Error} nilai \textit{Torque Propeller} menggunakan \textit{MAPE}}
+\label{tab:error-torque}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+\multirow{2}{*}{No}
+& \multirow{2}{*}{Seri}
+& \multirow{2}{*}{$P/D$}
+& \multirow{2}{*}{$J$}
+& \multicolumn{2}{c|}{\textit{Torque} ($Q$)} 
+& \multirow{2}{*}{\textit{Error} (\%) \textit{Torque} ($Q$)}\\
+\cline{5-6}
+ & & & & \textit{Calculation} & \textit{Simulation} &\\
+\hline
+1 & & -- & & & &\\
+\hline
+\end{tabular}
+\end{table}
+%\end{longtable}
+
+\subsection{Menentukan Perpotongan KT Propeller dengan KT Kapal}
+
+Pada tahap ini dilakukan penentuan koordinat perpotongan nilai $K_T$ kapal dengan
+$K_T$ \textit{propeller} untuk mendapatkan nilai $K_T$-$K_Q$-$J$-$\eta$.
+
+\subsection{Mendapatkan Nilai Daya Engine}
+
+Tahapan ini adalah kalkulasi mendapatkan kebutuhan daya \textit{engine}.
+
+\subsubsection{Pemilihan Engine dan \textit{Gearbox}}
+
+Sekiranya memperoleh data tahanan valid bisa dilanjutkan menghitung daya \textit{engine}
+yang dibutuhkan untuk memperoleh spesifikasi \textit{engine} yang dibutuhkan.
+
+\subsection{Engine-Propeller Matching}
+
+Tahapan ini adalah menentukan \textit{matching} \textit{operation curve} perhitungan dengan \textit{propeller}
+curve katalog \textit{engine}.
+
+\subsection{Kesimpulan dan Saran}
+
+Pada tahap ini akan dijelaskan mengenai kesimpulan dari analisa serta pengolahan data yang telah dilakukan.
+
+\end{document}

@@ -1,0 +1,42 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+% ============================================================================
+%  05-dan-daftar_isi.tex
+%  "main mini" untuk satu section (Bab 3, section 3.5 -- Langkah Penelitian): hanya Daftar Isi + isi + Daftar Pustaka.
+%  Berkas  : 05-langkah-penelitian.tex  (di folder yang sama dengan berkas ini)
+%
+%  Kompilasi (buka berkas ini di TeXworks, mesin XeLaTeX):
+%     XeLaTeX -> BibTeX -> XeLaTeX -> XeLaTeX
+%  Daftar Pustaka hanya memuat entri yang disitasi (\cite) di berkas ini.
+%  (kosong karena belum ada \cite; peringatan "Citation tanpa_kutipan undefined" itu normal).
+%  Penomoran bab/section dibuat sama dengan penomoran di ../../main.tex.
+% ============================================================================
+\documentclass[12pt,a4paper,oneside]{report}
+\usepackage{subfiles}
+\input{../../preamble}
+
+\begin{document}
+\pagenumbering{roman}
+\renewcommand{\contentsname}{DAFTAR ISI}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+% Penomoran sama seperti di main.tex: bab 3, section 3.5
+\setcounter{chapter}{3}
+\setcounter{section}{4}
+
+\subfile{05-langkah-penelitian}
+
+\clearpage
+% Format judul DAFTAR PUSTAKA (sama seperti di main.tex)
+\titleformat{\chapter}[block]
+  {\centering\bfseries\fontsize{12}{12}\selectfont}
+  {}{}{}
+\titlespacing{\chapter}{0pt}{0pt}{6pt}
+% Kunci pengisi: BibTeX berhenti dengan galat "I found no \citation commands" (dan texify gagal)
+% jika tidak ada satu pun \cite. Kunci ini hanya memunculkan satu peringatan dan tidak tercetak.
+\nocite{tanpa_kutipan}
+\bibliography{../../references}
+
+\end{document}

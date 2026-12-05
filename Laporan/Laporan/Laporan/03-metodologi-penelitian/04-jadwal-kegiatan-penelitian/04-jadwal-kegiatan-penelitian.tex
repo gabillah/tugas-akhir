@@ -1,0 +1,31 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+% Bab 3 / Section 3.4: Jadwal Kegiatan Penelitian
+% Dapat dikompilasi sendiri (XeLaTeX) atau lewat ../../main.tex
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalone{3}{4}   % aktif hanya jika file ini dikompilasi sendiri
+
+% Section 3.4 ditempatkan di halaman landscape (horizontal) tersendiri
+\clearpage
+\begin{landscape}
+\thispagestyle{empty}   % footer bawaan ikut berputar (tampil di sisi kiri); diganti nomor manual di bawah
+
+\section{Jadwal Kegiatan Penelitian}
+
+Kegiatan penelitian dilakukan selama 6 bulan dari Desember 2025 hingga Juni 2026.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{\subfix{Jadwal_TA.pdf}}
+\caption{Jadwal Kegiatan Penelitian}\label{fig:jadwal}
+\end{figure}
+
+% Nomor halaman di bagian bawah halaman horizontal (tengah, tidak berputar)
+\vfill
+\smash{\makebox[\linewidth][c]{\raisebox{-\footskip}{\thepage}}}
+
+\end{landscape}
+\clearpage
+
+\end{document}

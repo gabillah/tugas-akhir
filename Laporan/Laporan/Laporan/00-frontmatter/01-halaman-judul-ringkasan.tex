@@ -1,0 +1,33 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+% Frontmatter: HALAMAN JUDUL + RINGKASAN
+% Dapat dikompilasi sendiri (XeLaTeX) atau lewat ../main.tex
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+
+% ============================================================
+%  HALAMAN JUDUL (halaman kedua)
+% ============================================================
+\thispagestyle{empty} %halaman tanpa nomor
+\begin{center}
+{\bfseries \normalsize ANALISIS \textit{ENGINE-PROPELLER MATCHING} KAPAL \textit{CONTAINER} 160 \textit{TEUS} MENGGUNAKAN \textit{PROPELLER B-SERIES} DAN \textit{AU-SERIES}}\\[18pt]
+\vspace*{0pt}
+
+\begin{tabular}{@{}ll@{}}
+Nama	& : Daffa Gabillah Maulana Gapur \\
+NRP		& : 0322040051 \\
+Dosen Pembimbing & : \begin{tabular}[t]{@{}l@{}}
+                        1.\ Dr.\ Agung Purwana, S.T., M.T.\\
+                        2.\ Riyan Bagus Prihandanu, S.T., M.T.
+                      \end{tabular}
+\end{tabular}\\[18pt]
+\end{center}
+
+
+{\centering\bfseries\normalsize RINGKASAN \\[6pt] \par}
+
+%\vspace{0pt}
+\indent
+Penelitian ini membahas analisis \textit{engine-propeller matching} kapal \textit{container} 160 \textit{TEUs} 5000 DWT dengan \textit{propeller} \textit{B-Series} dan \textit{AU-Series}. 3D \textit{modelling} kapal menggunakan \textit{software} \textit{Maxsurf Modeller} berdasar data \textit{offset table} dari galangan kapal KTU di Batam. Tahanan kapal dikalkulasi menggunakan kalkulasi asumsi metode Holtrop-Mennen, kalkulasi asumsi metode Hollenbach, \textit{Maxsurf Resistance} metode Holtrop, dan \textit{computational fluid dynamics} (\textit{CFD}) \textit{bare hull} dimensi \textit{full scale}. Pemilihan \textit{propeller} diantara \textit{B-Series} dan \textit{AU-Series} berdasar efisiensi tertinggi dan mempertimbangkan kelayakan kavitasi menggunakan metode persamaan dan kekuatan material menggunakan metode persamaan. Pemilihan \textit{propeller} menggunakan data persamaan regresi polinomial dan dipilih dari hasil metode optimasi \textit{simplex} \textit{linear programming} menggunakan \textit{solver} \textit{software} \textit{VBA Excel}, dimana fungsi objektif adalah meminimalkan selisih $K_T$ kapal dengan $K_T$ \textit{propeller} (penyamaan nilai $K_T$ kapal dengan $K_T$ \textit{propeller}), variabel keputusan yaitu merubah nilai $J$ (\textit{advance coefficient}), dan \textit{constraint} (batasan) yaitu nilai $J$ (\textit{advance coefficient}) lebih besar dari sama dengan 0 dan kurang dari sama dengan 1.4. \textit{Propeller} terpilih paling optimum divalidasi menggunakan metode numerik \textit{CFD} \textit{open water test} metode \textit{transient} menggunakan \textit{software} Ansys Fluent. Hasil \textit{propeller} terpilih dan tervalidasi digunakan untuk \textit{engine-propeller matching}. Hasil akhir pembahasan akan menyajikan titik operasi \textit{engine-propeller matching}.
+
+\end{document}

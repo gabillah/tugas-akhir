@@ -1,0 +1,19 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+% Bab 1 / Section 1.1: Latar Belakang
+% Dapat dikompilasi sendiri (XeLaTeX) atau lewat ../../main.tex
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalone{1}{1}   % aktif hanya jika file ini dikompilasi sendiri
+
+\section{Latar Belakang}
+
+Galangan kapal KTU di Batam memproduksi kapal domestik \textit{container} 160~TEUs 5000~DWT (\textit{Deadweight Tonnage}). Kapal tersebut sebelumnya adalah kapal \textit{general cargo} yang dikonversi menjadi \textit{container}. Dalam hal ini, maka terdapat perubahan desain pemilihan \textit{engine} dan \textit{propeller}. Penelitian ini akan membahas analisis \textit{engine-propeller matching} akibat perubahan fungsi kapal dari \textit{general cargo} menjadi \textit{container}.
+
+Konversi kapal dari \textit{general cargo} menjadi \textit{container ship} mengakibatkan perubahan \textit{fundamental} pada karakteristik operasional kapal. Perubahan distribusi muatan dari \textit{general cargo} yang tersebar di seluruh palka dengan variasi densitas tinggi menjadi \textit{container} yang terkonsentrasi dalam bentuk tumpukan di atas \textit{deck} dan dalam palka mengubah pusat \textit{gravitasi} dan \textit{trim} kapal. \textit{Container} di atas \textit{deck} meningkatkan luas proyeksi frontal kapal terhadap angin, meningkatkan tahanan udara hingga 15--25\% (Blendermann, 1993). Perubahan \textit{trim} dan \textit{drafting pattern} mengubah luas permukaan basah lambung, sementara perubahan distribusi \textit{displacement} mempengaruhi karakteristik gelombang yang dibentuk kapal. Konsekuensinya, perubahan tahanan total mengakibatkan perubahan kebutuhan \textit{Effective Horse Power} (EHP), perubahan karakteristik aliran di sekitar \textit{stern} dapat mengubah nilai \textit{wake fraction} ($w$) dan \textit{thrust deduction factor} ($t$), dan \textit{hull efficiency} dapat berubah signifikan.
+
+Dalam hal ini, maka terdapat perubahan desain pemilihan \textit{engine} dan \textit{propeller}. \textit{Engine-propeller matching} yang sebelumnya optimal untuk kapal \textit{general cargo} tidak lagi menjamin performa optimal setelah konversi menjadi \textit{container ship}. Penelitian ini akan membahas analisis \textit{engine-propeller matching} akibat perubahan fungsi kapal dari \textit{general cargo} menjadi \textit{container}. Sebelum konversi, kapal \textit{general cargo} 5000~DWT memiliki tahanan $R_{\text{cargo}}$, kecepatan \textit{service} $V_{s,\text{cargo}}$, dan \textit{engine-propeller matching} yang optimal pada kondisi tersebut dengan \textit{propeller} yang dirancang khusus untuk operasi \textit{general cargo}. Setelah konversi menjadi \textit{container} 160~TEUs 5000~DWT, tahanan kapal berubah menjadi $R_{\text{container}}$ yang kemungkinan lebih besar 10--20\% dari kondisi sebelumnya, kecepatan \textit{service} ditetapkan 10~kn (5.14~m/s), dan \textit{engine-propeller matching} perlu dianalisis ulang. Galangan kapal KTU telah menetapkan desain diameter \textit{propeller} yang digunakan adalah 2.733~m berdasarkan desain kapal \textit{general cargo} sebelumnya.
+
+Tanpa analisis yang tepat, konversi kapal dapat mengakibatkan berbagai risiko operasional yang serius. \textit{Engine overloading} dapat terjadi ketika mesin beroperasi di atas \textit{Maximum Continuous Rating} (MCR), memperpendek umur mesin dan meningkatkan risiko \textit{breakdown}. Propeller yang tidak beroperasi pada \textit{advance coefficient} ($J$) optimal dapat menurunkan efisiensi propulsif hingga 5--15\%. Konsekuensi ekonomisnya adalah konsumsi bahan bakar dapat meningkat 10--25\% dari proyeksi awal. Perubahan \textit{loading condition} dapat menyebabkan kavitasi yang tidak terprediksi dan merusak \textit{propeller} \textit{blade}. Kapal mungkin tidak mencapai kecepatan dinas yang direncanakan.
+
+\end{document}

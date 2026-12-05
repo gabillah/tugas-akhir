@@ -1,0 +1,224 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+% Bab 2 / Section 2.7: Seri \textit{Propeller}
+% Dapat dikompilasi sendiri (XeLaTeX) atau lewat ../../main.tex
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalone{2}{7}   % aktif hanya jika file ini dikompilasi sendiri
+
+\section{Seri \textit{Propeller}}
+
+\subsection{\textit{Propeller} \textit{B-Series}}
+
+\textit{Propeller} \textit{B-Series} umumnya disebut dengan notasi BZ--AE/A0$\times$100, di mana B menyatakan "B-Series", $Z$ adalah jumlah daun, dan $AE/AO\times100$ adalah \textit{expanded area ratio} (\textit{EAR}) dikali 100 \citep{carlton2018}.
+
+% \begin{table}[H] ======== \caption{Dimensi 3 Daun dari Wageningen B-Screw Series (Oosterveld dan van Ossanen, 1975)} ============
+% \begin{table}[H] ======== \caption{Dimensi 3 Daun dari Wageningen B-Screw Series (Oosterveld dan van Ossanen, 1975)} ============
+% \begin{table}[H] ======== \caption{Dimensi 3 Daun dari Wageningen B-Screw Series (Oosterveld dan van Ossanen, 1975)} ============
+% \begin{table}[H] ======== \caption{Dimensi 3 Daun dari Wageningen B-Screw Series (Oosterveld dan van Ossanen, 1975)} ============
+% \begin{table}[H] ======== \caption{Dimensi 3 Daun dari Wageningen B-Screw Series (Oosterveld dan van Ossanen, 1975)} ============
+\begin{longtable}[c]{| c | c | c | c | c | c | c |}
+\caption{Dimensi 3 Daun dari Wageningen \textit{B-Screw Series} (Oosterveld dan van Ossanen, 1975)}
+\label{tab:bseries-3blade}\\
+\hline
+\multirow{2}{*}{$r/R$}
+& \multirow{2}{*}{$\frac{C_r Z}{D (A_E/A_O)}$}
+& \multirow{2}{*}{$a_r/C_r$}
+& \multirow{2}{*}{$b_r/C_r$}
+& \multicolumn{2}{c|}{$s_r/D = a_r - b_r Z$}\\
+\cline{5-6}
+& & & & $A_r$ & $B_r$\\
+%\midrule
+\hline
+0.2 & 1.633 & 0.616 & 0.35 & 0.0526 & 0.004\\
+\hline
+0.3 & 1.832 & 0.611 & 0.35 & 0.0464 & 0.0035\\
+\hline
+0.4 & 2.000 & 0.599 & 0.35 & 0.0402 & 0.003\\
+\hline
+0.5 & 2.120 & 0.583 & 0.355 & 0.034 & 0.0025\\
+\hline
+0.6 & 2.186 & 0.558 & 0.389 & 0.0278 & 0.002\\
+\hline
+0.7 & 2.168 & 0.526 & 0.442 & 0.0216 & 0.0015\\
+\hline
+0.8 & 2.127 & 0.481 & 0.478 & 0.0154 & 0.001\\
+\hline
+0.9 & 1.657 & 0.400 & 0.5 & 0.0092 & 0.0005\\
+\hline
+1.0 & 0 & 0 & 0 & 0.003 & 0\\
+\hline
+\end{longtable}
+
+\small
+\begin{longtable}[c]{| c| c| c| c| c| c| c|}
+\caption{Dimensi 4, 5, 6, dan 7 Daun dari Wageningen \textit{B-Screw Series} (Oosterveld dan van Ossanen, 1975)}
+\label{tab:bseries-4blade}\\
+\hline
+\multirow{2}{*}{$r/R$}
+& \multirow{2}{*}{$\frac{C_r Z}{D (A_E/A_O)}$}
+& \multirow{2}{*}{$a_r/C_r$}
+& \multirow{2}{*}{$b_r/C_r$}
+& \multicolumn{2}{c|}{$s_r/D = a_r - b_r Z$}\\
+\cline{5-6}
+ & & & & $A_r$ & $B_r$\\
+\hline
+0.2 	& 1.662 	& 0.617 	& 0.35		& 0.0526 	& 0.004\\\hline
+0.3 	& 1.882 	& 0.613 	& 0.35 		& 0.0464 	& 0.0035\\\hline
+0.4 	& 2.050 	& 0.601 	& 0.351		& 0.0402 	& 0.003\\\hline
+0.5 	& 2.152 	& 0.586 	& 0.355 	& 0.034 	& 0.0025\\\hline
+0.6 	& 2.187 	& 0.561 	& 0.389 	& 0.0278 	& 0.002\\\hline
+0.7 	& 2.144 	& 0.524 	& 0.443 	& 0.0216 	& 0.0015\\\hline
+0.8 	& 1.970 	& 0.463 	& 0.479 	& 0.0154 	& 0.001\\\hline
+0.9 	& 1.582 	& 0.351 	& 0.5 		& 0.0092 	& 0.0005\\\hline
+1.0 	& 0 		& 0 		& 0 		& 0.003 	& 0\\
+\hline
+\end{longtable}
+
+Nilai-nilai \textit{tabular} $V_1$ dan $V_2$ untuk persamaan $y_{\text{FACE}}$ dan $y_{\text{BACK}}$ (Tabel 2.10--2.13 dari Oosterveld dan van Ossanen, 1975) digunakan bersama rumus berikut:
+\begin{align}
+y_{\text{FACE},(r/R)_i, P_i} &= V_{1,(r/R)_i,P_i} \times (S_{r,(r/R)_i} - S_{te}) \label{eq:yface1}\\
+y_{\text{FACE},(r/R)_i, P_i} &= V_{1,(r/R)_i,P_i} \times (S_{r,(r/R)_i} - D\times S_{te_i}) \label{eq:yface2}\\
+y_{\text{BACK},(r/R)_i,P_i} &= (V_{1,(r/R)_i,P_i} + V_{2,(r/R)_i,P_i}) \times (S_{r,(r/R)_i} - S_{te}) + S_{te} \label{eq:yback1}\\
+y_{\text{BACK},(r/R)_i,P_i} &= (V_{1,(r/R)_i,P_i} + V_{2,(r/R)_i,P_i}) \times (S_{r,(r/R)_i} - S_{le}) + S_{le} \label{eq:yback2}\\
+S_{r,(r/R)_i} &= (A_{r,(r/R)_i} - B_{r,(r/R)_i} \times Z) \times D \label{eq:Sr}
+\end{align}
+
+Rumus polinomial \textit{B-series}:
+\begin{equation}
+K_T = \sum_{n=1}^{39} C_n \left(J\right)^{s_n} \left(\frac{P}{D}\right)^{t_n}
+  \left(\frac{A_E}{A_O}\right)^{u_n} (Z)^{v_n}
+\label{eq:KT-bseries}
+\end{equation}
+
+\begin{equation}
+K_Q = \sum_{n=1}^{47} C_n \left(J\right)^{s_n} \left(\frac{P}{D}\right)^{t_n}
+  \left(\frac{A_E}{A_O}\right)^{u_n} (Z)^{v_n}
+\label{eq:KQ-bseries}
+\end{equation}
+
+\begin{longtable}[c]{|c|c|c|c|c|c|}
+\caption{Polinomial $K_T$ Wageningen \textit{B-Series} (Ray dan Bernitsas, 1981; Oosterveld dan van Ossanen, 1975)}
+\label{tab:KT-polynomial}\\
+%\endfirsthead
+%\endhead
+\hline
+$n$ & $C$ & $s$ (J) & $t$ (P/D) & $u$ ($A_E/A_O$) & $v$ (Z)\\
+\hline
+1 & 0.00880496		& 0 & 0 & 0 & 0\\\hline
+2 & $-0.204554$ 	& 1 & 0 & 0 & 0\\\hline
+3 & 0.166351 		& 0 & 1 & 0 & 0\\\hline
+4 & 0.158114 		& 0 & 2 & 0 & 0\\\hline
+5 & $-0.147581$ 	& 2 & 0 & 1 & 0\\\hline
+6 & $-0.481497$ 	& 1 & 1 & 1 & 0\\\hline
+7 & 0.415437 		& 0 & 2 & 1 & 0\\\hline
+8 & 0.0144043 		& 0 & 0 & 0 & 1\\\hline
+9 & $-0.0530054$ 	& 2 & 0 & 0 & 1\\\hline
+10 & 0.0143481 	& 0 & 1 & 0 & 1\\\hline
+11 & 0.0606826 	& 1 & 1 & 0 & 1\\\hline
+12 & $-0.0125894$	& 0 & 0 & 1 & 1\\\hline
+13 & 0.0109689 	& 1 & 0 & 1 & 1\\\hline
+14 & $-0.133698$ 	& 0 & 3 & 0 & 0\\\hline
+15 & 0.00638407 	& 0 & 6 & 0 & 0\\\hline
+16 & $-0.00132718$	& 2 & 6 & 0 & 0\\\hline
+17 & 0.168496 		& 3 & 0 & 1 & 0\\\hline
+18 & $-0.0507214$ 	& 0 & 0 & 2 & 0\\\hline
+19 & 0.0854559 	& 2 & 0 & 2 & 0\\\hline
+20 & $-0.0504475$ & 3 & 0 & 2 & 0\\\hline
+21 & 0.010465 & 1 & 6 & 2 & 0\\\hline
+22 & $-0.00648272$		& 2 & 6 & 2 & 0\\\hline
+23 & $-0.00841728$		& 0 & 3 & 0 & 1\\\hline
+24 & 0.0168424 		& 1 & 3 & 0 & 1\\\hline
+25 & $-0.00102296$ 	& 3 & 3 & 0 & 1\\ \hline
+26 & $-0.0317791$ 		& 0 & 3 & 1 & 1\\ \hline
+27 & 0.018604 			& 1 & 0 & 2 & 1\\ \hline
+28 & $-0.00410798$ 	& 0 & 2 & 2 & 1\\ \hline
+29 & $-0.000606848$ 	& 0 & 0 & 0 & 2\\ \hline
+30 & $-0.0049819$ 		& 1 & 0 & 0 & 2\\ \hline
+31 & 0.0025983 		& 2 & 0 & 0 & 2\\\hline
+32 & $-0.000560528$ 	& 3 & 0 & 0 & 2\\\hline
+33 & $-0.00163652$ 	& 1 & 2 & 0 & 2\\\hline
+34 & $-0.000328787$ 	& 1 & 6 & 0 & 2\\\hline
+35 & 0.000116502 		& 2 & 6 & 0 & 2\\\hline
+36 & 0.000690904 		& 0 & 0 & 1 & 2\\\hline
+37 & 0.00421749 		& 0 & 3 & 1 & 2\\ \hline
+38 & 0.0000565229 		& 3 & 6 & 1 & 2\\ \hline
+39 & $-0.00146564$ 	& 0 & 3 & 2 & 2\\ \hline
+\end{longtable}
+
+Untuk nilai bilangan Reynolds $2\times10^6 \leq Rn \leq 2\times10^9$, dilakukan koreksi dengan persamaan berikut \citep{carlton2018}:
+\begin{multline}
+\Delta K_T = 0.000353485
+  - 0.00333758\,J^2\,\tfrac{A_E}{A_O}
+  - 0.00478125\,J\,\tfrac{P}{D}\,\tfrac{A_E}{A_O}\\
+  + 0.000257792\,(\log Rn-0.301)^2\,J^2\,\tfrac{A_E}{A_O}\\
+  + 0.0000643192\,(\log Rn-0.301)\,J^2\,\left(\tfrac{P}{D}\right)^6\\
+  - 0.0000110636\,(\log Rn-0.301)\,J^2\,\left(\tfrac{P}{D}\right)^6\\
+  - 0.0000276305\,(\log Rn-0.301)\,J^2\,\tfrac{A_E}{A_O}\,Z\\
+  + 0.0000954\,(\log Rn-0.301)\,J\,\tfrac{P}{D}\,\tfrac{A_E}{A_O}\,Z\\
+  + 0.0000032049\,(\log Rn-0.301)\,J\,\left(\tfrac{P}{D}\right)^3\,\tfrac{A_E}{A_O}\,Z^2
+\label{eq:DeltaKT}
+\end{multline}
+
+\begin{multline}
+\Delta K_Q = 0.000591412
+  + 0.00696898\,\tfrac{P}{D}
+  - 0.0000666654\,\left(\tfrac{P}{D}\right)^6 Z
+  + 0.0160818\,\left(\tfrac{A_E}{A_O}\right)^2\\
+  - 0.000938091\,(\log Rn-0.301)\,\tfrac{P}{D}
+  - 0.00059593\,(\log Rn-0.301)\,\left(\tfrac{P}{D}\right)^2\\
+  + 0.0000782099\,(\log Rn-0.301)^2\,\left(\tfrac{P}{D}\right)^2\\
+  + 0.0000052199\,(\log Rn-0.301)\,J^2\,\tfrac{A_E}{A_O}\,Z\\
+  - 0.00000088528\,(\log Rn-0.301)^2\,J\,\tfrac{P}{D}\,\tfrac{A_E}{A_O}\,Z\\
+  + 0.0000230171\,(\log Rn-0.301)\,\left(\tfrac{P}{D}\right)^6 Z\\
+  - 0.00000184341\,(\log Rn-0.301)^2\,\left(\tfrac{P}{D}\right)^6 Z\\
+  - 0.00400252\,(\log Rn-0.301)\,\left(\tfrac{A_E}{A_O}\right)^2\\
+  + 0.000220915\,(\log Rn-0.301)^2\,\left(\tfrac{A_E}{A_O}\right)^2
+\label{eq:DeltaKQ}
+\end{multline}
+
+\subsection{Propeller \textit{AU-Series}}
+
+\textit{Japanese \textit{AU-Series}} ini merupakan seri pelengkap dari Wageningen \textit{B-series}; namun, di luar Jepang, seri ini belum mendapatkan popularitas seluas \textit{B-series} \citep{carlton2018}. Seri yang dilaporkan oleh Yazaki (1962) terdiri dari \textit{propeller} dengan rentang jumlah daun dari empat hingga tujuh dan rasio luas daun dalam rentang 0.40--0.758 (Carlton,
+2018).
+
+\begin{longtable}[c]{|l|c|c|c|c|c|c|c|c|c|}
+\caption{Spesifikasi \textit{Propeller} \textit{AU-Series} \citep{carlton2018}}
+\label{tab:AU-spec}\\
+\hline
+\multicolumn{1}{|c|}{\textbf{\textit{No of Blades}}}
+& \textbf{4}
+& \textbf{4 }
+& \textbf{5 }
+& \textbf{5 }
+& \textbf{6 }
+& \textbf{6 }
+& \textbf{6 }
+& \textbf{7 }
+& \textbf{7}\\
+\hline
+\textit{Diameter} (mm)	& 250 	& 250 	& 250 & 250 & 250 & 250 & 250 & 250 & 250\\\hline
+\textit{Boss Ratio} 		& 0.18	& 0.18	& 0.18 & 0.18 & 0.18 & 0.18 & 0.18 & 0.18 & 0.18\\\hline
+\textit{EAR} & 0.4 & 0.55 & 0.5 & 0.65 & 0.7 & 0.7 & 0.55 & 0.65 & 0.758\\\hline
+\textit{Bladed Thickness Ratio} & 0.05 & 0.05 & 0.05 & 0.05 & 0.05 & 0.05 & 0.05 & 0.05 & 0.05\\\hline
+\textit{Rake Angle} & 10 & 0 & 10 & 0 & 10 & 0 & -- & 10 & 0\\\hline
+\end{longtable}
+
+\begin{longtable}[c]{|l|c|c|c|c|c|c|c|c|}
+\caption{Geometri \textit{Propeller} \textit{AU-Series} (Yazaki, 1958)}\label{tab:AU-geometry}\\
+\hline
+ & \multicolumn{4}{c|}{\textbf{\textit{Series No I}}} & \multicolumn{4}{c|}{\textbf{\textit{Series No II}}}\\
+\hline
+\textit{M.P. No} & \textbf{1142} & \textbf{1135} & \textbf{1143} & \textbf{1144} & \textbf{1145} & \textbf{1146} & \textbf{1143} & \textbf{1147}\\\hline
+\textit{No of Blades} & 4 & 5 & 6 & 7 & 4 & 5 & 6 & 7\\\hline
+\textit{Diameter} (mm) & 250 & 250 & 250 & 250 & 250 & 250 & 250 & 250\\\hline
+\textit{Boss Ratio} & 0.18 & 0.18 & 0.18 & 0.18 & 0.18 & 0.18 & 0.18 & 0.18\\\hline
+\textit{Pitch Ratio} & 0.8 & 0.8 & 0.8 & 0.8 & 0.8 & 0.8 & 0.8 & 0.8\\\hline
+\textit{EAR} & 0.65 & 0.65 & 0.65 & 0.65 & 0.433 & 0.542 & 0.65 & 0.758\\\hline
+\textit{BTR} & 0.05 & 0.05 & 0.05 & 0.05 & 0.05 & 0.05 & 0.05 & 0.05\\\hline
+\textit{Max Blade-Width Ratio} & 0.367 & 0.294 & 0.245 & 0.210 & 0.245 & 0.245 & 0.245 & 0.245\\\hline
+\textit{Camber R at 0.7R} & 0.047 & 0.059 & 0.071 & 0.082 & 0.071 & 0.071 & 0.071 & 0.071\\\hline
+\textit{Gap ratio at 0.7R} & 1.502 & 1.502 & 1.502 & 1.502 & 2.253 & 1.803 & 1.502 & 1.287\\\hline
+\end{longtable}
+
+\end{document}

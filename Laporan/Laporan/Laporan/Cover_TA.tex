@@ -1,0 +1,158 @@
+%!TEX program = xelatex
+% ============================================================
+% Cover_TA.tex
+% Cover Proposal Tugas Akhir — Standalone
+% Daffa Gabillah Maulana Gapur | PPNS, 2026
+%
+% CARA COMPILE STANDALONE:
+%   1. Compile file ini sendiri dengan XeLaTeX
+%      → menghasilkan Cover_TA.pdf
+%
+% CARA INCLUDE KE Proporsal_TA_Container.tex:
+%   Ganti blok cover (\newgeometry ... \restoregeometry) dengan:
+%     \includepdf[pages=1]{Cover_TA}
+%   Pastikan \usepackage{pdfpages} ada di preamble.
+%
+% Engine: XeLaTeX
+% ============================================================
+
+\documentclass{article}
+\usepackage[a4paper, margin=0pt]{geometry}
+% Ukuran kertas A4 (21cm x 29.7cm), margin 0pt agar TikZ bisa
+% menggambar full-bleed hingga tepi fisik kertas.
+
+% ============================================================
+% ===  PACKAGES  =============================================
+% ============================================================
+
+\usepackage{fontspec}           % Font selection untuk XeLaTeX
+\usepackage{xcolor}             % Pengelolaan warna
+\usepackage{graphicx}           % Untuk \includegraphics (logo PPNS)
+\usepackage{tikz}               % Gambar TikZ
+\usetikzlibrary{calc}           % Kalkulasi koordinat: $ (A) + (x,y) $
+
+% ============================================================
+% ===  PENGATURAN FONT  ======================================
+% ============================================================
+
+% --- Font Cover: Trebuchet MS ---
+% File font ada di C:\Windows\Fonts
+% Trebuchet MS tersedia secara default di Windows.
+\newfontfamily\trebuchet{Trebuchet MS}[
+  BoldFont       = {Trebuchet MS Bold},
+  ItalicFont     = {Trebuchet MS Italic},
+  BoldItalicFont = {Trebuchet MS Bold Italic},
+]
+
+% ============================================================
+% ===  PENGATURAN WARNA  =====================================
+% ============================================================
+
+\definecolor{ppnsred}{RGB}{204, 28, 29}     % Merah khas PPNS
+
+% ============================================================
+% ===  DOKUMEN  ==============================================
+% ============================================================
+
+\begin{document}
+\pagestyle{empty}
+\noindent
+
+% ============================================================
+%  COVER  —  Layout:
+%    Area putih atas (~8.3cm): background putih + logo PPNS
+%    Kotak merah full-bleed bawah (~21.7cm dari selatan):
+%      memuat label, judul, nama/NRP, dosen pembimbing,
+%      dan institusi — semua teks putih via TikZ overlay.
+%
+%  Teknik: zero-margin + TikZ remember picture/overlay.
+%  Kotak merah digambar dengan koordinat relatif terhadap
+%  (current page.south west) sehingga bleeding ke tepi fisik
+%  kertas tanpa bergantung pada margin dokumen.
+% ============================================================
+
+% --- Area putih atas: logo PPNS ---
+\vspace*{1.25cm}
+\noindent\hspace{3cm}
+\includegraphics[height=5cm]{ppns_logo}
+% Catatan: file ppns_logo.png/.pdf harus ada di direktori yang sama
+% dengan Cover_TA.tex (atau path lengkap dicantumkan).
+
+% --- Kotak merah full-bleed + semua teks via TikZ overlay ---
+\begin{tikzpicture}[remember picture, overlay]
+
+  % ----------------------------------------------------------
+  % Kotak merah: dari selatan kertas setinggi 21.7cm
+  % (mencakup ~73% tinggi A4 = 29.7cm)
+  % Lebar: penuh dari west ke east (full-bleed)
+  % ----------------------------------------------------------
+  \fill[ppnsred]
+    (current page.south west)
+    rectangle
+    ($ (current page.south west) + (\paperwidth, 21.7cm) $);
+
+  % Semua node menggunakan text width=15cm
+  % (kertas 21cm, 3cm dari kiri, sisa 3cm untuk kanan)
+
+  % ----------------------------------------------------------
+  % Label: "PROPOSAL TUGAS AKHIR"
+  % Posisi: 11cm dari atas halaman
+  % ----------------------------------------------------------
+  \node[anchor=north west, text width=15cm,
+        align=left, inner sep=0pt]
+    at ($ (current page.north west) + (3cm, -11cm) $)
+    {{\trebuchet\color{white}\fontsize{14}{14}\selectfont\bfseries
+        PROPOSAL TUGAS AKHIR}};
+
+  % ----------------------------------------------------------
+  % Judul utama
+  % Posisi: 13.5cm dari atas halaman
+  % ----------------------------------------------------------
+  \node[anchor=north west, text width=15cm,
+        align=left, inner sep=0pt]
+    at ($ (current page.north west) + (3cm, -13.5cm) $)
+    {{\trebuchet\color{white}\fontsize{16}{16}\selectfont\bfseries
+        ANALISIS \textit{ENGINE-PROPELLER MATCHING} KAPAL\\[8pt]
+        \textit{CONTAINER} 160 \textit{TEUS} MENGGUNAKAN \textit{PROPELLER}\\[8pt]
+        \textit{B-SERIES} DAN \textit{AU-SERIES}}};
+
+  % ----------------------------------------------------------
+  % Nama mahasiswa & NRP
+  % Posisi: 17.5cm dari atas halaman
+  % ----------------------------------------------------------
+  \node[anchor=north west, text width=15cm,
+        align=left, inner sep=0pt]
+    at ($ (current page.north west) + (3cm, -17.5cm) $)
+    {{\trebuchet\color{white}\fontsize{14}{14}\selectfont\bfseries
+        DAFFA GABILLAH MAULANA GAPUR\\[3.5pt]
+        0322040051}};
+
+  % ----------------------------------------------------------
+  % Calon dosen pembimbing
+  % Posisi: 20cm dari atas halaman
+  % ----------------------------------------------------------
+  \node[anchor=north west, text width=15cm,
+        align=left, inner sep=0pt]
+    at ($ (current page.north west) + (3cm, -20cm) $)
+    {{\trebuchet\color{white}\fontsize{14}{14}\selectfont\bfseries
+        CALON DOSEN PEMBIMBING:\\[3.5pt]
+        DR.\ AGUNG PURWANA, S.T., M.T.\\[3.5pt]
+        RIYAN BAGUS PRIHANDANU, S.T., M.T.}};
+
+  % ----------------------------------------------------------
+  % Institusi (anchor south west, 3.5cm dari bawah halaman)
+  % ----------------------------------------------------------
+  \node[anchor=south west, text width=15cm,
+        align=left, inner sep=0pt]
+    at ($ (current page.south west) + (3cm, 3.5cm) $)
+    {{\trebuchet\color{white}\fontsize{14}{14}\selectfont\bfseries
+        PROGRAM STUDI D4 TEKNIK PERMESINAN KAPAL\\[3.5pt]
+        JURUSAN TEKNIK PERMESINAN KAPAL\\[3.5pt]
+        POLITEKNIK PERKAPALAN NEGERI SURABAYA\\[3.5pt]
+        2026}};
+
+\end{tikzpicture}
+
+\vspace*{\fill}
+
+\end{document}

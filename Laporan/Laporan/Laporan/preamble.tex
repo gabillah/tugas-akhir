@@ -1,0 +1,374 @@
+% ============================================================================
+%  preamble.tex  --  isi preamble ASLI Proposal_TA_Container.tex (tidak diubah),
+%  dipindah dari baris setelah \documentclass sampai sebelum \begin{document}.
+%  Dimuat oleh main.tex lewat  \input{\subfix{preamble}}  dan oleh tiap berkas
+%  *-dan-daftar_isi.tex lewat  \input{../../preamble}.
+%  Satu-satunya tambahan: blok "PEMISAHAN FILE" di bagian paling bawah.
+% ============================================================================
+\raggedbottom
+
+%  !TEX program = xelatex
+
+% ============================================================
+% ===  PACKAGES UTAMA  =======================================
+%  \section*{PACKAGES UTAMA}%
+% ============================================================
+
+% --- Encoding & Font ---
+%  \subsection*{Encoding \& Font}%
+\usepackage{fontspec}           % Font selection untuk XeLaTeX
+\usepackage[english]{babel}     % Bahasa dokumen: Inggris (caption override manual)
+\usepackage{comment}            % Block comment dengan environment \begin{comment}
+
+% --- Layout Halaman ---
+%  \subsection*{Layout Halaman}%
+\usepackage{geometry}           % Pengaturan margin dan ukuran halaman
+\usepackage{showframe}          % Tampilkan garis batas margin di PDF (debug layout)
+\usepackage{layout}             % \layout command: cetak diagram visual margin (debug)
+
+% --- Header & Footer ---
+%  \subsection*{Header \& Footer}%
+\usepackage{fancyhdr}           % Custom header dan footer
+
+% --- Teks & Paragraf ---
+%  \subsection*{Teks \& Paragraf}%
+\usepackage{setspace}           % Pengaturan spasi baris
+\usepackage{indentfirst}        % Indentasi paragraf pertama
+\usepackage[none]{hyphenat}     % Nonaktifkan hyphenation
+\setlength{\emergencystretch}{3em}
+
+% --- Matematika ---
+%  \subsection*{Matematika}%
+\usepackage{amsmath}            % AMS math
+\usepackage{amssymb}            % Simbol AMS
+\allowdisplaybreaks             % Izinkan page break di dalam align environment
+
+% --- Gambar ---
+%  \subsection*{Gambar}%
+\usepackage{graphicx}           % Import gambar
+\usepackage{float}              % Kontrol posisi float (opsi [H])
+\usepackage{pdflscape}          % Halaman landscape (horizontal) tersendiri: environment landscape
+\usepackage[justification=centering]{caption}  % Kustomisasi caption, rata tengah
+\usepackage{subcaption}         % Sub-caption untuk sub-figure (jangan load subfig)
+% CATATAN: subcaption tidak boleh dipakai bersamaan dengan subfig.
+\usepackage{pgf}                % Base untuk TikZ
+\usepackage{tikz}               % Gambar inline TikZ
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc, shapes.misc}
+
+% --- Tabel ---
+%  \subsection*{Tabel}%
+\usepackage{makecell}
+\IfFileExists{booktabs.sty}{%
+  \usepackage{booktabs}%        % Tabel profesional (toprule, midrule, bottomrule)
+}{%
+  % booktabs tidak ter-install: definisikan fallback dengan \hline standar
+  \newcommand{\toprule}{\hline\hline}%
+  \newcommand{\midrule}{\hline}%
+  \newcommand{\bottomrule}{\hline\hline}%
+  \newcommand{\cmidrule}[1]{\hline}%
+}
+\usepackage{array}              % Kolom tabel yang lebih fleksibel
+\usepackage{longtable}          % Tabel panjang multi-halaman
+\usepackage{multirow}           % Sel tabel multi-baris
+\usepackage{hhline}             % Garis horisontal ganda dalam tabel
+
+% --- Warna ---
+%  \subsection*{Warna}%
+\usepackage[table]{xcolor}      % Pengelolaan warna (dengan dukungan warna tabel)
+
+% --- Referensi & Hyperlink ---
+%  \subsection*{Referensi \& Hyperlink}%
+% --- Bibliografi: natbib + BibTeX (tanpa Biber) ---
+% Compile order di TeXworks: XeLaTeX -> BibTeX -> XeLaTeX -> XeLaTeX
+\usepackage[authoryear,sort,round]{natbib}  % natbib dengan sitasi author-year
+\bibliographystyle{apalike}                 % Gaya bibliografi APA-like, sort abjad otomatis
+
+\usepackage{hyperref}           % Hyperlink dalam PDF
+\usepackage{pdfpages}           % Include halaman PDF eksternal (cover standalone)
+\hypersetup{
+  colorlinks = true,            % Link berwarna (bukan kotak)
+  linkcolor  = black,           % Warna link internal
+  citecolor  = black,           % Warna sitasi
+  urlcolor   = black,           % Warna URL
+}
+
+% --- Daftar & Enumerasi ---
+%  \subsection*{Daftar \& Enumerasi}%
+\usepackage{enumitem}           % Kontrol layout daftar
+\setlist{
+  topsep    = 0pt,
+  partopsep = 0pt,
+  parsep    = 0pt,
+  itemsep   = 4pt,
+}
+
+% --- Heading ---
+%  \subsection*{Heading}%
+\usepackage{titlesec}           % Kontrol format heading
+
+% --- Daftar Isi ---
+%  \subsection*{Daftar Isi}%
+\usepackage{tocloft}            % Kontrol format entri daftar isi
+\usepackage{tocbibind}          % Masukkan daftar pustaka ke daftar isi otomatis
+
+
+% ============================================================
+% ===  PENGATURAN FONT  ======================================
+%  \section*{PENGATURAN FONT}%
+% ============================================================
+
+% --- Font Utama: Times New Roman ---
+% File font ada di C:\Windows\Fonts
+\setmainfont{Times New Roman}   % Font body untuk semua bab, seksi, dan teks
+
+% --- Font Cover: Trebuchet MS ---
+% Dideklarasikan sebagai font family bernama \trebuchet
+% Penggunaan di cover: {\trebuchet ...}
+\newfontfamily\trebuchet{Trebuchet MS}
+
+
+% ============================================================
+% ===  PENGATURAN SPASI & PARAGRAF  =========================
+%  \section*{PENGATURAN SPASI \& PARAGRAF}%
+% ============================================================
+
+\onehalfspacing                 % Spasi baris 1.5 (via setspace)
+
+\setlength{\parindent}{1.27cm}  % Indentasi paragraf: 1.27 cm
+
+
+% ============================================================
+% ===  PENGATURAN GEOMETRY  ==================================
+%  \section*{PENGATURAN GEOMETRY}%
+% ============================================================
+
+% Satu sisi (oneside): margin kiri (sisi jilid) = 4 cm, kanan = 3 cm,
+% sama untuk SEMUA halaman (tidak ada pertukaran kiri-kanan halaman genap/ganjil).
+\geometry{
+  top    = 3cm,
+  bottom = 3cm,
+  left   = 4cm,
+  right  = 3cm,
+}
+
+
+% ============================================================
+% ===  PENGATURAN WARNA  =====================================
+%  \section*{PENGATURAN WARNA}%
+% ============================================================
+
+\definecolor{ppnsred}{RGB}{204, 28, 29}     % Merah khas PPNS (cover)
+\definecolor{tableheader}{RGB}{173, 216, 230}  % Biru muda untuk header tabel
+
+
+% ============================================================
+% ===  PENGATURAN DAFTAR ISI  ================================
+%  \section*{PENGATURAN DAFTAR ISI}%
+% ============================================================
+
+% Dots untuk semua level
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsubsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftdotsep}{1.5}  % Makin kecil = makin rapat
+
+% Format label chapter: "BAB 1"
+\renewcommand{\cftchappresnum}{BAB }
+\renewcommand{\cftchapaftersnum}{}
+\setlength{\cftchapnumwidth}{1.6cm}
+
+% Judul DAFTAR ISI: 12pt, bold, centered
+\renewcommand{\cfttoctitlefont}{%
+  \hspace*{\fill}\bfseries\fontsize{12}{14}\selectfont}
+\renewcommand{\cftaftertoctitle}{\hspace*{\fill}}
+
+% Judul DAFTAR GAMBAR: 12pt, bold, centered
+\renewcommand{\cftloftitlefont}{%
+  \hspace*{\fill}\bfseries\fontsize{12}{14}\selectfont}
+\renewcommand{\cftafterloftitle}{\hspace*{\fill}}
+
+% Judul DAFTAR TABEL: 12pt, bold, centered
+\renewcommand{\cftlottitlefont}{%
+  \hspace*{\fill}\bfseries\fontsize{12}{14}\selectfont}
+\renewcommand{\cftafterlottitle}{\hspace*{\fill}}
+
+% Override nama list (caption bahasa Indonesia)
+\addto\captionsenglish{\renewcommand{\bibname}{DAFTAR PUSTAKA}}
+\addto\captionsenglish{\renewcommand{\listfigurename}{DAFTAR GAMBAR}}
+\addto\captionsenglish{\renewcommand{\listtablename}{DAFTAR TABEL}}
+\addto\captionsenglish{\renewcommand{\tablename}{Tabel}}
+\addto\captionsenglish{\renewcommand{\figurename}{Gambar}}
+
+
+% ============================================================
+% ===  PENGATURAN PENOMORAN HEADING  =========================
+%  \section*{PENGATURAN PENOMORAN HEADING}%
+% ============================================================
+% BAB 1 untuk Heading 1 (chapter)
+% 1.1   untuk Heading 2 (section)
+% 1.1.1 untuk Heading 3 (subsection)
+
+\setcounter{secnumdepth}{3}     % Kedalaman penomoran: chapter, section, subsection
+
+
+% ============================================================
+% ===  PENGATURAN FORMAT HEADING  ============================
+%  \section*{PENGATURAN FORMAT HEADING}%
+% ============================================================
+
+% --- Heading 1: BAB (chapter) ---
+% Format: "BAB 1" + baris baru + judul, 12pt, bold, centered
+\titleformat{\chapter}[block]
+  {\centering\bfseries\normalsize}  % Font: normalsize (12pt), bold, tengah
+  {BAB \thechapter}                 % Label: "BAB 1"
+  {0pt}                             % sep = 0pt; \\ di before-code mengatur jarak
+  {\\[0pt]}                         % Baris baru kecil sebelum teks judul
+\titlespacing{\chapter}
+  {0pt}   % Indent kiri
+  {0pt}   % Jarak sebelum chapter
+  {6pt}   % Jarak setelah chapter ke teks pertama
+
+% --- Heading 2: section (1.1) ---
+% Format: "1.1 Judul", 12pt, bold
+\titleformat{\section}[block]
+  {\bfseries\normalsize}  % Font: normalsize (12pt), bold
+  {\thesection}           % Label: "1.1"
+  {1em}                   % Jarak label ke judul
+  {}
+\titlespacing{\section}
+  {0pt}   % Indent kiri
+  {1ex}   % Jarak sebelum section
+  {1ex}   % Jarak setelah section ke teks
+
+% --- Heading 3: subsection (1.1.1) ---
+% Format: "1.1.1 Judul", 12pt, bold
+\titleformat{\subsection}[block]
+  {\bfseries\normalsize}  % Font: normalsize (12pt), bold
+  {\thesubsection}        % Label: "1.1.1"
+  {1em}                   % Jarak label ke judul
+  {}
+\titlespacing{\subsection}
+  {0pt}   % Indent kiri
+  {2ex}   % Jarak sebelum subsection
+  {1ex}   % Jarak setelah subsection ke teks
+
+% --- Heading 4: subsubsection (1.1.1.1) ---
+% Format: "1.1.1.1 Judul", 12pt, bold
+\titleformat{\subsubsection}[block]
+  {\bfseries\normalsize}  % Font: normalsize (12pt), bold
+  {\thesubsubsection}     % Label: "1.1.1.1"
+  {1em}                   % Jarak label ke judul
+  {}
+\titlespacing{\subsubsection}
+  {0pt}   % Indent kiri
+  {2ex}   % Jarak sebelum subsubsection
+  {1ex}   % Jarak setelah subsubsection ke teks
+
+
+% ============================================================
+% ===  PENGATURAN HEADER & FOOTER  ===========================
+%  \section*{PENGATURAN HEADER \& FOOTER}%
+% ============================================================
+
+\pagestyle{fancy}
+\fancyhf{}                      % Bersihkan header/footer bawaan
+\fancyfoot[C]{\thepage}         % Nomor halaman di tengah footer
+\renewcommand{\headrulewidth}{0pt}  % Tanpa garis bawah header
+
+
+% ============================================================
+% ===  PENGATURAN BIBLIOGRAFI  ===============================
+%  \section*{PENGATURAN BIBLIOGRAFI}%
+% ============================================================
+
+% Judul "DAFTAR PUSTAKA": 12pt, bold, centered — override format chapter lokal
+\makeatletter
+\renewcommand{\bibsection}{%
+  \begingroup
+    \titleformat{\chapter}[block]
+      {\centering\bfseries\fontsize{12}{12}\selectfont}
+      {}{}{}
+    \titlespacing{\chapter}{0pt}{0pt}{6pt}
+    \chapter*{\bibname}%
+  \endgroup
+  \@mkboth{\bibname}{\bibname}%
+}
+\makeatother
+
+% Hanging indent dan spasi antar entri daftar pustaka
+\setlength{\bibhang}{1.27cm}
+\setlength{\bibsep}{6pt}
+
+
+% ============================================================
+% ===  PENGATURAN TIKZ  ======================================
+%  \section*{PENGATURAN TIKZ}%
+% ============================================================
+
+% --- Style TikZ untuk flowchart ---
+\tikzset{
+  startstop/.style={
+    rounded rectangle,
+    minimum width=3.5cm, minimum height=0.9cm,
+    draw, thick, align=center, font=\small,
+  },
+  process/.style={
+    rectangle,
+    minimum width=4cm, minimum height=1cm,
+    draw, thick, align=center, font=\small,
+  },
+  decision/.style={
+    diamond, aspect=2.8,
+    minimum width=4.5cm, minimum height=1.2cm,
+    draw, thick, align=center, font=\small,
+  },
+  data/.style={
+    trapezium, trapezium left angle=70, trapezium right angle=110,
+    minimum width=3.8cm, minimum height=0.9cm,
+    draw, thick, align=center, font=\small,
+  },
+  connector/.style={
+    rectangle,
+    minimum width=0.7cm, minimum height=0.7cm,
+    draw, thick, align=center, font=\small,
+  },
+  arrow/.style={-{Latex[length=2mm]}, thick},
+}
+
+
+% ============================================================
+% ===  CUSTOM COMMANDS  ======================================
+%  \section*{CUSTOM COMMANDS}%
+% ============================================================
+
+% --- Mode oneside: TIDAK ada halaman kosong penyeimbang kanan-kiri ---
+% Nama perintah dipertahankan agar main.tex tidak perlu diubah; keduanya kini
+% hanya memulai halaman baru (tanpa menyisipkan halaman kosong).
+\newcommand{\cleardoublepageblank}{\clearpage}
+\newcommand{\cleardoublepagekosong}{\clearpage}
+
+% --- Notasi jarak LCB ---
+\newcommand{\LCB}{\ell_{CB}}
+
+
+% =========================================================================
+%  PEMISAHAN FILE (paket subfiles)  --  TAMBAHAN BARU, tidak ada di file asli
+% =========================================================================
+% Mode mandiri. Dua makro ini HANYA bekerja bila sebuah sub-file dikompilasi
+% sendiri (class subfiles). Saat dijalankan lewat main.tex keduanya tidak
+% melakukan apa pun, sehingga nomor bab/section tetap mengalir normal.
+%    \sbfstandalone{bab}{section}  -> untuk file section:
+%        mengatur nomor bab & section (mis. 2 dan 4 => "2.4").
+%    \sbfstandalonebab{bab}        -> untuk 00-bab.tex:
+%        mengatur counter agar \chapter menghasilkan "BAB <bab>".
+\newcommand{\sbfstandalone}[2]{%
+  \ifSubfilesClassLoaded{%
+    \setcounter{chapter}{#1}%
+    \setcounter{section}{\numexpr#2-1\relax}%
+  }{}%
+}
+\newcommand{\sbfstandalonebab}[1]{%
+  \ifSubfilesClassLoaded{%
+    \setcounter{chapter}{\numexpr#1-1\relax}%
+  }{}%
+}

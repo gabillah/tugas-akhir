@@ -1,0 +1,39 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+% Bab 2 / Section 2.12: Perhitungan Nilai \textit{Error}
+% Dapat dikompilasi sendiri (XeLaTeX) atau lewat ../../main.tex
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalone{2}{12}   % aktif hanya jika file ini dikompilasi sendiri
+
+\section{Perhitungan Nilai \textit{Error}}
+
+\subsubsection{\textit{Root Mean Square Error} (\textit{RMSE})}
+
+\begin{equation}
+RMSE = \sqrt{\frac{\sum_{t=1}^{n}(x_t - f_t)^2}{n}}
+\label{eq:RMSE}
+\end{equation}
+
+\subsubsection{\textit{Mean Absolute Percentage Error} (\textit{MAPE})}
+
+\begin{equation}
+MAPE = \sum_{t=1}^{n}\frac{|x_t - f_t|}{x_t} \times 100\%
+\label{eq:MAPE}
+\end{equation}
+
+\begin{longtable}[c]{|c|l|}
+\caption{Nilai \textit{MAPE}}
+\label{tab:mape-nilai}\\
+\hline
+\textbf{\textit{MAPE} }
+& \multicolumn{1}{|c|}{\textbf{Signifikasi}}\\
+\hline
+$<10\% $ 			& Sangat Baik\\\hline
+$10$--$20\%$ 	& Baik\\\hline
+$20$--$50\%$ 	& Layak atau memadai\\\hline
+$>50\%$ 			& Buruk\\
+\hline
+\end{longtable}
+
+\end{document}

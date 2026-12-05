@@ -1,0 +1,153 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+% Bab 3 / Section 3.1: Diagram Alir Penelitian
+% Dapat dikompilasi sendiri (XeLaTeX) atau lewat ../../main.tex
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalone{3}{1}   % aktif hanya jika file ini dikompilasi sendiri
+
+\section{Diagram Alir Penelitian}
+
+% -------------------------------------------------------
+%  FLOWCHART 1  (Gambar 3.1)
+% -------------------------------------------------------
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=1.4cm]
+% nodes
+\node (mulai) [startstop] {Mulai};
+\node (ident) [process, below=of mulai] {Identifikasi masalah};
+\node (studi) [process, below=of ident] {Studi literatur};
+\node (pengum) [process, below=1.9cm of studi] {Pengumpulan data};
+\node (modelling) [process, below=1cm of pengum] {3D Modelling Kapal\\Menggunakan Maxsurf\\Modeller};
+\node (holtrop) [process, below=1cm of modelling] {Menghitung Tahanan Kapal\\Menggunakan Metode Holtrop-\\Mennen, dan Hollenbach};
+\node (maxcfd) [process, below=1cm of holtrop] {Menghitung Tahanan Kapal\\Menggunakan Maxsurf dan \textit{CFD}};
+\node (connA) [connector, below=of maxcfd] {A};
+% data nodes to the left of studi and pengum
+\node (datasrc) [data, left=2.2cm of studi] {1. Artikel Penelitian\\2. Tugas Akhir\\3. Buku\\4. Internet};
+\node (dataprop) [data, left=2.2cm of pengum] {1. Data \textit{propeller \textit{B-Series}}\\dan \textit{AU-Series}\\2. Data \textit{offset table} kapal\\\textit{container} 160 \textit{TEUs} 5000\\DWT};
+% arrows
+\draw [arrow] (mulai) -- (ident);
+\draw [arrow] (ident) -- (studi);
+\draw [arrow] (studi) -- (pengum);
+\draw [arrow] (pengum) -- (modelling);
+\draw [arrow] (modelling) -- (holtrop);
+\draw [arrow] (holtrop) -- (maxcfd);
+\draw [arrow] (maxcfd) -- (connA);
+\draw [arrow] (datasrc) -- (studi);
+\draw [arrow] (dataprop) -- (pengum);
+\end{tikzpicture}
+\caption{Diagram alir penelitian (1)}
+\label{fig:flowchart1}
+\end{figure}
+
+% -------------------------------------------------------
+%  FLOWCHART 2a  (Gambar 3.2)  -- halaman 1 dari 2
+%  connector: A (masuk dari Gambar 3.1), B (lanjut ke Gambar 3.3),
+%             D (masuk dari Gambar 3.3, umpan balik "Tidak")
+% -------------------------------------------------------
+\clearpage
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=1.0cm,
+  process/.append style={font=\footnotesize, minimum width=3.6cm, minimum height=0.7cm, inner sep=2pt},
+  decision/.append style={font=\footnotesize, aspect=2.9, minimum width=3.4cm, minimum height=0.8cm, inner sep=0pt},
+  data/.append style={font=\footnotesize, minimum width=2.2cm, minimum height=0.7cm, inner sep=1pt},
+  connector/.append style={font=\footnotesize, minimum width=0.6cm, minimum height=0.6cm},
+  lbl/.style={font=\scriptsize, inner sep=2pt}]
+% ---- alur utama (satu kolom) ----
+\node (connA) [connector] {A};
+\node (validMAPE) [decision, below=of connA] {Validasi Nilai Error\\Tahanan MAPE $<10\%$?};
+\node (pemilihan) [process, below=of validMAPE] {Perhitungan dan Pemilihan\\\textit{Propeller B-Series} atau\\\textit{AU-Series}};
+\node (pengecekan) [process, below=of pemilihan] {Pengecekan Kelayakan\\Kavitasi dan Material\\\textit{Propeller} Terpilih};
+\node (kelayakan) [decision, below=of pengecekan] {Kelayakan Kavitasi dan\\Material Memenuhi?};
+\node (model3d) [process, below=of kelayakan] {3D \textit{Modelling Propeller}\\Terpilih};
+\node (validmodel) [decision, below=of model3d] {Validasi 3D Model\\\textit{Propeller} MAPE $<10\%$?};
+\node (connB) [connector, below=of validmodel] {B};
+% ---- node samping ----
+\node (connD) [connector, left=1.6cm of pemilihan] {D};
+% garis bantu jalur umpan balik (kanan kolom utama)
+\coordinate (xr) at ($(validmodel.east)+(0.8,0)$);
+% ---- panah alur utama ----
+\draw [arrow] (connA) -- (validMAPE);
+\draw [arrow] (validMAPE) -- node[lbl,right]{Ya} (pemilihan);
+\draw [arrow] (pemilihan) -- (pengecekan);
+\draw [arrow] (pengecekan) -- (kelayakan);
+\draw [arrow] (kelayakan) -- node[lbl,right]{Ya} (model3d);
+\draw [arrow] (model3d) -- (validmodel);
+\draw [arrow] (validmodel) -- node[lbl,right]{Ya} (connB);
+% ---- jalur "Tidak" (umpan balik) ----
+\draw [arrow] (kelayakan.east) -- node[lbl,above]{Tidak} (xr |- kelayakan.east) |- (pemilihan.east);
+\draw [arrow] (validmodel.east) -- node[lbl,above]{Tidak} (xr |- validmodel.east) |- (model3d.east);
+% ---- umpan balik dari Gambar 3.3 (connector D) ----
+\draw [arrow] (connD) -- (pemilihan.west);
+\end{tikzpicture}
+\caption{Diagram alir penelitian (2)}
+\label{fig:flowchart2}
+\end{figure}
+
+% -------------------------------------------------------
+%  FLOWCHART 2b  (Gambar 3.3)  -- halaman 2 dari 2
+%  connector: B (masuk dari Gambar 3.2), C (lanjut ke Gambar 3.4),
+%             D (keluar ke Gambar 3.2, umpan balik "Tidak")
+% -------------------------------------------------------
+\clearpage
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=1.0cm,
+  process/.append style={font=\footnotesize, minimum width=3.6cm, minimum height=0.7cm, inner sep=2pt},
+  decision/.append style={font=\footnotesize, aspect=2.9, minimum width=3.4cm, minimum height=0.8cm, inner sep=0pt},
+  data/.append style={font=\footnotesize, minimum width=2.2cm, minimum height=0.7cm, inner sep=1pt},
+  connector/.append style={font=\footnotesize, minimum width=0.6cm, minimum height=0.6cm},
+  lbl/.style={font=\scriptsize, inner sep=2pt}]
+% ---- alur utama (satu kolom) ----
+\node (connB) [connector] {B};
+\node (simcfd) [process, below=of connB] {Simulasi \textit{Propeller} Terpilih\\Menggunakan \textit{CFD}};
+\node (validKT) [decision, below=of simcfd] {Validasi Nilai KT-KQ-J\\Menggunakan \textit{CFD}\\MAPE $<10\%$?};
+\node (perhDaya) [process, below=of validKT] {Penghitungan Daya dan\\Kebutuhan \textit{Main Engine}\\dan \textit{Gearbox}};
+\node (epm) [process, below=of perhDaya] {\textit{Engine Propeller Matching}};
+\node (apakahMatch) [decision, below=of epm] {Apakah \textit{Engine-Propeller}\\\textit{Matching} Memenuhi?};
+\node (connC) [connector, below=of apakahMatch] {C};
+% ---- node samping ----
+\node (rearrange) [process, minimum width=2.4cm, right=0.8cm of validKT] {\textit{Rearrange}\\\textit{Propeller}};
+\node (dataengine) [data, right=0.8cm of perhDaya] {Data \textit{Main Engine}\\dan \textit{Gearbox}};
+\node (dataprop) [data, left=1.1cm of apakahMatch] {Data \textit{Propeller}\\\textit{B-Series} dan\\\textit{AU-Series}};
+\node (connD) [connector, above=0.8cm of dataprop] {D};
+% ---- panah alur utama ----
+\draw [arrow] (connB) -- (simcfd);
+\draw [arrow] (simcfd) -- (validKT);
+\draw [arrow] (validKT) -- node[lbl,right]{Ya} (perhDaya);
+\draw [arrow] (perhDaya) -- (epm);
+\draw [arrow] (epm) -- (apakahMatch);
+\draw [arrow] (apakahMatch) -- node[lbl,right]{Ya} (connC);
+% ---- jalur "Tidak" (umpan balik) ----
+\draw [arrow] (validKT.east) -- node[lbl,above]{Tidak} (rearrange.west);
+\draw [arrow] (rearrange.north) |- (simcfd.east);
+\draw [arrow] (apakahMatch.west) -- node[lbl,above]{Tidak} (dataprop.east);
+\draw [arrow] (dataprop.north) -- (connD.south);
+% ---- panah data ----
+\draw [arrow] (dataengine.west) -- (perhDaya.east);
+\end{tikzpicture}
+\caption{Diagram alir penelitian (3)}
+\label{fig:flowchart2b}
+\end{figure}
+
+% -------------------------------------------------------
+%  FLOWCHART 3  (Gambar 3.4)
+% -------------------------------------------------------
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=1.5cm]
+\node (connC) [connector] {C};
+\node (analisa) [process, below=of connC] {Analisa data dan\\pembahasan};
+\node (kesimpulan) [process, below=of analisa] {Kesimpulan dan Saran};
+\node (selesai) [startstop, below=of kesimpulan] {Selesai};
+\draw [arrow] (connC) -- (analisa);
+\draw [arrow] (analisa) -- (kesimpulan);
+\draw [arrow] (kesimpulan) -- (selesai);
+\end{tikzpicture}
+\caption{Diagram alir penelitian (4)}
+\label{fig:flowchart3}
+\end{figure}
+
+\end{document}

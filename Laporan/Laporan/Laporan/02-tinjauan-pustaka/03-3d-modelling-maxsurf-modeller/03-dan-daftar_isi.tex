@@ -1,0 +1,38 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+% ============================================================================
+%  03-dan-daftar_isi.tex
+%  "main mini" untuk satu section (Bab 2, section 2.3 -- \textit{3D Modelling} Kapal Menggunakan \textit{Software} \textit{Maxsurf Modeller}): hanya Daftar Isi + isi + Daftar Pustaka.
+%  Berkas  : 03-3d-modelling-maxsurf-modeller.tex  (di folder yang sama dengan berkas ini)
+%
+%  Kompilasi (buka berkas ini di TeXworks, mesin XeLaTeX):
+%     XeLaTeX -> BibTeX -> XeLaTeX -> XeLaTeX
+%  Daftar Pustaka hanya memuat entri yang disitasi (\cite) di berkas ini.
+%  Penomoran bab/section dibuat sama dengan penomoran di ../../main.tex.
+% ============================================================================
+\documentclass[12pt,a4paper,oneside]{report}
+\usepackage{subfiles}
+\input{../../preamble}
+
+\begin{document}
+\pagenumbering{roman}
+\renewcommand{\contentsname}{DAFTAR ISI}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+% Penomoran sama seperti di main.tex: bab 2, section 2.3
+\setcounter{chapter}{2}
+\setcounter{section}{2}
+
+\subfile{03-3d-modelling-maxsurf-modeller}
+
+\clearpage
+% Format judul DAFTAR PUSTAKA (sama seperti di main.tex)
+\titleformat{\chapter}[block]
+  {\centering\bfseries\fontsize{12}{12}\selectfont}
+  {}{}{}
+\titlespacing{\chapter}{0pt}{0pt}{6pt}
+\bibliography{../../references}
+
+\end{document}

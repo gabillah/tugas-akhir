@@ -1,0 +1,71 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8 Unicode
+% Bab 2 / Section 2.5: Koefisien Propulsi
+% Dapat dikompilasi sendiri (XeLaTeX) atau lewat ../../main.tex
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+\sbfstandalone{2}{5}   % aktif hanya jika file ini dikompilasi sendiri
+
+\section{Koefisien Propulsi}
+
+Perlunya menghitung daya yang disalurkan dari mesin hingga sampai ke \textit{propeller}, sehingga terdapat teori koefisien propulsi berdasar penjelasan \citet{prihandanu2022}. Skema sistem propulsi: \textit{Brake Horse Power} ditransmisikan ke SHP, lalu dilanjutkan untuk menjadi \textit{DHP} yang diteruskan ke \textit{propeller} menjadi \textit{EHP} dan \textit{THP}. Pada setiap perubahan dari \textit{BHP} ke \textit{DHP} terdapat \textit{energy losses}.
+
+\subsection{\textit{Effective Horse Power} (\textit{EHP})}
+
+\textit{Effective Horse Power} (\textit{EHP}) adalah daya yang diperlukan untuk menggerakkan kapal pada kecepatan tertentu.
+\begin{align}
+EHP &= R_T \times v_S \label{eq:EHP1}\\
+EHP &= BHP \times PC \label{eq:EHP2}\\
+PC &= \eta_H \times \eta_O \times \eta_R \label{eq:PC}\\
+PC &= \frac{R_T \times v_S}{Q_b \times n \times 2\pi} \label{eq:PC2}
+\end{align}
+dimana $R_T$ adalah tahanan total kapal (kN) dan $v_S$ adalah kecepatan dinas (m/s).
+
+\subsection{\textit{Thrust Horse Power} (\textit{THP})}
+
+Daya ini merupakan daya dorong yang dihasilkan \textit{propeller},
+\begin{equation}
+THP = \frac{EHP}{\eta_H}
+\label{eq:THP}
+\end{equation}
+\begin{equation}
+\eta_H = \frac{(1-t)}{(1-w)}
+\label{eq:etaH}
+\end{equation}
+dimana $\eta_H$ adalah efisiensi lambung, $t$ adalah \textit{thrust deduction factor}, $w$ adalah \textit{wake friction}.
+
+\subsection{\textit{Delivery Horse Power} (\textit{DHP})}
+
+Daya ini adalah daya yang disalurkan sebelum masuk \textit{propeller},
+\begin{equation}
+DHP = \frac{EHP}{Q_c}
+\label{eq:DHP}
+\end{equation}
+\begin{equation}
+Q_c = \eta_H \times \eta_0 \times \eta_{rr}
+\label{eq:Qc}
+\end{equation}
+dimana $Q_c$ adalah koefisien \textit{propulsive}, $\eta_0$ adalah efisiensi propulsi, $\eta_{rr}$ adalah efisiensi relatif rotatif.
+
+\subsection{\textit{Shaft Horse Power} (\textit{SHP})}
+
+\textit{SHP} adalah daya yang terkait dalam sistem poros penggerak kapal dari \textit{gearbox} hingga daerah \textit{stern tube}.
+\begin{equation}
+SHP = \frac{DHP}{\eta_s}
+\label{eq:SHP}
+\end{equation}
+dimana $\eta_s$ adalah efisiensi akibat \textit{losses} pada sistem transmisi poros.
+
+\subsection{Brake Horse Power (\textit{BHP})}
+
+\textit{BHP} adalah daya rem, yaitu daya yang diterima poros transmisi sistem penggerak kapal.
+\begin{equation}
+BHP_{SCR} = \frac{SHP}{\eta_g}
+\label{eq:BHPSCR}
+\end{equation}
+\begin{equation}
+BHP_{MCR} = \frac{BHP_{SCR}}{0.85}
+\label{eq:BHPMCR}
+\end{equation}
+
+\end{document}
